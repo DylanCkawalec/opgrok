@@ -1,12 +1,17 @@
 //! The Update compile: one scenario's Current Context -> Mode 2 derived table ->
 //! Mode 1 certificates -> trust projection -> readiness gate -> sealed update packet
-//! (JSON + CSV + PDF) and the LP roll-up, or a STOP report naming every blocker.
+//! (JSON + CSV + PDF), the LP roll-ups and the role views, or a STOP report naming
+//! every blocker. Projections live in `project` and `views`; the canvas cross-check in
+//! `crosscheck`; versions, supersession and the asks lifecycle in `history`.
 //!
 //! The packet is a deterministic projection: it carries no clock, only the pinned
 //! hashes of what it was projected from, so the same Current Context and the same
 //! schema give the same bytes (`contentHash` over the canonical JSON).
 
-use crate::pdf::{Doc, Style};
+use crate::crosscheck::{self, Certified};
+use crate::history;
+use crate::project;
+use crate::views;
 use opgrok_circuit_artifact::cert::{CertVerdict, Certificate, Prediction};
 use opgrok_circuit_artifact::{canonical_json, sha256_tag, Envelope};
 use opgrok_concept_update_kpi::derive::{self as kd, Inputs};
@@ -88,6 +93,16 @@ impl Feeds {
     pub fn get(&self, id: &str) -> &[Row] {
         self.rows.get(id).map(|v| v.as_slice()).unwrap_or(&[])
     }
+    /// The pinned feed of the last sealed update (id `ferrow-sealed-update-<period token>`).
+    pub fn prior_id(&self) -> Option<&str> {
+        self.rows
+            .keys()
+            .find(|k| k.starts_with("ferrow-sealed-update"))
+            .map(|k| k.as_str())
+    }
+    pub fn prior(&self) -> &[Row] {
+        self.prior_id().map(|k| self.get(k)).unwrap_or(&[])
+    }
     pub fn note(&self, subject: &str, attribute: &str) -> Option<&Row> {
         self.get("ferrow-room-notes")
             .iter()
@@ -112,7 +127,7 @@ pub fn derive_dir(dir: &Path) -> Result<(kd::Derived, String, bool), String> {
         current: &current,
         ledger: f.get("ferrow-ledger"),
         draft: f.get("ferrow-update-draft"),
-        prior: f.get("ferrow-sealed-update-q2"),
+        prior: f.prior(),
         vdr: f.get("ferrow-vdr-packet"),
     })?;
     let csv = d.csv()?;
@@ -432,7 +447,190 @@ pub fn compile(
         .map(|(a, b)| (a.clone(), b.clone()))
         .collect();
 
+    // 4b. Cross-check: every canvas value equals the figure its lock claim certified.
+    let certified_claims: BTreeSet<&str> = certs
+        .iter()
+        .filter(|c| c.verdict == CertVerdict::Certified)
+        .map(|c| c.claim.claim_id.as_str())
+        .collect();
+    let mut certified = Certified::new();
+    for cid in &claim_order {
+        if !certified_claims.contains(cid.as_str()) {
+            continue;
+        }
+        if let Some((_, r)) = find_row(&feeds, &claims[cid]) {
+            certified.insert(cid.clone(), (r.unit.clone(), r.value.clone()));
+        }
+    }
+    let (xc_checked, xc_bad) = crosscheck::cross_check(&erd, &certified);
+    let _ = writeln!(
+        log,
+        "crosscheck {} canvas value(s) against certificates, {} mismatch(es)",
+        xc_checked,
+        xc_bad.len()
+    );
+
     // 5. Contradictions: every mismatch row must be a CONTRADICTS edge, acknowledged.
+    let current = feeds
+        .note("room", "period")
+        .map(|r| r.value.clone())
+        .unwrap_or_default();
+    let prior_period = kd::prev_period(&current).unwrap_or_default();
+    let (tok, ptok) = (kd::period_token(&current), kd::period_token(&prior_period));
+    let cert_of_claim: BTreeMap<&str, &Certificate> = certs
+        .iter()
+        .map(|c| (c.claim.claim_id.as_str(), c))
+        .collect();
+    let claim_cert = |attr: &str| -> Option<String> {
+        claim_order.iter().find_map(|cid| {
+            let c = &claims[cid];
+            (c["params"]["match"]["attribute"] == attr)
+                .then(|| cert_of_claim.get(cid.as_str()))
+                .flatten()
+                .filter(|x| x.verdict == CertVerdict::Certified)
+                .map(|x| x.certificate_id.clone())
+        })
+    };
+    let saved_kpi = |k: &str| -> Option<(String, String)> {
+        let id = format!("n.kpi.{tok}.{k}");
+        (trust.get(&id).map(|t| t == "Saved").unwrap_or(false))
+            .then(|| value.get(&id).map(|v| (v.0.clone(), v.1.clone())))
+            .flatten()
+    };
+    let mut pre_blockers: Vec<String> = Vec::new();
+
+    // 5a. History: version, supersession of a sealed packet for this period, restatements.
+    let note_v = |s: &str, a: &str| feeds.note(s, a).map(|r| r.value.clone());
+    let (version, supersedes, restatements) = match (
+        note_v("supersede", "content_hash"),
+        note_v("supersede", "packet_file"),
+    ) {
+        (Some(h), Some(file)) => {
+            let old = std::fs::read(dir.join(&file)).unwrap_or_default();
+            let kpis_now: Vec<Value> = KPI_ORDER
+                .iter()
+                .filter_map(|k| saved_kpi(k).map(|(u, v)| json!({"kpiRole": k, "unit": u, "value": v, "trustState": "Saved"})))
+                .collect();
+            let req = history::Supersede {
+                content_hash: h,
+                reason: note_v("supersede", "reason").unwrap_or_default(),
+            };
+            let acked = |role: &str| {
+                note_v("restate", role)
+                    .map(|v| v == "acknowledged")
+                    .unwrap_or(false)
+            };
+            let o = history::supersede(&req, &old, &current, &kpis_now, &acked);
+            pre_blockers.extend(o.blockers);
+            (o.version, o.supersedes, o.restatements)
+        }
+        _ => (1, Value::Null, Vec::new()),
+    };
+    let prior_hash = feeds
+        .prior()
+        .iter()
+        .find(|r| r.attribute == "sealed.packet_sha256")
+        .map(|r| (r.period.clone(), r.value.clone()));
+    let mut history_chain = Vec::new();
+    if let Some((pp, ph)) = &prior_hash {
+        history_chain.push(
+            json!({"relation": "previous_period", "period": pp, "version": 1, "contentHash": ph}),
+        );
+    }
+    if !supersedes.is_null() {
+        history_chain.push(json!({"relation": "superseded_by_this", "period": supersedes["period"], "version": supersedes["version"], "contentHash": supersedes["contentHash"]}));
+    }
+
+    // 5b. Series for the TRENDS charts: monthly bank cash and MRR from the locked ledger,
+    // checked so the period-end bar equals the certified KPI.
+    let months_to_end: Vec<String> = {
+        let mut ms: Vec<String> = feeds
+            .get("ferrow-ledger")
+            .iter()
+            .filter(|r| {
+                r.attribute == "mrr"
+                    && kd::is_month(&r.period)
+                    && kd::month_end(&r.period) <= kd::period_end(&current)
+            })
+            .map(|r| r.period.clone())
+            .collect();
+        ms.sort();
+        ms.dedup();
+        let n = ms.len();
+        ms.split_off(n.saturating_sub(9))
+    };
+    let mut series = json!({"months": months_to_end, "endMatchesCertified": {}});
+    for (key, attr) in [("cash", "cash.end"), ("mrr", "mrr")] {
+        let pts: Vec<Value> = months_to_end
+            .iter()
+            .filter_map(|m| {
+                feeds.get("ferrow-ledger").iter().find(|r| r.attribute == attr && &r.period == m).map(|r| {
+                    json!({"month": m, "value": kd::fmt_unit("USD", kd::parse_unit("USD", &r.value).unwrap_or(0)), "display": kd::display("USD", &r.value)})
+                })
+            })
+            .collect();
+        let last_ok = match (pts.last(), saved_kpi(key)) {
+            (Some(l), Some((u, v))) => {
+                let same = l["month"]
+                    .as_str()
+                    .map(|m| kd::month_end(m) == kd::period_end(&current))
+                    .unwrap_or(false)
+                    && kd::parse_unit(&u, &v).ok()
+                        == l["value"]
+                            .as_str()
+                            .and_then(|x| kd::parse_unit("USD", x).ok());
+                if !same {
+                    pre_blockers.push(format!(
+                        "chart: the period-end {key} bar does not equal the certified {key} KPI"
+                    ));
+                }
+                same
+            }
+            _ => false,
+        };
+        series[key] = Value::Array(pts);
+        series["endMatchesCertified"][key] = json!(last_ok);
+    }
+    let ledger_feed = feeds.manifest["feeds"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .find(|f| f["id"] == "ferrow-ledger");
+    series["source"] =
+        json!({"feed": "ferrow-ledger", "sha256": ledger_feed.map(|f| f["sha256"].clone())});
+
+    // 5c. Holders of record from the sealed VDR artifact (one investor node each).
+    let mut holder_ids: Vec<String> = feeds
+        .get("ferrow-vdr-packet")
+        .iter()
+        .filter_map(|r| {
+            r.attribute
+                .strip_prefix("vdr.holding.")
+                .and_then(|x| x.split_once('.'))
+                .map(|(h, _)| h.to_string())
+        })
+        .collect();
+    holder_ids.sort();
+    holder_ids.dedup();
+    let holders: Vec<Value> = holder_ids
+        .iter()
+        .map(|h| {
+            let row = |f: &str| feeds.get("ferrow-vdr-packet").iter().find(|r| r.attribute == format!("vdr.holding.{h}.{f}"));
+            let node = erd["nodes"].as_array().into_iter().flatten().find(|n| n["kind"] == "investor" && n["p"]["holderId"] == h.as_str());
+            let nid = node.and_then(|n| n["id"].as_str()).unwrap_or("");
+            // a field without its own claim carries the holder node's certificate (the holding it belongs to)
+            let node_cert = cover.get(nid).and_then(|v| v.iter().find(|c| c.verdict == CertVerdict::Certified)).map(|c| c.cert_id.clone());
+            let field = |f: &str| {
+                row(f).map(|r| json!({"value": r.value, "unit": r.unit,
+                    "display": if r.unit == "text" { Value::String(r.value.clone()) } else { json!(kd::display(&r.unit, &r.value)) },
+                    "certificate": claim_cert(&format!("vdr.holding.{h}.{f}")).or_else(|| node_cert.clone())})).unwrap_or(Value::Null)
+            };
+            json!({"holderId": h, "name": row("name").map(|r| r.value.clone()), "kind": row("kind").map(|r| r.value.clone()),
+                   "node": nid, "trustState": trust.get(nid),
+                   "fields": {"instrument": field("instrument"), "investedCapital": field("invested_capital"), "ownershipFd": field("ownership_fd")}})
+        })
+        .collect();
+
     let edges: Vec<&Value> = erd["edges"].as_array().into_iter().flatten().collect();
     let contra_edges: BTreeSet<String> = edges
         .iter()
@@ -440,7 +638,20 @@ pub fn compile(
         .filter_map(|e| e["id"].as_str().map(String::from))
         .collect();
     let mut conflicts = Vec::new();
-    let mut blockers = Vec::new();
+    let mut blockers: Vec<String> = xc_bad
+        .iter()
+        .map(|m| {
+            format!(
+                "crosscheck: {} shows {} {} on the canvas but {} ({})",
+                m["node"].as_str().unwrap_or(""),
+                m["graphValue"].as_str().unwrap_or(""),
+                m["graphUnit"].as_str().unwrap_or(""),
+                m["certifiedValue"].as_str().unwrap_or("nothing certified"),
+                m["why"].as_str().unwrap_or("")
+            )
+        })
+        .collect();
+    blockers.extend(pre_blockers);
     let mut seen_edges = BTreeSet::new();
     let mut unverifiable = Vec::new();
     for r in &derived.rows {
@@ -467,7 +678,7 @@ pub fn compile(
         }
         let edge_id = match label {
             "stated" => format!("e.c.st.{key}"),
-            "prior" => format!("e.c.q2.{key}"),
+            "prior" => format!("e.c.{ptok}.{key}"),
             _ => format!("e.c.vdr.{key}"),
         };
         let kind = match label {
@@ -531,11 +742,21 @@ pub fn compile(
     for s in ps["slots"].as_array().into_iter().flatten() {
         let sid = s["id"].as_str().unwrap_or("");
         let required = s["required"].as_bool().unwrap_or(false);
-        let els: Vec<String> = s["elements"]
+        // `elementTemplate` binds the slot to this room's periods: {cur} and {prior}
+        // are period tokens (q3 / m09); `elements` is the canonical 2026-Q3 instance.
+        let src = if s["elementTemplate"].is_array() {
+            &s["elementTemplate"]
+        } else {
+            &s["elements"]
+        };
+        let els: Vec<String> = src
             .as_array()
             .into_iter()
             .flatten()
-            .filter_map(|x| x.as_str().map(String::from))
+            .filter_map(|x| {
+                x.as_str()
+                    .map(|t| t.replace("{cur}", &tok).replace("{prior}", &ptok))
+            })
             .collect();
         let states: Vec<String> = els
             .iter()
@@ -596,6 +817,36 @@ pub fn compile(
                               "trustState": state, "resolved": resolved}),
         );
     }
+    // permissions: only full_owner may acknowledge, restate, supersede or lock (roles.catalog.csv)
+    for r in feeds
+        .get("ferrow-room-notes")
+        .iter()
+        .filter(|r| ["ack", "restate", "supersede", "lock"].contains(&r.subject.as_str()))
+    {
+        if r.source != "full_owner" {
+            blockers.push(format!(
+                "permissions: {}.{} was written by `{}`; only full_owner may acknowledge, restate, supersede or lock",
+                r.subject, r.attribute, r.source
+            ));
+        }
+    }
+    // asks lifecycle (open | in_progress | fulfilled | withdrawn | carried)
+    for r in feeds
+        .get("ferrow-room-notes")
+        .iter()
+        .filter(|r| r.subject.starts_with("ask.") && r.attribute == "status")
+    {
+        let n = |a: &str| feeds.note(&r.subject, a).map(|x| x.value.as_str());
+        if let Err(e) = history::ask_lifecycle(
+            &r.subject,
+            &r.value,
+            n("carried_from"),
+            n("closed_in"),
+            &prior_period,
+        ) {
+            blockers.push(format!("slot.21_asks: {e}"));
+        }
+    }
     let graph_ok = certs
         .iter()
         .any(|c| c.claim.kind == "graph_structure" && c.verdict == CertVerdict::Certified);
@@ -611,10 +862,6 @@ pub fn compile(
     };
 
     // 7. KPIs.
-    let current = feeds
-        .note("room", "period")
-        .map(|r| r.value.clone())
-        .unwrap_or_default();
     let derived_from = |id: &str| -> Vec<String> {
         edges
             .iter()
@@ -644,10 +891,9 @@ pub fn compile(
             "derivedFrom": derived_from(id),
         })
     };
-    let q = current.split("-Q").nth(1).unwrap_or("3");
     let kpis: Vec<Value> = KPI_ORDER
         .iter()
-        .map(|k| format!("n.kpi.q{q}.{k}"))
+        .map(|k| format!("n.kpi.{tok}.{k}"))
         .filter(|id| node(id).is_some())
         .map(|id| kpi_entry(&id))
         .collect();
@@ -686,7 +932,9 @@ pub fn compile(
         .filter(|s| s.starts_with("ask."))
         .map(|s| {
             let nid = format!("n.{s}");
-            json!({"id": s, "node": nid, "type": n_of(s, "type"), "text": n_of(s, "text"), "status": n_of(s, "status"), "trustState": trust.get(&nid)})
+            json!({"id": s, "node": nid, "type": n_of(s, "type"), "text": n_of(s, "text"), "status": n_of(s, "status"),
+                   "openedIn": n_of(s, "opened_in"), "carriedFrom": n_of(s, "carried_from"), "closedIn": n_of(s, "closed_in"),
+                   "outcome": n_of(s, "outcome"), "trustState": trust.get(&nid)})
         })
         .collect();
     let milestones: Vec<Value> = subjects
@@ -716,7 +964,7 @@ pub fn compile(
     for feed in feeds.manifest["feeds"].as_array().into_iter().flatten() {
         let id = feed["id"].as_str().unwrap_or("");
         sources.push(json!({"id": id, "uri": feed["uri"], "sha256": feed["sha256"], "asOf": feed["as_of"],
-            "origin": match id { "update-kpi-derived" => "tracn-mode2", "ferrow-sealed-update-q2" | "ferrow-vdr-packet" => "memory", _ => "owner" },
+            "origin": match id { "update-kpi-derived" => "tracn-mode2", x if x.starts_with("ferrow-sealed-update") || x == "ferrow-vdr-packet" => "memory", _ => "owner" },
             "lockedBy": if id == "ferrow-ledger" { n_of("lock", "ledger").filter(|v| Some(v.as_str()) == feed["sha256"].as_str()).map(|_| "full_owner") } else { None }}));
     }
     let mut narrative_out =
@@ -796,14 +1044,16 @@ pub fn compile(
     let schema_sha = sha256_tag(&read(&schemas.join("packet-schema.json"))?);
     let readiness = json!({"gate": if status == "sealed" { "passed" } else { "blocked" }, "required": req, "requiredResolved": req_ok,
         "ratio": if req > 0 { (req_ok as f64 / req as f64 * 1000.0).round() / 1000.0 } else { 0.0 },
-        "blockers": blockers, "downgraded": downgraded, "unverifiableChecks": unverifiable});
+        "blockers": blockers, "downgraded": downgraded, "unverifiableChecks": unverifiable,
+        "crossCheck": {"checked": xc_checked, "matched": xc_checked - xc_bad.len(), "mismatches": xc_bad,
+                       "rule": "every canvas p.value equals the value its p.lockId claim certified (exact cents, tenths, counts)"}});
     let company = json!({"issuerId": n_of("room", "issuer_id"), "legalName": n_of("room", "legal_name"), "node": "n.company", "trustState": trust.get("n.company")});
-    let qms = kd::quarter_months(&current).unwrap_or_default();
+    let qms = kd::bucket_months(&current).unwrap_or_default();
     let mut packet = json!({
         "kind": "tracn.update-packet", "specVersion": 1, "appId": "tracn.update", "roomId": erd["roomId"],
         "synthetic": erd["synthetic"], "scenario": erd["scenario"],
         "company": company,
-        "period": {"id": current, "start": qms.first().map(|m| format!("{m}-01")), "end": kd::quarter_end(&current)},
+        "period": {"id": current, "start": qms.first().map(|m| format!("{m}-01")), "end": kd::period_end(&current), "token": tok, "prior": prior_period},
         "cadence": n_of("room", "cadence"), "cutoff": n_of("room", "cutoff"), "audience": n_of("room", "audience"),
         "definitions": {"burn": n_of("room", "burn_definition"), "arr": n_of("room", "arr_definition"), "runway": "bank cash / T3M operating net burn, floored to 0.1 month", "currency": n_of("room", "currency")},
         "status": status,
@@ -812,7 +1062,9 @@ pub fn compile(
                            "mode2Envelopes": derived.envelopes.iter().map(|e| json!({"circuit": e.circuit_id, "contentHash": e.content_hash})).collect::<Vec<_>>()},
         "readiness": readiness,
         "slots": slots_out,
-        "kpis": kpis, "comparatives": comparatives,
+        "version": version, "supersedes": supersedes, "restatements": restatements, "history": history_chain,
+        "kpis": kpis, "comparatives": comparatives, "series": series,
+        "holders": holders,
         "conflicts": conflicts,
         "questions": questions, "asks": asks, "milestones": milestones,
         "narrative": narrative_out,
@@ -832,21 +1084,63 @@ pub fn compile(
     if status == "sealed" {
         let j = serde_json::to_string_pretty(&packet).map_err(|e| e.to_string())? + "\n";
         write(&pdir.join("update-packet.json"), j.as_bytes())?;
-        let c = packet_csv(&packet);
+        let c = project::packet_csv(&packet);
         write(&pdir.join("update-packet.csv"), c.as_bytes())?;
-        let pdf = packet_pdf(&packet);
+        let pdf = project::packet_pdf(&packet);
         write(&pdir.join("update-packet.pdf"), &pdf)?;
-        let lp = lp_rollup(&packet, &feeds, &trust, &cover);
-        let lj = serde_json::to_string_pretty(&lp).map_err(|e| e.to_string())? + "\n";
-        write(&pdir.join("lp-rollup.json"), lj.as_bytes())?;
-        write(&pdir.join("lp-rollup.csv"), lp_csv(&lp).as_bytes())?;
-        for f in [
-            "update-packet.json",
-            "update-packet.csv",
-            "update-packet.pdf",
-            "lp-rollup.json",
-            "lp-rollup.csv",
-        ] {
+        // the room's primary LP roll-up (notes lp.holder_id) keeps its stable path
+        let primary = n_of("lp", "holder_id").unwrap_or_default();
+        let mut names: Vec<String> = vec![
+            "update-packet.json".into(),
+            "update-packet.csv".into(),
+            "update-packet.pdf".into(),
+        ];
+        let cat_bytes = read(&schemas.join("visibility.catalog.csv"))?;
+        let cat = views::parse_catalog(&String::from_utf8_lossy(&cat_bytes))?;
+        let cat_sha = sha256_tag(&cat_bytes);
+        let mut vs: Vec<(String, Value)> = vec![
+            (
+                "founder".into(),
+                views::view(&packet, "founder", None, &cat, &cat_sha),
+            ),
+            (
+                "observer".into(),
+                views::view(&packet, "observer", None, &cat, &cat_sha),
+            ),
+        ];
+        for h in &holders {
+            let hid = h["holderId"].as_str().unwrap_or("");
+            vs.push((
+                format!("investor.{hid}"),
+                views::view(&packet, "investor", Some(hid), &cat, &cat_sha),
+            ));
+            if h["kind"] == "fund" {
+                let lp = project::lp_rollup(&packet, h, &feeds);
+                if hid == primary {
+                    write(
+                        &pdir.join("lp-rollup.json"),
+                        (serde_json::to_string_pretty(&lp).map_err(|e| e.to_string())? + "\n")
+                            .as_bytes(),
+                    )?;
+                    write(&pdir.join("lp-rollup.csv"), project::lp_csv(&lp).as_bytes())?;
+                    names.push("lp-rollup.json".into());
+                    names.push("lp-rollup.csv".into());
+                }
+                let mut v = views::view(&packet, "lp", Some(hid), &cat, &cat_sha);
+                v["lpRollup"] = lp;
+                vs.push((format!("lp.{hid}"), v));
+            }
+        }
+        for (name, v) in &vs {
+            views::is_subset(v, &packet)
+                .map_err(|e| format!("view {name} is not a subset of the packet: {e}"))?;
+            write(
+                &pdir.join(format!("views/{name}.json")),
+                (serde_json::to_string_pretty(v).map_err(|e| e.to_string())? + "\n").as_bytes(),
+            )?;
+            names.push(format!("views/{name}.json"));
+        }
+        for f in &names {
             files.push((format!("packet/{f}"), sha256_tag(&read(&pdir.join(f))?)));
         }
         let _ = writeln!(
@@ -891,510 +1185,4 @@ pub fn compile(
         files,
         log,
     })
-}
-
-fn csv_cell(s: &str) -> String {
-    if s.contains(',') || s.contains('"') || s.contains('\n') {
-        format!("\"{}\"", s.replace('"', "\"\""))
-    } else {
-        s.to_string()
-    }
-}
-
-fn s(v: &Value) -> String {
-    match v {
-        Value::Null => String::new(),
-        Value::String(x) => x.clone(),
-        other => other.to_string(),
-    }
-}
-
-pub fn packet_csv(p: &Value) -> String {
-    let mut out =
-        String::from("section,id,label,period,unit,value,display,trust_state,certificates,note\n");
-    let mut line = |cells: Vec<String>| {
-        out.push_str(
-            &cells
-                .iter()
-                .map(|c| csv_cell(c))
-                .collect::<Vec<_>>()
-                .join(","),
-        );
-        out.push('\n');
-    };
-    for (sec, key) in [("kpi", "kpis"), ("comparative", "comparatives")] {
-        for k in p[key].as_array().into_iter().flatten() {
-            let certs: Vec<String> = k["certificates"]
-                .as_array()
-                .into_iter()
-                .flatten()
-                .map(|c| s(&c["id"]))
-                .collect();
-            line(vec![
-                sec.into(),
-                s(&k["node"]),
-                s(&k["label"]),
-                s(&k["period"]),
-                s(&k["unit"]),
-                s(&k["value"]),
-                s(&k["display"]),
-                s(&k["trustState"]),
-                certs.join(" "),
-                s(&k["absenceCode"]),
-            ]);
-        }
-    }
-    for c in p["conflicts"].as_array().into_iter().flatten() {
-        let certs: Vec<String> = c["certificates"]
-            .as_array()
-            .into_iter()
-            .flatten()
-            .map(|c| s(&c["id"]))
-            .collect();
-        line(vec![
-            "contradiction".into(),
-            s(&c["edge"]),
-            s(&c["kind"]),
-            s(&c["period"]),
-            s(&c["ledger"]["unit"]),
-            format!(
-                "reported {} | ledger {} | delta {}",
-                s(&c["reported"]["value"]),
-                s(&c["ledger"]["value"]),
-                s(&c["delta"])
-            ),
-            s(&c["deltaDisplay"]),
-            if c["acknowledged"] == true {
-                "acknowledged".into()
-            } else {
-                "unacknowledged".into()
-            },
-            certs.join(" "),
-            "averaged false".into(),
-        ]);
-    }
-    for g in p["gaps"].as_array().into_iter().flatten() {
-        line(vec![
-            "gap".into(),
-            s(&g["id"]),
-            s(&g["name"]),
-            String::new(),
-            String::new(),
-            String::new(),
-            String::new(),
-            s(&g["trustState"]),
-            String::new(),
-            s(&g["absenceCode"]),
-        ]);
-    }
-    for a in p["asks"].as_array().into_iter().flatten() {
-        line(vec![
-            "ask".into(),
-            s(&a["id"]),
-            s(&a["text"]),
-            String::new(),
-            String::new(),
-            s(&a["type"]),
-            String::new(),
-            s(&a["trustState"]),
-            String::new(),
-            s(&a["status"]),
-        ]);
-    }
-    for q in p["questions"].as_array().into_iter().flatten() {
-        line(vec![
-            "question".into(),
-            s(&q["id"]),
-            s(&q["text"]),
-            String::new(),
-            String::new(),
-            s(&q["status"]),
-            String::new(),
-            s(&q["trustState"]),
-            String::new(),
-            s(&q["answer"]),
-        ]);
-    }
-    line(vec![
-        "packet".into(),
-        "contentHash".into(),
-        s(&p["status"]),
-        s(&p["period"]["id"]),
-        String::new(),
-        s(&p["contentHash"]),
-        String::new(),
-        String::new(),
-        String::new(),
-        "same Current Context + same schema hash -> same bytes".into(),
-    ]);
-    out
-}
-
-fn pad(s: &str, n: usize) -> String {
-    let mut x = s.to_string();
-    while x.chars().count() < n {
-        x.push(' ');
-    }
-    x
-}
-
-pub fn packet_pdf(p: &Value) -> Vec<u8> {
-    let mut d = Doc::new();
-    let co = s(&p["company"]["legalName"]);
-    d.line(
-        Style::Title,
-        &format!("{co} - Investor update {}", s(&p["period"]["id"])),
-    );
-    d.line(
-        Style::Small,
-        &format!(
-            "Period {} to {}   Cadence {}   Cut-off {}   Audience {}",
-            s(&p["period"]["start"]),
-            s(&p["period"]["end"]),
-            s(&p["cadence"]),
-            s(&p["cutoff"]),
-            s(&p["audience"])
-        ),
-    );
-    d.line(
-        Style::Small,
-        &format!(
-            "Status {}   Readiness {}/{} required   Packet {}",
-            s(&p["status"]).to_uppercase(),
-            s(&p["readiness"]["requiredResolved"]),
-            s(&p["readiness"]["required"]),
-            s(&p["contentHash"])
-        ),
-    );
-    d.line(Style::Warn, "SYNTHETIC DATA - fictional company; every figure is invented (bin-concept-update smoke data).");
-    d.rule();
-    d.line(
-        Style::Heading,
-        "FACTS - certified KPIs (Saved; each figure names its certificate)",
-    );
-    for k in p["kpis"].as_array().into_iter().flatten() {
-        if k["trustState"] != "Saved" {
-            continue;
-        }
-        let cert = k["certificates"]
-            .as_array()
-            .and_then(|a| a.iter().find(|c| c["verdict"] == "certified"))
-            .map(|c| s(&c["id"]))
-            .unwrap_or_default();
-        d.line(
-            Style::Mono,
-            &format!(
-                "  {} {} Saved  [{}]",
-                pad(&s(&k["label"]), 28),
-                pad(&s(&k["display"]), 16),
-                cert
-            ),
-        );
-    }
-    d.line(Style::Text, "Definitions");
-    d.line(Style::Small, &format!("  burn: {} (disbursements minus collections; financing excluded)   ARR: {}   runway: {}",
-        s(&p["definitions"]["burn"]), s(&p["definitions"]["arr"]), s(&p["definitions"]["runway"])));
-    d.blank();
-    d.line(
-        Style::Heading,
-        "CONTRADICTIONS - kept, never averaged (CONTRADICTS edges)",
-    );
-    let cs = p["conflicts"].as_array().cloned().unwrap_or_default();
-    if cs.is_empty() {
-        d.line(
-            Style::Text,
-            "  none: every reported figure reconciles to the ledger",
-        );
-    }
-    for c in &cs {
-        d.line(
-            Style::Mono,
-            &format!(
-                "  {} {} {}",
-                pad(&s(&c["edge"]), 16),
-                pad(&s(&c["kind"]), 34),
-                if c["acknowledged"] == true {
-                    "acknowledged"
-                } else {
-                    "UNACKNOWLEDGED"
-                }
-            ),
-        );
-        d.line(
-            Style::Mono,
-            &format!(
-                "      reported {} ({})  ledger {} ({})  delta {}",
-                s(&c["reported"]["display"]),
-                s(&c["reported"]["node"]),
-                s(&c["ledger"]["display"]),
-                s(&c["ledger"]["node"]),
-                s(&c["deltaDisplay"])
-            ),
-        );
-    }
-    d.blank();
-    d.line(Style::Heading, "NEEDS EVIDENCE AND ABSENCE");
-    for g in p["gaps"].as_array().into_iter().flatten() {
-        if g["id"]
-            .as_str()
-            .map(|x| x.starts_with("e."))
-            .unwrap_or(false)
-        {
-            continue;
-        }
-        d.line(
-            Style::Mono,
-            &format!(
-                "  {} {} {}",
-                pad(&s(&g["id"]), 22),
-                pad(&s(&g["trustState"]), 15),
-                s(&g["reason"])
-            ),
-        );
-    }
-    d.blank();
-    d.line(
-        Style::Heading,
-        "COMPARATIVES (prior periods, ledger and sealed memory)",
-    );
-    for k in p["comparatives"].as_array().into_iter().flatten() {
-        let shown = if k["trustState"] == "Saved" {
-            s(&k["display"])
-        } else {
-            s(&k["trustState"])
-        };
-        d.line(
-            Style::Mono,
-            &format!(
-                "  {} {} {}",
-                pad(&s(&k["label"]), 34),
-                pad(&shown, 16),
-                s(&k["period"])
-            ),
-        );
-    }
-    d.blank();
-    d.line(Style::Heading, "MILESTONES");
-    for m in p["milestones"].as_array().into_iter().flatten() {
-        d.line(
-            Style::Text,
-            &format!(
-                "  {}  {}  ({})",
-                s(&m["date"]),
-                s(&m["text"]),
-                s(&m["trustState"])
-            ),
-        );
-    }
-    d.line(Style::Heading, "ASKS");
-    for a in p["asks"].as_array().into_iter().flatten() {
-        d.line(
-            Style::Text,
-            &format!(
-                "  [{}] {}  ({})",
-                s(&a["type"]),
-                s(&a["text"]),
-                s(&a["status"])
-            ),
-        );
-    }
-    d.line(
-        Style::Heading,
-        "INVESTOR QUESTIONS (answered once, remembered)",
-    );
-    for q in p["questions"].as_array().into_iter().flatten() {
-        d.line(
-            Style::Text,
-            &format!("  Q {}  [{}]", s(&q["text"]), s(&q["status"])),
-        );
-        if !q["answer"].is_null() {
-            d.line(Style::Small, &format!("    A {}", s(&q["answer"])));
-        }
-    }
-    d.blank();
-    let n = &p["narrative"];
-    d.line(
-        Style::Heading,
-        "NARRATIVE - helper Draft (GENERATED prose; prediction, uncertified)",
-    );
-    if n["status"] == "Draft" {
-        d.line(Style::Small, &format!("  from {} (uncertified prediction, {}); every figure below quotes a cited Saved node",
-            s(&n["prediction"]), if n["replay"] == true { "replay fixture" } else { "model" }));
-        for sec in ["highlights", "lowlights"] {
-            d.line(Style::Text, &format!("  {sec}"));
-            for x in n["sentences"]
-                .as_array()
-                .into_iter()
-                .flatten()
-                .filter(|x| x["section"] == sec)
-            {
-                d.line(Style::Text, &format!("    - {}", s(&x["text"])));
-            }
-        }
-        let rej = n["rejected"].as_array().cloned().unwrap_or_default();
-        if !rej.is_empty() {
-            d.line(
-                Style::Small,
-                &format!(
-                    "  rejected by numerals.scan ({}), never printed as prose:",
-                    rej.len()
-                ),
-            );
-            for x in rej {
-                d.line(Style::Small, &format!("    x {}", s(&x["reason"])));
-            }
-        }
-    } else {
-        d.line(Style::Text, "  Absence no_draft");
-    }
-    d.blank();
-    d.line(Style::Heading, "SOURCE REGISTER");
-    for x in p["sourceRegister"].as_array().into_iter().flatten() {
-        d.line(
-            Style::Mono,
-            &format!(
-                "  {} {} {}",
-                pad(&s(&x["id"]), 24),
-                pad(&s(&x["origin"]), 12),
-                s(&x["sha256"])
-            ),
-        );
-    }
-    d.blank();
-    d.line(Style::Small, "Saved figures print as values. Draft, Needs evidence and Absence print as states. The helper drafted prose only; it wrote no number.");
-    d.line(
-        Style::Small,
-        &format!(
-            "Same Current Context + same schema hash -> same bytes. Schema {}",
-            s(&p["currentContext"]["packetSchemaSha256"])
-        ),
-    );
-    d.render(&format!("{co} investor update {}", s(&p["period"]["id"])))
-}
-
-pub fn lp_rollup(
-    p: &Value,
-    feeds: &Feeds,
-    trust: &BTreeMap<String, String>,
-    cover: &BTreeMap<String, Vec<Cover>>,
-) -> Value {
-    let kpi = |role: &str| {
-        p["kpis"]
-            .as_array()
-            .and_then(|a| a.iter().find(|k| k["kpiRole"] == role))
-            .cloned()
-            .unwrap_or(Value::Null)
-    };
-    let field = |name: &str, ilpa: &str, visible: &str, k: &Value| {
-        json!({"field": name, "value": k["value"], "unit": k["unit"], "display": k["display"], "trustState": k["trustState"],
-               "absenceCode": k["absenceCode"], "node": k["node"],
-               "certificate": k["certificates"].as_array().and_then(|a| a.iter().find(|c| c["verdict"] == "certified")).map(|c| c["id"].clone()),
-               "ilpaAnalog": ilpa, "visibleAnalog": visible})
-    };
-    let vdr = feeds.get("ferrow-vdr-packet");
-    let vrow = |a: &str| {
-        vdr.iter()
-            .find(|r| r.attribute == a)
-            .map(|r| (r.unit.clone(), r.value.clone()))
-    };
-    let inv_cert = cover
-        .get("n.investor")
-        .and_then(|v| v.iter().find(|c| c.verdict == CertVerdict::Certified))
-        .map(|c| c.cert_id.clone());
-    let holding = |name: &str, attr: &str, ilpa: &str| {
-        let v = vrow(attr);
-        json!({"field": name, "value": v.as_ref().map(|x| x.1.clone()), "unit": v.as_ref().map(|x| x.0.clone()),
-               "display": v.as_ref().filter(|x| x.0 != "text").map(|x| kd::display(&x.0, &x.1)),
-               "trustState": trust.get("n.investor"), "node": "n.investor", "certificate": inv_cert, "origin": "memory: sealed VDR deal artifact", "ilpaAnalog": ilpa})
-    };
-    let note = |s: &str, a: &str| feeds.note(s, a).map(|r| r.value.clone());
-    let absent = |name: &str, code: Option<String>, ilpa: &str| json!({"field": name, "value": null, "trustState": "Absence", "absenceCode": code, "ilpaAnalog": ilpa});
-    let rows = vec![
-        holding("instrument", "vdr.holding.instrument", "security type"),
-        holding(
-            "investedCapital",
-            "vdr.holding.invested_capital",
-            "total invested (cost)",
-        ),
-        holding(
-            "ownershipFd",
-            "vdr.holding.ownership_fd",
-            "fully diluted ownership %",
-        ),
-        absent(
-            "reportedValue",
-            note("lp", "fair_value"),
-            "reported value (GP mark)",
-        ),
-        absent(
-            "companyAssessment",
-            note("lp", "assessment"),
-            "on / above / below plan",
-        ),
-        absent(
-            "revenueTtm",
-            Some("insufficient_history".into()),
-            "TTM revenue",
-        ),
-        field(
-            "revenueQuarter",
-            "quarterly revenue (current metrics)",
-            "Revenue",
-            &kpi("revenue"),
-        ),
-        field("arr", "ARR (company-reported metric)", "ARR", &kpi("arr")),
-        field("cash", "cash (balance sheet)", "Cash Balance", &kpi("cash")),
-        field(
-            "netBurnT3M",
-            "net burn (not an ILPA field; venture practice)",
-            "Cash Burn",
-            &kpi("burn"),
-        ),
-        field(
-            "runwayMonths",
-            "runway (venture practice)",
-            "Runway",
-            &kpi("runway"),
-        ),
-        field("headcount", "employees", "Headcount", &kpi("headcount")),
-    ];
-    let open = p["conflicts"].as_array().map(|a| a.len()).unwrap_or(0);
-    json!({
-        "kind": "tracn.lp-rollup", "specVersion": 1, "synthetic": p["synthetic"],
-        "fund": note("lp", "fund"), "holderId": note("lp", "holder_id"), "reportingPeriod": p["period"]["id"], "asOf": p["period"]["end"], "currency": p["definitions"]["currency"],
-        "company": p["company"], "packet": {"contentHash": p["contentHash"], "status": p["status"]},
-        "contradictionsKept": open,
-        "fields": rows,
-        "rule": "Investor-side projection of the same certified nodes. A field prints a value only when its node is Saved; every other field is a typed Absence. Fund marks (reported value, assessment) are the GP's and are never derived by the app.",
-        "shape": "Inspired by the ILPA Portfolio Company Metrics Template and the ILPA Quarterly Reporting Standards per-investment fields; not a reproduction of either.",
-    })
-}
-
-pub fn lp_csv(lp: &Value) -> String {
-    let mut out = String::from("fund,holder_id,period,company,field,value,unit,display,trust_state,absence_code,certificate,ilpa_analog\n");
-    for f in lp["fields"].as_array().into_iter().flatten() {
-        let cells = [
-            s(&lp["fund"]),
-            s(&lp["holderId"]),
-            s(&lp["reportingPeriod"]),
-            s(&lp["company"]["issuerId"]),
-            s(&f["field"]),
-            s(&f["value"]),
-            s(&f["unit"]),
-            s(&f["display"]),
-            s(&f["trustState"]),
-            s(&f["absenceCode"]),
-            s(&f["certificate"]),
-            s(&f["ilpaAnalog"]),
-        ];
-        out.push_str(
-            &cells
-                .iter()
-                .map(|c| csv_cell(c))
-                .collect::<Vec<_>>()
-                .join(","),
-        );
-        out.push('\n');
-    }
-    out
 }

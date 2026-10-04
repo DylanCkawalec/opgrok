@@ -19,10 +19,7 @@
 //! docs/out/predictions/ when `opgrok-m3` wrote one (a replay fixture on Linux); they
 //! are prose drafts, shown as generated, and never become facts.
 
-mod compile;
-mod pdf;
-mod preview;
-mod probes;
+use opgrok_concept_update::{compile, onboard, preview, probes};
 
 use clap::{Parser, Subcommand};
 use compile::{read, read_json, write, write_json};
@@ -44,7 +41,14 @@ const CONCEPT: &str = "bin-concept-update";
 const NAME: &str = "bin-concept-update";
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 const BUILD_CIRCUIT: &str = "concept.update.build";
-const SCENARIOS: [&str; 4] = ["happy", "contradiction", "unacked", "gap"];
+const SCENARIOS: [&str; 6] = [
+    "happy",
+    "contradiction",
+    "unacked",
+    "gap",
+    "monthly",
+    "restated",
+];
 
 fn me() -> BinaryInfo {
     BinaryInfo::current(
@@ -125,6 +129,15 @@ enum Cmd {
         id: String,
         #[arg(long)]
         concept: Option<PathBuf>,
+    },
+    /// Seed a new Update room from a sealed VDR deal artifact (fresh ids, Draft prefill)
+    Onboard {
+        #[arg(long)]
+        vdr: PathBuf,
+        #[arg(long, default_value = "quarterly")]
+        cadence: String,
+        #[arg(long)]
+        out: Option<PathBuf>,
     },
     /// Verify docs/out/CERTIFICATE.json, that tamper/ fails closed, and the root copies
     VerifyPack {
@@ -211,6 +224,14 @@ fn main() -> ExitCode {
             &concept.unwrap_or_else(default_concept).join("docs/out"),
             &id,
         ),
+        Cmd::Onboard { vdr, cadence, out } => read(&vdr)
+            .and_then(|b| onboard::seed(&b, &cadence))
+            .and_then(|v| match out {
+                Some(o) => write_json(&o, &v).map(|_| format!("room seed -> {}\n", o.display())),
+                None => serde_json::to_string_pretty(&v)
+                    .map(|t| t + "\n")
+                    .map_err(|e| e.to_string()),
+            }),
         Cmd::VerifyPack { concept } => {
             verify_pack(&concept.unwrap_or_else(default_concept)).map(|l| l.join("\n") + "\n")
         }
@@ -245,6 +266,7 @@ fn clean(out: &Path) -> Result<(), String> {
         "packet",
         "preview",
         "smoke",
+        "onboarding",
     ] {
         let _ = std::fs::remove_dir_all(out.join(d));
     }
@@ -289,6 +311,19 @@ fn build(c: &Path, now: Option<String>) -> Result<String, String> {
             "{log}the canonical room did not seal; see docs/out/packet/STOP.json"
         ));
     }
+
+    // 3b. Onboarding: the sealed VDR artifact seeds a next room (fresh ids, Draft prefill).
+    for cad in ["quarterly", "monthly"] {
+        let seed = onboard::seed(
+            &read(&inputs.join("datasets/ferrow-vdr-deal-artifact.json"))?,
+            cad,
+        )?;
+        write_json(&out.join(format!("onboarding/room-seed.{cad}.json")), &seed)?;
+    }
+    let _ = writeln!(
+        log,
+        "onboard   room seeds from the sealed VDR artifact -> out/onboarding/room-seed.{{quarterly,monthly}}.json"
+    );
 
     // 4. Mode 2: graph validation and usefulness.
     let erd_path = &cmp.erd_path;
@@ -582,6 +617,31 @@ fn smoke(c: &Path, now: &str) -> Result<String, String> {
                         .count()
                         == 4,
             ),
+            "monthly" => (
+                "sealed monthly room 2026-09: buckets are months, growth is MoM, 0 contradictions",
+                r.status == "sealed"
+                    && conflicts == 0
+                    && p["cadence"] == "monthly"
+                    && p["period"]["id"] == "2026-09"
+                    && p["kpis"]
+                        .as_array()
+                        .map(|a| {
+                            a.iter().any(|k| {
+                                k["node"] == "n.kpi.m09.growth" && k["trustState"] == "Saved"
+                            })
+                        })
+                        .unwrap_or(false),
+            ),
+            "restated" => (
+                "sealed version 2 superseding the sealed Q3 v1: 2 restatements, both acknowledged",
+                r.status == "sealed"
+                    && p["version"] == 2
+                    && p["supersedes"]["verified"] == true
+                    && p["restatements"]
+                        .as_array()
+                        .map(|a| a.len() == 2 && a.iter().all(|x| x["acknowledged"] == true))
+                        .unwrap_or(false),
+            ),
             _ => (
                 "STOP: bank cash missing -> cash, runway and roll-forward blocked",
                 r.status == "stopped"
@@ -598,6 +658,111 @@ fn smoke(c: &Path, now: &str) -> Result<String, String> {
             "contradictions": conflicts, "acknowledged": acked, "needsEvidence": needs, "blockers": r.blockers,
             "packetContentHash": p["contentHash"], "files": r.files.iter().map(|(f, h)| json!({"path": f, "sha256": h})).collect::<Vec<_>>(),
             "readiness": {"required": p["readiness"]["required"], "requiredResolved": p["readiness"]["requiredResolved"]}}));
+    }
+    // negative path: a drifted canvas value must stop the room (compile cross-check)
+    {
+        let src = c.join("inputs/scenarios/happy");
+        let tmp =
+            std::env::temp_dir().join(format!("bin-concept-update-drift-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&tmp);
+        copy_dir(&src, &tmp.join("room"))?;
+        relocate(&tmp.join("room"), c)?;
+        let gp = tmp.join("room/erd.graph.json");
+        let mut g = read_json(&gp)?;
+        let mut drifted = String::new();
+        for n in g["nodes"].as_array_mut().into_iter().flatten() {
+            if n["id"] == "n.kpi.q3.cash" {
+                let v = n["p"]["value"].as_f64().unwrap_or(0.0) + 1000.0;
+                n["p"]["value"] = json!(v);
+                drifted = format!("n.kpi.q3.cash p.value -> {v}");
+            }
+        }
+        write_json(&gp, &g)?;
+        let r = compile::compile(
+            me(),
+            &tmp.join("room"),
+            &tmp.join("store"),
+            &schemas,
+            now,
+            pred.as_ref(),
+        )?;
+        // the intended blocker is present and nothing is environmental (no inconclusive certificate)
+        let caught = r.status == "stopped"
+            && !r.blockers.iter().any(|b| b.contains("inconclusive"))
+            && r.blockers
+                .iter()
+                .any(|b| b.starts_with("crosscheck: n.kpi.q3.cash"));
+        let _ = std::fs::remove_dir_all(&tmp);
+        all_ok &= caught;
+        let _ = writeln!(
+            log,
+            "smoke {:<14} {:<8} canvas drift ({drifted}) caught by the cross-check -> {}",
+            "drift",
+            r.status,
+            if caught { "PASS" } else { "FAIL" }
+        );
+        results.push(json!({"scenario": "drift", "inputs": "inputs/scenarios/happy (copied; erd p.value edited in a scratch dir)", "store": null,
+            "status": r.status, "expect": "STOP: crosscheck blocker on n.kpi.q3.cash (c75 letter-numerals is also refuted: defense in depth); no inconclusive certificate", "pass": caught, "deterministic": true,
+            "blockers": r.blockers, "mutation": drifted}));
+    }
+    // role-force path: a restatement acknowledged by a non-owner (notes re-pinned, so only the
+    // permissions rule can catch it) must stop the room with an attributable permissions blocker
+    {
+        let src = c.join("inputs/scenarios/restated");
+        let tmp =
+            std::env::temp_dir().join(format!("bin-concept-update-forged-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&tmp);
+        copy_dir(&src, &tmp.join("room"))?;
+        relocate(&tmp.join("room"), c)?;
+        let np = tmp.join("room/datasets/ferrow-room-notes.v1.csv");
+        let text = String::from_utf8(read(&np)?).map_err(|e| e.to_string())?;
+        let forged: String = text
+            .lines()
+            .map(|l| {
+                if l.starts_with("restate,cash,") {
+                    l.replace(",full_owner,", ",investor_relations,")
+                } else {
+                    l.to_string()
+                }
+            })
+            .collect::<Vec<_>>()
+            .join("\n")
+            + "\n";
+        write(&np, forged.as_bytes())?;
+        let fp = tmp.join("room/feeds.json");
+        let mut feeds = read_json(&fp)?;
+        for f in feeds["feeds"].as_array_mut().into_iter().flatten() {
+            if f["id"] == "ferrow-room-notes" {
+                f["sha256"] = json!(sha256_tag(forged.as_bytes()));
+            }
+        }
+        write_json(&fp, &feeds)?;
+        let r = compile::compile(
+            me(),
+            &tmp.join("room"),
+            &tmp.join("store"),
+            &schemas,
+            now,
+            pred.as_ref(),
+        )?;
+        // the intended blocker is present and nothing is environmental (no inconclusive certificate)
+        let caught = r.status == "stopped"
+            && !r.blockers.iter().any(|b| b.contains("inconclusive"))
+            && r.blockers
+                .iter()
+                .any(|b| b.starts_with("permissions: restate.cash"));
+        let _ = std::fs::remove_dir_all(&tmp);
+        all_ok &= caught;
+        let _ = writeln!(
+            log,
+            "smoke {:<14} {:<8} restate.cash acknowledged by investor_relations caught by the permissions rule -> {}",
+            "forged",
+            r.status,
+            if caught { "PASS" } else { "FAIL" }
+        );
+        results.push(json!({"scenario": "forged", "inputs": "inputs/scenarios/restated (copied; restate.cash note source changed to investor_relations and the notes feed re-pinned, in a scratch dir)", "store": null,
+            "status": r.status, "expect": "STOP: permissions blocker on restate.cash; no inconclusive certificate", "pass": caught, "deterministic": true,
+            "blockers": r.blockers, "mutation": "restate.cash source full_owner -> investor_relations"}));
     }
     let summary = json!({"kind": "tracn.update.smoke", "synthetic": "SYNTHETIC Ferrow Systems Inc. data", "now": now, "allPass": all_ok, "results": results});
     write_json(&sm.join("SMOKE-RESULTS.json"), &summary)?;
@@ -826,4 +991,33 @@ fn verify_pack(c: &Path) -> Result<Vec<String>, String> {
     } else {
         Err(format!("VERIFY FAIL: {}", errs.join("; ")))
     }
+}
+
+/// A scratch copy of a room lives outside the concept tree: re-anchor the intake's relative
+/// app-definition pointer (`../../../docs`) to the concept's docs, so the copy certifies the same.
+fn relocate(room: &Path, c: &Path) -> Result<(), String> {
+    let ip = room.join("intake.json");
+    let text = String::from_utf8(read(&ip)?).map_err(|e| e.to_string())?;
+    let abs = c.join("docs");
+    let abs = abs.canonicalize().unwrap_or(abs);
+    let fixed = text.replace(
+        "\"../../../docs\"",
+        &format!("{:?}", abs.display().to_string()),
+    );
+    write(&ip, fixed.as_bytes())
+}
+
+fn copy_dir(from: &Path, to: &Path) -> Result<(), String> {
+    std::fs::create_dir_all(to).map_err(|e| format!("mkdir {}: {e}", to.display()))?;
+    for e in std::fs::read_dir(from).map_err(|e| format!("read {}: {e}", from.display()))? {
+        let e = e.map_err(|e| e.to_string())?;
+        let p = e.path();
+        let t = to.join(e.file_name());
+        if p.is_dir() {
+            copy_dir(&p, &t)?;
+        } else {
+            std::fs::copy(&p, &t).map_err(|e| format!("copy {}: {e}", p.display()))?;
+        }
+    }
+    Ok(())
 }

@@ -27,7 +27,8 @@ O="$C/docs/out"
 python3 "$C/inputs/make_catalogs.py"
 python3 "$C/inputs/make_schemas.py"
 python3 "$C/inputs/make_inputs.py"
-for s in "$C/inputs" "$C/inputs/scenarios/happy" "$C/inputs/scenarios/unacked" "$C/inputs/scenarios/gap"; do
+python3 "$C/inputs/make_erd_md.py" --check   # design/ERD.md is generated from the grammar; drift fails the build
+for s in "$C/inputs" "$C/inputs/scenarios/happy" "$C/inputs/scenarios/unacked" "$C/inputs/scenarios/gap" "$C/inputs/scenarios/monthly" "$C/inputs/scenarios/restated"; do
   "$B/bin-concept-update" derive --scenario "$s" --write
 done
 rm -rf "$O/predictions" "$O/envelopes" "$O/mode4"

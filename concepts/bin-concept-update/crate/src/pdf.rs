@@ -1,7 +1,9 @@
 //! Minimal deterministic PDF writer for the update packet and letter. Base-14 fonts
 //! (Helvetica, Helvetica-Bold, Courier), uncompressed content, no clock and no ids,
 //! so the same lines always give the same bytes. Every text run is one `(...) Tj`
-//! line, so a verifier (Mode 4 Q3) can read the FACTS section back.
+//! line, so a verifier (Mode 4 Q3) can read the FACTS section back. Bar charts are
+//! vector rectangles (`re f`) with their labels as ordinary text runs, so a chart's
+//! figures can be read back and checked like any other line.
 
 pub fn ascii(s: &str) -> String {
     s.chars()
@@ -52,7 +54,21 @@ enum Item {
     Line(Style, String),
     Rule,
     Blank,
+    Bars(Bars),
 }
+
+/// A vertical bar chart: one bar per label, heights scaled to the largest value.
+/// The last bar may be highlighted (the period-end figure a certificate holds).
+#[derive(Debug, Clone)]
+pub struct Bars {
+    pub labels: Vec<String>,
+    pub values: Vec<i64>,
+    pub value_text: Vec<String>,
+    pub highlight_last: bool,
+}
+
+/// Height in points a bar chart block takes on the page.
+pub const BARS_HEIGHT: i32 = 112;
 
 #[derive(Default)]
 pub struct Doc {
@@ -97,6 +113,9 @@ impl Doc {
     pub fn blank(&mut self) {
         self.items.push(Item::Blank);
     }
+    pub fn bars(&mut self, b: Bars) {
+        self.items.push(Item::Bars(b));
+    }
 
     pub fn render(&self, title: &str) -> Vec<u8> {
         // lay out into pages
@@ -121,6 +140,14 @@ impl Doc {
                     8,
                     "0.75 0.78 0.82 RG 0.6 w 50 {Y} m 562 {Y} l S\n".to_string(),
                 ),
+                Item::Bars(b) => {
+                    if y - BARS_HEIGHT < bottom {
+                        pages.push(String::new());
+                        y = top;
+                    }
+                    y -= BARS_HEIGHT;
+                    pages.last_mut().unwrap().push_str(&bars_ops(b, y));
+                }
                 Item::Line(st, text) => {
                     let (f, size, lead, width, rgb) = st.spec();
                     for l in wrap(text, width) {
@@ -183,6 +210,50 @@ impl Doc {
     }
 }
 
+/// Content-stream operators for one bar chart whose block bottom is at `y`.
+fn bars_ops(b: &Bars, y: i32) -> String {
+    let n = b.values.len().max(1) as i32;
+    let (x0, width, h) = (70i32, 470i32, 76i32);
+    let base = y + 16;
+    let max = b.values.iter().copied().max().unwrap_or(1).max(1);
+    let slot = width / n;
+    let bw = slot * 3 / 5;
+    let mut o = String::new();
+    o.push_str(&format!(
+        "0.75 0.78 0.82 RG 0.6 w {x0} {base} m {} {base} l S\n",
+        x0 + width
+    ));
+    for (i, v) in b.values.iter().enumerate() {
+        let i = i as i32;
+        let bh = ((*v).max(0) as i128 * h as i128 / max as i128) as i32;
+        let x = x0 + i * slot + (slot - bw) / 2;
+        let last = i == n - 1;
+        let rgb = if last && b.highlight_last {
+            "0.1 0.25 0.45"
+        } else {
+            "0.55 0.68 0.82"
+        };
+        o.push_str(&format!("{rgb} rg {x} {base} {bw} {bh} re f\n"));
+        if let Some(t) = b.value_text.get(i as usize) {
+            o.push_str(&format!(
+                "0.2 0.2 0.2 rg\nBT /F1 6 Tf {} {} Td\n({}) Tj\nET\n",
+                x - 2,
+                base + bh + 3,
+                esc(t)
+            ));
+        }
+        if let Some(l) = b.labels.get(i as usize) {
+            o.push_str(&format!(
+                "0.3 0.3 0.3 rg\nBT /F1 6 Tf {} {} Td\n({}) Tj\nET\n",
+                x - 1,
+                base - 9,
+                esc(l)
+            ));
+        }
+    }
+    o
+}
+
 /// Read back the `(...) Tj` strings (tests; Mode 4 reads the same way).
 #[cfg_attr(not(test), allow(dead_code))]
 pub fn text_lines(pdf: &[u8]) -> Vec<String> {
@@ -219,6 +290,24 @@ mod tests {
         assert_eq!(t[0], "Title - x");
         assert_eq!(t[2], "  row 0 (a) \\ b");
         assert!(String::from_utf8_lossy(&a).contains("/Count 2"));
+    }
+    #[test]
+    fn bars_are_vector_and_readable() {
+        let mut d = Doc::new();
+        d.line(Style::Heading, "TRENDS");
+        d.bars(Bars {
+            labels: vec!["2026-08".into(), "2026-09".into()],
+            values: vec![50, 100],
+            value_text: vec!["$50".into(), "$100".into()],
+            highlight_last: true,
+        });
+        let a = d.render("t");
+        assert_eq!(a, d.render("t"));
+        let s = String::from_utf8_lossy(&a);
+        assert_eq!(s.matches(" re f").count(), 2);
+        assert!(s.contains("0.1 0.25 0.45 rg"), "period-end bar highlighted");
+        let t = text_lines(&a);
+        assert!(t.contains(&"$100".to_string()) && t.contains(&"2026-09".to_string()));
     }
     #[test]
     fn wraps_with_indent() {

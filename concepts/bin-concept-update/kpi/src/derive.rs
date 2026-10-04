@@ -51,7 +51,7 @@ pub const KPI_MAP: [(&str, &str, &str); 9] = [
 
 pub struct Inputs<'a> {
     pub subject: &'a str,
-    /// Current quarter, e.g. `2026-Q3`.
+    /// Current reporting period: a quarter (`2026-Q3`) or a month (`2026-09`).
     pub current: &'a str,
     pub ledger: &'a [Row],
     pub draft: &'a [Row],
@@ -158,11 +158,89 @@ pub fn quarter_of_date(d: &str) -> Option<String> {
     (quarter_end(&q) == d).then_some(q)
 }
 
-fn period_end(p: &str) -> String {
+/// Last day of a month (`2026-09` -> `2026-09-30`) or of a quarter.
+pub fn period_end(p: &str) -> String {
     if is_month(p) {
         month_end(p)
     } else {
         quarter_end(p)
+    }
+}
+
+/// `true` for `YYYY-QN`.
+pub fn is_quarter(p: &str) -> bool {
+    quarter_months(p).is_some() && prev_quarter(p).is_some()
+}
+
+/// The closed months a reporting period spans: a quarter's three, or the month itself.
+pub fn bucket_months(p: &str) -> Option<Vec<String>> {
+    if is_month(p) {
+        Some(vec![p.to_string()])
+    } else {
+        quarter_months(p).map(|m| m.to_vec())
+    }
+}
+
+/// The reporting period before `p` at the same cadence.
+pub fn prev_period(p: &str) -> Option<String> {
+    if is_month(p) {
+        prev_month(p)
+    } else {
+        prev_quarter(p)
+    }
+}
+
+/// The trailing three months T3M burn averages for period `p`: a quarter's own
+/// months, or a month and the two before it.
+pub fn burn_window(p: &str) -> Option<Vec<String>> {
+    if is_month(p) {
+        let b = prev_month(p)?;
+        let a = prev_month(&b)?;
+        Some(vec![a, b, p.to_string()])
+    } else {
+        quarter_months(p).map(|m| m.to_vec())
+    }
+}
+
+/// The id token a period takes in node ids: `2026-Q3` -> `q3`, `2026-09` -> `m09`.
+pub fn period_token(p: &str) -> String {
+    if is_month(p) {
+        format!("m{}", &p[5..7])
+    } else {
+        p.split_once("-Q")
+            .map(|(_, n)| format!("q{n}"))
+            .unwrap_or_default()
+    }
+}
+
+/// The growth attribute for a cadence: quarter over quarter, or month over month.
+pub fn growth_attr(p: &str) -> &'static str {
+    if is_month(p) {
+        "growth.mrr_mom"
+    } else {
+        "growth.mrr_qoq"
+    }
+}
+
+/// A KPI key's derived attribute and unit at the cadence of `current`.
+pub fn kpi_attr(key: &str, current: &str) -> Option<(&'static str, &'static str)> {
+    KPI_MAP.iter().find(|(k, _, _)| *k == key).map(|(k, a, u)| {
+        if *k == "growth" {
+            (growth_attr(current), *u)
+        } else {
+            (*a, *u)
+        }
+    })
+}
+
+/// A sealed as-of date mapped to a reporting period at the cadence of `current`:
+/// a month end under monthly cadence, a quarter end under quarterly cadence.
+pub fn period_of_date(d: &str, current: &str) -> Option<String> {
+    if is_month(current) {
+        let m = d.get(..7)?;
+        (is_month(m) && month_end(m) == d).then(|| m.to_string())
+    } else {
+        quarter_of_date(d)
     }
 }
 
@@ -320,8 +398,12 @@ fn input_rows(rows: &[&Row]) -> Value {
 
 /// Run every circuit over the Current Context. Pure: no I/O, no clock.
 pub fn derive(i: &Inputs) -> Result<Derived, String> {
-    if prev_quarter(i.current).is_none() || quarter_months(i.current).is_none() {
-        return Err(format!("current period `{}` is not a quarter", i.current));
+    let monthly_mode = is_month(i.current);
+    if !monthly_mode && !is_quarter(i.current) {
+        return Err(format!(
+            "current period `{}` is neither a month (YYYY-MM) nor a quarter (YYYY-QN)",
+            i.current
+        ));
     }
     let ix = rows::index(i.ledger, i.subject)?;
     let led = Ledger { ix };
@@ -331,7 +413,12 @@ pub fn derive(i: &Inputs) -> Result<Derived, String> {
         .filter(|(_, p)| is_month(p))
         .map(|(_, p)| p.clone())
         .collect();
-    let quarters: BTreeSet<String> = months.iter().map(|m| quarter_of_month(m)).collect();
+    // Reporting buckets at the room's cadence: every quarter, or every month.
+    let quarters: BTreeSet<String> = if monthly_mode {
+        months.clone()
+    } else {
+        months.iter().map(|m| quarter_of_month(m)).collect()
+    };
     let ledger_rows: Vec<&Row> = led.ix.values().copied().collect();
     let base_input =
         |rows: Value| json!({"subject": i.subject, "current": i.current, "rows": rows});
@@ -355,7 +442,7 @@ pub fn derive(i: &Inputs) -> Result<Derived, String> {
     let mut ok1 = true;
     let mut detail1 = Vec::new();
     for q in &quarters {
-        let ms = quarter_months(q).unwrap();
+        let ms = burn_window(q).unwrap();
         let w: Option<Vec<Cents>> = ms.iter().map(|m| monthly.get(m).copied()).collect();
         if let Some(w) = w {
             let t3m = math::mean(&w).unwrap();
@@ -364,7 +451,9 @@ pub fn derive(i: &Inputs) -> Result<Derived, String> {
             ok1 &= gap <= 2;
             detail1.push(format!("{q} |3*t3m-total|={gap}c"));
             out.push(row("burn.t3m", q, "USD", math::fmt_usd(t3m)));
-            out.push(row("burn.total", q, "USD", math::fmt_usd(total)));
+            if !monthly_mode {
+                out.push(row("burn.total", q, "USD", math::fmt_usd(total)));
+            }
         }
     }
     let flows: Vec<&Row> = ledger_rows
@@ -409,10 +498,10 @@ pub fn derive(i: &Inputs) -> Result<Derived, String> {
     }
     let mut ok2 = true;
     for q in &quarters {
-        let ms = quarter_months(q).unwrap();
+        let ms = bucket_months(q).unwrap();
         let pq_last = prev_month(&ms[0]).unwrap();
         let open = led.usd("cash.end", &pq_last)?;
-        let close = led.usd("cash.end", &ms[2])?;
+        let close = led.usd("cash.end", ms.last().unwrap())?;
         let mut sum = Some((0i64, 0i64, 0i64));
         for m in &ms {
             match (
@@ -498,8 +587,8 @@ pub fn derive(i: &Inputs) -> Result<Derived, String> {
     let mut ok3 = true;
     let mut qmrr: BTreeMap<String, Cents> = BTreeMap::new();
     for q in &quarters {
-        let ms = quarter_months(q).unwrap();
-        let last = &ms[2];
+        let ms = bucket_months(q).unwrap();
+        let last = ms.last().unwrap();
         match led.usd("mrr", last)? {
             Some(m) => {
                 qmrr.insert(q.clone(), m);
@@ -537,7 +626,7 @@ pub fn derive(i: &Inputs) -> Result<Derived, String> {
             }
         }
     }
-    for q in &quarters {
+    for q in quarters.iter().filter(|_| !monthly_mode) {
         let pq = prev_quarter(q).unwrap();
         if let (Some(a), Some(b)) = (qmrr.get(&pq), qmrr.get(q)) {
             if let Some(g) = math::growth_tenths(*a, *b) {
@@ -647,14 +736,15 @@ pub fn derive(i: &Inputs) -> Result<Derived, String> {
         reported_rows.sort();
         for r in reported_rows {
             let key = &r.attribute[prefix.len()..];
-            let Some((_, attr, unit)) = KPI_MAP.iter().find(|(k, _, _)| *k == key) else {
+            let Some((attr, unit)) = kpi_attr(key, i.current) else {
                 continue; // pointers (packet hashes, holdings) are not KPIs
             };
+            let unit = &unit;
             let period = if label == "vdr" {
-                match quarter_of_date(&r.period) {
+                match period_of_date(&r.period, i.current) {
                     Some(q) => q,
                     None => {
-                        findings.push(json!({"key": key, "reported": r.value, "status": "unverifiable", "why": "as-of is not a quarter end"}));
+                        findings.push(json!({"key": key, "reported": r.value, "status": "unverifiable", "why": if monthly_mode { "as-of is not a month end" } else { "as-of is not a quarter end" }}));
                         out.push(row(
                             &format!("check.{label}.{key}"),
                             &r.period,
