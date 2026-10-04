@@ -1,50 +1,108 @@
+---
+doc_id: UPD-403
+title: "BEHAVIOR — Update"
+status: canonical
+authority: the room's behavior; the binary's blocker strings are the source of the error copy (section H)
+layer: design
+tags: [behavior, goals, room-states, actions, scenarios, pcvc, errors]
+summary: "The owner's five goals, every room state with its enabling fact, the action catalog U1–U22 with what the API writes and what PCVC may do, sample scenarios, what PCVC may not do, and error copy keyed to each blocker prefix."
+references: [UPD-100, UPD-103, UPD-404, UPD-402, UPD-020]
+---
+
 # Behavior — Update
 
-| Act | Who | Result |
+## A. Goals the owner has
+1. **Send an update I will stand behind**, without retyping a figure.
+2. **Show every change as a change**: against my draft, the last update, and the VDR packet.
+3. **Give each reader only what is theirs**: each investor their own stake; each fund its own row.
+4. **Fix a sealed mistake in public**, not in silence.
+5. **Spend less time than the email took.**
+
+If a control does not serve one of those five, it does not ship.
+
+## B. Room-level states
+| State | Enabling fact | Owner may |
 |---|---|---|
-| Open | owner | A room for one company and one period on the profile. The cadence, cut-off and audience are typed. The last sealed update and the sealed VDR packet are recalled from memory by content hash. Compile stays closed. |
-| Pin an export | owner or finance steward | A bank, billing, GL, HRIS or CRM export is pinned by sha256. A file dated after the cut-off is refused. |
-| Derive | server | The Mode 2 circuits re-derive burn, MRR/ARR/revenue, growth, the cash roll-forward and runway from the pinned rows. The derivation is the same on every build, and every row names its envelope. |
-| Certify | server | Mode 1 checks each claim against the pinned bytes. The result is certified, refuted or inconclusive, and the certificate says which. |
-| State | owner (draft) | The founder's draft figures are Draft statements. A figure that the ledger agrees with is reconciled. A figure that it disagrees with becomes a CONTRADICTS edge that carries both figures and the delta. |
-| Acknowledge | owner | A kept contradiction is acknowledged. Both figures still print. Nothing is averaged and nothing is edited. |
-| Answer | owner, or investor relations | An answerable note. An investor Question is answered once, and the answer is remembered with its quote and source hash. |
-| Ask the helper | owner, explicit | A **Lookup** (FX reference p.12, public milestone p.27, benchmark p.38) returns coverage and a pointer as Draft. A **Draft prose** request (highlights p.31, lowlights p.32) returns sentences that `numerals.scan` filters. The helper has no number field, and pcvc never writes Saved. |
-| Dismiss | owner | The Draft is gone. Nothing is Saved. |
-| Mark Absence | owner | A typed code such as `not_tracked` (NRR), `not_marked` (GP mark), `no_ask` or `first_update`. It is a complete answer where the face allows one, and it is not zero. |
-| Compile | server | The gate opens when 17 of 17 required slots are resolved and every CONTRADICTS edge is acknowledged. It writes the packet JSON, CSV and PDF and the LP roll-up. Otherwise it writes `STOP.json` and names the blockers. |
-| Commit | owner | A pack certificate is written with `generatedSavedWrites` 0. The pack goes onto the profile shelf, not the public map. |
-| Import | next period's room | The pack is recalled by hash as the "last sealed update". A tampered pack fails closed. |
+| Unbound | room exists; period, cadence, cut-off or audience missing | bind |
+| Filling | bound; some required slot unresolved | lock exports, answer, ask, mark Absence, ask the helper |
+| Proposal | a helper Draft is open | keep as Draft, dismiss |
+| Conflict | a CONTRADICTS edge or a restatement is unacknowledged | acknowledge |
+| Absence | a required slot is Needs evidence | attach evidence, or type an Absence where allowed |
+| Ready | the 8-term gate is true | build, seal |
+| Stopped | Compile ran and the gate was false (`STOP.json`) | fix the named blockers, compile again |
+| Sealed | the packet and pack are sealed | read views; open the next period; supersede |
+| Superseded | a later version of the same period sealed | read only (both versions stay on the record) |
 
-The helper never paints Saved. The cut-off rejects a late file. Two conflicting figures stay two figures. A restatement of a sealed figure is a CONTRADICTS edge, never a silent edit.
+Any write in a non-sealed room returns it to Filling and invalidates the last compile. A sealed room is never written; a correction is U17 (supersede).
 
-## Property sequence (frames)
+## C. Slot-level states
+`Needs evidence → Draft → Saved`, or `→ Absence` (typed code), or `Conflicted` (a CONTRADICTS edge on the slot's node until acknowledged). Resolved ≜ Saved ∨ Absence. See [state-machine.md](state-machine.md) for the axioms and theorems.
 
-1. **Open.** Compile is closed and nothing is pinned. Frame 01.
-2. **Pin and derive.** The ledger is pinned. Mode 2 derives burn, runway and growth, and Mode 1 certifies each claim. Frame 02.
-3. **Helper.** The narrative helper returns GENERATED prose. Kept sentences cite Saved nodes, and the sentences that `numerals.scan` refused are listed. Frame 03.
-4. **Contradiction and Absence.**
-   - Four CONTRADICTS edges are kept, each with its delta:
-     - Q2 cash restated by −$50,000
-     - Q2 runway 20.8 vs 20.6
-     - stated runway 18.0 vs ledger 15.8
-     - VDR ARR 1,560,000 vs ledger 1,488,000
-   - Customers is Needs evidence. NRR is Absence.
+## D. Action catalog
+| # | Owner does | Screen shows next | API writes | PCVC |
+|---|---|---|---|---|
+| U1 | Onboards from a sealed VDR artifact | Draft prefill: issuer, first period, cadence, holders | room seed | none |
+| U2 | Binds period, cadence, cut-off, audience | slots 01–05 Saved | room binding | none |
+| U3 | Drops an export | the file with its sha256; Needs evidence rows that it can resolve | pinned feed | none |
+| U4 | Locks the ledger export (full owner) | KPIs derive and certify | lock note | none |
+| U5 | — (Derive runs) | each KPI Saved with its certificate, or Needs evidence | derived rows + envelopes | none |
+| U6 | Types draft figures | each agrees, or a CONTRADICTS pair with the delta | statement nodes | none |
+| U7 | Acknowledges a contradiction (full owner) | the pair stays, marked acknowledged | ack note | none |
+| U8 | Marks an Absence | the slot shows the code; resolved | absence note | none |
+| U9 | Answers an investor question | answered; remembered for next period | answer note (quoted verbatim) | none |
+| U10 | Opens an ask | ask card `open` | ask notes | none |
+| U11 | Moves an ask | `in_progress`, `fulfilled` / `withdrawn` (closedIn), or `carried` (carriedFrom) | ask status notes | none |
+| U12 | Asks for an FX reference | a Draft pointer with coverage | coverage record | lookup (p.12) |
+| U13 | Asks for a public milestone pointer | a Draft pointer | coverage record | lookup (p.27) |
+| U14 | Asks for a benchmark | context only, Draft | coverage record | lookup (p.38) |
+| U15 | Asks for highlights / lowlights prose | kept and rejected sentences | narrative draft | generative (p.31, p.32) |
+| U16 | Builds | the gate with every blocker, or Ready | compile run | none |
+| U17 | Supersedes a sealed packet (full owner) | version n+1 in Filling; the restatements list | supersede notes | none |
+| U18 | Acknowledges a restatement (full owner) | restatement marked acknowledged | restate note | none |
+| U19 | Seals | the packet hash; the views per reader | packet, views, pack | none |
+| U20 | Opens a reader view | exactly what that reader will see | — (read) | none |
+| U21 | Opens the next period | a new room; the sealed packet recalled by hash | room binding | none |
+| U22 | Traces a figure | which binary, which claim, which bytes | — (read) | none |
 
-   Frame 04.
-5. **Ready.** 17/17 are resolved, the 4 contradictions are acknowledged, and usefulness is shown. Frame 05.
-6. **Sealed.** The packet is sealed with its content hash. JSON, CSV and PDF are in `out/packet/`, with the LP roll-up beside them. Frame 06.
+## E. Sample scenarios
+- **Happy (`scenarios/happy`).** U2 → U4 → U5 → U16 → U19: sealed, no contradictions.
+- **The helper helps (canonical).** U15 returns ten sentences; numerals.scan keeps seven; the three rejected are listed with the figure that cited nothing.
+- **Conflict (canonical).** U6 runway 18.0 vs 15.8; prior and VDR checks add three more; U7 ×4; U16 Ready.
+- **Correction (`scenarios/restated`).** A deposit counted on 2026-09-30 bounced; U17 pins v1, the compile lists cash −$45,000 and runway −0.1; U18 ×2; U19 seals v2.
+- **Forged acknowledgement (`smoke forged`).** `investor_relations` writes `restate.cash`; U16 stops with `permissions:`.
+- **Offline helper (designed, not exercised here).** No PCVC is reachable: U12–U15 return `failure` coverage. Every PCVC probe has an owner-note rung (p.12 on the required cash slot falls back to the owner note), so the gate never depends on the helper; on Linux the helper is never called live in any scenario.
+
+## F. PCVC may not
+- write a number, a Saved value, or a `p.value`;
+- create a kpi, statement, or forecast node (ESTIMATE is forbidden);
+- acknowledge, restate, supersede or lock anything;
+- see the ledger rows or a holder's stake (it gets the Saved displays it may cite, nothing else);
+- reach an owner-origin probe;
+- keep a sentence whose figure is not the display of a cited Saved node.
+
+## G. Outputs vs governed output
+Outputs are what the compile writes: the packet, its CSV and PDF, the views, the LP roll-up, the STOP record. The **governed output** is only the sealed packet and the pack; views and the PDF are projections of it and carry its `contentHash`. Proposed junk rule (not enforced by a check today): a file in `out/` that no check reads should be deleted or listed in `INDEX.json`.
+
+## H. Error copy
+Each line is keyed to the binary's blocker prefix (SEARCH-MATRIX §7), so the screen and the STOP record say the same thing.
+
+| Condition (blocker prefix) | Screen |
+|---|---|
+| `slot.NN…: … is Needs evidence` | "{Slot} needs evidence: attach {export} or mark it absent." |
+| `slot.19_conflicts.acknowledged: … is not acknowledged` | "{Edge}: {reported} vs {ledger} ({delta}). Acknowledge to keep both figures." |
+| `slot.19_conflicts.acknowledged: … has no CONTRADICTS edge` | "A mismatch has no conflict record. Rebuild the graph; nothing is averaged." |
+| `slot.17_prior.reconcile: restatement of … is not acknowledged` | "{KPI} changed from {was} to {now} since version {n}. Acknowledge the restatement." |
+| `slot.21_asks:` | "Ask {id}: {lifecycle rule}." (e.g. "carried asks name the period they came from") |
+| `slot.26_questions.questions: … uncited figure` | "Your answer to {question} has a figure that cites nothing. Cite the KPI or remove the figure." |
+| `crosscheck:` | "{Node} shows {value} but its certificate says {certified}. The canvas is wrong; it will not print." |
+| `permissions:` | "{Note} was written by {role}. Only the full owner can acknowledge, restate, supersede or lock." |
+| `history: … hash` | "The pinned hash does not match version {n}'s bytes." |
+| `history: … same period` | "A version supersedes only the same period ({old} vs {current})." |
+| `history: only a sealed packet` | "Only a sealed packet can be superseded." |
+| `chart:` | "The {KPI} chart does not end at the certified figure. Regenerate from the locked ledger." |
+| `graph:` | "The graph is not sound (dangling edge or duplicate id). Nothing seals." |
+| derive drift (`VERIFY FAIL: derived table drift`) | "The KPI table changed since it was pinned. Re-derive; nothing is patched." |
+| late export (cut-off) | "This file is dated after the cut-off {date}. It is refused." |
 
 ## Lineup
-
-`out/graph.json` carries `lineup`, and every entry is an id:
-
-- spine: 23 ids. The FACTS and the CONTRADICTS lines of the letter.
-- support: 37 ids.
-- gaps: 1 id.
-- omit: 27 ids.
-- bans: 0 ids.
-
-Draft stays out of the spine. The pack certificate members are `graph.json`, `graph-rag.json`, `letter.pdf` and `sources/source.json`. The packet files are bound through `sources/source.json`.
-
-Mode 4 notes that `lineup.support` holds edge ids as well as node ids (D-6, informational only). Desk does the same.
+`out/graph.json` carries `lineup`; every entry is an id: spine 23 (the FACTS and CONTRADICTS lines of the letter), support 39, gaps 1, omit 27, bans 0. Draft stays out of the spine. Mode 4 notes that `lineup.support` holds edge ids as well as node ids (D-6, informational only), as desk does.

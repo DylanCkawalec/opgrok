@@ -1,3 +1,14 @@
+---
+doc_id: UPD-410
+title: "Frames — Update"
+status: evidence
+authority: captures of out/preview/index.html; UX-WIRE.md (UPD-402) is the contract
+layer: design
+tags: [frames, captures, preview]
+summary: "Six founder-side states captured from the generated preview, and what each shows."
+references: [UPD-402, UPD-406]
+---
+
 # Frames — Update
 
 Six states for this room. Each one is a screenshot of `out/preview/index.html?frame=NN`, which `build.sh` renders with headless Chrome (1280×860) and saves as a JPEG through PIL. They are generated from the build's own `out/graph.json` and `out/packet/` and are not screenshots of a shipped tab. All data is SYNTHETIC (Ferrow Systems Inc., a fictional company), and no real person is named.
@@ -14,3 +25,5 @@ Six states for this room. Each one is a screenshot of `out/preview/index.html?fr
 The rail count is 17 / 17 required out of 28 questions. A picture that shows a different count is wrong for this room.
 
 Regenerate the frames with `concepts/bin-concept-update/build.sh --baseline <APPENDIX>`. `--no-frames` skips them.
+
+The reader views (investor, LP, observer) are JSON in `out/packet/views/` and have no captured frame yet; the TRENDS charts are visible in `out/packet/update-packet.pdf`. A picture that says 17 of 17 required while a canvas value differs from its certificate is wrong: the build would have stopped.

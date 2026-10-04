@@ -1,3 +1,14 @@
+---
+doc_id: UPD-400
+title: "Visible and Dealum → TRACN"
+status: memo
+authority: product-shaping memo; PRD.md (UPD-102) rules where they differ
+layer: design
+tags: [incumbents, visible, dealum, ilpa, rename, stages, exits]
+summary: "The incumbent update and portfolio-report shape, renamed into TRACN objects, with each system's ownership, sixteen stages (before, event, after, lesson, fence), exits, field mapping and the solidity checklist."
+references: [UPD-102, UPD-103, UPD-404]
+---
+
 # Visible and Dealum → TRACN
 
 This memo covers the investor update as a sealed, certified packet, and the LP roll-up as a projection of that packet. It is not a newsletter and not a dashboard.
@@ -67,104 +78,71 @@ Its output is a sealed packet that the next period's room will read as memory.
 
 ## 3. Rename the slippery terms before they ship
 
-| Incumbent term | TRACN term | Why |
-|---|---|---|
-| Update (an email) | Update packet (sealed, content-hashed JSON, CSV and PDF) | The bytes are the artifact. An email is only one rendering of it. |
-| Metric / KPI field | kpi node (kpiRole + period + source) with `lockId` | The source is part of the identity. A ledger figure and a sealed figure are two nodes. |
-| "Confirm or correct" pre-fill | Memory recall plus CONTRADICTS on restatement | Last period's figure is never overwritten. A correction is an edge with a delta. |
-| Request / reminder | Room cadence plus cut-off | The cut-off is the only clock, and late evidence is refused. |
-| AI-extracted KPI | Not allowed. KPIs come only from pinned exports through Mode 2 and Mode 1 | An extraction is a proposal. Here a helper has no number field. |
-| Highlights / lowlights | Narrative node: Draft, GENERATED, filtered by `numerals.scan` | Prose may only quote certified displays. |
-| Requests (asks) | Typed ask: intro, hire or help | It is never a figure. |
-| Fair value / mark | `reportedValue` on the LP roll-up: typed by the GP, or Absence `not_marked` | The app never derives a mark. |
+| Spoken phrase (incumbent) | Product object (TRACN) | Must NOT be treated as | Why |
+|---|---|---|---|
+| Update (an email) | Update packet (sealed, content-hashed JSON, CSV and PDF) + one view per reader | a message body anyone may edit | The bytes are the artifact. An email is only one rendering of it. |
+| Metric / KPI field | kpi node (kpiRole + period + source) with `lockId` | a cell a person types | The source is part of the identity. A ledger figure and a sealed figure are two nodes. |
+| "Confirm or correct" pre-fill | memory recall + CONTRADICTS; a correction of this period is a superseding version | an overwrite of last period | Last period's figure is never overwritten. |
+| Request / reminder | room cadence (monthly or quarterly) + cut-off | a success metric | The cut-off is the only clock, and late evidence is refused. |
+| AI-extracted KPI | not allowed; KPIs come only from pinned exports through Mode 2 and Mode 1 | a proposal that becomes a figure on accept | Here a helper has no number field. |
+| Highlights / lowlights | narrative node: Draft, GENERATED, filtered by `numerals.scan` | a source of figures | Prose may only quote certified displays. |
+| Requests (asks) | typed ask with a lifecycle (open → in_progress → fulfilled / withdrawn, or carried) | a figure or a commitment | Carried asks name the period they came from. |
+| Investor portal | reader view (`investor.<holder>`, `lp.<fund>`, observer) from `visibility.catalog.csv` | a shared folder or a share toggle | Visibility is derived from role × section, and each view is a proven subset. |
+| Fair value / mark | `reportedValue` on the LP roll-up: typed by the GP, or Absence `not_marked` | something the app derives | The app never derives a mark. |
 
 ## 4. Separate systems (they merge; they do not become one blob)
 
-1. **Owner exports.** Bank, billing, GL, HRIS and CRM files, pinned by sha256 (`inputs/feeds.json`).
-2. **The founder's draft.** The figures the founder intends to send. They are Draft statements, checked and never trusted.
-3. **Memory.** The sealed Q2 packet and the VDR deal artifact. They are read-only and recalled by content hash.
-4. **Mode 2 KPI circuits.** Burn, roll-up, roll-forward, growth, runway, and the stated, prior and VDR checks (crate `opgrok-concept-update-kpi`).
-5. **Owner notes.** Acknowledgements, asks, Question answers, milestones and typed Absences.
-6. **Helper (pcvc).** Public pointers and prose drafts. Draft only.
-7. **LP roll-up.** The investor-side projection of certified nodes.
+| System | Owns | Does not own |
+|---|---|---|
+| Owner exports (bank, billing, GL, HRIS, CRM) | the figure of record, pinned by sha256 (`inputs/feeds.json`) | any interpretation (definitions are owner notes) |
+| The founder's draft | the figures the founder intends to send (statement nodes, Draft) | trust: it is checked, never trusted |
+| Memory (sealed prior update, VDR artifact) | what was sealed before, by content hash | the current period; it is read-only |
+| Mode 2 KPI circuits (`opgrok-concept-update-kpi`) | derivation at either cadence; the stated, prior and VDR checks | any verdict (Mode 1 certifies) |
+| Mode 1 (`bin-concept-update`) | certificates, trust projection, cross-check, gate, packet, views, supersession | figures (it never invents one) |
+| Owner notes | acknowledgements, restatement acks, supersession, locks, asks, answers, milestones, Absences | KPI values |
+| Helper (pcvc) | public pointers and prose drafts, Draft only | numbers, Saved, any owner-only write |
+| Reader views and LP roll-up | the projection of the sealed packet for one reader | any value not in the packet |
 
-They merge in the room graph (`out/graph.json`: 53 nodes, 80 edges). None of them can write into another.
+They merge in the room graph (`out/graph.json`: 55 nodes, 82 edges). None of them can write into another.
 
 ## 5. Stages
 
-### Stage 0: Open the room for one period
-Company, period, cadence, cut-off and audience. Memory is recalled by hash. Compile is closed.
+Every figure is from the canonical build (`out/packet/`) unless the row names another scenario.
 
-### Stage 1: Pin the owner's exports
-Each file gets a sha256 and an `observedOn` date. A file dated after the cut-off is refused (claim c82, fixture `after-cutoff`).
-
-### Stage 2: Re-derive every KPI (Mode 2)
-The circuits compute MRR $163,400, ARR $1,960,800 (12 × MRR, one definition), revenue $479,400, growth 15.2% QoQ, cash $4,802,900, monthly burn $303,033 (T3M), runway 15.8 months and headcount 22. Each row names its envelope.
-
-### Stage 3: Certify the founder's draft (Mode 1)
-Each draft figure is a claim against the pinned bytes:
-
-- 74 certified
-- 1 refuted: the stated runway of 18.0 against the ledger's 15.8
-- 1 inconclusive: customers, because the ledger has no row for it
-
-### Stage 4: Restatement against memory
-Two sealed Q2 figures disagree with the ledger:
-
-- Q2 cash: sealed $5,762,000, ledger $5,712,000 (−$50,000)
-- Q2 runway: 20.8 vs 20.6 months
-
-Both become CONTRADICTS edges. The sealed packet is not edited (RESTATE_SILENT is forbidden).
-
-### Stage 5: Update against the VDR deal artifact
-The investor's diligence packet said ARR $1,560,000 for Q1. The ledger derives $1,488,000 (−$72,000). The room keeps the edge, so the investor sees the gap rather than a silent revision.
-
-### Stage 6: Acknowledge, do not average
-The owner acknowledges each kept contradiction. Both figures print. AVERAGE is a forbidden verb, and `averaged: false` is on every edge.
-
-### Stage 7: Type the gaps
-Customers is Needs evidence and blocks its slot. NRR is Absence `not_tracked`. These are complete answers, not zeros.
-
-### Stage 8: In-room Questions
-An investor asks about a node already on the canvas. The answer is given once and remembered with its quote and source hash. In this build 2 Questions are answered and 1 is open.
-
-### Stage 9: Asks and milestones
-Asks are typed (intro, hire, help), and milestones are dated inside the period. A public pointer for a milestone is a Draft.
-
-### Stage 10: Narrative (helper, last)
-The prose draft is a GENERATED prediction. `numerals.scan` keeps 7 sentences whose every numeral is a certified display and rejects 3.
-
-### Stage 11: Compile or STOP
-- 17 of 17 required slots resolved and every contradiction acknowledged: the packet is sealed.
-- Otherwise `STOP.json` names the blockers. The smoke scenarios show both outcomes: *unacked* stops with 4 blockers, and *gap* stops with 3 (cash, runway, roll-forward).
-
-### Stage 12: LP roll-up and the next period
-The roll-up carries the following from VDR memory, all certified:
-
-- invested capital $1,500,000
-- FD ownership 8.5%
-- the instrument
-
-It also carries this period's certified KPIs. The GP mark, the plan assessment and TTM revenue are typed Absences. The sealed packet becomes the next room's "last sealed update".
+| # | Stage | Before | Event | After | Incumbent lesson | TRACN fence |
+|---|---|---|---|---|---|---|
+| 0 | Open (or onboard) | a sealed VDR artifact, or last period's sealed packet | bind company, period, cadence, cut-off, audience; or `onboard --vdr` | Unbound → Filling; memory recalled by hash; holders as Draft prefill | Visible pre-fills from last period | prefill is Draft until certified; only two legal starts |
+| 1 | Pin exports | files on the founder's disk | each file gets a sha256 and an `observedOn` date | pinned feeds | Visible imports spreadsheets | a file dated after the cut-off is refused (c82) |
+| 2 | Re-derive KPIs (Mode 2) | pinned rows | 7 circuits: MRR $163,400, ARR $1,960,800, revenue $479,400, growth 15.2% QoQ, cash $4,802,900, burn $303,033 (T3M), runway 15.8 months, headcount 22 | derived rows naming their envelope | Visible's KPI library | integer math; a missing month is `missing`, never interpolated |
+| 3 | Certify (Mode 1) | 83 claims | each checked against pinned bytes | 81 certified; 1 refuted (stated runway 18.0 vs 15.8); 1 inconclusive (customers) | "confirm" is a click | a refuted figure is a CONTRADICTS pair, not a correction |
+| 4 | Cross-check | graph with `p.value` on 20 nodes | each compared with its lock claim's certified value | 20 of 20 match | dashboards cache values | a mismatch stops the room (`smoke drift`) |
+| 5 | Restatement against memory | sealed Q2 packet | Q2 cash $5,762,000 vs ledger $5,712,000 (−$50,000); Q2 runway 20.8 vs 20.6 | two CONTRADICTS edges | "correct" overwrites | RESTATE_SILENT is forbidden |
+| 6 | Against the VDR | sealed VDR artifact | VDR ARR $1,560,000 vs ledger $1,488,000 (−$72,000) | one CONTRADICTS edge | Dealum keeps the round separate | the investor sees the gap, not a silent revision |
+| 7 | Acknowledge | 4 open contradictions | the full owner acknowledges each | 4 kept, `averaged: false` | — | AVERAGE is forbidden; only `full_owner` (`smoke forged`) |
+| 8 | Type the gaps | unresolved slots | customers Needs evidence; NRR Absence `not_tracked` | complete answers, not zeros | blanks look like zeros | an Absence has a code |
+| 9 | Questions | an investor's question about a node in their view | answered once, quoted, remembered | 2 answered, 1 open (visible only to its asker) | Q&A in email threads | never public |
+| 10 | Asks and milestones | asks from last period | intro carried from Q2; hire open; help in progress | lifecycle checked (c57) | asks repeat without history | `carriedFrom` must be the last sealed period |
+| 11 | Narrative (helper, last) | Saved displays | 10 sentences drafted (replay) | 7 kept, 3 rejected by numerals.scan | AI-written highlights | the helper has no number field |
+| 12 | Compile or STOP | the 8-term gate | compile | sealed (17/17), or `STOP.json` (`unacked` 4 blockers, `gap` 3) | send anyway | nothing is sent from a stopped room |
+| 13 | Views and LP roll-up | the sealed packet | 7 views; the fund's roll-up row: invested $1,500,000, 8.5% FD, instrument, all certified; GP mark Absence | each reader gets theirs | one PDF for everyone | each view is a subset; other holders hidden |
+| 14 | Correction (`scenarios/restated`) | sealed v1 overstating cash by $45,000 | supersede: pin v1 sha256, reason; restatements cash −$45,000, runway −0.1; ack ×2 | sealed v2; v1 superseded, still readable | silent edit | both versions stay on the record |
+| 15 | Next period | sealed packet | recalled as "last sealed update" by hash | a new room | — | memory is read-only |
 
 ## 6. Windows and exits
 
-There are three windows on one Current Context:
+Windows on one Current Context: the **founder room** (the full graph), the **reader views** (investor per holder, LP per fund, observer), and the **profile shelf** (memory).
 
-- the **founder room**, which is the full graph
-- the **investor view**, which is the packet, the in-room Questions and the LP roll-up
-- the **profile shelf**, which is memory
-
-There are two exits:
-
-- **Commit.** A sealed pack with a certificate and `generatedSavedWrites` 0.
-- **STOP.** A record of the blockers. The room stays open and nothing is sent.
+| Exit | Command | Writes | Does not write |
+|---|---|---|---|
+| Seal | `compile` (gate true) + commit | packet JSON/CSV/PDF, views, LP roll-up, pack + certificate (`generatedSavedWrites` 0) | the public map; any earlier packet |
+| STOP | `compile` (gate false) | `STOP.json` with every blocker | any packet, view or pack; nothing is sent |
+| Supersede | `supersede` (full owner) | a new version room pinning the old bytes | the old packet (it stays sealed and readable) |
 
 Nothing exits to the public map.
 
 ## 7. Type A Questions vs Type B slots
 
-- **Type B slots** are the 28 face questions (17 required), backed by 40 probes. They close the packet schema from the room's own evidence.
+- **Type B slots** are the 28 face questions (17 required), backed by 41 probes. They close the packet schema from the room's own evidence.
 - **Type A Questions** are in-room investor Questions about a node already on the canvas. They are never public, and they are answered once and remembered. Asking again does not force data public.
 
 ## 8. Incumbent fields → packet schema
@@ -191,7 +169,7 @@ Nothing exits to the public map.
 ## 9. Technical path by system
 
 - **Browser (Vue, API-only).** It renders the face, the canvas and memory. It holds no key and no authority and computes no KPI.
-- **Gateway methods** (`../openapi.yaml`, `update.*`). Open, intake, derive, route, answer, conflicts and acknowledge, question, ask, helper, compile, lp_rollup, commit, verify and trace.
+- **Gateway methods** (`../openapi.yaml`, `update.*`, 26 operations with idempotency and expectedCcv). Onboard, open, intake, lock, derive, route, answer, conflicts and acknowledge, questions, asks, helper, compile, supersede, history, views, lp_rollup, commit, verify and trace.
 - **Hidden logic.** The `opgrok-concept-update-kpi` circuits, `numerals.scan`, the gate and compile, served from the binary or a package.
 - **Light server.** Private memory only (`memory.read`, `memory.write`).
 - **pcvc.** Lookup for FX, public milestones and benchmarks, plus prose drafts. Each has `saved_writes` 0 and a planned deterministic replacement (`../schemas/PROBES-AND-PCVC.md`).
@@ -226,11 +204,12 @@ This shape is illustrative. The normative schema is `../schemas/update-packet.sc
 ## 11. What to implement next
 
 1. Live Mode 1 feeds for bank, billing and accounting exports. Each one is a pin, not a new trust path.
-2. Replace the prose helper with a Mode 2 template (one sentence per Saved KPI and per CONTRADICTS edge).
+2. Replace the prose helper with a Mode 2 template (one sentence per Saved KPI and per CONTRADICTS edge), which also makes monthly prose cite the right period (SEARCH-MATRIX U05).
 3. Pin the FX reference and benchmark tables as datasets, so the three lookup pcvc points become deterministic.
-4. A monthly-cadence scenario. Today only quarterly is exercised.
+4. Serve the reader views per authenticated session (U01, U02) and notify readers when a version is superseded (U07).
 5. Map the final ILPA Portfolio Company Template (due January 2027) into `kpi.catalog.json` once it is published.
-6. A compile cross-check that the ERD `p.value` equals the certified value.
+
+Done since the first draft of this memo: the monthly cadence (`smoke monthly`), the compile cross-check (`smoke drift`), charts in the PDF, supersession with restatements (`smoke restated`), reader views and three holders, the ask lifecycle, onboarding from the VDR artifact, and owner-only permissions (`smoke forged`).
 
 ## 12. What TRACN should not copy
 
@@ -252,8 +231,14 @@ This shape is illustrative. The normative schema is `../schemas/update-packet.sc
 - [x] STOP names the blockers (smoke: `unacked`, `gap`)
 - [x] Same inputs give the same bytes (smoke: `deterministic: true`)
 - [x] The ten S0 circuits PASS on Update's own definition
+- [x] Monthly cadence exercised (`smoke monthly`)
+- [x] Every canvas value equals its certificate (`smoke drift` stops)
+- [x] A correction is a superseding version with printed restatements (`smoke restated`)
+- [x] Each reader sees only their own holding (`views::is_subset`, `views` tests)
+- [x] Only the full owner acknowledges, restates, supersedes or locks (`smoke forged`)
+- [x] The PDF charts end at the certified KPI (`chart:` check)
 - [ ] Live feeds (not built)
-- [ ] Monthly cadence exercised (not built)
+- [ ] Authenticated views (views are files here)
 - [ ] Final ILPA template mapping (template not final)
 
 ## 14. One-sentence product claim (internal)

@@ -69,7 +69,7 @@ Every figure here is **SYNTHETIC**: a fictional company (Ferrow Systems Inc.) an
 | Probes | [schemas/probes.catalog.json](schemas/probes.catalog.json), [probe-routing.json](schemas/probe-routing.json) | 41 hidden checks, one route each |
 | Guide | [schemas/guide.catalog.json](schemas/guide.catalog.json) | 28 cards: oneLine, why, answerShape, example, rules, pitfalls, whoMoves, doneWhen |
 | Graph grammar | [schemas/graph.schema.json](schemas/graph.schema.json), [entities.csv](schemas/entities.csv) | 14 kinds, properties, collapse keys, verbs, ends, bans |
-| Product schemas | update-intake, update-packet, update-stop, update-view, investor-question, ask, narrative-draft, lp-rollup, kpi-catalog | 9, JSON Schema 2020-12; 99 instances validate |
+| Product schemas | update-intake, update-packet, update-stop, update-view, investor-question, ask, narrative-draft, lp-rollup, kpi-catalog | 9, JSON Schema 2020-12; 101 instances validate (with the pack certificate), openapi checked |
 | Runtime | `crate/` (lib + bin `bin-concept-update`, Mode 1), `kpi/` (Mode 2 crate) | 9 library modules; 178 workspace tests |
 
 ## Run

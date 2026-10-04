@@ -1,6 +1,17 @@
+---
+doc_id: UPD-211
+title: "Probes and pcvc — Update"
+status: canonical
+authority: probes.catalog.json and probe-routing.json are the rows; the resolution table is generated from out/probe-resolution.json
+layer: runtime
+tags: [probes, routing, pcvc, resolution]
+summary: "The 41 typed probes, the routing ladder and its rules, where each probe resolved in this build, the five pcvc points and how each becomes deterministic."
+references: [UPD-210, UPD-102, UPD-020]
+---
+
 # Probes and pcvc — Update
 
-This document lists the 40 typed probes behind the face's 28 questions, says where each one resolves, and says where the helper (pcvc) is still needed. The generated sources are:
+This document lists the 41 typed probes behind the face's 28 questions, says where each one resolves, and says where the helper (pcvc) is still needed. The generated sources are:
 
 - `schemas/probes.catalog.json`, the probe records, which validate against `question.schema.json`
 - `schemas/probe-routing.json`, the order and the pcvc blocks
@@ -26,9 +37,9 @@ Rules (from `probe-routing.json`):
 - a resolved probe names the rung that resolved it in out/probe-resolution.json; a probe whose claims are refuted or inconclusive is Needs evidence, not resolved
 - a CONTRADICTS edge is resolved only by an owner acknowledgement (p.25.ack); the packet prints both figures and the delta
 
-## Where the 40 probes resolved (main scenario)
+## Where the 41 probes resolved (canonical scenario, generated from `out/probe-resolution.json`)
 
-- owner-note: 17
+- owner-note: 18
 - core-memory: 7
 - m2-compute: 7
 - m1-certificate: 3
@@ -38,12 +49,12 @@ Rules (from `probe-routing.json`):
 
 By state:
 
-- resolved: 34
+- resolved: 35
 - draft_external_or_absence: 3
 - draft_generated: 2
 - needs_evidence: 1
 
-`p.16.stated_runway` resolves at Mode 2 (the `stated_check` circuit) and is marked contradicted. The draft says 18.0 months and the derived figure is 15.8. Claim c26 is refuted, and the packet prints both figures. `p.19.customers` is Needs evidence because claim c04 is inconclusive: the draft says 67, and the pinned ledger has no customers row for 2026-09-30.
+`p.16.stated_runway` resolves at Mode 2 (the `stated_check` circuit) and is marked contradicted. The draft says 18.0 months and the derived figure is 15.8. Claim c26 is refuted, and the packet prints both figures. `p.19.customers` is Needs evidence because claim c04 is inconclusive: the draft says 67, and the pinned ledger has no customers row for 2026-09-30. `p.39.ask_lifecycle` resolves at the owner note and is checked by `history::ask_lifecycle` (claims c57).
 
 Route keys: core = core memory, m1 = Mode 1 certificate, m2 = Mode 2 compute, ext = external source (pcvc lookup), note = owner note, m3 = Mode 3 generation.
 
@@ -87,8 +98,9 @@ Route keys: core = core memory, m1 = Mode 1 certificate, m2 = Mode 2 compute, ex
 | `p.36.ownership_fd` | either | ownershipFd | core > note | core | resolved |  |
 | `p.37.fair_value` | owner | reportedValue | note | note | resolved |  |
 | `p.38.peer_benchmark` | public | benchmark | core > ext > note | ext | draft_external_or_absence | pcvc lookup |
-| `p.39.source_register` | owner | sha256 | m1 > note | note | resolved |  |
-| `p.40.ledger_lock` | owner | lockId | m1 > note | note | resolved |  |
+| `p.39.ask_lifecycle` | owner | status | note | note | resolved |  |
+| `p.40.source_register` | owner | sha256 | m1 > note | note | resolved |  |
+| `p.41.ledger_lock` | owner | lockId | m1 > note | note | resolved |  |
 
 ## pcvc points (5)
 
