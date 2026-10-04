@@ -5,9 +5,10 @@ status: canonical
 authority: self-review of this concept only; the APPENDIX baseline is read-only and is not edited
 layer: review
 tags: [review, rubric, baseline, gaps, steal]
-summary: "A scored critical review of every Update document against the strongest baseline documents, the ideas taken from VDR and the rooms, and the app-quality gaps. Part 1 is the review before any edit; Part 2 is the re-score after the fixes."
+summary: "A scored critical review of every Update document against the strongest baseline documents, the ideas taken from VDR and the rooms, and the app-quality gaps. Part 1 is the review before any edit; Part 2 is the re-score after the fixes; Part 3 covers the north-star, story and constructive-framing pass, with a readability re-score."
 references:
   - UPD-000 README.md
+  - UPD-102 PRD.md
   - UPD-020 SEARCH-MATRIX.md
   - UPD-203 ../REVIEW.md
   - UPD-205 IMPLEMENTATION.md
@@ -16,7 +17,7 @@ references:
 
 # Quality review: Update (app 7)
 
-Part 1 was written on 4 October 2026, between 08:11 and 08:24 PT, before any file changed. Part 2 is the re-score after the fixes, written at 09:20 PT the same day after the last full build. Every quote below is from a file read in full, with its line numbers. **B** means `/workspace/bot/APPENDIX-baseline/APPENDIX` (read-only).
+Part 1 was written on 4 October 2026, between 08:11 and 08:24 PT, before any file changed. Part 2 is the re-score after the fixes, written at 09:20 PT the same day after the last full build. Part 3, written at about 13:50 PT, covers the pass that added what success looks like, the Q3 story and the success measures. Every quote below is from a file read in full, with its line numbers. **B** means `/workspace/bot/APPENDIX-baseline/APPENDIX` (read-only).
 
 ## Part 1: before
 
@@ -325,3 +326,76 @@ Also adopted:
 | — | The owner briefing is not a pack member | It is a doc, not an output of compile; deferred. |
 | — | The ILPA 2026 template is not final | External. |
 | — | D-6 is informational only | It is a heuristic, not a blocker, by design. |
+
+## Part 3: north star, the aha story and constructive framing
+
+Written on 4 October 2026 at about 13:50 PT, after the docs pass committed at 13:39 PT (`ddf6826`, `74c8d02`, `8200e21`) and four full builds against that HEAD. The ask was to describe the app's behavior in terms of what ultimate success looks like for the people who use it, so the docs also read as a PRD for a company raising money. The pass is additive: no doc ID, invariant, slot row, table row, blocker prefix or test reference was removed or renamed.
+
+### What changed, per doc
+
+| Doc | Change |
+|---|---|
+| `README.md` (UPD-000) | New §What success looks like: founder, investor, LP and fund end states, each tied to the behavior that produces it and to what is shown today. New §The aha: Ferrow closes Q3, a worked story built only from the fixtures. Navigate-to gains rows for success and for the road ahead. |
+| `PRD.md` (UPD-102) | New §Product intention and §What success looks like (N1–N7, each with behavior, doc IDs and measures). New §Success measures (S1–S15), each marked Measured or Target. New §The road to success, which maps U01–U13 and the other open gaps to what closing each one makes possible. |
+| `BRIEFING.md` (UPD-101) | New §What success looks like for you. "About ten minutes" is now labelled as a goal that has not yet been timed with a real founder. The refusals are framed as protecting the founder's word. |
+| `MASTER.md` (UPD-100) | §1 gains "What success looks like". Every invariant 4.1–4.12 gains a *So that* clause; Held by and Still outside are unchanged. §7 says each missing piece is a step on the road, with pointers to PRD and SEARCH-MATRIX §8. |
+| `APP-MATRIX.md` (UPD-103) | Utility gains a success paragraph. A *So that* column on the frame, reader, stop-path (with the next step), function and checksum-event tables, and a *so that* clause on each golden-path step. |
+| `LOOP.md` (UPD-200) | A *So that* column on the room-tool table, and a gate-term table that gives each conjunct of the seal its outcome. |
+| `design/BEHAVIOR.md` (UPD-403) | §H error copy: every message now names the next step that clears it. The prefixes are unchanged. |
+| `SEARCH-MATRIX.md` (UPD-020) | §0 gains four queries (success, measures, the story, the road). §1 gains the tags north-star, success-measures, aha-story, so-that and road-to-success. §8 is framed as the road. §9 gains three quick answers. |
+| `MASTER-APPENDIX.md` (UPD-010) | Registry tags, two tie-graph lines, and glossary entries for north star, success measure, usefulness and the time-to-seal proxy. |
+| `DRIVE-INDEX.md`, `DRIVE-MASTER.md` (UPD-001, 002) | The reading order starts with the success section, the story and the PRD intention. |
+
+### Facts checked against the fixtures while writing
+
+- The refuted runway claim is **c26** (`update.c26.stated-runway`, the draft's 18.0 months). The brief named c75. **c75** is `update.c75.letter-numerals-bound`: it is certified on the canonical room and refuted only in the `drift` smoke. The docs use c26.
+- The sealed VDR packet carries no runway figure. The runway contradicts the founder's draft (`e.c.st.runway`, −2.2 months) and the sealed Q2 update (`e.c.q2.runway`, 20.8 vs 20.6). The contradiction with the VDR is ARR (`e.c.vdr.arr`, $1,560,000 vs $1,488,000). The story says exactly this.
+- Part 2 says "123 of 137 sentences backed". The 137 are ERD elements (55 nodes + 82 edges), not sentences. Part 2 is left as written; the PRD (S1) and the glossary say "elements".
+- The time-to-seal measure (S8) is a proxy: owner-only decisions and hand-typed KPI figures per sealed period. No session has been timed.
+
+### Checks run on this pass
+
+| Check | Result |
+|---|---|
+| `env -u XAI_API_KEY build.sh --baseline …/APPENDIX` (×4 against the docs HEAD) | exit 0 each time |
+| Mode 4 (`opgrok-m4` inside `build.sh`) | **READY, 16 of 16**; Q4 now checks 114 local links (108 before) |
+| Certificates | 83: 81 certified, 1 refuted (c26, intended), 1 inconclusive (c04, intended) |
+| Cross-check; packet | 20 of 20; sealed, 17/17 required, 4 contradictions kept, 7 gaps |
+| S0 suite (`opgrok-m2 suite`) | 10 of 10 PASS; usefulness 0.898 (123 of 137 elements), backed vs generated 0.953 |
+| Smoke | 8 of 8 PASS, each scenario byte-stable across two runs |
+| Schemas | 101 instances against 10 schemas, 0 errors; openapi 26 operations, 0 problems; ERD matches the grammar |
+| `cargo test --workspace --locked` | 178 passed, 0 failed |
+| `cargo clippy --workspace --all-targets --locked -- -D warnings`; `cargo fmt --all -- --check` | clean; clean |
+| `opgrok-mode-gate check`, plain and with `SUPERGROK_BASELINE_DIR`; `roadmap-md --check` | PASS, PASS (R14 checked); in sync |
+| `tests/test_opgrok.py` (offline, no key) | 61 passed |
+| `tests/test_harness_contract.py` | fails at line 450 (a manifest path on this box). This is the pre-existing environmental failure recorded in `docs/ARCHITECTURE_MODES.md`; it is unrelated to this concept, and the earlier passes did not count it either. |
+| Baseline | `diff -r APPENDIX.orig APPENDIX` empty; M4-RO PASS |
+| Fixed point (the 111 files of Part 2) | Build 1 after the doc commits differs from build 2 in all 83 certificates and the files that carry their hashes: build 1 ran before the tree was dirty, so its `git_commit` has no `-dirty` suffix. Build 2 differs from build 3 only in c76 and `CERTIFICATE.json` (U13). Build 3 equals build 4. The same cycle was repeated after this Part 3 commit, and its outputs were committed at the fixed point (PASS-LOG). |
+
+### Readability re-score
+
+| Doc | H before | H after | Why |
+|---|---|---|---|
+| `README.md` | 5 | 5 | It was already easy to read. A reader now meets the outcome (line 22) and a worked example (line 36) before the machinery. |
+| `PRD.md` | 4 | **5** | The intention and the end states come first, and every claim in the measures table is marked Measured or Target. |
+| `BRIEFING.md` | 5 | 5 | Success is now stated in the founder's terms, in five bullets. |
+| `MASTER.md` | 4 | **5** | Each invariant now opens with why it matters to a reader, and then gives the rule. |
+| `APP-MATRIX.md`, `LOOP.md` | 4 | 4 | The *So that* columns help, but they make two already wide tables wider. |
+| `design/BEHAVIOR.md` | 4 | 4 | Every error now points to its next step. The rest of the doc is unchanged. |
+
+**Readability, as a dimension: 4 → 4.** The north-star sections and the story do improve reader orientation. Before this pass, the first concrete outcome a reader met was the golden-path table, and the first worked example was APP-MATRIX §Process, as a story, near the end of the fourth doc in the reading order. Now both sit in the first 50 lines of the README. The PRD opens with the intention, and DRIVE-INDEX, SEARCH-MATRIX §0 and DRIVE-MASTER all send a newcomer there first. A reader can get the "aha" from two sections without opening the other 26 files. The score stays at 4 for the reason Part 2 gave: the set is still 28 markdown files, BINARY and the Visible-and-Dealum memo are still long, and this pass made two tables wider. Two things would earn a 5: a one-page "start here" that replaces the first three reading-order steps, and splitting the memo.
+
+**Product clarity stays at 5**, and it is now stated the way an investor reads a PRD: intention, end states, measures, then the road.
+
+### Remaining gaps
+
+These are unchanged and are now listed in PRD §The road to success as steps toward the end states:
+
+- no real auth or server (U01, U02, U06);
+- a replay-only Mode 3 (U04, U05);
+- no live feeds;
+- the VDR signer is not verified (U03);
+- no reader notification (U07);
+- TLA+ is not model-checked (U09);
+- the c76 fixed-point dependency (U13);
+- SQL, FX, PDF accessibility and real-app frames (U08, U11, U12, U10).
