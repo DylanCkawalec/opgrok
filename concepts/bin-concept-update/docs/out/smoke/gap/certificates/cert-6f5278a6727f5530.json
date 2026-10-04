@@ -1,0 +1,96 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-6f5278a6727f5530",
+  "claim": {
+    "claim_id": "update.c31.check-prior-cash",
+    "text": "Sealed Q2 2026 cash vs the June bank statement: match",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/gap/erd.graph.json",
+    "graph_sha256": "sha256:ec1693d90295147b315890f4da712f492733672e9743e6b5ead6e49bfd76b4dc",
+    "entity_ids": [],
+    "relation_ids": [
+      "e.r.q2.cash"
+    ]
+  },
+  "intake": {
+    "intake_id": "update-intake-gap-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:4c15810065377226d0efa4d221cd75b4aac3e1d81c07377985aac23eee7b2463"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "update-kpi-derived",
+    "uri": "datasets/update-kpi-derived.v1.csv",
+    "version": "1",
+    "sha256": "sha256:826596df2502c8f8076675eea989a305583ae77dab6342496465d9a87435b665"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+    "content_hash": "sha256:8e3ffbef695ded2eb0ca81f6451b6d1632b44f1de53ebb0524da5e1ce85f6862"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "1 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "update-kpi-derived 9403 bytes, pin sha256:826596df2502c8f8076675eea989a305583ae77dab6342496465d9a87435b665 verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "96 rows typed against update-kpi-derived.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "1 row(s) match {\"attribute\": \"check.prior.cash\", \"period\": \"2026-Q2\", \"subject\": \"ferrow-systems\"}",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "compare",
+        "detail": "field `value`: expected \"match\" observed \"match\" (tolerance 0)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "expected": "match",
+    "field": "value",
+    "observed": "match",
+    "row": {
+      "as_of": "2026-06-30",
+      "attribute": "check.prior.cash",
+      "note": null,
+      "period": "2026-Q2",
+      "source": "update.kpi.reconcile@15378c1a4de8",
+      "subject": "ferrow-systems",
+      "unit": "status",
+      "value": "match"
+    }
+  },
+  "verdict": "certified",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": "2026-10-02"
+  },
+  "certificate_sha256": "sha256:1d31f34851afc4f94b4e1e9ddbd2da4121cecab01a56529e4a9c6e23d122e826"
+}

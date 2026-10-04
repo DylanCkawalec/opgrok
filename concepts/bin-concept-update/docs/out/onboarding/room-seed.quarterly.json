@@ -1,0 +1,125 @@
+{
+  "from": {
+    "asOf": "2026-03-31",
+    "contentHash": "sha256:739959bd0396beead800da797e59f995248d954c41b6cdbca52884d31d81bdd6",
+    "gate": "passed",
+    "roomId": "vdr.ferrow-seed-2026"
+  },
+  "holders": [
+    {
+      "holderId": "larkspur-seed-fund-i",
+      "instrument": "Series Seed Preferred",
+      "investedCapital": 1500000,
+      "kind": "fund",
+      "name": "Larkspur Seed Fund I (SYNTHETIC)",
+      "ownershipFd": 8.5,
+      "views": [
+        "investor",
+        "lp"
+      ]
+    },
+    {
+      "holderId": "cobalt-ridge-ventures-ii",
+      "instrument": "Series Seed Preferred",
+      "investedCapital": 3000000,
+      "kind": "fund",
+      "name": "Cobalt Ridge Ventures II (SYNTHETIC)",
+      "ownershipFd": 17.0,
+      "views": [
+        "investor",
+        "lp"
+      ]
+    },
+    {
+      "holderId": "harbor-angels-2026",
+      "instrument": "Series Seed Preferred",
+      "investedCapital": 400000,
+      "kind": "angel",
+      "name": "Harbor Angels 2026 syndicate (SYNTHETIC)",
+      "ownershipFd": 2.3,
+      "views": [
+        "investor"
+      ]
+    }
+  ],
+  "kind": "tracn.update-room-seed",
+  "memory": {
+    "lastSealedUpdate": null,
+    "vdrPacket": "sha256:739959bd0396beead800da797e59f995248d954c41b6cdbca52884d31d81bdd6"
+  },
+  "needsFromOwner": [
+    "ledger export (bank, billing, GL, HRIS, CRM) through the period end",
+    "cut-off date",
+    "draft figures (optional)"
+  ],
+  "prefill": [
+    {
+      "slot": "slot.01_company.issuer",
+      "trustState": "Draft",
+      "value": "ferrow-systems",
+      "why": "issuer from the sealed VDR artifact; the owner confirms it"
+    },
+    {
+      "slot": "slot.02_period.period",
+      "trustState": "Draft",
+      "value": "2026-Q2",
+      "why": "first period after the VDR as-of date at this cadence"
+    },
+    {
+      "slot": "slot.03_cadence.cadence",
+      "trustState": "Draft",
+      "value": "quarterly",
+      "why": "chosen at onboarding; Visible recommends monthly at seed"
+    },
+    {
+      "slot": "slot.17_prior.reconcile",
+      "trustState": "Draft",
+      "value": null,
+      "why": "first update: absenceCode first_update until a packet is sealed"
+    }
+  ],
+  "reconcileTargets": [
+    {
+      "asOf": "2026-03-31",
+      "definition": "contracted ARR incl. signed-not-live",
+      "kpiRole": "arr",
+      "trustState": "Saved (memory, as sealed)",
+      "unit": "USD",
+      "updateSlot": "slot.18_vdr.reconcile",
+      "value": 1560000,
+      "vdrSlot": "slot.05_traction.arr"
+    },
+    {
+      "asOf": "2026-03-31",
+      "definition": null,
+      "kpiRole": "cash",
+      "trustState": "Saved (memory, as sealed)",
+      "unit": "USD",
+      "updateSlot": "slot.18_vdr.reconcile",
+      "value": 6541700,
+      "vdrSlot": "slot.07_cash.cash"
+    },
+    {
+      "asOf": "2026-03-31",
+      "definition": null,
+      "kpiRole": "headcount",
+      "trustState": "Saved (memory, as sealed)",
+      "unit": "count",
+      "updateSlot": "slot.18_vdr.reconcile",
+      "value": 14,
+      "vdrSlot": "slot.08_team.headcount"
+    }
+  ],
+  "room": {
+    "audience": "investors_of_record",
+    "cadence": "quarterly",
+    "currency": "USD",
+    "cutoff": null,
+    "issuerId": "ferrow-systems",
+    "period": "2026-Q2",
+    "roomId": "update.ferrow-systems.2026-Q2"
+  },
+  "rule": "A sealed VDR artifact seeds a new Update room with fresh ids. Nothing is Saved from memory: seeded values are Draft until the owner's exports certify them; VDR figures are reconciliation targets, never copied into the update as current figures.",
+  "specVersion": 1,
+  "synthetic": "SYNTHETIC - fictional company Ferrow Systems Inc.; every figure is invented for bin-concept-update smoke paths."
+}

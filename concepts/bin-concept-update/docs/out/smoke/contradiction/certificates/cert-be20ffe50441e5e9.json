@@ -1,0 +1,102 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-be20ffe50441e5e9",
+  "claim": {
+    "claim_id": "update.c51.issuer",
+    "text": "The issuer is ferrow-systems",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/erd.graph.json",
+    "graph_sha256": "sha256:1d66330c3b4d4150f5039b376e164448fc4521312d3779a70320c06c0abf8e88",
+    "entity_ids": [
+      "n.company",
+      "n.period.q1",
+      "n.period.q2"
+    ],
+    "relation_ids": [
+      "e.rep.q1",
+      "e.rep.q2",
+      "e.rep.q3"
+    ]
+  },
+  "intake": {
+    "intake_id": "update-intake-contradiction-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:6884b1054b804d6a37afab25f89ffbd45065996dd06743d4d77cd6b3073fcd77"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "ferrow-room-notes",
+    "uri": "datasets/ferrow-room-notes.v1.csv",
+    "version": "1",
+    "sha256": "sha256:14e4d63722815af0e8e54730cec3b631cd2d3296bc5bcbcf2a093a64297d9d43"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+    "content_hash": "sha256:8e3ffbef695ded2eb0ca81f6451b6d1632b44f1de53ebb0524da5e1ce85f6862"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "6 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "ferrow-room-notes 4261 bytes, pin sha256:14e4d63722815af0e8e54730cec3b631cd2d3296bc5bcbcf2a093a64297d9d43 verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "48 rows typed against ferrow-room-notes.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "1 row(s) match {\"attribute\": \"issuer_id\", \"subject\": \"room\"}",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "compare",
+        "detail": "field `value`: expected \"ferrow-systems\" observed \"ferrow-systems\" (tolerance 0)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "expected": "ferrow-systems",
+    "field": "value",
+    "observed": "ferrow-systems",
+    "row": {
+      "as_of": "2026-10-02",
+      "attribute": "issuer_id",
+      "note": null,
+      "period": null,
+      "source": "owner-note",
+      "subject": "room",
+      "unit": "text",
+      "value": "ferrow-systems"
+    }
+  },
+  "verdict": "certified",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": "2026-10-02"
+  },
+  "certificate_sha256": "sha256:fd128cf78b279e369efc940a776a7803a4c471142805f16e0997ea4719ed2ce0"
+}

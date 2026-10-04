@@ -1,0 +1,32 @@
+section,id,label,period,unit,value,display,trust_state,certificates,note
+kpi,n.kpi.m09.mrr,MRR at period end,2026-09,USD,163400,"$163,400",Saved,cert-f13a804f4b981fcb cert-c3e5c714a7f0fc03,
+kpi,n.kpi.m09.arr,ARR (12 x MRR),2026-09,USD,1960800,"$1,960,800",Saved,cert-2142944500f73369,
+kpi,n.kpi.m09.revenue,Revenue (month),2026-09,USD,167300,"$167,300",Saved,cert-098388e80f6a4bbb,
+kpi,n.kpi.m09.growth,MRR growth MoM,2026-09,pct,5.4,5.4%,Saved,cert-e4da8863d0736f52,
+kpi,n.kpi.m09.cash,Bank cash at period end,2026-09,USD,4802900,"$4,802,900",Saved,cert-e42de398b14d88ff,
+kpi,n.kpi.m09.burn,Net burn (T3M mean),2026-09,USD,303033.33,"$303,033",Saved,cert-6d1429c2d303f7a5 cert-29084cf62339a936,
+kpi,n.kpi.m09.runway,Runway (months),2026-09,months,15.8,15.8 months,Saved,cert-c0f8d9e978797cf5,
+kpi,n.kpi.m09.headcount,Headcount,2026-09,count,22,22,Saved,cert-b61ad4bec5ac599a,
+kpi,n.kpi.m09.customers,Customers,2026-09,count,67,67,Saved,cert-de65a3fff61e7854,
+kpi,n.kpi.m09.nrr,Net revenue retention,2026-09,,,,Absence,cert-4a57940c26f7259f,not_tracked
+comparative,n.kpi.m08.mrr,MRR at 2026-08-31,2026-08,USD,155100,"$155,100",Saved,cert-c2baa213cad0cac4,
+comparative,n.kpi.m08.cash,Bank cash at 2026-08-31,2026-08,USD,5088600,"$5,088,600",Saved,cert-1e0f74bad8f7c3c7,
+comparative,n.kpi.m08.runway,Runway at 2026-08 (restated),2026-08,months,16.7,16.7 months,Saved,cert-566568b6a38d7150,
+comparative,n.kpi.m03.arr,ARR at 2026-03-31 (live MRR x 12),2026-03,USD,1488000,"$1,488,000",Saved,cert-3148ef4b74276922,
+comparative,n.kpi.m03.cash,Bank cash at 2026-03-31,2026-03,USD,6541700,"$6,541,700",Saved,cert-089bb08baacef3f7,
+comparative,n.kpi.m03.headcount,Headcount at 2026-03-31,2026-03,count,14,14,Saved,cert-abf1bc292591bd71,
+comparative,n.pv.m08.mrr,Sealed 2026-08 MRR,2026-08,USD,155100,"$155,100",Saved,cert-2844f594e69d5e19,
+comparative,n.pv.m08.cash,Sealed 2026-08 cash,2026-08,USD,5088600,"$5,088,600",Saved,cert-4b9c4d2105b32b76 cert-48f89a0399c58d23 cert-a7e2f138cdf4536f cert-ceffd7fee66598f8,
+comparative,n.pv.m08.runway,Sealed 2026-08 runway,2026-08,months,16.7,16.7 months,Saved,cert-2fdf46240cb3d35e,
+comparative,n.pv.vdr.arr,VDR ARR,2026-03,USD,1488000,"$1,488,000",Saved,cert-27e584c1b07107ee,
+comparative,n.pv.vdr.cash,VDR cash,2026-03,USD,6541700,"$6,541,700",Saved,cert-6607fcc40d382835 cert-48f89a0399c58d23,
+comparative,n.pv.vdr.headcount,VDR headcount,2026-03,count,14,14,Saved,cert-a576ab74d1c428fb,
+gap,n.kpi.m09.nrr,Net revenue retention,,,,,Absence,,not_tracked
+gap,e.mi.m09.nrr,,,,,,Absence,,
+ask,ask.help,A reference for a SOC 2 Type II auditor,,,help,,Saved,,in_progress
+ask,ask.hire,VP Sales with mid-market logistics experience,,,hire,,Saved,,open
+ask,ask.intro,Intros to heads of operations at regional grocery cold-chain fleets,,,intro,,Saved,,carried
+question,q.burn,What drove the August burn step-up?,,,answered,,Saved,,Two senior hires started in August and the annual insurance premium was prepaid [n.kpi.m09.burn].
+question,q.pipeline,When does the fleet pilot convert to a paid annual contract?,,,open,,Draft,,
+question,q.restate,Is the August cash balance final?,,,answered,,Saved,,Yes. The August bank statement is the figure of record [n.kpi.m08.cash] and it matches the sealed August update [n.pv.m08.cash].
+packet,contentHash,sealed,2026-09,,sha256:90d38ccab506c649ec0b2a9bec895150e299ee0d2fda1db528a854bcbf54555e,,,,same Current Context + same schema hash -> same bytes

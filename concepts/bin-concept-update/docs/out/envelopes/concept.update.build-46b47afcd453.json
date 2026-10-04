@@ -1,0 +1,139 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "concept.update.build",
+  "circuit_version": "0.1.0",
+  "mode": "mode1",
+  "input_schema": {
+    "id": "concept.build.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "concept",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "intake_digest",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "erd_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "concept.build.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "pack_certificate_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "members",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "certificates",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "predictions",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "usefulness",
+        "type": "number",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "packet_content_hash",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "packet_status",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "concept": "bin-concept-update",
+    "erd_sha256": "sha256:1d66330c3b4d4150f5039b376e164448fc4521312d3779a70320c06c0abf8e88",
+    "intake_digest": "sha256:6884b1054b804d6a37afab25f89ffbd45065996dd06743d4d77cd6b3073fcd77"
+  },
+  "output": {
+    "certificates": 83,
+    "members": {
+      "graph-rag.json": "sha256:a9dabd05619fe0c7427832badbe6f13fafaf553eaec16991a253c97f3f719c69",
+      "graph.json": "sha256:b0fe92381aee5cc8a0955205986e96f133020441d18fc235c5cea3eda7da83b3",
+      "letter.pdf": "sha256:b963a44d7df79269256a4886cce49030b2c86116fbb31b9b60271756ce84243c",
+      "sources/source.json": "sha256:7d558be836d425e9993289f95a35cfe16c90c720bf498fcc409a77a75aaa3399"
+    },
+    "pack_certificate_sha256": "sha256:a8c9581dac929c42a7cdc6e4ed43b4f7bedb03819121cc74e8086c74fcb4e5fb",
+    "packet_content_hash": "sha256:4958498e4b0b9bb4a30804407e496bc1745d5dd9c170da3b584fab4585225cc8",
+    "packet_status": "sealed",
+    "predictions": 1,
+    "usefulness": 0.8978102189781022
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-PK1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "pack certificate verifies, tamper/ fails closed, root copies equal out/"
+    },
+    {
+      "constraint_id": "C-PK2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no generated-only element is marked as fact"
+    },
+    {
+      "constraint_id": "C-UP1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "the helper wrote no Saved value and no number"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "bin-concept-update: 83 certificates, 1 predictions, usefulness 0.8978102189781022, packet sealed",
+    "next_actions": [
+      "Run `bin-concept-update smoke`, then `opgrok-m4 verify concepts/bin-concept-update --baseline <APPENDIX>`."
+    ],
+    "read_first": [
+      "concepts/bin-concept-update/docs/schemas/BINARY.md"
+    ]
+  },
+  "telemetry": {
+    "run_id": "concept-update-a8c9581dac92",
+    "latency_class": "external-feed-io",
+    "wall_time_us": 0,
+    "transitions": [],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:46b47afcd45386c3bcc1a7c7989bf1e656210bbe54391fa5ebdcb3ece4239080"
+}

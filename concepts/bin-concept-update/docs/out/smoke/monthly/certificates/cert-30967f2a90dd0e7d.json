@@ -1,0 +1,89 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-30967f2a90dd0e7d",
+  "claim": {
+    "claim_id": "update.c76.answers-quote-notes",
+    "text": "Each remembered investor answer is a verbatim quote of the pinned room-notes bytes",
+    "kind": "rule_holds"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/monthly/erd.graph.json",
+    "graph_sha256": "sha256:05b9722c7bcbe885046e87ee90d4806c8cb0496944133721695f920664d33de3",
+    "entity_ids": [
+      "n.q.burn",
+      "n.q.restate"
+    ],
+    "relation_ids": []
+  },
+  "intake": {
+    "intake_id": "update-intake-monthly-2026-09",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:7862ae0d01053623e19095021240c7b6ecbcc70be01c514d696c5b8305dca4bf"
+  },
+  "source": {
+    "kind": "system",
+    "id": "app-definition:update",
+    "uri": "../../../docs",
+    "version": "canonical",
+    "sha256": "sha256:0b716c6580d4ff3cd87083f9cc3083249d60d54ec8fceb6d1da54d05230e82da"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+    "content_hash": "sha256:8e3ffbef695ded2eb0ca81f6451b6d1632b44f1de53ebb0524da5e1ce85f6862"
+  },
+  "method": {
+    "id": "rule_holds.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "2 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "mode2.call",
+        "detail": "m2.quote.in_bytes 0.1.0 -> Pass sha256:4d03a59059a42eb514d624cf9c71cab07028f6574ef23a833c17979e9d6a9b5b",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "verdict.compare",
+        "detail": "m2.quote.in_bytes gave PASS, expected PASS",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "constraint.compare",
+        "detail": "expected holding {\"C-QB1\", \"C-QB2\"}; failing {}",
+        "ok": true
+      }
+    ],
+    "mode2_calls": [
+      {
+        "circuit_id": "m2.quote.in_bytes",
+        "circuit_version": "0.1.0",
+        "envelope_hash": "sha256:4d03a59059a42eb514d624cf9c71cab07028f6574ef23a833c17979e9d6a9b5b"
+      }
+    ]
+  },
+  "result": {
+    "circuit": "m2.quote.in_bytes",
+    "expect": "PASS",
+    "failing": [],
+    "findings": 22,
+    "verdict": "PASS"
+  },
+  "verdict": "certified",
+  "provenance": "core",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": ""
+  },
+  "certificate_sha256": "sha256:c611502fba985001568f1618837a097e8e5ac805a7a4a206f9b16e226e93fe15"
+}

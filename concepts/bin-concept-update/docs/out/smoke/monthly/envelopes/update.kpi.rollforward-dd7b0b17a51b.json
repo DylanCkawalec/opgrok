@@ -1,0 +1,542 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "update.kpi.rollforward",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "update.kpi.rollforward.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "subject",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "current",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rows",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "update.kpi.rollforward.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "rows",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "current": "2026-09",
+    "rows": [
+      [
+        "cash.collections",
+        "2026-01",
+        "USD",
+        "121000"
+      ],
+      [
+        "cash.collections",
+        "2026-02",
+        "USD",
+        "109500"
+      ],
+      [
+        "cash.collections",
+        "2026-03",
+        "USD",
+        "131200"
+      ],
+      [
+        "cash.collections",
+        "2026-04",
+        "USD",
+        "126400"
+      ],
+      [
+        "cash.collections",
+        "2026-05",
+        "USD",
+        "140800"
+      ],
+      [
+        "cash.collections",
+        "2026-06",
+        "USD",
+        "138100"
+      ],
+      [
+        "cash.collections",
+        "2026-07",
+        "USD",
+        "151900"
+      ],
+      [
+        "cash.collections",
+        "2026-08",
+        "USD",
+        "149700"
+      ],
+      [
+        "cash.collections",
+        "2026-09",
+        "USD",
+        "166300"
+      ],
+      [
+        "cash.disbursements",
+        "2026-01",
+        "USD",
+        "310000"
+      ],
+      [
+        "cash.disbursements",
+        "2026-02",
+        "USD",
+        "318000"
+      ],
+      [
+        "cash.disbursements",
+        "2026-03",
+        "USD",
+        "342000"
+      ],
+      [
+        "cash.disbursements",
+        "2026-04",
+        "USD",
+        "395000"
+      ],
+      [
+        "cash.disbursements",
+        "2026-05",
+        "USD",
+        "412000"
+      ],
+      [
+        "cash.disbursements",
+        "2026-06",
+        "USD",
+        "428000"
+      ],
+      [
+        "cash.disbursements",
+        "2026-07",
+        "USD",
+        "436000"
+      ],
+      [
+        "cash.disbursements",
+        "2026-08",
+        "USD",
+        "489000"
+      ],
+      [
+        "cash.disbursements",
+        "2026-09",
+        "USD",
+        "452000"
+      ],
+      [
+        "cash.end",
+        "2025-12",
+        "USD",
+        "1150000"
+      ],
+      [
+        "cash.end",
+        "2026-01",
+        "USD",
+        "961000"
+      ],
+      [
+        "cash.end",
+        "2026-02",
+        "USD",
+        "752500"
+      ],
+      [
+        "cash.end",
+        "2026-03",
+        "USD",
+        "6541700"
+      ],
+      [
+        "cash.end",
+        "2026-04",
+        "USD",
+        "6273100"
+      ],
+      [
+        "cash.end",
+        "2026-05",
+        "USD",
+        "6001900"
+      ],
+      [
+        "cash.end",
+        "2026-06",
+        "USD",
+        "5712000"
+      ],
+      [
+        "cash.end",
+        "2026-07",
+        "USD",
+        "5427900"
+      ],
+      [
+        "cash.end",
+        "2026-08",
+        "USD",
+        "5088600"
+      ],
+      [
+        "cash.end",
+        "2026-09",
+        "USD",
+        "4802900"
+      ],
+      [
+        "cash.financing",
+        "2026-01",
+        "USD",
+        "0"
+      ],
+      [
+        "cash.financing",
+        "2026-02",
+        "USD",
+        "0"
+      ],
+      [
+        "cash.financing",
+        "2026-03",
+        "USD",
+        "6000000"
+      ],
+      [
+        "cash.financing",
+        "2026-04",
+        "USD",
+        "0"
+      ],
+      [
+        "cash.financing",
+        "2026-05",
+        "USD",
+        "0"
+      ],
+      [
+        "cash.financing",
+        "2026-06",
+        "USD",
+        "0"
+      ],
+      [
+        "cash.financing",
+        "2026-07",
+        "USD",
+        "0"
+      ],
+      [
+        "cash.financing",
+        "2026-08",
+        "USD",
+        "0"
+      ],
+      [
+        "cash.financing",
+        "2026-09",
+        "USD",
+        "0"
+      ]
+    ],
+    "subject": "ferrow-systems"
+  },
+  "output": {
+    "findings": [
+      {
+        "missing": "opening or closing bank balance, or a month of flows",
+        "period": "2025-12"
+      }
+    ],
+    "rows": [
+      [
+        "cash.end",
+        "2025-12",
+        "USD",
+        "1150000"
+      ],
+      [
+        "rollforward.status",
+        "2025-12",
+        "status",
+        "unverifiable"
+      ],
+      [
+        "cash.end",
+        "2026-01",
+        "USD",
+        "961000"
+      ],
+      [
+        "cash.implied",
+        "2026-01",
+        "USD",
+        "961000"
+      ],
+      [
+        "rollforward.residual",
+        "2026-01",
+        "USD",
+        "0"
+      ],
+      [
+        "rollforward.status",
+        "2026-01",
+        "status",
+        "ties"
+      ],
+      [
+        "cash.end",
+        "2026-02",
+        "USD",
+        "752500"
+      ],
+      [
+        "cash.implied",
+        "2026-02",
+        "USD",
+        "752500"
+      ],
+      [
+        "rollforward.residual",
+        "2026-02",
+        "USD",
+        "0"
+      ],
+      [
+        "rollforward.status",
+        "2026-02",
+        "status",
+        "ties"
+      ],
+      [
+        "cash.end",
+        "2026-03",
+        "USD",
+        "6541700"
+      ],
+      [
+        "cash.implied",
+        "2026-03",
+        "USD",
+        "6541700"
+      ],
+      [
+        "rollforward.residual",
+        "2026-03",
+        "USD",
+        "0"
+      ],
+      [
+        "rollforward.status",
+        "2026-03",
+        "status",
+        "ties"
+      ],
+      [
+        "cash.end",
+        "2026-04",
+        "USD",
+        "6273100"
+      ],
+      [
+        "cash.implied",
+        "2026-04",
+        "USD",
+        "6273100"
+      ],
+      [
+        "rollforward.residual",
+        "2026-04",
+        "USD",
+        "0"
+      ],
+      [
+        "rollforward.status",
+        "2026-04",
+        "status",
+        "ties"
+      ],
+      [
+        "cash.end",
+        "2026-05",
+        "USD",
+        "6001900"
+      ],
+      [
+        "cash.implied",
+        "2026-05",
+        "USD",
+        "6001900"
+      ],
+      [
+        "rollforward.residual",
+        "2026-05",
+        "USD",
+        "0"
+      ],
+      [
+        "rollforward.status",
+        "2026-05",
+        "status",
+        "ties"
+      ],
+      [
+        "cash.end",
+        "2026-06",
+        "USD",
+        "5712000"
+      ],
+      [
+        "cash.implied",
+        "2026-06",
+        "USD",
+        "5712000"
+      ],
+      [
+        "rollforward.residual",
+        "2026-06",
+        "USD",
+        "0"
+      ],
+      [
+        "rollforward.status",
+        "2026-06",
+        "status",
+        "ties"
+      ],
+      [
+        "cash.end",
+        "2026-07",
+        "USD",
+        "5427900"
+      ],
+      [
+        "cash.implied",
+        "2026-07",
+        "USD",
+        "5427900"
+      ],
+      [
+        "rollforward.residual",
+        "2026-07",
+        "USD",
+        "0"
+      ],
+      [
+        "rollforward.status",
+        "2026-07",
+        "status",
+        "ties"
+      ],
+      [
+        "cash.end",
+        "2026-08",
+        "USD",
+        "5088600"
+      ],
+      [
+        "cash.implied",
+        "2026-08",
+        "USD",
+        "5088600"
+      ],
+      [
+        "rollforward.residual",
+        "2026-08",
+        "USD",
+        "0"
+      ],
+      [
+        "rollforward.status",
+        "2026-08",
+        "status",
+        "ties"
+      ],
+      [
+        "cash.end",
+        "2026-09",
+        "USD",
+        "4802900"
+      ],
+      [
+        "cash.implied",
+        "2026-09",
+        "USD",
+        "4802900"
+      ],
+      [
+        "rollforward.residual",
+        "2026-09",
+        "USD",
+        "0"
+      ],
+      [
+        "rollforward.status",
+        "2026-09",
+        "status",
+        "ties"
+      ]
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-UK2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "monthly residuals telescope to the quarter residual"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "Bank close = open + collections - disbursements + financing. A non-zero residual or a missing bank balance is surfaced, never plugged.",
+    "next_actions": [],
+    "read_first": [
+      "concepts/bin-concept-update/docs/schemas/BINARY.md"
+    ]
+  },
+  "telemetry": {
+    "run_id": "update.kpi.rollforward-ferrow-systems-2026-09",
+    "latency_class": "local-compute",
+    "wall_time_us": 0,
+    "transitions": [],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:dd7b0b17a51b062436d310e84f454ccc4d2f771b488444e1c7286761884f1cc7"
+}

@@ -1,0 +1,82 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-a9754c4ca8bb7298",
+  "claim": {
+    "claim_id": "update.c73.lineup-projects",
+    "text": "The Update lineup projects: no Draft id prints, the spine is edges with Saved endpoints, printed nodes are shared",
+    "kind": "rule_holds"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/monthly/erd.graph.json",
+    "graph_sha256": "sha256:05b9722c7bcbe885046e87ee90d4806c8cb0496944133721695f920664d33de3",
+    "entity_ids": [
+      "n.period.m09"
+    ],
+    "relation_ids": []
+  },
+  "intake": {
+    "intake_id": "update-intake-monthly-2026-09",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:7862ae0d01053623e19095021240c7b6ecbcc70be01c514d696c5b8305dca4bf"
+  },
+  "source": {
+    "kind": "system",
+    "id": "app-definition:update",
+    "uri": "../../../docs",
+    "version": "canonical",
+    "sha256": "sha256:0b716c6580d4ff3cd87083f9cc3083249d60d54ec8fceb6d1da54d05230e82da"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+    "content_hash": "sha256:8e3ffbef695ded2eb0ca81f6451b6d1632b44f1de53ebb0524da5e1ce85f6862"
+  },
+  "method": {
+    "id": "rule_holds.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "1 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "mode2.call",
+        "detail": "m2.lineup.project 0.1.0 -> Pass sha256:630948f8dd36dcc49f12b2ba5ea588775baeea6199d19cf739b1e56ec880fce1",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "verdict.compare",
+        "detail": "m2.lineup.project gave PASS, expected PASS",
+        "ok": true
+      }
+    ],
+    "mode2_calls": [
+      {
+        "circuit_id": "m2.lineup.project",
+        "circuit_version": "0.1.0",
+        "envelope_hash": "sha256:630948f8dd36dcc49f12b2ba5ea588775baeea6199d19cf739b1e56ec880fce1"
+      }
+    ]
+  },
+  "result": {
+    "circuit": "m2.lineup.project",
+    "expect": "PASS",
+    "failing": [],
+    "findings": 40,
+    "verdict": "PASS"
+  },
+  "verdict": "certified",
+  "provenance": "core",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": ""
+  },
+  "certificate_sha256": "sha256:1c5f500f1e0e4f203efa37e6827334b8becf1f18cfefc180f7114470f884d54a"
+}
