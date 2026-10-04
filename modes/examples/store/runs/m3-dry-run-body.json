@@ -1,0 +1,78 @@
+{
+  "max_tokens": 4096,
+  "messages": [
+    {
+      "content": "You are the supergrok-tracn Mode 3 predictor. You produce a PREDICTED response for the given ERD ids only. Your output is labeled `generated` and is never treated as fact. Use only the ERD slice and context frames provided. Reply with JSON matching the schema; no prose outside JSON.",
+      "role": "system"
+    },
+    {
+      "content": "{\"context_frames\":[{\"id\":\"desk.ERD.price-rule\",\"text\":\"The price row prints Absence unless a model file locks it. LookupFiling has no price field.\"},{\"id\":\"desk.ERD.gap\",\"text\":\"not_seen is a gap node; items[] is the list of what the analyst did not see.\"}],\"erd_slice\":{\"app\":\"tracn.desk\",\"edges\":[],\"nodes\":[{\"id\":\"n.model\",\"kind\":\"model\",\"p\":{\"locksPrice\":\"model locksPrice desk-model\",\"sha256\":\"3a9a33dfacb6bd7702015dcd0ead12a7ece8ebf5a36f1bb0a810ee11fc6b0f20\",\"version\":\"model version desk-model\"},\"trust\":\"Saved\"},{\"id\":\"n.gap\",\"kind\":\"gap\",\"p\":{\"absenceCode\":\"not_seen\",\"items\":[\"gap items 1\"]},\"trust\":\"Absence\"}],\"targets\":[\"n.gap\",\"n.model\"]},\"question\":\"For the desk fixture room: which items are most likely on the owner's not_seen list, and is the model file likely to lock a price target?\"}",
+      "role": "user"
+    }
+  ],
+  "model": "grok-4.6",
+  "response_format": {
+    "json_schema": {
+      "name": "supergrok_prediction",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "predicted": {
+            "additionalProperties": false,
+            "properties": {
+              "likely_not_seen": {
+                "description": "predicted not_seen items (GENERATED)",
+                "type": "array"
+              },
+              "model_locks_price": {
+                "description": "predicted: will n.model lock a price target (GENERATED)",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "likely_not_seen",
+              "model_locks_price"
+            ],
+            "type": "object"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "target_ids": {
+            "items": {
+              "enum": [
+                "n.gap",
+                "n.model"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "testable_by": {
+            "enum": [
+              "dataset_equals",
+              "graph_structure",
+              "sim_prediction"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "target_ids",
+          "predicted",
+          "rationale",
+          "confidence"
+        ],
+        "type": "object"
+      },
+      "strict": true
+    },
+    "type": "json_schema"
+  },
+  "temperature": 0
+}

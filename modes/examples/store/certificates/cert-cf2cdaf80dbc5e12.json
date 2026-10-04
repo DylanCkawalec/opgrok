@@ -1,0 +1,97 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-cf2cdaf80dbc5e12",
+  "claim": {
+    "claim_id": "desk.c1.measure-locked",
+    "text": "desk-company's desk-measure for the year ended 2026-09-30 is 1,250,000 USD",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "tracn.desk",
+    "graph_source": "modes/examples/desk/graph.json",
+    "graph_sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
+    "entity_ids": [
+      "n.measure"
+    ],
+    "relation_ids": [
+      "e.gates"
+    ]
+  },
+  "intake": {
+    "intake_id": "desk-intake-001",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:eb731fba473fbb949d5dc6e094d33b308fc91fda6249e7e04d35d3fb84f778ba"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "desk-fixture-facts",
+    "uri": "datasets/desk-fixture-facts.v1.csv",
+    "version": "1",
+    "sha256": "sha256:7814d537caff7d8989e0448184acf1f466b96583035589bfec343c7c994e1274"
+  },
+  "binary": {
+    "name": "opgrok-m1",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "40e5b107af55ba37d82640c9d4a620538114b9e9",
+    "content_hash": "sha256:56e775985b3cd29a6ad4a44ca3fb9c0dbf780788da22ca5f7ed12b0df9909160"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "2 ERD id(s) resolve in tracn.desk",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "desk-fixture-facts 629 bytes, pin sha256:7814d537caff7d8989e0448184acf1f466b96583035589bfec343c7c994e1274 verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "4 rows typed against desk-fixture-facts.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "1 row(s) match {\"attribute\": \"measure.desk-measure\", \"period\": \"year ended 2026-09-30\", \"subject\": \"desk-company\", \"unit\": \"USD\"}",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "compare",
+        "detail": "field `value`: expected 1250000 observed \"1250000\" (tolerance 0)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "expected": 1250000,
+    "field": "value",
+    "observed": "1250000",
+    "row": {
+      "as_of": "2026-09-30",
+      "attribute": "measure.desk-measure",
+      "note": "fixture measure locked by the desk model file",
+      "period": "year ended 2026-09-30",
+      "subject": "desk-company",
+      "unit": "USD",
+      "value": "1250000"
+    }
+  },
+  "verdict": "certified",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-04T03:51:13Z",
+    "intake_observed_at": "2026-10-03T20:00:00Z",
+    "source_as_of": "2026-09-30"
+  },
+  "certificate_sha256": "sha256:d0735daea8577e7f834030ffea551019ac740196c1bca7367560518a96b25284"
+}

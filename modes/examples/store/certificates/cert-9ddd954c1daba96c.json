@@ -1,0 +1,97 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-9ddd954c1daba96c",
+  "claim": {
+    "claim_id": "desk.c2.filing-date",
+    "text": "The desk-evidence filing is dated 2026-09-30",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "tracn.desk",
+    "graph_source": "modes/examples/desk/graph.json",
+    "graph_sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
+    "entity_ids": [
+      "n.evidence"
+    ],
+    "relation_ids": [
+      "e.sourced"
+    ]
+  },
+  "intake": {
+    "intake_id": "desk-intake-001",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:eb731fba473fbb949d5dc6e094d33b308fc91fda6249e7e04d35d3fb84f778ba"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "desk-fixture-facts",
+    "uri": "datasets/desk-fixture-facts.v1.csv",
+    "version": "1",
+    "sha256": "sha256:7814d537caff7d8989e0448184acf1f466b96583035589bfec343c7c994e1274"
+  },
+  "binary": {
+    "name": "opgrok-m1",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "40e5b107af55ba37d82640c9d4a620538114b9e9",
+    "content_hash": "sha256:56e775985b3cd29a6ad4a44ca3fb9c0dbf780788da22ca5f7ed12b0df9909160"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "2 ERD id(s) resolve in tracn.desk",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "desk-fixture-facts 629 bytes, pin sha256:7814d537caff7d8989e0448184acf1f466b96583035589bfec343c7c994e1274 verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "4 rows typed against desk-fixture-facts.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "1 row(s) match {\"attribute\": \"filingDate\", \"subject\": \"desk-evidence\"}",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "compare",
+        "detail": "field `value`: expected \"2026-09-30\" observed \"2026-09-30\" (tolerance 0)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "expected": "2026-09-30",
+    "field": "value",
+    "observed": "2026-09-30",
+    "row": {
+      "as_of": "2026-09-30",
+      "attribute": "filingDate",
+      "note": "fixture filing pointer date",
+      "period": null,
+      "subject": "desk-evidence",
+      "unit": "date",
+      "value": "2026-09-30"
+    }
+  },
+  "verdict": "certified",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-04T03:51:13Z",
+    "intake_observed_at": "2026-10-03T20:00:00Z",
+    "source_as_of": "2026-09-30"
+  },
+  "certificate_sha256": "sha256:d3f9e748e85b82ecdff858203880db7b7cb048590de0e00aefcde9c084e02b02"
+}
