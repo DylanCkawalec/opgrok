@@ -132,48 +132,48 @@
   "telemetry": {
     "run_id": "m1-osc-intake-001-a7953d9a",
     "latency_class": "external-feed-io",
-    "wall_time_us": 2920,
+    "wall_time_us": 2986,
     "transitions": [
       {
         "seq": 0,
         "from": "idle",
         "to": "intake_validated",
-        "at_us": 335,
+        "at_us": 319,
         "detail": "1 claims, digest sha256:a7953d9ab7ac3da4d624be7776ced11d80f84fce34f04e65f99bc9019f93b6ea"
       },
       {
         "seq": 1,
         "from": "intake_validated",
         "to": "manifest_loaded",
-        "at_us": 377,
+        "at_us": 357,
         "detail": "0 verified feed(s)"
       },
       {
         "seq": 2,
         "from": "manifest_loaded",
         "to": "erd_loaded",
-        "at_us": 431,
+        "at_us": 409,
         "detail": "supergrok.sandbox.oscillator sha256:7c8205ba4474dcc11b045c63d40e8fecdb6eff580b52ab2220fd07cdbdd1c833"
       },
       {
         "seq": 3,
         "from": "erd_loaded",
         "to": "verifying:osc.s1.rk4-matches-prediction",
-        "at_us": 471,
+        "at_us": 449,
         "detail": "SimPrediction"
       },
       {
         "seq": 4,
         "from": "verifying:osc.s1.rk4-matches-prediction",
         "to": "certified",
-        "at_us": 2839,
+        "at_us": 2901,
         "detail": "cert-ac583d8f7bb3e210"
       },
       {
         "seq": 5,
         "from": "certifying",
         "to": "sealed",
-        "at_us": 2920,
+        "at_us": 2986,
         "detail": "verdict Pass"
       }
     ],
