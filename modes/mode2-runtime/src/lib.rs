@@ -11,8 +11,13 @@
 //! * [`sim`] — `m2.sim.oscillator`: RK4 damped oscillator vs closed-form prediction.
 //! * [`usefulness`] — `m2.erd.usefulness`: share of ERD elements backed by certificates
 //!   vs generated-only predictions.
+//! * [`s0`] — the S0 shared foundation: ten generic circuits parameterized by an app
+//!   definition (`m2.grammar.conform`, `m2.graph.collapse`, `m2.ban.scan`, `m2.cutoff.gate`,
+//!   `m2.lineup.project`, `m2.letter.subset`, `m2.pack.verify`, `m2.numerals.scan`,
+//!   `m2.quote.in_bytes`, `m2.probe.route`) and the suite that runs them all.
 
 pub mod graph;
+pub mod s0;
 pub mod sim;
 pub mod usefulness;
 

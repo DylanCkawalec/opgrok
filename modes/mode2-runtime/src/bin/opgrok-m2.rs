@@ -4,8 +4,11 @@
 //! opgrok-m2 graph-check --graph concepts/bin-concept-desk/inputs/erd.graph.json [--out env.json]
 //! opgrok-m2 simulate [--k 4 --c 0.4 --dt 0.001 --steps 10000] [--out env.json]
 //! opgrok-m2 usefulness --graph G --store concepts/bin-concept-desk/docs/out [--out env.json]
+//! opgrok-m2 suite --docs <app docs/> --app <slug> [--graph G] [--letter L] [--sources DIR] [--out-dir DIR]
 //! opgrok-m2 verify env.json
 //! ```
+//! `suite` runs the ten S0 circuits (m2.grammar.conform … m2.probe.route) against an app
+//! definition; it exits 0 when every circuit passes, 2 otherwise.
 //! Exit codes: 0 PASS, 2 FAIL verdict, 1 usage / input error.
 
 use clap::{Parser, Subcommand};
@@ -68,6 +71,29 @@ enum Cmd {
         store: PathBuf,
         #[arg(long)]
         out: Option<PathBuf>,
+    },
+    /// S0: run all ten generic circuits against one app definition (read-only)
+    Suite {
+        /// The app's docs/ folder (baseline app or concept); catalogs are read from it
+        #[arg(long)]
+        docs: PathBuf,
+        /// App slug used in collapse keys
+        #[arg(long)]
+        app: String,
+        #[arg(long)]
+        graph: Option<PathBuf>,
+        /// Pre-render letter line list (JSON)
+        #[arg(long)]
+        letter: Option<PathBuf>,
+        /// Folder of local source bytes for m2.quote.in_bytes
+        #[arg(long)]
+        sources: Option<PathBuf>,
+        /// Fixture overlay in bans.json shape (e.g. modes/mode2-runtime/fixtures/baseline/<app>.bans.json)
+        #[arg(long)]
+        overlay: Option<PathBuf>,
+        /// Write <circuit>.json envelopes + SUITE.json here (must not be inside --docs)
+        #[arg(long)]
+        out_dir: Option<PathBuf>,
     },
     /// Re-check rules and content hash of any envelope file
     Verify { envelope: PathBuf },
@@ -178,6 +204,64 @@ fn main() -> ExitCode {
                     eprintln!("error: {e}");
                     ExitCode::from(1)
                 }
+            }
+        }
+        Cmd::Suite {
+            docs,
+            app,
+            graph,
+            letter,
+            sources,
+            overlay,
+            out_dir,
+        } => {
+            let input = opgrok_mode2_runtime::s0::suite::SuiteInput {
+                app,
+                docs: docs.clone(),
+                graph,
+                letter,
+                sources_dir: sources,
+                overlay,
+                ..Default::default()
+            };
+            let run = match opgrok_mode2_runtime::s0::suite::run(&input) {
+                Ok(r) => r,
+                Err(e) => {
+                    eprintln!("error: {e}");
+                    return ExitCode::from(1);
+                }
+            };
+            if let Some(d) = out_dir {
+                let inside = match (
+                    std::fs::canonicalize(&docs),
+                    d.parent().map(|p| {
+                        std::fs::canonicalize(if p.as_os_str().is_empty() {
+                            std::path::Path::new(".")
+                        } else {
+                            p
+                        })
+                    }),
+                ) {
+                    (Ok(a), Some(Ok(b))) => b.starts_with(&a),
+                    _ => false,
+                };
+                if inside && !docs.join("../CONCEPT.json").is_file() {
+                    eprintln!(
+                        "error: refusing to write inside {} (not a concept)",
+                        docs.display()
+                    );
+                    return ExitCode::from(1);
+                }
+                if let Err(e) = opgrok_mode2_runtime::s0::suite::write(&run, &d) {
+                    eprintln!("error: {e}");
+                    return ExitCode::from(1);
+                }
+            }
+            println!("{}", serde_json::to_string_pretty(&run.report).unwrap());
+            if run.report["pass"] == run.report["total"] {
+                ExitCode::SUCCESS
+            } else {
+                ExitCode::from(2)
             }
         }
         Cmd::Verify { envelope } => {
