@@ -1,7 +1,8 @@
 /-
   C-G1 — model of the dangling-edge check in `m2.graph.validate`.
   If `edgesClosed nodes edges = true` then every edge endpoint is in `nodes`.
-  STATUS: stated, not machine-checked here (no Lean toolchain on the box).
+  STATUS: see proofs/PROOF_RECEIPT.json (ops/ci/lean-receipt.sh: lake build --wfail + axiom audit).
+  The theorem is about this model, not the compiled Rust.
 -/
 namespace SupergrokTracn
 

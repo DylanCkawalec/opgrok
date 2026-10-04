@@ -772,7 +772,8 @@ mod tests {
         let (d, r, c) = proof_fixture();
         write_receipt(&d, &r);
         assert!(check_proofs(&c, &d).is_empty(), "{:?}", check_proofs(&c, &d));
-        let cases: Vec<(&str, Box<dyn Fn(&mut Value)>)> = vec![
+        type Mutate = Box<dyn Fn(&mut Value)>;
+        let cases: Vec<(&str, Mutate)> = vec![
             ("sorryAx", Box::new(|r: &mut Value| r["theorems"][0]["axioms"] = json!(["propext", "sorryAx"]))),
             ("lake build --wfail", Box::new(|r: &mut Value| r["build"]["command"] = json!("lake build"))),
             ("failed lake build", Box::new(|r: &mut Value| r["build"]["exit_code"] = json!(1))),

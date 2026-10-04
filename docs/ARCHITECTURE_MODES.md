@@ -202,14 +202,15 @@ Per app graph, over nodes + edges:
 
 Current values (from `concepts/bin-concept-desk/docs/out/usefulness/` and `modes/examples/oscillator/out/usefulness/`): **`tracn.desk` 6/11 = 54.5 %** backed, 2 generated-only (75 % backed vs generated); **`supergrok.sandbox.oscillator` 3/5 = 60 %** (all simulated).
 
-## 6. Lean integration plan (nothing is machine-checked yet)
+## 6. Lean integration
 
-`proofs/` holds a Lake project (`lakefile.lean`, `lean-toolchain`, `SupergrokTracn/*.lean`)
-and `proofs/CONSTRAINTS.json`, the Rust-side constraint manifest. Three statements are
-written against Nat/List models of Rust functions — `refill_le_cap` (C-TB1, token bucket),
-`backoff_le_cap` (C-BO1), `edgesClosed_sound` (C-G1, dangling-edge check) — and are
-`lean_stated`, **not verified**: Lean is not installed on this box and an `elan` install
-was blocked by the environment's safety review. Binding:
+`proofs/` holds a Lake project (`lakefile.lean`, `lean-toolchain` = v4.12.0, `SupergrokTracn/*.lean`)
+and `proofs/CONSTRAINTS.json`, the Rust-side constraint manifest. Three statements are written
+against Nat/List models of Rust functions: `refill_le_cap` (C-TB1, token bucket), `backoff_le_cap`
+(C-BO1) and `edgesClosed_sound` (C-G1, dangling-edge check). They are **`lean_verified` by
+receipt**: `ops/ci/lean-receipt.sh` ran `lake build --wfail` (exit 0) and an axiom audit (no
+`sorryAx`; only `propext` / `Quot.sound`), and wrote `proofs/PROOF_RECEIPT.json` with every proof
+file's sha256. The proof is about the model, not the compiled Rust. Binding:
 
 1. Lean model + theorem in `proofs/SupergrokTracn/`.
 2. Manifest entry: constraint id → circuit, Rust symbol, Lean file/theorem, Rust tests that check the same property on concrete values.

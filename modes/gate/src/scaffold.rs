@@ -94,7 +94,10 @@ impl Writer {
 }
 
 /// The canonical layout: the docs path set shared by the most baseline apps.
-pub fn canonical_layout(base: &Path) -> Result<(Vec<String>, BTreeSet<String>, BTreeMap<String, Vec<String>>), String> {
+/// (apps sharing the layout, canonical path set, paths per app)
+pub type CanonicalLayout = (Vec<String>, BTreeSet<String>, BTreeMap<String, Vec<String>>);
+
+pub fn canonical_layout(base: &Path) -> Result<CanonicalLayout, String> {
     let apps = baseline::list_apps(base).map_err(|e| e.to_string())?;
     let mut groups: BTreeMap<Vec<String>, Vec<String>> = BTreeMap::new();
     for a in &apps {

@@ -1,0 +1,51 @@
+{
+  "axiom_audit": {
+    "command": "lake env lean .lake/audit/Axioms.lean (#print axioms per CONSTRAINTS.json theorem)",
+    "exit_code": 0,
+    "output_sha256": "sha256:9d07ac3831c66d8d6db8d6b620527abc95c85de3c3691147beb8bfced8613e55"
+  },
+  "build": {
+    "command": "lake build --wfail",
+    "exit_code": 0
+  },
+  "files": {
+    "proofs/SupergrokTracn.lean": "sha256:24867c53a7eb64f54c6ae32cef42ce8a6223f43a2593a6d3976ad2db86eca234",
+    "proofs/SupergrokTracn/Graph.lean": "sha256:823db508b490027534290629365915f11f233439f3d2bcf1f926b74495a44b4f",
+    "proofs/SupergrokTracn/RateLimit.lean": "sha256:a03dc1ef67990667bae48e91a164d2b2db948516f404414b178c59b9ed8e3ca3",
+    "proofs/lake-manifest.json": "sha256:7e4b0c5fb47f64c580f5b9d8f6326ed570fef3fc28e0f38df15e700bb454f30d",
+    "proofs/lakefile.lean": "sha256:57fedf6c7ae536d9148a16249c42c5bbf0edc015f42215292a7084b817d533e6",
+    "proofs/lean-toolchain": "sha256:e6930c662006db4d6dc76c651d60a608e4f6a18bcfd53e6b0167d70a125285d5"
+  },
+  "lean": "Lean (version 4.12.0, x86_64-unknown-linux-gnu, commit dc2533473114, Release)",
+  "spec": "supergrok-tracn.proof-receipt.v1",
+  "theorems": [
+    {
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "axioms_ok": true,
+      "constraint": "C-G1",
+      "kernel_checked": true,
+      "theorem": "SupergrokTracn.edgesClosed_sound"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "axioms_ok": true,
+      "constraint": "C-TB1",
+      "kernel_checked": true,
+      "theorem": "SupergrokTracn.refill_le_cap"
+    },
+    {
+      "axioms": [
+        "propext"
+      ],
+      "axioms_ok": true,
+      "constraint": "C-BO1",
+      "kernel_checked": true,
+      "theorem": "SupergrokTracn.backoff_le_cap"
+    }
+  ]
+}

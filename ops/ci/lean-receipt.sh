@@ -47,7 +47,7 @@ files = sorted(str(p) for p in P.rglob('*.lean') if '.lake' not in p.parts)
 files += [f for f in ['lean-toolchain', 'lakefile.lean', 'lakefile.toml', 'lake-manifest.json'] if (P / f).exists()]
 ver = subprocess.run(['lean', '--version'], capture_output=True, text=True).stdout.strip()
 r = {"spec": "supergrok-tracn.proof-receipt.v1", "lean": ver,
-     "build": {"command": "lake build --wfail", "exit_code": build_rc, "log_sha256": sha(P / '.lake/lake-build.log')},
+     "build": {"command": "lake build --wfail", "exit_code": build_rc},  # no log hash: the log depends on lake cache state
      "axiom_audit": {"command": "lake env lean .lake/audit/Axioms.lean (#print axioms per CONSTRAINTS.json theorem)",
                      "exit_code": audit_rc, "output_sha256": "sha256:" + hashlib.sha256(out.encode()).hexdigest()},
      "files": {f"proofs/{f}": sha(P / f) for f in sorted(set(files))},

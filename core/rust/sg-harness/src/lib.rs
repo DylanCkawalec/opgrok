@@ -113,7 +113,7 @@ pub fn hire(index: &SuperGrokIndex, goal: &str, limit: usize) -> Vec<SuperGrokMe
         .route(goal, limit.saturating_mul(2))
         .into_iter()
         .filter(|m| SuperGrokIndex::is_hireable(m))
-        .map(|m| m.clone())
+        .cloned()
         .collect();
 
     // Ensure diversity: if route is thin, pull category anchors.

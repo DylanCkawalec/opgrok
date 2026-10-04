@@ -1,10 +1,14 @@
 # proofs/ — Lean constraint plan for supergrok-tracn
 
-**Status: nothing in this folder has been machine-checked.** The box this was written on
-has no Lean toolchain (an attempt to install `elan` was blocked by the environment's
-safety review, so it was not retried). Every entry in `CONSTRAINTS.json` is therefore
-`runtime_checked` or `lean_stated` — never `lean_verified`. `opgrok-mode-gate check`
-refuses `lean_verified` unless `proofs/PROOF_RECEIPT.json` proves it (rule R9, below).
+**Status (2026-10-03 PT):** built on the box with Lean 4.12.0 / Lake 5.0.0 (elan 4.2.4) by
+`ops/ci/lean-receipt.sh`. `lake build --wfail` exits 0, and the axiom audit shows `edgesClosed_sound`
+(C-G1) depends on `[propext, Quot.sound]`, and `refill_le_cap` (C-TB1) and `backoff_le_cap` (C-BO1)
+depend on `[propext]`. There is no `sorryAx`. The receipt is `PROOF_RECEIPT.json`, and the three
+constraints are `lean_verified` through `opgrok-mode-gate proofs status --write --promote`.
+**The theorems are about the Nat/List models in this folder, not about the compiled Rust**
+(see the end of this file). The Rust envelope for C-G1 still records `lean_stated` (hard-coded in
+`modes/mode2-runtime/src/graph.rs`). That under-claims and is safe. Generating it from the receipt
+is a later step. C-TB2 (exact token-bucket window bound) is `runtime_checked` only.
 
 ## How a Lean constraint binds to Rust
 

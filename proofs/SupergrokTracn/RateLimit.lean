@@ -2,7 +2,8 @@
   C-TB1 and C-BO1 — Nat models of `opgrok_mode3_xai::limiter::{refill, backoff_delay}`.
   The Rust functions use saturating u64 arithmetic; saturation only lowers the
   pre-`min` value, so the `≤ cap` bound is the same statement.
-  STATUS: stated, not machine-checked here (no Lean toolchain on the box).
+  STATUS: see proofs/PROOF_RECEIPT.json (ops/ci/lean-receipt.sh: lake build --wfail + axiom audit).
+  The theorem is about this model, not the compiled Rust.
 -/
 namespace SupergrokTracn
 

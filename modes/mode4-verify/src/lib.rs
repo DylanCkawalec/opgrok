@@ -376,7 +376,7 @@ pub fn verify(o: &Options) -> Result<Report, String> {
         let (kinds, verbs, banned, trust) = (set("nodeKinds"), set("edgeVerbs"), set("forbiddenRelations"), set("trust"));
         for n in g["nodes"].as_array().into_iter().flatten() {
             let k = n["k"].as_str().or(n["kind"].as_str()).unwrap_or("");
-            if !kinds.contains(k) && !(k == "gap") {
+            if !kinds.contains(k) && k != "gap" {
                 i5.fail(format!("node {} kind `{k}` is not in graph.schema.json nodeKinds", n["id"]));
             }
             if let Some(t) = n["trust"].as_str() {
