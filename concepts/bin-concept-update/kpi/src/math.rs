@@ -247,7 +247,10 @@ mod tests {
     }
     #[test]
     fn reconcile_keeps_both() {
-        assert_eq!(reconcile(576_200_000, 571_200_000, 0), (Recon::Mismatch, -5_000_000));
+        assert_eq!(
+            reconcile(576_200_000, 571_200_000, 0),
+            (Recon::Mismatch, -5_000_000)
+        );
         assert_eq!(reconcile(5, 5, 0), (Recon::Match, 0));
         assert_eq!(residual(100, 10, 30, 0, 80), 0);
     }

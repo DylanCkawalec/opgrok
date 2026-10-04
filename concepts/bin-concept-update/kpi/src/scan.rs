@@ -107,11 +107,20 @@ pub fn scan_sentence(sentence: &str, saved: &BTreeMap<String, String>) -> Scan {
         })
         .collect();
     let (pass, reason) = if !uncertified.is_empty() {
-        (false, format!("cites a node that is not Saved: {uncertified:?}"))
+        (
+            false,
+            format!("cites a node that is not Saved: {uncertified:?}"),
+        )
     } else if !unquoted.is_empty() && cites.is_empty() {
-        (false, format!("figure(s) {unquoted:?} with no certified citation"))
+        (
+            false,
+            format!("figure(s) {unquoted:?} with no certified citation"),
+        )
     } else if !unquoted.is_empty() {
-        (false, format!("figure(s) {unquoted:?} not quoted from the cited node(s)"))
+        (
+            false,
+            format!("figure(s) {unquoted:?} not quoted from the cited node(s)"),
+        )
     } else if nums.is_empty() {
         (true, "prose without figures".into())
     } else {
@@ -205,15 +214,24 @@ mod tests {
         let mut m = BTreeMap::new();
         m.insert("n.kpi.q3.mrr".into(), "$163,400".into());
         m.insert("n.kpi.q3.runway".into(), "15.8 months".into());
-        m.insert("n.ms.soc2".into(), "SOC 2 Type I report issued 2026-08-14".into());
+        m.insert(
+            "n.ms.soc2".into(),
+            "SOC 2 Type I report issued 2026-08-14".into(),
+        );
         m
     }
     #[test]
     fn tokens() {
-        assert_eq!(numerals("MRR reached $163,400, up 15.2%."), vec!["$163,400", "15.2%"]);
+        assert_eq!(
+            numerals("MRR reached $163,400, up 15.2%."),
+            vec!["$163,400", "15.2%"]
+        );
         assert!(numerals("In Q3 we shipped SOC2 work").is_empty());
         assert_eq!(numerals("issued 2026-08-14."), vec!["2026-08-14"]);
-        assert_eq!(refs("a [n.kpi.q3.mrr] b [n.x]"), vec!["n.kpi.q3.mrr", "n.x"]);
+        assert_eq!(
+            refs("a [n.kpi.q3.mrr] b [n.x]"),
+            vec!["n.kpi.q3.mrr", "n.x"]
+        );
     }
     #[test]
     fn pass_and_reject() {
@@ -224,6 +242,12 @@ mod tests {
         assert!(!scan_sentence("MRR reached $170,000 [n.kpi.q3.mrr].", &s).pass);
         assert!(!scan_sentence("Runway is 18 months [n.kpi.q3.runway].", &s).pass);
         assert!(!scan_sentence("MRR $163,400 [n.kpi.q3.customers].", &s).pass);
-        assert!(scan_sentence("Our SOC 2 Type I report was issued 2026-08-14 [n.ms.soc2].", &s).pass);
+        assert!(
+            scan_sentence(
+                "Our SOC 2 Type I report was issued 2026-08-14 [n.ms.soc2].",
+                &s
+            )
+            .pass
+        );
     }
 }

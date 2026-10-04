@@ -45,12 +45,27 @@ fn same_context_same_bytes() {
     assert_eq!(a.envelopes.len(), derive::CIRCUITS.len());
     // runway 850000 / 50000 = 17.0 months; the draft's 18.0 is a mismatch
     assert_eq!(a.get("runway.months", "2026-Q2").unwrap().value, "17.0");
-    assert_eq!(a.get("check.stated.runway", "2026-Q2").unwrap().value, "mismatch");
-    assert_eq!(a.get("check.stated.runway.delta", "2026-Q2").unwrap().value, "-1.0");
-    assert_eq!(a.get("check.stated.cash", "2026-Q2").unwrap().value, "match");
+    assert_eq!(
+        a.get("check.stated.runway", "2026-Q2").unwrap().value,
+        "mismatch"
+    );
+    assert_eq!(
+        a.get("check.stated.runway.delta", "2026-Q2").unwrap().value,
+        "-1.0"
+    );
+    assert_eq!(
+        a.get("check.stated.cash", "2026-Q2").unwrap().value,
+        "match"
+    );
     assert_eq!(a.get("check.prior.cash", "2026-Q1").unwrap().value, "match");
-    assert_eq!(a.get("check.vdr.cash", "2026-Q1").unwrap().value, "mismatch");
-    assert_eq!(a.get("check.vdr.cash.delta", "2026-Q1").unwrap().value, "-100000");
+    assert_eq!(
+        a.get("check.vdr.cash", "2026-Q1").unwrap().value,
+        "mismatch"
+    );
+    assert_eq!(
+        a.get("check.vdr.cash.delta", "2026-Q1").unwrap().value,
+        "-100000"
+    );
     // every derived row names the envelope that produced it
     for r in &a.rows {
         let (c, h) = r.source.split_once('@').unwrap();
@@ -80,8 +95,14 @@ fn changing_one_input_changes_the_hash() {
         .value = "849999".into();
     let b = i(&l);
     assert_ne!(a.envelopes[1].content_hash, b.envelopes[1].content_hash);
-    assert_eq!(b.get("rollforward.status", "2026-Q2").unwrap().value, "residual");
-    assert_eq!(b.get("rollforward.residual", "2026-Q2").unwrap().value, "-1");
+    assert_eq!(
+        b.get("rollforward.status", "2026-Q2").unwrap().value,
+        "residual"
+    );
+    assert_eq!(
+        b.get("rollforward.residual", "2026-Q2").unwrap().value,
+        "-1"
+    );
 }
 
 #[test]
@@ -97,10 +118,19 @@ fn missing_bank_balance_stops_runway() {
         vdr: &v,
     })
     .unwrap();
-    assert_eq!(a.get("runway.status", "2026-Q2").unwrap().value, "needs_evidence");
+    assert_eq!(
+        a.get("runway.status", "2026-Q2").unwrap().value,
+        "needs_evidence"
+    );
     assert!(a.get("runway.months", "2026-Q2").is_none());
-    assert_eq!(a.get("rollforward.status", "2026-Q2").unwrap().value, "unverifiable");
-    assert_eq!(a.get("check.stated.runway", "2026-Q2").unwrap().value, "unverifiable");
+    assert_eq!(
+        a.get("rollforward.status", "2026-Q2").unwrap().value,
+        "unverifiable"
+    );
+    assert_eq!(
+        a.get("check.stated.runway", "2026-Q2").unwrap().value,
+        "unverifiable"
+    );
 }
 
 #[test]

@@ -88,7 +88,10 @@ pub fn is_month(p: &str) -> bool {
     p.len() == 7
         && p.as_bytes()[4] == b'-'
         && p[..4].bytes().all(|b| b.is_ascii_digit())
-        && p[5..].parse::<u32>().map(|m| (1..=12).contains(&m)).unwrap_or(false)
+        && p[5..]
+            .parse::<u32>()
+            .map(|m| (1..=12).contains(&m))
+            .unwrap_or(false)
 }
 
 pub fn quarter_of_month(m: &str) -> String {
@@ -259,7 +262,10 @@ fn seal(p: Pending, subject: &str, current: &str) -> Result<(Envelope, Vec<Row>)
         p.circuit,
         CIRCUIT_VERSION,
         Mode::Mode2Runtime,
-        schema(&format!("{}.input", p.circuit), &["subject", "current", "rows"]),
+        schema(
+            &format!("{}.input", p.circuit),
+            &["subject", "current", "rows"],
+        ),
         schema(&format!("{}.output", p.circuit), &["rows", "findings"]),
     );
     env.input = p.input;
@@ -327,7 +333,8 @@ pub fn derive(i: &Inputs) -> Result<Derived, String> {
         .collect();
     let quarters: BTreeSet<String> = months.iter().map(|m| quarter_of_month(m)).collect();
     let ledger_rows: Vec<&Row> = led.ix.values().copied().collect();
-    let base_input = |rows: Value| json!({"subject": i.subject, "current": i.current, "rows": rows});
+    let base_input =
+        |rows: Value| json!({"subject": i.subject, "current": i.current, "rows": rows});
 
     let mut envelopes = Vec::new();
     let mut all: Vec<Row> = Vec::new();
@@ -425,7 +432,12 @@ pub fn derive(i: &Inputs) -> Result<Derived, String> {
         let status = match (open, close, sum) {
             (Some(o), Some(c), Some((co, di, fi))) => {
                 let res = math::residual(o, co, di, fi, c);
-                out.push(row("cash.implied", q, "USD", math::fmt_usd(o + co - di + fi)));
+                out.push(row(
+                    "cash.implied",
+                    q,
+                    "USD",
+                    math::fmt_usd(o + co - di + fi),
+                ));
                 out.push(row("rollforward.residual", q, "USD", math::fmt_usd(res)));
                 let mres: Option<Vec<Cents>> =
                     ms.iter().map(|m| monthly_res.get(m).copied()).collect();
@@ -440,7 +452,12 @@ pub fn derive(i: &Inputs) -> Result<Derived, String> {
                 }
             }
             (Some(o), None, Some((co, di, fi))) => {
-                out.push(row("cash.implied", q, "USD", math::fmt_usd(o + co - di + fi)));
+                out.push(row(
+                    "cash.implied",
+                    q,
+                    "USD",
+                    math::fmt_usd(o + co - di + fi),
+                ));
                 findings.push(json!({"period": q, "missing": "bank cash.end at quarter end"}));
                 "unverifiable"
             }
@@ -503,7 +520,12 @@ pub fn derive(i: &Inputs) -> Result<Derived, String> {
             .into_iter()
             .collect();
         if let Some(rev) = rev {
-            out.push(row("revenue.total", q, "USD", math::fmt_usd(rev.iter().sum())));
+            out.push(row(
+                "revenue.total",
+                q,
+                "USD",
+                math::fmt_usd(rev.iter().sum()),
+            ));
         }
         for (attr, key) in [("headcount", "headcount"), ("customers", "customers")] {
             match led.count(attr, last)? {
@@ -633,7 +655,12 @@ pub fn derive(i: &Inputs) -> Result<Derived, String> {
                     Some(q) => q,
                     None => {
                         findings.push(json!({"key": key, "reported": r.value, "status": "unverifiable", "why": "as-of is not a quarter end"}));
-                        out.push(row(&format!("check.{label}.{key}"), &r.period, "status", "unverifiable".into()));
+                        out.push(row(
+                            &format!("check.{label}.{key}"),
+                            &r.period,
+                            "status",
+                            "unverifiable".into(),
+                        ));
                         continue;
                     }
                 }
@@ -648,7 +675,12 @@ pub fn derive(i: &Inputs) -> Result<Derived, String> {
             match get(&all, attr, &period) {
                 None => {
                     findings.push(json!({"key": key, "period": period, "reported": r.value, "status": "unverifiable"}));
-                    out.push(row(&format!("check.{label}.{key}"), &period, "status", "unverifiable".into()));
+                    out.push(row(
+                        &format!("check.{label}.{key}"),
+                        &period,
+                        "status",
+                        "unverifiable".into(),
+                    ));
                 }
                 Some(v) => {
                     let mut led_v = parse_unit(unit, &v)?;
@@ -661,8 +693,18 @@ pub fn derive(i: &Inputs) -> Result<Derived, String> {
                     if st == Recon::Mismatch {
                         findings.push(json!({"key": key, "period": period, "reported": fmt_unit(unit, rep), "ledger": fmt_unit(unit, led_v), "delta": fmt_unit(unit, d), "averaged": false}));
                     }
-                    out.push(row(&format!("check.{label}.{key}"), &period, "status", st.as_str().into()));
-                    out.push(row(&format!("check.{label}.{key}.delta"), &period, unit, fmt_unit(unit, d)));
+                    out.push(row(
+                        &format!("check.{label}.{key}"),
+                        &period,
+                        "status",
+                        st.as_str().into(),
+                    ));
+                    out.push(row(
+                        &format!("check.{label}.{key}.delta"),
+                        &period,
+                        unit,
+                        fmt_unit(unit, d),
+                    ));
                 }
             }
         }

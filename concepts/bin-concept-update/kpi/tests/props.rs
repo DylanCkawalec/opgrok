@@ -13,7 +13,13 @@ const MONTHS: [&str; 7] = [
 
 /// A consistent synthetic ledger: bank cash is exactly open + flows, so every residual is 0.
 fn ledger(open: i64, flows: &[(i64, i64, i64)], mrr: &[i64]) -> Vec<Row> {
-    let mut rows = vec![Row::new("co", "cash.end", MONTHS[0], "USD", &math::fmt_usd(open))];
+    let mut rows = vec![Row::new(
+        "co",
+        "cash.end",
+        MONTHS[0],
+        "USD",
+        &math::fmt_usd(open),
+    )];
     let mut cash = open;
     for (k, (c, d, f)) in flows.iter().enumerate() {
         let m = MONTHS[k + 1];
@@ -48,7 +54,11 @@ fn run(rows: &[Row]) -> derive::Derived {
 
 fn flows_strategy() -> impl Strategy<Value = Vec<(i64, i64, i64)>> {
     prop::collection::vec(
-        (0i64..50_000_000, 0i64..80_000_000, prop_oneof![Just(0i64), 0i64..900_000_000]),
+        (
+            0i64..50_000_000,
+            0i64..80_000_000,
+            prop_oneof![Just(0i64), 0i64..900_000_000],
+        ),
         6,
     )
 }

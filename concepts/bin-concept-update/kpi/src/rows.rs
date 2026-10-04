@@ -125,10 +125,15 @@ pub fn write(comment: &[&str], rows: &[Row]) -> Result<String, String> {
 
 /// (attribute, period) -> row. Two rows on one key is an error: the circuit refuses to
 /// pick one (the Mode 1 verifier calls the same case `ambiguous`).
-pub fn index<'a>(rows: &'a [Row], subject: &str) -> Result<BTreeMap<(String, String), &'a Row>, String> {
+pub fn index<'a>(
+    rows: &'a [Row],
+    subject: &str,
+) -> Result<BTreeMap<(String, String), &'a Row>, String> {
     let mut m = BTreeMap::new();
     for r in rows.iter().filter(|r| r.subject == subject) {
-        if m.insert((r.attribute.clone(), r.period.clone()), r).is_some() {
+        if m.insert((r.attribute.clone(), r.period.clone()), r)
+            .is_some()
+        {
             return Err(format!(
                 "ambiguous: two rows for {} {} {}",
                 subject, r.attribute, r.period
