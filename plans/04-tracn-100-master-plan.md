@@ -112,13 +112,16 @@ Linux build ──► drafts Drive ──► Mode 4 on Linux (READY) ──► "
 ## 3. Shared QUESTION CALLBACK CONTRACT (schema sketch)
 
 Every question and sub-question in every app is its own subsystem
-(skill `question-callback-contract`). Week 1 turns this sketch into
-`modes/schemas/question-callback.schema.json` (v1) plus a Mode 2 conformance circuit
-(working id `m2.question.conform`, **planned, not built**). Update is the first conformance target.
+(skill `question-callback-contract`). The sketch below is now the strict JSON Schema
+`modes/schemas/question-callback.schema.json` (v1, landed Oct 4 at commit ff57c4a, with one valid
+and 11 negative fixtures in `modes/schemas/examples/`). The schema holds the per-question rules; the
+cross-record rules go to the Mode 2 conformance circuit (working id `m2.question.conform`,
+**planned, not built**). Update is the first conformance target. The v1 file is authoritative where
+it differs from the sketch (for example, `replay` and `idempotency_key` are structured objects there).
 
 ```jsonc
 {
-  "$id": "supergrok-tracn.question-callback.v1",          // sketch; not yet a file
+  "$id": "supergrok-tracn.question-callback.v1",          // sketch; see the v1 schema file
   "id": "<app>.q.<slug>",                                  // stable, namespaced
   "parent": "<app>.q.<slug> | null",                       // sub-questions name their parent
   "intent": "one sentence: what the answer unlocks in the deliverable",
