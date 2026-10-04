@@ -9,12 +9,14 @@ summary: "A scored critical review of every Update document against the stronges
 references:
   - UPD-000 README.md
   - UPD-020 SEARCH-MATRIX.md
-  - UPD-205 REVIEW.md
+  - UPD-203 ../REVIEW.md
+  - UPD-205 IMPLEMENTATION.md
+  - UPD-206 MODULES.md
 ---
 
 # Quality review: Update (app 7)
 
-Part 1 was written on 4 October 2026, between 08:11 and 08:24 PT, before any file changed. Part 2 is the re-score after the fixes. Every quote below is from a file read in full, with its line numbers. **B** means `/workspace/bot/APPENDIX-baseline/APPENDIX` (read-only).
+Part 1 was written on 4 October 2026, between 08:11 and 08:24 PT, before any file changed. Part 2 is the re-score after the fixes, written at 09:20 PT the same day after the last full build. Every quote below is from a file read in full, with its line numbers. **B** means `/workspace/bot/APPENDIX-baseline/APPENDIX` (read-only).
 
 ## Part 1: before
 
@@ -162,3 +164,164 @@ The column codes are:
 | Onboarding from an existing VDR room | Implicit memory recall. There is no seeding command or document. | It is the first-run experience after a close. |
 | Generated ERD | Claimed, but not true (ERD L3). | It is a false statement in the spec. |
 | Module and API surface | Undocumented. `compile.rs` is a monolith. | Another app cannot lift the pieces. |
+
+## Part 2: after
+
+Every number in this part comes from a command that was run on the box on 4 October 2026, at or after the 09:08 PT full build. None of it comes from the APPENDIX baseline, which was not edited (`diff -r APPENDIX.orig APPENDIX` is empty).
+
+### What was run, and what it printed
+
+| Check | Command | Result |
+|---|---|---|
+| Full build | `env -u XAI_API_KEY build.sh --baseline …/APPENDIX` | exit 0 |
+| Mode 4 | inside `build.sh` | **READY, 16 of 16** (P1–P3, I1–I5, Q1–Q7, M4-RO); Q4: 108 local links resolve |
+| Certificates | Mode 1 | 83 claims: 81 certified, 1 refuted (c75, intended), 1 inconclusive (intended) |
+| Cross-check | compile | 20 of 20 canvas values equal their certified figure |
+| Packet | compile | sealed `sha256:23b6b7c8…`; 17/17 required; 4 contradictions, 7 gaps carried |
+| Circuits | S0 suite (Mode 2) | 10 of 10 PASS; usefulness 0.898 (123 of 137 sentences backed) |
+| Smoke | `smoke` | **8 of 8 PASS**: happy, contradiction, unacked, gap, monthly, restated, drift, forged; each scenario byte-stable across two runs |
+| Schemas | `validate_schemas.py` | 101 instances against 10 schemas, 0 errors; openapi: 26 operations, 0 problems |
+| ERD | `make_erd_md.py --check` | `ERD.md matches the grammar` |
+| Rust tests | `cargo test --workspace` | **178 passed, 0 failed** (156 before) |
+| Lint | `cargo clippy --workspace --all-targets -- -D warnings` | clean |
+| Format | `cargo fmt --all --check` | clean |
+| Gate | `opgrok-mode-gate check`, plain and with `SUPERGROK_BASELINE_DIR` | PASS both (R14 checked) |
+| Roadmap | `roadmap-md --check` | in sync |
+| Python tests | `tests/test_opgrok.py` | 61 passed |
+| Determinism | three rebuilds (two `--no-frames`, one `--baseline` with frames), hashing 111 files under `out/` (packet, certificates, `CERTIFICATE.json`, graphs, letter, onboarding, sources) | builds 2, 3 and 4 byte-identical. Build 1 → 2 differed in one certificate (c76) and so in `CERTIFICATE.json`; it did not recur, and the cause was not isolated (see gaps). |
+
+### (a) Rubric per Update document (after)
+
+Same scale and columns as Part 1. "Before" is the Part 1 row, in P·S·M·F·T·H order.
+
+| Doc | Before | P | S | M | F | T | H | What changed (evidence) |
+|---|---|---|---|---|---|---|---|---|
+| `README.md` (UPD-000) | 4·3·3·4·4·4 | 5 | 4 | 4 | 5 | 5 | 5 | Front matter; golden path; Navigate-to table; Run and Verify sections with the exact commands. |
+| `PRD.md` (UPD-102) | 4·3·3·4·3·4 | 5 | 5 | 4 | 5 | 4 | 4 | Per-slot table; Cadence; Asks lifecycle; History and supersession; Onboarding; "Acceptance before calling it integrable"; Refuses. |
+| `MASTER.md` (UPD-100) | 3·2·2·4·2·4 | 5 | 5 | 4 | 5 | 5 | 4 | Rewritten as a charter: precedence, two legal starts, 12 invariants each with "Still outside", and a "What the tests hold, and what they do not" table naming the test or claim. |
+| `BRIEFING.md` (UPD-101) | 3·2·2·4·2·4 | 5 | 3 | 3 | 5 | 3 | 5 | Now an owner briefing: the ten-minute period, what each reader gets, restatement. It is not yet a pack member (gap). |
+| `APP-MATRIX.md` (UPD-103) | 5·3·2·4·3·4 | 5 | 5 | 4 | 5 | 4 | 4 | Frame table (The owner can say \| Motion); a reader table; Functions (Purity \| Awaits \| Writes \| Refuses); typed enums; Checksum events (Payload \| Fail); guide with Who moves and Done when; slot → FAQ overlay. |
+| `LOOP.md` (UPD-200) | 3·3·3·4·5·4 | 4 | 5 | 4 | 5 | 5 | 4 | "What the sealed gate checks", stated as an exact conjunction. |
+| `PACK.md` (UPD-202) | 3·3·3·4·4·3 | 4 | 5 | 4 | 5 | 5 | 4 | Member tree; `verify-pack` checks; version chain (`version`, `supersedes`, `history[]`); frontier table with a check per row; import rule. |
+| `SMOKE.md` (UPD-201) | 3·4·3·4·4·4 | 4 | 5 | 4 | 5 | 5 | 4 | 8 paths, including monthly, restated, drift (cross-check) and forged (role-force); a regression table naming the test file for each rule. |
+| `PASS-LOG.md` (UPD-204) | 2·3·2·4·3·4 | 3 | 4 | 3 | 5 | 4 | 4 | Phase 1 and Phase 2 rows with results. |
+| `api requirement.txt` | 3·4·3·4·3·4 | 3 | 4 | 3 | 4 | 3 | 4 | Unchanged (no front matter is possible in a `.txt`). |
+| `openapi.yaml` (UPD-300) | 2·2·3·3·2·3 | 4 | 5 | 4 | 5 | 5 | 4 | 26 operations, each with an `operationId`, request bodies and `$ref`s to the product schemas, an error body, 403/404/409/422/428 where they apply, `Idempotency-Key` on writes and `expectedCcv`. Checked mechanically by `validate_schemas.py`. |
+| `design/ERD.md` (UPD-401) | 3·4·3·4·2·4 | 4 | 5 | 5 | 5 | 5 | 4 | Now generated by `inputs/make_erd_md.py`; `build.sh` fails on drift (`--check`). The false "generated" claim is now true. |
+| `design/BEHAVIOR.md` (UPD-403) | 3·3·2·4·3·4 | 5 | 5 | 4 | 5 | 4 | 4 | Owner goals; room and slot states; action catalog U1–U22 (API write \| PCVC); "PCVC may not"; scenarios; error copy keyed to blocker prefixes. |
+| `design/UX-WIRE.md` (UPD-402) | 3·2·2·4·2·4 | 5 | 5 | 3 | 5 | 3 | 5 | Comprehension rules; chips and progress line; Build-bar copy per state; reader views; refuse list. |
+| `design/state-machine.md` (UPD-404) | 3·4·3·4·3·4 | 4 | 5 | 4 | 5 | 5 | 4 | Axioms A1–A5 → theorems T1–T7, each linked to a test or a smoke path; supersession and restatement; smoke paths shown as runs of the machine. |
+| `design/ToolDoc.tla.md` (UPD-405) | 2·4·3·4·2·3 | 3 | 5 | 4 | 5 | 3 | 4 | Superseded state and a binary mapping. TLC has still not been run (U09). |
+| `design/frames/README.md` (UPD-410) | 3·3·3·4·4·4 | 4 | 4 | 3 | 5 | 4 | 4 | Contract-interpretation column; frames regenerated from this build. |
+| `design/Visible-and-Dealum-to-TRACN.md` (UPD-400) | 5·3·3·4·3·4 | 5 | 5 | 4 | 5 | 4 | 4 | "Must not be treated as" column; Owns \| Does not own; stages with Before / Event / After / fence; windows with Writes \| Does not write; slot/FAQ overlay in §7. |
+| `schemas/BINARY.md` (UPD-210) | 3·4·3·4·4·4 | 4 | 5 | 5 | 5 | 5 | 4 | §7b Modules, the library under the binary, with its public API. |
+| `schemas/PROBES-AND-PCVC.md` (UPD-211) | 3·5·4·5·5·4 | 3 | 5 | 4 | 5 | 5 | 4 | Probe table now generated; front matter added. |
+| `REVIEW.md` (UPD-203) | 3·3·2·3·4·4 | 4 | 4 | 3 | 5 | 4 | 5 | Keep / Drop (old → now) / Still outside, compared against VDR. |
+| Contracts (`schemas/*`) | 3·3·3·4·4·3 | 4 | 5 | 4 | 5 | 5 | 4 | Rich guide cards for all 28 slots; boolean `may_*` role matrix (only `full_owner` may lock); new `visibility.catalog.csv` and `update-view.schema.json`; every instance validated. |
+| `SEARCH-MATRIX.md` (UPD-020) | absent | 4 | 5 | 5 | 5 | 4 | 4 | New. Query → owner, tag, authority, slot, relation and visibility matrices; blocker-prefix table; drift register U01–U12. |
+| `MASTER-APPENDIX.md` (UPD-010) | absent | 3 | 5 | 5 | 5 | 4 | 4 | New. Registry of every UPD id, tie graph, provenance, glossary. |
+| `SYMBOLS.md` (UPD-104) | absent | 4 | 5 | 4 | 5 | 3 | 5 | New. The Update symbol card. |
+| `IMPLEMENTATION.md` (UPD-205) | absent | 4 | 5 | 5 | 5 | 4 | 4 | New. Decisions first, already true (with evidence), operations table generated from openapi, Must land, Deferred. |
+| `MODULES.md` (UPD-206) | absent | 4 | 5 | 5 | 5 | 5 | 4 | New. Module map and "what another app lifts", backed by `crate/tests/library.rs`. |
+| `DRIVE-INDEX.md`, `DRIVE-MASTER.md` (UPD-001, 002) | absent | 4 | 4 | 4 | 5 | 3 | 5 | New. Reading order and the master card. |
+| Code (`crate/`, `kpi/`) | –·–·3·–·4·– | – | – | 5 | – | 5 | – | `compile.rs` went from about 1,400 to 1,188 lines. The crate is now a library (`opgrok_concept_update`: `compile`, `crosscheck`, `history`, `views`, `onboard`, `project`, `pdf`, `probes`, `preview`) plus a thin binary. `tests/library.rs` (5 tests) uses only the public API, as a foreign app would. `kpi` derives monthly and quarterly periods (`kpi/tests/monthly.rs`). |
+
+### Rubric per dimension (before → after)
+
+| Dimension | Before | After | Best baseline | Verdict and evidence |
+|---|---|---|---|---|
+| Product clarity | 4 | **5** | 5 | **Equal.** Golden path plus per-reader views (founder, 3 investors, 2 LPs, observer); monthly cadence runs; restatement path; onboarding from the VDR artifact; the PDF has TRENDS bars where the period-end bar is the certified KPI. |
+| Spec precision | 3 | **5** | 5 | **Equal.** U1–U22 action catalog with error copy; 26 typed operations with statuses and idempotency, checked by machine; charter invariants with "Still outside"; enums and blocker prefixes tabled. |
+| Modularity | 3 | **5** | 4 | **Above.** A library split with a public API exercised by a foreign-app test; the ERD generated from the grammar with a drift check; the operation table generated from openapi; MODULES.md. |
+| Framework consistency | 4 | **5** | 5 | **Equal.** Front matter and a UPD id on every markdown doc; registry, glossary, search matrix and symbol card; derived share via the visibility catalog, with no toggle. |
+| Testability | 4 | **5** | 5 | **Equal, and stronger in one place:** every theorem and invariant names its test; the role-force (`forged`) and drift smokes run; 178 Rust tests. VDR names its test files but does not run them in this repository; Update's run here. |
+| Readability | 4 | **4** | 4 | **Equal.** Plain prose; SEARCH-MATRIX §0 names one owner doc per question, so other docs link instead of re-pasting. Not scored 5: the markdown set grew from 20 to 28 files, and BINARY and the memo are still long. |
+
+Every dimension now reaches at least the best baseline score.
+
+### (b) Side by side, after
+
+| Update doc | Best baseline | Before | After |
+|---|---|---|---|
+| README | VDR-000 | weaker | **equal** (adds a Verify section) |
+| PRD | preprint PRD + VDR-204 | weaker | **equal** |
+| MASTER | VDR-100 | weaker | **equal** |
+| APP-MATRIX | preprint APP-MATRIX | mixed | **stronger** |
+| LOOP | VDR-202 | mixed | **stronger** (gate conjunction plus a Proof column) |
+| PACK | VDR-206 | weaker | **equal** (the owner briefing is not a member yet) |
+| SMOKE | VDR-203 §H | weaker | **stronger** (the paths run; role-force included) |
+| openapi + IMPLEMENTATION | TRACN-IMPLEMENTATION | weaker | **equal** (adds a mechanical check) |
+| ERD | VDR-401 | weaker | **equal** |
+| BEHAVIOR | VDR-403 | weaker | **equal** |
+| UX-WIRE | VDR-402 | weaker | **equal** |
+| state-machine | VDR-404 | mixed | **stronger** (every theorem tied to a test) |
+| product memo | Deal-artifacts-tracn | weaker | **equal** |
+| REVIEW | VDR-205 | weaker | **equal** |
+| Catalogs | VDR contracts | weaker | **equal** |
+| SEARCH-MATRIX, MASTER-APPENDIX, DRIVE-* | VDR-020, 010, 001, 002 | missing | **equal** |
+
+### (c) Top 10 ideas stolen, and where they landed
+
+| # | Idea | Source (B = baseline) | Landed in |
+|---|---|---|---|
+| 1 | Front matter and doc ids on every doc | `B/vdr/docs/**` (VDR-000…410) | every Update `.md` (UPD-000…410); registry in MASTER-APPENDIX §A |
+| 2 | Search matrix with a drift register | `B/vdr/docs/SEARCH-MATRIX.md` | `SEARCH-MATRIX.md` §8, U01–U12 |
+| 3 | Registry, tie graph, glossary | `B/vdr/docs/MASTER-APPENDIX.md` | `MASTER-APPENDIX.md` |
+| 4 | Charter invariants with "Still outside", plus a tests-hold table | `B/vdr/docs/00-charter/MASTER.md` §4 | `MASTER.md` §4–5 |
+| 5 | Action catalog and error copy | `B/vdr/docs/10-vdr-tab/design/BEHAVIOR.md` | `design/BEHAVIOR.md` §D, §H |
+| 6 | Operation table with statuses, `Idempotency-Key`, `expectedCcv` | `B/vdr/docs/10-vdr-tab/TRACN-IMPLEMENTATION.md` | `openapi.yaml`, `IMPLEMENTATION.md`, openapi check in `validate_schemas.py` |
+| 7 | Generated ERD with `--check` | `B/vdr/docs/10-vdr-tab/design/ERD.md` | `inputs/make_erd_md.py`, `build.sh` |
+| 8 | Role capability matrix plus derived share and visibility | `B/vdr/docs/10-vdr-tab/contracts/roles.catalog.csv`; `B/preprint/docs/LOOP.md` | `roles.catalog.csv`, `visibility.catalog.csv`, `crate/src/views.rs`, the `permissions:` rule and the `forged` smoke |
+| 9 | Supersession and parent chaining | `B/SCHEMA-ERD-FRONTIER-PLAN.md` §2.3; TRACN-IMPLEMENTATION "Deferred" | `crate/src/history.rs`, the `restated` scenario, PACK "History" |
+| 10 | Axioms → theorems chain | `B/vdr/docs/10-vdr-tab/design/state-machine.md` | `design/state-machine.md` A1–A5 → T1–T7 |
+
+Also adopted:
+
+- guide cards (VDR-311);
+- the symbol card (`B/five-rooms-execution-plan.md`);
+- Keep / Drop (VDR-205);
+- Before / Event / After / fence and the slot/FAQ overlay (`Deal-artifacts-tracn.md` §5, §7–8);
+- two legal starts (VDR-100 §3), as the `onboard` command;
+- frontier criteria (FRONTIER-PLAN §4), in PACK;
+- the Drive index and master (VDR-001, 002);
+- the refuse list and Build-bar copy (VDR-402).
+
+### (d) App-quality gaps from Part 1: status
+
+| Gap | Now | Proof |
+|---|---|---|
+| Monthly cadence | **closed** | `monthly` scenario; `kpi/tests/monthly.rs` |
+| Charts in the PDF | **closed** | vector bars (`crate/src/pdf.rs`); TRENDS and HISTORY pages |
+| Compile cross-check | **closed** at compile | 20/20; the `drift` smoke stops on `crosscheck:` (per-write check: U06) |
+| Investor-side experience | **closed** as artifacts | `out/packet/views/*.json`, `update-view.schema.json`, UX-WIRE "Reader views" |
+| Multi-investor and LP views | **closed** | 3 investors and 2 LPs in the views; LP roll-up |
+| Permissions and visibility | **closed** in the room | visibility catalog; the `permissions:` rule; the `forged` smoke (real auth: U01, U02) |
+| History and supersession | **closed** | `history.rs`; `restated` scenario; packet `version`, `supersedes`, `history[]` |
+| Asks lifecycle | **closed** | `ask_lifecycle` (open, in_progress, carried with `carried_from`, fulfilled, withdrawn); `ask.schema.json` |
+| Onboarding from the VDR room | **closed** | `onboard` command; `out/onboarding/*.json` |
+| Generated ERD | **closed** | `make_erd_md.py --check` |
+| Module and API surface | **closed** | library split; `tests/library.rs`; MODULES.md |
+
+### Remaining gaps, and why each remains
+
+| Id | Gap | Why it is not closed here |
+|---|---|---|
+| U01 | The source column of a room note is trusted as its author | Real authentication needs an identity provider. That is outside a box-only concept. |
+| U02 | Reader views are files, not authorized HTTP responses | No server is in scope; openapi specifies 403 and 404 for when one exists. |
+| U03 | The VDR deal artifact's signer is not verified | No signing keys exist in this repository. |
+| U04 | Mode 3 is a replay fixture | The no-xAI rule: no live model calls. |
+| U05 | In the monthly room, 7 of 10 replay sentences are rejected because they cite q3 ids | The replay fixture was recorded for the quarterly room, and re-recording needs a live model (U04). The rejection is the correct, safe behaviour. |
+| U06 | The cross-check runs at compile, not on every write | No write API is running (U02). |
+| U07 | Readers are not notified of a supersession | No delivery channel is in scope. |
+| U08 | No SQL is generated from the grammar | The ERD is generated; SQL is a frontier-plan follow-on. |
+| U09 | TLC has not been run on `ToolDoc.tla` | Neither TLC nor Java is installed on the box. |
+| U10 | Frames come from the static preview; reader views have no frame; the preview does not print the canvas ratio | Frames would need a reader-view preview page; deferred. |
+| U11 | USD only | No FX source among the fixtures. |
+| U12 | The PDF uses base-14 fonts, with no accessibility pass (no tagged PDF) | Needs a font-embedding and tagging pass in `pdf.rs`. |
+| — | Live feeds (bank, billing) are not built | Fixtures only, by design of the concept stage. |
+| — | S0 envelopes carry wall-clock timings, so `out/envelopes` and `out/runs` bytes vary between runs | Shared Mode 2 code, outside this concept. The packet, certificates and letter are stable. |
+| — | One cross-build certificate difference (c76) seen once, between build 1 and build 2 | Three later builds were byte-identical, so it could not be reproduced, and the cause was not isolated. Certificates carry the git commit, so a rebuild after a new commit also changes every certificate by design. |
+| — | The pack certificate names no schema hashes | FRONTIER-PLAN §4 asks for them; this needs a field change in the shared certificate format. |
+| — | The owner briefing is not a pack member | It is a doc, not an output of compile; deferred. |
+| — | The ILPA 2026 template is not final | External. |
+| — | D-6 is informational only | It is a heuristic, not a blocker, by design. |
