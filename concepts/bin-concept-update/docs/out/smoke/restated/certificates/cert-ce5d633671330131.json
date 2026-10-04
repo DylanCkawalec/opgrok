@@ -1,0 +1,90 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-ce5d633671330131",
+  "claim": {
+    "claim_id": "update.c77.average-refused",
+    "text": "The Update ban scan refuses an AVERAGE edge that blends the sealed and the ledger prior cash",
+    "kind": "rule_holds"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/restated/erd.graph.json",
+    "graph_sha256": "sha256:613677f74f5116b942601d1f4016c084f3e94e1b6632c1c82339510d59d535c5",
+    "entity_ids": [
+      "n.pv.q2.cash"
+    ],
+    "relation_ids": []
+  },
+  "intake": {
+    "intake_id": "update-intake-restated-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:af42632d0848d0b45ea2d120b74ed08b554f927ea534559090fe5e343279ce69"
+  },
+  "source": {
+    "kind": "system",
+    "id": "app-definition:update",
+    "uri": "../../../docs",
+    "version": "canonical",
+    "sha256": "sha256:0b716c6580d4ff3cd87083f9cc3083249d60d54ec8fceb6d1da54d05230e82da"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "3cc7833983224f1339bdd55b175769ba937cd8a7",
+    "content_hash": "sha256:3a8392d15bfb9c79eead795b8d0038016898e04642ffbd512bd8bd8dd22ddea6"
+  },
+  "method": {
+    "id": "rule_holds.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "1 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "mode2.call",
+        "detail": "m2.ban.scan 0.1.0 -> Fail sha256:9e17cb1b1b757050adb9a8ce8a4151894fcf2977238700366375c6401083191f",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "verdict.compare",
+        "detail": "m2.ban.scan gave FAIL, expected FAIL",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "constraint.compare",
+        "detail": "expected failing {\"C-BN1\"}; failing {\"C-BN1\"}",
+        "ok": true
+      }
+    ],
+    "mode2_calls": [
+      {
+        "circuit_id": "m2.ban.scan",
+        "circuit_version": "0.1.0",
+        "envelope_hash": "sha256:9e17cb1b1b757050adb9a8ce8a4151894fcf2977238700366375c6401083191f"
+      }
+    ]
+  },
+  "result": {
+    "circuit": "m2.ban.scan",
+    "expect": "FAIL",
+    "failing": [
+      "C-BN1"
+    ],
+    "findings": 1,
+    "verdict": "FAIL"
+  },
+  "verdict": "certified",
+  "provenance": "core",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": ""
+  },
+  "certificate_sha256": "sha256:efb26e8d93a2fee8092712b0416e7d5cb2cb9329a6bdc9386ebc95f8be1075b3"
+}

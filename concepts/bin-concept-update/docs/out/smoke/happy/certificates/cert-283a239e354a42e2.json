@@ -1,0 +1,90 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-283a239e354a42e2",
+  "claim": {
+    "claim_id": "update.c80.roughly-refused",
+    "text": "A letter line that says runway is roughly 18 months is refused twice: an unbound numeral and a banned hedge token",
+    "kind": "rule_holds"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/happy/erd.graph.json",
+    "graph_sha256": "sha256:b6ee0b9493eca5279e63bd10aa3a73e47a085404cd0e8566f85a312a6bcd0f39",
+    "entity_ids": [
+      "n.process"
+    ],
+    "relation_ids": []
+  },
+  "intake": {
+    "intake_id": "update-intake-happy-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:a9888e159b77f3008c7df872360013c1f42429ca1f822fc90ecad9fbd3180e02"
+  },
+  "source": {
+    "kind": "system",
+    "id": "app-definition:update",
+    "uri": "../../../docs",
+    "version": "canonical",
+    "sha256": "sha256:0b716c6580d4ff3cd87083f9cc3083249d60d54ec8fceb6d1da54d05230e82da"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "3cc7833983224f1339bdd55b175769ba937cd8a7",
+    "content_hash": "sha256:3a8392d15bfb9c79eead795b8d0038016898e04642ffbd512bd8bd8dd22ddea6"
+  },
+  "method": {
+    "id": "rule_holds.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "1 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "mode2.call",
+        "detail": "m2.numerals.scan 0.1.0 -> Fail sha256:03dd447bd6eacd3a5f9197a47f5ada9eaf2b9ee258435a5d15780bef19a8a2de",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "verdict.compare",
+        "detail": "m2.numerals.scan gave FAIL, expected FAIL",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "constraint.compare",
+        "detail": "expected failing {\"C-NU3\"}; failing {\"C-NU3\"}",
+        "ok": true
+      }
+    ],
+    "mode2_calls": [
+      {
+        "circuit_id": "m2.numerals.scan",
+        "circuit_version": "0.1.0",
+        "envelope_hash": "sha256:03dd447bd6eacd3a5f9197a47f5ada9eaf2b9ee258435a5d15780bef19a8a2de"
+      }
+    ]
+  },
+  "result": {
+    "circuit": "m2.numerals.scan",
+    "expect": "FAIL",
+    "failing": [
+      "C-NU3"
+    ],
+    "findings": 1,
+    "verdict": "FAIL"
+  },
+  "verdict": "certified",
+  "provenance": "core",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": ""
+  },
+  "certificate_sha256": "sha256:f6a282b5bff3db144ce3d9dcea85026ff29f11597e33a4c00750098470646aa2"
+}

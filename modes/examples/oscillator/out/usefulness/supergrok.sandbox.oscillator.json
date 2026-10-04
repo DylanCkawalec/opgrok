@@ -74,9 +74,9 @@
   "input": {
     "certificates": [
       {
-        "certificate_sha256": "sha256:dc85bd63afcb9e55ef0b3efb7fa81d0d7f94920210d57e0f0f42d6c003aa1003",
-        "id": "cert-ac583d8f7bb3e210",
-        "path": "certificates/cert-ac583d8f7bb3e210.json"
+        "certificate_sha256": "sha256:cacaa3ab568306a45469460bd8ee7a3f8db6496e86496064da1e637fe2f994ff",
+        "id": "cert-fcac81f32a74d7e7",
+        "path": "certificates/cert-fcac81f32a74d7e7.json"
       }
     ],
     "graph_sha256": "sha256:7c8205ba4474dcc11b045c63d40e8fecdb6eff580b52ab2220fd07cdbdd1c833",
@@ -88,10 +88,10 @@
       {
         "certificates": [
           {
-            "binary": "opgrok-m1@0.1.0 (b1b19533c0d037684dd66a32cd117206e4712111)",
+            "binary": "opgrok-m1@0.1.0 (3cc7833983224f1339bdd55b175769ba937cd8a7)",
             "claim": "RK4 (dt=1e-3, 10k steps) stays within 1e-6 of the closed-form prediction for k=4, c=0.4",
-            "id": "cert-ac583d8f7bb3e210",
-            "path": "certificates/cert-ac583d8f7bb3e210.json",
+            "id": "cert-fcac81f32a74d7e7",
+            "path": "certificates/cert-fcac81f32a74d7e7.json",
             "provenance": "simulated",
             "verdict": "certified"
           }
@@ -107,10 +107,10 @@
       {
         "certificates": [
           {
-            "binary": "opgrok-m1@0.1.0 (b1b19533c0d037684dd66a32cd117206e4712111)",
+            "binary": "opgrok-m1@0.1.0 (3cc7833983224f1339bdd55b175769ba937cd8a7)",
             "claim": "RK4 (dt=1e-3, 10k steps) stays within 1e-6 of the closed-form prediction for k=4, c=0.4",
-            "id": "cert-ac583d8f7bb3e210",
-            "path": "certificates/cert-ac583d8f7bb3e210.json",
+            "id": "cert-fcac81f32a74d7e7",
+            "path": "certificates/cert-fcac81f32a74d7e7.json",
             "provenance": "simulated",
             "verdict": "certified"
           }
@@ -136,10 +136,10 @@
       {
         "certificates": [
           {
-            "binary": "opgrok-m1@0.1.0 (b1b19533c0d037684dd66a32cd117206e4712111)",
+            "binary": "opgrok-m1@0.1.0 (3cc7833983224f1339bdd55b175769ba937cd8a7)",
             "claim": "RK4 (dt=1e-3, 10k steps) stays within 1e-6 of the closed-form prediction for k=4, c=0.4",
-            "id": "cert-ac583d8f7bb3e210",
-            "path": "certificates/cert-ac583d8f7bb3e210.json",
+            "id": "cert-fcac81f32a74d7e7",
+            "path": "certificates/cert-fcac81f32a74d7e7.json",
             "provenance": "simulated",
             "verdict": "certified"
           }
@@ -212,20 +212,20 @@
   "telemetry": {
     "run_id": "m2-useful-7c8205ba4474",
     "latency_class": "local-compute",
-    "wall_time_us": 804,
+    "wall_time_us": 686,
     "transitions": [
       {
         "seq": 0,
         "from": "init",
         "to": "verified",
-        "at_us": 556,
+        "at_us": 461,
         "detail": "1 certs ok, 0 preds ok, 0 rejected"
       },
       {
         "seq": 1,
         "from": "verified",
         "to": "sealed",
-        "at_us": 804,
+        "at_us": 686,
         "detail": "usefulness 0.6000"
       }
     ],
@@ -234,5 +234,5 @@
     },
     "notes": []
   },
-  "content_hash": "sha256:2f0fa482f126a692ac33694788ecc2ec3df594be0fa5040bd40b460da095fe2c"
+  "content_hash": "sha256:4ff001a28626b1a55452e15f57659c57cad5fbab856669fc7a6527be1dbd7ed1"
 }

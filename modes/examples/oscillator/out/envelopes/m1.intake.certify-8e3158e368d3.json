@@ -1,0 +1,188 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m1.intake.certify",
+  "circuit_version": "0.1.0",
+  "mode": "mode1",
+  "input_schema": {
+    "id": "m1.intake.certify.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "intake_path",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "intake_id",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "intake_digest",
+        "type": "string",
+        "required": true,
+        "doc": "sha256 of canonical intake JSON"
+      },
+      {
+        "name": "manifest_path",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "manifest_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph_source",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m1.intake.certify.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "graph",
+        "type": "string",
+        "required": true,
+        "doc": "app graph id"
+      },
+      {
+        "name": "certificates",
+        "type": "array",
+        "required": true,
+        "doc": "[{certificate_id, claim_id, verdict, provenance, path}]"
+      },
+      {
+        "name": "counts",
+        "type": "object",
+        "required": true,
+        "doc": "verdict -> count"
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "graph_sha256": "sha256:7c8205ba4474dcc11b045c63d40e8fecdb6eff580b52ab2220fd07cdbdd1c833",
+    "graph_source": "modes/examples/oscillator/graph.json",
+    "intake_digest": "sha256:14262e2ae17e3269c0032a59cc5996ab21382e71eb4ac246435dc355d8cb1b3c",
+    "intake_id": "osc-intake-001",
+    "intake_path": "modes/examples/oscillator/intake.json",
+    "manifest_path": "modes/examples/oscillator/feeds.json",
+    "manifest_sha256": "sha256:2a1cc7c020c2083aa0ee33f6072ddcce14cfabd6d144f501a307f6204f7101c8"
+  },
+  "output": {
+    "certificates": [
+      {
+        "certificate_id": "cert-fcac81f32a74d7e7",
+        "claim_id": "osc.s1.rk4-matches-prediction",
+        "path": "certificates/cert-fcac81f32a74d7e7.json",
+        "provenance": "simulated",
+        "verdict": "certified"
+      }
+    ],
+    "counts": {
+      "certified": 1,
+      "inconclusive": 0,
+      "refuted": 0
+    },
+    "graph": "supergrok.sandbox.oscillator"
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-M1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "1 claims -> 1 sealed certificates"
+    },
+    {
+      "constraint_id": "C-M2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no certificate carries provenance=generated"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "osc-intake-001: 1 claim(s) -> 1 certified, 0 refuted, 0 inconclusive.",
+    "next_actions": [
+      "Explain any certificate with `opgrok-m1 trace <cert-id> --store <store>`.",
+      "Recompute the ERD usefulness metric with `opgrok-m2 usefulness --graph <graph> --store <store>`."
+    ],
+    "read_first": [
+      "docs/ARCHITECTURE_MODES.md#certificates"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m1-osc-intake-001-14262e2a",
+    "latency_class": "external-feed-io",
+    "wall_time_us": 3296,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "idle",
+        "to": "intake_validated",
+        "at_us": 413,
+        "detail": "1 claims, digest sha256:14262e2ae17e3269c0032a59cc5996ab21382e71eb4ac246435dc355d8cb1b3c"
+      },
+      {
+        "seq": 1,
+        "from": "intake_validated",
+        "to": "manifest_loaded",
+        "at_us": 448,
+        "detail": "0 verified feed(s)"
+      },
+      {
+        "seq": 2,
+        "from": "manifest_loaded",
+        "to": "erd_loaded",
+        "at_us": 501,
+        "detail": "supergrok.sandbox.oscillator sha256:7c8205ba4474dcc11b045c63d40e8fecdb6eff580b52ab2220fd07cdbdd1c833"
+      },
+      {
+        "seq": 3,
+        "from": "erd_loaded",
+        "to": "verifying:osc.s1.rk4-matches-prediction",
+        "at_us": 540,
+        "detail": "SimPrediction"
+      },
+      {
+        "seq": 4,
+        "from": "verifying:osc.s1.rk4-matches-prediction",
+        "to": "certified",
+        "at_us": 3213,
+        "detail": "cert-fcac81f32a74d7e7"
+      },
+      {
+        "seq": 5,
+        "from": "certifying",
+        "to": "sealed",
+        "at_us": 3296,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {
+      "binary.opgrok-m1": 1.0,
+      "mode2_calls": 1.0,
+      "verdict.certified": 1.0
+    },
+    "notes": []
+  },
+  "content_hash": "sha256:8e3158e368d316d3c2aec7a6ad664ab54ad1b612798404add836fa0bb895ebe8"
+}

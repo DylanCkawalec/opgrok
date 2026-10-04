@@ -1,0 +1,85 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-c246373c01a0f181",
+  "claim": {
+    "claim_id": "update.c04.customers-q3",
+    "text": "Customers at 2026-09-30: the draft says 67",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/unacked/erd.graph.json",
+    "graph_sha256": "sha256:9d5a5e620d071e7222d2a24344ef94932b00a7409ae7f94dab73a8741aa6d2bf",
+    "entity_ids": [
+      "n.kpi.q3.customers",
+      "n.st.customers"
+    ],
+    "relation_ids": [
+      "e.mi.q3.customers",
+      "e.src.q3.customers",
+      "e.st.customers",
+      "e.blk.customers"
+    ]
+  },
+  "intake": {
+    "intake_id": "update-intake-unacked-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:966fd229fa8acc302ddef8429bbe2e8083e67d7e003e93356031ccf51e6c0b8c"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "ferrow-ledger",
+    "uri": "datasets/ferrow-ledger.v1.csv",
+    "version": "1",
+    "sha256": "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "3cc7833983224f1339bdd55b175769ba937cd8a7",
+    "content_hash": "sha256:3a8392d15bfb9c79eead795b8d0038016898e04642ffbd512bd8bd8dd22ddea6"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "6 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "ferrow-ledger 7155 bytes, pin sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691 verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "72 rows typed against ferrow-ledger.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "0 row(s) match {\"attribute\": \"customers\", \"period\": \"2026-09\", \"subject\": \"ferrow-systems\"}",
+        "ok": false
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "matches": 0,
+    "reason": "no matching row"
+  },
+  "verdict": "inconclusive",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": "2026-10-02"
+  },
+  "certificate_sha256": "sha256:f687116c1ef85ba491d4ac65e7fa6033e3c6e5b88efbd138e6b81731d563cded"
+}

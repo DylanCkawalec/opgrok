@@ -1,0 +1,88 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-1003b6e835e56922",
+  "claim": {
+    "claim_id": "update.c75.letter-numerals-bound",
+    "text": "Every figure in the packet letter lines is the value of a Saved node the line names",
+    "kind": "rule_holds"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/happy/erd.graph.json",
+    "graph_sha256": "sha256:b6ee0b9493eca5279e63bd10aa3a73e47a085404cd0e8566f85a312a6bcd0f39",
+    "entity_ids": [
+      "n.kpi.q3.mrr"
+    ],
+    "relation_ids": []
+  },
+  "intake": {
+    "intake_id": "update-intake-happy-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:a9888e159b77f3008c7df872360013c1f42429ca1f822fc90ecad9fbd3180e02"
+  },
+  "source": {
+    "kind": "system",
+    "id": "app-definition:update",
+    "uri": "../../../docs",
+    "version": "canonical",
+    "sha256": "sha256:0b716c6580d4ff3cd87083f9cc3083249d60d54ec8fceb6d1da54d05230e82da"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "3cc7833983224f1339bdd55b175769ba937cd8a7",
+    "content_hash": "sha256:3a8392d15bfb9c79eead795b8d0038016898e04642ffbd512bd8bd8dd22ddea6"
+  },
+  "method": {
+    "id": "rule_holds.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "1 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "mode2.call",
+        "detail": "m2.numerals.scan 0.1.0 -> Pass sha256:4335e1bf125c226e69fb1869ee47e5a384e2ad30ee836020011ffac0ac2084ad",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "verdict.compare",
+        "detail": "m2.numerals.scan gave PASS, expected PASS",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "constraint.compare",
+        "detail": "expected holding {\"C-NU1\", \"C-NU2\", \"C-NU3\"}; failing {}",
+        "ok": true
+      }
+    ],
+    "mode2_calls": [
+      {
+        "circuit_id": "m2.numerals.scan",
+        "circuit_version": "0.1.0",
+        "envelope_hash": "sha256:4335e1bf125c226e69fb1869ee47e5a384e2ad30ee836020011ffac0ac2084ad"
+      }
+    ]
+  },
+  "result": {
+    "circuit": "m2.numerals.scan",
+    "expect": "PASS",
+    "failing": [],
+    "findings": 0,
+    "verdict": "PASS"
+  },
+  "verdict": "certified",
+  "provenance": "core",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": ""
+  },
+  "certificate_sha256": "sha256:00d1c4aeb577f13077331f7aa02e2918b82f35836d7f48cb6f7afacd351b72aa"
+}

@@ -6,20 +6,20 @@ Baseline (read-only): `/workspace/bot/APPENDIX-baseline/APPENDIX`, app `desk`, t
 
 | Check | Group | What | Result | Detail |
 |---|---|---|---|---|
-| P1 | parity | baseline app resolved (declared vs nearest) | PASS | declared `desk`; nearest by path overlap: correction 0.47, desk 0.47, dispute 0.47 |
+| P1 | parity | baseline app resolved (declared vs nearest) | PASS | declared `desk`; nearest by path overlap: correction 0.51, desk 0.51, dispute 0.51 |
 | P2 | parity | every baseline doc/folder present at the same path | PASS | 49 of 49 baseline paths present (43 files, 6 folders in APPENDIX/desk/docs) |
 | P3 | parity | baseline pin in CONCEPT.json matches the baseline on disk | PASS | APPENDIX/desk/docs tree sha256:6228f144176ba2a5d633a0a4589350a5546f93332622087dc140f69c333c815e |
-| I1 | integrity | sha256 manifest of every doc, output, input and crate file | PASS | 105 files, manifest sha256:c67c593fbc7ef7ff7d418c4a03f318acb9735b939e80508c012025a3c9b84177 |
-| I2 | integrity | every claim certificate and prediction verifies; certificates name the concept binary | PASS | 17 certificates, 1 predictions |
-| I3 | integrity | every envelope in out/ verifies (content hash + seal rules) | PASS | 16 envelopes |
-| I4 | integrity | concept pack verifies, tamper/ fails closed, root copies equal out/ | PASS | 4 members, 17 claim certificates, sha256:4bec974025adf807ac58ca4f5d730af64d4795b67dc8b4ae4c71d0b2c327b4bc |
-| I5 | integrity | schema docs validate: JSON/CSV parse, instances match schemas, grammar, probe routing | PASS | 28 probes routed; 60 JSON/CSV docs parsed, 64 instances validated |
-| Q1 | quality | binary/schema docs beyond parity are present | PASS | 7 of 7 required binary docs; 49 files beyond the baseline app |
+| I1 | integrity | sha256 manifest of every doc, output, input and crate file | PASS | 98 files, manifest sha256:175f447134968fa6a43dd0af6f4aadee970a98d111c6653a238474c357ac317f |
+| I2 | integrity | every claim certificate and prediction verifies; certificates name the concept binary | PASS | 12 certificates, 1 predictions |
+| I3 | integrity | every envelope in out/ verifies (content hash + seal rules) | PASS | 14 envelopes |
+| I4 | integrity | concept pack verifies, tamper/ fails closed, root copies equal out/ | PASS | 4 members, 12 claim certificates, sha256:d2cbd7e0c659e1598ce4b7bd4603675784ed544686498ecb5826bc4e96cb6645 |
+| I5 | integrity | schema docs validate: JSON/CSV parse, instances match schemas, grammar, probe routing | PASS | 28 probes routed; 53 JSON/CSV docs parsed, 57 instances validated |
+| Q1 | quality | binary/schema docs beyond parity are present | PASS | 7 of 7 required binary docs; 42 files beyond the baseline app |
 | Q2 | quality | usefulness score recorded, current, and reproducible (Mode 2 recompute) | PASS | tracn.desk: usefulness 0.818 (9 of 11 backed), backed vs generated 1.000 |
 | Q3 | quality | no generated-only claim is presented as a fact | PASS | 1 predictions checked, letter and prose scanned |
 | Q4 | quality | links resolve inside the proposed doc set | PASS | 44 local links checked, 0 external links listed but not fetched (no network in Mode 4) |
-| Q5 | quality | traces recorded and every certificate indexed | PASS | 6 trace blocks, 17 certificates indexed |
-| Q6 | quality | no scaffold stubs left (the concept's own content, not template text) | PASS | 92 proposed files scanned for SCAFFOLD-STUB |
+| Q5 | quality | traces recorded and every certificate indexed | PASS | 6 trace blocks, 12 certificates indexed |
+| Q6 | quality | no scaffold stubs left (the concept's own content, not template text) | PASS | 85 proposed files scanned for SCAFFOLD-STUB |
 | Q7 | quality | S0 Mode 2 circuits on the concept's own definition + ERD: no defect beyond the baseline app's (D-1..D-12) | PASS | 8/10 circuits PASS on the concept; 4 inherited, 0 new, 0 fixed vs APPENDIX/desk (read-only fixture run); D-items: D-1 inherited from baseline; D-2 inherited from baseline; D-3 inherited from baseline; D-5 inherited from baseline; D-6 inherited from baseline; D-7 inherited from baseline; D-8 inherited from baseline; D-12 clear (no ownerOnly list declared; C-PR3 covers origin=owner only) |
 | M4-RO | read-only | baseline untouched by this run (tree hash before == after) | PASS | 324 entries, sha256:d069bab8c7be4409ddf89794d93a8f17aa6871255ec5edb823fb31317d571d34 |
 
@@ -36,10 +36,10 @@ Baseline (read-only): `/workspace/bot/APPENDIX-baseline/APPENDIX`, app `desk`, t
 | `APPENDIX/desk/docs/schemas/probe-routing.json` | extra | absent | `sha256:998dd2a9ca7ef04ecb89f3c29dd91283a0d6b8d7628a5f620ca004add17a3374` | 22195 |
 | `APPENDIX/desk/docs/schemas/question.schema.json` | extra | absent | `sha256:f3cadb594f0f4c3c81d133f1c226a97422bde109715cb497dfdbdcd2bb05fc3f` | 2236 |
 
-## Not promoted (84 files; sealed rule: five-rooms-execution-plan.md:101, :141, :912)
+## Not promoted (77 files; sealed rule: five-rooms-execution-plan.md:101, :141, :912)
 
 - kept from baseline (concept variant not promoted): 18
-- kept from baseline (sealed): 58
+- kept from baseline (sealed): 51
 - no-op (identical): 8
 
 ## S0 defect list (D-1..D-12) on this concept
@@ -59,6 +59,6 @@ Baseline (read-only): `/workspace/bot/APPENDIX-baseline/APPENDIX`, app `desk`, t
 | D-11 | member-count drift between plans (document) |  | not machine-checked (document drift) |
 | D-12 | owner-only declarations routed to search or generation | C-PR3 | clear (no ownerOnly list declared; C-PR3 covers origin=owner only) |
 
-Manifest of 105 files (docs, inputs, crate, CONCEPT.json): `sha256:c67c593fbc7ef7ff7d418c4a03f318acb9735b939e80508c012025a3c9b84177`. Full list in READINESS.json.
+Manifest of 98 files (docs, inputs, crate, CONCEPT.json): `sha256:175f447134968fa6a43dd0af6f4aadee970a98d111c6653a238474c357ac317f`. Full list in READINESS.json.
 
 Mode 4 wrote only this report. It never writes to the baseline.

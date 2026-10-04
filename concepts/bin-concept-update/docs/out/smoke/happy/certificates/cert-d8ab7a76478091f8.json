@@ -1,0 +1,98 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-d8ab7a76478091f8",
+  "claim": {
+    "claim_id": "update.c59.nrr-absence",
+    "text": "NRR is a typed Absence: not_tracked",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/happy/erd.graph.json",
+    "graph_sha256": "sha256:b6ee0b9493eca5279e63bd10aa3a73e47a085404cd0e8566f85a312a6bcd0f39",
+    "entity_ids": [
+      "n.kpi.q3.nrr"
+    ],
+    "relation_ids": [
+      "e.mi.q3.nrr"
+    ]
+  },
+  "intake": {
+    "intake_id": "update-intake-happy-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:a9888e159b77f3008c7df872360013c1f42429ca1f822fc90ecad9fbd3180e02"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "ferrow-room-notes",
+    "uri": "datasets/ferrow-room-notes.v1.csv",
+    "version": "1",
+    "sha256": "sha256:6c64e89fffffe26c5c58b1ee29488d09245382abe74240a1dbf26673d4e0b7ae"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "3cc7833983224f1339bdd55b175769ba937cd8a7",
+    "content_hash": "sha256:3a8392d15bfb9c79eead795b8d0038016898e04642ffbd512bd8bd8dd22ddea6"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "2 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "ferrow-room-notes 3690 bytes, pin sha256:6c64e89fffffe26c5c58b1ee29488d09245382abe74240a1dbf26673d4e0b7ae verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "42 rows typed against ferrow-room-notes.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "1 row(s) match {\"attribute\": \"code\", \"period\": \"2026-Q3\", \"subject\": \"absence.nrr\"}",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "compare",
+        "detail": "field `value`: expected \"not_tracked\" observed \"not_tracked\" (tolerance 0)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "expected": "not_tracked",
+    "field": "value",
+    "observed": "not_tracked",
+    "row": {
+      "as_of": "2026-10-02",
+      "attribute": "code",
+      "note": "cohort revenue not tracked yet",
+      "period": "2026-Q3",
+      "source": "owner-note",
+      "subject": "absence.nrr",
+      "unit": "text",
+      "value": "not_tracked"
+    }
+  },
+  "verdict": "certified",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": "2026-10-02"
+  },
+  "certificate_sha256": "sha256:5e3d14261f66bf01f1cd0cbf128688cf095537f03f71254fc412a326ec84c049"
+}

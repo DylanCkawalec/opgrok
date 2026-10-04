@@ -1,0 +1,88 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-8b7dfee8ff753175",
+  "claim": {
+    "claim_id": "update.c74.letter-subset",
+    "text": "Every packet letter line names only printed nodes and edges",
+    "kind": "rule_holds"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/restated/erd.graph.json",
+    "graph_sha256": "sha256:613677f74f5116b942601d1f4016c084f3e94e1b6632c1c82339510d59d535c5",
+    "entity_ids": [
+      "n.process"
+    ],
+    "relation_ids": []
+  },
+  "intake": {
+    "intake_id": "update-intake-restated-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:af42632d0848d0b45ea2d120b74ed08b554f927ea534559090fe5e343279ce69"
+  },
+  "source": {
+    "kind": "system",
+    "id": "app-definition:update",
+    "uri": "../../../docs",
+    "version": "canonical",
+    "sha256": "sha256:0b716c6580d4ff3cd87083f9cc3083249d60d54ec8fceb6d1da54d05230e82da"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "3cc7833983224f1339bdd55b175769ba937cd8a7",
+    "content_hash": "sha256:3a8392d15bfb9c79eead795b8d0038016898e04642ffbd512bd8bd8dd22ddea6"
+  },
+  "method": {
+    "id": "rule_holds.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "1 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "mode2.call",
+        "detail": "m2.letter.subset 0.1.0 -> Pass sha256:dad4c673edd9a1dcacca72c0094a4270e1549dc882728288243c49a6c57652e9",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "verdict.compare",
+        "detail": "m2.letter.subset gave PASS, expected PASS",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "constraint.compare",
+        "detail": "expected holding {\"C-LS1\", \"C-LS2\", \"C-LS3\"}; failing {}",
+        "ok": true
+      }
+    ],
+    "mode2_calls": [
+      {
+        "circuit_id": "m2.letter.subset",
+        "circuit_version": "0.1.0",
+        "envelope_hash": "sha256:dad4c673edd9a1dcacca72c0094a4270e1549dc882728288243c49a6c57652e9"
+      }
+    ]
+  },
+  "result": {
+    "circuit": "m2.letter.subset",
+    "expect": "PASS",
+    "failing": [],
+    "findings": 0,
+    "verdict": "PASS"
+  },
+  "verdict": "certified",
+  "provenance": "core",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": ""
+  },
+  "certificate_sha256": "sha256:67520982dd90d91925c5b614cbef716051569a0198192c329df0f545721c22c7"
+}

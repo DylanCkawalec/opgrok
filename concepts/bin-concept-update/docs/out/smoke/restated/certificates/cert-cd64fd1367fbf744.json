@@ -1,0 +1,88 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-cd64fd1367fbf744",
+  "claim": {
+    "claim_id": "update.c71.cutoff-holds",
+    "text": "No locked Update element is dated or sourced after the 2026-10-02 cut-off",
+    "kind": "rule_holds"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/restated/erd.graph.json",
+    "graph_sha256": "sha256:613677f74f5116b942601d1f4016c084f3e94e1b6632c1c82339510d59d535c5",
+    "entity_ids": [
+      "n.ev.ledger"
+    ],
+    "relation_ids": []
+  },
+  "intake": {
+    "intake_id": "update-intake-restated-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:af42632d0848d0b45ea2d120b74ed08b554f927ea534559090fe5e343279ce69"
+  },
+  "source": {
+    "kind": "system",
+    "id": "app-definition:update",
+    "uri": "../../../docs",
+    "version": "canonical",
+    "sha256": "sha256:0b716c6580d4ff3cd87083f9cc3083249d60d54ec8fceb6d1da54d05230e82da"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "3cc7833983224f1339bdd55b175769ba937cd8a7",
+    "content_hash": "sha256:3a8392d15bfb9c79eead795b8d0038016898e04642ffbd512bd8bd8dd22ddea6"
+  },
+  "method": {
+    "id": "rule_holds.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "1 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "mode2.call",
+        "detail": "m2.cutoff.gate 0.1.0 -> Pass sha256:61232856e55007c48ef4300d2f8b50d087b39609284fbc8f758f3aae902d26c3",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "verdict.compare",
+        "detail": "m2.cutoff.gate gave PASS, expected PASS",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "constraint.compare",
+        "detail": "expected holding {\"C-CU1\", \"C-CU2\", \"C-CU3\"}; failing {}",
+        "ok": true
+      }
+    ],
+    "mode2_calls": [
+      {
+        "circuit_id": "m2.cutoff.gate",
+        "circuit_version": "0.1.0",
+        "envelope_hash": "sha256:61232856e55007c48ef4300d2f8b50d087b39609284fbc8f758f3aae902d26c3"
+      }
+    ]
+  },
+  "result": {
+    "circuit": "m2.cutoff.gate",
+    "expect": "PASS",
+    "failing": [],
+    "findings": 0,
+    "verdict": "PASS"
+  },
+  "verdict": "certified",
+  "provenance": "core",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": ""
+  },
+  "certificate_sha256": "sha256:e8fcc404817233a6b6d3f89c02c72afbb50cd8021853328ee7f603f5526dd2b3"
+}

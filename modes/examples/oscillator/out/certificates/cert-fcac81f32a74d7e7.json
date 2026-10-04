@@ -1,0 +1,84 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-fcac81f32a74d7e7",
+  "claim": {
+    "claim_id": "osc.s1.rk4-matches-prediction",
+    "text": "RK4 (dt=1e-3, 10k steps) stays within 1e-6 of the closed-form prediction for k=4, c=0.4",
+    "kind": "sim_prediction"
+  },
+  "erd": {
+    "graph": "supergrok.sandbox.oscillator",
+    "graph_source": "modes/examples/oscillator/graph.json",
+    "graph_sha256": "sha256:7c8205ba4474dcc11b045c63d40e8fecdb6eff580b52ab2220fd07cdbdd1c833",
+    "entity_ids": [
+      "n.system",
+      "n.prediction"
+    ],
+    "relation_ids": [
+      "e.predicts"
+    ]
+  },
+  "intake": {
+    "intake_id": "osc-intake-001",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:14262e2ae17e3269c0032a59cc5996ab21382e71eb4ac246435dc355d8cb1b3c"
+  },
+  "source": {
+    "kind": "simulation",
+    "id": "m2.sim.oscillator",
+    "uri": "modes/mode2-runtime",
+    "version": "0.1.0",
+    "sha256": "sha256:746dc1f5bbbff892215bb0838bc7a078dabc708cb716ee8eb48c6d886498d894"
+  },
+  "binary": {
+    "name": "opgrok-m1",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "3cc7833983224f1339bdd55b175769ba937cd8a7",
+    "content_hash": "sha256:9e26cd1b1d2ea608b8a59e8f51053ec3c452ccdbe234d23d9f8529ce016bc189"
+  },
+  "method": {
+    "id": "sim_prediction.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "3 ERD id(s) resolve in supergrok.sandbox.oscillator",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "mode2.call",
+        "detail": "m2.sim.oscillator 0.1.0 -> Pass sha256:746dc1f5bbbff892215bb0838bc7a078dabc708cb716ee8eb48c6d886498d894",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "predicate",
+        "detail": "/max_abs_error Le 0.000001 with observed Some(4.916900220308662e-13)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": [
+      {
+        "circuit_id": "m2.sim.oscillator",
+        "circuit_version": "0.1.0",
+        "envelope_hash": "sha256:746dc1f5bbbff892215bb0838bc7a078dabc708cb716ee8eb48c6d886498d894"
+      }
+    ]
+  },
+  "result": {
+    "observed": 4.916900220308662e-13,
+    "op": "le",
+    "pointer": "/max_abs_error",
+    "value": 1e-6
+  },
+  "verdict": "certified",
+  "provenance": "simulated",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T20:00:00Z",
+    "source_as_of": ""
+  },
+  "certificate_sha256": "sha256:cacaa3ab568306a45469460bd8ee7a3f8db6496e86496064da1e637fe2f994ff"
+}
