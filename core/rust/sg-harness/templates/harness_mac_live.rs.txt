@@ -1,0 +1,48 @@
+#![cfg(target_os = "macos")]
+//! xai-mac-only: the live xAI call of a generated OPGROK harness. Compiled only on macOS
+//! (file-level cfg). On Linux the harness has no live path and always runs dry
+//! (policy: the xAI API is never called on Linux).
+
+use serde_json::{json, Value};
+use std::env;
+use std::fs;
+use std::process::Command;
+
+pub fn key() -> Option<String> {
+    env::var("XAI_API_KEY").ok().filter(|k| !k.trim().is_empty())
+}
+
+pub fn call_grok(prompt: &str) -> Result<Value, String> {
+    let key = env::var("XAI_API_KEY").map_err(|_| "XAI_API_KEY missing".to_string())?;
+    let model = env::var("OPGROK_MODEL").unwrap_or_else(|_| "grok-4".into());
+    let body = json!({
+        "model": model,
+        "messages": [
+            {"role": "system", "content": "You are a SuperGrok node in an OPGROK harness. Be concise. Prefer JSON."},
+            {"role": "user", "content": prompt}
+        ],
+        "temperature": 0.2
+    });
+    let tmp = env::temp_dir().join("opgrok-harness-body.json");
+    fs::write(&tmp, body.to_string()).map_err(|e| e.to_string())?;
+    let auth = format!("Authorization: Bearer {key}");
+    let data_arg = format!("@{}", tmp.display());
+    let out = Command::new("curl")
+        .args([
+            "-sS",
+            "https://api.x.ai/v1/chat/completions",
+            "-H",
+            auth.as_str(),
+            "-H",
+            "Content-Type: application/json",
+            "-d",
+            data_arg.as_str(),
+        ])
+        .output()
+        .map_err(|e| e.to_string())?;
+    if !out.status.success() {
+        return Err(String::from_utf8_lossy(&out.stderr).into());
+    }
+    let v: Value = serde_json::from_slice(&out.stdout).map_err(|e| e.to_string())?;
+    Ok(v)
+}

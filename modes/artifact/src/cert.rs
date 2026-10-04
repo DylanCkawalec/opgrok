@@ -9,7 +9,7 @@
 //! `status = uncertified`, always pointed at specific ERD ids. It never becomes a fact;
 //! a later Mode 1 certificate covering the same ids is what backs the element.
 //!
-//! Hash idiom follows the APPENDIX room packs: `certificate_sha256` is sha256 over the
+//! Hash idiom follows the APPENDIX room packs (read-only reference): `certificate_sha256` is sha256 over the
 //! canonical JSON of the certificate body *without* that field.
 
 use crate::{canonical_json, sha256_hex, sha256_tag, Mode};
@@ -291,8 +291,8 @@ pub struct Prediction {
     pub response_sha256: String,
     /// True when the response came from a replay file instead of a live xAI call.
     pub replay: bool,
-    /// APPENDIX staging folder of the prototype that asked the question.
-    pub appendix_folder: String,
+    /// bin-concept folder (under `concepts/`) whose Mode 3 prototype asked the question.
+    pub concept: String,
     pub created_at: String,
     #[serde(default)]
     pub notes: Vec<String>,
@@ -323,8 +323,8 @@ impl Prediction {
         if self.erd.entity_ids.is_empty() && self.erd.relation_ids.is_empty() {
             return Err("a prediction must reference the ERD ids it predicts for".into());
         }
-        if self.appendix_folder.trim().is_empty() {
-            return Err("a prediction must name its APPENDIX staging folder".into());
+        if !self.concept.starts_with("bin-concept-") || self.concept.contains('/') || self.concept.contains("..") {
+            return Err("a prediction must name its bin-concept folder (bin-concept-<app>)".into());
         }
         Ok(())
     }

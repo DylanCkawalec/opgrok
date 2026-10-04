@@ -21,8 +21,26 @@ agents, held in a measurable view container (the envelope). *The binary is the f
 - **Mode 2 — Pure Local System Runtimes** (`opgrok-m2`): deterministic Rust, no network, no
   AI. Graph validation, simulation, the ERD usefulness metric.
 - **Mode 3 — Dynamic xAI Context & Research Gateway** (`opgrok-m3`): the only AI. Produces
-  *predicted responses* for named ERD ids — always `generated`, always `uncertified` — and
-  every Mode 3 prototype is documented under `APPENDIX/<folder>/` before promotion.
+  *predicted responses* for named ERD ids, always `generated` and always `uncertified`. Every Mode 3
+  prototype is staged inside a bin-concept (`concepts/<bin-concept>/`), never in APPENDIX.
+- **Mode 4 — Local Verification** (`opgrok-m4`): checks a bin-concept against the read-only
+  APPENDIX baseline (parity, integrity, quality, baseline untouched). It writes only its own report.
+  READY means "ready to ask the user", and nothing is copied. *Naming collision:* the user's
+  future Mac xAI binary is also called "Mode 4". Here that is Mode 3's macOS-only live module.
+- **bin-concepts** (`concepts/bin-concept-<app>/`): one Mode 1 binary per TRACN app. Its `docs/`
+  mirrors `APPENDIX/<app>/docs` path for path, built from pinned inputs. First concept:
+  `bin-concept-desk`. App model: [`docs/CANONICAL_APP_MODEL.md`](docs/CANONICAL_APP_MODEL.md).
+
+## Two rules for this tree
+
+1. **xAI is never called on Linux.** Linux builds contain no xAI endpoint and read no xAI key.
+   Mode 3 on Linux is structure only (contracts, prompts, dry-run bodies, replay fixtures
+   labelled as fixtures). The live client lives in macOS-only modules
+   (`#![cfg(target_os = "macos")]`, `sys.platform` guard), and `--features http` is a compile
+   error off macOS. Gate rule R15 enforces this on every shipped file.
+2. **All new code lives on Linux** (this tree, `/workspace/bot/opgrok`). The Mac copy
+   (`Desktop/bot:opgrok`) will be only a **changelog of Mode 4-approved docs**. A concept's docs go
+   there, or into APPENDIX, after a READY Mode 4 report and the user's decision, and only by hand.
 
 Rules, diagrams, schemas, the Lean plan: [`docs/ARCHITECTURE_MODES.md`](docs/ARCHITECTURE_MODES.md).
 Board: [`ROADMAP.circuits.md`](ROADMAP.circuits.md) (generated from `ROADMAP.circuits.json`).
@@ -32,52 +50,57 @@ Routing: [`modes/ROUTING.json`](modes/ROUTING.json). Constraints: [`proofs/CONST
 
 ```text
 modes/
-  artifact/        opgrok-circuit-artifact  shared: Envelope, Certificate, Prediction, hashing
+  artifact/        opgrok-circuit-artifact  shared: Envelope, Certificate, Prediction, PackCertificate, baseline tree hashing
   mode1-feeds/     opgrok-mode1-feeds       opgrok-m1  certify · trace · verify-cert · index
-    feeds.json     verified-feed manifest (sha256 pins)
     datasets/      local deterministic datasets (synthetic fixtures)
   mode2-runtime/   opgrok-mode2-runtime     opgrok-m2  graph-check · simulate · usefulness · verify
-  mode3-xai/       opgrok-mode3-xai         opgrok-m3  predict (--dry-run | --replay | live w/ --features http)
-  gate/            opgrok-mode-gate         check · roadmap-md [--check]
-  schemas/         JSON Schemas: envelope, certificate, prediction, intake
-  examples/        desk + oscillator ERDs, intakes, Mode 3 request, generated store/
-  ROUTING.json     circuit -> mode -> crate/binary -> APPENDIX folder
+  mode3-xai/       opgrok-mode3-xai         opgrok-m3  predict (--dry-run | --replay; live only on macOS)
+  mode4-verify/    opgrok-mode4-verify      opgrok-m4  verify <concept> --baseline <APPENDIX>
+  gate/            opgrok-mode-gate         check · roadmap-md [--check] · xai-audit · concept new|pin|layout
+  schemas/         JSON Schemas: envelope, certificate, prediction, intake, pack-certificate
+  examples/oscillator/   Mode 2 simulation example (graph, intake, out/)
+  ROUTING.json     circuit -> mode -> crate/binary (-> concept for Mode 3)
+concepts/
+  bin-concept-template/  scaffold source (LAYOUT.json, crate/*.tmpl, binary-doc templates)
+  bin-concept-desk/      CONCEPT.json · docs/ (mirrors APPENDIX/desk/docs) · inputs/ · crate/ (bin-concept-desk)
 proofs/            Lean project (stated, not yet checked) + CONSTRAINTS.json
 ROADMAP.circuits.{json,md}
-ops/scripts/supergrok_examples.sh   regenerate the whole example store (no network)
+ops/scripts/supergrok_concepts.sh   rebuild every concept + example from pinned inputs (no network)
+ENVIRONMENT.md     paths, toolchain, rebuild/run per mode
 ```
 
-The Mode 3 staging ground and human view live in the sibling repo:
-`APPENDIX/opgrok-gateway/` (gateway, template, static preview) and one initialised
-prototype, `APPENDIX/m3-desk-not-seen/`. On the review box, APPENDIX is `/workspace/opgrok-work/APPENDIX`.
+The baseline is read-only and lives outside the repo at `/workspace/bot/APPENDIX-baseline/APPENDIX`
+(pristine copy: `.../APPENDIX.orig`). Nothing in this tree writes to it. Tools take it as
+`--baseline` or `SUPERGROK_BASELINE_DIR`.
 
 ## Run it
 
 ```bash
-cargo build
-cargo test                                   # includes the mode gate
-ops/scripts/supergrok_examples.sh            # intake -> certificates -> prediction -> usefulness
-./target/debug/opgrok-m1 trace n.measure --store modes/examples/store
-SUPERGROK_APPENDIX_DIR=../APPENDIX ./target/debug/opgrok-mode-gate check
+cargo build && cargo test                                         # includes the mode gate
+ops/scripts/supergrok_concepts.sh --baseline /workspace/bot/APPENDIX-baseline/APPENDIX
+./target/debug/bin-concept-desk trace n.measure --concept concepts/bin-concept-desk
+./target/debug/opgrok-m4 verify concepts/bin-concept-desk --baseline /workspace/bot/APPENDIX-baseline/APPENDIX
+SUPERGROK_BASELINE_DIR=/workspace/bot/APPENDIX-baseline/APPENDIX ./target/debug/opgrok-mode-gate check
 ```
 
-Live Mode 3 (not exercised in this tree): `cargo build -p opgrok-mode3-xai --features http`,
-set `XAI_API_KEY`, then `opgrok-m3 predict --request <req.json> --store <store>`.
+Live Mode 3 exists only in a macOS build (`cargo build -p opgrok-mode3-xai --features http` on
+macOS). It is never built or run on this Linux box.
 
-## Status (box run, 2026-10-03 PT, rustc/cargo 1.85.1)
+## Status (box run, 2026-10-03 PT)
 
 | Check | Result |
 |---|---|
 | `cargo build` (workspace, default features) | pass |
-| `cargo test` | pass: 50 tests (artifact 13, gate 4 + 1 workspace integration, mode1 5 + 3 e2e, mode2 11, mode3 13); legacy crates have 0 tests |
-| `opgrok-mode-gate check` | PASS, with and without `SUPERGROK_APPENDIX_DIR` |
+| `cargo test --workspace` | pass: 65 tests (artifact 15, concept-desk 1, gate 7 + 1 workspace integration, mode1 5 + 3 e2e, mode2 11, mode3 14, mode4 8); legacy crates have 0 tests |
+| `opgrok-mode-gate check` | PASS (R1-R15); with `SUPERGROK_BASELINE_DIR` R14 drift also checked, PASS |
 | `opgrok-mode-gate roadmap-md --check` | in sync |
-| `cargo build -p opgrok-mode3-xai --features http` | pass; live call never made; with no key it exits 1 with `XAI_API_KEY is not set` |
+| `opgrok-mode-gate xai-audit` | 0 shipped violations; 65 gitignored box-local files listed, not modified |
+| `cargo build -p opgrok-mode3-xai --features http` on Linux | fails by design (`compile_error!`: live xAI is macOS-only) |
+| `bin-concept-desk verify-pack` | pack verifies (4 members, 5 claim certificates), tamper fails closed |
+| `opgrok-m4 verify concepts/bin-concept-desk` | READY: 15 of 15 checks pass; 70 docs listed; nothing copied |
 | `opgrok-sg status` (legacy CLI) | unchanged, works |
-| `tests/test_opgrok.py`, `tests/test_harness_contract.py` | fail at baseline 95f3e82 too (missing `fastapi`; stale Mac paths / `partial_run` assert) |
-| `cargo clippy`, `cargo fmt` | not run: not installed on the box (no rustup) |
-| Lean `lake build` | not run: Lean not installed; statements are `lean_stated` only |
+| Toolchain, clippy, fmt, Python tests, Lean | see [`ENVIRONMENT.md`](ENVIRONMENT.md) |
 
-Not done yet: Lean proofs checked; Mode 3 live HTTP call; HTTP feeds for Mode 1
-(`m1.feed.http`); `m2.graph.collapse`; splitting the legacy factory binaries into modes;
-the generated-harness template still passes the xAI key to `curl` in argv.
+Not done yet: Lean proofs checked; HTTP feeds for Mode 1 (`m1.feed.http`); `m2.graph.collapse`;
+concepts for correction, dispute, preprint, prior and vdr; the gateway (`room.*`, `memory.*`)
+as code; splitting the legacy factory binaries into modes.

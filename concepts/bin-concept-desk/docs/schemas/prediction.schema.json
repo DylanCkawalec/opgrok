@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "supergrok-tracn.prediction.v1",
+  "title": "supergrok-tracn Mode 3 PREDICTION (generated, never a fact)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec",
+    "prediction_id",
+    "question",
+    "erd",
+    "predicted",
+    "provenance",
+    "status",
+    "binary",
+    "model",
+    "request_sha256",
+    "response_sha256",
+    "replay",
+    "concept",
+    "created_at",
+    "notes",
+    "prediction_sha256"
+  ],
+  "properties": {
+    "spec": {
+      "const": "supergrok-tracn.prediction.v1"
+    },
+    "prediction_id": {
+      "type": "string",
+      "pattern": "^pred-[0-9a-f]{16}$"
+    },
+    "question": {
+      "type": "string"
+    },
+    "erd": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "graph",
+        "graph_source",
+        "graph_sha256",
+        "entity_ids",
+        "relation_ids"
+      ],
+      "properties": {
+        "graph": {
+          "type": "string",
+          "description": "app graph id, e.g. tracn.desk"
+        },
+        "graph_source": {
+          "type": "string"
+        },
+        "graph_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "relation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "predicted": {
+      "type": "object"
+    },
+    "provenance": {
+      "const": "generated"
+    },
+    "status": {
+      "const": "uncertified"
+    },
+    "binary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "mode",
+        "git_commit",
+        "content_hash"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "mode": {
+          "const": "mode3"
+        },
+        "git_commit": {
+          "type": "string",
+          "description": "git rev-parse HEAD at build time; -dirty when the tree had uncommitted changes"
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^(sha256:[0-9a-f]{64})?$",
+          "description": "sha256 of the executable that ran"
+        }
+      }
+    },
+    "model": {
+      "type": "string"
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "response_sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "replay": {
+      "type": "boolean",
+      "description": "true when no xAI call was made"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "prediction_sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "concept": {
+      "type": "string",
+      "pattern": "^bin-concept-[a-z0-9-]+$",
+      "description": "bin-concept folder under concepts/ where the Mode 3 prototype is staged"
+    }
+  }
+}

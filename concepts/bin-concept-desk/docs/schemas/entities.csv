@@ -1,0 +1,8 @@
+kind,collapses_on,properties,note
+company,issuerId,"issuerId, legalName, workingName",Class anchor.
+claim,claimRole,"claimRole, wordingNorm, numberRefs","claimRole is question, recommendation, channel_note, filing_contradiction, catalyst, kill, or falsifier. recommendation.numberRefs is a list of measure ids. A numeral in wordingNorm without a ref fails compile. Class assertion."
+measure,measureRole + name + period + unit,"measureRole, name, period, unit, value, absenceCode, lockId, modelId","measureRole is metric, price_target, base, downside, upside, consensus, position, or blotter. price_target.value is null unless modelId is set. No measure has an average origin. origin is observed only."
+model,sha256,"sha256, version, locksPrice",Class evidence.
+evidence,filingUri or sha256,"filingUri, filingDate, coverage, fetchedAt, sha256",Filing pointer or owner file.
+person,displayName inside this room,"displayName, channelLock",Trust stays Needs evidence while channelLock is null. The node is not a public profile.
+process,room id,"asOf, cutoff, audience, sourceRegister","audience is fixed owner_desk. sourceRegister is a list of lock ids, not of blobs. Class anchor for as-of and audience."

@@ -1,0 +1,127 @@
+{
+  "appId": "tracn.desk",
+  "chunks": [
+    {
+      "certificateId": "cert-ad0bd3c81991edcd",
+      "elementId": "e.gates",
+      "id": "chunk.cert-ad0bd3c81991edcd.e.gates",
+      "kind": "certificate",
+      "origin": "owner",
+      "provenance": "source",
+      "sourceId": "desk-fixture-facts",
+      "text": "desk-company's desk-measure for the year ended 2026-09-30 is 1,250,000 USD",
+      "verdict": "certified"
+    },
+    {
+      "certificateId": "cert-7c02fd5e066c4ad1",
+      "elementId": "e.sourced",
+      "id": "chunk.cert-7c02fd5e066c4ad1.e.sourced",
+      "kind": "certificate",
+      "origin": "owner",
+      "provenance": "source",
+      "sourceId": "desk-fixture-facts",
+      "text": "The desk-evidence filing is dated 2026-09-30",
+      "verdict": "certified"
+    },
+    {
+      "certificateId": "cert-a25bc56bb2b8623e",
+      "elementId": "e.states",
+      "id": "chunk.cert-a25bc56bb2b8623e.e.states",
+      "kind": "certificate",
+      "origin": "system",
+      "provenance": "core",
+      "sourceId": "erd-graph",
+      "text": "The desk room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC, lineup resolves, spine is edges",
+      "verdict": "certified"
+    },
+    {
+      "certificateId": "cert-e5e42fce9718e5f0",
+      "elementId": "n.claim",
+      "id": "chunk.cert-e5e42fce9718e5f0.n.claim",
+      "kind": "certificate",
+      "origin": "owner",
+      "provenance": "source",
+      "sourceId": "desk-fixture-facts",
+      "text": "The view cites the desk-measure as 1,500,000 USD",
+      "verdict": "refuted"
+    },
+    {
+      "certificateId": "cert-a25bc56bb2b8623e",
+      "elementId": "n.company",
+      "id": "chunk.cert-a25bc56bb2b8623e.n.company",
+      "kind": "certificate",
+      "origin": "system",
+      "provenance": "core",
+      "sourceId": "erd-graph",
+      "text": "The desk room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC, lineup resolves, spine is edges",
+      "verdict": "certified"
+    },
+    {
+      "certificateId": "cert-7c02fd5e066c4ad1",
+      "elementId": "n.evidence",
+      "id": "chunk.cert-7c02fd5e066c4ad1.n.evidence",
+      "kind": "certificate",
+      "origin": "owner",
+      "provenance": "source",
+      "sourceId": "desk-fixture-facts",
+      "text": "The desk-evidence filing is dated 2026-09-30",
+      "verdict": "certified"
+    },
+    {
+      "elementId": "n.gap",
+      "id": "chunk.pred-b4d19b4d28a9beb1.n.gap",
+      "kind": "prediction",
+      "origin": "generated",
+      "predictionId": "pred-b4d19b4d28a9beb1",
+      "provenance": "generated",
+      "status": "uncertified",
+      "text": "GENERATED (not a fact): For the desk fixture room: which items are most likely on the owner's not_seen list, and is the model file likely to lock a price target?"
+    },
+    {
+      "certificateId": "cert-ad0bd3c81991edcd",
+      "elementId": "n.measure",
+      "id": "chunk.cert-ad0bd3c81991edcd.n.measure",
+      "kind": "certificate",
+      "origin": "owner",
+      "provenance": "source",
+      "sourceId": "desk-fixture-facts",
+      "text": "desk-company's desk-measure for the year ended 2026-09-30 is 1,250,000 USD",
+      "verdict": "certified"
+    },
+    {
+      "elementId": "n.model",
+      "id": "chunk.pred-b4d19b4d28a9beb1.n.model",
+      "kind": "prediction",
+      "origin": "generated",
+      "predictionId": "pred-b4d19b4d28a9beb1",
+      "provenance": "generated",
+      "status": "uncertified",
+      "text": "GENERATED (not a fact): For the desk fixture room: which items are most likely on the owner's not_seen list, and is the model file likely to lock a price target?"
+    },
+    {
+      "certificateId": "cert-1cff837f70e52b3a",
+      "elementId": "n.person",
+      "id": "chunk.cert-1cff837f70e52b3a.n.person",
+      "kind": "certificate",
+      "origin": "owner",
+      "provenance": "source",
+      "sourceId": "desk-fixture-facts",
+      "text": "The channel-check person has a channel lock on file",
+      "verdict": "inconclusive"
+    },
+    {
+      "elementId": "n.process",
+      "id": "chunk.gap.n.process",
+      "kind": "uncovered",
+      "origin": null,
+      "text": "n.process has no certificate and no prediction."
+    }
+  ],
+  "conceptId": "bin-concept-desk",
+  "kind": "supergrok-tracn.concept-graph-rag.v1",
+  "stats": {
+    "certificate": 8,
+    "prediction": 2,
+    "uncovered": 1
+  }
+}

@@ -1,0 +1,28 @@
+[package]
+name = "opgrok-concept-desk"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "bin-concept-desk: the desk app as a predictable Mode 1 binary (intake -> pinned dataset / Mode 2 -> certificates -> sealed concept pack)"
+publish = false
+
+[package.metadata.supergrok]
+# A bin-concept binary is a Mode 1 binary: it issues certificates. It links the Mode 1
+# library and Mode 2 pure compute, never Mode 3.
+mode = "mode1"
+concept = "bin-concept-desk"
+
+[dependencies]
+opgrok-circuit-artifact = { path = "../../../modes/artifact" }
+opgrok-mode1-feeds = { path = "../../../modes/mode1-feeds" }
+opgrok-mode2-runtime = { path = "../../../modes/mode2-runtime" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+
+[[bin]]
+name = "bin-concept-desk"
+path = "src/main.rs"

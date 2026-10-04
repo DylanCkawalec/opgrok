@@ -1,9 +1,9 @@
 //! `opgrok-m2` — supergrok-tracn Mode 2 circuits (pure local compute, no network, no AI).
 //!
 //! ```text
-//! opgrok-m2 graph-check --graph APPENDIX/desk/docs/graph.json [--out env.json]
+//! opgrok-m2 graph-check --graph concepts/bin-concept-desk/inputs/erd.graph.json [--out env.json]
 //! opgrok-m2 simulate [--k 4 --c 0.4 --dt 0.001 --steps 10000] [--out env.json]
-//! opgrok-m2 usefulness --graph G --store modes/examples/store [--out env.json]
+//! opgrok-m2 usefulness --graph G --store concepts/bin-concept-desk/docs/out [--out env.json]
 //! opgrok-m2 verify env.json
 //! ```
 //! Exit codes: 0 PASS, 2 FAIL verdict, 1 usage / input error.
@@ -11,7 +11,7 @@
 use clap::{Parser, Subcommand};
 use opgrok_circuit_artifact::{Envelope, Verdict};
 use opgrok_circuit_artifact::cert::{Certificate, Prediction};
-use opgrok_mode2_runtime::usefulness::{self, Loaded};
+use opgrok_mode2_runtime::usefulness;
 use opgrok_mode2_runtime::{graph, sim};
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -85,19 +85,7 @@ fn emit(env: &Envelope, out: Option<PathBuf>) -> ExitCode {
     if env.verdict == Verdict::Pass { ExitCode::SUCCESS } else { ExitCode::from(2) }
 }
 
-fn load_dir<T: serde::de::DeserializeOwned>(store: &std::path::Path, sub: &str) -> Result<Vec<Loaded<T>>, String> {
-    let dir = store.join(sub);
-    let mut out = Vec::new();
-    let Ok(rd) = std::fs::read_dir(&dir) else { return Ok(out) };
-    let mut paths: Vec<PathBuf> = rd.filter_map(|e| e.ok().map(|e| e.path())).filter(|p| p.extension().is_some_and(|x| x == "json")).collect();
-    paths.sort();
-    for p in paths {
-        let raw = std::fs::read_to_string(&p).map_err(|e| format!("read {}: {e}", p.display()))?;
-        let item: T = serde_json::from_str(&raw).map_err(|e| format!("parse {}: {e}", p.display()))?;
-        out.push(Loaded { path: format!("{sub}/{}", p.file_name().unwrap().to_string_lossy()), item });
-    }
-    Ok(out)
-}
+use usefulness::load_dir;
 
 fn main() -> ExitCode {
     match Cli::parse().cmd {

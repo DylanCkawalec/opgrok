@@ -74,7 +74,7 @@
     {
       "id": "C-S1",
       "circuit": "m2.sim.oscillator",
-      "statement": "Discrete energy is non-increasing step to step (tolerance 1e-12\u00b7E0); continuous dE/dt = -c v^2 <= 0.",
+      "statement": "Discrete energy is non-increasing step to step (tolerance 1e-12·E0); continuous dE/dt = -c v^2 <= 0.",
       "rust": "sim::simulate",
       "lean": null,
       "status": "runtime_checked",
@@ -180,12 +180,91 @@
     {
       "id": "C-P1",
       "circuit": "m3.xai.predict",
-      "statement": "A prediction is provenance=generated, status=uncertified, targets ERD ids, and names its APPENDIX folder.",
+      "statement": "A prediction is provenance=generated, status=uncertified, targets ERD ids, and names the bin-concept it is staged in (concepts/<concept>/).",
       "rust": "cert::Prediction::check_rules",
       "lean": null,
       "status": "runtime_checked",
       "tests": [
         "contract::tests::strict_reply_parsing"
+      ]
+    },
+    {
+      "id": "C-PK1",
+      "circuit": "concept.desk.build",
+      "statement": "The concept pack certificate verifies over its four members, tamper/graph.json fails closed, and the docs/ root copies equal docs/out/.",
+      "rust": "opgrok_circuit_artifact::pack::PackCertificate::verify_with; bin-concept-desk verify-pack",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "pack::tests (artifact)",
+        "mode4 I4 on the real concept"
+      ]
+    },
+    {
+      "id": "C-PK2",
+      "circuit": "concept.desk.build",
+      "statement": "No generated-only element is marked as fact (generatedSavedWrites = 0, the concept form of pcvcSavedWrites = 0); sealing refuses otherwise.",
+      "rust": "pack::generated_saved_writes; PackCertificate::seal",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "pack::tests (artifact)"
+      ]
+    },
+    {
+      "id": "C-M4-P",
+      "circuit": "m4.concept.verify",
+      "statement": "Parity: the concept's docs/ holds every file and folder of the matching (or nearest) APPENDIX app, and the CONCEPT.json baseline pin equals the baseline tree hash.",
+      "rust": "opgrok_mode4_verify::verify (P1-P3)",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "mode4 tests::synthetic_concept_*"
+      ]
+    },
+    {
+      "id": "C-M4-I",
+      "circuit": "m4.concept.verify",
+      "statement": "Integrity: sha256 manifest of every doc/output/input/crate file; every certificate, prediction, envelope and the pack verify; schemas validate their instances; probe routing is complete, ordered, lawful and pcvc-tagged.",
+      "rust": "opgrok_mode4_verify::verify (I1-I5)",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "mode4 tests::synthetic_concept_*"
+      ]
+    },
+    {
+      "id": "C-M4-Q",
+      "circuit": "m4.concept.verify",
+      "statement": "Quality: binary docs present, usefulness recorded and reproducible, no generated-only claim presented as fact, local links resolve, traces recorded, no scaffold stubs left.",
+      "rust": "opgrok_mode4_verify::verify (Q1-Q6)",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "mode4 tests::synthetic_concept_*"
+      ]
+    },
+    {
+      "id": "C-M4-RO",
+      "circuit": "m4.concept.verify",
+      "statement": "Mode 4 never writes to the baseline: writes inside it are refused and the baseline tree hash is equal before and after the run.",
+      "rust": "opgrok_mode4_verify::{inside, write_report}; M4-RO check",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "mode4 tests::refuses_to_write_inside_baseline"
+      ]
+    },
+    {
+      "id": "C-X1",
+      "circuit": "m3.xai.predict",
+      "statement": "No Linux build or run path names the xAI endpoint or reads the xAI key: they exist only in macOS-only modules (#![cfg(target_os = \"macos\")] / sys.platform guard); `--features http` is a compile error off macOS.",
+      "rust": "opgrok_mode3_xai::mac_live; compile_error! in lib.rs; gate R15",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "gate tests::xai_outside_mac_only_modules_is_caught",
+        "config::tests::linux_build_reads_no_key_and_has_no_endpoint"
       ]
     }
   ]

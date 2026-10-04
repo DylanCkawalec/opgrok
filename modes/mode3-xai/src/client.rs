@@ -23,7 +23,7 @@ pub enum XaiError {
 impl std::fmt::Display for XaiError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            XaiError::NoKey => f.write_str("XAI_API_KEY is not set"),
+            XaiError::NoKey => f.write_str("no xAI key: live calls exist only in the macOS build (Linux: --dry-run / --replay)"),
             XaiError::Transport(s) => write!(f, "transport: {s}"),
             XaiError::Status(c, s) => write!(f, "http {c}: {s}"),
             XaiError::Exhausted { attempts, last } => write!(f, "gave up after {attempts} attempts: {last}"),
@@ -100,35 +100,8 @@ impl<T: Transport, C: Clock, S: Sleeper> XaiClient<T, C, S> {
     }
 }
 
-/// Live HTTPS transport (feature `http`).
-#[cfg(feature = "http")]
-pub struct UreqTransport;
-
-#[cfg(feature = "http")]
-impl Transport for UreqTransport {
-    fn post_json(&mut self, url: &str, bearer: &str, body: &Value, timeout_s: u64) -> Result<HttpReply, String> {
-        let req = ureq::post(url)
-            .set("Authorization", bearer)
-            .set("Content-Type", "application/json")
-            .set("User-Agent", "supergrok-tracn-m3/0.1")
-            .timeout(std::time::Duration::from_secs(timeout_s));
-        match req.send_json(body.clone()) {
-            Ok(resp) => {
-                let status = resp.status();
-                let body: Value = resp.into_json().map_err(|e| e.to_string())?;
-                Ok(HttpReply { status, retry_after_ms: None, body })
-            }
-            Err(ureq::Error::Status(status, resp)) => {
-                let retry_after_ms = resp.header("retry-after").and_then(parse_retry_after);
-                let body = resp.into_json::<Value>().unwrap_or(Value::Null);
-                Ok(HttpReply { status, retry_after_ms, body })
-            }
-            Err(e) => Err(e.to_string()),
-        }
-    }
-}
-
-#[cfg(not(feature = "http"))]
+// The live transport lives in `crate::mac_live` (macOS only).
+#[cfg(not(all(feature = "http", target_os = "macos")))]
 #[allow(dead_code)]
 fn _keep_parse_retry_after_used() -> Option<u64> {
     parse_retry_after("0")
@@ -164,12 +137,16 @@ mod tests {
     }
 
     fn cfg(key: bool) -> XaiConfig {
-        XaiConfig::from_lookup(|k| match k {
-            "XAI_API_KEY" if key => Some("xai-test".into()),
+        let c = XaiConfig::from_lookup(|k| match k {
             "SUPERGROK_XAI_RPM" => Some("60".into()),
             "SUPERGROK_XAI_BURST" => Some("1".into()),
             _ => None,
-        })
+        });
+        if key {
+            c.with_api_key("xai-test")
+        } else {
+            c
+        }
     }
 
     fn client(key: bool, script: Vec<Result<HttpReply, String>>) -> XaiClient<Script, FakeClock, FakeSleeper> {

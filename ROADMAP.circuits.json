@@ -1,12 +1,12 @@
 {
   "spec": "supergrok-tracn.roadmap.v1",
-  "title": "supergrok-tracn \u2014 local binary roadmap",
-  "description": "Each row is one binary circuit: a single context tool for agents, held in a measurable view (typed envelope). Facts come only from Mode 1 certificates (system, pinned source, or deterministic simulation). Mode 3 output is labeled `generated` and is never a fact. Machine-readable source: `ROADMAP.circuits.json`; routing: `modes/ROUTING.json`; constraints: `proofs/CONSTRAINTS.json`.",
+  "title": "supergrok-tracn — local binary roadmap",
+  "description": "Each row is one binary circuit: a single context tool for agents, held in a measurable view (typed envelope). Facts come only from Mode 1 certificates (system, pinned source, or deterministic simulation). Mode 3 output is labeled `generated` and is never a fact; on Linux Mode 3 is structure only (dry-run bodies and recorded replay fixtures, never a live xAI call). Each app concept lives in `concepts/bin-concept-<app>/`; Mode 4 checks it against the sealed, read-only APPENDIX baseline and ends in a report. Machine-readable source: `ROADMAP.circuits.json`; routing: `modes/ROUTING.json`; constraints: `proofs/CONSTRAINTS.json`.",
   "legend": {
     "implemented": "builds, has tests, ran on this box",
-    "skeleton": "builds and is unit-tested; the external path (live xAI / HTTP) has not been exercised",
+    "skeleton": "builds and is unit-tested; the external path (live xAI, macOS only / HTTP) has not been exercised",
     "planned": "named and routed, no code yet",
-    "legacy": "v1.0.0 factory binary; not a Mode 1/2/3 circuit yet (mixes local craft with xAI runs)",
+    "legacy": "v1.0.0 factory binary; not a Mode 1/2/3/4 circuit yet (generated harnesses run dry on Linux; live only in a macOS build)",
     "runtime_checked": "checked on each run's data only",
     "lean_stated": "a Lean statement exists in proofs/ but has NOT been machine-checked (Lean is not installed here)",
     "none": "no formal statement"
@@ -131,7 +131,7 @@
           "status": "runtime_checked"
         }
       ],
-      "next": "run over every APPENDIX/<room>/docs/out/graph.json in CI"
+      "next": "run over each concept's inputs/erd.graph.json and, read-only, over APPENDIX/<room>/docs/out/graph.json"
     },
     {
       "id": "m2.sim.oscillator",
@@ -206,11 +206,11 @@
       "status": "skeleton",
       "binary": "opgrok-m3 predict",
       "inputs": [
-        "m3 request (ERD ids, question, predicted_schema, appendix_folder)",
+        "m3 request (ERD ids, question, predicted_schema, concept)",
         "ERD graph.json"
       ],
       "outputs": [
-        "predictions/<pred-id>.json (generated, uncertified)",
+        "concepts/<concept>/docs/out/predictions/<pred-id>.json (generated, uncertified)",
         "envelope(mode3, staged)"
       ],
       "provenance": [
@@ -228,10 +228,14 @@
         {
           "constraint": "C-P1",
           "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-X1",
+          "status": "runtime_checked"
         }
       ],
-      "next": "first live run with --features http once a key is present; compare against a Mode 1 certificate",
-      "appendix_folder": "opgrok-gateway"
+      "next": "Linux: none (structure only; replay of recorded fixtures). A live run happens only in a macOS build with the owner key, then is compared against a Mode 1 certificate.",
+      "concept": "bin-concept-desk"
     },
     {
       "id": "m3.question-matrix",
@@ -248,8 +252,99 @@
         "generated"
       ],
       "proof": [],
-      "next": "stage under APPENDIX before any code",
-      "appendix_folder": "opgrok-gateway"
+      "next": "design inside concepts/bin-concept-desk/docs/schemas/probe-routing.json first (pcvc tags), no code yet",
+      "concept": "bin-concept-desk"
+    },
+    {
+      "id": "concept.desk.build",
+      "mode": "mode1",
+      "status": "implemented",
+      "binary": "bin-concept-desk build",
+      "concept": "bin-concept-desk",
+      "inputs": [
+        "concepts/bin-concept-desk/inputs/{intake.json, feeds.json, datasets/*.csv, erd.graph.json}",
+        "docs/out/predictions/ (Mode 3 replay, if any)"
+      ],
+      "outputs": [
+        "docs/out/{certificates, envelopes, runs, usefulness, INDEX.json, TRACE.txt}",
+        "docs/out pack: graph.json, graph-rag.json, letter.pdf, sources/source.json, CERTIFICATE.json, tamper/graph.json",
+        "docs/{graph.json, letter.pdf, CERTIFICATE.json} root copies"
+      ],
+      "provenance": [
+        "core",
+        "source",
+        "simulated"
+      ],
+      "proof": [
+        {
+          "constraint": "C-M1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PK1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PK2",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "probe answers -> ERD writes for owner-note routes (route d) as typed records"
+    },
+    {
+      "id": "m4.concept.verify",
+      "mode": "mode4",
+      "status": "implemented",
+      "binary": "opgrok-m4 verify",
+      "concept": null,
+      "inputs": [
+        "concepts/<concept>/ (docs, inputs, crate, CONCEPT.json)",
+        "APPENDIX baseline (read-only)"
+      ],
+      "outputs": [
+        "docs/out/mode4/{READINESS.json, READINESS.md, envelope.json}: per-check pass/fail, doc list with sha256 and APPENDIX target paths, final step 'ready to ask the user'"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-M4-P",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-M4-I",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-M4-Q",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-M4-RO",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "user decides; Mode 4 never copies into APPENDIX"
+    },
+    {
+      "id": "tool.concept.scaffold",
+      "mode": "control-plane",
+      "status": "implemented",
+      "binary": "opgrok-mode-gate concept new|pin|layout",
+      "concept": null,
+      "inputs": [
+        "APPENDIX baseline layout (read-only)",
+        "concepts/bin-concept-template/"
+      ],
+      "outputs": [
+        "concepts/bin-concept-<app>/ with marked stubs + SCAFFOLD-TODO.md"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [],
+      "next": "scaffold the next four rooms (correction, dispute, preprint, prior)"
     },
     {
       "id": "cp.opgrok-sg",
@@ -291,11 +386,11 @@
         "goal"
       ],
       "outputs": [
-        "generated harness crate (calls xAI via curl)"
+        "generated harness crate (live xAI call only in src/mac_live.rs, macOS only; dry on Linux)"
       ],
       "provenance": [],
       "proof": [],
-      "next": "generated harnesses are Mode 3 and must stage in APPENDIX"
+      "next": "generated harnesses are Mode 3 in shape; stage them as bin-concepts before promotion"
     }
   ]
 }

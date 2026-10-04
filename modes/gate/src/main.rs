@@ -1,9 +1,23 @@
 //! `opgrok-mode-gate check | roadmap-md [--check]`, run from the repo root.
 
+mod scaffold;
+
 use opgrok_mode_gate::*;
 use serde_json::Value;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
+
+/// Where `xai-audit` looks (including gitignored, box-local files).
+const XAI_AUDIT_ROOTS: &[&str] = &[".", ];
+
+/// R15 scope: every file git would ship (tracked + untracked-not-ignored).
+fn shipped_files(repo: &Path) -> Result<Vec<PathBuf>, String> {
+    let out = Command::new("git").args(["ls-files", "-z", "--cached", "--others", "--exclude-standard"]).current_dir(repo).output().map_err(|e| format!("git ls-files: {e}"))?;
+    if !out.status.success() {
+        return Err(format!("git ls-files: {}", String::from_utf8_lossy(&out.stderr)));
+    }
+    Ok(out.stdout.split(|b| *b == 0).filter(|s| !s.is_empty()).map(|s| repo.join(String::from_utf8_lossy(s).as_ref())).collect())
+}
 
 fn read_json(p: &Path) -> Result<Value, String> {
     let raw = std::fs::read_to_string(p).map_err(|e| format!("read {}: {e}", p.display()))?;
@@ -30,11 +44,17 @@ pub fn cargo_metadata(repo: &Path) -> Result<Value, String> {
 }
 
 fn usefulness_rows(repo: &Path) -> Vec<(String, Value)> {
-    let dir = repo.join("modes/examples/store/usefulness");
     let mut rows = Vec::new();
-    let Ok(rd) = std::fs::read_dir(&dir) else { return rows };
-    let mut paths: Vec<PathBuf> = rd.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "json")).collect();
-    paths.sort();
+    let mut paths: Vec<PathBuf> = Vec::new();
+    for parent in ["concepts", "modes/examples"] {
+        let Ok(rd) = std::fs::read_dir(repo.join(parent)) else { continue };
+        for e in rd.flatten() {
+            let dir = if parent == "concepts" { e.path().join("docs/out/usefulness") } else { e.path().join("out/usefulness") };
+            let Ok(u) = std::fs::read_dir(&dir) else { continue };
+            paths.extend(u.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "json") && !p.file_name().unwrap().to_string_lossy().starts_with("._")));
+        }
+    }
+    paths.sort_by_key(|p| p.file_name().map(|n| n.to_os_string()));
     for p in paths {
         if let Ok(v) = read_json(&p) {
             rows.push((v["output"]["graph"].as_str().unwrap_or("?").to_string(), v["output"]["metrics"].clone()));
@@ -59,8 +79,12 @@ pub fn run_check(repo: &Path) -> Result<Vec<Violation>, String> {
     let routing = read_json(&repo.join("modes/ROUTING.json"))?;
     let roadmap = read_json(&repo.join("ROADMAP.circuits.json"))?;
     let constraints = read_json(&repo.join("proofs/CONSTRAINTS.json"))?;
-    let appendix = std::env::var("SUPERGROK_APPENDIX_DIR").ok().map(PathBuf::from);
-    out.extend(check_routing(&routing, &roadmap, &constraints, &modes, appendix.as_deref(), repo));
+    out.extend(check_routing(&routing, &roadmap, &constraints, &modes, repo));
+    out.extend(check_no_appendix_writers(repo, &[("modes/ROUTING.json", &routing), ("ROADMAP.circuits.json", &roadmap)]));
+    let baseline = std::env::var("SUPERGROK_BASELINE_DIR").ok().map(PathBuf::from);
+    out.extend(check_concepts(repo, &modes, baseline.as_deref()));
+    out.extend(check_mode3_http_mac_only(&meta));
+    out.extend(check_xai_mac_only(repo, &shipped_files(repo)?));
     let md = render_roadmap_md(&roadmap, &usefulness_rows(repo));
     if std::fs::read_to_string(repo.join("ROADMAP.circuits.md")).ok().as_deref() != Some(md.as_str()) {
         out.push(Violation { rule: "R6-board-sync", subject: "ROADMAP.circuits.md".into(), detail: "out of date; run `opgrok-mode-gate roadmap-md`".into() });
@@ -74,8 +98,8 @@ fn main() -> ExitCode {
     match args.first().map(String::as_str) {
         Some("check") => match run_check(&repo) {
             Ok(v) if v.is_empty() => {
-                let appendix = std::env::var("SUPERGROK_APPENDIX_DIR").map(|a| format!(" (APPENDIX staging checked in {a})")).unwrap_or_else(|_| " (APPENDIX staging folders NOT checked: set SUPERGROK_APPENDIX_DIR)".into());
-                println!("MODE GATE: PASS — dependency rules R1–R4, source scan R5, board sync R6, routing R7–R8, proof honesty R9{appendix}");
+                let base = std::env::var("SUPERGROK_BASELINE_DIR").map(|a| format!("; R14 baseline drift checked read-only against {a}")).unwrap_or_else(|_| "; R14 baseline drift NOT checked (set SUPERGROK_BASELINE_DIR to a read-only APPENDIX)".into());
+                println!("MODE GATE: PASS — R1–R4 dependencies, R5 source scan, R6 board sync, R7 one mode, R8 Mode 3 staged in concepts/, R9 proof honesty, R10 Mode 4 local, R11 APPENDIX read-only, R12–R13 concept shape + schema sync, R15 xAI macOS-only{base}");
                 ExitCode::SUCCESS
             }
             Ok(v) => {
@@ -122,8 +146,39 @@ fn main() -> ExitCode {
                 }
             }
         }
+        Some("xai-audit") => {
+            // Informational: also lists gitignored, box-local files that R15 does not gate.
+            let all = walk_files(&repo, XAI_AUDIT_ROOTS);
+            let shipped: std::collections::BTreeSet<PathBuf> = shipped_files(&repo).unwrap_or_default().into_iter().map(|p| p.canonicalize().unwrap_or(p)).collect();
+            let v = check_xai_mac_only(&repo, &all);
+            let mut by_file: std::collections::BTreeMap<String, usize> = std::collections::BTreeMap::new();
+            for x in &v {
+                *by_file.entry(x.subject.clone()).or_default() += 1;
+            }
+            let mut gated = 0;
+            for (f, n) in &by_file {
+                let p = repo.join(f);
+                let is_shipped = shipped.contains(&p.canonicalize().unwrap_or(p));
+                if is_shipped {
+                    gated += 1;
+                }
+                println!("{:<8} {n:>3}  {f}", if is_shipped { "SHIPPED" } else { "local" });
+            }
+            println!("xai-audit: {} file(s) name the xAI endpoint or read the key outside a mac-only module; {gated} shipped (gated by R15), {} gitignored/box-local (not gated, not modified)", by_file.len(), by_file.len() - gated);
+            ExitCode::SUCCESS
+        }
+        Some("concept") => match scaffold::run(&repo, &args[1..]) {
+            Ok(msg) => {
+                print!("{msg}");
+                ExitCode::SUCCESS
+            }
+            Err(e) => {
+                eprintln!("error: {e}");
+                ExitCode::from(1)
+            }
+        },
         _ => {
-            eprintln!("usage: opgrok-mode-gate check | roadmap-md [--check]   (run from repo root or set SUPERGROK_REPO)");
+            eprintln!("usage: opgrok-mode-gate check | roadmap-md [--check] | concept new <APP> --baseline <APPENDIX> [--like <app>] | concept pin <concept-dir> --baseline <APPENDIX>\n       (run from repo root or set SUPERGROK_REPO)");
             ExitCode::from(1)
         }
     }

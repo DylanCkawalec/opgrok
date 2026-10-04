@@ -1,0 +1,44 @@
+{
+  "certificates": [
+    {
+      "binary": "opgrok-m1@0.1.0",
+      "certificate_sha256": "sha256:52205838be647341c89653f3082699647fb4abdf77bb60ac7423047b6b5fa28f",
+      "claim": "RK4 (dt=1e-3, 10k steps) stays within 1e-6 of the closed-form prediction for k=4, c=0.4",
+      "claim_id": "osc.s1.rk4-matches-prediction",
+      "entity_ids": [
+        "n.system",
+        "n.prediction"
+      ],
+      "git_commit": "f78db1f98a3caf59a49ebec9abbfe1c92a3d0ddf-dirty",
+      "graph": "supergrok.sandbox.oscillator",
+      "id": "cert-ac583d8f7bb3e210",
+      "integrity": true,
+      "path": "certificates/cert-ac583d8f7bb3e210.json",
+      "provenance": "simulated",
+      "relation_ids": [
+        "e.predicts"
+      ],
+      "verdict": "certified"
+    }
+  ],
+  "envelopes": [
+    {
+      "circuit_id": "m1.intake.certify",
+      "content_hash": "sha256:4422f11f5d5cfad1e30879b7d87e6301890de1400cc5b3b77121ea3a215d3f5d",
+      "integrity": true,
+      "mode": "mode1",
+      "path": "envelopes/m1.intake.certify-4422f11f5d5c.json",
+      "verdict": "PASS"
+    },
+    {
+      "circuit_id": "m2.sim.oscillator",
+      "content_hash": "sha256:be691c9520c70eb711224bd9a46de5b76ad9fe506e1ec9d2a6db29b78cfc3f5b",
+      "integrity": true,
+      "mode": "mode2",
+      "path": "envelopes/m2.sim.oscillator-be691c9520c7.json",
+      "verdict": "PASS"
+    }
+  ],
+  "predictions": [],
+  "spec": "supergrok-tracn.store-index.v1"
+}

@@ -35,7 +35,8 @@
       "enum": [
         "mode1",
         "mode2",
-        "mode3"
+        "mode3",
+        "mode4"
       ]
     },
     "input_schema": {
@@ -91,15 +92,17 @@
         {
           "type": "object",
           "required": [
-            "appendix_folder",
+            "concept",
             "status"
           ],
           "properties": {
-            "appendix_folder": {
-              "type": "string"
-            },
             "status": {
               "type": "string"
+            },
+            "concept": {
+              "type": "string",
+              "pattern": "^bin-concept-[a-z0-9-]+$",
+              "description": "bin-concept folder under concepts/ where the Mode 3 prototype is staged"
             }
           }
         }
@@ -144,7 +147,8 @@
           "enum": [
             "external-feed-io",
             "local-compute",
-            "external-xai"
+            "external-xai",
+            "local-verify"
           ]
         },
         "wall_time_us": {

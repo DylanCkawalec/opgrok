@@ -10,7 +10,10 @@ members = [
     "modes/mode1-feeds",
     "modes/mode2-runtime",
     "modes/mode3-xai",
+    "modes/mode4-verify",
     "modes/gate",
+    # bin-concepts: one folder per app concept (see concepts/README.md)
+    "concepts/bin-concept-desk/crate",
 ]
 default-members = [
     "core/rust/sg-runtime",
@@ -21,10 +24,12 @@ default-members = [
     "modes/mode1-feeds",
     "modes/mode2-runtime",
     "modes/mode3-xai",
+    "modes/mode4-verify",
     "modes/gate",
+    "concepts/bin-concept-desk/crate",
 ]
 # Generated harness crates must never join this workspace.
-exclude = ["core/binaries"]
+exclude = ["core/binaries", "concepts/bin-concept-template"]
 
 [workspace.package]
 edition = "2021"
@@ -37,7 +42,7 @@ homepage = "https://github.com/DylanCkawalec/opgrok"
 
 [workspace.dependencies]
 serde = { version = "1.0.228", features = ["derive"] }
-serde_json = "1.0.145"
+serde_json = { version = "1.0.145", features = ["float_roundtrip"] }
 anyhow = "1.0.100"
 thiserror = "2.0.17"
 clap = { version = "4.5.53", features = ["derive"] }

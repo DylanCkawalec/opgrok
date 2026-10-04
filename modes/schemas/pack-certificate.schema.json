@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "supergrok-tracn.pack-certificate.v1",
+  "title": "supergrok-tracn concept pack CERTIFICATE (out/CERTIFICATE.json of a bin-concept)",
+  "description": "Sealed by the concept's Mode 1 binary over docs/out/{graph.json, graph-rag.json, letter.pdf, sources/source.json}. Same idiom as an APPENDIX room out/CERTIFICATE.json (members hashed, records over canonical nodes/edges/lineup, self hash). certificateSha256 = sha256 over canonical JSON of every other field. generatedSavedWrites must be 0: no generated-only element is marked as fact.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "appId",
+    "conceptId",
+    "packedAt",
+    "binary",
+    "members",
+    "records",
+    "claimCertificates",
+    "generatedSavedWrites",
+    "parentCertificateSha256",
+    "certificateSha256"
+  ],
+  "properties": {
+    "kind": {
+      "const": "supergrok-tracn.pack-certificate.v1"
+    },
+    "appId": {
+      "type": "string",
+      "pattern": "^tracn\\.[a-z0-9-]+$"
+    },
+    "conceptId": {
+      "type": "string",
+      "pattern": "^bin-concept-[a-z0-9-]+$"
+    },
+    "packedAt": {
+      "type": "string",
+      "minLength": 20
+    },
+    "binary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "mode",
+        "git_commit",
+        "content_hash"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "mode": {
+          "const": "mode1"
+        },
+        "git_commit": {
+          "type": "string",
+          "description": "git rev-parse HEAD at build time; -dirty when the tree had uncommitted changes"
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^(sha256:[0-9a-f]{64})?$",
+          "description": "sha256 of the executable that ran"
+        }
+      }
+    },
+    "members": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "graph.json",
+        "graph-rag.json",
+        "letter.pdf",
+        "sources/source.json"
+      ],
+      "properties": {
+        "graph.json": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "graph-rag.json": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "letter.pdf": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "sources/source.json": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "records": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodes",
+        "edges",
+        "lineup"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "edges": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "lineup": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "claimCertificates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "certificateSha256",
+          "verdict"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^cert-[0-9a-f]{16}$"
+          },
+          "certificateSha256": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "verdict": {
+            "enum": [
+              "certified",
+              "refuted",
+              "simulated",
+              "inconclusive"
+            ]
+          }
+        }
+      }
+    },
+    "generatedSavedWrites": {
+      "const": 0
+    },
+    "parentCertificateSha256": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      ]
+    },
+    "certificateSha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

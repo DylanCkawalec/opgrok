@@ -1,0 +1,148 @@
+{
+  "certificates": [
+    {
+      "binary": "bin-concept-desk@0.1.0",
+      "certificate_sha256": "sha256:3867825172a78978eb1d369d8936e8286053f51566cc526890119f80bc16b077",
+      "claim": "The channel-check person has a channel lock on file",
+      "claim_id": "desk.c5.channel-lock",
+      "entity_ids": [
+        "n.person"
+      ],
+      "git_commit": "f78db1f98a3caf59a49ebec9abbfe1c92a3d0ddf-dirty",
+      "graph": "tracn.desk",
+      "id": "cert-1cff837f70e52b3a",
+      "integrity": true,
+      "path": "certificates/cert-1cff837f70e52b3a.json",
+      "provenance": "source",
+      "relation_ids": [],
+      "verdict": "inconclusive"
+    },
+    {
+      "binary": "bin-concept-desk@0.1.0",
+      "certificate_sha256": "sha256:8021338ae690a858e58add8fcb19adde0e81354a9545efa8def81aa5c791b392",
+      "claim": "The desk-evidence filing is dated 2026-09-30",
+      "claim_id": "desk.c2.filing-date",
+      "entity_ids": [
+        "n.evidence"
+      ],
+      "git_commit": "f78db1f98a3caf59a49ebec9abbfe1c92a3d0ddf-dirty",
+      "graph": "tracn.desk",
+      "id": "cert-7c02fd5e066c4ad1",
+      "integrity": true,
+      "path": "certificates/cert-7c02fd5e066c4ad1.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.sourced"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-desk@0.1.0",
+      "certificate_sha256": "sha256:9d57aa0740490a25fc4a021bd701f838ddfa1e7ba8c513172e9d73054fd38f9a",
+      "claim": "The desk room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC, lineup resolves, spine is edges",
+      "claim_id": "desk.c4.graph-sound",
+      "entity_ids": [
+        "n.company"
+      ],
+      "git_commit": "f78db1f98a3caf59a49ebec9abbfe1c92a3d0ddf-dirty",
+      "graph": "tracn.desk",
+      "id": "cert-a25bc56bb2b8623e",
+      "integrity": true,
+      "path": "certificates/cert-a25bc56bb2b8623e.json",
+      "provenance": "core",
+      "relation_ids": [
+        "e.states"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-desk@0.1.0",
+      "certificate_sha256": "sha256:986243d6cee9624bc715c702ffa172e2c4cdf76a81e01b789fcf19eb35881acc",
+      "claim": "desk-company's desk-measure for the year ended 2026-09-30 is 1,250,000 USD",
+      "claim_id": "desk.c1.measure-locked",
+      "entity_ids": [
+        "n.measure"
+      ],
+      "git_commit": "f78db1f98a3caf59a49ebec9abbfe1c92a3d0ddf-dirty",
+      "graph": "tracn.desk",
+      "id": "cert-ad0bd3c81991edcd",
+      "integrity": true,
+      "path": "certificates/cert-ad0bd3c81991edcd.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.gates"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-desk@0.1.0",
+      "certificate_sha256": "sha256:c55e441b5ff9f0ae4be52469876c437145c66482f6455841db877fdaf8d778ce",
+      "claim": "The view cites the desk-measure as 1,500,000 USD",
+      "claim_id": "desk.c3.view-number",
+      "entity_ids": [
+        "n.claim"
+      ],
+      "git_commit": "f78db1f98a3caf59a49ebec9abbfe1c92a3d0ddf-dirty",
+      "graph": "tracn.desk",
+      "id": "cert-e5e42fce9718e5f0",
+      "integrity": true,
+      "path": "certificates/cert-e5e42fce9718e5f0.json",
+      "provenance": "source",
+      "relation_ids": [],
+      "verdict": "refuted"
+    }
+  ],
+  "envelopes": [
+    {
+      "circuit_id": "m1.intake.certify",
+      "content_hash": "sha256:590ab6ab0f626ab6622239edc8c2b7b3101023d0497a70fec32bdeea27890cb2",
+      "integrity": true,
+      "mode": "mode1",
+      "path": "envelopes/m1.intake.certify-590ab6ab0f62.json",
+      "verdict": "PASS"
+    },
+    {
+      "circuit_id": "m2.graph.validate",
+      "content_hash": "sha256:b5819e0e0516a74b886f25f0ea94bacd462137341ca027b32e9a332075717fe6",
+      "integrity": true,
+      "mode": "mode2",
+      "path": "envelopes/m2.graph.validate-b5819e0e0516.json",
+      "verdict": "PASS"
+    },
+    {
+      "circuit_id": "m3.xai.predict",
+      "content_hash": "sha256:937ddb5f270c0e998ddbc4423b60d55943bb1452856b2f8850ffd7ecfcf2a4dd",
+      "integrity": true,
+      "mode": "mode3",
+      "path": "envelopes/m3.xai.predict-937ddb5f270c.json",
+      "verdict": "DRY"
+    },
+    {
+      "circuit_id": "m3.xai.predict",
+      "content_hash": "sha256:aecf17e08c5d647058a9f20cc6a780af1c5e878c3bba932b410ed547fa1af611",
+      "integrity": true,
+      "mode": "mode3",
+      "path": "envelopes/m3.xai.predict-aecf17e08c5d.json",
+      "verdict": "DRY"
+    }
+  ],
+  "predictions": [
+    {
+      "concept": "bin-concept-desk",
+      "entity_ids": [
+        "n.gap",
+        "n.model"
+      ],
+      "graph": "tracn.desk",
+      "id": "pred-b4d19b4d28a9beb1",
+      "integrity": true,
+      "model": "replay-fixture",
+      "path": "predictions/pred-b4d19b4d28a9beb1.json",
+      "provenance": "generated",
+      "relation_ids": [],
+      "replay": true,
+      "status": "uncertified"
+    }
+  ],
+  "spec": "supergrok-tracn.store-index.v1"
+}

@@ -57,7 +57,18 @@ fn output_schema() -> SchemaRef {
 }
 
 /// Run the Mode 1 loop: intake -> per-claim verification -> sealed certificates.
+/// Certificates name `opgrok-m1` as the producing binary.
 pub fn certify(intake_path: &Path, manifest_path: &Path, store: &Path, now: Option<String>) -> Result<(Envelope, Vec<Certificate>), String> {
+    certify_as(binary_info(), intake_path, manifest_path, store, now)
+}
+
+/// Same loop, but the certificates name `binary` (a bin-concept Mode 1 binary that
+/// links this library). "The binary is the fact": the name, version, commit and
+/// executable hash recorded are those of the process that ran.
+pub fn certify_as(binary: BinaryInfo, intake_path: &Path, manifest_path: &Path, store: &Path, now: Option<String>) -> Result<(Envelope, Vec<Certificate>), String> {
+    if binary.mode != Mode::Mode1Feed {
+        return Err(format!("{} is {}, only mode1 binaries certify", binary.name, binary.mode));
+    }
     let t0 = Instant::now();
     let us = || t0.elapsed().as_micros() as u64;
     let mut tel = opgrok_circuit_artifact::Telemetry { latency_class: Mode::Mode1Feed.latency_class().into(), ..Default::default() };
@@ -76,8 +87,9 @@ pub fn certify(intake_path: &Path, manifest_path: &Path, store: &Path, now: Opti
     let gsource = gpath.display().to_string();
     tel.transition("manifest_loaded", "erd_loaded", us(), format!("{} {}", app_id(&graph), sha256_tag(&gbytes)));
 
+    let run_binary = binary.name.clone();
     let ctx = Context {
-        binary: binary_info(),
+        binary,
         manifest: &manifest,
         manifest_dir: &mdir,
         intake: &intake,
@@ -109,6 +121,7 @@ pub fn certify(intake_path: &Path, manifest_path: &Path, store: &Path, now: Opti
     let mut env = Envelope::new(RUN_CIRCUIT_ID, crate::BINARY_VERSION, Mode::Mode1Feed, input_schema(), output_schema());
     env.telemetry = tel;
     env.telemetry.run_id = format!("m1-{}-{}", intake.intake_id, &digest[7..15]);
+    env.telemetry.counters.insert(format!("binary.{run_binary}"), 1.0);
     let count = |v: CertVerdict| certs.iter().filter(|c| c.verdict == v).count();
     env.input = json!({
         "intake_path": intake_path.display().to_string(),
@@ -181,7 +194,7 @@ pub fn rebuild_index(store: &Path) -> Result<Value, String> {
         "predictions": preds.iter().map(|(f, p)| json!({
             "id": p.prediction_id, "path": format!("predictions/{f}"), "graph": p.erd.graph,
             "entity_ids": p.erd.entity_ids, "relation_ids": p.erd.relation_ids, "status": p.status,
-            "provenance": p.provenance, "model": p.model, "replay": p.replay, "appendix_folder": p.appendix_folder,
+            "provenance": p.provenance, "model": p.model, "replay": p.replay, "concept": p.concept,
             "integrity": p.verify().is_ok(),
         })).collect::<Vec<_>>(),
         "envelopes": envs.iter().map(|(f, e)| json!({
@@ -199,6 +212,11 @@ fn bin_line(b: &BinaryInfo) -> String {
 
 /// Explain an id: a certificate id, a prediction id, or an ERD node/edge id.
 pub fn trace(store: &Path, id: &str) -> Result<String, String> {
+    trace_as(&binary_info(), store, id)
+}
+
+/// [`trace`], comparing recorded executable hashes against `me` (the running binary).
+pub fn trace_as(me: &BinaryInfo, store: &Path, id: &str) -> Result<String, String> {
     let certs: Vec<(String, Certificate)> = read_dir_json(&store.join("certificates"));
     let preds: Vec<(String, Prediction)> = read_dir_json(&store.join("predictions"));
     let envs: Vec<(String, Envelope)> = read_dir_json(&store.join("envelopes"));
@@ -206,7 +224,6 @@ pub fn trace(store: &Path, id: &str) -> Result<String, String> {
 
     if let Some((file, c)) = certs.iter().find(|(_, c)| c.certificate_id == id) {
         let integrity = match c.verify() { Ok(()) => "OK (certificate_id re-derived, certificate_sha256 recomputed)".to_string(), Err(e) => format!("TAMPERED: {e}") };
-        let me = binary_info();
         let same = if c.binary.content_hash == me.content_hash { "identical to the binary running this trace" } else { "differs from the binary running this trace (rebuilt since?)" };
         let _ = writeln!(o, "TRACE {id}");
         let _ = writeln!(o, "  file           certificates/{file}");
@@ -247,7 +264,7 @@ pub fn trace(store: &Path, id: &str) -> Result<String, String> {
         let _ = writeln!(o, "  erd            {}  entities {:?}  relations {:?}  graph {}", p.erd.graph, p.erd.entity_ids, p.erd.relation_ids, p.erd.graph_sha256);
         let _ = writeln!(o, "  produced by    {}", bin_line(&p.binary));
         let _ = writeln!(o, "  model          {}  replay={}  request {}  response {}", p.model, p.replay, p.request_sha256, p.response_sha256);
-        let _ = writeln!(o, "  staged in      APPENDIX/{}", p.appendix_folder);
+        let _ = writeln!(o, "  staged in      concepts/{}", p.concept);
         let _ = writeln!(o, "  status         {} (provenance {:?})", p.status, p.provenance);
         let _ = writeln!(o, "  certificates   {}", if backed.is_empty() { "none cover these ERD ids — remains a prediction".to_string() } else { format!("{backed:?} back some of these ids; the prediction itself stays uncertified") });
         for n in &p.notes {

@@ -1,0 +1,68 @@
+openapi: 3.0.3
+info:
+  title: bin-concept-desk (proposed generalized room methods)
+  version: 0.1.0-concept
+  description: >-
+    Discussion contract. The binary proves these methods today as CLI commands; a
+    gateway / package would serve them to an API-only browser app. No server in this
+    folder. Every method is profile-scoped; the browser holds no key and no authority.
+paths:
+  "/apps/{app}/face":
+    get:
+      operationId: room.face
+      summary: Face, slots and guide (schemas/slots.catalog.csv, guide.catalog.json, packet-schema.json).
+      responses: {"200": {description: Face packet}}
+  "/apps/{app}/probes":
+    get:
+      operationId: room.probes
+      summary: Typed questions (question.schema.json) with their routes (probe-routing.json).
+      responses: {"200": {description: Probe list}}
+  "/apps/{app}/rooms/{id}/route/{probeId}":
+    post:
+      operationId: room.route
+      summary: Resolve one probe in order core memory, Mode 1, Mode 2, external (pcvc), owner note, Mode 3 (last). Returns the first lawful answer or the next step that waits.
+      responses: {"200": {description: Answer record or wait}, "409": {description: Cut-off, hash or ban refused}}
+  "/apps/{app}/rooms/{id}/intake":
+    post:
+      operationId: room.intake_block
+      summary: "Intake digest (intake.schema.json). Rejects forbidden verbs before any row is written. CLI today: bin-concept-desk certify."
+      responses: {"200": {description: Claim certificates}, "422": {description: Refused}}
+  "/apps/{app}/rooms/{id}/answer":
+    post:
+      operationId: room.answer_save
+      summary: An owner-entered answerable note (or an MCP client acting for the owner). Lock or Absence; a helper return is not enough.
+      responses: {"200": {description: Saved or Absence}, "409": {description: Refused}}
+  "/apps/{app}/rooms/{id}/helper":
+    post:
+      operationId: room.helper
+      summary: pcvc lookup (desk lookupFiling). Coverage + pointer fields; trust stays Draft; saved writes 0.
+      responses: {"200": {description: Coverage}}
+  "/apps/{app}/rooms/{id}/compile":
+    post:
+      operationId: room.compile
+      summary: "Pure. Letter names only graph nodes; FACTS only certified. CLI today: bin-concept-desk build."
+      responses: {"200": {description: Compiled}, "422": {description: Unlocked numeral or empty gap}}
+  "/apps/{app}/rooms/{id}/commit":
+    post:
+      operationId: room.commit
+      summary: Seal the pack (certificate.schema.json); generatedSavedWrites must be 0.
+      responses: {"200": {description: Pack certificate}}
+  "/apps/{app}/rooms/{id}/verify":
+    post:
+      operationId: room.verify
+      summary: "Verify a pack; tamper fails closed. CLI today: bin-concept-desk verify-pack."
+      responses: {"200": {description: Verified}, "409": {description: Tampered}}
+  "/apps/{app}/trace/{id}":
+    get:
+      operationId: room.trace
+      summary: "Which binary produced a fact or prediction, and how. CLI today: bin-concept-desk trace."
+      responses: {"200": {description: Trace}}
+  "/memory/{profile}":
+    get:
+      operationId: memory.read
+      summary: Light server. Read the profile's private memory (shelf), namespaced by app.
+      responses: {"200": {description: Nodes and relations}}
+    post:
+      operationId: memory.write
+      summary: Light server. Import a verified pack onto the shelf; never the public map.
+      responses: {"200": {description: Imported}, "409": {description: Pack does not verify}}

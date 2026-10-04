@@ -102,6 +102,8 @@ def optimize_crate(slug: str, repo: Path | None = None) -> dict[str, Any]:
         (crate / "src" / "main.rs").write_text(
             _MAIN_RS.replace("@@SLUG@@", slug), encoding="utf-8"
         )
+        # xai-mac-only live module (file-level cfg(target_os = "macos")); inert on Linux.
+        (crate / "src" / "mac_live.rs").write_text(_MAC_LIVE_RS, encoding="utf-8")
         passes.append(
             {
                 "sg": "rust-forge",
@@ -315,6 +317,8 @@ Sources: {", ".join(report["paths"].values())}
 """
 
 
+_MAC_LIVE_RS = (Path(__file__).parent / "templates" / "rust_opt_mac_live.rs.txt").read_text(encoding="utf-8")
+
 _MAIN_RS = r'''//! OPGROK v1.0.0 harness binary — rust-specialist optimized.
 //! Live inference prefers the Python runner (PassBody authority).
 //! Native ureq path is the standalone fallback (no curl, no key-on-disk).
@@ -360,7 +364,7 @@ fn run() -> Result<(), String> {
         .clone()
         .or_else(|| graph["goal"].as_str().map(str::to_string))
         .unwrap_or_default();
-    let api_key = env::var("XAI_API_KEY").ok().filter(|k| !k.is_empty());
+    let api_key = live_key();
     let dry = cli.dry_run || api_key.is_none();
 
     if let Some(py) = python_runner() {
@@ -448,7 +452,7 @@ fn native_run(
                 "parsed": {"summary": format!("[dry] {sg}"), "artifacts": [], "win": "PASS"}
             })
         } else {
-            let key = api_key.ok_or("XAI_API_KEY missing")?;
+            let key = api_key.ok_or("no live key (live inference is macOS-only)")?;
             call_grok(key, &model, &system, &user)?
         };
         if let Some(u) = output.get("usage") {
@@ -541,35 +545,25 @@ fn load_skill(manifest: &Path, sg: &str, node: &Value) -> String {
     )
 }
 
+#[cfg(target_os = "macos")]
+mod mac_live;
+
+#[cfg(target_os = "macos")]
+fn live_key() -> Option<String> {
+    mac_live::key()
+}
+#[cfg(not(target_os = "macos"))]
+fn live_key() -> Option<String> {
+    None
+}
+
+#[cfg(target_os = "macos")]
 fn call_grok(api_key: &str, model: &str, system: &str, user: &str) -> Result<Value, String> {
-    let body = json!({
-        "model": model,
-        "messages": [
-            {"role": "system", "content": system},
-            {"role": "user", "content": user}
-        ],
-        "temperature": 0.2,
-        "max_tokens": 4096
-    });
-    let resp = ureq::post("https://api.x.ai/v1/chat/completions")
-        .set("Authorization", &format!("Bearer {api_key}"))
-        .set("Content-Type", "application/json")
-        .set("User-Agent", "opgrok-harness/1.0.0")
-        .send_string(&body.to_string())
-        .map_err(|e| e.to_string())?;
-    let text = resp.into_string().map_err(|e| e.to_string())?;
-    let v: Value = serde_json::from_str(&text).map_err(|e| e.to_string())?;
-    let content = v["choices"][0]["message"]["content"]
-        .as_str()
-        .unwrap_or("")
-        .to_string();
-    Ok(json!({
-        "mode": "live",
-        "content": content,
-        "parsed": parse_jsonish(&content),
-        "usage": v.get("usage"),
-        "model": v.get("model"),
-    }))
+    mac_live::call_grok(api_key, model, system, user)
+}
+#[cfg(not(target_os = "macos"))]
+fn call_grok(_api_key: &str, _model: &str, _system: &str, _user: &str) -> Result<Value, String> {
+    Err("live inference exists only in the macOS build; this OS always runs dry".into())
 }
 
 fn parse_jsonish(text: &str) -> Value {

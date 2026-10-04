@@ -15,8 +15,9 @@ mode = "mode3"
 
 [features]
 default = []
-# Live HTTPS transport to api.x.ai. Off by default: the default build and all unit
-# tests never touch the network.
+# Live HTTPS transport to xAI. macOS ONLY (policy: the xAI API is never called on Linux).
+# `--features http` on any other OS is a compile_error!; `ureq` is a macOS-only target
+# dependency, so a Linux build cannot even link an HTTP client into this crate.
 http = ["dep:ureq"]
 
 [dependencies]
@@ -24,6 +25,8 @@ opgrok-circuit-artifact = { path = "../artifact" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 clap = { workspace = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
 ureq = { version = "2.12", optional = true, features = ["json"] }
 
 [[bin]]

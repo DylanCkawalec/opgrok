@@ -1,0 +1,9 @@
+rel,status,lock,note,properties,ends
+STATES,allowed,owner lock or explicit owner_claim,Both ends must exist.,"numberRefs on the recommendation; measureRole, unit, period on a measure","recommendation to issuer, or measure to its role"
+GATES,allowed,owner lock or explicit owner_claim,Both ends must exist.,"period, audience, cutoff",period is required when the metric trust is Saved; audience and cutoff gate the note
+SOURCED_FROM,allowed,owner lock or explicit owner_claim,Both ends must exist.,sha256 or filingUri,"measure to model, measure to filing, or measure to owner file; the price edge exists only when modelId is set"
+CORRELATES_TO_PUBLIC,allowed,owner lock or explicit owner_claim,Both ends must exist.,"filingUri, filingDate, coverage, fetchedAt",filing pointer; Draft until the owner locks the extract
+CONTRADICTS,allowed,owner lock or explicit owner_claim,Both ends must exist.,kept,view to the filing extract; both ends remain; kept true; off the spine until locked
+LABELS_AS,allowed,owner lock or explicit owner_claim,Both ends must exist.,"name, unit",revenue definition on the measure
+AVERAGE,forbidden,owner lock or explicit owner_claim,Not a verb in this room.,,"forbidden; consensus is a sourced measure or Absence, never a blend property"
+WRITE_PUBLIC,forbidden,owner lock or explicit owner_claim,Not a verb in this room.,,forbidden

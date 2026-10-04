@@ -3,8 +3,9 @@
 //! ```text
 //! opgrok-m3 predict --request R.json --store DIR --dry-run        # no call; prints the body (no key)
 //! opgrok-m3 predict --request R.json --store DIR --replay reply.json  # parse a recorded reply
-//! opgrok-m3 predict --request R.json --store DIR                  # live; needs --features http + XAI_API_KEY
+//! opgrok-m3 predict --request R.json --store DIR                  # live: macOS build with --features http only
 //! ```
+//! On Linux the live path does not exist (policy: xAI is never called on Linux).
 //! Output is a Prediction: provenance=generated, status=uncertified. Never a fact.
 
 use clap::{Parser, Subcommand};
@@ -55,7 +56,7 @@ fn schemas() -> (SchemaRef, SchemaRef) {
     (
         SchemaRef::new("m3.xai.predict.input", 1, vec![
             FieldSpec::req("request_id", T::String, ""),
-            FieldSpec::req("appendix_folder", T::String, "APPENDIX staging folder"),
+            FieldSpec::req("concept", T::String, "bin-concept staging folder under concepts/"),
             FieldSpec::req("graph_source", T::String, ""),
             FieldSpec::req("graph_sha256", T::String, ""),
             FieldSpec::req("targets", T::Array, "ERD ids predicted for"),
@@ -91,11 +92,11 @@ fn run(request: &Path, store: &Path, dry: bool, replay: Option<PathBuf>, now: Op
 
     let (i, o) = schemas();
     let mut env = Envelope::new(CIRCUIT_ID, BINARY_VERSION, Mode::Mode3Xai, i, o);
-    env.staging = Some(Staging { appendix_folder: req.appendix_folder.clone(), status: "staged".into() });
+    env.staging = Some(Staging { concept: req.concept.clone(), status: "staged".into() });
     env.telemetry.run_id = format!("m3-{}", req.request_id);
     env.telemetry.transition("idle", "request_validated", t0.elapsed().as_micros() as u64, format!("{} target(s)", req.targets().len()));
     env.input = json!({
-        "request_id": req.request_id, "appendix_folder": req.appendix_folder, "graph_source": gpath.display().to_string(),
+        "request_id": req.request_id, "concept": req.concept, "graph_source": gpath.display().to_string(),
         "graph_sha256": sha256_tag(&gbytes), "targets": req.targets(), "question": req.question,
         "request_sha256": request_sha, "transport": transport,
     });
@@ -104,8 +105,8 @@ fn run(request: &Path, store: &Path, dry: bool, replay: Option<PathBuf>, now: Op
         env.verdict = Verdict::Dry;
         env.guidance = Guidance {
             summary: format!("DRY: no xAI call. Body for {} is {} bytes (key never included).", req.request_id, body.to_string().len()),
-            next_actions: vec!["Run without --dry-run (built with --features http, XAI_API_KEY set) to generate a prediction.".into()],
-            read_first: vec![format!("APPENDIX/{}/docs/README.md", req.appendix_folder)],
+            next_actions: vec!["Live generation runs only in the macOS build (--features http, owner key). On Linux use --replay with a recorded fixture.".into()],
+            read_first: vec![format!("concepts/{}/docs/schemas/BINARY.md", req.concept)],
         };
         let env = env.seal().map_err(|e| e.to_string())?;
         let path = store.join(format!("envelopes/{}-{}.json", env.circuit_id, &env.content_hash[7..19]));
@@ -148,7 +149,7 @@ fn run(request: &Path, store: &Path, dry: bool, replay: Option<PathBuf>, now: Op
         request_sha256: request_sha,
         response_sha256: response_sha,
         replay: replay.is_some(),
-        appendix_folder: req.appendix_folder.clone(),
+        concept: req.concept.clone(),
         created_at: now.unwrap_or_else(now_rfc3339),
         notes,
         prediction_sha256: String::new(),
@@ -169,7 +170,7 @@ fn run(request: &Path, store: &Path, dry: bool, replay: Option<PathBuf>, now: Op
             Some(k) => format!("Write a `{k}` intake claim for {:?} and run `opgrok-m1 certify`.", resp.target_ids),
             None => "Decide whether a Mode 1 claim can test this; otherwise it stays a prediction.".into(),
         }],
-        read_first: vec![format!("APPENDIX/{}/docs/README.md", req.appendix_folder)],
+        read_first: vec![format!("concepts/{}/docs/schemas/BINARY.md", req.concept)],
     };
     env.telemetry.wall_time_us = t0.elapsed().as_micros() as u64;
     let env = env.seal().map_err(|e| e.to_string())?;
@@ -179,17 +180,18 @@ fn run(request: &Path, store: &Path, dry: bool, replay: Option<PathBuf>, now: Op
     Ok(ExitCode::SUCCESS)
 }
 
-#[cfg(feature = "http")]
+#[cfg(all(feature = "http", target_os = "macos"))]
 fn live_call(cfg: &XaiConfig, body: &Value, tel: &mut opgrok_circuit_artifact::Telemetry) -> Result<Value, String> {
-    use opgrok_mode3_xai::client::{UreqTransport, XaiClient};
+    use opgrok_mode3_xai::client::XaiClient;
+    use opgrok_mode3_xai::mac_live::UreqTransport;
     use opgrok_mode3_xai::limiter::{SystemClock, ThreadSleeper};
     let mut c = XaiClient::new(cfg.clone(), UreqTransport, SystemClock::default(), ThreadSleeper);
     c.chat(body, tel).map_err(|e| e.to_string())
 }
 
-#[cfg(not(feature = "http"))]
+#[cfg(not(all(feature = "http", target_os = "macos")))]
 fn live_call(_cfg: &XaiConfig, _body: &Value, _tel: &mut opgrok_circuit_artifact::Telemetry) -> Result<Value, String> {
-    Err("built without the `http` feature: rebuild with `cargo build -p opgrok-mode3-xai --features http`, or use --dry-run / --replay".into())
+    Err("live xAI calls are disabled in this build: they exist only in the macOS build with --features http (policy: the xAI API is never called on Linux). Use --dry-run or --replay <recorded fixture>.".into())
 }
 
 fn main() -> ExitCode {

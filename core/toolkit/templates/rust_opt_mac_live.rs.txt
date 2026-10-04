@@ -1,0 +1,42 @@
+#![cfg(target_os = "macos")]
+//! xai-mac-only: live xAI call of a rust-specialist harness. Compiled only on macOS
+//! (file-level cfg). On Linux the harness has no live path and always runs dry
+//! (policy: the xAI API is never called on Linux).
+
+use serde_json::{json, Value};
+
+pub fn key() -> Option<String> {
+    std::env::var("XAI_API_KEY").ok().filter(|k| !k.is_empty())
+}
+
+pub fn call_grok(api_key: &str, model: &str, system: &str, user: &str) -> Result<Value, String> {
+    let body = json!({
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": user}
+        ],
+        "temperature": 0.2,
+        "max_tokens": 4096
+    });
+    let resp = ureq::post("https://api.x.ai/v1/chat/completions")
+        .set("Authorization", &format!("Bearer {api_key}"))
+        .set("Content-Type", "application/json")
+        .set("User-Agent", "opgrok-harness/1.0.0")
+        .send_string(&body.to_string())
+        .map_err(|e| e.to_string())?;
+    let text = resp.into_string().map_err(|e| e.to_string())?;
+    let v: Value = serde_json::from_str(&text).map_err(|e| e.to_string())?;
+    let content = v["choices"][0]["message"]["content"]
+        .as_str()
+        .unwrap_or("")
+        .to_string();
+    Ok(json!({
+        "mode": "live",
+        "content": content,
+        "parsed": crate::parse_jsonish(&content),
+        "usage": v.get("usage"),
+        "model": v.get("model"),
+    }))
+}
+

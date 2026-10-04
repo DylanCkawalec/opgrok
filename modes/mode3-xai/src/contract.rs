@@ -21,8 +21,8 @@ pub struct ContextFrame {
 pub struct PredictionRequest {
     pub spec: String,
     pub request_id: String,
-    /// Folder under APPENDIX/ where this prototype is documented (required).
-    pub appendix_folder: String,
+    /// bin-concept folder (under `concepts/`) where this prototype is documented (required).
+    pub concept: String,
     /// ERD graph file, relative to the request file.
     pub graph: String,
     #[serde(default)]
@@ -82,8 +82,8 @@ impl PredictionRequest {
         if self.spec != REQUEST_SPEC {
             return Err(ContractError::Request(format!("spec {} != {REQUEST_SPEC}", self.spec)));
         }
-        if self.appendix_folder.trim().is_empty() || self.appendix_folder.contains('/') || self.appendix_folder.contains("..") {
-            return Err(ContractError::Request("appendix_folder must be one folder name under APPENDIX/".into()));
+        if !self.concept.starts_with("bin-concept-") || self.concept.contains('/') || self.concept.contains("..") {
+            return Err(ContractError::Request("concept must be one bin-concept-<app> folder name under concepts/".into()));
         }
         if self.targets().is_empty() {
             return Err(ContractError::Request("a prediction must target at least one ERD id".into()));
@@ -208,7 +208,7 @@ pub(crate) mod tests {
 
     pub fn req() -> PredictionRequest {
         PredictionRequest {
-            spec: REQUEST_SPEC.into(), request_id: "r1".into(), appendix_folder: "opgrok-gateway".into(), graph: "g.json".into(),
+            spec: REQUEST_SPEC.into(), request_id: "r1".into(), concept: "bin-concept-desk".into(), graph: "g.json".into(),
             entity_ids: vec!["n.b".into()], relation_ids: vec![], question: "What is likely missing?".into(), context_frames: vec![],
             predicted_schema: SchemaRef::new("p", 1, vec![FieldSpec::req("items", FieldType::Array, "")]),
         }
@@ -225,7 +225,7 @@ pub(crate) mod tests {
         r.entity_ids = vec!["n.nope".into()];
         assert!(r.check(&graph()).is_err());
         let mut r = req();
-        r.appendix_folder = "../escape".into();
+        r.concept = "../escape".into();
         assert!(r.check(&graph()).is_err());
     }
 
@@ -238,7 +238,7 @@ pub(crate) mod tests {
 
     #[test]
     fn body_has_structured_output_and_no_key() {
-        let cfg = XaiConfig::from_lookup(|k| if k == "XAI_API_KEY" { Some("xai-secret".into()) } else { None });
+        let cfg = XaiConfig::from_lookup(|_| None).with_api_key("xai-secret");
         let b = req().chat_body(&graph(), &cfg);
         assert_eq!(b["response_format"]["type"], "json_schema");
         assert!(!b.to_string().contains("xai-secret"));

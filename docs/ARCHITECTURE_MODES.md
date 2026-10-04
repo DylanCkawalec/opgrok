@@ -1,4 +1,4 @@
-# supergrok-tracn — architecture and the Mode 1 / 2 / 3 separation rules
+# supergrok-tracn: architecture and the Mode 1 / 2 / 3 / 4 separation rules
 
 Status: foundation landed on branch `opgrok-modes` (from `95f3e82`). Everything marked
 **implemented** below was built and tested on the box; anything marked **planned** or
@@ -47,9 +47,9 @@ predicts responses for specific ERD (entity-relation graph) ids, its output is l
 | Crate / binary | `modes/mode1-feeds` → `opgrok-m1` | `modes/mode2-runtime` → `opgrok-m2` | `modes/mode3-xai` → `opgrok-m3` |
 | Emits | `Certificate` + envelope(mode1) | envelope(mode2) | `Prediction` (generated, uncertified) + envelope(mode3, staged) |
 | May link | shared, Mode 2 | shared | shared |
-| Network | verified feeds only (local datasets today) | **none** | xAI only, behind `http` feature |
+| Network | verified feeds only (local datasets today) | **none** | xAI only, **macOS builds only** (`http` feature; `compile_error!` elsewhere) |
 | AI | **none** | **none** | xAI only |
-| Staging | — | — | must be documented as `APPENDIX/<folder>/docs/README.md` first |
+| Staging | — | — | staged inside a bin-concept: `concepts/<bin-concept>/` (R8); on Linux, structure only |
 
 ```mermaid
 flowchart LR
@@ -78,9 +78,45 @@ flowchart LR
   USE --> BOARD["ROADMAP.circuits.json/.md<br/>usefulness per app graph"]
   C --> TR
   P --> TR
-  C & P & USE --> GW["APPENDIX/opgrok-gateway<br/>static preview (Mode 3 staging + human view)"]
+  C & P & USE --> CON["concepts/bin-concept-&lt;app&gt;<br/>docs/ mirrors APPENDIX/&lt;app&gt;/docs"]
+  CON --> M4["opgrok-m4 verify<br/>parity · integrity · quality · read-only"]
+  M4 -. "user decides; nothing is copied" .-> APX[(APPENDIX baseline<br/>read-only)]
   P -. "never backs an element" .-x C
 ```
+
+### 3.1 Mode 4: local verification gate (Linux)
+
+| | Mode 4 (Local Verification) |
+|---|---|
+| Job | check a bin-concept against the read-only APPENDIX baseline and write a readiness report |
+| Crate / binary | `modes/mode4-verify` → `opgrok-m4 verify <concept> --baseline <APPENDIX>` |
+| May link | shared, Mode 2 (to recompute usefulness) |
+| Network / AI | **none** (R10) |
+| Writes | only `<concept>/docs/out/mode4/` (READINESS.json, READINESS.md, envelope.json); a write that resolves inside the baseline is refused |
+
+Checks: **P1** baseline app resolved (declared vs nearest by path overlap), **P2** every baseline
+file and folder present at the same path, **P3** CONCEPT.json pin equals the baseline tree hash;
+**I1** sha256 manifest, **I2** certificates and predictions verify, **I3** envelopes verify, **I4**
+pack verifies, tamper fails closed, root copies equal `out/`, **I5** JSON/CSV parse, instances
+validate, probe routing is complete, ordered, lawful and pcvc-tagged; **Q1** binary docs present,
+**Q2** usefulness recorded and reproducible, **Q3** no generated-only claim presented as fact,
+**Q4** local links resolve, **Q5** traces plus certificate index, **Q6** no scaffold stubs;
+**M4-RO** baseline tree hash before == after. Exit code 0 means READY, 2 means NOT READY. READY means
+"ready to ask the user". Mode 4 never copies anything into APPENDIX.
+
+> **Naming collision.** The user also calls the future **Mac xAI binary** "Mode 4". In this
+> repo, Mode 4 is the Linux verification gate above. The Mac xAI path is Mode 3's macOS-only live
+> module. `modes/ROUTING.json` carries a `naming_note` on the mode4 entry.
+
+### 3.2 xAI is never called on Linux
+
+On Linux, Mode 3 is structure only: contracts, prompts, dry-run request bodies, and replay fixtures
+labelled as fixtures. The endpoint and the key exist only in macOS-only modules:
+
+- `modes/mode3-xai/src/mac_live.rs` (`#![cfg(target_os = "macos")]`). `ureq` is a macOS-only target dependency, and `--features http` on Linux is a `compile_error!`. `Config::from_env` reads no key off macOS.
+- The v1 harness template: `core/rust/sg-harness/templates/harness_mac_live.rs.txt` becomes the generated `src/mac_live.rs`.
+- Python: `core/toolkit/xai_mac_only.py`. `read_key()` returns `""` off darwin and `chat_url()` raises. `core/toolkit/templates/rust_opt_mac_live.rs.txt` is likewise macOS-only.
+- Gate **R15** scans every shipped file (`git ls-files --cached --others --exclude-standard`) for the endpoint host or a key read outside a module marked `xai-mac-only` with the platform guard. It also requires Mode 3 HTTP deps to be macOS-only target deps. `opgrok-mode-gate xai-audit` also lists gitignored box-local files (65 today: `apps/`, `tests/`, `ops/scripts/run*.sh`, old `core/binaries/*`, `_analysis/`). They are not shipped and were left untouched.
 
 ## 4. Separation rules (enforced)
 
@@ -89,15 +125,21 @@ inside `cargo test` (`modes/gate/tests/workspace_gate.rs`), so a violating chang
 
 | Rule | What | Enforced by |
 |---|---|---|
-| R1 | Every workspace member declares `[package.metadata.supergrok] mode` ∈ mode1 · mode2 · mode3 · shared · control-plane · tooling | metadata |
+| R1 | Every workspace member declares `[package.metadata.supergrok] mode` ∈ mode1 · mode2 · mode3 · mode4 · shared · control-plane · tooling | metadata |
 | R2 | **Mode 2 and shared**: no transitive dependency on any network / HTTP / TLS / async-runtime / AI crate (`reqwest`, `ureq`, `hyper`, `h2`, `curl`, `tokio`, `mio`, `socket2`, `rustls`, `native-tls`, `openssl`, `tungstenite`, `async-openai`, …), all features on. Mode 2 links only shared (+ other Mode 2); shared links no workspace crate | resolved dep graph |
-| R3 | **Mode 1**: no AI client crates; links only shared + Mode 2 (never Mode 3, never control-plane) | resolved dep graph |
+| R3 | **Mode 1**: no AI client crates; links only shared + Mode 2 + Mode 1 libraries (a concept binary links `opgrok-mode1-feeds`); never Mode 3, never control-plane | resolved dep graph |
 | R4 | **Mode 3**: links only shared — no Mode 1 (cannot certify itself), no Mode 2 (no in-process hybrid; hand-off is by artifact) | resolved dep graph |
 | R5 | Source scan: Mode 2 / shared `src/` contain none of `std::net`, `TcpStream`, `UdpSocket`, `std::process::Command`, `Command::new`, `api.x.ai`, `XAI_API_KEY`; Mode 1 `src/` contains neither `api.x.ai` nor `XAI_API_KEY` | token scan |
 | R6 | `modes/ROUTING.json` and `ROADMAP.circuits.json` list the same circuit ids with the same modes; `ROADMAP.circuits.md` equals its rendering | file sync |
-| R7 | Each circuit has exactly one mode, and its crate's tag matches | routing ↔ metadata |
-| R8 | Every Mode 3 circuit and prototype names an `appendix_folder`; with `SUPERGROK_APPENDIX_DIR` set, `APPENDIX/<folder>/docs/README.md` must exist | routing ↔ filesystem |
+| R7 | Each circuit has exactly one mode (mode1-4 or legacy control-plane), and its crate's tag matches | routing ↔ metadata |
+| R8 | Every Mode 3 circuit and prototype names a `concept` that has `concepts/<concept>/CONCEPT.json` (Mode 3 stages inside a bin-concept, never in APPENDIX) | routing ↔ filesystem |
 | R9 | No constraint is `lean_verified` without a recorded successful `lake build`; every constraint the board names exists in `proofs/CONSTRAINTS.json` | proof manifest |
+| R10 | **Mode 4**: links only shared + Mode 2; no network/AI crates; source scan as Mode 2 | resolved dep graph + token scan |
+| R11 | APPENDIX is read-only: no `appendix_folder` in ROUTING/ROADMAP; no script that targets APPENDIX or writes into `$BASELINE` | manifests + script scan |
+| R12 | Concept shape: CONCEPT.json spec/name, `baseline.access = read-only`, binary crate is a mode1 member, every pinned baseline path exists under `docs/` | filesystem |
+| R13 | Concept schema copies are byte copies of `modes/schemas/*` | bytes |
+| R14 | With `SUPERGROK_BASELINE_DIR` set: the pinned baseline tree hash equals the baseline on disk | baseline (read-only) |
+| R15 | xAI endpoint / key only in macOS-only modules; Mode 3 HTTP deps only as macOS target deps | shipped-file scan + dep graph |
 
 Rules that live in the types (checked on every `seal()` / `verify()`):
 
@@ -144,13 +186,13 @@ telemetry and guidance prose are excluded so Mode 2 hashes reproduce run to run
 recomputes the hash, and prints which binary (name, version, commit, executable hash)
 produced it, the source and its hash, each method step, the Mode 2 envelopes it called,
 and the exact command to reproduce it. Example output:
-[`modes/examples/store/TRACE.example.txt`](../modes/examples/store/TRACE.example.txt).
+[`concepts/bin-concept-desk/docs/out/TRACE.txt`](../concepts/bin-concept-desk/docs/out/TRACE.txt).
 
 ### 5.3 Prediction (`supergrok-tracn.prediction.v1`) — Mode 3 only
 
 ERD ids targeted, question, `predicted` (typed by the request's `predicted_schema`),
 `provenance: generated`, `status: uncertified`, binary, model, request/response hashes,
-`replay` flag, `appendix_folder`, `prediction_sha256`. Only the targeted ids and their
+`replay` flag, `concept` (the bin-concept it is staged in), `prediction_sha256`. Only the targeted ids and their
 direct neighbours are sent to the model (minimal ERD slice).
 
 ### 5.4 Usefulness metric (`m2.erd.usefulness`)
@@ -158,7 +200,7 @@ direct neighbours are sent to the model (minimal ERD slice).
 Per app graph, over nodes + edges:
 `usefulness = (certified + simulated) / total`, `backed_vs_generated = backed / (backed + generated_only)`, plus counts of refuted / inconclusive / uncovered. Element tags: `certified`, `simulated`, `refuted`, `inconclusive`, `generated`, `none`. Rendered into `ROADMAP.circuits.md` and the gateway ERD.
 
-Current example values (from `modes/examples/store/usefulness/`): **`tracn.desk` 6/11 = 54.5 %** backed, 2 generated-only (75 % backed vs generated); **`supergrok.sandbox.oscillator` 3/5 = 60 %** (all simulated).
+Current values (from `concepts/bin-concept-desk/docs/out/usefulness/` and `modes/examples/oscillator/out/usefulness/`): **`tracn.desk` 6/11 = 54.5 %** backed, 2 generated-only (75 % backed vs generated); **`supergrok.sandbox.oscillator` 3/5 = 60 %** (all simulated).
 
 ## 6. Lean integration plan (nothing is machine-checked yet)
 
@@ -175,22 +217,17 @@ was blocked by the environment's safety review. Binding:
 4. Promote to `lean_verified` only after `lake build` passes and its log is committed (`proofs/lake-build.log`); gate rule R9 enforces this.
 5. Later: close the model↔code gap with extraction or translation validation (e.g. Aeneas/Charon over MIR). Until then the proof is about the model.
 
-## 7. Build and test record (box, rustc/cargo 1.85.1, `rust-toolchain.toml` = `stable`)
+## 7. Build and test record
 
-See `SUPERGROK_TRACN.md` §Status for the exact numbers of the last run. Pre-existing
-failures, unchanged by this branch: `tests/test_opgrok.py` stops at the web-controller
-section (`fastapi` not installed; 50 checks PASS before that), and
-`tests/test_harness_contract.py` fails an assertion (`artifact manifest abs_path` from Mac
-paths in the copied `core/binaries`; on a clean 95f3e82 worktree it fails later at
-`partial_run`). `cargo clippy` / `cargo fmt` are not installed on the box (rustup is absent).
+Toolchain, paths and exact results: [`../ENVIRONMENT.md`](../ENVIRONMENT.md) and `SUPERGROK_TRACN.md` §Status.
 
 ## 8. How the APPENDIX apps consume certificates
 
-See `APPENDIX/opgrok-gateway/docs/CONSUMERS.md`. In short: a room (`correction`, `desk`,
-`dispute`, `preprint`, `prior`, `vdr`) keeps its own sealed pack and trust vocabulary.
-A supergrok-tracn certificate maps onto it as evidence — `certified` + `source` can back a
-slot or probe finding (the probe's `found` / `sourceId` / `quote` from
-SCHEMA-ERD-FRONTIER-PLAN §2.2), `generated` maps to the room's **Draft / proposal
-coverage** and can never paint `Saved` (the rooms' "Coverage never paints Saved" law), and
-`m2.graph.validate` turns several of the plan's named defects (spine-as-node, dangling
-lineup) into deterministic checks.
+See [`CANONICAL_APP_MODEL.md`](CANONICAL_APP_MODEL.md). In short, a room (`correction`, `desk`,
+`dispute`, `preprint`, `prior`, `vdr`) keeps its own sealed pack and trust vocabulary. A
+supergrok-tracn certificate maps onto it as evidence: `certified` + `source` can back a slot or
+probe finding (the probe's `found` / `sourceId` / `quote` from SCHEMA-ERD-FRONTIER-PLAN §2.2).
+`generated` maps to the room's **Draft / proposal coverage** and can never paint `Saved` (pack
+`generatedSavedWrites` = 0, the concept form of `pcvcSavedWrites` = 0). `m2.graph.validate` turns
+several of the plan's named defects (spine-as-node, dangling lineup) into deterministic checks.
+A concept's docs reach APPENDIX only when the user takes a Mode 4-READY report and copies them by hand.

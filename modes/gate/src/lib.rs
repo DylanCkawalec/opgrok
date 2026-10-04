@@ -4,15 +4,17 @@
 //!   Mode 1/2/3 separation rules over the *resolved, all-features* dependency graph.
 //! * [`check_sources`] — token scan of Mode 2 / shared / Mode 1 `src/` trees.
 //! * [`check_routing`] — `modes/ROUTING.json` vs `ROADMAP.circuits.json` vs workspace
-//!   mode tags vs `proofs/CONSTRAINTS.json` (and APPENDIX staging folders when
-//!   `SUPERGROK_APPENDIX_DIR` is set).
+//!   mode tags vs `proofs/CONSTRAINTS.json`; Mode 3 staging inside `concepts/`.
+//! * [`check_concepts`] — every `concepts/bin-concept-*` folder is well formed and keeps
+//!   the pinned APPENDIX layout; optional read-only drift check against a baseline.
+//! * [`check_no_appendix_writers`] — no manifest or script may target APPENDIX.
 //! * [`render_roadmap_md`] — the human view of the roadmap board (`--check` keeps it in sync).
 
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
-pub const MODES: [&str; 6] = ["mode1", "mode2", "mode3", "shared", "control-plane", "tooling"];
+pub const MODES: [&str; 7] = ["mode1", "mode2", "mode3", "mode4", "shared", "control-plane", "tooling"];
 
 /// Crates that open sockets, speak HTTP/TLS, run an async network runtime, or wrap an
 /// AI API. Forbidden anywhere in the transitive graph of Mode 2 and shared crates.
@@ -106,8 +108,18 @@ pub fn check_dependency_rules(meta: &Value) -> Vec<Violation> {
                     out.push(v("R3-mode1-no-ai", name, format!("transitively depends on AI client `{bad}`")));
                 }
                 for (dn, dm) in &ws_dep_modes {
+                    if !(dm == "shared" || dm == "mode2" || dm == "mode1") {
+                        out.push(v("R3-mode1-isolation", name, format!("depends on workspace crate `{dn}` ({dm}); mode1 may link only shared + mode2 (+ the mode1 library, for bin-concepts)")));
+                    }
+                }
+            }
+            "mode4" => {
+                for bad in d.iter().filter(|x| NET_AI_DENY.contains(&x.as_str())) {
+                    out.push(v("R10-mode4-local", name, format!("transitively depends on `{bad}`")));
+                }
+                for (dn, dm) in &ws_dep_modes {
                     if !(dm == "shared" || dm == "mode2") {
-                        out.push(v("R3-mode1-isolation", name, format!("depends on workspace crate `{dn}` ({dm}); mode1 may link only shared + mode2")));
+                        out.push(v("R10-mode4-local", name, format!("depends on workspace crate `{dn}` ({dm}); mode4 may link only shared + mode2")));
                     }
                 }
             }
@@ -131,7 +143,7 @@ pub fn check_sources(crate_dirs: &[(String, String, std::path::PathBuf)]) -> Vec
     let mut out = Vec::new();
     for (name, mode, dir) in crate_dirs {
         let toks: &[&str] = match mode.as_str() {
-            "mode2" | "shared" => M2,
+            "mode2" | "shared" | "mode4" => M2,
             "mode1" => M1,
             _ => continue,
         };
@@ -156,7 +168,7 @@ pub fn check_sources(crate_dirs: &[(String, String, std::path::PathBuf)]) -> Vec
     out
 }
 
-pub fn check_routing(routing: &Value, roadmap: &Value, constraints: &Value, modes: &BTreeMap<String, Option<String>>, appendix: Option<&Path>, repo: &Path) -> Vec<Violation> {
+pub fn check_routing(routing: &Value, roadmap: &Value, constraints: &Value, modes: &BTreeMap<String, Option<String>>, repo: &Path) -> Vec<Violation> {
     let mut out = Vec::new();
     let r_c: BTreeMap<String, &Value> = routing["circuits"].as_array().into_iter().flatten().map(|c| (c["id"].as_str().unwrap_or("").to_string(), c)).collect();
     let b_c: BTreeMap<String, &Value> = roadmap["circuits"].as_array().into_iter().flatten().map(|c| (c["id"].as_str().unwrap_or("").to_string(), c)).collect();
@@ -174,10 +186,11 @@ pub fn check_routing(routing: &Value, roadmap: &Value, constraints: &Value, mode
     for id in b_c.keys().filter(|k| !r_c.contains_key(*k)) {
         out.push(v("R6-board-sync", id, "on ROADMAP.circuits.json but not in ROUTING.json".into()));
     }
+    let concept_ok = |c: &str| c.starts_with("bin-concept-") && !c.contains('/') && repo.join("concepts").join(c).join("CONCEPT.json").is_file();
     for (id, c) in &r_c {
         let mode = c["mode"].as_str().unwrap_or("");
-        if !["mode1", "mode2", "mode3", "control-plane"].contains(&mode) {
-            out.push(v("R7-one-mode", id, format!("mode `{mode}` is not mode1|mode2|mode3 (or legacy control-plane)")));
+        if !["mode1", "mode2", "mode3", "mode4", "control-plane"].contains(&mode) {
+            out.push(v("R7-one-mode", id, format!("mode `{mode}` is not mode1|mode2|mode3|mode4 (or legacy control-plane)")));
         }
         if let Some(b) = b_c.get(id) {
             if b["mode"] != c["mode"] {
@@ -197,17 +210,20 @@ pub fn check_routing(routing: &Value, roadmap: &Value, constraints: &Value, mode
                 _ => {}
             }
         }
-        let folder = c["appendix_folder"].as_str();
-        if mode == "mode3" && folder.is_none() {
-            out.push(v("R8-mode3-staging", id, "mode3 circuit has no appendix_folder".into()));
+        if mode == "mode3" {
+            match c["concept"].as_str() {
+                Some(f) if concept_ok(f) => {}
+                Some(f) => out.push(v("R8-mode3-staging", id, format!("concept `{f}` has no concepts/{f}/CONCEPT.json"))),
+                None => out.push(v("R8-mode3-staging", id, "mode3 circuit names no bin-concept to stage in".into())),
+            }
         }
     }
-    let mut folders: Vec<(String, String)> = r_c.iter().filter_map(|(id, c)| c["appendix_folder"].as_str().map(|f| (id.clone(), f.to_string()))).collect();
     for p in routing["mode3_prototypes"].as_array().into_iter().flatten() {
         let id = p["id"].as_str().unwrap_or("?").to_string();
-        match p["appendix_folder"].as_str() {
-            Some(f) => folders.push((id.clone(), f.into())),
-            None => out.push(v("R8-mode3-staging", &id, "prototype has no appendix_folder".into())),
+        match p["concept"].as_str() {
+            Some(f) if concept_ok(f) => {}
+            Some(f) => out.push(v("R8-mode3-staging", &id, format!("concept `{f}` has no concepts/{f}/CONCEPT.json"))),
+            None => out.push(v("R8-mode3-staging", &id, "prototype names no bin-concept".into())),
         }
         if let Some(e) = p["engine"].as_str() {
             if r_c.get(e).map(|c| c["mode"] != "mode3").unwrap_or(true) {
@@ -215,11 +231,210 @@ pub fn check_routing(routing: &Value, roadmap: &Value, constraints: &Value, mode
             }
         }
     }
-    if let Some(app) = appendix {
-        for (id, f) in folders {
-            let readme = app.join(&f).join("docs/README.md");
-            if !readme.is_file() {
-                out.push(v("R8-mode3-staging", &id, format!("{} does not exist — document the prototype in APPENDIX before promotion", readme.display())));
+    out
+}
+
+/// R11: APPENDIX is a sealed, read-only baseline. No manifest names an APPENDIX staging
+/// folder, and no script in `ops/scripts/` writes into an APPENDIX tree.
+pub fn check_no_appendix_writers(repo: &Path, manifests: &[(&str, &Value)]) -> Vec<Violation> {
+    let mut out = Vec::new();
+    fn has_key(v: &Value, k: &str) -> bool {
+        match v {
+            Value::Object(m) => m.contains_key(k) || m.values().any(|x| has_key(x, k)),
+            Value::Array(a) => a.iter().any(|x| has_key(x, k)),
+            _ => false,
+        }
+    }
+    for (name, m) in manifests {
+        if has_key(m, "appendix_folder") {
+            out.push(v("R11-appendix-read-only", name, "names an appendix_folder; Mode 3 stages inside concepts/ now".into()));
+        }
+    }
+    if let Ok(rd) = std::fs::read_dir(repo.join("ops/scripts")) {
+        for e in rd.flatten() {
+            let p = e.path();
+            let name = p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+            if name.starts_with("._") || !p.is_file() {
+                continue;
+            }
+            let s = std::fs::read_to_string(&p).unwrap_or_default();
+            let lname = name.to_lowercase();
+            if lname.contains("appendix") || s.contains("SUPERGROK_APPENDIX_DIR") {
+                out.push(v("R11-appendix-read-only", &name, "script targets APPENDIX; APPENDIX is read-only (use a --baseline reference instead)".into()));
+            }
+            for (i, l) in s.lines().enumerate() {
+                let t = l.trim_start();
+                if t.starts_with('#') {
+                    continue;
+                }
+                let writes = (t.starts_with("cp ") || t.starts_with("mv ") || t.starts_with("rm ") || t.starts_with("mkdir ") || t.contains(" > ") || t.contains(" >> ") || t.starts_with("rsync "))
+                    && (t.contains("$BASELINE") || t.contains("${BASELINE") || t.contains("APPENDIX"));
+                if writes {
+                    out.push(v("R11-appendix-read-only", &name, format!("line {}: looks like a write into the baseline: `{}`", i + 1, t)));
+                }
+            }
+        }
+    }
+    out
+}
+
+/// R12/R13 (repo-local, always): each concept is well formed, keeps every path of its
+/// pinned APPENDIX layout, and its schema copies match `modes/schemas/`.
+/// R14 (only with `baseline`): read-only drift check of the pin against the baseline.
+pub fn check_concepts(repo: &Path, modes: &BTreeMap<String, Option<String>>, baseline: Option<&Path>) -> Vec<Violation> {
+    let mut out = Vec::new();
+    let Ok(rd) = std::fs::read_dir(repo.join("concepts")) else { return out };
+    let mut dirs: Vec<_> = rd.flatten().map(|e| e.path()).filter(|p| p.is_dir()).collect();
+    dirs.sort();
+    for d in dirs {
+        let name = d.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+        if name.starts_with("._") || !name.starts_with("bin-concept-") || name == "bin-concept-template" {
+            continue;
+        }
+        let meta: Value = match std::fs::read_to_string(d.join("CONCEPT.json")).ok().and_then(|s| serde_json::from_str(&s).ok()) {
+            Some(m) => m,
+            None => {
+                out.push(v("R12-concept-shape", &name, "CONCEPT.json missing or not JSON".into()));
+                continue;
+            }
+        };
+        if meta["spec"] != "supergrok-tracn.concept.v1" || meta["concept"] != name.as_str() {
+            out.push(v("R12-concept-shape", &name, "CONCEPT.json spec must be supergrok-tracn.concept.v1 and concept must equal the folder name".into()));
+        }
+        if meta["baseline"]["access"] != "read-only" {
+            out.push(v("R12-concept-shape", &name, "CONCEPT.json baseline.access must be \"read-only\"".into()));
+        }
+        if let Some(k) = meta["binary"]["crate"].as_str() {
+            match modes.get(k) {
+                Some(Some(m)) if m == "mode1" => {}
+                other => out.push(v("R12-concept-shape", &name, format!("binary crate `{k}` must be a mode1 workspace member (found {other:?})"))),
+            }
+        } else {
+            out.push(v("R12-concept-shape", &name, "CONCEPT.json names no binary crate".into()));
+        }
+        for p in meta["baseline"]["paths"].as_array().into_iter().flatten().filter_map(|x| x.as_str()) {
+            if !d.join("docs").join(p).exists() {
+                out.push(v("R12-concept-layout", &name, format!("docs/{p} missing (pinned APPENDIX/{}/docs layout)", meta["baseline"]["app"].as_str().unwrap_or("?"))));
+            }
+        }
+        for (copy, src) in [
+            ("claim-certificate.schema.json", "certificate.schema.json"),
+            ("prediction.schema.json", "prediction.schema.json"),
+            ("envelope.schema.json", "envelope.schema.json"),
+            ("intake.schema.json", "intake.schema.json"),
+            ("certificate.schema.json", "pack-certificate.schema.json"),
+        ] {
+            let a = std::fs::read(d.join("docs/schemas").join(copy)).ok();
+            let b = std::fs::read(repo.join("modes/schemas").join(src)).ok();
+            if a.is_none() || a != b {
+                out.push(v("R13-concept-schema-sync", &name, format!("docs/schemas/{copy} must be a byte copy of modes/schemas/{src}")));
+            }
+        }
+        if let Some(base) = baseline {
+            let app = meta["baseline"]["app"].as_str().unwrap_or("");
+            match opgrok_circuit_artifact::baseline::list_tree(&base.join(app).join("docs")) {
+                Ok(t) => {
+                    let h = opgrok_circuit_artifact::baseline::tree_sha256(&t);
+                    if meta["baseline"]["tree_sha256"].as_str() != Some(h.as_str()) {
+                        out.push(v("R14-baseline-drift", &name, format!("pinned {} but baseline APPENDIX/{app}/docs is now {h}", meta["baseline"]["tree_sha256"])));
+                    }
+                }
+                Err(e) => out.push(v("R14-baseline-drift", &name, format!("cannot read baseline app {app}: {e}"))),
+            }
+        }
+    }
+    out
+}
+
+/// R15 (policy: the xAI API is never called on Linux). Any source, script or template
+/// under `roots` that names the xAI endpoint or *reads* the xAI key must be a mac-only
+/// module: it says `xai-mac-only` in its first lines and is compiled / run only on macOS
+/// (`#![cfg(target_os = "macos")]` for Rust and `.rs.txt` templates, a
+/// `sys.platform != "darwin"` refusal for Python). The gate crate itself is exempt: it
+/// holds the deny tokens it scans for.
+pub fn check_xai_mac_only(repo: &Path, files: &[std::path::PathBuf]) -> Vec<Violation> {
+    const HOST: &str = "api.x.ai";
+    const KEY: &str = "XAI_API_KEY";
+    const READS: &[&str] = &["env::var", "environ", "getenv", "var_os", "$XAI_API_KEY", "${XAI_API_KEY", "get(\"XAI_API_KEY\")", "_KEY_VARS", "KEY_VAR:"];
+    let mut out = Vec::new();
+    for d in files {
+        let rel = d.strip_prefix(repo).unwrap_or(d).to_string_lossy().replace('\\', "/");
+        if rel.starts_with("modes/gate/") || rel.starts_with("target/") {
+            continue;
+        }
+        let name = d.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+        if name.starts_with("._") {
+            continue;
+        }
+        let kind = if name.ends_with(".rs") || name.ends_with(".rs.txt") { "rs" } else if name.ends_with(".py") { "py" } else if name.ends_with(".sh") || name.ends_with(".toml") { "sh" } else { continue };
+        let Ok(md) = std::fs::symlink_metadata(d) else { continue };
+        if !md.is_file() {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(d) else { continue };
+        if !text.contains(HOST) && !text.contains(KEY) {
+            continue;
+        }
+        let head: String = text.lines().take(6).collect::<Vec<_>>().join("\n");
+        let mac_only = head.contains("xai-mac-only") && match kind {
+            "rs" => text.lines().next().is_some_and(|l| l.trim() == "#![cfg(target_os = \"macos\")]"),
+            "py" => text.contains("sys.platform != \"darwin\""),
+            _ => false,
+        };
+        if mac_only {
+            continue;
+        }
+        for (i, l) in text.lines().enumerate() {
+            let names_host = l.contains(HOST);
+            let reads_key = l.contains(KEY) && READS.iter().any(|r| l.contains(r));
+            if names_host || reads_key {
+                out.push(v("R15-xai-mac-only", &rel, format!("line {}: {} outside a mac-only module: `{}`", i + 1, if names_host { "names the xAI endpoint" } else { "reads the xAI key" }, l.trim())));
+            }
+        }
+    }
+    out.sort_by(|a, b| (a.subject.clone(), a.detail.clone()).cmp(&(b.subject.clone(), b.detail.clone())));
+    out
+}
+
+/// Every file under `roots` (no symlinks, no `target/`, `.git/`, `node_modules/`). Used by
+/// `xai-audit`, which also looks at gitignored, box-local files.
+pub fn walk_files(repo: &Path, roots: &[&str]) -> Vec<std::path::PathBuf> {
+    let mut out = Vec::new();
+    let mut stack: Vec<std::path::PathBuf> = roots.iter().map(|r| repo.join(r)).collect();
+    while let Some(d) = stack.pop() {
+        let Ok(md) = std::fs::symlink_metadata(&d) else { continue };
+        if md.file_type().is_symlink() {
+            continue;
+        }
+        if md.is_dir() {
+            if d.file_name().is_some_and(|n| n == "target" || n == "node_modules" || n == ".git" || n == "skills") {
+                continue;
+            }
+            if let Ok(rd) = std::fs::read_dir(&d) {
+                stack.extend(rd.flatten().map(|e| e.path()));
+            }
+        } else {
+            out.push(d);
+        }
+    }
+    out.sort();
+    out
+}
+
+/// R15 (manifest half): a Mode 3 crate may depend on an HTTP / AI client only as a
+/// `cfg(target_os = "macos")` target dependency, so no Linux build can link one.
+pub fn check_mode3_http_mac_only(meta: &Value) -> Vec<Violation> {
+    let modes = workspace_modes(meta);
+    let mut out = Vec::new();
+    for p in meta["packages"].as_array().into_iter().flatten() {
+        let name = p["name"].as_str().unwrap_or("");
+        if modes.get(name).and_then(|m| m.as_deref()) != Some("mode3") {
+            continue;
+        }
+        for d in p["dependencies"].as_array().into_iter().flatten() {
+            let dn = d["name"].as_str().unwrap_or("");
+            if NET_AI_DENY.contains(&dn) && d["kind"].is_null() && d["target"].as_str() != Some("cfg(target_os = \"macos\")") {
+                out.push(v("R15-xai-mac-only", name, format!("depends on `{dn}` outside [target.'cfg(target_os = \"macos\")'.dependencies]")));
             }
         }
     }
@@ -255,7 +470,7 @@ pub fn render_roadmap_md(roadmap: &Value, usefulness: &[(String, Value)]) -> Str
     }
     s.push_str("\n## Usefulness per app graph\n\nShare of ERD nodes + edges backed by a verified Mode 1 certificate (`certified` or `simulated`) versus covered only by a generated Mode 3 prediction. Computed by `m2.erd.usefulness`.\n\n");
     if usefulness.is_empty() {
-        s.push_str("_No usefulness envelopes found in `modes/examples/store/usefulness/`._\n");
+        s.push_str("_No usefulness envelopes found in `concepts/*/docs/out/usefulness/` or `modes/examples/*/out/usefulness/`._\n");
     } else {
         s.push_str("| app graph | elements | certified | simulated | refuted | inconclusive | generated-only | uncovered | usefulness | backed vs generated |\n|---|---|---|---|---|---|---|---|---|---|\n");
         for (app, m) in usefulness {
@@ -329,6 +544,59 @@ mod tests {
         let mut m = meta(None);
         m["resolve"]["nodes"][2]["dependencies"] = json!(["art", "m1"]);
         assert!(check_dependency_rules(&m).iter().any(|x| x.rule == "R4-mode3-isolation"));
+    }
+
+    #[test]
+    fn mode4_must_stay_local_and_mode1_may_link_mode1() {
+        let mut m = meta(None);
+        m["workspace_members"] = json!(["art", "m2", "m3", "m1", "m4", "c1"]);
+        m["packages"].as_array_mut().unwrap().push(json!({"id": "m4", "name": "m4", "metadata": {"supergrok": {"mode": "mode4"}}}));
+        m["packages"].as_array_mut().unwrap().push(json!({"id": "c1", "name": "c1", "metadata": {"supergrok": {"mode": "mode1"}}}));
+        m["resolve"]["nodes"].as_array_mut().unwrap().push(json!({"id": "m4", "dependencies": ["art", "m2"]}));
+        m["resolve"]["nodes"].as_array_mut().unwrap().push(json!({"id": "c1", "dependencies": ["art", "m1", "m2"]}));
+        assert_eq!(check_dependency_rules(&m), vec![]);
+        m["resolve"]["nodes"][6]["dependencies"] = json!(["art", "m3"]);
+        assert!(check_dependency_rules(&m).iter().any(|x| x.rule == "R10-mode4-local"));
+        m["resolve"]["nodes"][6]["dependencies"] = json!(["art", "ureq"]);
+        assert!(check_dependency_rules(&m).iter().any(|x| x.rule == "R10-mode4-local" && x.detail.contains("rustls")));
+    }
+
+    #[test]
+    fn appendix_writers_are_caught() {
+        let d = std::env::temp_dir().join(format!("sg-gate-r11-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(d.join("ops/scripts")).unwrap();
+        std::fs::write(d.join("ops/scripts/ok.sh"), "#!/bin/sh\nopgrok-m4 verify c --baseline \"$BASELINE\"\n").unwrap();
+        assert_eq!(check_no_appendix_writers(&d, &[]), vec![]);
+        std::fs::write(d.join("ops/scripts/bad.sh"), "cp -r out \"$BASELINE/desk\"\n").unwrap();
+        assert!(check_no_appendix_writers(&d, &[]).iter().any(|x| x.rule == "R11-appendix-read-only"));
+        let m = json!({"circuits": [{"appendix_folder": "x"}]});
+        assert!(check_no_appendix_writers(&d, &[("ROUTING.json", &m)]).iter().any(|x| x.subject == "ROUTING.json"));
+        std::fs::remove_dir_all(&d).unwrap();
+    }
+
+    #[test]
+    fn xai_outside_mac_only_modules_is_caught() {
+        let d = std::env::temp_dir().join(format!("sg-gate-r15-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(d.join("m/src")).unwrap();
+        let host = ["api", "x", "ai"].join(".");
+        let key = ["XAI", "API", "KEY"].join("_");
+        std::fs::write(d.join("m/src/ok.rs"), format!("#![cfg(target_os = \"macos\")]\n//! xai-mac-only\nconst U: &str = \"https://{host}\";\nfn k() {{ std::env::var(\"{key}\"); }}\n")).unwrap();
+        std::fs::write(d.join("m/src/doc.rs"), format!("//! set {key} on the Mac\n")).unwrap();
+        assert_eq!(check_xai_mac_only(&d, &walk_files(&d, &["m"])), vec![], "mac-only module and a mere mention pass");
+        std::fs::write(d.join("m/src/bad.rs"), format!("fn k() {{ let _ = std::env::var(\"{key}\"); }}\n")).unwrap();
+        std::fs::write(d.join("m/src/bad.py"), format!("URL = 'https://{host}/v1'\n")).unwrap();
+        let v = check_xai_mac_only(&d, &walk_files(&d, &["m"]));
+        assert_eq!(v.len(), 2, "{v:?}");
+        assert!(v.iter().all(|x| x.rule == "R15-xai-mac-only"));
+        std::fs::remove_dir_all(&d).unwrap();
+        let meta = json!({"workspace_members": ["m3"], "packages": [{"id": "m3", "name": "m3", "metadata": {"supergrok": {"mode": "mode3"}},
+            "dependencies": [{"name": "ureq", "kind": null, "target": null}]}], "resolve": {"nodes": []}});
+        assert_eq!(check_mode3_http_mac_only(&meta).len(), 1);
+        let meta = json!({"workspace_members": ["m3"], "packages": [{"id": "m3", "name": "m3", "metadata": {"supergrok": {"mode": "mode3"}},
+            "dependencies": [{"name": "ureq", "kind": null, "target": "cfg(target_os = \"macos\")"}]}], "resolve": {"nodes": []}});
+        assert_eq!(check_mode3_http_mac_only(&meta), vec![]);
     }
 
     #[test]

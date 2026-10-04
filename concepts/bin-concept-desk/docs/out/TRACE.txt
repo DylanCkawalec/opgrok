@@ -1,0 +1,98 @@
+$ bin-concept-desk trace cert-7c02fd5e066c4ad1
+TRACE cert-7c02fd5e066c4ad1
+  file           certificates/cert-7c02fd5e066c4ad1.json
+  integrity      OK (certificate_id re-derived, certificate_sha256 recomputed)
+  claim          desk.c2.filing-date — "The desk-evidence filing is dated 2026-09-30" [dataset_equals]
+  verdict        Certified   provenance Source
+  erd            tracn.desk  entities ["n.evidence"]  relations ["e.sourced"]
+                 graph concepts/bin-concept-desk/inputs/erd.graph.json  sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20
+  produced by    bin-concept-desk 0.1.0 (mode1)  commit f78db1f98a3caf59a49ebec9abbfe1c92a3d0ddf-dirty  binary sha256:24dcc227db0d11c6399f6cb7867398dd5555c985fac9f20e7355b3a82595ffff
+                 identical to the binary running this trace
+  intake         desk-intake-001  digest sha256:d8fb99bf223c7ce357bd45963a9efde5b152aa14e1b9ce40071c632285b1b91b  observed 2026-10-03T20:00:00Z
+  source         dataset desk-fixture-facts v1  datasets/desk-fixture-facts.v1.csv  sha256:7814d537caff7d8989e0448184acf1f466b96583035589bfec343c7c994e1274  as-of 2026-09-30
+  method         dataset_equals.v1
+     1. erd.resolve       ok    2 ERD id(s) resolve in tracn.desk
+     2. feed.fetch        ok    desk-fixture-facts 629 bytes, pin sha256:7814d537caff7d8989e0448184acf1f466b96583035589bfec343c7c994e1274 verified
+     3. dataset.parse     ok    4 rows typed against desk-fixture-facts.row v1
+     4. dataset.match     ok    1 row(s) match {"attribute": "filingDate", "subject": "desk-evidence"}
+     5. compare           ok    field `value`: expected "2026-09-30" observed "2026-09-30" (tolerance 0)
+  result         {"expected":"2026-09-30","field":"value","observed":"2026-09-30","row":{"as_of":"2026-09-30","attribute":"filingDate","note":"fixture filing pointer date","period":null,"subject":"desk-evidence","unit":"date","value":"2026-09-30"}}
+  issued         2026-10-03T20:00:00-07:00
+  sha256         sha256:8021338ae690a858e58add8fcb19adde0e81354a9545efa8def81aa5c791b392
+  run envelope   envelopes/m1.intake.certify-590ab6ab0f62.json  sha256:590ab6ab0f626ab6622239edc8c2b7b3101023d0497a70fec32bdeea27890cb2
+  reproduce      bin-concept-desk certify --intake concepts/bin-concept-desk/inputs/intake.json --manifest concepts/bin-concept-desk/inputs/feeds.json --store concepts/bin-concept-desk/docs/out
+
+$ bin-concept-desk trace cert-e5e42fce9718e5f0
+TRACE cert-e5e42fce9718e5f0
+  file           certificates/cert-e5e42fce9718e5f0.json
+  integrity      OK (certificate_id re-derived, certificate_sha256 recomputed)
+  claim          desk.c3.view-number — "The view cites the desk-measure as 1,500,000 USD" [dataset_equals]
+  verdict        Refuted   provenance Source
+  erd            tracn.desk  entities ["n.claim"]  relations []
+                 graph concepts/bin-concept-desk/inputs/erd.graph.json  sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20
+  produced by    bin-concept-desk 0.1.0 (mode1)  commit f78db1f98a3caf59a49ebec9abbfe1c92a3d0ddf-dirty  binary sha256:24dcc227db0d11c6399f6cb7867398dd5555c985fac9f20e7355b3a82595ffff
+                 identical to the binary running this trace
+  intake         desk-intake-001  digest sha256:d8fb99bf223c7ce357bd45963a9efde5b152aa14e1b9ce40071c632285b1b91b  observed 2026-10-03T20:00:00Z
+  source         dataset desk-fixture-facts v1  datasets/desk-fixture-facts.v1.csv  sha256:7814d537caff7d8989e0448184acf1f466b96583035589bfec343c7c994e1274  as-of 2026-09-30
+  method         dataset_equals.v1
+     1. erd.resolve       ok    1 ERD id(s) resolve in tracn.desk
+     2. feed.fetch        ok    desk-fixture-facts 629 bytes, pin sha256:7814d537caff7d8989e0448184acf1f466b96583035589bfec343c7c994e1274 verified
+     3. dataset.parse     ok    4 rows typed against desk-fixture-facts.row v1
+     4. dataset.match     ok    1 row(s) match {"attribute": "measure.desk-measure", "period": "year ended 2026-09-30", "subject": "desk-company", "unit": "USD"}
+     5. compare           FAIL  field `value`: expected 1500000 observed "1250000" (tolerance 0)
+  result         {"expected":1500000,"field":"value","observed":"1250000","row":{"as_of":"2026-09-30","attribute":"measure.desk-measure","note":"fixture measure locked by the desk model file","period":"year ended 2026-09-30","subject":"desk-company","unit":"USD","value":"1250000"}}
+  issued         2026-10-03T20:00:00-07:00
+  sha256         sha256:c55e441b5ff9f0ae4be52469876c437145c66482f6455841db877fdaf8d778ce
+  run envelope   envelopes/m1.intake.certify-590ab6ab0f62.json  sha256:590ab6ab0f626ab6622239edc8c2b7b3101023d0497a70fec32bdeea27890cb2
+  reproduce      bin-concept-desk certify --intake concepts/bin-concept-desk/inputs/intake.json --manifest concepts/bin-concept-desk/inputs/feeds.json --store concepts/bin-concept-desk/docs/out
+
+$ bin-concept-desk trace cert-1cff837f70e52b3a
+TRACE cert-1cff837f70e52b3a
+  file           certificates/cert-1cff837f70e52b3a.json
+  integrity      OK (certificate_id re-derived, certificate_sha256 recomputed)
+  claim          desk.c5.channel-lock — "The channel-check person has a channel lock on file" [dataset_equals]
+  verdict        Inconclusive   provenance Source
+  erd            tracn.desk  entities ["n.person"]  relations []
+                 graph concepts/bin-concept-desk/inputs/erd.graph.json  sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20
+  produced by    bin-concept-desk 0.1.0 (mode1)  commit f78db1f98a3caf59a49ebec9abbfe1c92a3d0ddf-dirty  binary sha256:24dcc227db0d11c6399f6cb7867398dd5555c985fac9f20e7355b3a82595ffff
+                 identical to the binary running this trace
+  intake         desk-intake-001  digest sha256:d8fb99bf223c7ce357bd45963a9efde5b152aa14e1b9ce40071c632285b1b91b  observed 2026-10-03T20:00:00Z
+  source         dataset desk-fixture-facts v1  datasets/desk-fixture-facts.v1.csv  sha256:7814d537caff7d8989e0448184acf1f466b96583035589bfec343c7c994e1274  as-of 2026-09-30
+  method         dataset_equals.v1
+     1. erd.resolve       ok    1 ERD id(s) resolve in tracn.desk
+     2. feed.fetch        ok    desk-fixture-facts 629 bytes, pin sha256:7814d537caff7d8989e0448184acf1f466b96583035589bfec343c7c994e1274 verified
+     3. dataset.parse     ok    4 rows typed against desk-fixture-facts.row v1
+     4. dataset.match     FAIL  0 row(s) match {"attribute": "channelLock", "subject": "desk-person"}
+  result         {"matches":0,"reason":"no matching row"}
+  issued         2026-10-03T20:00:00-07:00
+  sha256         sha256:3867825172a78978eb1d369d8936e8286053f51566cc526890119f80bc16b077
+  run envelope   envelopes/m1.intake.certify-590ab6ab0f62.json  sha256:590ab6ab0f626ab6622239edc8c2b7b3101023d0497a70fec32bdeea27890cb2
+  reproduce      bin-concept-desk certify --intake concepts/bin-concept-desk/inputs/intake.json --manifest concepts/bin-concept-desk/inputs/feeds.json --store concepts/bin-concept-desk/docs/out
+
+$ bin-concept-desk trace n.measure
+TRACE ERD element n.measure
+  certificate    cert-ad0bd3c81991edcd  Certified/Source  by bin-concept-desk@0.1.0 (f78db1f98a3caf59a49ebec9abbfe1c92a3d0ddf-dirty)  certificates/cert-ad0bd3c81991edcd.json
+                 "desk-company's desk-measure for the year ended 2026-09-30 is 1,250,000 USD"
+  fact?          yes — backed by a verified certified certificate
+  explain more   opgrok-m1 trace <certificate-id> --store concepts/bin-concept-desk/docs/out
+
+$ bin-concept-desk trace n.gap
+TRACE ERD element n.gap
+  prediction     pred-b4d19b4d28a9beb1  GENERATED/uncertified  by opgrok-m3@0.1.0  model replay-fixture  predictions/pred-b4d19b4d28a9beb1.json
+  fact?          no — no verified certified certificate covers it
+  explain more   opgrok-m1 trace <certificate-id> --store concepts/bin-concept-desk/docs/out
+
+$ bin-concept-desk trace pred-b4d19b4d28a9beb1   # a GENERATED prediction (uncertified), never a fact
+TRACE pred-b4d19b4d28a9beb1  (GENERATED — not a fact)
+  file           predictions/pred-b4d19b4d28a9beb1.json
+  integrity      OK
+  question       For the desk fixture room: which items are most likely on the owner's not_seen list, and is the model file likely to lock a price target?
+  erd            tracn.desk  entities ["n.gap", "n.model"]  relations []  graph sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20
+  produced by    opgrok-m3 0.1.0 (mode3)  commit f78db1f98a3caf59a49ebec9abbfe1c92a3d0ddf-dirty  binary sha256:9a4dbfdddb747bfb75e431f5c82212a80421852d1fb94b66c605f6fcb9b926f4
+  model          replay-fixture  replay=true  request sha256:f20782ace97317c582e6e3da1283f8ae8981f0feefff943d3677b7e3383c4c18  response sha256:ec957ac43a1c35337c1896ea4fae6c988a765d3f34bcdd25a4219ee75d6ebae0
+  staged in      concepts/bin-concept-desk
+  status         uncertified (provenance Generated)
+  certificates   none cover these ERD ids — remains a prediction
+  note           GENERATED: a predicted response, not a fact. Backing requires a Mode 1 certificate.
+  note           Replayed from concepts/bin-concept-desk/inputs/m3-reply.replay.json — no xAI call was made for this record.
+

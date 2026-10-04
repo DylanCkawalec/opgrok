@@ -1,11 +1,11 @@
 //! `opgrok-m1` — supergrok-tracn Mode 1: intake -> verification -> CERTIFICATE.
 //!
 //! ```text
-//! opgrok-m1 certify --intake modes/examples/desk/intake.json \
-//!                   --manifest modes/mode1-feeds/feeds.json --store modes/examples/store
-//! opgrok-m1 trace <cert-id | pred-id | erd-id> --store modes/examples/store
+//! opgrok-m1 certify --intake concepts/bin-concept-desk/inputs/intake.json \
+//!                   --manifest concepts/bin-concept-desk/inputs/feeds.json --store <store>
+//! opgrok-m1 trace <cert-id | pred-id | erd-id> --store concepts/bin-concept-desk/docs/out
 //! opgrok-m1 verify-cert <certificate.json>
-//! opgrok-m1 index --store modes/examples/store
+//! opgrok-m1 index --store <store>
 //! ```
 
 use clap::{Parser, Subcommand};

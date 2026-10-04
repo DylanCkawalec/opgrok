@@ -2,7 +2,7 @@
 //!
 //! An [`Envelope`] is a sealed, typed record of one circuit run:
 //!
-//! * `mode` — exactly one of [`Mode::Mode1Feed`], [`Mode::Mode2Runtime`], [`Mode::Mode3Xai`]
+//! * `mode` — exactly one of [`Mode::Mode1Feed`], [`Mode::Mode2Runtime`], [`Mode::Mode3Xai`], [`Mode::Mode4Verify`]
 //! * `circuit_id` / `circuit_version` — the roadmap-board identity (`ROADMAP.circuits.json`)
 //! * `input_schema` / `output_schema` — typed field specs; `input` / `output` are validated
 //!   against them before sealing
@@ -15,7 +15,9 @@
 //! This crate is shared by all modes, so it must stay free of network, process, and AI
 //! dependencies (enforced by `modes/gate`).
 
+pub mod baseline;
 pub mod cert;
+pub mod pack;
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -35,9 +37,13 @@ pub enum Mode {
     /// Pure local deterministic runtime. No network, no AI.
     #[serde(rename = "mode2")]
     Mode2Runtime,
-    /// Dynamic xAI context and research gateway. Staged in APPENDIX before promotion.
+    /// Dynamic xAI context and research gateway. Staged inside its bin-concept folder.
     #[serde(rename = "mode3")]
     Mode3Xai,
+    /// Local readiness verification of a bin-concept against the read-only APPENDIX
+    /// baseline. No network, no AI, never writes to the baseline.
+    #[serde(rename = "mode4")]
+    Mode4Verify,
 }
 
 impl Mode {
@@ -46,6 +52,7 @@ impl Mode {
             Mode::Mode1Feed => "mode1",
             Mode::Mode2Runtime => "mode2",
             Mode::Mode3Xai => "mode3",
+            Mode::Mode4Verify => "mode4",
         }
     }
     /// Latency class. Latencies are never blurred: a circuit has exactly one.
@@ -54,15 +61,16 @@ impl Mode {
             Mode::Mode1Feed => "external-feed-io",
             Mode::Mode2Runtime => "local-compute",
             Mode::Mode3Xai => "external-xai",
+            Mode::Mode4Verify => "local-verify",
         }
     }
     pub fn may_use_network(self) -> bool {
-        !matches!(self, Mode::Mode2Runtime)
+        !matches!(self, Mode::Mode2Runtime | Mode::Mode4Verify)
     }
     pub fn may_use_ai(self) -> bool {
         matches!(self, Mode::Mode3Xai)
     }
-    /// Mode 3 artifacts must name their APPENDIX staging folder.
+    /// Mode 3 artifacts must name the bin-concept folder they are staged in.
     pub fn requires_staging(self) -> bool {
         matches!(self, Mode::Mode3Xai)
     }
@@ -71,6 +79,7 @@ impl Mode {
             "mode1" => Some(Mode::Mode1Feed),
             "mode2" => Some(Mode::Mode2Runtime),
             "mode3" => Some(Mode::Mode3Xai),
+            "mode4" => Some(Mode::Mode4Verify),
             _ => None,
         }
     }
@@ -296,9 +305,9 @@ pub struct Guidance {
 /// Where a Mode 3 artifact is staged before promotion.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Staging {
-    /// Folder name directly under `APPENDIX/`.
-    pub appendix_folder: String,
-    /// `staged` until the prototype is promoted to tracn-private-apps.
+    /// bin-concept folder name directly under `concepts/` (e.g. `bin-concept-desk`).
+    pub concept: String,
+    /// `staged` until a Mode 4 readiness report says the concept may be proposed.
     pub status: String,
 }
 
@@ -342,7 +351,7 @@ impl fmt::Display for EnvelopeError {
                 write!(f, "schema violations: {}", msgs.join("; "))
             }
             EnvelopeError::MissingStaging => {
-                f.write_str("mode3 envelope must name an APPENDIX staging folder")
+                f.write_str("mode3 envelope must name the bin-concept folder it is staged in")
             }
             EnvelopeError::StagingNotAllowed(m) => write!(f, "{m} envelopes carry no staging"),
             EnvelopeError::VerdictInconsistent(s) => write!(f, "verdict inconsistent: {s}"),
@@ -476,7 +485,7 @@ impl Envelope {
             (false, Some(_)) => return Err(EnvelopeError::StagingNotAllowed(self.mode)),
             _ => {}
         }
-        if self.verdict == Verdict::Dry && self.mode == Mode::Mode2Runtime {
+        if self.verdict == Verdict::Dry && matches!(self.mode, Mode::Mode2Runtime | Mode::Mode4Verify) {
             return Err(EnvelopeError::VerdictInconsistent(
                 "mode2 has no external call, so it has no DRY verdict".into(),
             ));
@@ -551,7 +560,7 @@ mod tests {
 
     #[test]
     fn mode_tags_roundtrip() {
-        for m in [Mode::Mode1Feed, Mode::Mode2Runtime, Mode::Mode3Xai] {
+        for m in [Mode::Mode1Feed, Mode::Mode2Runtime, Mode::Mode3Xai, Mode::Mode4Verify] {
             let s = serde_json::to_string(&m).unwrap();
             assert_eq!(s, format!("\"{}\"", m.tag()));
             assert_eq!(Mode::parse(m.tag()), Some(m));
@@ -559,6 +568,8 @@ mod tests {
         assert!(!Mode::Mode2Runtime.may_use_network());
         assert!(!Mode::Mode1Feed.may_use_ai());
         assert!(Mode::Mode3Xai.may_use_ai());
+        assert!(!Mode::Mode4Verify.may_use_network());
+        assert!(!Mode::Mode4Verify.may_use_ai());
     }
 
     #[test]
@@ -606,10 +617,10 @@ mod tests {
     fn mode3_requires_staging_and_others_refuse_it() {
         assert_eq!(env(Mode::Mode3Xai).seal().unwrap_err(), EnvelopeError::MissingStaging);
         let mut e = env(Mode::Mode3Xai);
-        e.staging = Some(Staging { appendix_folder: "opgrok-gateway".into(), status: "staged".into() });
+        e.staging = Some(Staging { concept: "bin-concept-desk".into(), status: "staged".into() });
         e.seal().unwrap();
         let mut m2 = env(Mode::Mode2Runtime);
-        m2.staging = Some(Staging { appendix_folder: "x".into(), status: "staged".into() });
+        m2.staging = Some(Staging { concept: "bin-concept-x".into(), status: "staged".into() });
         assert!(matches!(m2.seal(), Err(EnvelopeError::StagingNotAllowed(_))));
     }
 

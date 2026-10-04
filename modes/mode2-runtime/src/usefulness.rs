@@ -55,6 +55,24 @@ pub struct Loaded<T> {
     pub item: T,
 }
 
+/// Load every `<store>/<sub>/*.json` as `T` (sorted by file name). Read-only.
+pub fn load_dir<T: serde::de::DeserializeOwned>(store: &std::path::Path, sub: &str) -> Result<Vec<Loaded<T>>, String> {
+    let dir = store.join(sub);
+    let mut out = Vec::new();
+    let Ok(rd) = std::fs::read_dir(&dir) else { return Ok(out) };
+    let mut paths: Vec<std::path::PathBuf> = rd
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.extension().is_some_and(|x| x == "json") && !p.file_name().is_some_and(|n| n.to_string_lossy().starts_with("._")))
+        .collect();
+    paths.sort();
+    for p in paths {
+        let raw = std::fs::read_to_string(&p).map_err(|e| format!("read {}: {e}", p.display()))?;
+        let item: T = serde_json::from_str(&raw).map_err(|e| format!("parse {}: {e}", p.display()))?;
+        out.push(Loaded { path: format!("{sub}/{}", p.file_name().unwrap().to_string_lossy()), item });
+    }
+    Ok(out)
+}
+
 fn mid(id: &str) -> String {
     id.chars().map(|c| if c.is_ascii_alphanumeric() { c } else { '_' }).collect()
 }
@@ -272,7 +290,7 @@ mod tests {
             predicted: json!({}), provenance: Provenance::Generated, status: "uncertified".into(),
             binary: BinaryInfo { name: "opgrok-m3".into(), version: "0.1.0".into(), mode: Mode::Mode3Xai, git_commit: "c".into(), content_hash: "".into() },
             model: "replay-fixture".into(), request_sha256: "".into(), response_sha256: "".into(), replay: true,
-            appendix_folder: "opgrok-gateway".into(), created_at: "t".into(), notes: vec![], prediction_sha256: String::new(),
+            concept: "bin-concept-desk".into(), created_at: "t".into(), notes: vec![], prediction_sha256: String::new(),
         }.seal().unwrap();
         Loaded { path: "p.json".into(), item: p }
     }

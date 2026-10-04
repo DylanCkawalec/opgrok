@@ -17,7 +17,7 @@
     "request_sha256",
     "response_sha256",
     "replay",
-    "appendix_folder",
+    "concept",
     "created_at",
     "notes",
     "prediction_sha256"
@@ -124,10 +124,6 @@
       "type": "boolean",
       "description": "true when no xAI call was made"
     },
-    "appendix_folder": {
-      "type": "string",
-      "pattern": "^[A-Za-z0-9._-]+$"
-    },
     "created_at": {
       "type": "string"
     },
@@ -140,6 +136,11 @@
     "prediction_sha256": {
       "type": "string",
       "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "concept": {
+      "type": "string",
+      "pattern": "^bin-concept-[a-z0-9-]+$",
+      "description": "bin-concept folder under concepts/ where the Mode 3 prototype is staged"
     }
   }
 }

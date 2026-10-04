@@ -1,0 +1,197 @@
+{
+  "cards": [
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "issuerId on company via STATES",
+      "prompt": "Issuer",
+      "slot": "slot.01_issuer.issuer"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "asOf on process via GATES",
+      "prompt": "As-of",
+      "slot": "slot.01_issuer.as_of"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "wordingNorm on claimRole question via STATES",
+      "prompt": "Question the note answers",
+      "slot": "slot.02_question.question_the_note_answers"
+    },
+    {
+      "absence": "absenceCode metric_unset where that code is a complete answer. It is not a default.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "measure lockId or absenceCode metric_unset via STATES",
+      "prompt": "Metric",
+      "slot": "slot.03_measures.metric"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "period required when the metric trust is Saved, via GATES",
+      "prompt": "Period of metric",
+      "slot": "slot.03_measures.period_of_metric"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "model sha256 and version, or absent, via SOURCED_FROM",
+      "prompt": "Model lock",
+      "slot": "slot.03_measures.model_lock"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "wordingNorm and numberRefs covering every numeral via STATES; scanNumerals passes",
+      "prompt": "Recommendation",
+      "slot": "slot.04_view.recommendation"
+    },
+    {
+      "absence": "absenceCode not_seen with items[]. An empty items[] is not a default.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "absenceCode not_seen and items[], share workspace, via GATES",
+      "prompt": "What was not seen",
+      "slot": "slot.05_absence.what_was_not_seen"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "person displayName and channelLock or null, share profile-only, via STATES",
+      "prompt": "Channel check",
+      "slot": "slot.04_view.channel_check"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "filingUri, filingDate, coverage, and an extract hash",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "filingUri, filingDate, coverage as Draft until lock, via CORRELATES_TO_PUBLIC",
+      "prompt": "Public filing via PCVC",
+      "slot": "slot.03_measures.public_filing_via_pcvc"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "CONTRADICTS with kept true; both ends remain",
+      "prompt": "Contradiction with filing",
+      "slot": "slot.04_view.contradiction_with_filing"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "cutoff on process via GATES",
+      "prompt": "Cut-off",
+      "slot": "slot.00_root.cut_off"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "audience fixed owner_desk via LABELS_AS",
+      "prompt": "Audience",
+      "slot": "slot.00_root.audience"
+    },
+    {
+      "absence": "absenceCode not_on_blotter where that code is a complete answer. It is not a default.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "measureRole position, share profile-only, or absenceCode not_on_blotter via GATES",
+      "prompt": "Position size",
+      "slot": "slot.03_measures.position_size"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "claimRole catalyst, Absence allowed, via GATES",
+      "prompt": "Catalyst",
+      "slot": "slot.04_view.catalyst"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "claimRole kill, Absence allowed, via GATES",
+      "prompt": "Kill criterion",
+      "slot": "slot.04_view.kill_criterion"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "sourceRegister of lock ids via SOURCED_FROM",
+      "prompt": "Source register",
+      "slot": "slot.00_root.source_register"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "open item list, share profile-only, via GATES",
+      "prompt": "Open item",
+      "slot": "slot.00_root.open_item"
+    },
+    {
+      "absence": "absenceCode price_unlocked where that code is a complete answer. It is not a default.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "modelId set or absenceCode price_unlocked; price_target.value is null unless modelId is set",
+      "prompt": "Price target",
+      "slot": "slot.03_measures.price_target"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "separate measures for base, downside, and upside via STATES",
+      "prompt": "Base vs downside",
+      "slot": "slot.03_measures.base_vs_downside"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "name + unit on the measure via LABELS_AS",
+      "prompt": "Subsection: revenue definition",
+      "slot": "slot.03_measures.subsection_revenue_definition"
+    },
+    {
+      "absence": "absenceCode consensus_unset where that code is a complete answer. It is not a default.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "measureRole consensus with a URI or absenceCode consensus_unset; the helper does not fill value",
+      "prompt": "Subsection: consensus source",
+      "slot": "slot.03_measures.subsection_consensus_source"
+    },
+    {
+      "absence": "absenceCode not_on_blotter where that code is a complete answer. It is not a default.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "measureRole blotter, share profile-only, or absenceCode not_on_blotter via SOURCED_FROM",
+      "prompt": "Subsection: blotter line",
+      "slot": "slot.03_measures.subsection_blotter_line"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write price_target.value or the recommendation",
+      "ownerTypes": "claimRole falsifier, Absence allowed, via GATES",
+      "prompt": "Subsection: what would falsify",
+      "slot": "slot.05_absence.subsection_what_would_falsify"
+    }
+  ],
+  "kind": "tracn.desk.guide"
+}

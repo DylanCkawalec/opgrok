@@ -1,0 +1,63 @@
+{
+  "spec": "supergrok-tracn.feeds.v1",
+  "feeds": [
+    {
+      "id": "desk-fixture-facts",
+      "kind": "dataset",
+      "uri": "datasets/desk-fixture-facts.v1.csv",
+      "version": "1",
+      "sha256": "sha256:7814d537caff7d8989e0448184acf1f466b96583035589bfec343c7c994e1274",
+      "as_of": "2026-09-30",
+      "description": "Synthetic fact table for the desk concept (mirrors the APPENDIX/desk fixture room, read-only reference). Local, deterministic, no network.",
+      "record_schema": {
+        "id": "desk-fixture-facts.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "subject",
+            "type": "string",
+            "required": true,
+            "doc": "entity key (issuerId / filing id)"
+          },
+          {
+            "name": "attribute",
+            "type": "string",
+            "required": true,
+            "doc": "attribute path"
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "required": false,
+            "doc": "reporting period when the attribute is periodic"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": true,
+            "doc": "USD | date | text"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "doc": "typed by unit; numeric compare parses it"
+          },
+          {
+            "name": "as_of",
+            "type": "string",
+            "required": true,
+            "doc": "date the row was true"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    }
+  ]
+}
