@@ -10,8 +10,8 @@
   "currency": "USD",
   "fields": [
     {
-      "certificate": "cert-bc20eab85269d821",
-      "display": null,
+      "certificate": "cert-d1a8f9da73755415",
+      "display": "Series Seed Preferred",
       "field": "instrument",
       "ilpaAnalog": "security type",
       "node": "n.investor",
@@ -21,7 +21,7 @@
       "value": "Series Seed Preferred"
     },
     {
-      "certificate": "cert-bc20eab85269d821",
+      "certificate": "cert-d1a8f9da73755415",
       "display": "$1,500,000",
       "field": "investedCapital",
       "ilpaAnalog": "total invested (cost)",
@@ -32,7 +32,7 @@
       "value": "1500000"
     },
     {
-      "certificate": "cert-bc20eab85269d821",
+      "certificate": "cert-050fa905c869c54c",
       "display": "8.5%",
       "field": "ownershipFd",
       "ilpaAnalog": "fully diluted ownership %",
@@ -65,10 +65,10 @@
     },
     {
       "absenceCode": null,
-      "certificate": "cert-742149c1995a4020",
+      "certificate": "cert-ee22e818db87218f",
       "display": "$479,400",
       "field": "revenueQuarter",
-      "ilpaAnalog": "quarterly revenue (current metrics)",
+      "ilpaAnalog": "period revenue (current metrics)",
       "node": "n.kpi.q3.revenue",
       "trustState": "Saved",
       "unit": "USD",
@@ -77,7 +77,7 @@
     },
     {
       "absenceCode": null,
-      "certificate": "cert-d9583f5d71cfe186",
+      "certificate": "cert-c32e2b5d98b7a4cb",
       "display": "$1,960,800",
       "field": "arr",
       "ilpaAnalog": "ARR (company-reported metric)",
@@ -89,7 +89,7 @@
     },
     {
       "absenceCode": null,
-      "certificate": "cert-4b7dca6962f9cefa",
+      "certificate": "cert-cf5c823be417000d",
       "display": "$4,802,900",
       "field": "cash",
       "ilpaAnalog": "cash (balance sheet)",
@@ -101,7 +101,7 @@
     },
     {
       "absenceCode": null,
-      "certificate": "cert-f72a688428c023e7",
+      "certificate": "cert-509e80fd3ceb2232",
       "display": "$303,033",
       "field": "netBurnT3M",
       "ilpaAnalog": "net burn (not an ILPA field; venture practice)",
@@ -113,7 +113,7 @@
     },
     {
       "absenceCode": null,
-      "certificate": "cert-1d98a54c18b7d142",
+      "certificate": "cert-32c40981bb8d6c08",
       "display": "15.8 months",
       "field": "runwayMonths",
       "ilpaAnalog": "runway (venture practice)",
@@ -125,7 +125,7 @@
     },
     {
       "absenceCode": null,
-      "certificate": "cert-55672ac7cc83fca7",
+      "certificate": "cert-a292e5a664a6bf8f",
       "display": "22",
       "field": "headcount",
       "ilpaAnalog": "employees",
@@ -140,8 +140,9 @@
   "holderId": "larkspur-seed-fund-i",
   "kind": "tracn.lp-rollup",
   "packet": {
-    "contentHash": "sha256:5b374e8110a152cff852b07fddc62d72d29ce0454f683ebd7dcf4b91637da052",
-    "status": "sealed"
+    "contentHash": "sha256:4958498e4b0b9bb4a30804407e496bc1745d5dd9c170da3b584fab4585225cc8",
+    "status": "sealed",
+    "version": 1
   },
   "reportingPeriod": "2026-Q3",
   "rule": "Investor-side projection of the same certified nodes. A field prints a value only when its node is Saved; every other field is a typed Absence. Fund marks (reported value, assessment) are the GP's and are never derived by the app.",

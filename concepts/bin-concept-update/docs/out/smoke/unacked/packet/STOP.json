@@ -1,5 +1,5 @@
 {
-  "contentHash": "sha256:2be4a34b5074286c186154e206f29edfc70f67fdd652a1bcc41b01762f0deb62",
+  "contentHash": "sha256:8279d0f7547756e8bfce82e8be04e9abdb414aefb27d0586e516a16868cf7dc8",
   "kind": "tracn.update-stop",
   "period": "2026-Q3",
   "readiness": {
@@ -9,6 +9,12 @@
       "slot.19_conflicts.acknowledged: e.c.st.runway is not acknowledged by the owner",
       "slot.19_conflicts.acknowledged: e.c.vdr.arr is not acknowledged by the owner"
     ],
+    "crossCheck": {
+      "checked": 20,
+      "matched": 20,
+      "mismatches": [],
+      "rule": "every canvas p.value equals the value its p.lockId claim certified (exact cents, tenths, counts)"
+    },
     "downgraded": [
       "e.c.st.runway",
       "e.c.q2.cash",

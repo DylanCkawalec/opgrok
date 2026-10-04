@@ -2,149 +2,72 @@
   "certificates": [
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:9f38a5b2bc517f0e9d80758eb145139b3c08cceff2b9b7cf9b9f7a429fe61702",
-      "claim": "Bank cash at 2026-09-30 is 4802900 USD (bank statement)",
-      "claim_id": "update.c02.cash-q3",
+      "certificate_sha256": "sha256:4dd907b0ccdb834f0c1294cff1b3ca6a11e6c30c3d560db51c093868d417e3f2",
+      "claim": "Restated Q2 2026 runway is 20.6 months",
+      "claim_id": "update.c17.runway-q2",
       "entity_ids": [
-        "n.kpi.q3.cash",
-        "n.gap.cash"
+        "n.kpi.q2.runway"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-023f6cf9b6824693",
+      "id": "cert-04fc358d492867a2",
       "integrity": true,
-      "path": "certificates/cert-023f6cf9b6824693.json",
+      "path": "certificates/cert-04fc358d492867a2.json",
       "provenance": "source",
       "relation_ids": [
-        "e.mi.q3.cash",
-        "e.src.q3.cash",
-        "e.blk.cash"
+        "e.der.q2.runway.q2.cash"
       ],
-      "verdict": "inconclusive"
+      "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:5497f36af4ce6bb8fceae7694b72d543af99381cd585ab568790d853d266d65b",
-      "claim": "Q3 2026 operating net burn (T3M mean) is 303033.33 USD per month",
-      "claim_id": "update.c13.burn-q3",
+      "certificate_sha256": "sha256:d2b6f7e5160537111c4ce7a5463ad7d7c313044ba3aecad57762c519c0f71195",
+      "claim": "Bank cash at 2026-03-31 is 6541700 USD",
+      "claim_id": "update.c07.cash-q1",
       "entity_ids": [
-        "n.kpi.q3.burn"
+        "n.kpi.q1.cash"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-09e01ac622e7ade0",
+      "id": "cert-085f4f8b6d5d637e",
       "integrity": true,
-      "path": "certificates/cert-09e01ac622e7ade0.json",
+      "path": "certificates/cert-085f4f8b6d5d637e.json",
       "provenance": "source",
       "relation_ids": [
-        "e.mi.q3.burn",
-        "e.src.q3.burn"
+        "e.src.q1.cash"
       ],
       "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:d04a3b5649178d1f6318b25db3062347cca45bb425c3d30a32473d62ae1f2503",
-      "claim": "The draft states Q3 revenue as 479400 USD",
-      "claim_id": "update.c22.stated-revenue",
+      "certificate_sha256": "sha256:7e5606cccb443e4b230afdbd9f23562cb4d6bf7e0c71ae6a9736a8e01f5f904f",
+      "claim": "Ask ask.hire is typed hire",
+      "claim_id": "update.c56.ask-hire",
       "entity_ids": [
-        "n.st.revenue"
+        "n.ask.hire"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-0a00d5cc16dd4fe7",
+      "id": "cert-0d70d8237782418c",
       "integrity": true,
-      "path": "certificates/cert-0a00d5cc16dd4fe7.json",
+      "path": "certificates/cert-0d70d8237782418c.json",
       "provenance": "source",
       "relation_ids": [
-        "e.st.revenue"
+        "e.ask.hire"
       ],
       "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:ea4c3eb27225791493e4d413797053d6ebbfaa8ea1896c248f5f516e5b1adb65",
-      "claim": "The sealed VDR packet printed ARR 1488000 USD",
-      "claim_id": "update.c40.vdr-arr",
-      "entity_ids": [
-        "n.pv.vdr.arr"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-0e49fa9f90cd57ac",
-      "integrity": true,
-      "path": "certificates/cert-0e49fa9f90cd57ac.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.in.vdr.arr"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:d5352ff61a286437d8a0e3184b3dc32f66f32cd4db12ccb182013c66966a9fdc",
-      "claim": "The cutoff gate refuses a ledger export observed after the cut-off",
-      "claim_id": "update.c82.after-cutoff-refused",
-      "entity_ids": [
-        "n.ev.ledger"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-11571c3af1009104",
-      "integrity": true,
-      "path": "certificates/cert-11571c3af1009104.json",
-      "provenance": "core",
-      "relation_ids": [],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:e17beb2fa45768e21b44b29c1978ff91d14f59f5328a7c2328b1d92d2dc96747",
-      "claim": "The update cadence is quarterly",
-      "claim_id": "update.c62.cadence",
-      "entity_ids": [
-        "n.process"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-1662bfceb3b5b990",
-      "integrity": true,
-      "path": "certificates/cert-1662bfceb3b5b990.json",
-      "provenance": "source",
-      "relation_ids": [],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:075eb9cabdf428e1f7824635104a1384d7975beccae8c6b6aed7135b24ccc143",
-      "claim": "MRR at 2026-09-30 is 163,400 USD (billing export)",
-      "claim_id": "update.c01.mrr-q3",
-      "entity_ids": [
-        "n.kpi.q3.mrr"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-187093fefb369903",
-      "integrity": true,
-      "path": "certificates/cert-187093fefb369903.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.mi.q3.mrr",
-        "e.src.q3.mrr"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:647c4ec600d19e4eb8b16491e3825c61b79a208aafa893828a31e3fd3cfa71c2",
+      "certificate_sha256": "sha256:235674d7a939fd3b42a45960264f5e5509f8cb58b74efb82f21ed33ab75e95cd",
       "claim": "VDR ARR vs ledger ARR at 2026-03-31: match",
       "claim_id": "update.c33.check-vdr-arr",
       "entity_ids": [],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-19828168ea1a5a41",
+      "id": "cert-0dccc3239e2f4bc1",
       "integrity": true,
-      "path": "certificates/cert-19828168ea1a5a41.json",
+      "path": "certificates/cert-0dccc3239e2f4bc1.json",
       "provenance": "source",
       "relation_ids": [
         "e.r.vdr.arr"
@@ -153,53 +76,70 @@
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:f238ce4e14ac847111620f55167da6ae00b336fd88c787756d04df63b5123266",
-      "claim": "Larkspur Seed Fund I owns 8.5% fully diluted (VDR holding)",
-      "claim_id": "update.c65.vdr-ownership",
+      "certificate_sha256": "sha256:a89966327037dc30c322d881c3e07f2f3ebcdcb590b734e3a68a7f4b0435b64b",
+      "claim": "The Update ban scan refuses a RESTATE_SILENT edge (a sealed figure is never edited)",
+      "claim_id": "update.c78.restate-refused",
       "entity_ids": [
-        "n.investor"
+        "n.pv.q2.cash"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-2045f4a125b8755d",
+      "id": "cert-121c6b9bd3f99f4d",
       "integrity": true,
-      "path": "certificates/cert-2045f4a125b8755d.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.holds"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:17f7ed32c83795e56e5d7f6a29ae084f2d853269c882929cd94de300e71b7a81",
-      "claim": "The Update lineup projects: no Draft id prints, the spine is edges with Saved endpoints, printed nodes are shared",
-      "claim_id": "update.c73.lineup-projects",
-      "entity_ids": [
-        "n.period.q3"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-283e27f11704ab84",
-      "integrity": true,
-      "path": "certificates/cert-283e27f11704ab84.json",
+      "path": "certificates/cert-121c6b9bd3f99f4d.json",
       "provenance": "core",
       "relation_ids": [],
       "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:a6f1541463c19bc885042c8e06604b3f79a523337b088778db03554d9fe1f128",
+      "certificate_sha256": "sha256:4fecb1fc57289cdd5d92925c00e2d76b06abd9d18f45f52501336e9d52e93b94",
+      "claim": "A letter line that says runway is roughly 18 months is refused twice: an unbound numeral and a banned hedge token",
+      "claim_id": "update.c80.roughly-refused",
+      "entity_ids": [
+        "n.process"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-14179497ad533337",
+      "integrity": true,
+      "path": "certificates/cert-14179497ad533337.json",
+      "provenance": "core",
+      "relation_ids": [],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:6b513bf6445b17bb97adf3222e4b3576e9909e12f20c4219996914f5d37fba0b",
+      "claim": "The sealed Q2 packet printed cash 5712000 USD",
+      "claim_id": "update.c45.sealed-q2-cash",
+      "entity_ids": [
+        "n.pv.q2.cash"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-1ba0adfa96d38669",
+      "integrity": true,
+      "path": "certificates/cert-1ba0adfa96d38669.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.in.q2.cash"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:9c459a26997faacdaf82252bc247984742cb384978d761859840f0ebe784db7e",
       "claim": "The draft states Q3 headcount as 22 count",
       "claim_id": "update.c27.stated-headcount",
       "entity_ids": [
         "n.st.headcount"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-304814d3e542aede",
+      "id": "cert-23c9a5040ebd764b",
       "integrity": true,
-      "path": "certificates/cert-304814d3e542aede.json",
+      "path": "certificates/cert-23c9a5040ebd764b.json",
       "provenance": "source",
       "relation_ids": [
         "e.st.headcount"
@@ -208,71 +148,181 @@
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:5f6593c43eba4fc62cbfb13c6ae24a766fda000ee9bd1ebeddb8b24e29617c35",
-      "claim": "VDR headcount vs ledger headcount at 2026-03-31: match",
-      "claim_id": "update.c36.check-vdr-headcount",
-      "entity_ids": [],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "certificate_sha256": "sha256:a65e438ab99d6f9318a2e5d26b6066aa1099e93fc65bfa9b374ee71ec26d05bb",
+      "claim": "Cobalt Ridge Ventures II invested 3,000,000 USD at the seed (VDR holding)",
+      "claim_id": "update.c44b.holding-cobalt-ridge-ventures-ii",
+      "entity_ids": [
+        "n.investor.cobalt"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-334d1baaf4449050",
+      "id": "cert-292b7bee9f37c32b",
       "integrity": true,
-      "path": "certificates/cert-334d1baaf4449050.json",
+      "path": "certificates/cert-292b7bee9f37c32b.json",
       "provenance": "source",
       "relation_ids": [
-        "e.r.vdr.headcount"
+        "e.holds.cobalt"
       ],
       "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:6aedcc3a49135bc6ba1656519b89c61cff797cae86bcadf58db82dfa53f191ee",
-      "claim": "Each remembered investor answer is a verbatim quote of the pinned room-notes bytes",
-      "claim_id": "update.c76.answers-quote-notes",
+      "certificate_sha256": "sha256:d864fb4e3a9b27158087efbfbd0effba9c5842981cca81516fc0c40243815350",
+      "claim": "The update cadence is quarterly",
+      "claim_id": "update.c62.cadence",
       "entity_ids": [
-        "n.q.burn",
-        "n.q.restate"
+        "n.process"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-358d3d2e9a592cbe",
+      "id": "cert-3063ea38011541e4",
       "integrity": true,
-      "path": "certificates/cert-358d3d2e9a592cbe.json",
+      "path": "certificates/cert-3063ea38011541e4.json",
+      "provenance": "source",
+      "relation_ids": [],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:0e4352d4e5fbb3c8e09fbc31e42391fa9bf17e642ec61f54f1d913db58a37d60",
+      "claim": "Cobalt Ridge Ventures II owns 17.0% fully diluted (VDR holding)",
+      "claim_id": "update.c65b.ownership-cobalt-ridge-ventures-ii",
+      "entity_ids": [
+        "n.investor.cobalt"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-34054c7e8020b362",
+      "integrity": true,
+      "path": "certificates/cert-34054c7e8020b362.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.holds.cobalt"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:1c144f3261da32f3f3d861100128a5ba21c1fc026f42e94761e7e6043ee878d3",
+      "claim": "Ask ask.hire is open in its lifecycle",
+      "claim_id": "update.c57.ask-hire-status",
+      "entity_ids": [
+        "n.ask.hire"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-36906bfdbe9e46fc",
+      "integrity": true,
+      "path": "certificates/cert-36906bfdbe9e46fc.json",
+      "provenance": "source",
+      "relation_ids": [],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:431eb6bb43d7768ed5f69aedbd80f7a9f6f9f7c0162bc7ff5a3caa3a85801b67",
+      "claim": "The draft states Q3 mrr as 163400 USD",
+      "claim_id": "update.c20.stated-mrr",
+      "entity_ids": [
+        "n.st.mrr",
+        "n.ev.draft"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-3c509620150e44ac",
+      "integrity": true,
+      "path": "certificates/cert-3c509620150e44ac.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.st.mrr"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:bfdc29dc05b86f41b87cb55ab9cfe59d94b02161ac6eadbf668e540b3642f1e0",
+      "claim": "Sealed Q2 2026 runway vs restated Q2 2026 runway: match",
+      "claim_id": "update.c32.check-prior-runway",
+      "entity_ids": [],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-3e9eebbed7878545",
+      "integrity": true,
+      "path": "certificates/cert-3e9eebbed7878545.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.r.q2.runway"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:5e23aa748c8f6e31badc614b8ce84fba546b242db1448630d484da4b9b7a3c22",
+      "claim": "The sealed VDR packet printed cash 6541700 USD",
+      "claim_id": "update.c41.vdr-cash",
+      "entity_ids": [
+        "n.pv.vdr.cash"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-403a3aa7b82c3f6e",
+      "integrity": true,
+      "path": "certificates/cert-403a3aa7b82c3f6e.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.in.vdr.cash"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:9e804c732f5236452c20a3047b97788eed57fc297920f22e624f02b8a340535e",
+      "claim": "Investor question q.pipeline is open",
+      "claim_id": "update.c55.q-pipeline",
+      "entity_ids": [
+        "n.q.pipeline"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-440c8cd122763923",
+      "integrity": true,
+      "path": "certificates/cert-440c8cd122763923.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.raised.pipeline"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:626bef517aea2ba4e062e6a837b5355385b39dfacc9335c2abf05f05457575be",
+      "claim": "The Update lineup projects: no Draft id prints, the spine is edges with Saved endpoints, printed nodes are shared",
+      "claim_id": "update.c73.lineup-projects",
+      "entity_ids": [
+        "n.period.q3"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-44d36496c6d233f3",
+      "integrity": true,
+      "path": "certificates/cert-44d36496c6d233f3.json",
       "provenance": "core",
       "relation_ids": [],
       "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:f55b0b5d813670597565be61d2925039735f02b4c5091749cf79af927072c153",
-      "claim": "SOC 2 Type I report issued 2026-08-14",
-      "claim_id": "update.c57.ms-soc2",
-      "entity_ids": [
-        "n.ms.soc2"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-3a4ad439fcce8398",
-      "integrity": true,
-      "path": "certificates/cert-3a4ad439fcce8398.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.occ.soc2"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:57bc8314f4879c020051d3ad6110dd6f65cd9e1c318726b61b279c987dab03f0",
+      "certificate_sha256": "sha256:2c3596799bd9b048c9da9d3ba5d670b2747cbe6c714f97b2e08c27fcb004be7f",
       "claim": "Q3 2026 revenue is 479400 USD (sum of monthly GL revenue)",
       "claim_id": "update.c10.revenue-q3",
       "entity_ids": [
         "n.kpi.q3.revenue"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-3bb785e95fefe5ca",
+      "id": "cert-44ef7027504afb98",
       "integrity": true,
-      "path": "certificates/cert-3bb785e95fefe5ca.json",
+      "path": "certificates/cert-44ef7027504afb98.json",
       "provenance": "source",
       "relation_ids": [
         "e.mi.q3.revenue",
@@ -282,73 +332,186 @@
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:46b164bd839b67afcabd61154f94a8ef4f7f46663eb577d7f79456ad83684066",
-      "claim": "Investor question q.burn is answered",
-      "claim_id": "update.c53.q-burn",
+      "certificate_sha256": "sha256:ddad5cc4ec24228c6f2c9ab77078761d46c8fd5d13f4711f4d9f0a32c45d5d7a",
+      "claim": "Q3 2026 operating net burn (T3M mean) is 303033.33 USD per month",
+      "claim_id": "update.c13.burn-q3",
       "entity_ids": [
-        "n.q.burn"
+        "n.kpi.q3.burn"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-43a27defd0ecac74",
+      "id": "cert-4bd97fbde1a3d48e",
       "integrity": true,
-      "path": "certificates/cert-43a27defd0ecac74.json",
+      "path": "certificates/cert-4bd97fbde1a3d48e.json",
       "provenance": "source",
       "relation_ids": [
-        "e.ans.burn",
-        "e.raised.burn"
+        "e.mi.q3.burn",
+        "e.src.q3.burn"
       ],
       "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:ae29eb0be4d121925374ec52929470b1a39a98b26f9be8469fc8371c6dac7475",
-      "claim": "The Update ban scan refuses a RESTATE_SILENT edge (a sealed figure is never edited)",
-      "claim_id": "update.c78.restate-refused",
+      "certificate_sha256": "sha256:0200327b38e5d07c17831a122c8672228fa0a46d92960ec982c71ad7db111e8d",
+      "claim": "NRR is a typed Absence: not_tracked",
+      "claim_id": "update.c59.nrr-absence",
       "entity_ids": [
-        "n.pv.q2.cash"
+        "n.kpi.q3.nrr"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-45e3cc235d6b3cff",
+      "id": "cert-5321cc05b8b506d4",
       "integrity": true,
-      "path": "certificates/cert-45e3cc235d6b3cff.json",
-      "provenance": "core",
+      "path": "certificates/cert-5321cc05b8b506d4.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.mi.q3.nrr"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:e0bae5e1ad614ff7fcc0e439d5953997225f9c5e7ea50e3fcd650e6e91b8274a",
+      "claim": "Burn is operating net burn (financing excluded)",
+      "claim_id": "update.c64.burn-definition",
+      "entity_ids": [
+        "n.kpi.q3.burn"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-56ccbd92e418c318",
+      "integrity": true,
+      "path": "certificates/cert-56ccbd92e418c318.json",
+      "provenance": "source",
       "relation_ids": [],
       "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:aa376fb32579c12d9317b849898719628365be6ac3f8a45f39ff5224f8969801",
-      "claim": "MRR at 2026-06-30 is 141900 USD",
-      "claim_id": "update.c05.mrr-q2",
+      "certificate_sha256": "sha256:a8ef4813a90123cd1c6e06d8f96a9012621438ad9518d1f255c626cead38c93e",
+      "claim": "Headcount at 2026-09-30 is 22",
+      "claim_id": "update.c03.headcount-q3",
       "entity_ids": [
-        "n.kpi.q2.mrr"
+        "n.kpi.q3.headcount"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-4f2afc519fc6ba57",
+      "id": "cert-5a86ce1174837cc0",
       "integrity": true,
-      "path": "certificates/cert-4f2afc519fc6ba57.json",
+      "path": "certificates/cert-5a86ce1174837cc0.json",
       "provenance": "source",
       "relation_ids": [
-        "e.src.q2.mrr"
+        "e.mi.q3.headcount",
+        "e.src.q3.headcount"
       ],
       "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:4dd380caa1c60e26a35d11a074c350c335af93d4028d98292d545d8342e284d6",
+      "certificate_sha256": "sha256:227e01c494d0427f55bb9299c22728ff4aa55370c31ff28f9cf775c0b1a77b18",
+      "claim": "The room cut-off is 2026-10-02",
+      "claim_id": "update.c50.cutoff",
+      "entity_ids": [
+        "n.process",
+        "n.period.q3"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-5ba7a004a51b12ab",
+      "integrity": true,
+      "path": "certificates/cert-5ba7a004a51b12ab.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.gates"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:29cf6877ee45e8c2682c931feb969bc95e5781c642cc14f950961f600332064d",
+      "claim": "VDR headcount vs ledger headcount at 2026-03-31: match",
+      "claim_id": "update.c36.check-vdr-headcount",
+      "entity_ids": [],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-5bdb244e8cc6a321",
+      "integrity": true,
+      "path": "certificates/cert-5bdb244e8cc6a321.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.r.vdr.headcount"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:2463d79cc46337d5f759f133096e254c2d24b4af8b2d960c33c592283c0d5ec4",
+      "claim": "The owner locked the ledger export by its sha256",
+      "claim_id": "update.c52.ledger-lock",
+      "entity_ids": [
+        "n.ev.ledger",
+        "n.ev.notes"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-5c237e2dbd09564a",
+      "integrity": true,
+      "path": "certificates/cert-5c237e2dbd09564a.json",
+      "provenance": "source",
+      "relation_ids": [],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:91de6afe01c0af8c48eb360ed6c4f8be912a946afd58e5f04b4053994f0e2d3e",
+      "claim": "SOC 2 Type I report issued 2026-08-14",
+      "claim_id": "update.c57.ms-soc2",
+      "entity_ids": [
+        "n.ms.soc2"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-5c86d8eeb74c2b04",
+      "integrity": true,
+      "path": "certificates/cert-5c86d8eeb74c2b04.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.occ.soc2"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:bc4c65278f2a705b9a07cdaf1813454da6dc70c9c33b812c290cb09111bbda5b",
+      "claim": "Headcount at 2026-03-31 is 14",
+      "claim_id": "update.c08.headcount-q1",
+      "entity_ids": [
+        "n.kpi.q1.headcount"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-5f4483d4629fccb1",
+      "integrity": true,
+      "path": "certificates/cert-5f4483d4629fccb1.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.src.q1.headcount"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:774fc7a0618f411ed6cfecdd02a271627d7b5a656f40f27d97ece3fd8fbd704f",
       "claim": "Larkspur Seed Fund I invested 1,500,000 USD at the seed (VDR holding)",
-      "claim_id": "update.c44.vdr-holding",
+      "claim_id": "update.c44.holding-larkspur-seed-fund-i",
       "entity_ids": [
         "n.investor"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-4f7b2e482dc6c0af",
+      "id": "cert-680745a6f2519758",
       "integrity": true,
-      "path": "certificates/cert-4f7b2e482dc6c0af.json",
+      "path": "certificates/cert-680745a6f2519758.json",
       "provenance": "source",
       "relation_ids": [
         "e.holds"
@@ -357,94 +520,178 @@
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:aa65ccc7ada56dbc6e1cf2db86ab279774d13bce003a363e6f5f68cbc1b31339",
-      "claim": "The draft states Q3 arr as 1960800 USD",
-      "claim_id": "update.c21.stated-arr",
+      "certificate_sha256": "sha256:251c4371584030ebc802894c0c5d52f1e43961d8a0e2cf30daab9de2b98108e7",
+      "claim": "Bank cash at 2026-06-30 is 5712000 USD (June statement)",
+      "claim_id": "update.c06.cash-q2",
       "entity_ids": [
-        "n.st.arr"
+        "n.kpi.q2.cash"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-54fe24ec8a039731",
+      "id": "cert-682e13f06ef719e0",
       "integrity": true,
-      "path": "certificates/cert-54fe24ec8a039731.json",
+      "path": "certificates/cert-682e13f06ef719e0.json",
       "provenance": "source",
       "relation_ids": [
-        "e.st.arr"
+        "e.src.q2.cash"
       ],
       "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:9f5435c877ba23dcc79e961e51ffd590ce21513c41f81e0c84fbed93364f60bb",
-      "claim": "Paid pilot signed 2026-09-22",
-      "claim_id": "update.c58.ms-pilot",
-      "entity_ids": [
-        "n.ms.pilot"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-5af822d0ae136e7c",
-      "integrity": true,
-      "path": "certificates/cert-5af822d0ae136e7c.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.occ.pilot"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:65094fedb652321fec6a690519310fbe95feeade886cbaccbd0be15084c7ea07",
-      "claim": "The draft states Q3 mrr as 163400 USD",
-      "claim_id": "update.c20.stated-mrr",
-      "entity_ids": [
-        "n.st.mrr",
-        "n.ev.draft"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-5b0ee8008fab1322",
-      "integrity": true,
-      "path": "certificates/cert-5b0ee8008fab1322.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.st.mrr"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:8615e47861ca3f1807b00aa548594dd8dde078b9ee5d44b0475ee0b11156221b",
-      "claim": "Ask ask.help is typed help",
-      "claim_id": "update.c56.ask-help",
+      "certificate_sha256": "sha256:8ae5e24e5a6189e9553c4a74e1f806362e639f4d5ea3d019c36f8bffe0cec054",
+      "claim": "Ask ask.help is in_progress in its lifecycle",
+      "claim_id": "update.c57.ask-help-status",
       "entity_ids": [
         "n.ask.help"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-5b3205a796351457",
+      "id": "cert-68cd5419de25430c",
       "integrity": true,
-      "path": "certificates/cert-5b3205a796351457.json",
+      "path": "certificates/cert-68cd5419de25430c.json",
+      "provenance": "source",
+      "relation_ids": [],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:e2328880b410a74e9130a8b028959463de054dc84471572283f9c1b245d9a880",
+      "claim": "Investor question q.restate is answered",
+      "claim_id": "update.c54.q-restate",
+      "entity_ids": [
+        "n.q.restate"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-68f670da2bdfa9b8",
+      "integrity": true,
+      "path": "certificates/cert-68f670da2bdfa9b8.json",
       "provenance": "source",
       "relation_ids": [
-        "e.ask.help"
+        "e.ans.restate",
+        "e.raised.restate"
       ],
       "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:b284102a3995a45a5ad9569b24e0d255bde89e31aaf6414ecb759adc2a3bf58b",
+      "certificate_sha256": "sha256:372555f5b7582cbbd28b8bdfa557255995fd705a20c30f4160af9045a4a1a1fd",
+      "claim": "The draft states Q3 runway as 15.8 months",
+      "claim_id": "update.c26.stated-runway",
+      "entity_ids": [
+        "n.st.runway"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-6cf8db86668de13d",
+      "integrity": true,
+      "path": "certificates/cert-6cf8db86668de13d.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.st.runway"
+      ],
+      "verdict": "inconclusive"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:e1a2486af6454ebbd74bd8a07eb9feea0b264337868c3c022c3dde57cb527982",
+      "claim": "VDR cash vs ledger cash at 2026-03-31: match",
+      "claim_id": "update.c35.check-vdr-cash",
+      "entity_ids": [],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-6d4db777c606f707",
+      "integrity": true,
+      "path": "certificates/cert-6d4db777c606f707.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.r.vdr.cash"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:ad4a742e637542e189e4c5bdf2e655ab7e661e6e24c5ce2b6c051f27ccaa085b",
+      "claim": "Ask ask.intro is carried in its lifecycle",
+      "claim_id": "update.c57.ask-intro-status",
+      "entity_ids": [
+        "n.ask.intro"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-6e94db096f0be3ce",
+      "integrity": true,
+      "path": "certificates/cert-6e94db096f0be3ce.json",
+      "provenance": "source",
+      "relation_ids": [],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:a4f57a15867bf36b7b126c02e5f13a2dbbfde6c0474d3944093c91d5bcc1b038",
+      "claim": "The audience is the investors of record",
+      "claim_id": "update.c63.audience",
+      "entity_ids": [
+        "n.process"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-6f27c806c6c8dd96",
+      "integrity": true,
+      "path": "certificates/cert-6f27c806c6c8dd96.json",
+      "provenance": "source",
+      "relation_ids": [],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:1d31f34851afc4f94b4e1e9ddbd2da4121cecab01a56529e4a9c6e23d122e826",
+      "claim": "Sealed Q2 2026 cash vs the June bank statement: match",
+      "claim_id": "update.c31.check-prior-cash",
+      "entity_ids": [],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-6f5278a6727f5530",
+      "integrity": true,
+      "path": "certificates/cert-6f5278a6727f5530.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.r.q2.cash"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:24a545b08271cb0a43cf1d5f20f0d232530c42d4a0ba4a251196b261c3825123",
+      "claim": "Every Update node carries its collapse key and no two nodes share one (sealed prior cash and VDR cash stay two nodes)",
+      "claim_id": "update.c72.collapse-holds",
+      "entity_ids": [
+        "n.pv.q2.cash",
+        "n.pv.vdr.cash"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-72075ef629a36100",
+      "integrity": true,
+      "path": "certificates/cert-72075ef629a36100.json",
+      "provenance": "core",
+      "relation_ids": [],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:0a45f473c3da96bae9485faa8d32b23b98391732194592af1d5b653c8f0dab64",
       "claim": "ARR at Q3 2026 is 1960800 USD (12 x live MRR)",
       "claim_id": "update.c11.arr-q3",
       "entity_ids": [
         "n.kpi.q3.arr"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-640d5a1020159cea",
+      "id": "cert-7537579982d423eb",
       "integrity": true,
-      "path": "certificates/cert-640d5a1020159cea.json",
+      "path": "certificates/cert-7537579982d423eb.json",
       "provenance": "source",
       "relation_ids": [
         "e.mi.q3.arr",
@@ -454,157 +701,192 @@
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:239e05486cd2337a0d9aba320b93f2a3cfd36c78fc1afbcf27e07d2eab3f15db",
-      "claim": "Sealed Q2 MRR vs ledger MRR: match",
-      "claim_id": "update.c34.check-prior-mrr",
-      "entity_ids": [],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-6a9a1c8b51fed168",
-      "integrity": true,
-      "path": "certificates/cert-6a9a1c8b51fed168.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.r.q2.mrr"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:f40c13651cffa06e8826725c0bd4f34135eb80f189fda494595ef4f51a3df727",
-      "claim": "Sealed Q2 runway vs restated Q2 runway: match",
-      "claim_id": "update.c32.check-prior-runway",
-      "entity_ids": [],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-6c3f8e6a13a560aa",
-      "integrity": true,
-      "path": "certificates/cert-6c3f8e6a13a560aa.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.r.q2.runway"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:28924771589e2f5401a976ca14ec17acf57c64981934a35730401af70c09030d",
-      "claim": "Investor question q.pipeline is open",
-      "claim_id": "update.c55.q-pipeline",
+      "certificate_sha256": "sha256:1aa4da2ac868e68c4f3c8358f880ac4aa0e14b25e3f45913f9bf0e0f666e3506",
+      "claim": "Ask ask.help is typed help",
+      "claim_id": "update.c56.ask-help",
       "entity_ids": [
-        "n.q.pipeline"
+        "n.ask.help"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-6f3e377fddaacfbd",
+      "id": "cert-789019e18ea0bdc4",
       "integrity": true,
-      "path": "certificates/cert-6f3e377fddaacfbd.json",
+      "path": "certificates/cert-789019e18ea0bdc4.json",
       "provenance": "source",
       "relation_ids": [
-        "e.raised.pipeline"
+        "e.ask.help"
       ],
       "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:b8f51ccf05ac0389327d7473b95c35b4b659254b6674e01d6a9c8b1165fb1b8f",
-      "claim": "The Update ban scan refuses an AVERAGE edge that blends the sealed and the ledger Q2 cash",
-      "claim_id": "update.c77.average-refused",
+      "certificate_sha256": "sha256:23584f40e99f3fed33a86758aba4908e971d7303d38c18211db5aef1b75e507d",
+      "claim": "Ask ask.intro is typed intro",
+      "claim_id": "update.c56.ask-intro",
       "entity_ids": [
-        "n.pv.q2.cash"
+        "n.ask.intro"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-78c53d5d9b6c0dc5",
+      "id": "cert-78a9dac37d072d10",
       "integrity": true,
-      "path": "certificates/cert-78c53d5d9b6c0dc5.json",
+      "path": "certificates/cert-78a9dac37d072d10.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.ask.intro"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:942f3f4e9bb6f748faa34ca161e07f7a6c8b9d9ee965634bbfe08648d328f51f",
+      "claim": "The sealed Q2 packet on file hashes to the pinned sha256",
+      "claim_id": "update.c48.sealed-q2-hash",
+      "entity_ids": [
+        "n.pk.q2"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-7e3b0ab9b6d6c4ac",
+      "integrity": true,
+      "path": "certificates/cert-7e3b0ab9b6d6c4ac.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.cov.q2"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:c178444797f8c9b48867ee0ed0a08829f689f79bdb3d2e527876fb8ac65948f9",
+      "claim": "Larkspur Seed Fund I owns 8.5% fully diluted (VDR holding)",
+      "claim_id": "update.c65.ownership-larkspur-seed-fund-i",
+      "entity_ids": [
+        "n.investor"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-87892883fc2c2557",
+      "integrity": true,
+      "path": "certificates/cert-87892883fc2c2557.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.holds"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:707e130a005784ed7e05cbe3bd29a54119746e4fa259c89a85f2eae34ddd9844",
+      "claim": "The sealed VDR packet printed headcount 14",
+      "claim_id": "update.c42.vdr-headcount",
+      "entity_ids": [
+        "n.pv.vdr.headcount"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-8833a5f92edacc41",
+      "integrity": true,
+      "path": "certificates/cert-8833a5f92edacc41.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.in.vdr.headcount"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:bfc5d66e26bf6da3665d9f1844e25e3713eaa7aef4e43a5d6d38679b3bb7edff",
+      "claim": "Every packet letter line names only printed nodes and edges",
+      "claim_id": "update.c74.letter-subset",
+      "entity_ids": [
+        "n.process"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-8a087a4d2529f0d3",
+      "integrity": true,
+      "path": "certificates/cert-8a087a4d2529f0d3.json",
       "provenance": "core",
       "relation_ids": [],
       "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:0d356914745009deefaa0d94dd8d818afdc239e7d5b3cd6543604cb856a9764b",
-      "claim": "The sealed Q2 packet printed MRR 141900 USD",
-      "claim_id": "update.c46.sealed-q2-mrr",
+      "certificate_sha256": "sha256:b66f2902a99aa33655e9185d5e96513638f7dfa7d8a0f999676408fbc4949b4e",
+      "claim": "Customers at 2026-09-30: the draft says 67",
+      "claim_id": "update.c04.customers-q3",
       "entity_ids": [
-        "n.pv.q2.mrr"
+        "n.kpi.q3.customers",
+        "n.st.customers"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-7a4938cd2f92621a",
+      "id": "cert-8a1ad26d4d828bf1",
       "integrity": true,
-      "path": "certificates/cert-7a4938cd2f92621a.json",
+      "path": "certificates/cert-8a1ad26d4d828bf1.json",
       "provenance": "source",
       "relation_ids": [
-        "e.in.q2.mrr"
+        "e.mi.q3.customers",
+        "e.src.q3.customers",
+        "e.st.customers"
       ],
       "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:224f34d939bbedf7bb054219a23aa086e81aee27ab4d315fd2fd3d20641dc85a",
-      "claim": "VDR cash vs ledger cash at 2026-03-31: match",
-      "claim_id": "update.c35.check-vdr-cash",
-      "entity_ids": [],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-7bb32bfde77399ce",
-      "integrity": true,
-      "path": "certificates/cert-7bb32bfde77399ce.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.r.vdr.cash"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:a3e31848ed87293ef3fc23bb5eb284bb85fbcfec475e0e3f73468855e917b011",
-      "claim": "The audience is the investors of record",
-      "claim_id": "update.c63.audience",
+      "certificate_sha256": "sha256:f30393d7572c50a61bcb477a84339820f6dd270ae68606c0bb6df2b7e9964dc0",
+      "claim": "Each remembered investor answer is a verbatim quote of the pinned room-notes bytes",
+      "claim_id": "update.c76.answers-quote-notes",
       "entity_ids": [
-        "n.process"
+        "n.q.burn",
+        "n.q.restate"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-80994c044ea01550",
+      "id": "cert-8b5a2fd640e2d0f3",
       "integrity": true,
-      "path": "certificates/cert-80994c044ea01550.json",
-      "provenance": "source",
-      "relation_ids": [],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:b27966b5c5a1beae7ac4cfdee57f493d7339a2f73a0d5361c23d6bedf1d0490e",
-      "claim": "The Update ban scan refuses the hedge token in that letter line",
-      "claim_id": "update.c81.hedge-token-refused",
-      "entity_ids": [
-        "n.process"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-87a673a20f6537ba",
-      "integrity": true,
-      "path": "certificates/cert-87a673a20f6537ba.json",
+      "path": "certificates/cert-8b5a2fd640e2d0f3.json",
       "provenance": "core",
       "relation_ids": [],
       "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:5ad705a3dd8ad8c23854e23715ab48208838fa5c969db0daa757259f517ba288",
+      "certificate_sha256": "sha256:aad7b297fa9025949c38bdd6bff9f9ecbd0bf3c35060e5ade4bf19e8111b5bb6",
+      "claim": "The issuer is ferrow-systems",
+      "claim_id": "update.c51.issuer",
+      "entity_ids": [
+        "n.company",
+        "n.period.q1",
+        "n.period.q2"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-97f5707a4153e422",
+      "integrity": true,
+      "path": "certificates/cert-97f5707a4153e422.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.rep.q1",
+        "e.rep.q2",
+        "e.rep.q3"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:95a10d170a1f5342060727175172907e93b80dd0b71e2077fa0d713d782bde42",
       "claim": "The draft states Q3 burn as 303033 USD",
       "claim_id": "update.c25.stated-burn",
       "entity_ids": [
         "n.st.burn"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-87b96cfe54d48002",
+      "id": "cert-9a3bdbf58aebdfb1",
       "integrity": true,
-      "path": "certificates/cert-87b96cfe54d48002.json",
+      "path": "certificates/cert-9a3bdbf58aebdfb1.json",
       "provenance": "source",
       "relation_ids": [
         "e.st.burn"
@@ -613,36 +895,55 @@
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:fdead5ce5f478c58c0afd7390a4f007527337aa01dfad7792d4c201602e3dc97",
-      "claim": "The sealed VDR packet printed cash 6541700 USD",
-      "claim_id": "update.c41.vdr-cash",
+      "certificate_sha256": "sha256:ebad57e06729c7c837693e233549e07193b5a7cfaaea0e724af059ec6ed01333",
+      "claim": "MRR grew 15.2% QoQ in Q3 2026",
+      "claim_id": "update.c12.growth-q3",
       "entity_ids": [
-        "n.pv.vdr.cash"
+        "n.kpi.q3.growth"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-88c203926318afe7",
+      "id": "cert-9aaaa76185738ec3",
       "integrity": true,
-      "path": "certificates/cert-88c203926318afe7.json",
+      "path": "certificates/cert-9aaaa76185738ec3.json",
       "provenance": "source",
       "relation_ids": [
-        "e.in.vdr.cash"
+        "e.mi.q3.growth",
+        "e.der.q3.growth.q3.mrr",
+        "e.der.q3.growth.q2.mrr"
       ],
       "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:e5eca1a3a31e2aaf4a8946723a033c7a080092f7c85266a5046c9e708bf056cb",
+      "certificate_sha256": "sha256:245d5483cf37294500b460c0e442c996f2190e1671deced9325a56bd36ae2c6d",
+      "claim": "The Update ban scan refuses a helper-made forecast node and a pcvc-origin figure",
+      "claim_id": "update.c79.forecast-refused",
+      "entity_ids": [
+        "n.process"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-9d537fc613831a12",
+      "integrity": true,
+      "path": "certificates/cert-9d537fc613831a12.json",
+      "provenance": "core",
+      "relation_ids": [],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:85c5228af0bddd8e43303534de7ff192164e6eaaa29d166bc3ddb477d6095e03",
       "claim": "The update room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC/RESTATE_SILENT/ESTIMATE, lineup resolves, spine is edges, no Draft in the lineup",
       "claim_id": "update.c70.graph-sound",
       "entity_ids": [
         "n.lp.rollup"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-89180b17b828ca71",
+      "id": "cert-9d557c48bcf1e234",
       "integrity": true,
-      "path": "certificates/cert-89180b17b828ca71.json",
+      "path": "certificates/cert-9d557c48bcf1e234.json",
       "provenance": "core",
       "relation_ids": [
         "e.up.revenue",
@@ -657,541 +958,17 @@
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:270915a30f60872e2df91306c39b4b2ba51a3dae6c8fe746027c84033ecee68a",
-      "claim": "Every Update node carries its collapse key and no two nodes share one (sealed Q2 cash and VDR cash stay two nodes)",
-      "claim_id": "update.c72.collapse-holds",
-      "entity_ids": [
-        "n.pv.q2.cash",
-        "n.pv.vdr.cash"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-8a40dec97ede6ca4",
-      "integrity": true,
-      "path": "certificates/cert-8a40dec97ede6ca4.json",
-      "provenance": "core",
-      "relation_ids": [],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:c07949b592a5b5eb87cc00ba64c16a0546f4039c1400edfba84d9a7421d4797d",
-      "claim": "Customers at 2026-09-30: the draft says 67",
-      "claim_id": "update.c04.customers-q3",
-      "entity_ids": [
-        "n.kpi.q3.customers",
-        "n.st.customers"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-8e500a00a0cbca90",
-      "integrity": true,
-      "path": "certificates/cert-8e500a00a0cbca90.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.mi.q3.customers",
-        "e.src.q3.customers",
-        "e.st.customers"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:7066359b5755f6faab9353871592928047fba12abc1f08427b6eb14cb087315d",
-      "claim": "Headcount at 2026-09-30 is 22",
-      "claim_id": "update.c03.headcount-q3",
-      "entity_ids": [
-        "n.kpi.q3.headcount"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-8edfa88c6213e889",
-      "integrity": true,
-      "path": "certificates/cert-8edfa88c6213e889.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.mi.q3.headcount",
-        "e.src.q3.headcount"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:31c0bbdcc19113d37e636f2bcc199054f82f165c5c201394d348846d4b07df0a",
-      "claim": "The issuer is ferrow-systems",
-      "claim_id": "update.c51.issuer",
-      "entity_ids": [
-        "n.company",
-        "n.period.q1",
-        "n.period.q2"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-8ee6c51690e3e3af",
-      "integrity": true,
-      "path": "certificates/cert-8ee6c51690e3e3af.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.rep.q1",
-        "e.rep.q2",
-        "e.rep.q3"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:f1858ccd6a8e50897ba5322dc868937f821c643232b8e1c78c873ccc4c43903e",
-      "claim": "Bank cash at 2026-03-31 is 6541700 USD",
-      "claim_id": "update.c07.cash-q1",
-      "entity_ids": [
-        "n.kpi.q1.cash"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-915f3a69fbf38c34",
-      "integrity": true,
-      "path": "certificates/cert-915f3a69fbf38c34.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.src.q1.cash"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:9232a62e8bac440c4c285a9abbbb30bea7eece5d7c2a47f574f1660e60bcf995",
-      "claim": "MRR grew 15.2% QoQ in Q3 2026",
-      "claim_id": "update.c12.growth-q3",
-      "entity_ids": [
-        "n.kpi.q3.growth"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-93accda865104952",
-      "integrity": true,
-      "path": "certificates/cert-93accda865104952.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.mi.q3.growth",
-        "e.der.q3.growth.q3.mrr",
-        "e.der.q3.growth.q2.mrr"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:e936547483c06f6031d47b1a40603d0b867c619dc5a364cb8ab4ac0a6df3f633",
-      "claim": "The room cut-off is 2026-10-02",
-      "claim_id": "update.c50.cutoff",
-      "entity_ids": [
-        "n.process",
-        "n.period.q3"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-951c7e3f29378935",
-      "integrity": true,
-      "path": "certificates/cert-951c7e3f29378935.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.gates"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:be165cfc7d9b63c74c9d22568ef713d76f4c2fd4654a32d532d4e72f6173a3da",
-      "claim": "The sealed Q2 packet printed runway 20.6 months",
-      "claim_id": "update.c47.sealed-q2-runway",
-      "entity_ids": [
-        "n.pv.q2.runway"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-9eace70c126ced43",
-      "integrity": true,
-      "path": "certificates/cert-9eace70c126ced43.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.in.q2.runway"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:5fe984407b795a5b022c55b5016fe2e0788fe9fe60ff86fcd392e7448794ecd7",
-      "claim": "Burn is operating net burn (financing excluded)",
-      "claim_id": "update.c64.burn-definition",
-      "entity_ids": [
-        "n.kpi.q3.burn"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-a028d3b8e8ebf741",
-      "integrity": true,
-      "path": "certificates/cert-a028d3b8e8ebf741.json",
-      "provenance": "source",
-      "relation_ids": [],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:9ef95e7bc8c53f88527f0587f69647ebae7b55c59bb6ab59cf3bdb20ec5d0e39",
-      "claim": "The sealed Q2 packet on file hashes to the pinned sha256",
-      "claim_id": "update.c48.sealed-q2-hash",
-      "entity_ids": [
-        "n.pk.q2"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-a15a12c2a2a287e6",
-      "integrity": true,
-      "path": "certificates/cert-a15a12c2a2a287e6.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.cov.q2"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:37464ce78ae7853e214af7d21094652c9fb662cb6ae2fb4c90d9b94d1b2489d4",
-      "claim": "Sealed Q2 cash vs the June bank statement: match",
-      "claim_id": "update.c31.check-prior-cash",
-      "entity_ids": [],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-a2528981b187fea4",
-      "integrity": true,
-      "path": "certificates/cert-a2528981b187fea4.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.r.q2.cash"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:cbfa541107c772964649ffa74f235bb06a745eaf3584c93b72061cf319bb38a0",
-      "claim": "The draft's Q3 runway vs the computed runway: match",
-      "claim_id": "update.c30.check-stated-runway",
-      "entity_ids": [],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-a82a759d07479612",
-      "integrity": true,
-      "path": "certificates/cert-a82a759d07479612.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.r.st.runway"
-      ],
-      "verdict": "refuted"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:432cd1e5185a9c7dcf6c6e9a7e524ac9cc2b82b305feacde64f3839d4997afdc",
-      "claim": "No locked Update element is dated or sourced after the 2026-10-02 cut-off",
-      "claim_id": "update.c71.cutoff-holds",
-      "entity_ids": [
-        "n.ev.ledger"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-aac27378dc91a050",
-      "integrity": true,
-      "path": "certificates/cert-aac27378dc91a050.json",
-      "provenance": "core",
-      "relation_ids": [],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:7b8cb19d19fe3a634bd2aabea6aa52a616cde2fbaa1867d67f919e1afd10f388",
-      "claim": "The owner recorded the cash gap: September bank statement not attached",
-      "claim_id": "update.c60.gap-cash",
-      "entity_ids": [
-        "n.gap.cash"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-aaef063fc6d2496b",
-      "integrity": true,
-      "path": "certificates/cert-aaef063fc6d2496b.json",
-      "provenance": "source",
-      "relation_ids": [],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:08301491831baa14a4b6968b91218590265296e82ff233ca5a81fef228d93ce2",
-      "claim": "Restated Q2 2026 runway is 20.6 months",
-      "claim_id": "update.c17.runway-q2",
-      "entity_ids": [
-        "n.kpi.q2.runway"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-b4c67c74fd20c283",
-      "integrity": true,
-      "path": "certificates/cert-b4c67c74fd20c283.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.der.q2.runway.q2.cash"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:b4552d22c6a7ba297429d1395792b834b68a45b5d327fe19e77d66891612f216",
-      "claim": "Every packet letter line names only printed nodes and edges",
-      "claim_id": "update.c74.letter-subset",
-      "entity_ids": [
-        "n.process"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-b705d6fc86ac9622",
-      "integrity": true,
-      "path": "certificates/cert-b705d6fc86ac9622.json",
-      "provenance": "core",
-      "relation_ids": [],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:ad8532d808c6c204138aa99de95cd5e4730be36852b576471d5ca47782c45e75",
-      "claim": "Q3 2026 bank cash rolls forward from Q2 with zero residual",
-      "claim_id": "update.c15.rollforward-q3",
-      "entity_ids": [],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-bd8e6c2601b8de6e",
-      "integrity": true,
-      "path": "certificates/cert-bd8e6c2601b8de6e.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.rf.q3"
-      ],
-      "verdict": "refuted"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:33766f97858c3f7386cce4ec3f521beb82c9fa2fdf58536b2d2ac323d663efac",
-      "claim": "Investor question q.restate is answered",
-      "claim_id": "update.c54.q-restate",
-      "entity_ids": [
-        "n.q.restate"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-c3f5a0be49b866be",
-      "integrity": true,
-      "path": "certificates/cert-c3f5a0be49b866be.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.ans.restate",
-        "e.raised.restate"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:4c14651afff57684b88413a4e608b65bd38f61cc66dac5b8bcd164bffbe1f7a8",
-      "claim": "The GP mark is a typed Absence: not_marked",
-      "claim_id": "update.c66.fair-value-absence",
-      "entity_ids": [
-        "n.lp.rollup"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-c67a51239cd873cf",
-      "integrity": true,
-      "path": "certificates/cert-c67a51239cd873cf.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.lp.to"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:e59031364bd267ebb23e548592805080f49b2811ae6ea72c9d66d6b527271de6",
-      "claim": "Every figure in the packet letter lines is the value of a Saved node the line names",
-      "claim_id": "update.c75.letter-numerals-bound",
-      "entity_ids": [
-        "n.kpi.q3.mrr"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-ca27942f6d80edc8",
-      "integrity": true,
-      "path": "certificates/cert-ca27942f6d80edc8.json",
-      "provenance": "core",
-      "relation_ids": [],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:e25f2d987ef30421f6d6da54e96289ac0333d8351ee2643522f1a9b1251c0d13",
-      "claim": "The VDR deal artifact on file hashes to the pinned packet sha256",
-      "claim_id": "update.c43.vdr-hash",
-      "entity_ids": [
-        "n.pk.vdr"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-cd47d7e9863c8fea",
-      "integrity": true,
-      "path": "certificates/cert-cd47d7e9863c8fea.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.cov.vdr"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:f971fe91db98cd490c5ca57d20e2b4430d53e7ea03e3fc0f6ce7c9ea79d3c8df",
-      "claim": "The owner locked the ledger export by its sha256",
-      "claim_id": "update.c52.ledger-lock",
-      "entity_ids": [
-        "n.ev.ledger",
-        "n.ev.notes"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-df02427eb2c02d15",
-      "integrity": true,
-      "path": "certificates/cert-df02427eb2c02d15.json",
-      "provenance": "source",
-      "relation_ids": [],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:f18cec02f397398651e8569db0540a372eaf539f7ec7659f9972b3e19cb29ced",
-      "claim": "Bank cash at 2026-06-30 is 5712000 USD (June statement)",
-      "claim_id": "update.c06.cash-q2",
-      "entity_ids": [
-        "n.kpi.q2.cash"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-df10acf7849f9772",
-      "integrity": true,
-      "path": "certificates/cert-df10acf7849f9772.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.src.q2.cash"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:66ae9d4e379d3d37008860cf4a7086af5fe79703afd7d5f257b404a10271c999",
-      "claim": "The Update ERD conforms to the full Update grammar (kinds, verbs, endpoints, record shapes, property names, vocabularies)",
-      "claim_id": "update.c83.grammar-full",
-      "entity_ids": [],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-e242cfb2306ccc52",
-      "integrity": true,
-      "path": "certificates/cert-e242cfb2306ccc52.json",
-      "provenance": "core",
-      "relation_ids": [
-        "e.src.q3.mrr"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:604e4bbeb46e6bee9b0f98e7abcd930aac0f94d15c75f7197ae0a30941925f23",
-      "claim": "Ask ask.hire is typed hire",
-      "claim_id": "update.c56.ask-hire",
-      "entity_ids": [
-        "n.ask.hire"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-e2c1a0c6c07586a0",
-      "integrity": true,
-      "path": "certificates/cert-e2c1a0c6c07586a0.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.ask.hire"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:9e06d7132e5473319d6be2342d0ee6eeabbac91417505f5352561f1f70d58446",
-      "claim": "The draft states Q3 cash as 4802900 USD",
-      "claim_id": "update.c24.stated-cash",
-      "entity_ids": [
-        "n.st.cash"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-e485277a77838da1",
-      "integrity": true,
-      "path": "certificates/cert-e485277a77838da1.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.st.cash"
-      ],
-      "verdict": "inconclusive"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:0e1a489985145d6cc5edaedf4fab30fa4e5fb685b676ea7bbbfde8a55fcfda7f",
-      "claim": "Headcount at 2026-03-31 is 14",
-      "claim_id": "update.c08.headcount-q1",
-      "entity_ids": [
-        "n.kpi.q1.headcount"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-e4bee7d00e32047f",
-      "integrity": true,
-      "path": "certificates/cert-e4bee7d00e32047f.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.src.q1.headcount"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:e3eda98028f0b417e90fcf0de8524ba85498cefa7de851352878f85377c0be5c",
-      "claim": "The draft states Q3 growth as 15.2 pct",
-      "claim_id": "update.c23.stated-growth",
-      "entity_ids": [
-        "n.st.growth"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-e5cfe20669e81e2e",
-      "integrity": true,
-      "path": "certificates/cert-e5cfe20669e81e2e.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.st.growth"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:985ec352f82f2f2f4bdce96084026f4f0be83d434e11945c15073084bf89d137",
+      "certificate_sha256": "sha256:78c2affe6d916fec2134977aa09813eb3e58a9160488aa7e745f8ae52bbf4f10",
       "claim": "Runway at Q3 2026 is 15.8 months (bank cash / T3M burn, floored)",
       "claim_id": "update.c14.runway-q3",
       "entity_ids": [
         "n.kpi.q3.runway"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-ea441dbdb186cac1",
+      "id": "cert-9f2d3a89e8edf1e3",
       "integrity": true,
-      "path": "certificates/cert-ea441dbdb186cac1.json",
+      "path": "certificates/cert-9f2d3a89e8edf1e3.json",
       "provenance": "source",
       "relation_ids": [
         "e.mi.q3.runway",
@@ -1202,55 +979,379 @@
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:e7656b62e214c621c97d956d61caedaff9ad2d58de0b5397939ec65174bde918",
-      "claim": "The sealed Q2 packet printed cash 5712000 USD",
-      "claim_id": "update.c45.sealed-q2-cash",
+      "certificate_sha256": "sha256:e652864bbc7a28939b707093860cb5071f77b416c34b92f0a50363d1e59fd95b",
+      "claim": "The cutoff gate refuses a ledger export observed after the cut-off",
+      "claim_id": "update.c82.after-cutoff-refused",
+      "entity_ids": [
+        "n.ev.ledger"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-9f8fd0c6a477a846",
+      "integrity": true,
+      "path": "certificates/cert-9f8fd0c6a477a846.json",
+      "provenance": "core",
+      "relation_ids": [],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:e3bc31c9975df5f9896f8877dd64c8d81c8bfa702bb70152c5dac2fc5af5714b",
+      "claim": "No locked Update element is dated or sourced after the 2026-10-02 cut-off",
+      "claim_id": "update.c71.cutoff-holds",
+      "entity_ids": [
+        "n.ev.ledger"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-a0edeaeba3ae3f20",
+      "integrity": true,
+      "path": "certificates/cert-a0edeaeba3ae3f20.json",
+      "provenance": "core",
+      "relation_ids": [],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:7a7d41e6d93de1525d89247d8cfc008b0729ffe2d3b4a7e65385a7d0532d6fc9",
+      "claim": "The draft states Q3 growth as 15.2 pct",
+      "claim_id": "update.c23.stated-growth",
+      "entity_ids": [
+        "n.st.growth"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-a21e39d6674fc7f3",
+      "integrity": true,
+      "path": "certificates/cert-a21e39d6674fc7f3.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.st.growth"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:25d6da9da51c2af6b62bfd1c65fb9dc9bc2d455cdbeef1c000e0a664222872ce",
+      "claim": "Every figure in the packet letter lines is the value of a Saved node the line names",
+      "claim_id": "update.c75.letter-numerals-bound",
+      "entity_ids": [
+        "n.kpi.q3.mrr"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-a2358696f86002e7",
+      "integrity": true,
+      "path": "certificates/cert-a2358696f86002e7.json",
+      "provenance": "core",
+      "relation_ids": [],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:c1f81948a89646f9ac5d3f2f5cbe53bd6eceaa77d2942c2de7e444709b6b64ef",
+      "claim": "The owner recorded the cash gap: September bank statement not attached",
+      "claim_id": "update.c60.gap-cash",
+      "entity_ids": [
+        "n.gap.cash"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-aeaea44918848fc0",
+      "integrity": true,
+      "path": "certificates/cert-aeaea44918848fc0.json",
+      "provenance": "source",
+      "relation_ids": [],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:228397449419fa07861f7e340b3b056bcf03c1b307d1a26f5e92bf31bf0a45fc",
+      "claim": "The sealed Q2 packet printed MRR 141900 USD",
+      "claim_id": "update.c46.sealed-q2-mrr",
+      "entity_ids": [
+        "n.pv.q2.mrr"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-af262976523c078f",
+      "integrity": true,
+      "path": "certificates/cert-af262976523c078f.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.in.q2.mrr"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:3b141b3bd2355b7eff07c0959a2bba0c9f255498d55f7914afed243f8bd30096",
+      "claim": "The Update ban scan refuses the hedge token in that letter line",
+      "claim_id": "update.c81.hedge-token-refused",
+      "entity_ids": [
+        "n.process"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-b2b3c5a474c16bdd",
+      "integrity": true,
+      "path": "certificates/cert-b2b3c5a474c16bdd.json",
+      "provenance": "core",
+      "relation_ids": [],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:517886a3c38da7f8927dbabc5b1ad1fa16a1676d766f9a815c2c2843d4fb6390",
+      "claim": "The GP mark is a typed Absence: not_marked",
+      "claim_id": "update.c66.fair-value-absence",
+      "entity_ids": [
+        "n.lp.rollup"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-b419ab3f0340067f",
+      "integrity": true,
+      "path": "certificates/cert-b419ab3f0340067f.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.lp.to"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:c5ef72227e1331ee1b2c2fa12b789111689242a08e16d4ba3dd18b73493180da",
+      "claim": "The Update ban scan refuses an AVERAGE edge that blends the sealed and the ledger prior cash",
+      "claim_id": "update.c77.average-refused",
       "entity_ids": [
         "n.pv.q2.cash"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-ebdfede2fca3dd10",
+      "id": "cert-b62367c9ddfdf12a",
       "integrity": true,
-      "path": "certificates/cert-ebdfede2fca3dd10.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.in.q2.cash"
-      ],
+      "path": "certificates/cert-b62367c9ddfdf12a.json",
+      "provenance": "core",
+      "relation_ids": [],
       "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:1c39ef57bcfafe56ab22b3f03f96c9fa62895adfcfa0ba95aa9bddbd8e1f884a",
-      "claim": "NRR is a typed Absence: not_tracked",
-      "claim_id": "update.c59.nrr-absence",
+      "certificate_sha256": "sha256:2b0adeaebcb301848ec7bfb88fa8b0d9de4e917c838b3d56abe43f3e2b1d60a4",
+      "claim": "The draft states Q3 arr as 1960800 USD",
+      "claim_id": "update.c21.stated-arr",
       "entity_ids": [
-        "n.kpi.q3.nrr"
+        "n.st.arr"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-f3668d7ee24e0a95",
+      "id": "cert-b7aecca1df616bb2",
       "integrity": true,
-      "path": "certificates/cert-f3668d7ee24e0a95.json",
+      "path": "certificates/cert-b7aecca1df616bb2.json",
       "provenance": "source",
       "relation_ids": [
-        "e.mi.q3.nrr"
+        "e.st.arr"
       ],
       "verdict": "certified"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:53cbb5afd62953b08cd111f810a6caeb8311278a11a27c914ee178a43ddfdf34",
+      "certificate_sha256": "sha256:cc32643e0112619572b61d7f3fe41426e04a68a887a7fcbf135d43a1bed1f74d",
+      "claim": "Q3 2026 bank cash rolls forward from Q2 2026 with zero residual",
+      "claim_id": "update.c15.rollforward-q3",
+      "entity_ids": [],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-b8aae07b8dcc7a83",
+      "integrity": true,
+      "path": "certificates/cert-b8aae07b8dcc7a83.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.rf.q3"
+      ],
+      "verdict": "refuted"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:4a74b25b1128768ba0f0783978362cab25dd080c0532a8d507cf802b7ae05a07",
+      "claim": "The sealed VDR packet printed ARR 1488000 USD",
+      "claim_id": "update.c40.vdr-arr",
+      "entity_ids": [
+        "n.pv.vdr.arr"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-b9362e3041887e33",
+      "integrity": true,
+      "path": "certificates/cert-b9362e3041887e33.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.in.vdr.arr"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:fee50787e7a623d15c317f1563be838a2b21bd31eca8bd5d2184d654f6162ca6",
+      "claim": "The draft states Q3 revenue as 479400 USD",
+      "claim_id": "update.c22.stated-revenue",
+      "entity_ids": [
+        "n.st.revenue"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-bac86b6fb4338c90",
+      "integrity": true,
+      "path": "certificates/cert-bac86b6fb4338c90.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.st.revenue"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:6debac937c92ce1aa9b67e2b628ecbcac8ba534bf623e522126118175231e375",
+      "claim": "The sealed Q2 packet printed runway 20.6 months",
+      "claim_id": "update.c47.sealed-q2-runway",
+      "entity_ids": [
+        "n.pv.q2.runway"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-c262cbb3da05e115",
+      "integrity": true,
+      "path": "certificates/cert-c262cbb3da05e115.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.in.q2.runway"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:5125baa44cb3c119234fbf47faf1deb860fef5eb37ff3b23946b062e49853ded",
+      "claim": "The draft states Q3 cash as 4802900 USD",
+      "claim_id": "update.c24.stated-cash",
+      "entity_ids": [
+        "n.st.cash"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-c5ba0b9a2447cc1f",
+      "integrity": true,
+      "path": "certificates/cert-c5ba0b9a2447cc1f.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.st.cash"
+      ],
+      "verdict": "inconclusive"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:da9867a9f5b24b6dfc2e1517b4b2df091ac1f6b9da3475f7ad45d962ce16124f",
+      "claim": "Harbor Angels 2026 syndicate invested 400,000 USD at the seed (VDR holding)",
+      "claim_id": "update.c44c.holding-harbor-angels-2026",
+      "entity_ids": [
+        "n.investor.harbor"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-d6ca91fea706f813",
+      "integrity": true,
+      "path": "certificates/cert-d6ca91fea706f813.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.holds.harbor"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:003fbd7181328e4c2defdc471de4dd06e7a72a94de07d7724625e0d099d67937",
+      "claim": "Harbor Angels 2026 syndicate owns 2.3% fully diluted (VDR holding)",
+      "claim_id": "update.c65c.ownership-harbor-angels-2026",
+      "entity_ids": [
+        "n.investor.harbor"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-d94a03033bf23b95",
+      "integrity": true,
+      "path": "certificates/cert-d94a03033bf23b95.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.holds.harbor"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:2f848c35537ef01e6f852789a8c97374d2861547e53146fb21c96e7aa0cb913b",
+      "claim": "The Update ERD conforms to the full Update grammar (kinds, verbs, endpoints, record shapes, property names, vocabularies)",
+      "claim_id": "update.c83.grammar-full",
+      "entity_ids": [],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-d9fe4aa97572938d",
+      "integrity": true,
+      "path": "certificates/cert-d9fe4aa97572938d.json",
+      "provenance": "core",
+      "relation_ids": [
+        "e.src.q3.mrr"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:509c03367d403ce140234f39d72711b063b656cdeb67768a0f8aaa975cacdc37",
+      "claim": "Paid pilot signed 2026-09-22",
+      "claim_id": "update.c58.ms-pilot",
+      "entity_ids": [
+        "n.ms.pilot"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-dbcf612053b01044",
+      "integrity": true,
+      "path": "certificates/cert-dbcf612053b01044.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.occ.pilot"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:6d9fd75bcad5d46291ef4ab7cd1dc7b864a8a045cb0b7229951c62334090e0c1",
+      "claim": "The draft's Q3 runway vs the computed runway: match",
+      "claim_id": "update.c30.check-stated-runway",
+      "entity_ids": [],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-df1479f063ff6899",
+      "integrity": true,
+      "path": "certificates/cert-df1479f063ff6899.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.r.st.runway"
+      ],
+      "verdict": "refuted"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:9166b7d53d0d36e05752053acddb2525e00d9787574004dccb7a909c1687a188",
       "claim": "ARR at 2026-03-31 is 1488000 USD (12 x live MRR)",
       "claim_id": "update.c16.arr-q1",
       "entity_ids": [
         "n.kpi.q1.arr"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-f3849665efb067ac",
+      "id": "cert-e0424530f3379f1e",
       "integrity": true,
-      "path": "certificates/cert-f3849665efb067ac.json",
+      "path": "certificates/cert-e0424530f3379f1e.json",
       "provenance": "source",
       "relation_ids": [
         "e.src.q1.arr"
@@ -1259,215 +1360,241 @@
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:013ecc3465f65df76d8689d77fccadc8a9b6e24d22135a6caed4e981e96bce3a",
-      "claim": "The sealed VDR packet printed headcount 14",
-      "claim_id": "update.c42.vdr-headcount",
+      "certificate_sha256": "sha256:ee3381b38315bbaf1786d992a8f7373bf04c1b259fbbaa514ba8e403346354b5",
+      "claim": "Bank cash at 2026-09-30 is 4802900 USD (bank statement)",
+      "claim_id": "update.c02.cash-q3",
       "entity_ids": [
-        "n.pv.vdr.headcount"
+        "n.kpi.q3.cash",
+        "n.gap.cash"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-f9782db9855a0032",
+      "id": "cert-e13aea4e12763c37",
       "integrity": true,
-      "path": "certificates/cert-f9782db9855a0032.json",
+      "path": "certificates/cert-e13aea4e12763c37.json",
       "provenance": "source",
       "relation_ids": [
-        "e.in.vdr.headcount"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:3bf6ed680871d33df1b91b3827783cfa2727b62d1282ce71c6bdb455e11d9ec1",
-      "claim": "The Update ban scan refuses a helper-made forecast node and a pcvc-origin figure",
-      "claim_id": "update.c79.forecast-refused",
-      "entity_ids": [
-        "n.process"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-fbbaafcc43f2afb9",
-      "integrity": true,
-      "path": "certificates/cert-fbbaafcc43f2afb9.json",
-      "provenance": "core",
-      "relation_ids": [],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:fbe2045bbe00d759d3b310cba2d90ae2398e3b0fdcfd6c41e22fa715bac583d1",
-      "claim": "Ask ask.intro is typed intro",
-      "claim_id": "update.c56.ask-intro",
-      "entity_ids": [
-        "n.ask.intro"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-fc49cae46f8b0297",
-      "integrity": true,
-      "path": "certificates/cert-fc49cae46f8b0297.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.ask.intro"
-      ],
-      "verdict": "certified"
-    },
-    {
-      "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:b8bd9b5593add1caef0917f4277842d230ea845e125d337936f76203b04d4944",
-      "claim": "The draft states Q3 runway as 15.8 months",
-      "claim_id": "update.c26.stated-runway",
-      "entity_ids": [
-        "n.st.runway"
-      ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
-      "graph": "update",
-      "id": "cert-fd9b92c1a1436e73",
-      "integrity": true,
-      "path": "certificates/cert-fd9b92c1a1436e73.json",
-      "provenance": "source",
-      "relation_ids": [
-        "e.st.runway"
+        "e.mi.q3.cash",
+        "e.src.q3.cash",
+        "e.blk.cash"
       ],
       "verdict": "inconclusive"
     },
     {
       "binary": "bin-concept-update@0.1.0",
-      "certificate_sha256": "sha256:7b9e36de4bb9800a4b07640b1b3e9f98b27a49ae5489af2391516ce4ce7369a1",
-      "claim": "A letter line that says runway is roughly 18 months is refused twice: an unbound numeral and a banned hedge token",
-      "claim_id": "update.c80.roughly-refused",
+      "certificate_sha256": "sha256:97e70b57a8ffa79311133bd86d0724d197535b19c9bef334d196fbcdf82fbd8f",
+      "claim": "The VDR deal artifact on file hashes to the pinned packet sha256",
+      "claim_id": "update.c43.vdr-hash",
       "entity_ids": [
-        "n.process"
+        "n.pk.vdr"
       ],
-      "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
       "graph": "update",
-      "id": "cert-fffaa523ab62ea22",
+      "id": "cert-e1d408d7e7a444a1",
       "integrity": true,
-      "path": "certificates/cert-fffaa523ab62ea22.json",
-      "provenance": "core",
-      "relation_ids": [],
+      "path": "certificates/cert-e1d408d7e7a444a1.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.cov.vdr"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:497df653e8c159f1894fc023b30a460c54a2dbaa6861e21a96507a87c7d7a408",
+      "claim": "Investor question q.burn is answered",
+      "claim_id": "update.c53.q-burn",
+      "entity_ids": [
+        "n.q.burn"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-e3dd52fe4773474c",
+      "integrity": true,
+      "path": "certificates/cert-e3dd52fe4773474c.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.ans.burn",
+        "e.raised.burn"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:f4355d85257ebf6f1af4acc4d49dd916ebb016dddbf0dac2239e6cabec48edbe",
+      "claim": "MRR at 2026-06-30 is 141900 USD",
+      "claim_id": "update.c05.mrr-q2",
+      "entity_ids": [
+        "n.kpi.q2.mrr"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-f1ab66fc32aad77e",
+      "integrity": true,
+      "path": "certificates/cert-f1ab66fc32aad77e.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.src.q2.mrr"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:70c99210f7d77d1ee5ecb9cc7d42dd1086ef977b58278833f0f5319c26861249",
+      "claim": "MRR at 2026-09-30 is 163,400 USD (billing export)",
+      "claim_id": "update.c01.mrr-q3",
+      "entity_ids": [
+        "n.kpi.q3.mrr"
+      ],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-f5873e1c5cff21ac",
+      "integrity": true,
+      "path": "certificates/cert-f5873e1c5cff21ac.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.mi.q3.mrr",
+        "e.src.q3.mrr"
+      ],
+      "verdict": "certified"
+    },
+    {
+      "binary": "bin-concept-update@0.1.0",
+      "certificate_sha256": "sha256:8f3e7a6cea8a2d513c402ef54c584dd6ec18071920c9f9594a64b033f9ca3662",
+      "claim": "Sealed Q2 2026 MRR vs ledger MRR: match",
+      "claim_id": "update.c34.check-prior-mrr",
+      "entity_ids": [],
+      "git_commit": "d83c705bec27aecf3d31db0d98827a9ee72d5e33-dirty",
+      "graph": "update",
+      "id": "cert-ff8c2fd81b0c15a6",
+      "integrity": true,
+      "path": "certificates/cert-ff8c2fd81b0c15a6.json",
+      "provenance": "source",
+      "relation_ids": [
+        "e.r.q2.mrr"
+      ],
       "verdict": "certified"
     }
   ],
   "envelopes": [
     {
       "circuit_id": "m1.intake.certify",
-      "content_hash": "sha256:dd9a50f16b2afcfc2bdf05cc4f3dce9969927019f9f922adb7e99030da6309b1",
+      "content_hash": "sha256:560f7a38dec24f0beebb2d9b90857ac52d8f84d6ef8a1aa37df0336f9db21c6e",
       "integrity": true,
       "mode": "mode1",
-      "path": "envelopes/m1.intake.certify-dd9a50f16b2a.json",
+      "path": "envelopes/m1.intake.certify-560f7a38dec2.json",
       "verdict": "PASS"
     },
     {
       "circuit_id": "m2.ban.scan",
-      "content_hash": "sha256:125156db3d0495d06812138c4adfbb86e478104f310a71d166be258b7a8002d7",
+      "content_hash": "sha256:2dfcafa999f8388aaf79dcc345eaaf90e7ad73f438c0555df3f8d6e17f11f72d",
       "integrity": true,
       "mode": "mode2",
-      "path": "envelopes/m2.ban.scan-125156db3d04.json",
+      "path": "envelopes/m2.ban.scan-2dfcafa999f8.json",
       "verdict": "FAIL"
     },
     {
       "circuit_id": "m2.ban.scan",
-      "content_hash": "sha256:7300c01d882c372a83ababfaaab95c371eacffbb142730b1a4f4fa52867f2bee",
+      "content_hash": "sha256:3d033d8714a0005d18e5b55ca5a559f6e282ee82f480660ba72a1279309dd220",
       "integrity": true,
       "mode": "mode2",
-      "path": "envelopes/m2.ban.scan-7300c01d882c.json",
+      "path": "envelopes/m2.ban.scan-3d033d8714a0.json",
       "verdict": "FAIL"
     },
     {
       "circuit_id": "m2.ban.scan",
-      "content_hash": "sha256:888b7018675800f882c73622da3ef93ce0d9d9132da8ca3458d9604b15d8bd86",
+      "content_hash": "sha256:7e6ce4e82c2f92c0c00bf287e5abd8f51b37884f9b5ff6b6a00ff65b9f794e16",
       "integrity": true,
       "mode": "mode2",
-      "path": "envelopes/m2.ban.scan-888b70186758.json",
+      "path": "envelopes/m2.ban.scan-7e6ce4e82c2f.json",
       "verdict": "FAIL"
     },
     {
       "circuit_id": "m2.ban.scan",
-      "content_hash": "sha256:eaa7a7a90e77617f869be7308fa5f869687b9085515d20d18febf93c41af9e6d",
+      "content_hash": "sha256:ef22bb340d43bef1e6ce817ed39995be8fc5e9b36f0ebca3c55d931381f883b4",
       "integrity": true,
       "mode": "mode2",
-      "path": "envelopes/m2.ban.scan-eaa7a7a90e77.json",
+      "path": "envelopes/m2.ban.scan-ef22bb340d43.json",
       "verdict": "FAIL"
     },
     {
       "circuit_id": "m2.cutoff.gate",
-      "content_hash": "sha256:352bd56e94aadd9fae432d1db18d38dca23d69222a3f14d26e0b93579a690b6e",
+      "content_hash": "sha256:245053c723dfde4723ae38365b947586f0cbd04207ad998d4b5e6993e51879e3",
       "integrity": true,
       "mode": "mode2",
-      "path": "envelopes/m2.cutoff.gate-352bd56e94aa.json",
-      "verdict": "FAIL"
-    },
-    {
-      "circuit_id": "m2.cutoff.gate",
-      "content_hash": "sha256:579f0d8fe59096f4a0d82ad7bc37dca66dffc166eb9aa623d9ca6e972bce841a",
-      "integrity": true,
-      "mode": "mode2",
-      "path": "envelopes/m2.cutoff.gate-579f0d8fe590.json",
+      "path": "envelopes/m2.cutoff.gate-245053c723df.json",
       "verdict": "PASS"
+    },
+    {
+      "circuit_id": "m2.cutoff.gate",
+      "content_hash": "sha256:6eaedf124f2439413738ff593ae51ccd6b86c6fa0ccb6841e3f3c31e8638f045",
+      "integrity": true,
+      "mode": "mode2",
+      "path": "envelopes/m2.cutoff.gate-6eaedf124f24.json",
+      "verdict": "FAIL"
     },
     {
       "circuit_id": "m2.grammar.conform",
-      "content_hash": "sha256:297728ea6858757873a559ce74f9ef643543b6ffb2c4296f9105dc6ce25e4fb6",
+      "content_hash": "sha256:f7ee45a72516efc6756ef11ce6ba592b74cf69bad32d921ffd5f5b0f1739e1df",
       "integrity": true,
       "mode": "mode2",
-      "path": "envelopes/m2.grammar.conform-297728ea6858.json",
+      "path": "envelopes/m2.grammar.conform-f7ee45a72516.json",
       "verdict": "PASS"
     },
     {
       "circuit_id": "m2.graph.collapse",
-      "content_hash": "sha256:80c5e479bcda138ba1dc06d30f4c6953ef465b1c9b1bb9903f34ab93e0e7898d",
+      "content_hash": "sha256:d984972677f132ce6b1b63f4389159badfb86ab8d6ba08f03b394431e579c810",
       "integrity": true,
       "mode": "mode2",
-      "path": "envelopes/m2.graph.collapse-80c5e479bcda.json",
+      "path": "envelopes/m2.graph.collapse-d984972677f1.json",
       "verdict": "PASS"
     },
     {
       "circuit_id": "m2.graph.validate",
-      "content_hash": "sha256:de4588457559a1badf3e190c01723562c9ca6786780997ef87756ac55c250d03",
+      "content_hash": "sha256:59c47366d6179a7ab78c2b59d976aa38979274f267a9798abb7010f918e1e4a3",
       "integrity": true,
       "mode": "mode2",
-      "path": "envelopes/m2.graph.validate-de4588457559.json",
+      "path": "envelopes/m2.graph.validate-59c47366d617.json",
       "verdict": "PASS"
     },
     {
       "circuit_id": "m2.letter.subset",
-      "content_hash": "sha256:39e2e5c0ef331628eb8a2fe1bdbaa40b9c5bb7554b04a4d697e825022ae72120",
+      "content_hash": "sha256:585106bfc5b903373f34d6b844c05c8bed051998ca2ddc6dfafbac8e6a6dbd61",
       "integrity": true,
       "mode": "mode2",
-      "path": "envelopes/m2.letter.subset-39e2e5c0ef33.json",
+      "path": "envelopes/m2.letter.subset-585106bfc5b9.json",
       "verdict": "PASS"
     },
     {
       "circuit_id": "m2.lineup.project",
-      "content_hash": "sha256:ab30c19420c89f954fa61c3c79cd20b7b17e54d9027fc66049ae11ad392493b3",
+      "content_hash": "sha256:42efdfcb8727fc34ba04614cee77b2f356df67489bd4a65662d891712c1fa00c",
       "integrity": true,
       "mode": "mode2",
-      "path": "envelopes/m2.lineup.project-ab30c19420c8.json",
+      "path": "envelopes/m2.lineup.project-42efdfcb8727.json",
       "verdict": "PASS"
     },
     {
       "circuit_id": "m2.numerals.scan",
-      "content_hash": "sha256:334ee0abf8d612cf19d7cf5261d20cbfa99abebfe5d27e1d9f2bc5a5e26eeb0e",
+      "content_hash": "sha256:6271978b7d12575f787ef8cd22ecb93c16c0b2ea9c187739d20df659e5189a29",
       "integrity": true,
       "mode": "mode2",
-      "path": "envelopes/m2.numerals.scan-334ee0abf8d6.json",
+      "path": "envelopes/m2.numerals.scan-6271978b7d12.json",
       "verdict": "FAIL"
     },
     {
       "circuit_id": "m2.numerals.scan",
-      "content_hash": "sha256:4f6ecc9570df8e3ae187ab0ae48a24b77599439e2b7537ee6ecdbd0e2bb4eabf",
+      "content_hash": "sha256:c3fdfdf7789aaa76aec088bd0f1e95ad707aab97bef98bb547c00e1ebe06c884",
       "integrity": true,
       "mode": "mode2",
-      "path": "envelopes/m2.numerals.scan-4f6ecc9570df.json",
+      "path": "envelopes/m2.numerals.scan-c3fdfdf7789a.json",
       "verdict": "PASS"
     },
     {
       "circuit_id": "m2.quote.in_bytes",
-      "content_hash": "sha256:c34d1f063c9e848ec96c83c1c6186c4ec1683a1b97357bb90e819c2a99c591d0",
+      "content_hash": "sha256:b8954cb3f3e9a1392e40cc7e29133d35e801ea5a860006074a9304930dbe584a",
       "integrity": true,
       "mode": "mode2",
-      "path": "envelopes/m2.quote.in_bytes-c34d1f063c9e.json",
+      "path": "envelopes/m2.quote.in_bytes-b8954cb3f3e9.json",
       "verdict": "PASS"
     },
     {
@@ -1528,10 +1655,10 @@
     },
     {
       "circuit_id": "update.narrative.numerals_scan",
-      "content_hash": "sha256:0aa4adb1a8cc997eb37cf0c781bb4263ec45899b0fb1da0c61c6138eaf516ae2",
+      "content_hash": "sha256:8ee3de890f176f48d798df6548614feb70db422023d5c974b3b7d6f6e5ba5f73",
       "integrity": true,
       "mode": "mode2",
-      "path": "envelopes/update.narrative.numerals_scan-0aa4adb1a8cc.json",
+      "path": "envelopes/update.narrative.numerals_scan-8ee3de890f17.json",
       "verdict": "PASS"
     }
   ],

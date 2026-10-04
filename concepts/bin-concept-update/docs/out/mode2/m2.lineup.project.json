@@ -80,26 +80,26 @@
   "input": {
     "app_definition": {
       "app": "update",
-      "definition_sha256": "sha256:4ab5a3345cc4b9d676dc1bbe85670b379365ea0e98b868ce7a7b9f6f1f479be0",
+      "definition_sha256": "sha256:0b716c6580d4ff3cd87083f9cc3083249d60d54ec8fceb6d1da54d05230e82da",
       "files": {
         "api requirement.txt": "sha256:bb758b5c7997350c53cbb896c923bff5c71f1eb8ac25f91d981f9430b35e2fb4",
         "schemas/bans.json": "sha256:b5986c13f24ff750295584efba9864c5ddad475acb5b2333672d0b2af27dad3c",
-        "schemas/entities.csv": "sha256:df32d968955f12da06f0ddd2ec0b4a2afa13a757d529896f85226accaff612b0",
-        "schemas/graph.schema.json": "sha256:72a49945d46186ac6eab82c8aaa28068a9125804e8ba584996983e1e8a60756c",
-        "schemas/guide.catalog.json": "sha256:7fab1daeb8491638b1bddf416d36de5fc94dd78215d77d124d25a8f6670cb301",
-        "schemas/packet-schema.json": "sha256:6f9909f5633ea8b2445c6cc5ab4cca4fd8d5d624179a5ddb1e3128e582e8f8d2",
-        "schemas/probes.catalog.json": "sha256:104d4b8de6c99256d466f622e2fa1e6c1913f327f1391d6cbb4efe723215fabc",
-        "schemas/relations.catalog.csv": "sha256:9f406f9f4ce62e09fcd4b54bfcd76838a81a925090482c464c4c9dc709723323",
-        "schemas/slots.catalog.csv": "sha256:b45231db261cbe2ae5cb34fcb11674e633b856216cc4900bf6432fb6f72df302"
+        "schemas/entities.csv": "sha256:4227a3b3e8eb5b9176e226cb107d2e222efd756ecfb3687607e07cf7e83b57e9",
+        "schemas/graph.schema.json": "sha256:14c46c8e7f326c023bc09776fda7a52c5a726a507b58ae20f5776744cff0efe0",
+        "schemas/guide.catalog.json": "sha256:e0fdada455cdde057af916e7a56a11077e854fe448d918920ecef13ba8126745",
+        "schemas/packet-schema.json": "sha256:62f9e863b349939bd5f490e7077e66f0c73db0ffe821f64fdb3790cfd3f36b93",
+        "schemas/probes.catalog.json": "sha256:ad1c4d5ee986b82afaa679a99419b5181d71abb5f92250553fdcfdb3abe76ec2",
+        "schemas/relations.catalog.csv": "sha256:14da60215d5dd38f05cae8becf2af6c4d5c66128cb0165e49df7cc0947a37aa5",
+        "schemas/slots.catalog.csv": "sha256:26f593c0e589afc675b01bb31d8a72b9f91fcd559716b22a49e0284591e1cd0a"
       },
       "kinds": 14,
-      "probes": 40,
+      "probes": 41,
       "profile": "canonical",
-      "relations": 24,
+      "relations": 25,
       "slots": 28
     },
     "graph": {
-      "sha256": "sha256:bdf8779e28ef2983f4975d04a446070e350316f27f7de26ecc03fbe0e82dc2b1",
+      "sha256": "sha256:1d66330c3b4d4150f5039b376e164448fc4521312d3779a70320c06c0abf8e88",
       "source": "../inputs/erd.graph.json"
     }
   },
@@ -124,6 +124,16 @@
       {
         "enforced": false,
         "item": "support e.holds is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.holds.cobalt is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.holds.harbor is an edge id",
         "rule": "C-LP.D6"
       },
       {
@@ -340,6 +350,8 @@
       "e.der.q3.runway.q3.burn",
       "e.der.q3.runway.q3.cash",
       "e.holds",
+      "e.holds.cobalt",
+      "e.holds.harbor",
       "e.in.q2.cash",
       "e.in.q2.mrr",
       "e.in.q2.runway",
@@ -389,6 +401,8 @@
       "n.ev.ledger",
       "n.gap.customers",
       "n.investor",
+      "n.investor.cobalt",
+      "n.investor.harbor",
       "n.kpi.q1.arr",
       "n.kpi.q1.cash",
       "n.kpi.q1.headcount",
@@ -421,7 +435,7 @@
       "n.q.burn",
       "n.q.restate"
     ],
-    "printed_sha256": "sha256:c36df336ee441280c93ea746bf0fce803ffd343d1c5ec4f2a4e26c5d8b0d4a71",
+    "printed_sha256": "sha256:d42ce05dafda5ed361570f0cfc2c6eb5553d3f07d0912696222d5cbb28814201",
     "rules": [
       {
         "enforced": true,
@@ -481,6 +495,8 @@
           "support e.rep.q2 is an edge id",
           "support e.rep.q3 is an edge id",
           "support e.holds is an edge id",
+          "support e.holds.cobalt is an edge id",
+          "support e.holds.harbor is an edge id",
           "support e.cov.vdr is an edge id",
           "support e.cov.q2 is an edge id",
           "support e.mi.q3.mrr is an edge id",
@@ -548,6 +564,8 @@
       "e.rep.q2",
       "e.rep.q3",
       "e.holds",
+      "e.holds.cobalt",
+      "e.holds.harbor",
       "e.cov.vdr",
       "e.cov.q2",
       "e.mi.q3.mrr",
@@ -630,34 +648,34 @@
   ],
   "staging": null,
   "guidance": {
-    "summary": "../inputs/erd.graph.json: 98 printed ids.",
+    "summary": "../inputs/erd.graph.json: 102 printed ids.",
     "next_actions": [],
     "read_first": [
       "docs/S0_FOUNDATION.md#m2lineupproject"
     ]
   },
   "telemetry": {
-    "run_id": "m2.lineup.project-f4c42cbb8530",
+    "run_id": "m2.lineup.project-13140b00d3d5",
     "latency_class": "local-compute",
-    "wall_time_us": 1196,
+    "wall_time_us": 1247,
     "transitions": [
       {
         "seq": 0,
         "from": "init",
         "to": "checked",
-        "at_us": 1191,
+        "at_us": 1240,
         "detail": "rules evaluated"
       },
       {
         "seq": 1,
         "from": "checked",
         "to": "sealed",
-        "at_us": 1196,
+        "at_us": 1247,
         "detail": "verdict Pass"
       }
     ],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:2e584a25fd7ed9e31ab33e7dd6e07a473f4768a7e8ea193f0d8a650297131b05"
+  "content_hash": "sha256:d84529667f8a437b41d847e5826d19b789b21a4bcef895430583024ebcfd032c"
 }

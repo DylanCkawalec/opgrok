@@ -1,13 +1,19 @@
 {
-  "contentHash": "sha256:4ba9569b063241a0ab60becaaf4800378ed288bbc0dd9ba5f0610d1d401f85b4",
+  "contentHash": "sha256:c31e477be1ab4b503d7d7b77def8ede9e7d9cec382d67378ad3c20a269ba7f9d",
   "kind": "tracn.update-stop",
   "period": "2026-Q3",
   "readiness": {
     "blockers": [
-      "slot.10_cash.cash: n.kpi.q3.cash is Needs evidence (inconclusive cert-023f6cf9b6824693)",
-      "slot.12_runway.runway: n.kpi.q3.runway is Needs evidence (inconclusive cert-ea441dbdb186cac1)",
-      "slot.13_rollforward.rollforward: e.rf.q3 is Needs evidence (refuted cert-bd8e6c2601b8de6e)"
+      "slot.10_cash.cash: n.kpi.q3.cash is Needs evidence (inconclusive cert-e13aea4e12763c37)",
+      "slot.12_runway.runway: n.kpi.q3.runway is Needs evidence (inconclusive cert-9f2d3a89e8edf1e3)",
+      "slot.13_rollforward.rollforward: e.rf.q3 is Needs evidence (refuted cert-b8aae07b8dcc7a83)"
     ],
+    "crossCheck": {
+      "checked": 18,
+      "matched": 18,
+      "mismatches": [],
+      "rule": "every canvas p.value equals the value its p.lockId claim certified (exact cents, tenths, counts)"
+    },
     "downgraded": [
       "n.kpi.q3.cash",
       "n.kpi.q3.runway",
