@@ -254,14 +254,29 @@ fn build(c: &Path, now: Option<String>) -> Result<String, String> {
     let pc = PackCertificate::seal(&out, &app, CONCEPT, &now, me(), claims)?;
     write_json(&out.join("CERTIFICATE.json"), &pc)?;
 
-    // Tamper copy: one generated-only element presented as a fact. Must fail closed.
+    // Tamper copy: one generated-only element presented as a fact (or, when every
+    // generated element is now backed, one refuted/inconclusive/unbacked element). Must
+    // fail closed; a tamper copy equal to the real graph is an error, never a pass.
     let mut tamper = pack_graph.clone();
-    if let Some(n) = tamper["nodes"]
-        .as_array_mut()
-        .and_then(|a| a.iter_mut().find(|n| n["status"] == "generated"))
+    let pick = |want: &dyn Fn(&Value) -> bool, g: &mut Value| -> bool {
+        if let Some(n) = g["nodes"]
+            .as_array_mut()
+            .and_then(|a| a.iter_mut().find(|n| want(n)))
+        {
+            n["status"] = json!("certified");
+            n["fact"] = json!(true);
+            true
+        } else {
+            false
+        }
+    };
+    if !pick(&|n| n["status"] == "generated", &mut tamper)
+        && !pick(
+            &|n| n["status"] != "certified" && n["status"] != "simulated",
+            &mut tamper,
+        )
     {
-        n["status"] = json!("certified");
-        n["fact"] = json!(true);
+        return Err("no element to tamper: every node is already backed".into());
     }
     write_json(&out.join("tamper/graph.json"), &tamper)?;
     // Root copies, as in an APPENDIX room folder (docs/graph.json, letter.pdf, CERTIFICATE.json).

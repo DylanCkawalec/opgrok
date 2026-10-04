@@ -1,0 +1,421 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m1.intake.certify",
+  "circuit_version": "0.1.0",
+  "mode": "mode1",
+  "input_schema": {
+    "id": "m1.intake.certify.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "intake_path",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "intake_id",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "intake_digest",
+        "type": "string",
+        "required": true,
+        "doc": "sha256 of canonical intake JSON"
+      },
+      {
+        "name": "manifest_path",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "manifest_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph_source",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m1.intake.certify.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "graph",
+        "type": "string",
+        "required": true,
+        "doc": "app graph id"
+      },
+      {
+        "name": "certificates",
+        "type": "array",
+        "required": true,
+        "doc": "[{certificate_id, claim_id, verdict, provenance, path}]"
+      },
+      {
+        "name": "counts",
+        "type": "object",
+        "required": true,
+        "doc": "verdict -> count"
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "graph_sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
+    "graph_source": "concepts/bin-concept-desk/inputs/erd.graph.json",
+    "intake_digest": "sha256:bc75f678864e50f7aefea50d19e6cc4c71bd633c8520e4216fb8562bc6834799",
+    "intake_id": "desk-intake-001",
+    "intake_path": "concepts/bin-concept-desk/inputs/intake.json",
+    "manifest_path": "concepts/bin-concept-desk/inputs/feeds.json",
+    "manifest_sha256": "sha256:016d2e7dbd515cd8e9f8d0b7752333bb7c445919ba5685b0d99b4008a909d65c"
+  },
+  "output": {
+    "certificates": [
+      {
+        "certificate_id": "cert-2b125698c102f046",
+        "claim_id": "desk.c1.measure-locked",
+        "path": "certificates/cert-2b125698c102f046.json",
+        "provenance": "source",
+        "verdict": "certified"
+      },
+      {
+        "certificate_id": "cert-c9ce3cd18d39fc01",
+        "claim_id": "desk.c2.filing-date",
+        "path": "certificates/cert-c9ce3cd18d39fc01.json",
+        "provenance": "source",
+        "verdict": "certified"
+      },
+      {
+        "certificate_id": "cert-4bf171a91e0a0fd6",
+        "claim_id": "desk.c3.view-number",
+        "path": "certificates/cert-4bf171a91e0a0fd6.json",
+        "provenance": "source",
+        "verdict": "refuted"
+      },
+      {
+        "certificate_id": "cert-50d9be067026b67c",
+        "claim_id": "desk.c4.graph-sound",
+        "path": "certificates/cert-50d9be067026b67c.json",
+        "provenance": "core",
+        "verdict": "certified"
+      },
+      {
+        "certificate_id": "cert-8c4c4d0b0167018b",
+        "claim_id": "desk.c5.channel-lock",
+        "path": "certificates/cert-8c4c4d0b0167018b.json",
+        "provenance": "source",
+        "verdict": "inconclusive"
+      },
+      {
+        "certificate_id": "cert-6537f19414ea3a5e",
+        "claim_id": "desk.c6.cutoff-holds",
+        "path": "certificates/cert-6537f19414ea3a5e.json",
+        "provenance": "core",
+        "verdict": "certified"
+      },
+      {
+        "certificate_id": "cert-55f1657f9f5e06bd",
+        "claim_id": "desk.c7.lineup-projects",
+        "path": "certificates/cert-55f1657f9f5e06bd.json",
+        "provenance": "core",
+        "verdict": "certified"
+      },
+      {
+        "certificate_id": "cert-f53b6b5d1a00e953",
+        "claim_id": "desk.c8.model-collapses",
+        "path": "certificates/cert-f53b6b5d1a00e953.json",
+        "provenance": "core",
+        "verdict": "certified"
+      },
+      {
+        "certificate_id": "cert-4d3de0244d489b87",
+        "claim_id": "desk.c9.numeral-law-refuses",
+        "path": "certificates/cert-4d3de0244d489b87.json",
+        "provenance": "core",
+        "verdict": "certified"
+      },
+      {
+        "certificate_id": "cert-4c478f7a8367b2ce",
+        "claim_id": "desk.c10.average-refused",
+        "path": "certificates/cert-4c478f7a8367b2ce.json",
+        "provenance": "core",
+        "verdict": "certified"
+      },
+      {
+        "certificate_id": "cert-0dc5ad18cac75c85",
+        "claim_id": "desk.c11.cutoff-refuses",
+        "path": "certificates/cert-0dc5ad18cac75c85.json",
+        "provenance": "core",
+        "verdict": "certified"
+      },
+      {
+        "certificate_id": "cert-7a1cf4a1865edf61",
+        "claim_id": "desk.c12.grammar-full",
+        "path": "certificates/cert-7a1cf4a1865edf61.json",
+        "provenance": "core",
+        "verdict": "refuted"
+      }
+    ],
+    "counts": {
+      "certified": 9,
+      "inconclusive": 1,
+      "refuted": 2
+    },
+    "graph": "tracn.desk"
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-M1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "12 claims -> 12 sealed certificates"
+    },
+    {
+      "constraint_id": "C-M2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no certificate carries provenance=generated"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "desk-intake-001: 12 claim(s) -> 9 certified, 2 refuted, 1 inconclusive.",
+    "next_actions": [
+      "Explain any certificate with `opgrok-m1 trace <cert-id> --store <store>`.",
+      "Recompute the ERD usefulness metric with `opgrok-m2 usefulness --graph <graph> --store <store>`."
+    ],
+    "read_first": [
+      "docs/ARCHITECTURE_MODES.md#certificates"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m1-desk-intake-001-bc75f678",
+    "latency_class": "external-feed-io",
+    "wall_time_us": 70249,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "idle",
+        "to": "intake_validated",
+        "at_us": 908,
+        "detail": "12 claims, digest sha256:bc75f678864e50f7aefea50d19e6cc4c71bd633c8520e4216fb8562bc6834799"
+      },
+      {
+        "seq": 1,
+        "from": "intake_validated",
+        "to": "manifest_loaded",
+        "at_us": 1002,
+        "detail": "1 verified feed(s)"
+      },
+      {
+        "seq": 2,
+        "from": "manifest_loaded",
+        "to": "erd_loaded",
+        "at_us": 1211,
+        "detail": "tracn.desk sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20"
+      },
+      {
+        "seq": 3,
+        "from": "erd_loaded",
+        "to": "verifying:desk.c1.measure-locked",
+        "at_us": 1383,
+        "detail": "DatasetEquals"
+      },
+      {
+        "seq": 4,
+        "from": "verifying:desk.c1.measure-locked",
+        "to": "certified",
+        "at_us": 2195,
+        "detail": "cert-2b125698c102f046"
+      },
+      {
+        "seq": 5,
+        "from": "erd_loaded",
+        "to": "verifying:desk.c2.filing-date",
+        "at_us": 2204,
+        "detail": "DatasetEquals"
+      },
+      {
+        "seq": 6,
+        "from": "verifying:desk.c2.filing-date",
+        "to": "certified",
+        "at_us": 2816,
+        "detail": "cert-c9ce3cd18d39fc01"
+      },
+      {
+        "seq": 7,
+        "from": "erd_loaded",
+        "to": "verifying:desk.c3.view-number",
+        "at_us": 2820,
+        "detail": "DatasetEquals"
+      },
+      {
+        "seq": 8,
+        "from": "verifying:desk.c3.view-number",
+        "to": "refuted",
+        "at_us": 3475,
+        "detail": "cert-4bf171a91e0a0fd6"
+      },
+      {
+        "seq": 9,
+        "from": "erd_loaded",
+        "to": "verifying:desk.c4.graph-sound",
+        "at_us": 3481,
+        "detail": "GraphStructure"
+      },
+      {
+        "seq": 10,
+        "from": "verifying:desk.c4.graph-sound",
+        "to": "certified",
+        "at_us": 5712,
+        "detail": "cert-50d9be067026b67c"
+      },
+      {
+        "seq": 11,
+        "from": "erd_loaded",
+        "to": "verifying:desk.c5.channel-lock",
+        "at_us": 5729,
+        "detail": "DatasetEquals"
+      },
+      {
+        "seq": 12,
+        "from": "verifying:desk.c5.channel-lock",
+        "to": "inconclusive",
+        "at_us": 6324,
+        "detail": "cert-8c4c4d0b0167018b"
+      },
+      {
+        "seq": 13,
+        "from": "erd_loaded",
+        "to": "verifying:desk.c6.cutoff-holds",
+        "at_us": 6329,
+        "detail": "RuleHolds"
+      },
+      {
+        "seq": 14,
+        "from": "verifying:desk.c6.cutoff-holds",
+        "to": "certified",
+        "at_us": 15144,
+        "detail": "cert-6537f19414ea3a5e"
+      },
+      {
+        "seq": 15,
+        "from": "erd_loaded",
+        "to": "verifying:desk.c7.lineup-projects",
+        "at_us": 15158,
+        "detail": "RuleHolds"
+      },
+      {
+        "seq": 16,
+        "from": "verifying:desk.c7.lineup-projects",
+        "to": "certified",
+        "at_us": 23898,
+        "detail": "cert-55f1657f9f5e06bd"
+      },
+      {
+        "seq": 17,
+        "from": "erd_loaded",
+        "to": "verifying:desk.c8.model-collapses",
+        "at_us": 23916,
+        "detail": "RuleHolds"
+      },
+      {
+        "seq": 18,
+        "from": "verifying:desk.c8.model-collapses",
+        "to": "certified",
+        "at_us": 32774,
+        "detail": "cert-f53b6b5d1a00e953"
+      },
+      {
+        "seq": 19,
+        "from": "erd_loaded",
+        "to": "verifying:desk.c9.numeral-law-refuses",
+        "at_us": 32789,
+        "detail": "RuleHolds"
+      },
+      {
+        "seq": 20,
+        "from": "verifying:desk.c9.numeral-law-refuses",
+        "to": "certified",
+        "at_us": 41908,
+        "detail": "cert-4d3de0244d489b87"
+      },
+      {
+        "seq": 21,
+        "from": "erd_loaded",
+        "to": "verifying:desk.c10.average-refused",
+        "at_us": 41923,
+        "detail": "RuleHolds"
+      },
+      {
+        "seq": 22,
+        "from": "verifying:desk.c10.average-refused",
+        "to": "certified",
+        "at_us": 51126,
+        "detail": "cert-4c478f7a8367b2ce"
+      },
+      {
+        "seq": 23,
+        "from": "erd_loaded",
+        "to": "verifying:desk.c11.cutoff-refuses",
+        "at_us": 51143,
+        "detail": "RuleHolds"
+      },
+      {
+        "seq": 24,
+        "from": "verifying:desk.c11.cutoff-refuses",
+        "to": "certified",
+        "at_us": 60121,
+        "detail": "cert-0dc5ad18cac75c85"
+      },
+      {
+        "seq": 25,
+        "from": "erd_loaded",
+        "to": "verifying:desk.c12.grammar-full",
+        "at_us": 60135,
+        "detail": "GrammarConforms"
+      },
+      {
+        "seq": 26,
+        "from": "verifying:desk.c12.grammar-full",
+        "to": "refuted",
+        "at_us": 69849,
+        "detail": "cert-7a1cf4a1865edf61"
+      },
+      {
+        "seq": 27,
+        "from": "certifying",
+        "to": "sealed",
+        "at_us": 70249,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {
+      "binary.bin-concept-desk": 1.0,
+      "mode2_calls": 8.0,
+      "verdict.certified": 9.0,
+      "verdict.inconclusive": 1.0,
+      "verdict.refuted": 2.0
+    },
+    "notes": []
+  },
+  "content_hash": "sha256:acf49acc385839c9ae0168673b7da204847a84ff124fde43d15cccd771265628"
+}

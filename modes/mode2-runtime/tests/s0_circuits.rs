@@ -7,7 +7,7 @@ use opgrok_mode2_runtime::s0::appdef::AppDef;
 use opgrok_mode2_runtime::s0::*;
 use proptest::prelude::*;
 use serde_json::{json, Value};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
 const APP: &str = "starter";
@@ -443,6 +443,70 @@ fn tamper_c_pv_rules() {
         &pack::run(APP, &d, &pack::default_inputs(&d)).unwrap(),
         "C-PV4",
     );
+}
+
+/// Edit the v2 certificate and re-seal its self hash (so only the targeted rule can fail).
+fn reseal(d: &Path, f: impl Fn(&mut Value)) {
+    let p = d.join("out/CERTIFICATE.json");
+    let mut c: Value = serde_json::from_slice(&std::fs::read(&p).unwrap()).unwrap();
+    f(&mut c);
+    c.as_object_mut().unwrap().remove("certificateSha256");
+    c["certificateSha256"] = json!(opgrok_circuit_artifact::sha256_tag(
+        pack::py_dumps(&c, true).as_bytes()
+    ));
+    std::fs::write(&p, serde_json::to_vec(&c).unwrap()).unwrap();
+}
+
+#[test]
+fn tamper_c_pv3_record_hash_and_c_pv6_generated_saved_writes() {
+    let d = pack_dir("records");
+    reseal(&d, |c| {
+        c["records"]["edges"] = json!(format!("sha256:{}", "0".repeat(64)))
+    });
+    assert_only(
+        &pack::run(APP, &d, &pack::default_inputs(&d)).unwrap(),
+        "C-PV3",
+    );
+    let d = pack_dir("saved");
+    reseal(&d, |c| c["pcvcSavedWrites"] = json!(1));
+    assert_only(
+        &pack::run(APP, &d, &pack::default_inputs(&d)).unwrap(),
+        "C-PV6",
+    );
+}
+
+#[test]
+fn c_pr5_every_route_reaches_saved_by_construction() {
+    // R0 (core memory) is always the first rung, so every probe of every origin and value
+    // type has a Saved-capable rung; C-PR5 holds and the route starts at R0.
+    let base = def();
+    for origin in [
+        "owner",
+        "public",
+        "either",
+        "pcvc_resource",
+        "competitive",
+        "",
+        "unknown",
+    ] {
+        for vt in ["string", "sha256", "date", "id", "number"] {
+            let mut d = base.clone();
+            for p in d.probes.iter_mut() {
+                p.origin = origin.into();
+                p.value_type = vt.into();
+            }
+            let e = route::run(&d).unwrap();
+            assert!(
+                e.constraints
+                    .iter()
+                    .any(|c| c.constraint_id == "C-PR5" && c.holds),
+                "{origin}/{vt}"
+            );
+            for p in &d.probes {
+                assert_eq!(route::route(&d, p).rungs[0], "R0");
+            }
+        }
+    }
 }
 
 /// A stored (method 0) zip with one entry, for the central-directory reader.

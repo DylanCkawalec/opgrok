@@ -19,7 +19,8 @@ agents, held in a measurable view container (the envelope). *The binary is the f
   (`certified` / `refuted` / `inconclusive`; provenance `core` / `source` / `simulated`).
   `opgrok-m1 trace <id>` explains exactly which binary produced a fact and how.
 - **Mode 2 — Pure Local System Runtimes** (`opgrok-m2`): deterministic Rust, no network, no
-  AI. Graph validation, simulation, the ERD usefulness metric.
+  AI. Graph validation, simulation, the ERD usefulness metric, and the ten generic S0 circuits
+  parameterized by an app definition (`opgrok-m2 suite`; see `docs/S0_FOUNDATION.md`).
 - **Mode 3 — Dynamic xAI Context & Research Gateway** (`opgrok-m3`): the only AI. Produces
   *predicted responses* for named ERD ids, always `generated` and always `uncertified`. Every Mode 3
   prototype is staged inside a bin-concept (`concepts/<bin-concept>/`), never in APPENDIX.
@@ -106,6 +107,8 @@ macOS). It is never built or run on this Linux box.
 | `tests/test_harness_contract.py` (venv, offline) | fails, as at base: line 450 `abs_path` assert, from stale Mac `/Users/...` paths in box-local `core/binaries/test-harness-for-unit-checks` (gitignored, not modified) |
 | Lean (`ops/ci/lean-receipt.sh`) | `lake build --wfail` exit 0 on Lean 4.12.0; axiom audit with no `sorryAx`; C-G1, C-TB1, C-BO1 are `lean_verified` by `proofs/PROOF_RECEIPT.json` (about the Nat/List models, not the compiled Rust) |
 
-Not done yet: Lean models over u64 (exact saturation) and a Lean-to-Rust status/constants file; HTTP feeds for Mode 1 (`m1.feed.http`); `m2.graph.collapse`;
-concepts for correction, dispute, preprint, prior and vdr; the gateway (`room.*`, `memory.*`)
-as code; splitting the legacy factory binaries into modes.
+Not done yet: Lean models over u64 (exact saturation) and a Lean-to-Rust status/constants file; HTTP feeds for Mode 1 (`m1.feed.http`) and real `feed_record_equals` checks; R2 live adapters;
+the gateway (`room.*`, `memory.*`)
+as code; splitting the legacy factory binaries into modes. The six APPENDIX apps are already
+built; they are read-only S0 conformance fixtures, not port targets. New apps start from
+`opgrok-mode-gate concept new <APP>`.

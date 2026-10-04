@@ -5,6 +5,7 @@ use crate::feed::{parse_csv, FeedManifest};
 use crate::intake::*;
 use opgrok_circuit_artifact::cert::*;
 use opgrok_circuit_artifact::{sha256_tag, Envelope, Mode};
+use opgrok_mode2_runtime::s0::{appdef as s0appdef, pack as s0pack, suite as s0suite};
 use opgrok_mode2_runtime::{graph as m2graph, sim as m2sim};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
@@ -181,6 +182,59 @@ pub fn verify_claim(ctx: &Context, claim: &IntakeClaim) -> Result<Verified, Stri
                     vec![call],
                 )
             }
+            ClaimKind::RuleHolds | ClaimKind::PackVerifies | ClaimKind::GrammarConforms => {
+                let r = match claim.kind {
+                    ClaimKind::RuleHolds => rule_holds(ctx, claim, &mut steps, &mut envs),
+                    ClaimKind::PackVerifies => pack_verifies(ctx, claim, &mut steps, &mut envs),
+                    _ => grammar_conforms(ctx, claim, &mut steps, &mut envs),
+                };
+                // An unreadable app definition, graph or pack is like an unreachable source:
+                // the claim is inconclusive, never certified, and the run continues.
+                r.unwrap_or_else(|e| {
+                    steps.push("s0.inputs", format!("cannot run: {e}"), false);
+                    (
+                        SourceRef {
+                            kind: "system".into(),
+                            id: "app-definition".into(),
+                            uri: "-".into(),
+                            version: "-".into(),
+                            sha256: "-".into(),
+                        },
+                        Provenance::Core,
+                        format!(
+                            "{}.v1",
+                            serde_json::to_value(claim.kind)
+                                .ok()
+                                .and_then(|v| v.as_str().map(String::from))
+                                .unwrap_or_default()
+                        ),
+                        CertVerdict::Inconclusive,
+                        json!({"error": e}),
+                        vec![],
+                    )
+                })
+            }
+            ClaimKind::FeedRecordEquals => {
+                steps.push(
+                    "feed_record_equals",
+                    "type defined; verification needs m1.feed.http (S1, not built): no fetch is made",
+                    false,
+                );
+                (
+                    SourceRef {
+                        kind: "feed".into(),
+                        id: claim.feed.clone().unwrap_or_default(),
+                        uri: "-".into(),
+                        version: "-".into(),
+                        sha256: "-".into(),
+                    },
+                    Provenance::Core,
+                    "feed_record_equals.v0".to_string(),
+                    CertVerdict::Inconclusive,
+                    json!({"reason": "feed_record_equals is defined but not implemented until m1.feed.http (S1); nothing was fetched", "params": claim.params}),
+                    vec![],
+                )
+            }
             ClaimKind::SimPrediction => {
                 let p: SimPredictionParams =
                     serde_json::from_value(claim.params.clone()).map_err(|e| e.to_string())?;
@@ -292,6 +346,248 @@ pub fn verify_claim(ctx: &Context, claim: &IntakeClaim) -> Result<Verified, Stri
         certificate: cert,
         mode2_envelopes: envs,
     })
+}
+
+fn s0_input(ctx: &Context, docs: &str, app: &str) -> s0suite::SuiteInput {
+    s0suite::SuiteInput {
+        app: app.to_string(),
+        docs: ctx.manifest_dir.join(docs),
+        ..Default::default()
+    }
+}
+
+fn opt_path(ctx: &Context, p: &Option<String>) -> Option<std::path::PathBuf> {
+    p.as_ref().map(|x| ctx.manifest_dir.join(x))
+}
+
+fn record_call(env: &Envelope, steps: &mut Steps) -> Mode2Call {
+    steps.push(
+        "mode2.call",
+        format!(
+            "{} {} -> {:?} {}",
+            env.circuit_id, env.circuit_version, env.verdict, env.content_hash
+        ),
+        true,
+    );
+    Mode2Call {
+        circuit_id: env.circuit_id.clone(),
+        circuit_version: env.circuit_version.clone(),
+        envelope_hash: env.content_hash.clone(),
+    }
+}
+
+fn definition_source(i: &s0suite::SuiteInput, docs_as_written: &str) -> SourceRef {
+    let def = s0appdef::AppDef::load(&i.docs, &i.app).ok();
+    SourceRef {
+        kind: "system".into(),
+        id: format!("app-definition:{}", i.app),
+        uri: docs_as_written.to_string(),
+        version: def
+            .as_ref()
+            .and_then(|d| d.profile)
+            .map(|p| p.tag().to_string())
+            .unwrap_or_else(|| "-".into()),
+        sha256: def.map(|d| d.digest()).unwrap_or_else(|| "-".into()),
+    }
+}
+
+/// `rule_holds`: an S0 circuit on a local fixture gives the expected verdict.
+fn rule_holds(
+    ctx: &Context,
+    claim: &IntakeClaim,
+    steps: &mut Steps,
+    envs: &mut Vec<Envelope>,
+) -> Result<Outcome, String> {
+    let p: RuleHoldsParams =
+        serde_json::from_value(claim.params.clone()).map_err(|e| e.to_string())?;
+    let mut i = s0_input(ctx, &p.docs, &p.app);
+    i.graph = opt_path(ctx, &p.graph);
+    i.letter = opt_path(ctx, &p.letter);
+    i.sources_dir = opt_path(ctx, &p.sources);
+    i.overlay = opt_path(ctx, &p.overlay);
+    let intake_graph =
+        opgrok_mode2_runtime::s0::GraphIn::from_bytes(ctx.graph_source, ctx.graph_bytes)?;
+    let env = s0suite::run_one(
+        &p.circuit,
+        &i,
+        if i.graph.is_none() {
+            Some(&intake_graph)
+        } else {
+            None
+        },
+    )?;
+    let call = record_call(&env, steps);
+    let verdict_s = if env.verdict == opgrok_circuit_artifact::Verdict::Pass {
+        "PASS"
+    } else {
+        "FAIL"
+    };
+    let failing: BTreeSet<String> = env
+        .constraints
+        .iter()
+        .filter(|c| !c.holds)
+        .map(|c| c.constraint_id.clone())
+        .collect();
+    let mut ok = verdict_s == p.expect;
+    steps.push(
+        "verdict.compare",
+        format!("{} gave {verdict_s}, expected {}", env.circuit_id, p.expect),
+        ok,
+    );
+    if !p.constraints.is_empty() {
+        let want: BTreeSet<String> = p.constraints.iter().cloned().collect();
+        let c_ok = if p.expect == "FAIL" {
+            failing == want
+        } else {
+            want.iter().all(|c| {
+                env.constraints
+                    .iter()
+                    .any(|x| &x.constraint_id == c && x.holds)
+            })
+        };
+        steps.push(
+            "constraint.compare",
+            format!(
+                "expected {} {:?}; failing {:?}",
+                if p.expect == "FAIL" {
+                    "failing"
+                } else {
+                    "holding"
+                },
+                want,
+                failing
+            ),
+            c_ok,
+        );
+        ok &= c_ok;
+    }
+    let src = definition_source(&i, &p.docs);
+    let out = json!({"circuit": env.circuit_id, "verdict": verdict_s, "expect": p.expect, "failing": failing, "findings": env.output["findings"].as_array().map(|a| a.len()).unwrap_or(0)});
+    envs.push(env);
+    Ok((
+        src,
+        Provenance::Core,
+        "rule_holds.v1".into(),
+        if ok {
+            CertVerdict::Certified
+        } else {
+            CertVerdict::Refuted
+        },
+        out,
+        vec![call],
+    ))
+}
+
+/// `pack_verifies`: `m2.pack.verify` passes on the named certificate.
+fn pack_verifies(
+    ctx: &Context,
+    claim: &IntakeClaim,
+    steps: &mut Steps,
+    envs: &mut Vec<Envelope>,
+) -> Result<Outcome, String> {
+    let p: PackVerifiesParams =
+        serde_json::from_value(claim.params.clone()).map_err(|e| e.to_string())?;
+    let cert = ctx.manifest_dir.join(&p.certificate);
+    let input = s0pack::PackInput {
+        label: p.certificate.clone(),
+        cert: cert.clone(),
+        tamper: p
+            .tamper
+            .as_ref()
+            .map(|t| (t.member.clone(), ctx.manifest_dir.join(&t.path))),
+        legacy: p.legacy.iter().map(|l| ctx.manifest_dir.join(l)).collect(),
+    };
+    let docs = cert.parent().map(|x| x.to_path_buf()).unwrap_or_default();
+    let env = s0pack::run(&p.app, &docs, &[input])?;
+    let call = record_call(&env, steps);
+    let ok = env.verdict == opgrok_circuit_artifact::Verdict::Pass;
+    steps.push("pack.verdict", format!("{:?}", env.verdict), ok);
+    let sha = std::fs::read(&cert)
+        .map(|b| sha256_tag(&b))
+        .unwrap_or_else(|_| "-".into());
+    let out = json!({"packs": env.output["packs"], "legacy": env.output["legacy"], "failing": env.constraints.iter().filter(|c| !c.holds).map(|c| c.constraint_id.clone()).collect::<Vec<_>>()});
+    envs.push(env);
+    Ok((
+        SourceRef {
+            kind: "system".into(),
+            id: "pack-certificate".into(),
+            uri: p.certificate.clone(),
+            version: "-".into(),
+            sha256: sha,
+        },
+        Provenance::Core,
+        "pack_verifies.v1".into(),
+        if ok {
+            CertVerdict::Certified
+        } else {
+            CertVerdict::Refuted
+        },
+        out,
+        vec![call],
+    ))
+}
+
+/// `grammar_conforms`: the intake's ERD graph speaks the app definition's grammar.
+fn grammar_conforms(
+    ctx: &Context,
+    claim: &IntakeClaim,
+    steps: &mut Steps,
+    envs: &mut Vec<Envelope>,
+) -> Result<Outcome, String> {
+    let p: GrammarConformsParams =
+        serde_json::from_value(claim.params.clone()).map_err(|e| e.to_string())?;
+    let mut i = s0_input(ctx, &p.docs, &p.app);
+    i.overlay = opt_path(ctx, &p.overlay);
+    let g = opgrok_mode2_runtime::s0::GraphIn::from_bytes(ctx.graph_source, ctx.graph_bytes)?;
+    let env = s0suite::run_one(opgrok_mode2_runtime::s0::grammar::CIRCUIT_ID, &i, Some(&g))?;
+    let call = record_call(&env, steps);
+    let required: Vec<String> = if p.require.is_empty() {
+        env.constraints
+            .iter()
+            .map(|c| c.constraint_id.clone())
+            .collect()
+    } else {
+        p.require.clone()
+    };
+    let mut all = true;
+    let mut detail = Vec::new();
+    for r in &required {
+        let hold = env
+            .constraints
+            .iter()
+            .find(|c| &c.constraint_id == r)
+            .map(|c| c.holds);
+        let ok = hold == Some(true);
+        all &= ok;
+        detail.push(json!({"constraint": r, "holds": hold}));
+        steps.push(
+            "constraint.check",
+            format!(
+                "{r}: {}",
+                match hold {
+                    Some(true) => "holds",
+                    Some(false) => "FAILS",
+                    None => "unknown constraint",
+                }
+            ),
+            ok,
+        );
+    }
+    let src = definition_source(&i, &p.docs);
+    let out = json!({"constraints": detail, "findings": env.output["findings"].as_array().map(|a| a.len()).unwrap_or(0)});
+    envs.push(env);
+    Ok((
+        src,
+        Provenance::Core,
+        "grammar_conforms.v1".into(),
+        if all {
+            CertVerdict::Certified
+        } else {
+            CertVerdict::Refuted
+        },
+        out,
+        vec![call],
+    ))
 }
 
 type Outcome = (

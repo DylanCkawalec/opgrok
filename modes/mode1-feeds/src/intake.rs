@@ -17,6 +17,85 @@ pub enum ClaimKind {
     GraphStructure,
     /// Run `m2.sim.oscillator` and test a predicate on its output. Provenance `simulated`.
     SimPrediction,
+    /// An S0 Mode 2 circuit run on local inputs gives the expected verdict. Provenance `core`.
+    RuleHolds,
+    /// A sealed pack verifies (`m2.pack.verify`) and its tamper copy fails closed.
+    PackVerifies,
+    /// The intake's ERD graph conforms to an app definition (`m2.grammar.conform`).
+    GrammarConforms,
+    /// A JSON-pointer value in a pinned feed record equals the expected value. Type only:
+    /// verification needs `m1.feed.http` (S1), so it is certified `inconclusive` today.
+    FeedRecordEquals,
+}
+
+/// `rule_holds`: run `circuit` (an S0 id, e.g. `m2.numerals.scan`) on local files. Paths
+/// are relative to the feed manifest's folder (the concept's `inputs/`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct RuleHoldsParams {
+    pub circuit: String,
+    /// App `docs/` folder holding the app definition.
+    pub docs: String,
+    pub app: String,
+    /// Graph to run on (default: the intake's ERD graph).
+    #[serde(default)]
+    pub graph: Option<String>,
+    #[serde(default)]
+    pub letter: Option<String>,
+    #[serde(default)]
+    pub sources: Option<String>,
+    #[serde(default)]
+    pub overlay: Option<String>,
+    /// `PASS` or `FAIL`: the verdict the rule must give on this fixture.
+    pub expect: String,
+    /// With `expect: PASS`, constraints that must hold; with `FAIL`, exactly the failing
+    /// constraints. Empty = only the verdict is compared.
+    #[serde(default)]
+    pub constraints: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct TamperRef {
+    pub member: String,
+    pub path: String,
+}
+
+/// `pack_verifies`: a pack certificate (relative to the manifest folder) verifies.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PackVerifiesParams {
+    pub certificate: String,
+    pub app: String,
+    #[serde(default)]
+    pub tamper: Option<TamperRef>,
+    /// Legacy certificates to read and report (they never change the verdict).
+    #[serde(default)]
+    pub legacy: Vec<String>,
+}
+
+/// `grammar_conforms`: the intake graph conforms to the app definition in `docs`.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct GrammarConformsParams {
+    pub docs: String,
+    pub app: String,
+    #[serde(default)]
+    pub overlay: Option<String>,
+    /// Constraints that must hold (default: every C-GR constraint).
+    #[serde(default)]
+    pub require: Vec<String>,
+}
+
+/// `feed_record_equals` (type only; see [`ClaimKind::FeedRecordEquals`]).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct FeedRecordEqualsParams {
+    /// RFC 6901 pointer into the pinned feed record.
+    pub pointer: String,
+    pub expected: Value,
+    #[serde(default)]
+    pub tolerance: f64,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -127,6 +206,40 @@ impl IntakeDigest {
                 }
                 ClaimKind::SimPrediction => {
                     serde_json::from_value::<SimPredictionParams>(c.params.clone())
+                        .map_err(|e| format!("claim {} params: {e}", c.claim_id))?;
+                }
+                ClaimKind::RuleHolds => {
+                    let p = serde_json::from_value::<RuleHoldsParams>(c.params.clone())
+                        .map_err(|e| format!("claim {} params: {e}", c.claim_id))?;
+                    if p.expect != "PASS" && p.expect != "FAIL" {
+                        return Err(format!("claim {}: expect must be PASS or FAIL", c.claim_id));
+                    }
+                    let known = opgrok_mode2_runtime::s0::suite::CIRCUITS;
+                    if !known.contains(&p.circuit.as_str()) {
+                        return Err(format!(
+                            "claim {}: circuit `{}` is not an S0 circuit ({})",
+                            c.claim_id,
+                            p.circuit,
+                            known.join(", ")
+                        ));
+                    }
+                }
+                ClaimKind::PackVerifies => {
+                    serde_json::from_value::<PackVerifiesParams>(c.params.clone())
+                        .map_err(|e| format!("claim {} params: {e}", c.claim_id))?;
+                }
+                ClaimKind::GrammarConforms => {
+                    serde_json::from_value::<GrammarConformsParams>(c.params.clone())
+                        .map_err(|e| format!("claim {} params: {e}", c.claim_id))?;
+                }
+                ClaimKind::FeedRecordEquals => {
+                    if c.feed.is_none() {
+                        return Err(format!(
+                            "claim {} (feed_record_equals) needs `feed`",
+                            c.claim_id
+                        ));
+                    }
+                    serde_json::from_value::<FeedRecordEqualsParams>(c.params.clone())
                         .map_err(|e| format!("claim {} params: {e}", c.claim_id))?;
                 }
             }

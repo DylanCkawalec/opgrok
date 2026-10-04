@@ -71,11 +71,12 @@ fn main() -> ExitCode {
         }
     }
     println!(
-        "docs that would go to APPENDIX: {}",
+        "promotion list (new at target only): {} docs; not promoted: {}",
         r.json["docs_for_appendix"]
             .as_array()
             .map(|a| a.len())
-            .unwrap_or(0)
+            .unwrap_or(0),
+        r.json["not_promoted"]["counts"]
     );
     if !no_write {
         match write_report(&o, &r) {

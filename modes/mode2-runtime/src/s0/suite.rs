@@ -45,10 +45,88 @@ pub struct SuiteRun {
     pub report: Value,
 }
 
+/// A `docs`-relative label (`../inputs/x` for a sibling of `docs/`), so envelopes never
+/// carry a machine-specific absolute path.
 fn rel(base: &Path, p: &Path) -> String {
-    p.strip_prefix(base)
-        .map(|x| x.display().to_string())
-        .unwrap_or_else(|_| p.display().to_string())
+    if let Ok(x) = p.strip_prefix(base) {
+        return x.display().to_string();
+    }
+    if let Some(Ok(x)) = base.parent().map(|par| p.strip_prefix(par)) {
+        return format!("../{}", x.display());
+    }
+    p.display().to_string()
+}
+
+pub const CIRCUITS: [&str; 10] = [
+    grammar::CIRCUIT_ID,
+    collapse::CIRCUIT_ID,
+    bans::CIRCUIT_ID,
+    cutoff::CIRCUIT_ID,
+    lineup::CIRCUIT_ID,
+    letter::CIRCUIT_ID,
+    pack::CIRCUIT_ID,
+    numerals::CIRCUIT_ID,
+    quote::CIRCUIT_ID,
+    route::CIRCUIT_ID,
+];
+
+/// Run one S0 circuit. `graph` overrides `i.graph` (Mode 1 passes the intake's ERD graph).
+pub fn run_one(circuit: &str, i: &SuiteInput, graph: Option<&GraphIn>) -> Result<Envelope, String> {
+    let mut def = AppDef::load(&i.docs, &i.app)?;
+    if let Some(o) = &i.overlay {
+        def = def.with_overlay(o)?;
+    }
+    let owned;
+    let g = match graph {
+        Some(g) => g,
+        None => {
+            let gpath = i
+                .graph
+                .clone()
+                .or_else(|| default_graph(&i.docs))
+                .ok_or("no graph")?;
+            let b = std::fs::read(&gpath).map_err(|e| format!("{}: {e}", gpath.display()))?;
+            owned = GraphIn::from_bytes(&rel(&i.docs, &gpath), &b)?;
+            &owned
+        }
+    };
+    let lines: Vec<LetterLine> = match &i.letter {
+        Some(p) => parse_letter(
+            &serde_json::from_slice(
+                &std::fs::read(p).map_err(|e| format!("{}: {e}", p.display()))?,
+            )
+            .map_err(|e| e.to_string())?,
+        )?,
+        None => vec![],
+    };
+    let sp: Option<Value> = i
+        .source_pack
+        .clone()
+        .or_else(|| Some(i.docs.join("out/sources/source.json")))
+        .and_then(|p| std::fs::read(p).ok())
+        .and_then(|b| serde_json::from_slice(&b).ok());
+    match circuit {
+        grammar::CIRCUIT_ID => grammar::run(&def, g),
+        collapse::CIRCUIT_ID => collapse::run(&def, g),
+        bans::CIRCUIT_ID => bans::run(&def, g, &lines),
+        cutoff::CIRCUIT_ID => cutoff::run(&def, g, sp.as_ref()),
+        lineup::CIRCUIT_ID => lineup::run(&def, g),
+        letter::CIRCUIT_ID => letter::run(&def, g, &lines),
+        pack::CIRCUIT_ID => pack::run(
+            &def.app,
+            &i.docs,
+            &i.packs
+                .clone()
+                .unwrap_or_else(|| pack::default_inputs(&i.docs)),
+        ),
+        numerals::CIRCUIT_ID => numerals::run(&def, g, &lines),
+        quote::CIRCUIT_ID => quote::run(&def, g, i.sources_dir.as_deref(), sp.as_ref()),
+        route::CIRCUIT_ID => route::run(&def),
+        other => Err(format!(
+            "unknown S0 circuit `{other}` (known: {})",
+            CIRCUITS.join(", ")
+        )),
+    }
 }
 
 pub fn run(i: &SuiteInput) -> Result<SuiteRun, String> {

@@ -1,0 +1,90 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-0dc5ad18cac75c85",
+  "claim": {
+    "claim_id": "desk.c11.cutoff-refuses",
+    "text": "The desk cutoff gate refuses a filing dated after the evidence cutoff",
+    "kind": "rule_holds"
+  },
+  "erd": {
+    "graph": "tracn.desk",
+    "graph_source": "concepts/bin-concept-desk/inputs/erd.graph.json",
+    "graph_sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
+    "entity_ids": [
+      "n.evidence"
+    ],
+    "relation_ids": []
+  },
+  "intake": {
+    "intake_id": "desk-intake-001",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:bc75f678864e50f7aefea50d19e6cc4c71bd633c8520e4216fb8562bc6834799"
+  },
+  "source": {
+    "kind": "system",
+    "id": "app-definition:desk",
+    "uri": "../docs",
+    "version": "canonical",
+    "sha256": "sha256:94e5a686ffdbac20afd73bd80fc8bb51f39e27f12fa2363fd8e5528496974f49"
+  },
+  "binary": {
+    "name": "bin-concept-desk",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "cfd14f5b73ebe73f8dd4a6a9d1cd83a97a193653-dirty",
+    "content_hash": "sha256:23497acd07230d9ebfb911b75c09b3f8fe6f80308821d242f02844d040a02ae9"
+  },
+  "method": {
+    "id": "rule_holds.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "1 ERD id(s) resolve in tracn.desk",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "mode2.call",
+        "detail": "m2.cutoff.gate 0.1.0 -> Fail sha256:5439f31a72b3d3b251827b2eb677bc2295f50b4a8a7133d7e2ff67a62cb8f0e6",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "verdict.compare",
+        "detail": "m2.cutoff.gate gave FAIL, expected FAIL",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "constraint.compare",
+        "detail": "expected failing {\"C-CU2\"}; failing {\"C-CU2\"}",
+        "ok": true
+      }
+    ],
+    "mode2_calls": [
+      {
+        "circuit_id": "m2.cutoff.gate",
+        "circuit_version": "0.1.0",
+        "envelope_hash": "sha256:5439f31a72b3d3b251827b2eb677bc2295f50b4a8a7133d7e2ff67a62cb8f0e6"
+      }
+    ]
+  },
+  "result": {
+    "circuit": "m2.cutoff.gate",
+    "expect": "FAIL",
+    "failing": [
+      "C-CU2"
+    ],
+    "findings": 1,
+    "verdict": "FAIL"
+  },
+  "verdict": "certified",
+  "provenance": "core",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T20:00:00Z",
+    "source_as_of": ""
+  },
+  "certificate_sha256": "sha256:3621e6d485991f8c96f9737b237ca77587d3a788cab13aea461178c14d4b8161"
+}

@@ -20,6 +20,7 @@
 //! it does not copy, propose, or send anything.
 
 pub mod jsonschema;
+pub mod s0q;
 
 use opgrok_circuit_artifact::baseline::{self, TreeEntry};
 use opgrok_circuit_artifact::cert::{Certificate, Prediction, Provenance};
@@ -239,6 +240,12 @@ pub fn verify(o: &Options) -> Result<Report, String> {
         baseline::list_tree(&b.join(&app).join("docs")).map_err(|e| e.to_string())?
     } else {
         vec![]
+    };
+    // Layout profile: from the baseline app's path set (a new app: the concept's own).
+    let layout = if base_app.is_empty() {
+        s0q::layout_of(prop_paths.iter().map(|x| x.as_str()))
+    } else {
+        s0q::layout_of(base_app.iter().map(|e| e.path.as_str()))
     };
     let mut p2 = Check::new(
         "P2",
@@ -484,6 +491,16 @@ pub fn verify(o: &Options) -> Result<Report, String> {
         }
     }
     let schemas = docs.join("schemas");
+    // App catalogs live in the profile's catalog folder (vdr: 10-vdr-tab/contracts/);
+    // the binary docs (question/intake/routing schemas) are always in schemas/.
+    let catalogs = {
+        let d = docs.join(layout.catalog_dir());
+        if d.is_dir() {
+            d
+        } else {
+            schemas.clone()
+        }
+    };
     let mut inst = 0;
     let mut against = |schema: &str, files: Vec<PathBuf>, i5: &mut Check| {
         let s = match rj(&schemas.join(schema)) {
@@ -541,7 +558,7 @@ pub fn verify(o: &Options) -> Result<Report, String> {
     );
     // grammar: pack graph kinds / verbs / trust against schemas/graph.schema.json
     if let (Ok(gs), Ok(g)) = (
-        rj(&schemas.join("graph.schema.json")),
+        rj(&catalogs.join("graph.schema.json")),
         rj(&out.join("graph.json")),
     ) {
         let set = |k: &str| -> BTreeSet<String> {
@@ -588,7 +605,7 @@ pub fn verify(o: &Options) -> Result<Report, String> {
     }
     // probe routing: complete, unique, lawful
     match (
-        rj(&schemas.join("probes.catalog.json")),
+        rj(&catalogs.join("probes.catalog.json")),
         rj(&schemas.join("probe-routing.json")),
     ) {
         (Ok(pc), Ok(pr)) => {
@@ -720,7 +737,7 @@ pub fn verify(o: &Options) -> Result<Report, String> {
     // every probe record is a typed question (schemas/question.schema.json)
     if let (Ok(qs), Ok(pc)) = (
         rj(&schemas.join("question.schema.json")),
-        rj(&schemas.join("probes.catalog.json")),
+        rj(&catalogs.join("probes.catalog.json")),
     ) {
         for pr in pc["probes"].as_array().into_iter().flatten() {
             inst += 1;
@@ -1041,6 +1058,19 @@ pub fn verify(o: &Options) -> Result<Report, String> {
     q6.detail = format!("{scanned} proposed files scanned for SCAFFOLD-STUB");
     checks.push(q6);
 
+    // ---------------- S0 Mode 2 circuits (D-1..D-12) ----------------
+    let q7r = s0q::q7(c, b, &app, &target_app);
+    let mut q7 = Check::new(
+        "Q7",
+        "quality",
+        "S0 Mode 2 circuits on the concept's own definition + ERD: no defect beyond the baseline app's (D-1..D-12)",
+    );
+    q7.detail = q7r.detail.clone();
+    for i in &q7r.items {
+        q7.fail(i.clone());
+    }
+    checks.push(q7);
+
     // ---------------- read-only guarantee ----------------
     let base_after = baseline::list_tree(b).map_err(|e| e.to_string())?;
     let mut ro = Check::new(
@@ -1069,18 +1099,52 @@ pub fn verify(o: &Options) -> Result<Report, String> {
         .filter(|e| !e.is_dir)
         .map(|e| (e.path.as_str(), e.sha256.as_str()))
         .collect();
-    let doc_list: Vec<Value> = prop.iter().filter(|e| !e.is_dir).map(|e| {
+    // Promotion list: only files that are new at the target. Sealed bytes, identical
+    // files and concept variants of existing non-sealed files are reported, not promoted.
+    let mut doc_list: Vec<Value> = Vec::new();
+    let mut not_promoted: Vec<Value> = Vec::new();
+    for e in prop.iter().filter(|e| !e.is_dir) {
         let at_target = target_files.get(e.path.as_str());
-        json!({
+        let (action, why) = if let Some(rule) = s0q::sealed(&e.path, layout) {
+            (
+                "kept from baseline (sealed)",
+                format!("{rule}; {}", s0q::SEALED_CITE),
+            )
+        } else {
+            match at_target {
+                None => ("promote", "absent at target (new, additive)".to_string()),
+                Some(h) if *h == e.sha256 => {
+                    ("no-op (identical)", "same bytes at target".to_string())
+                }
+                Some(_) => (
+                    "kept from baseline (concept variant not promoted)",
+                    "a different file exists at the target; the baseline copy stays".to_string(),
+                ),
+            }
+        };
+        let row = json!({
             "appendix_path": format!("APPENDIX/{target_app}/docs/{}", e.path),
             "concept_path": format!("docs/{}", e.path),
             "folder": e.path.split('/').next().filter(|_| e.path.contains('/')).unwrap_or("."),
             "sha256": e.sha256,
             "bytes": e.size,
             "kind": if base_files.contains_key(e.path.as_str()) { "parity" } else { "extra" },
-            "at_target_today": match at_target { None => "absent", Some(h) if *h == e.sha256 => "identical", Some(_) => "differs (would replace)" },
-        })
-    }).collect();
+            "at_target_today": match at_target { None => "absent", Some(h) if *h == e.sha256 => "identical", Some(_) => "differs" },
+            "action": action,
+            "why": why,
+        });
+        if action == "promote" {
+            doc_list.push(row);
+        } else {
+            not_promoted.push(row);
+        }
+    }
+    let np_counts: BTreeMap<String, usize> =
+        not_promoted.iter().fold(BTreeMap::new(), |mut m, r| {
+            *m.entry(r["action"].as_str().unwrap_or("").to_string())
+                .or_insert(0) += 1;
+            m
+        });
 
     let ready = checks.iter().all(|c| c.pass);
     let failed: Vec<&str> = checks.iter().filter(|c| !c.pass).map(|c| c.id).collect();
@@ -1097,7 +1161,10 @@ pub fn verify(o: &Options) -> Result<Report, String> {
         "checks": checks.iter().map(|c| c.to_json()).collect::<Vec<_>>(),
         "usefulness": score,
         "manifest": {"files": manifest, "sha256": manifest_sha},
+        "layout": layout.tag(),
         "docs_for_appendix": doc_list,
+        "not_promoted": {"counts": np_counts, "files": not_promoted, "sealed_rule": s0q::SEALED_CITE},
+        "s0": q7r.report,
         "summary": {"ready": ready, "passed": checks.len() - failed.len(), "total": checks.len(), "failed": failed},
         "final_step": final_step,
         "writes": format!("only {}/{REPORT_DIR}/ inside the concept; never the baseline", c.display()),
@@ -1228,7 +1295,7 @@ fn render_md(r: &Value) -> String {
     }
     let _ = writeln!(
         s,
-        "\n## Docs that would go to APPENDIX ({} files)\n",
+        "\n## Promotion list: docs that would go to APPENDIX ({} files, new at the target only)\n",
         r["docs_for_appendix"]
             .as_array()
             .map(|a| a.len())
@@ -1248,6 +1315,36 @@ fn render_md(r: &Value) -> String {
             d["sha256"].as_str().unwrap_or(""),
             d["bytes"]
         );
+    }
+    let np = &r["not_promoted"];
+    let _ = writeln!(
+        s,
+        "\n## Not promoted ({} files; sealed rule: {})\n",
+        np["files"].as_array().map(|a| a.len()).unwrap_or(0),
+        np["sealed_rule"].as_str().unwrap_or("")
+    );
+    for (k, v) in np["counts"].as_object().into_iter().flatten() {
+        let _ = writeln!(s, "- {k}: {v}");
+    }
+    if let Some(d) = r["s0"]["d_items"].as_array() {
+        let _ = writeln!(s, "\n## S0 defect list (D-1..D-12) on this concept\n\n| D | what | constraints | status |\n|---|---|---|---|");
+        for x in d {
+            let _ = writeln!(
+                s,
+                "| {} | {} | {} | {} |",
+                x["id"].as_str().unwrap_or(""),
+                x["what"].as_str().unwrap_or(""),
+                x["constraints"]
+                    .as_array()
+                    .map(|a| a
+                        .iter()
+                        .filter_map(|v| v.as_str())
+                        .collect::<Vec<_>>()
+                        .join(", "))
+                    .unwrap_or_default(),
+                x["status"].as_str().unwrap_or("")
+            );
+        }
     }
     let _ = writeln!(s, "\nManifest of {} files (docs, inputs, crate, CONCEPT.json): `{}`. Full list in READINESS.json.", r["manifest"]["files"].as_array().map(|a| a.len()).unwrap_or(0), r["manifest"]["sha256"].as_str().unwrap_or(""));
     let _ = writeln!(
@@ -1393,6 +1490,95 @@ mod tests {
     }
 
     #[test]
+    fn q7_flags_a_defect_the_baseline_app_does_not_have() {
+        let fx = Fx::new();
+        let gp = fx.concept.join("inputs/erd.graph.json");
+        let mut g = rj(&gp).unwrap();
+        g["edges"].as_array_mut().unwrap().push(json!({"id": "e.avg", "v": "AVERAGE", "from": "n.measure", "to": "n.claim", "trust": "Saved"}));
+        std::fs::write(&gp, serde_json::to_string_pretty(&g).unwrap()).unwrap();
+        let r = verify(&fx.opts()).unwrap();
+        assert!(!r.ready);
+        let q7 = check(&r, "Q7");
+        assert_eq!(q7["pass"], false, "{}", r.markdown);
+        assert!(q7["items"].to_string().contains("C-BN1"), "{q7}");
+        assert!(r.json["s0"]["new"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|x| x == "C-BN1"));
+    }
+
+    #[test]
+    fn q7_reports_inherited_defects_without_failing() {
+        let fx = Fx::new();
+        let r = verify(&fx.opts()).unwrap();
+        assert_eq!(check(&r, "Q7")["pass"], true, "{}", r.markdown);
+        let d = r.json["s0"]["d_items"].as_array().unwrap();
+        assert_eq!(d.len(), 12);
+        for x in d {
+            if ["D-9", "D-10", "D-11"].contains(&x["id"].as_str().unwrap()) {
+                assert!(x["status"]
+                    .as_str()
+                    .unwrap()
+                    .starts_with("not machine-checked"));
+            }
+        }
+    }
+
+    #[test]
+    fn promotion_list_is_only_new_files_and_never_sealed_bytes() {
+        let fx = Fx::new();
+        let r = verify(&fx.opts()).unwrap();
+        let promote = r.json["docs_for_appendix"].as_array().unwrap();
+        assert!(!promote.is_empty());
+        for d in promote {
+            assert_eq!(d["action"], "promote");
+            assert_eq!(d["at_target_today"], "absent");
+            let p = d["concept_path"]
+                .as_str()
+                .unwrap()
+                .trim_start_matches("docs/");
+            assert!(
+                s0q::sealed(p, s0q::Layout::Canonical).is_none(),
+                "{p} is sealed"
+            );
+        }
+        let np = r.json["not_promoted"]["files"].as_array().unwrap();
+        let action = |path: &str| {
+            np.iter()
+                .find(|x| x["concept_path"] == path)
+                .map(|x| x["action"].clone())
+        };
+        assert_eq!(
+            action("docs/out/graph.json").unwrap(),
+            "kept from baseline (sealed)"
+        );
+        assert_eq!(
+            action("docs/graph.json").unwrap(),
+            "kept from baseline (sealed)"
+        );
+        // The synthetic baseline holds the concept's own bytes: parity docs are no-ops.
+        assert_eq!(action("docs/README.md").unwrap(), "no-op (identical)");
+        // A concept variant of an existing non-sealed doc is kept from the baseline.
+        std::fs::write(fx.concept.join("docs/README.md"), "# a concept variant\n").unwrap();
+        let r2 = verify(&fx.opts()).unwrap();
+        let np2 = r2.json["not_promoted"]["files"].as_array().unwrap();
+        let row = np2
+            .iter()
+            .find(|x| x["concept_path"] == "docs/README.md")
+            .unwrap();
+        assert_eq!(
+            row["action"],
+            "kept from baseline (concept variant not promoted)"
+        );
+        assert!(r2.json["docs_for_appendix"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|d| d["concept_path"] != "docs/README.md"));
+    }
+
+    #[test]
     fn synthetic_concept_is_ready_and_baseline_unchanged() {
         let fx = Fx::new();
         let before = fx.base_hash();
@@ -1446,7 +1632,8 @@ mod tests {
         let g = fx.concept.join("docs/out/graph.json");
         let mut v = rj(&g).unwrap();
         for n in v["nodes"].as_array_mut().unwrap() {
-            if n["id"] == "n.model" {
+            // n.person is inconclusive (not backed); n.model is now backed by desk.c8.
+            if n["id"] == "n.person" {
                 n["fact"] = json!(true);
             }
         }

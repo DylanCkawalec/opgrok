@@ -306,7 +306,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            eprintln!("usage: opgrok-mode-gate check | roadmap-md [--check] | xai-audit | proofs status [--write [--promote]] | concept new <APP> --baseline <APPENDIX> [--like <app>] | concept pin <concept-dir> --baseline <APPENDIX> | concept layout --baseline <APPENDIX> [--write]\n       (run from repo root or set SUPERGROK_REPO)");
+            eprintln!("usage: opgrok-mode-gate check | roadmap-md [--check] | xai-audit | proofs status [--write [--promote]] | concept new <APP> --baseline <APPENDIX> [--like <app>] [--into <dir>] (a new APP gets the generic S0 starter definition + a Mode 2 suite run in docs/out/mode2/) | concept pin <concept-dir> --baseline <APPENDIX> | concept layout --baseline <APPENDIX> [--write]\n       (run from repo root or set SUPERGROK_REPO)");
             ExitCode::from(1)
         }
     }

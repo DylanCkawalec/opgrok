@@ -17,6 +17,7 @@
 
 use opgrok_circuit_artifact::baseline::{self, TreeEntry};
 use opgrok_circuit_artifact::sha256_tag;
+use opgrok_mode2_runtime::s0::{starter as s0starter, suite as s0suite};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -239,6 +240,15 @@ pub fn new_concept(repo: &Path, args: &[String]) -> Result<String, String> {
     let mut to_build = Vec::new();
     let mut media = Vec::new();
     let mut copied = Vec::new();
+    // A NEW app (not one of the baseline apps) gets the generic S0 starter definition
+    // (grammar, collapse keys, bans, probes, slots, guide, API list) instead of header-only
+    // stubs, so every Mode 2 circuit has a real app definition to run against.
+    let starter_defs: Vec<(String, Vec<u8>)> = if same_app {
+        Vec::new()
+    } else {
+        s0starter::definition_files(&app)
+    };
+    let mut starter_written: BTreeSet<String> = BTreeSet::new();
     let stub_line = |p: &str| {
         format!("SCAFFOLD-STUB: mirrors APPENDIX/{like}/docs/{p} (structure only; the baseline is a read-only reference). Replace with {concept}'s own content.")
     };
@@ -256,6 +266,12 @@ pub fn new_concept(repo: &Path, args: &[String]) -> Result<String, String> {
             continue;
         }
         let src = base.join(&like).join("docs").join(&e.path);
+        if let Some((_, b)) = starter_defs.iter().find(|(p, _)| p == &e.path) {
+            w.put(&root, &rel, b)?;
+            starter_written.insert(e.path.clone());
+            stubs.push(e.path.clone());
+            continue;
+        }
         if same_app && e.path.starts_with("schemas/") && (x == "json" || x == "csv") {
             let b = std::fs::read(&src).map_err(|err| err.to_string())?;
             w.put(&root, &rel, &b)?;
@@ -291,6 +307,12 @@ pub fn new_concept(repo: &Path, args: &[String]) -> Result<String, String> {
         w.put(&root, &rel, body.as_bytes())?;
         stubs.push(e.path.clone());
     }
+    for (p, b) in &starter_defs {
+        if !starter_written.contains(p) {
+            w.put(&root, &format!("docs/{p}"), b)?;
+            stubs.push(p.clone());
+        }
+    }
     // binary docs
     for (copy, src) in SCHEMA_COPIES {
         let b = std::fs::read(repo.join("modes/schemas").join(src))
@@ -325,9 +347,17 @@ pub fn new_concept(repo: &Path, args: &[String]) -> Result<String, String> {
         "docs/schemas/probe-routing.json",
         (serde_json::to_string_pretty(&routing).unwrap() + "\n").as_bytes(),
     )?;
-    let gs: Value = std::fs::read(base.join(&like).join("docs/schemas/graph.schema.json"))
+    // The concept's own graph schema (the baseline copy for a baseline app, the starter
+    // for a new app; a header-only stub falls back to the like-app's).
+    let gs: Value = std::fs::read(root.join("docs/schemas/graph.schema.json"))
         .ok()
-        .and_then(|b| serde_json::from_slice(&b).ok())
+        .and_then(|b| serde_json::from_slice::<Value>(&b).ok())
+        .filter(|v| v.get("nodeKinds").is_some())
+        .or_else(|| {
+            std::fs::read(base.join(&like).join("docs/schemas/graph.schema.json"))
+                .ok()
+                .and_then(|b| serde_json::from_slice(&b).ok())
+        })
         .unwrap_or(Value::Null);
     let list = |k: &str| {
         gs[k]
@@ -361,7 +391,11 @@ pub fn new_concept(repo: &Path, args: &[String]) -> Result<String, String> {
         "inputs/intake.json",
         (serde_json::to_string_pretty(&intake).unwrap() + "\n").as_bytes(),
     )?;
-    if let Ok(g) = std::fs::read(base.join(&like).join("docs/graph.json")) {
+    if !same_app {
+        for (rel, b) in s0starter::input_files(&app) {
+            w.put(&root, &rel, &b)?;
+        }
+    } else if let Ok(g) = std::fs::read(base.join(&like).join("docs/graph.json")) {
         w.put(&root, "inputs/erd.graph.json", &g)?;
         copied.push(json!({"path": "inputs/erd.graph.json", "from": format!("APPENDIX/{like}/docs/graph.json"), "sha256": sha256_tag(&g)}));
     }
@@ -411,9 +445,64 @@ pub fn new_concept(repo: &Path, args: &[String]) -> Result<String, String> {
     for s in &media {
         todo.push_str(&format!("- docs/{s}\n"));
     }
+    // Mode 2 circuits against the new definition (the starter ERD, letter lines and
+    // source bytes), written to docs/out/mode2/ (a build output, never promoted).
+    let mut suite_line = String::new();
+    if !same_app {
+        let run = mode2_suite(&root, &app)?;
+        let dir = root.join("docs/out/mode2");
+        for f in s0suite::write(&run, &dir)? {
+            w.written
+                .push(f.strip_prefix(&root).unwrap_or(&f).display().to_string());
+        }
+        let failed: Vec<String> = run.report["circuits"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter(|c| c["verdict"] != "PASS")
+            .map(|c| format!("{} {}", c["circuit"].as_str().unwrap_or(""), c["failed"]))
+            .collect();
+        todo.push_str(&format!(
+            "\n## Mode 2 circuits on the starter definition\n\n`opgrok-m2 suite --docs docs --app {app} --graph inputs/erd.graph.json --letter inputs/letter.lines.json --sources inputs/sources` -> {}/{} PASS (docs/out/mode2/SUITE.json). Rerun it after every edit to the definition or the ERD.\n",
+            run.report["pass"], run.report["total"]
+        ));
+        suite_line = format!(
+            "mode2 suite on the starter definition: {}/{} circuits PASS{}\n",
+            run.report["pass"],
+            run.report["total"],
+            if failed.is_empty() {
+                String::new()
+            } else {
+                format!(" (failing: {})", failed.join("; "))
+            }
+        );
+    }
     w.put(&root, "SCAFFOLD-TODO.md", todo.as_bytes())?;
-    Ok(format!("scaffolded {} from APPENDIX/{like}/docs (read-only): {} files written, {} stubs, {} build outputs and {} media files left to produce; see SCAFFOLD-TODO.md\n",
+    let from = if same_app {
+        format!("APPENDIX/{like}/docs (read-only)")
+    } else {
+        format!(
+            "the layout of APPENDIX/{like}/docs (read-only) + the generic S0 starter definition"
+        )
+    };
+    Ok(format!("scaffolded {} from {from}: {} files written, {} stubs, {} build outputs and {} media files left to produce; see SCAFFOLD-TODO.md\n{suite_line}",
         root.display(), w.written.len(), stubs.len(), to_build.len(), media.len()))
+}
+
+/// Run every S0 Mode 2 circuit against a concept's own definition and inputs.
+pub fn mode2_suite(root: &Path, app: &str) -> Result<s0suite::SuiteRun, String> {
+    let opt = |p: &str| {
+        let x = root.join(p);
+        x.exists().then_some(x)
+    };
+    s0suite::run(&s0suite::SuiteInput {
+        app: app.to_string(),
+        docs: root.join("docs"),
+        graph: opt("inputs/erd.graph.json"),
+        letter: opt("inputs/letter.lines.json"),
+        sources_dir: opt("inputs/sources"),
+        ..Default::default()
+    })
 }
 
 pub fn pin(args: &[String]) -> Result<String, String> {

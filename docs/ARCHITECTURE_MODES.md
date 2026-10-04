@@ -100,9 +100,15 @@ file and folder present at the same path, **P3** CONCEPT.json pin equals the bas
 pack verifies, tamper fails closed, root copies equal `out/`, **I5** JSON/CSV parse, instances
 validate, probe routing is complete, ordered, lawful and pcvc-tagged; **Q1** binary docs present,
 **Q2** usefulness recorded and reproducible, **Q3** no generated-only claim presented as fact,
-**Q4** local links resolve, **Q5** traces plus certificate index, **Q6** no scaffold stubs;
+**Q4** local links resolve, **Q5** traces plus certificate index, **Q6** no scaffold stubs,
+**Q7** the S0 suite on the concept's own definition and ERD shows no failing constraint beyond the
+baseline app's (D-1..D-12 reported);
 **M4-RO** baseline tree hash before == after. Exit code 0 means READY, 2 means NOT READY. READY means
-"ready to ask the user". Mode 4 never copies anything into APPENDIX.
+"ready to ask the user". Mode 4 never copies anything into APPENDIX. The report's promotion list
+(`docs_for_appendix`) holds only files absent at the target. Sealed bytes (five-rooms plan
+:101/:141/:912), identical files and concept variants of existing docs are listed under
+`not_promoted` as "kept from baseline". The layout profile (canonical or vdr) picks the
+catalog folder and the sealed patterns.
 
 > **Naming collision.** The user also calls the future **Mac xAI binary** "Mode 4". In this
 > repo, Mode 4 is the Linux verification gate above. The Mac xAI path is Mode 3's macOS-only live
@@ -200,7 +206,22 @@ direct neighbours are sent to the model (minimal ERD slice).
 Per app graph, over nodes + edges:
 `usefulness = (certified + simulated) / total`, `backed_vs_generated = backed / (backed + generated_only)`, plus counts of refuted / inconclusive / uncovered. Element tags: `certified`, `simulated`, `refuted`, `inconclusive`, `generated`, `none`. Rendered into `ROADMAP.circuits.md` and the gateway ERD.
 
-Current values (from `concepts/bin-concept-desk/docs/out/usefulness/` and `modes/examples/oscillator/out/usefulness/`): **`tracn.desk` 6/11 = 54.5 %** backed, 2 generated-only (75 % backed vs generated); **`supergrok.sandbox.oscillator` 3/5 = 60 %** (all simulated).
+Current values (from `concepts/bin-concept-desk/docs/out/usefulness/` and `modes/examples/oscillator/out/usefulness/`): **`tracn.desk` 9/11 = 81.8 %** backed, 0 generated-only (100 % backed vs generated; was 6/11 = 54.5 % before the S0 `rule_holds` claims backed n.process, n.gap and n.model); **`supergrok.sandbox.oscillator` 3/5 = 60 %** (all simulated).
+
+### 5.5 S0: the generic Mode 2 foundation
+
+There are ten app-agnostic circuits, each parameterized by an app definition (ERD, grammar,
+probes, bans, cutoff):
+`m2.grammar.conform`, `m2.graph.collapse`, `m2.ban.scan`, `m2.cutoff.gate`, `m2.lineup.project`,
+`m2.letter.subset`, `m2.pack.verify`, `m2.numerals.scan`, `m2.quote.in_bytes`, `m2.probe.route`.
+`opgrok-m2 suite` runs all of them.
+
+`opgrok-mode-gate concept new <APP>` scaffolds a new app with the generic starter definition and
+runs the suite against it. Mode 1 certifies rules as claims (`rule_holds`, `grammar_conforms`,
+`pack_verifies`; `feed_record_equals` is a type only until S1). Mode 4 adds Q7 (no defect
+beyond the baseline app's), the layout profile, the sealed-file rule, and an additive-only
+promotion list. The six APPENDIX apps are read-only conformance fixtures, not port targets.
+Details, rule sources and fixture results: [`S0_FOUNDATION.md`](S0_FOUNDATION.md).
 
 ## 6. Lean integration
 

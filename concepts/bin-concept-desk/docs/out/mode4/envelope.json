@@ -69,7 +69,7 @@
     "baseline_app": "desk",
     "baseline_tree_sha256": "sha256:d069bab8c7be4409ddf89794d93a8f17aa6871255ec5edb823fb31317d571d34",
     "concept": "bin-concept-desk",
-    "manifest_sha256": "sha256:2af6dad6f31e3d98e0cd2de407ab1edced64be8cc2487b1bca228f579453aa79"
+    "manifest_sha256": "sha256:c67c593fbc7ef7ff7d418c4a03f318acb9735b939e80508c012025a3c9b84177"
   },
   "output": {
     "checks": [
@@ -130,11 +130,15 @@
         "pass": true
       },
       {
+        "id": "Q7",
+        "pass": true
+      },
+      {
         "id": "M4-RO",
         "pass": true
       }
     ],
-    "docs": 70,
+    "docs": 8,
     "final_step": "READY — every Mode 4 check passed. Ready to ask the user. Nothing was copied to APPENDIX; the user decides.",
     "ready": true
   },
@@ -225,6 +229,12 @@
       "detail": "no scaffold stubs left (the concept's own content, not template text)"
     },
     {
+      "constraint_id": "C-M4-Q7",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "S0 Mode 2 circuits on the concept's own definition + ERD: no defect beyond the baseline app's (D-1..D-12)"
+    },
+    {
       "constraint_id": "C-M4-M4-RO",
       "holds": true,
       "proof_status": "runtime_checked",
@@ -242,12 +252,12 @@
     ]
   },
   "telemetry": {
-    "run_id": "m4-bin-concept-desk-2af6dad6f31e",
+    "run_id": "m4-bin-concept-desk-c67c593fbc7e",
     "latency_class": "local-verify",
     "wall_time_us": 0,
     "transitions": [],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:572fbcb2c259f5e460d7f9d00d0e29ac11254e90aae8c0347e1e2ff335d4632d"
+  "content_hash": "sha256:bb8394c4645a1cf1d2d39cb1f09f13b2680e775293420cfb714388a6b599f983"
 }

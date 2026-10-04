@@ -58,6 +58,43 @@ fn desk_intake_certifies_refutes_and_traces() {
                 CertVerdict::Inconclusive,
                 Provenance::Source
             ),
+            (
+                "desk.c6.cutoff-holds".into(),
+                CertVerdict::Certified,
+                Provenance::Core
+            ),
+            (
+                "desk.c7.lineup-projects".into(),
+                CertVerdict::Certified,
+                Provenance::Core
+            ),
+            (
+                "desk.c8.model-collapses".into(),
+                CertVerdict::Certified,
+                Provenance::Core
+            ),
+            (
+                "desk.c9.numeral-law-refuses".into(),
+                CertVerdict::Certified,
+                Provenance::Core
+            ),
+            (
+                "desk.c10.average-refused".into(),
+                CertVerdict::Certified,
+                Provenance::Core
+            ),
+            (
+                "desk.c11.cutoff-refuses".into(),
+                CertVerdict::Certified,
+                Provenance::Core
+            ),
+            // The desk ERD is the baseline smoke graph (D-1 `k` records, D-5 directions):
+            // the full grammar refutes it, honestly.
+            (
+                "desk.c12.grammar-full".into(),
+                CertVerdict::Refuted,
+                Provenance::Core
+            ),
         ]
     );
     for c in &certs {

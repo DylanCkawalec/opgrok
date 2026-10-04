@@ -1,0 +1,84 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-55f1657f9f5e06bd",
+  "claim": {
+    "claim_id": "desk.c7.lineup-projects",
+    "text": "The desk lineup projects: the gap node is an Absence of a declared gap kind, the spine is edges, omitted ids resolve",
+    "kind": "rule_holds"
+  },
+  "erd": {
+    "graph": "tracn.desk",
+    "graph_source": "concepts/bin-concept-desk/inputs/erd.graph.json",
+    "graph_sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
+    "entity_ids": [
+      "n.gap"
+    ],
+    "relation_ids": [
+      "e.states"
+    ]
+  },
+  "intake": {
+    "intake_id": "desk-intake-001",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:bc75f678864e50f7aefea50d19e6cc4c71bd633c8520e4216fb8562bc6834799"
+  },
+  "source": {
+    "kind": "system",
+    "id": "app-definition:desk",
+    "uri": "../docs",
+    "version": "canonical",
+    "sha256": "sha256:94e5a686ffdbac20afd73bd80fc8bb51f39e27f12fa2363fd8e5528496974f49"
+  },
+  "binary": {
+    "name": "bin-concept-desk",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "cfd14f5b73ebe73f8dd4a6a9d1cd83a97a193653-dirty",
+    "content_hash": "sha256:23497acd07230d9ebfb911b75c09b3f8fe6f80308821d242f02844d040a02ae9"
+  },
+  "method": {
+    "id": "rule_holds.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "2 ERD id(s) resolve in tracn.desk",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "mode2.call",
+        "detail": "m2.lineup.project 0.1.0 -> Pass sha256:59d7438bc1581e9192dd9bf83decdfbda52486f6c25d0f3a5bd5047095f4c7df",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "verdict.compare",
+        "detail": "m2.lineup.project gave PASS, expected PASS",
+        "ok": true
+      }
+    ],
+    "mode2_calls": [
+      {
+        "circuit_id": "m2.lineup.project",
+        "circuit_version": "0.1.0",
+        "envelope_hash": "sha256:59d7438bc1581e9192dd9bf83decdfbda52486f6c25d0f3a5bd5047095f4c7df"
+      }
+    ]
+  },
+  "result": {
+    "circuit": "m2.lineup.project",
+    "expect": "PASS",
+    "failing": [],
+    "findings": 1,
+    "verdict": "PASS"
+  },
+  "verdict": "certified",
+  "provenance": "core",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T20:00:00Z",
+    "source_as_of": ""
+  },
+  "certificate_sha256": "sha256:51c113a526bb4f9add85d8157cd501038f15c59f7c25ef7b0b2955a3c6883164"
+}

@@ -1,0 +1,134 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-7a1cf4a1865edf61",
+  "claim": {
+    "claim_id": "desk.c12.grammar-full",
+    "text": "The desk ERD graph conforms to the full desk grammar (kinds, verbs, endpoints, record shapes, property names, vocabularies)",
+    "kind": "grammar_conforms"
+  },
+  "erd": {
+    "graph": "tracn.desk",
+    "graph_source": "concepts/bin-concept-desk/inputs/erd.graph.json",
+    "graph_sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
+    "entity_ids": [],
+    "relation_ids": [
+      "e.sourced"
+    ]
+  },
+  "intake": {
+    "intake_id": "desk-intake-001",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:bc75f678864e50f7aefea50d19e6cc4c71bd633c8520e4216fb8562bc6834799"
+  },
+  "source": {
+    "kind": "system",
+    "id": "app-definition:desk",
+    "uri": "../docs",
+    "version": "canonical",
+    "sha256": "sha256:94e5a686ffdbac20afd73bd80fc8bb51f39e27f12fa2363fd8e5528496974f49"
+  },
+  "binary": {
+    "name": "bin-concept-desk",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "cfd14f5b73ebe73f8dd4a6a9d1cd83a97a193653-dirty",
+    "content_hash": "sha256:23497acd07230d9ebfb911b75c09b3f8fe6f80308821d242f02844d040a02ae9"
+  },
+  "method": {
+    "id": "grammar_conforms.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "1 ERD id(s) resolve in tracn.desk",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "mode2.call",
+        "detail": "m2.grammar.conform 0.1.0 -> Fail sha256:2b5709e6f04553f7a624dde4952c7950f5a0c85d1a4d4c719539f318bc71c1c3",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "constraint.check",
+        "detail": "C-GR1: holds",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "constraint.check",
+        "detail": "C-GR2: holds",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "constraint.check",
+        "detail": "C-GR3: FAILS",
+        "ok": false
+      },
+      {
+        "seq": 6,
+        "op": "constraint.check",
+        "detail": "C-GR4: FAILS",
+        "ok": false
+      },
+      {
+        "seq": 7,
+        "op": "constraint.check",
+        "detail": "C-GR5: FAILS",
+        "ok": false
+      },
+      {
+        "seq": 8,
+        "op": "constraint.check",
+        "detail": "C-GR6: holds",
+        "ok": true
+      }
+    ],
+    "mode2_calls": [
+      {
+        "circuit_id": "m2.grammar.conform",
+        "circuit_version": "0.1.0",
+        "envelope_hash": "sha256:2b5709e6f04553f7a624dde4952c7950f5a0c85d1a4d4c719539f318bc71c1c3"
+      }
+    ]
+  },
+  "result": {
+    "constraints": [
+      {
+        "constraint": "C-GR1",
+        "holds": true
+      },
+      {
+        "constraint": "C-GR2",
+        "holds": true
+      },
+      {
+        "constraint": "C-GR3",
+        "holds": false
+      },
+      {
+        "constraint": "C-GR4",
+        "holds": false
+      },
+      {
+        "constraint": "C-GR5",
+        "holds": false
+      },
+      {
+        "constraint": "C-GR6",
+        "holds": true
+      }
+    ],
+    "findings": 31
+  },
+  "verdict": "refuted",
+  "provenance": "core",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T20:00:00Z",
+    "source_as_of": ""
+  },
+  "certificate_sha256": "sha256:09fa4b4b311f143bee81f47dd53e17893f6f1881051a139f3f743a2d00c42b0a"
+}

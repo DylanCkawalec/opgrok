@@ -1,6 +1,6 @@
 {
   "spec": "supergrok-tracn.roadmap.v1",
-  "title": "supergrok-tracn — local binary roadmap",
+  "title": "supergrok-tracn \u2014 local binary roadmap",
   "description": "Each row is one binary circuit: a single context tool for agents, held in a measurable view (typed envelope). Facts come only from Mode 1 certificates (system, pinned source, or deterministic simulation). Mode 3 output is labeled `generated` and is never a fact; on Linux Mode 3 is structure only (dry-run bodies and recorded replay fixtures, never a live xAI call). Each app concept lives in `concepts/bin-concept-<app>/`; Mode 4 checks it against the sealed, read-only APPENDIX baseline and ends in a report. Machine-readable source: `ROADMAP.circuits.json`; routing: `modes/ROUTING.json`; constraints: `proofs/CONSTRAINTS.json`.",
   "legend": {
     "implemented": "builds, has tests, ran on this box",
@@ -183,22 +183,374 @@
       "next": "per-room trend over time"
     },
     {
-      "id": "m2.graph.collapse",
+      "id": "m2.grammar.conform",
       "mode": "mode2",
-      "status": "planned",
-      "binary": null,
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
       "inputs": [
-        "graph.json",
-        "graph.schema.json (collapse rules)"
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
       ],
       "outputs": [
-        "envelope: nodes whose key != declared collapse"
+        "envelope: graph vs the app definition (kinds, verbs, ends, record shape, property names, vocabularies)"
       ],
       "provenance": [
         "core"
       ],
-      "proof": [],
-      "next": "SCHEMA-ERD-FRONTIER-PLAN defect 7 as a deterministic check"
+      "proof": [
+        {
+          "constraint": "C-GR1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-GR2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-GR3",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-GR4",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-GR5",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-GR6",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "D-1, D-2, D-5 as rules"
+    },
+    {
+      "id": "m2.graph.collapse",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: nodes missing collapse fields or sharing a collapse key"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-CO1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-CO2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-CO3",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "SCHEMA-ERD-FRONTIER-PLAN defect 7"
+    },
+    {
+      "id": "m2.ban.scan",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: banned verbs/kinds/properties/origins/tokens (catalog + bans.json)"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-BN1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-BN2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-BN3",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-BN4",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-BN5",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-BN6",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "prose-only bans restated in bans.json (A-BANS)"
+    },
+    {
+      "id": "m2.cutoff.gate",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: evidence cutoff present; nothing locked is dated or sourced after it"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-CU1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-CU2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-CU3",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "date-valued properties beyond YYYY-MM-DD strings"
+    },
+    {
+      "id": "m2.lineup.project",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: lineup ids resolve; spine/support/omit/Draft/print rules; printed() projection"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-LP1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-LP2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-LP3",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-LP4",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-LP5",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-LP6",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-LP7",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "D-6 node-vs-edge support"
+    },
+    {
+      "id": "m2.letter.subset",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: pre-render letter lines name only printed nodes/edges"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-LS1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-LS2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-LS3",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "parse letter.pdf text (fixtures ship no line lists)"
+    },
+    {
+      "id": "m2.pack.verify",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: v2 pack: self hash, members, records, tamper fails closed, zip directory, no generated Saved writes; v1 drift as findings"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-PV1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PV2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PV3",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PV4",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PV5",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PV6",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "statementHash normalization once specified"
+    },
+    {
+      "id": "m2.numerals.scan",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: every numeral in node text / letter lines binds to a locked value"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-NU1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-NU2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-NU3",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "A-NUMERAL tokenizer rule"
+    },
+    {
+      "id": "m2.quote.in_bytes",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: quotes occur verbatim in pinned local bytes; quoteHash = sha256(quote)"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-QB1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-QB2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-QB3",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "R1 quote binding for owner files"
+    },
+    {
+      "id": "m2.probe.route",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: \u00a71.8 rung ladder R0-R4 per probe; owner/owner-only probes never reach R2/R4"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-PR1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PR2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PR3",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PR4",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PR5",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "R2 live adapters (S1)"
     },
     {
       "id": "m3.xai.predict",
