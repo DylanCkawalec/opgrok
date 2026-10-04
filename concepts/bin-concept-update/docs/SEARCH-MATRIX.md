@@ -182,6 +182,7 @@ None of these is solved by a fixture or by prose.
 | U10 | frames are rendered from the static preview, not the Vue app | frames from the real app |
 | U11 | USD only | FX lock + multi-currency KPI rows |
 | U12 | PDF fonts are the base-14 set; no embedded fonts | an accessibility pass on the PDF |
+| U13 | Certificate c76 (`m2.quote.in_bytes`) binds the previous build's `out/sources/source.json` (the shared S0 default), so the outputs settle on the second build after a change | a `source_pack` param on Mode 1 `rule_holds` and a pinned pack in the intake |
 
 ## 9. Quick answers
 | If you need… | Go to… |

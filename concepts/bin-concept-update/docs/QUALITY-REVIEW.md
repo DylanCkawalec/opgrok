@@ -188,7 +188,7 @@ Every number in this part comes from a command that was run on the box on 4 Octo
 | Gate | `opgrok-mode-gate check`, plain and with `SUPERGROK_BASELINE_DIR` | PASS both (R14 checked) |
 | Roadmap | `roadmap-md --check` | in sync |
 | Python tests | `tests/test_opgrok.py` | 61 passed |
-| Determinism | three rebuilds (two `--no-frames`, one `--baseline` with frames), hashing 111 files under `out/` (packet, certificates, `CERTIFICATE.json`, graphs, letter, onboarding, sources) | builds 2, 3 and 4 byte-identical. Build 1 → 2 differed in one certificate (c76) and so in `CERTIFICATE.json`; it did not recur, and the cause was not isolated (see gaps). |
+| Determinism | rebuilds hashed over 111 files under `out/` (packet, certificates, `CERTIFICATE.json`, graphs, letter, views, onboarding, sources) | With inputs, docs and HEAD unchanged, consecutive builds are **byte-identical** (builds 2 = 3 = 4, and the final pair; see PASS-LOG). The first build after a change that moves the packet bytes differs from the next build in exactly one certificate (c76) and so in `CERTIFICATE.json`. The cause is a fixed-point dependency, explained under gaps. |
 
 ### (a) Rubric per Update document (after)
 
@@ -218,7 +218,7 @@ Same scale and columns as Part 1. "Before" is the Part 1 row, in P·S·M·F·T·
 | `schemas/PROBES-AND-PCVC.md` (UPD-211) | 3·5·4·5·5·4 | 3 | 5 | 4 | 5 | 5 | 4 | Probe table now generated; front matter added. |
 | `REVIEW.md` (UPD-203) | 3·3·2·3·4·4 | 4 | 4 | 3 | 5 | 4 | 5 | Keep / Drop (old → now) / Still outside, compared against VDR. |
 | Contracts (`schemas/*`) | 3·3·3·4·4·3 | 4 | 5 | 4 | 5 | 5 | 4 | Rich guide cards for all 28 slots; boolean `may_*` role matrix (only `full_owner` may lock); new `visibility.catalog.csv` and `update-view.schema.json`; every instance validated. |
-| `SEARCH-MATRIX.md` (UPD-020) | absent | 4 | 5 | 5 | 5 | 4 | 4 | New. Query → owner, tag, authority, slot, relation and visibility matrices; blocker-prefix table; drift register U01–U12. |
+| `SEARCH-MATRIX.md` (UPD-020) | absent | 4 | 5 | 5 | 5 | 4 | 4 | New. Query → owner, tag, authority, slot, relation and visibility matrices; blocker-prefix table; drift register U01–U13. |
 | `MASTER-APPENDIX.md` (UPD-010) | absent | 3 | 5 | 5 | 5 | 4 | 4 | New. Registry of every UPD id, tie graph, provenance, glossary. |
 | `SYMBOLS.md` (UPD-104) | absent | 4 | 5 | 4 | 5 | 3 | 5 | New. The Update symbol card. |
 | `IMPLEMENTATION.md` (UPD-205) | absent | 4 | 5 | 5 | 5 | 4 | 4 | New. Decisions first, already true (with evidence), operations table generated from openapi, Must land, Deferred. |
@@ -265,7 +265,7 @@ Every dimension now reaches at least the best baseline score.
 | # | Idea | Source (B = baseline) | Landed in |
 |---|---|---|---|
 | 1 | Front matter and doc ids on every doc | `B/vdr/docs/**` (VDR-000…410) | every Update `.md` (UPD-000…410); registry in MASTER-APPENDIX §A |
-| 2 | Search matrix with a drift register | `B/vdr/docs/SEARCH-MATRIX.md` | `SEARCH-MATRIX.md` §8, U01–U12 |
+| 2 | Search matrix with a drift register | `B/vdr/docs/SEARCH-MATRIX.md` | `SEARCH-MATRIX.md` §8, U01–U13 |
 | 3 | Registry, tie graph, glossary | `B/vdr/docs/MASTER-APPENDIX.md` | `MASTER-APPENDIX.md` |
 | 4 | Charter invariants with "Still outside", plus a tests-hold table | `B/vdr/docs/00-charter/MASTER.md` §4 | `MASTER.md` §4–5 |
 | 5 | Action catalog and error copy | `B/vdr/docs/10-vdr-tab/design/BEHAVIOR.md` | `design/BEHAVIOR.md` §D, §H |
@@ -320,7 +320,7 @@ Also adopted:
 | U12 | The PDF uses base-14 fonts, with no accessibility pass (no tagged PDF) | Needs a font-embedding and tagging pass in `pdf.rs`. |
 | — | Live feeds (bank, billing) are not built | Fixtures only, by design of the concept stage. |
 | — | S0 envelopes carry wall-clock timings, so `out/envelopes` and `out/runs` bytes vary between runs | Shared Mode 2 code, outside this concept. The packet, certificates and letter are stable. |
-| — | One cross-build certificate difference (c76) seen once, between build 1 and build 2 | Three later builds were byte-identical, so it could not be reproduced, and the cause was not isolated. Certificates carry the git commit, so a rebuild after a new commit also changes every certificate by design. |
+| — | c76 (`m2.quote.in_bytes`) binds the **previous** build's `out/sources/source.json`, so the outputs reach a fixed point only on the second build after a change | The shared S0 suite defaults the quote circuit's source pack to `docs/out/sources/source.json` (`modes/mode2-runtime/src/s0/suite.rs`), and puts `source_pack_sha256` in the envelope input. Mode 1's `rule_holds` params (`modes/mode1-feeds/src/verify.rs`) have no field to pin a different pack. The fix is a `source_pack` param in shared Mode 1 code plus a pinned pack in the intake; that touches code other apps use, so it was left for a separate change. The uploaded outputs are at the fixed point. Certificates also carry `git_commit`, so a new commit changes every certificate, by design. |
 | — | The pack certificate names no schema hashes | FRONTIER-PLAN §4 asks for them; this needs a field change in the shared certificate format. |
 | — | The owner briefing is not a pack member | It is a doc, not an output of compile; deferred. |
 | — | The ILPA 2026 template is not final | External. |
