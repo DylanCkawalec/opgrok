@@ -5,7 +5,7 @@ status: canonical
 authority: the room's behavior; the binary's blocker strings are the source of the error copy (section H)
 layer: design
 tags: [behavior, goals, room-states, actions, scenarios, pcvc, errors]
-summary: "The owner's five goals, every room state with its enabling fact, the action catalog U1–U22 with what the API writes and what PCVC may do, sample scenarios, what PCVC may not do, and error copy keyed to each blocker prefix."
+summary: "The owner's five goals, every room state with its enabling fact, the action catalog U1–U22 with what the API writes and what PCVC may do, sample scenarios, what PCVC may not do, and error copy keyed to each blocker prefix, each with the next step that clears it."
 references: [UPD-100, UPD-103, UPD-404, UPD-402, UPD-020]
 ---
 
@@ -84,25 +84,25 @@ Any write in a non-sealed room returns it to Filling and invalidates the last co
 Outputs are what the compile writes: the packet, its CSV and PDF, the views, the LP roll-up, the STOP record. The **governed output** is only the sealed packet and the pack; views and the PDF are projections of it and carry its `contentHash`. Proposed junk rule (not enforced by a check today): a file in `out/` that no check reads should be deleted or listed in `INDEX.json`.
 
 ## H. Error copy
-Each line is keyed to the binary's blocker prefix (SEARCH-MATRIX §7), so the screen and the STOP record say the same thing.
+Each line is keyed to the binary's blocker prefix (SEARCH-MATRIX §7), so the screen and the STOP record say the same thing. Every message says what happened and the next step that clears it, so a blocker reads as the last thing between the founder and a defensible packet.
 
 | Condition (blocker prefix) | Screen |
 |---|---|
-| `slot.NN…: … is Needs evidence` | "{Slot} needs evidence: attach {export} or mark it absent." |
-| `slot.19_conflicts.acknowledged: … is not acknowledged` | "{Edge}: {reported} vs {ledger} ({delta}). Acknowledge to keep both figures." |
-| `slot.19_conflicts.acknowledged: … has no CONTRADICTS edge` | "A mismatch has no conflict record. Rebuild the graph; nothing is averaged." |
-| `slot.17_prior.reconcile: restatement of … is not acknowledged` | "{KPI} changed from {was} to {now} since version {n}. Acknowledge the restatement." |
-| `slot.21_asks:` | "Ask {id}: {lifecycle rule}." (e.g. "carried asks name the period they came from") |
-| `slot.26_questions.questions: … uncited figure` | "Your answer to {question} has a figure that cites nothing. Cite the KPI or remove the figure." |
-| `crosscheck:` | "{Node} shows {value} but its certificate says {certified}. The canvas is wrong; it will not print." |
-| `permissions:` | "{Note} was written by {role}. Only the full owner can acknowledge, restate, supersede or lock." |
-| `history: … hash` | "The pinned hash does not match version {n}'s bytes." |
-| `history: … same period` | "A version supersedes only the same period ({old} vs {current})." |
-| `history: only a sealed packet` | "Only a sealed packet can be superseded." |
-| `chart:` | "The {KPI} chart does not end at the certified figure. Regenerate from the locked ledger." |
-| `graph:` | "The graph is not sound (dangling edge or duplicate id). Nothing seals." |
-| derive drift (`VERIFY FAIL: derived table drift`) | "The KPI table changed since it was pinned. Re-derive; nothing is patched." |
-| late export (cut-off) | "This file is dated after the cut-off {date}. It is refused." |
+| `slot.NN…: … is Needs evidence` | "{Slot} needs evidence. Attach {export} and it will certify, or, if the slot allows it, mark it absent with a code." |
+| `slot.19_conflicts.acknowledged: … is not acknowledged` | "{Edge}: {reported} vs {ledger} ({delta}). Acknowledge it and both figures print side by side, so your investors see the difference with your word on it." |
+| `slot.19_conflicts.acknowledged: … has no CONTRADICTS edge` | "A mismatch has no conflict record yet. Rebuild the graph and it will appear here for you to acknowledge; nothing is averaged in the meantime." |
+| `slot.17_prior.reconcile: restatement of … is not acknowledged` | "{KPI} changed from {was} to {now} since version {n}. Acknowledge the restatement and both versions stay on the record with the reason." |
+| `slot.21_asks:` | "Ask {id}: {lifecycle rule}. Fix the status, carriedFrom or closedIn and build again." (e.g. "carried asks name the period they came from") |
+| `slot.26_questions.questions: … uncited figure` | "Your answer to {question} has a figure that cites nothing. Cite the KPI it comes from, or remove the figure, and the answer will be kept." |
+| `crosscheck:` | "{Node} shows {value} but its certificate says {certified}. The certificate is the figure of record: correct the canvas value and build again." |
+| `permissions:` | "{Note} was written by {role}. Only the full owner can acknowledge, restate, supersede or lock; ask the full owner to write it, and the room will accept it." |
+| `history: … hash` | "The pinned hash does not match version {n}'s bytes. Pin the sealed bytes of version {n} and try again; version {n} is untouched." |
+| `history: … same period` | "A version supersedes only the same period ({old} vs {current}). For a new period, open the next room instead." |
+| `history: only a sealed packet` | "Only a sealed packet can be superseded. Seal this version first, or keep editing it while it is still open." |
+| `chart:` | "The {KPI} chart does not end at the certified figure. Regenerate it from the locked ledger and it will match." |
+| `graph:` | "The graph is not sound (dangling edge or duplicate id). Fix the named edge or id and build again; nothing seals until then." |
+| derive drift (`VERIFY FAIL: derived table drift`) | "The KPI table changed since it was pinned. Re-derive from the locked exports to refresh it; nothing is patched by hand." |
+| late export (cut-off) | "This file is dated after the cut-off {date}, so it belongs to the next period. Attach it in the next period's room; this period stays as of its cut-off." |
 
 ## Lineup
 `out/graph.json` carries `lineup`; every entry is an id: spine 23 (the FACTS and CONTRADICTS lines of the letter), support 39, gaps 1, omit 27, bans 0. Draft stays out of the spine. Mode 4 notes that `lineup.support` holds edge ids as well as node ids (D-6, informational only), as desk does.
