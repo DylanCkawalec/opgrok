@@ -94,7 +94,7 @@ macOS). It is never built or run on this Linux box.
 | `cargo test --workspace` | pass: 72 tests (artifact 15, concept-desk 1, gate 10 + 1 workspace integration, mode1 5 + 3 e2e, mode2 11, mode3 18, mode4 8); legacy crates have 0 tests |
 | `opgrok-mode-gate check` | PASS (R1-R15); with `SUPERGROK_BASELINE_DIR` R14 drift also checked, PASS |
 | `opgrok-mode-gate roadmap-md --check` | in sync |
-| `opgrok-mode-gate xai-audit` | 0 shipped violations; 65 gitignored box-local files listed, not modified |
+| `opgrok-mode-gate xai-audit` | 0 shipped violations; 63 gitignored box-local files listed (65 before `tests/test_opgrok.py` re-crafted box-local `core/binaries/test-api-craft` from the new mac-only template) |
 | `cargo build -p opgrok-mode3-xai --features http` on Linux | fails by design (`compile_error!`: live xAI is macOS-only) |
 | `bin-concept-desk verify-pack` | pack verifies (4 members, 5 claim certificates), tamper fails closed |
 | `opgrok-m4 verify concepts/bin-concept-desk` | READY: 15 of 15 checks pass; 70 docs listed; nothing copied |

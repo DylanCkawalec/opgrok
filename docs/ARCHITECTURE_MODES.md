@@ -116,7 +116,7 @@ labelled as fixtures. The endpoint and the key exist only in macOS-only modules:
 - `modes/mode3-xai/src/mac_live.rs` (`#![cfg(target_os = "macos")]`). `ureq` is a macOS-only target dependency, and `--features http` on Linux is a `compile_error!`. `Config::from_env` reads no key off macOS.
 - The v1 harness template: `core/rust/sg-harness/templates/harness_mac_live.rs.txt` becomes the generated `src/mac_live.rs`.
 - Python: `core/toolkit/xai_mac_only.py`. `read_key()` returns `""` off darwin and `chat_url()` raises. `core/toolkit/templates/rust_opt_mac_live.rs.txt` is likewise macOS-only.
-- Gate **R15** scans every shipped file (`git ls-files --cached --others --exclude-standard`) for the endpoint host or a key read outside a module marked `xai-mac-only` with the platform guard. It also requires Mode 3 HTTP deps to be macOS-only target deps. `opgrok-mode-gate xai-audit` also lists gitignored box-local files (65 today: `apps/`, `tests/`, `ops/scripts/run*.sh`, old `core/binaries/*`, `_analysis/`). They are not shipped and were left untouched.
+- Gate **R15** scans every shipped file (`git ls-files --cached --others --exclude-standard`) for the endpoint host or a key read outside a module marked `xai-mac-only` with the platform guard. It also requires Mode 3 HTTP deps to be macOS-only target deps. `opgrok-mode-gate xai-audit` also lists gitignored box-local files (63 today: `apps/`, `tests/`, `ops/scripts/run*.sh`, old `core/binaries/*`, `_analysis/`). They are not shipped and were left untouched.
 
 ## 4. Separation rules (enforced)
 
