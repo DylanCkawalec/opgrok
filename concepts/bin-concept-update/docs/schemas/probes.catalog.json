@@ -1,6 +1,6 @@
 {
   "kind": "tracn.update.probes",
-  "probeCount": 40,
+  "probeCount": 41,
   "rule": "A helper may return coverage for a public probe or Draft prose. It may not mark a probe Saved or write a number. Owner probes are never searched or generated.",
   "probes": [
     {
@@ -461,7 +461,19 @@
     },
     {
       "absenceCode": "waits",
-      "id": "p.39.source_register",
+      "id": "p.39.ask_lifecycle",
+      "memoryClass": "classification",
+      "memoryShare": "workspace",
+      "origin": "owner",
+      "property": "status",
+      "savedNeeds": "A certificate over the owner's pinned export or note, or an explicit Absence. A helper return is not enough.",
+      "slot_id": "slot.21_asks.intro",
+      "text": "ask lifecycle state (open | in_progress | fulfilled | withdrawn | carried)",
+      "valueType": "enum"
+    },
+    {
+      "absenceCode": "waits",
+      "id": "p.40.source_register",
       "memoryClass": "evidence",
       "memoryShare": "pointer",
       "origin": "owner",
@@ -473,7 +485,7 @@
     },
     {
       "absenceCode": "waits",
-      "id": "p.40.ledger_lock",
+      "id": "p.41.ledger_lock",
       "memoryClass": "evidence",
       "memoryShare": "workspace",
       "origin": "owner",

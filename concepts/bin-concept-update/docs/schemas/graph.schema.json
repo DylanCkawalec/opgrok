@@ -58,7 +58,7 @@
     "kpi": {
       "collapse": "kpiRole + period + source",
       "fam": "measurement",
-      "note": "kpiRole is mrr, arr, revenue, growth, cash, burn, runway, headcount, customers, or nrr. source is ledger, sealed_q2 or sealed_vdr. lockId names the claim that must certify value. No kpi has an average origin. Class measurement.",
+      "note": "kpiRole is mrr, arr, revenue, growth, cash, burn, runway, headcount, customers, or nrr. source is ledger, sealed_<prior period token> (sealed_q2, sealed_m08) or sealed_vdr. lockId names the claim that must certify value. No kpi has an average origin. Class measurement.",
       "properties": [
         "kpiRole",
         "period",
@@ -102,12 +102,13 @@
     "packet": {
       "collapse": "contentHash",
       "fam": "pointer",
-      "note": "A prior sealed packet (VDR deal artifact or update packet). Read-only memory. Class pointer.",
+      "note": "A prior sealed packet (VDR deal artifact, last period's update, or a superseded version of this period). Read-only memory. Class pointer.",
       "properties": [
         "packetKind",
         "roomId",
         "asOf",
-        "contentHash"
+        "contentHash",
+        "version"
       ],
       "share": "pointer"
     },
@@ -130,12 +131,16 @@
     "ask": {
       "collapse": "askType + target",
       "fam": "classification",
-      "note": "askType is intro, hire, or help. Class classification.",
+      "note": "askType is intro, hire, or help. status is open, in_progress, fulfilled, withdrawn or carried (carried = still open from the last sealed update; carriedFrom names that period). fulfilled and withdrawn need closedIn. Class classification.",
       "properties": [
         "askType",
         "text",
         "status",
-        "target"
+        "target",
+        "openedIn",
+        "carriedFrom",
+        "closedIn",
+        "outcome"
       ],
       "share": "workspace"
     },
@@ -187,7 +192,8 @@
         "fundName",
         "investedCapital",
         "ownershipFd",
-        "instrument"
+        "instrument",
+        "holderKind"
       ],
       "share": "pointer"
     },
@@ -224,7 +230,8 @@
     "CITES",
     "ROLLS_UP",
     "REPORTS_TO",
-    "BLOCKED_BY"
+    "BLOCKED_BY",
+    "SUPERSEDES"
   ],
   "edgeProperties": {
     "ANSWERS": {
@@ -318,6 +325,10 @@
     "STATES": {
       "ends": "statement to kpi",
       "properties": "statedValue"
+    },
+    "SUPERSEDES": {
+      "ends": "process to packet",
+      "properties": "contentHash, reason, version"
     },
     "WRITE_PUBLIC": {
       "ends": "forbidden",

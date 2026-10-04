@@ -1084,7 +1084,9 @@
         "owner-note"
       ],
       "claims": [
-        "update.c44.vdr-holding"
+        "update.c44.holding-larkspur-seed-fund-i",
+        "update.c44b.holding-cobalt-ridge-ventures-ii",
+        "update.c44c.holding-harbor-angels-2026"
       ],
       "m2_rule": null,
       "generated_may_save": false,
@@ -1112,7 +1114,9 @@
         "owner-note"
       ],
       "claims": [
-        "update.c65.vdr-ownership"
+        "update.c65.ownership-larkspur-seed-fund-i",
+        "update.c65b.ownership-cobalt-ridge-ventures-ii",
+        "update.c65c.ownership-harbor-angels-2026"
       ],
       "m2_rule": null,
       "generated_may_save": false,
@@ -1202,7 +1206,38 @@
       }
     },
     {
-      "probe_id": "p.39.source_register",
+      "probe_id": "p.39.ask_lifecycle",
+      "slot_id": "slot.21_asks.intro",
+      "origin": "owner",
+      "order": [
+        "owner-note"
+      ],
+      "claims": [
+        "update.c57.ask-intro-status",
+        "update.c57.ask-hire-status",
+        "update.c57.ask-help-status"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.ask.intro",
+          "n.ask.hire",
+          "n.ask.help"
+        ],
+        "property": "status",
+        "valueType": "enum",
+        "relations": [
+          "ASKS"
+        ],
+        "memoryClass": "classification",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.40.source_register",
       "slot_id": "slot.28_sources.register",
       "origin": "owner",
       "order": [
@@ -1230,7 +1265,7 @@
       }
     },
     {
-      "probe_id": "p.40.ledger_lock",
+      "probe_id": "p.41.ledger_lock",
       "slot_id": "slot.28_sources.register",
       "origin": "owner",
       "order": [

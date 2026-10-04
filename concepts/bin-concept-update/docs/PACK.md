@@ -1,12 +1,46 @@
+---
+doc_id: UPD-202
+title: "PACK — what Update seals and how a stranger verifies it"
+status: canonical
+authority: certificate.schema.json is the shape; verify-pack is the check
+layer: evidence
+tags: [pack, certificate, verify, tamper, history, import]
+summary: "The member tree, every check verify-pack runs, how a superseding version chains to the old one, and what import does."
+references: [UPD-100, UPD-201, UPD-001]
+---
+
 # PACK — bin-concept-update
 
-`out/CERTIFICATE.json` seals four members: `graph.json`, `graph-rag.json`, `letter.pdf`, `sources/source.json`. It hashes canonical `nodes`, `edges` and `lineup`, lists the claim certificates the pack relies on (id, sha256, verdict; 76 on the fixture), and carries a self hash. Schema: [schemas/certificate.schema.json](schemas/certificate.schema.json).
+## Member tree
+```
+out/CERTIFICATE.json                 the pack certificate (schemas/certificate.schema.json), self-hashed
+├── graph.json                       compiled graph: 55 nodes, 82 edges, trust recomputed from certificates
+├── graph-rag.json                   sentences tied to node + origin
+├── letter.pdf                       = packet/update-packet.pdf, byte for byte
+└── sources/source.json              every pinned feed and every packet file with its sha256
+      ├── packet/update-packet.json  (contentHash over the canonical packet)
+      ├── packet/update-packet.csv
+      ├── packet/update-packet.pdf
+      ├── packet/lp-rollup.json
+      └── packet/lp-rollup.csv
+claim certificates                   83 listed in the pack record (id, sha256, verdict)
+```
+The reader views (`packet/views/*.json`) are not pack members: each is derived from the sealed packet and carries the packet's `contentHash` and the visibility catalog's sha256, so a view proves which packet and which rules made it.
 
-The packet files are bound to the pack through `sources/source.json`: each of `packet/update-packet.json`, `.csv`, `.pdf`, `lp-rollup.json`, `.csv` is listed there with its sha256, and `letter.pdf` is the packet PDF byte for byte. A packet that moves after sealing no longer matches the pack.
+## What `verify-pack` checks
+1. **Structure:** the certificate parses and has the pack kind; it names exactly four members (its JSON Schema, `certificate.schema.json`, is checked by `validate_schemas.py`).
+2. **Member hashes:** each member's sha256 equals the recorded one; canonical `nodes`, `edges` and `lineup` hash to the recorded values.
+3. **Self digest:** the certificate's own hash, computed with that field blank, matches.
+4. **Claim certificates:** every listed certificate exists, verifies, and has the recorded verdict.
+5. **Packet binding:** every packet file matches its sha256 in `sources/source.json`; `letter.pdf` = the packet PDF.
+6. **No generated fact:** `generatedSavedWrites` = 0 (and the packet's `pcvcSavedWrites` = 0).
+7. **Root copies:** `docs/graph.json`, `docs/letter.pdf`, `docs/CERTIFICATE.json` equal `out/`.
+8. **Tamper:** `out/tamper/graph.json` (one generated element flipped to fact) fails closed with 2 reasons.
 
-Like the desk worked example, the concept pack names `generatedSavedWrites`, which must be 0, and adds the claim certificates; the room certificate shape names `pcvcSavedWrites`. The update packet itself also carries `pcvcSavedWrites: 0`.
+The S0 circuit `m2.pack.verify` checks the root pack independently; Mode 4 I4 checks it again.
 
-Import fails when a hash moves, when a member is swapped (see `out/tamper/graph.json`: one generated element flipped to fact), or when `generatedSavedWrites` is not 0. `bin-concept-update verify-pack` checks all three, that every claim certificate verifies and matches the pack record, that the packet files match `sources/source.json`, and that the root copies (`graph.json`, `letter.pdf`, `CERTIFICATE.json`) equal `out/`. The S0 circuit `m2.pack.verify` checks the root pack independently.
+## History: how a version chains
+A superseding packet (`version` n+1) carries `supersedes = {period, version, contentHash, reason, verified}` where `contentHash` is the sha256 of the old packet's bytes, and `history[]` lists `previous_period` and `superseded_by_this` entries. The compile verifies the hash against the pinned bytes before anything else. Nothing in the old pack changes; the old packet stays readable and verifiable.
 
-## Lineup
-Spine: Saved SOURCED_FROM, DERIVED_FROM, ROLLS_FORWARD, RECONCILES, CONTRADICTS edges; support: Saved reporting, containment, answer, ask, milestone and roll-up edges; gaps `n.gap.customers`; omit every Draft id.
+## Import
+Importing a pack onto the shelf (`memory.write`) verifies it first and refuses it on any failure above. Importing never edits a room: the next period's room recalls the packet by content hash as its "last sealed update"; a room seeded from a VDR artifact gets fresh ids and Draft prefill only. Integrity is not signer authentication: a valid pack proves its bytes, not who sealed it.

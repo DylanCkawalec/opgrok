@@ -5,9 +5,13 @@
   "questionCount": 28,
   "requiredQuestionCount": 17,
   "room": "Update",
+  "elementTemplateNote": "elementTemplate binds a slot to any room: {cur} and {prior} are period tokens (q3 / m09, q2 / m08). elements is the canonical 2026-Q3 instance.",
   "slots": [
     {
       "completeWhen": "issuerId on company via REPORTS",
+      "elementTemplate": [
+        "n.company"
+      ],
       "elements": [
         "n.company"
       ],
@@ -22,6 +26,9 @@
     },
     {
       "completeWhen": "periodId on period via REPORTS",
+      "elementTemplate": [
+        "n.period.{cur}"
+      ],
       "elements": [
         "n.period.q3"
       ],
@@ -36,6 +43,9 @@
     },
     {
       "completeWhen": "cadence on process via GATES (monthly | quarterly)",
+      "elementTemplate": [
+        "n.process"
+      ],
       "elements": [
         "n.process"
       ],
@@ -50,6 +60,9 @@
     },
     {
       "completeWhen": "cutoff on process via GATES",
+      "elementTemplate": [
+        "n.process"
+      ],
       "elements": [
         "n.process"
       ],
@@ -64,6 +77,9 @@
     },
     {
       "completeWhen": "audience on process (investors_of_record | lp_rollup)",
+      "elementTemplate": [
+        "n.process"
+      ],
       "elements": [
         "n.process"
       ],
@@ -78,6 +94,9 @@
     },
     {
       "completeWhen": "kpi mrr Saved via SOURCED_FROM billing export",
+      "elementTemplate": [
+        "n.kpi.{cur}.mrr"
+      ],
       "elements": [
         "n.kpi.q3.mrr"
       ],
@@ -92,6 +111,9 @@
     },
     {
       "completeWhen": "kpi arr Saved via DERIVED_FROM mrr",
+      "elementTemplate": [
+        "n.kpi.{cur}.arr"
+      ],
       "elements": [
         "n.kpi.q3.arr"
       ],
@@ -106,6 +128,9 @@
     },
     {
       "completeWhen": "kpi revenue Saved via SOURCED_FROM GL close",
+      "elementTemplate": [
+        "n.kpi.{cur}.revenue"
+      ],
       "elements": [
         "n.kpi.q3.revenue"
       ],
@@ -120,6 +145,9 @@
     },
     {
       "completeWhen": "kpi growth Saved via DERIVED_FROM mrr (two periods) or absenceCode no_prior_period",
+      "elementTemplate": [
+        "n.kpi.{cur}.growth"
+      ],
       "elements": [
         "n.kpi.q3.growth"
       ],
@@ -127,13 +155,16 @@
       "id": "slot.09_growth.growth",
       "module": "06_kpi_core",
       "n": 9,
-      "name": "MRR growth QoQ",
+      "name": "MRR growth (QoQ, or MoM in a monthly room)",
       "property": "kpi growth Saved via DERIVED_FROM mrr (two periods) or absenceCode no_prior_period",
       "relation": "DERIVED_FROM",
       "required": false
     },
     {
       "completeWhen": "kpi cash Saved via SOURCED_FROM bank statement",
+      "elementTemplate": [
+        "n.kpi.{cur}.cash"
+      ],
       "elements": [
         "n.kpi.q3.cash"
       ],
@@ -148,6 +179,9 @@
     },
     {
       "completeWhen": "kpi burn Saved via SOURCED_FROM bank flows; definition printed",
+      "elementTemplate": [
+        "n.kpi.{cur}.burn"
+      ],
       "elements": [
         "n.kpi.q3.burn"
       ],
@@ -162,6 +196,9 @@
     },
     {
       "completeWhen": "kpi runway Saved via DERIVED_FROM cash and burn, or absenceCode default_alive",
+      "elementTemplate": [
+        "n.kpi.{cur}.runway"
+      ],
       "elements": [
         "n.kpi.q3.runway"
       ],
@@ -175,7 +212,10 @@
       "required": true
     },
     {
-      "completeWhen": "ROLLS_FORWARD q3 cash -> q2 cash with zero residual",
+      "completeWhen": "ROLLS_FORWARD current cash -> prior cash with zero residual",
+      "elementTemplate": [
+        "e.rf.{cur}"
+      ],
       "elements": [
         "e.rf.q3"
       ],
@@ -184,12 +224,15 @@
       "module": "07_cash",
       "n": 13,
       "name": "Cash roll-forward ties",
-      "property": "ROLLS_FORWARD q3 cash -> q2 cash with zero residual",
+      "property": "ROLLS_FORWARD current cash -> prior cash with zero residual",
       "relation": "ROLLS_FORWARD",
       "required": true
     },
     {
       "completeWhen": "kpi headcount Saved via SOURCED_FROM HRIS export",
+      "elementTemplate": [
+        "n.kpi.{cur}.headcount"
+      ],
       "elements": [
         "n.kpi.q3.headcount"
       ],
@@ -204,6 +247,9 @@
     },
     {
       "completeWhen": "kpi customers Saved via SOURCED_FROM CRM export, or Needs evidence on the gap shelf",
+      "elementTemplate": [
+        "n.kpi.{cur}.customers"
+      ],
       "elements": [
         "n.kpi.q3.customers"
       ],
@@ -218,6 +264,9 @@
     },
     {
       "completeWhen": "kpi nrr Saved or absenceCode not_tracked",
+      "elementTemplate": [
+        "n.kpi.{cur}.nrr"
+      ],
       "elements": [
         "n.kpi.q3.nrr"
       ],
@@ -232,6 +281,12 @@
     },
     {
       "completeWhen": "every sealed prior KPI RECONCILES or CONTRADICTS its restated ledger figure",
+      "elementTemplate": [
+        "n.pk.{prior}",
+        "n.pv.{prior}.mrr",
+        "n.pv.{prior}.cash",
+        "n.pv.{prior}.runway"
+      ],
       "elements": [
         "n.pk.q2",
         "n.pv.q2.mrr",
@@ -249,6 +304,12 @@
     },
     {
       "completeWhen": "every VDR KPI RECONCILES or CONTRADICTS the ledger at the VDR as-of",
+      "elementTemplate": [
+        "n.pk.vdr",
+        "n.pv.vdr.arr",
+        "n.pv.vdr.cash",
+        "n.pv.vdr.headcount"
+      ],
       "elements": [
         "n.pk.vdr",
         "n.pv.vdr.arr",
@@ -266,6 +327,7 @@
     },
     {
       "completeWhen": "every CONTRADICTS edge carries an owner acknowledgement; both figures print",
+      "elementTemplate": [],
       "elements": [],
       "entities": "kpi",
       "id": "slot.19_conflicts.acknowledged",
@@ -278,6 +340,10 @@
     },
     {
       "completeWhen": "milestone date on milestone via OCCURRED_IN",
+      "elementTemplate": [
+        "n.ms.soc2",
+        "n.ms.pilot"
+      ],
       "elements": [
         "n.ms.soc2",
         "n.ms.pilot"
@@ -293,6 +359,9 @@
     },
     {
       "completeWhen": "ask type intro via ASKS",
+      "elementTemplate": [
+        "n.ask.intro"
+      ],
       "elements": [
         "n.ask.intro"
       ],
@@ -307,6 +376,9 @@
     },
     {
       "completeWhen": "ask type hire via ASKS",
+      "elementTemplate": [
+        "n.ask.hire"
+      ],
       "elements": [
         "n.ask.hire"
       ],
@@ -321,6 +393,9 @@
     },
     {
       "completeWhen": "ask type help via ASKS",
+      "elementTemplate": [
+        "n.ask.help"
+      ],
       "elements": [
         "n.ask.help"
       ],
@@ -335,6 +410,9 @@
     },
     {
       "completeWhen": "sentences pass numerals.scan: every figure quotes a cited Saved node",
+      "elementTemplate": [
+        "n.narrative"
+      ],
       "elements": [
         "n.narrative"
       ],
@@ -349,6 +427,9 @@
     },
     {
       "completeWhen": "sentences pass numerals.scan: every figure quotes a cited Saved node",
+      "elementTemplate": [
+        "n.narrative"
+      ],
       "elements": [
         "n.narrative"
       ],
@@ -363,6 +444,10 @@
     },
     {
       "completeWhen": "each question answered once via ANSWERS, or open",
+      "elementTemplate": [
+        "n.q.burn",
+        "n.q.restate"
+      ],
       "elements": [
         "n.q.burn",
         "n.q.restate"
@@ -378,6 +463,9 @@
     },
     {
       "completeWhen": "certified KPIs ROLLS_UP into the LP row; fund marks stay Absence until the GP locks them",
+      "elementTemplate": [
+        "n.lp.rollup"
+      ],
       "elements": [
         "n.lp.rollup"
       ],
@@ -392,6 +480,9 @@
     },
     {
       "completeWhen": "every source pinned by sha256; ledger locked by the owner",
+      "elementTemplate": [
+        "n.ev.ledger"
+      ],
       "elements": [
         "n.ev.ledger"
       ],

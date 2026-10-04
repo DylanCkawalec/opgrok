@@ -1,3 +1,14 @@
+---
+doc_id: UPD-204
+title: "PASS-LOG — Update"
+status: log
+authority: dated record of passes; the evidence in out/ wins
+layer: evidence
+tags: [log, passes]
+summary: "Each pass, when (PT), and its result."
+references: [UPD-201, UPD-030]
+---
+
 # Pass log — bin-concept-update
 
 | Date (PT) | Pass | Result |
@@ -7,3 +18,5 @@
 | 2026-10-04 | Rebased onto the S0 foundation. Update's definition rewritten so all ten S0 circuits pass on its own files (collapse fields in `p`, plain-kind `ends`, `bans.json`, `graph.schema.json`, letter lines, pinned note bytes); 12 `rule_holds` + 1 `grammar_conforms` claims, 6 of them refusal fixtures. | 10 of 10 PASS; Mode 4 Q7 PASS |
 | 2026-10-04 | Product schemas (intake, packet, stop, question, ask, narrative, LP roll-up, KPI catalog) + validator; docs written; frames captured; Mode 4. | see `out/mode4/READINESS.md` |
 | 2026-10-04 | Policy: no xAI call on Linux; Mode 3 replay fixture only, labelled GENERATED. pcvc points tagged in `schemas/probe-routing.json`. | applied |
+| 2026-10-04 08:11–08:24 | Quality review, Part 1 (before): scored rubric vs VDR and the five rooms, 20 ideas to steal, app-quality gaps (`QUALITY-REVIEW.md`). | committed `398ff5e` |
+| 2026-10-04 08:24–10:xx | Quality pass, Phase 2: monthly cadence (circuits + scenario), vector charts in the PDF, compile cross-check, reader views (founder, 3 investors, 2 LPs, observer) + visibility catalog, supersession + restatements (scenario `restated`), asks lifecycle, onboarding from the VDR artifact, permissions rule + role-force smoke (`forged`), drift smoke, crate split into a library (9 modules) + `tests/library.rs`, ERD generated with `--check`, openapi with schemas/headers/statuses + check, front matter and ids on every doc, new SEARCH-MATRIX, MASTER-APPENDIX, SYMBOLS, MODULES, IMPLEMENTATION, DRIVE-INDEX, DRIVE-MASTER. | 8 of 8 smoke PASS; Mode 4 READY 16/16 (see QUALITY-REVIEW Part 2) |

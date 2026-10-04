@@ -40,14 +40,313 @@
         "end": {
           "type": "string",
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "token": {
+          "type": "string",
+          "pattern": "^(q[1-4]|m(0[1-9]|1[0-2]))$"
+        },
+        "prior": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
         }
       },
       "required": [
         "end",
         "id",
-        "start"
+        "prior",
+        "start",
+        "token"
       ],
       "additionalProperties": false
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contentHash": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "period": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "verified": {
+              "const": true
+            }
+          },
+          "required": [
+            "contentHash",
+            "period",
+            "reason",
+            "verified",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "restatements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kpiRole": {
+            "type": "string"
+          },
+          "unit": {
+            "enum": [
+              "USD",
+              "count",
+              "pct",
+              "months",
+              "text",
+              "date",
+              "status",
+              "sha256"
+            ]
+          },
+          "was": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+            "description": "exact decimal as a string (integer cents or tenths upstream; never a float)"
+          },
+          "now": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+            "description": "exact decimal as a string (integer cents or tenths upstream; never a float)"
+          },
+          "delta": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+            "description": "exact decimal as a string (integer cents or tenths upstream; never a float)"
+          },
+          "wasDisplay": {
+            "type": "string"
+          },
+          "nowDisplay": {
+            "type": "string"
+          },
+          "deltaDisplay": {
+            "type": "string"
+          },
+          "acknowledged": {
+            "const": true
+          },
+          "averaged": {
+            "const": false
+          }
+        },
+        "required": [
+          "acknowledged",
+          "averaged",
+          "delta",
+          "deltaDisplay",
+          "kpiRole",
+          "now",
+          "nowDisplay",
+          "unit",
+          "was",
+          "wasDisplay"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "relation": {
+            "enum": [
+              "previous_period",
+              "superseded_by_this"
+            ]
+          },
+          "period": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "contentHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "contentHash",
+          "period",
+          "relation",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "series": {
+      "type": "object",
+      "properties": {
+        "months": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}$"
+          }
+        },
+        "cash": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "month": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+                "description": "exact decimal as a string (integer cents or tenths upstream; never a float)"
+              },
+              "display": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "display",
+              "month",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "mrr": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "month": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+                "description": "exact decimal as a string (integer cents or tenths upstream; never a float)"
+              },
+              "display": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "display",
+              "month",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "endMatchesCertified": {
+          "type": "object",
+          "properties": {
+            "cash": {
+              "const": true
+            },
+            "mrr": {
+              "const": true
+            }
+          },
+          "required": [
+            "cash",
+            "mrr"
+          ],
+          "additionalProperties": false
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "feed": {
+              "const": "ferrow-ledger"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "feed",
+            "sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cash",
+        "endMatchesCertified",
+        "months",
+        "mrr",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "holders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "holderId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "fund",
+              "angel"
+            ]
+          },
+          "node": {
+            "type": "string",
+            "pattern": "^n\\.[a-z0-9_.]+$"
+          },
+          "trustState": {
+            "enum": [
+              "Saved",
+              "Draft",
+              "Needs evidence",
+              "Absence"
+            ]
+          },
+          "fields": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "fields",
+          "holderId",
+          "kind",
+          "name",
+          "node",
+          "trustState"
+        ],
+        "additionalProperties": false
+      }
     },
     "cadence": {
       "enum": [
@@ -766,8 +1065,53 @@
           "status": {
             "enum": [
               "open",
+              "in_progress",
               "fulfilled",
-              "withdrawn"
+              "withdrawn",
+              "carried"
+            ]
+          },
+          "openedIn": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "carriedFrom": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "closedIn": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
             ]
           },
           "trustState": {
@@ -791,8 +1135,73 @@
           "type"
         ],
         "additionalProperties": true,
-        "title": "Ask (typed node)",
-        "description": "What the founder asks of investors. Typed (intro, hire, help) so a fund can route it; never a figure."
+        "title": "Ask (typed node with a lifecycle)",
+        "description": "What the founder asks of investors. Typed (intro, hire, help) so a fund can route it; never a figure. Lifecycle: open -> in_progress -> fulfilled | withdrawn; an ask still open at the next period is carried (carriedFrom = the last sealed period).",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "carried"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "carriedFrom"
+              ],
+              "properties": {
+                "carriedFrom": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "fulfilled",
+                    "withdrawn"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "closedIn"
+              ],
+              "properties": {
+                "closedIn": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "open",
+                    "in_progress",
+                    "carried"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "closedIn": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
       }
     },
     "questions": {
@@ -1177,6 +1586,8 @@
     "cutoff",
     "definitions",
     "gaps",
+    "history",
+    "holders",
     "kind",
     "kpis",
     "narrative",
@@ -1184,11 +1595,15 @@
     "period",
     "questions",
     "readiness",
+    "restatements",
     "roomId",
+    "series",
     "slots",
     "sourceRegister",
     "specVersion",
-    "status"
+    "status",
+    "supersedes",
+    "version"
   ],
   "additionalProperties": true,
   "allOf": [
@@ -1201,7 +1616,38 @@
             },
             "blockers": {
               "maxItems": 0
+            },
+            "crossCheck": {
+              "required": [
+                "checked",
+                "matched",
+                "mismatches"
+              ],
+              "properties": {
+                "mismatches": {
+                  "maxItems": 0
+                }
+              }
             }
+          },
+          "required": [
+            "crossCheck"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "minimum": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "supersedes": {
+            "type": "object"
           }
         }
       }

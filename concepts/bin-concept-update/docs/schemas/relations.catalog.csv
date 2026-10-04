@@ -19,6 +19,7 @@ CITES,allowed,numerals.scan,Draft prose cites Saved nodes only.,sentence,narrati
 ROLLS_UP,allowed,certificate,Certified kpis only.,field,kpi to lp_report
 REPORTS_TO,allowed,owner note,Both ends must exist.,period,lp_report to investor
 BLOCKED_BY,allowed,owner note,A gap blocks a slot until evidence lands.,reason,kpi to gap
+SUPERSEDES,allowed,owner note (full_owner) + pinned packet hash,A new version of the same period supersedes a sealed packet; both stay on the record; every restatement prints with the delta and needs an acknowledgement.,"contentHash, reason, version",process to packet
 AVERAGE,forbidden,none,Two figures are never blended.,,
 WRITE_PUBLIC,forbidden,none,The room never writes to a public source.,,
 RESTATE_SILENT,forbidden,none,A sealed figure is never edited; a restatement is a CONTRADICTS edge.,,

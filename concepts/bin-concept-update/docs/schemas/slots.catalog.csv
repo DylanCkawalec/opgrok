@@ -7,11 +7,11 @@ n,slot_id,module,prompt,input_kind,required_entities,sufficient_relations,defaul
 6,slot.06_mrr.mrr,06_kpi_core,MRR at period end,money,kpi,SOURCED_FROM,never,true,kpi mrr Saved via SOURCED_FROM billing export
 7,slot.07_arr.arr,06_kpi_core,ARR (12 x MRR),money,kpi,DERIVED_FROM,never,true,kpi arr Saved via DERIVED_FROM mrr
 8,slot.08_revenue.revenue,06_kpi_core,Revenue for the period,money,kpi,SOURCED_FROM,never,true,kpi revenue Saved via SOURCED_FROM GL close
-9,slot.09_growth.growth,06_kpi_core,MRR growth QoQ,percent,kpi,DERIVED_FROM,never,false,kpi growth Saved via DERIVED_FROM mrr (two periods) or absenceCode no_prior_period
+9,slot.09_growth.growth,06_kpi_core,"MRR growth (QoQ, or MoM in a monthly room)",percent,kpi,DERIVED_FROM,never,false,kpi growth Saved via DERIVED_FROM mrr (two periods) or absenceCode no_prior_period
 10,slot.10_cash.cash,07_cash,Bank cash at period end,money,kpi,SOURCED_FROM,never,true,kpi cash Saved via SOURCED_FROM bank statement
 11,slot.11_burn.burn,07_cash,Net burn (T3M mean),money,kpi,SOURCED_FROM,never,true,kpi burn Saved via SOURCED_FROM bank flows; definition printed
 12,slot.12_runway.runway,07_cash,Runway (months),months,kpi,DERIVED_FROM,never,true,"kpi runway Saved via DERIVED_FROM cash and burn, or absenceCode default_alive"
-13,slot.13_rollforward.rollforward,07_cash,Cash roll-forward ties,check,kpi,ROLLS_FORWARD,never,true,ROLLS_FORWARD q3 cash -> q2 cash with zero residual
+13,slot.13_rollforward.rollforward,07_cash,Cash roll-forward ties,check,kpi,ROLLS_FORWARD,never,true,ROLLS_FORWARD current cash -> prior cash with zero residual
 14,slot.14_headcount.headcount,08_team,Headcount,count,kpi,SOURCED_FROM,never,true,kpi headcount Saved via SOURCED_FROM HRIS export
 15,slot.15_customers.customers,08_team,Customers,count,kpi,SOURCED_FROM,never,false,"kpi customers Saved via SOURCED_FROM CRM export, or Needs evidence on the gap shelf"
 16,slot.16_nrr.nrr,08_team,Net revenue retention,percent,kpi,MEASURED_IN,never,false,kpi nrr Saved or absenceCode not_tracked
