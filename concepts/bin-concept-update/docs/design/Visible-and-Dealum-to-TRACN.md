@@ -145,6 +145,27 @@ Nothing exits to the public map.
 - **Type B slots** are the 28 face questions (17 required), backed by 41 probes. They close the packet schema from the room's own evidence.
 - **Type A Questions** are in-room investor Questions about a node already on the canvas. They are never public, and they are answered once and remembered. Asking again does not force data public.
 
+**Overlay.** A Type B slot can be *promoted* into a Type A question when an investor asks about it: slot → promote → Type A question (names the node and the asker) → owner answer (quoted verbatim, c76) → remembered for later periods. A promoted question never changes the slot's trust; it only adds an answer.
+
+| Module (slot family) | Slots | Count | FAQ class | Default pcvc |
+|---|---|---|---|---|
+| 01_company | 01_company | 1 (1 required) | identity (who) | never |
+| 02_period | 02_period | 1 (1 required) | binding (when) | never |
+| 03_cadence | 03_cadence | 1 (1 required) | binding (how often) | never |
+| 04_cutoff | 04_cutoff | 1 (1 required) | binding (clock) | never |
+| 05_audience | 05_audience | 1 (1 required) | binding (to whom) | never |
+| 06_kpi_core | 06_mrr, 07_arr, 08_revenue, 09_growth | 4 (3 required) | figure (how much) | never |
+| 07_cash | 10_cash, 11_burn, 12_runway, 13_rollforward | 4 (4 required) | figure (how long) | never |
+| 08_team | 14_headcount, 15_customers, 16_nrr | 3 (1 required) | figure (how many) | never |
+| 09_reconcile | 17_prior, 18_vdr, 19_conflicts | 3 (3 required) | change (what moved since) | never |
+| 10_story | 20_milestones, 24_narrative, 25_narrative | 3 (0 required) | narrative (why) | never, pcvc_generative |
+| 11_asks | 21_asks, 22_asks, 23_asks | 3 (0 required) | request (what you need) | never |
+| 12_questions | 26_questions | 1 (0 required) | investor question (asked) | never |
+| 13_lp | 27_lp | 1 (0 required) | portfolio row (for the fund) | never |
+| 14_sources | 28_sources | 1 (1 required) | provenance (from where) | never |
+
+Generated from `schemas/slots.catalog.csv` (`module`, `default_pcvc`). Only the story family (highlights, lowlights) defaults to the generative helper; every figure family is `never`.
+
 ## 8. Incumbent fields → packet schema
 
 | Visible / Dealum / ILPA field | Packet field (`update-packet.schema.json`) | Source in this room |

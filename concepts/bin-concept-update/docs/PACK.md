@@ -42,5 +42,15 @@ The S0 circuit `m2.pack.verify` checks the root pack independently; Mode 4 I4 ch
 ## History: how a version chains
 A superseding packet (`version` n+1) carries `supersedes = {period, version, contentHash, reason, verified}` where `contentHash` is the sha256 of the old packet's bytes, and `history[]` lists `previous_period` and `superseded_by_this` entries. The compile verifies the hash against the pinned bytes before anything else. Nothing in the old pack changes; the old packet stays readable and verifiable.
 
+## Frontier: what a stranger can do with this pack alone
+| # | A stranger can… | How, here | Status |
+|---|---|---|---|
+| 1 | open the pack without the app | four plain files + `CERTIFICATE.json` | yes |
+| 2 | verify every member | `verify-pack`, or sha256 by hand against `members` | yes |
+| 3 | see which schemas made it | the packet carries `packetSchemaSha256` (in `currentContext`); each view carries the packet `contentHash` and the visibility catalog's `sha256` | partial: the pack certificate itself names no schema hash, and there is no graph-schema hash yet |
+| 4 | see the origin of every source and finding | `sources/source.json` (`origin`, sha256); graph `origin` per node (owner, memory, tracn) | yes |
+| 5 | reload `graph.json` and get the same collapse rows | `m2.graph.collapse` (S0) on the root pack | yes |
+| 6 | reload `graph-rag.json` and get sentences tied to node + origin | `m2.letter.subset`, `m2.quote.in_bytes` | yes |
+
 ## Import
 Importing a pack onto the shelf (`memory.write`) verifies it first and refuses it on any failure above. Importing never edits a room: the next period's room recalls the packet by content hash as its "last sealed update"; a room seeded from a VDR artifact gets fresh ids and Draft prefill only. Integrity is not signer authentication: a valid pack proves its bytes, not who sealed it.
