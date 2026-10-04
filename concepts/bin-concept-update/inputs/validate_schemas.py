@@ -42,9 +42,15 @@ for p in packets:
     pairs.append(("narrative-draft.schema.json", p, "narrative"))
 for p in [os.path.join(O, "packet", "lp-rollup.json")] + sorted(glob.glob(os.path.join(O, "smoke", "*", "packet", "lp-rollup.json"))):
     pairs.append(("lp-rollup.schema.json", p, None))
+for p in sorted(glob.glob(os.path.join(O, "packet", "views", "*.json")) + glob.glob(os.path.join(O, "smoke", "*", "packet", "views", "*.json"))):
+    pairs.append(("update-view.schema.json", p, None))
+    if os.path.basename(p).startswith("lp."):
+        pairs.append(("lp-rollup.schema.json", p, "lpRollup"))
 for p in sorted(glob.glob(os.path.join(O, "smoke", "*", "packet", "STOP.json"))):
     pairs.append(("update-stop.schema.json", p, None))
 pairs.append(("kpi-catalog.schema.json", os.path.join(S, "kpi.catalog.json"), None))
+pairs.append(("certificate.schema.json", os.path.join(O, "CERTIFICATE.json"), None))
+pairs.append(("certificate.schema.json", os.path.join(C, "docs", "CERTIFICATE.json"), None))
 
 bad, n = 0, 0
 cache = {}
@@ -64,4 +70,49 @@ for sch, inst, part in pairs:
             bad += 1
             print("FAIL", sch, os.path.relpath(inst, C), part or "", "/".join(map(str, e.path)), e.message[:160])
 print("validate_schemas: %d instances against %d schemas, %d error(s)" % (n, len(cache), bad))
+
+# openapi.yaml: parses, every operation has an operationId and responses, every $ref resolves
+# (local #/components refs and ./schemas/*.json files), every write declares Idempotency-Key.
+try:
+    import yaml
+except ImportError:
+    yaml = None
+if yaml is None:
+    print("openapi: skipped (no PyYAML)")
+else:
+    D = os.path.join(C, "docs")
+    api = yaml.safe_load(open(os.path.join(D, "openapi.yaml")))
+    obad, ops = [], 0
+
+    def walk(x):
+        if isinstance(x, dict):
+            for k, val in x.items():
+                if k == "$ref":
+                    if val.startswith("#/"):
+                        cur = api
+                        for part_ in val[2:].split("/"):
+                            cur = cur.get(part_) if isinstance(cur, dict) else None
+                        if cur is None:
+                            obad.append("unresolved " + val)
+                    elif not os.path.exists(os.path.join(D, val[2:] if val.startswith("./") else val)):
+                        obad.append("missing file " + val)
+                else:
+                    walk(val)
+        elif isinstance(x, list):
+            for i in x:
+                walk(i)
+
+    walk(api)
+    for path, methods in api["paths"].items():
+        for meth, op in methods.items():
+            ops += 1
+            if "operationId" not in op or "responses" not in op:
+                obad.append("%s %s lacks operationId/responses" % (meth, path))
+            refs = [q.get("$ref", "") for q in op.get("parameters", [])]
+            if meth in ("post", "put") and "#/components/parameters/IdempotencyKey" not in refs and op.get("operationId") not in ("update.derive", "update.route", "update.helper", "update.verify"):
+                obad.append("%s %s write without Idempotency-Key" % (meth, path))
+    for e in obad:
+        print("FAIL openapi", e)
+    print("openapi: %d operations, %d problem(s)" % (ops, len(obad)))
+    bad += len(obad)
 sys.exit(1 if bad else 0)

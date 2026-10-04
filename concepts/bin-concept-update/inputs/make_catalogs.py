@@ -11,6 +11,7 @@ import csv
 import io
 import json
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = os.path.join(ROOT, "docs", "schemas")
@@ -26,11 +27,11 @@ SLOTS = [
     (6, "slot.06_mrr.mrr", "06_kpi_core", "MRR at period end", "money", "kpi", "SOURCED_FROM", "never", True, "kpi mrr Saved via SOURCED_FROM billing export", ["n.kpi.q3.mrr"]),
     (7, "slot.07_arr.arr", "06_kpi_core", "ARR (12 x MRR)", "money", "kpi", "DERIVED_FROM", "never", True, "kpi arr Saved via DERIVED_FROM mrr", ["n.kpi.q3.arr"]),
     (8, "slot.08_revenue.revenue", "06_kpi_core", "Revenue for the period", "money", "kpi", "SOURCED_FROM", "never", True, "kpi revenue Saved via SOURCED_FROM GL close", ["n.kpi.q3.revenue"]),
-    (9, "slot.09_growth.growth", "06_kpi_core", "MRR growth QoQ", "percent", "kpi", "DERIVED_FROM", "never", False, "kpi growth Saved via DERIVED_FROM mrr (two periods) or absenceCode no_prior_period", ["n.kpi.q3.growth"]),
+    (9, "slot.09_growth.growth", "06_kpi_core", "MRR growth (QoQ, or MoM in a monthly room)", "percent", "kpi", "DERIVED_FROM", "never", False, "kpi growth Saved via DERIVED_FROM mrr (two periods) or absenceCode no_prior_period", ["n.kpi.q3.growth"]),
     (10, "slot.10_cash.cash", "07_cash", "Bank cash at period end", "money", "kpi", "SOURCED_FROM", "never", True, "kpi cash Saved via SOURCED_FROM bank statement", ["n.kpi.q3.cash"]),
     (11, "slot.11_burn.burn", "07_cash", "Net burn (T3M mean)", "money", "kpi", "SOURCED_FROM", "never", True, "kpi burn Saved via SOURCED_FROM bank flows; definition printed", ["n.kpi.q3.burn"]),
     (12, "slot.12_runway.runway", "07_cash", "Runway (months)", "months", "kpi", "DERIVED_FROM", "never", True, "kpi runway Saved via DERIVED_FROM cash and burn, or absenceCode default_alive", ["n.kpi.q3.runway"]),
-    (13, "slot.13_rollforward.rollforward", "07_cash", "Cash roll-forward ties", "check", "kpi", "ROLLS_FORWARD", "never", True, "ROLLS_FORWARD q3 cash -> q2 cash with zero residual", ["e.rf.q3"]),
+    (13, "slot.13_rollforward.rollforward", "07_cash", "Cash roll-forward ties", "check", "kpi", "ROLLS_FORWARD", "never", True, "ROLLS_FORWARD current cash -> prior cash with zero residual", ["e.rf.q3"]),
     (14, "slot.14_headcount.headcount", "08_team", "Headcount", "count", "kpi", "SOURCED_FROM", "never", True, "kpi headcount Saved via SOURCED_FROM HRIS export", ["n.kpi.q3.headcount"]),
     (15, "slot.15_customers.customers", "08_team", "Customers", "count", "kpi", "SOURCED_FROM", "never", False, "kpi customers Saved via SOURCED_FROM CRM export, or Needs evidence on the gap shelf", ["n.kpi.q3.customers"]),
     (16, "slot.16_nrr.nrr", "08_team", "Net revenue retention", "percent", "kpi", "MEASURED_IN", "never", False, "kpi nrr Saved or absenceCode not_tracked", ["n.kpi.q3.nrr"]),
@@ -117,12 +118,14 @@ probe("lowlights", "slot.25_narrative.lowlights", "lowlights prose", "prose", "t
                  "inputs/m3-reply.replay.json (hand-written replay fixture, GENERATED)"), ["n.narrative"], ["CITES"])
 probe("question_answer", "slot.26_questions.questions", "investor question answered once", "answer", "text", "owner", "assertion", "workspace", "open", [CM, ON], ["update.c53.q-burn"], None, None, ["n.q.burn"], ["ANSWERS"])
 probe("question_open", "slot.26_questions.questions", "open investor question", "status", "enum", "owner", "assertion", "workspace", "open", [CM, ON], ["update.c55.q-pipeline"], None, None, ["n.q.pipeline"], ["RAISED_IN"])
-probe("invested_capital", "slot.27_lp.rollup", "invested capital (cost)", "investedCapital", "money", "either", "measurement", "profile-only", "waits", [CM, ON], ["update.c44.vdr-holding"], None, None, ["n.investor"], ["HOLDS"])
-probe("ownership_fd", "slot.27_lp.rollup", "fully diluted ownership", "ownershipFd", "percent", "either", "measurement", "profile-only", "waits", [CM, ON], ["update.c65.vdr-ownership"], None, None, ["n.investor"], ["HOLDS"])
+probe("invested_capital", "slot.27_lp.rollup", "invested capital (cost)", "investedCapital", "money", "either", "measurement", "profile-only", "waits", [CM, ON], ["update.c44.holding-larkspur-seed-fund-i", "update.c44b.holding-cobalt-ridge-ventures-ii", "update.c44c.holding-harbor-angels-2026"], None, None, ["n.investor"], ["HOLDS"])
+probe("ownership_fd", "slot.27_lp.rollup", "fully diluted ownership", "ownershipFd", "percent", "either", "measurement", "profile-only", "waits", [CM, ON], ["update.c65.ownership-larkspur-seed-fund-i", "update.c65b.ownership-cobalt-ridge-ventures-ii", "update.c65c.ownership-harbor-angels-2026"], None, None, ["n.investor"], ["HOLDS"])
 probe("fair_value", "slot.27_lp.rollup", "reported value (GP mark)", "reportedValue", "money", "owner", "measurement", "profile-only", "not_marked", [ON], ["update.c66.fair-value-absence"], None, None, ["n.lp.rollup"], ["REPORTS_TO"])
 probe("peer_benchmark", "slot.27_lp.rollup", "public peer benchmark for burn or growth", "benchmark", "number", "public", "pointer", "pointer", "no_benchmark", [CM, EX, ON], [], None,
       pcvc_block("lookup", "lookupBenchmark (published SaaS benchmark tables; planned)", "deterministic: a sha256-pinned benchmark table as a Mode 1 dataset with its publication date; context only, never a KPI",
                  "no benchmark feed pinned; the probe stays Draft or Absence no_benchmark"), ["n.lp.rollup"], ["ROLLS_UP"])
+probe("ask_lifecycle", "slot.21_asks.intro", "ask lifecycle state (open | in_progress | fulfilled | withdrawn | carried)", "status", "enum", "owner", "classification", "workspace", "waits", [ON],
+      ["update.c57.ask-intro-status", "update.c57.ask-hire-status", "update.c57.ask-help-status"], None, None, ["n.ask.intro", "n.ask.hire", "n.ask.help"], ["ASKS"])
 probe("source_register", "slot.28_sources.register", "source register", "sha256", "sha256", "owner", "evidence", "pointer", "waits", [M1, ON], ["update.c52.ledger-lock"], None, None, ["n.ev.ledger"], ["SOURCED_FROM"])
 probe("ledger_lock", "slot.28_sources.register", "owner lock on the ledger export", "lockId", "id", "owner", "evidence", "workspace", "waits", [M1, ON], ["update.c52.ledger-lock"], None, None, ["n.ev.ledger"], ["SOURCED_FROM"])
 
@@ -148,6 +151,49 @@ def wcsv(path, header, rows):
         f.write(buf.getvalue())
 
 
+def template(ids):
+    """Canonical 2026-Q3 element ids -> period-generic templates ({cur}, {prior})."""
+    out = []
+    for x in ids:
+        x = re.sub(r"\.q3(?=\.|$)", ".{cur}", x)
+        x = re.sub(r"\.q2(?=\.|$)", ".{prior}", x)
+        out.append(x)
+    return out
+
+
+# Guide cards (VDR-311 shape): oneLine, why, answerShape, example, rules, pitfalls. Keyed by slot n.
+GUIDE = {
+    1: ("Which company is this update about?", "Everything else hangs off the issuer; it is carried from the sealed VDR room.", "issuerId (slug) + legal name", "ferrow-systems / Ferrow Systems Inc.", ["one issuer per room", "carried from memory, confirmed by the owner"], ["re-typing the legal name differently from the VDR artifact"]),
+    2: ("Which period does this update cover?", "Every KPI is measured in exactly one period; the gate reads the period's closed months.", "YYYY-QN or YYYY-MM", "2026-Q3 (quarterly) or 2026-09 (monthly)", ["the period's months must be closed in the ledger", "the prior period is the last sealed update"], ["reporting a quarter whose last month is still open"]),
+    3: ("How often do you update investors?", "Cadence decides the buckets (quarter or month) and the growth metric (QoQ or MoM).", "monthly | quarterly", "monthly while the seed is fresh", ["changing cadence opens a new room; sealed packets are never re-bucketed"], ["mixing a monthly prior with a quarterly current"]),
+    4: ("What is the cut-off date?", "Nothing dated or observed after the cut-off may lock a figure (m2.cutoff.gate).", "YYYY-MM-DD", "2026-10-02", ["one cut-off per room; it is the only clock"], ["attaching a late bank export and expecting it to count"]),
+    5: ("Who receives the packet?", "The audience decides which role views are written.", "investors_of_record | lp_rollup", "investors_of_record", ["views are derived from role x section; there is no share toggle"], ["sending founder-only blockers to investors"]),
+    6: ("What was MRR at period end?", "MRR is the base of ARR and growth.", "USD from the billing export", "$163,400", ["live contracts only", "one row per month in the ledger"], ["counting signed-not-live contracts"]),
+    7: ("What is ARR?", "One definition across rooms: 12 x live MRR.", "USD, derived", "$1,960,800", ["derived by update.kpi.growth (C-UK3)"], ["contracted ARR printed as ARR (the VDR contradiction)"]),
+    8: ("What revenue did you recognise this period?", "Revenue is the GL figure, not MRR.", "USD, sum of monthly GL revenue", "$498,800", ["sum of the period's months"], ["using bookings or cash collected"]),
+    9: ("How fast did MRR grow?", "Growth is the headline investors compare across updates.", "percent, tenths, half away from zero", "15.2% QoQ", ["needs the prior period's MRR, else absenceCode no_prior_period"], ["annualising a monthly rate"]),
+    10: ("How much cash is in the bank at period end?", "Cash and burn give runway; the bank statement is the figure of record.", "USD from the bank statement", "$4,802,900", ["bank closing balance only", "missing statement -> Needs evidence (gap shelf)"], ["using implied cash from flows"]),
+    11: ("What is net burn?", "Burn is the denominator of runway.", "USD per month, T3M mean", "$289,033.33", ["operating net burn: disbursements minus collections, financing excluded"], ["including the round wire as negative burn"]),
+    12: ("How many months of runway?", "The number investors ask about first.", "months, floored to a tenth", "16.6 months", ["bank cash / T3M burn", "burn <= 0 -> absenceCode default_alive"], ["a founder estimate ('about 18 months')"]),
+    13: ("Does cash roll forward from the last period?", "A zero residual proves the flows and balances agree.", "ties | residual | unverifiable", "ties", ["close = open + collections - disbursements + financing"], ["plugging a residual"]),
+    14: ("How many people at period end?", "Headcount explains burn.", "count from the HRIS export", "22", ["FTE at the last day of the period"], ["counting signed offers"]),
+    15: ("How many paying customers?", "Logo count backs the growth story.", "count from the CRM export", "67", ["missing export -> Needs evidence on the gap shelf"], ["counting pilots as customers"]),
+    16: ("What is net revenue retention?", "NRR shows expansion; many seed companies do not track it yet.", "percent or absenceCode not_tracked", "Absence not_tracked", ["a typed Absence is a complete answer"], ["inventing a cohort number"]),
+    17: ("Do the figures in your last sealed update still hold?", "Investors remember the last packet; a changed figure must show both values.", "RECONCILES or CONTRADICTS per sealed KPI", "sealed Q2 cash $5,762,000 vs bank $5,749,500 (CONTRADICTS, acknowledged)", ["a sealed figure is never edited", "a restatement prints both figures and the delta"], ["silently correcting the old number"]),
+    18: ("Do the figures still match the sealed VDR room?", "The round was priced on the VDR figures.", "RECONCILES or CONTRADICTS per VDR KPI", "VDR ARR $1,560,000 vs ledger $1,488,000 (CONTRADICTS)", ["compare at the VDR as-of date"], ["comparing different definitions without saying so"]),
+    19: ("Have you acknowledged every contradiction?", "An unacknowledged contradiction stops the packet.", "one owner acknowledgement per CONTRADICTS edge", "4 of 4 acknowledged", ["only full_owner may acknowledge"], ["averaging the two figures to make it go away"]),
+    20: ("What happened this period?", "Milestones give the figures context.", "dated list", "2026-08-14 SOC 2 Type I report issued", ["dated inside the period"], ["future plans written as milestones"]),
+    21: ("Who should investors introduce you to?", "Intros are the most-used investor help.", "typed ask with lifecycle", "heads of ops at regional grocery fleets (carried from 2026-Q2)", ["lifecycle open | in_progress | fulfilled | withdrawn | carried"], ["an ask with no target"]),
+    22: ("Which hire can investors help with?", "Investors' networks fill senior roles.", "typed ask with lifecycle", "VP Sales, mid-market logistics", ["close with closed_in and an outcome"], ["re-asking a fulfilled ask"]),
+    23: ("What other help do you need?", "A specific ask gets a specific answer.", "typed ask with lifecycle", "SOC 2 Type II auditor reference (in progress)", ["one ask per need"], ["vague asks ('any help welcome')"]),
+    24: ("What went well?", "Prose makes the figures readable.", "sentences that cite Saved nodes", "MRR reached $163,400 [n.kpi.q3.mrr].", ["a helper may draft; numerals.scan keeps only sentences whose figures quote a cited Saved node"], ["a figure in prose with no citation"]),
+    25: ("What went badly?", "Investors trust founders who report lowlights.", "sentences that cite Saved nodes", "Burn rose with two senior hires [n.kpi.q3.burn].", ["same numerals.scan rule"], ["hedge words such as roughly or approximately"]),
+    26: ("What did investors ask, and what did you answer?", "Answer once; the room remembers.", "question + answer quoting room-notes bytes", "q.burn answered 2026-Q3", ["Type A questions are in-room; answers cite nodes"], ["answering the same question again in a later update"]),
+    27: ("What does each LP's report row say?", "Funds report this company to their LPs.", "per-fund roll-up of certified KPIs", "Larkspur Seed Fund I: cash $4,802,900 (Saved), GP mark Absence not_marked", ["fund marks are the GP's, never derived"], ["deriving a fair value from ARR multiples"]),
+    28: ("Where did every figure come from?", "A stranger must be able to re-check the packet.", "source id + sha256 + origin", "ferrow-ledger sha256:... locked by full_owner", ["every source pinned by sha256"], ["an unpinned spreadsheet link"]),
+}
+
+
 def main():
     os.makedirs(S, exist_ok=True)
     req = [s for s in SLOTS if s[8]]
@@ -157,7 +203,8 @@ def main():
     jdump(os.path.join(S, "packet-schema.json"), {
         "coreQuestion": CORE_Q, "note": "The binary reads this file as the gate: a required slot resolves when every element is Saved or a typed Absence. Same Current Context and same schema hash give the same packet bytes.",
         "packetSchemaId": "tracn.update.face", "questionCount": len(SLOTS), "requiredQuestionCount": len(req), "room": "Update",
-        "slots": [{"completeWhen": s[9], "elements": s[10], "entities": s[5], "id": s[1], "module": s[2], "n": s[0], "name": s[3],
+        "elementTemplateNote": "elementTemplate binds a slot to any room: {cur} and {prior} are period tokens (q3 / m09, q2 / m08). elements is the canonical 2026-Q3 instance.",
+        "slots": [{"completeWhen": s[9], "elementTemplate": template(s[10]), "elements": s[10], "entities": s[5], "id": s[1], "module": s[2], "n": s[0], "name": s[3],
                    "property": s[9], "relation": s[6], "required": s[8]} for s in SLOTS]})
     wcsv(os.path.join(S, "slots.catalog.csv"), ["n", "slot_id", "module", "prompt", "input_kind", "required_entities", "sufficient_relations", "default_pcvc", "required", "complete_when"],
          [[s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7], "true" if s[8] else "false", s[9]] for s in SLOTS])
@@ -196,25 +243,29 @@ def main():
     cards = []
     for s in SLOTS:
         gen = s[7] == "pcvc_generative"
+        g = GUIDE[s[0]]
         cards.append({"absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+                      "answerShape": g[2], "example": g[3],
                       "helperMay": "draft prose that quotes certified nodes" if gen else ("return a public pointer as Draft" if s[1] in ("slot.10_cash.cash", "slot.20_milestones.milestones", "slot.27_lp.rollup") else "none"),
-                      "helperMayNot": "write a number, a Saved value, or edit a sealed figure", "ownerTypes": s[9], "prompt": s[3], "slot": s[1]})
+                      "helperMayNot": "write a number, a Saved value, or edit a sealed figure", "oneLine": g[0], "ownerTypes": s[9], "pitfalls": g[5],
+                      "prompt": s[3], "required": s[8], "rules": g[4], "slot": s[1], "whoMoves": "helper drafts, owner keeps" if gen else "owner",
+                      "doneWhen": s[9], "why": g[1]})
     jdump(os.path.join(S, "guide.catalog.json"), {"kind": "tracn.update.guide", "cards": cards})
     # entities
     ENT = [
         ("company", "issuerId", "issuerId, legalName, workingName", "Class anchor. One per room; carried from the VDR packet (memory)."),
         ("process", "roomId", "roomId, cadence, cutoff, audience, period, fxRate", "The update room. Cut-off is the only clock. Class classification."),
         ("period", "periodId", "periodId, start, end, kind", "Month or quarter. kind is month or quarter. Class classification."),
-        ("kpi", "kpiRole + period + source", "kpiRole, period, source, unit, value, lockId, display, definition, absenceCode, certificateId", "kpiRole is mrr, arr, revenue, growth, cash, burn, runway, headcount, customers, or nrr. source is ledger, sealed_q2 or sealed_vdr. lockId names the claim that must certify value. No kpi has an average origin. Class measurement."),
+        ("kpi", "kpiRole + period + source", "kpiRole, period, source, unit, value, lockId, display, definition, absenceCode, certificateId", "kpiRole is mrr, arr, revenue, growth, cash, burn, runway, headcount, customers, or nrr. source is ledger, sealed_<prior period token> (sealed_q2, sealed_m08) or sealed_vdr. lockId names the claim that must certify value. No kpi has an average origin. Class measurement."),
         ("statement", "kpiRole + period + author", "kpiRole, period, unit, statedValue, author", "What the founder's draft says. Draft until a certificate agrees; a mismatch is a CONTRADICTS edge. Class assertion."),
         ("evidence", "sha256", "filename, sha256, origin, asOf, lockId", "Owner export or note file. Pinned by sha256. Class evidence."),
-        ("packet", "contentHash", "packetKind, roomId, asOf, contentHash", "A prior sealed packet (VDR deal artifact or update packet). Read-only memory. Class pointer."),
+        ("packet", "contentHash", "packetKind, roomId, asOf, contentHash, version", "A prior sealed packet (VDR deal artifact, last period's update, or a superseded version of this period). Read-only memory. Class pointer."),
         ("question", "questionId", "questionId, text, askedBy, status, answer, firstAnswered, quote, sourceSha256", "Type A in-room investor question. Answered once and remembered. Class assertion."),
-        ("ask", "askType + target", "askType, text, status, target", "askType is intro, hire, or help. Class classification."),
+        ("ask", "askType + target", "askType, text, status, target, openedIn, carriedFrom, closedIn, outcome", "askType is intro, hire, or help. status is open, in_progress, fulfilled, withdrawn or carried (carried = still open from the last sealed update; carriedFrom names that period). fulfilled and withdrawn need closedIn. Class classification."),
         ("milestone", "milestoneId", "milestoneId, text, date, pointerUri", "A dated event in the period. Class assertion."),
         ("narrative", "period", "period, prose, sentences, cites, scan", "Helper-drafted prose (pcvc). GENERATED, Draft, never a number of its own. Class assertion."),
         ("lp_report", "holderId + period", "holderId, period, fields, reportedValue, benchmark, absenceCodes", "Investor-side roll-up row projected from certified kpis. Class pointer."),
-        ("investor", "holderId", "holderId, fundName, investedCapital, ownershipFd, instrument", "The holder of record, carried from the sealed VDR packet as a pointer (holderId); invested capital and ownership stay in that memory and are certified, never re-typed. Class pointer."),
+        ("investor", "holderId", "holderId, fundName, investedCapital, ownershipFd, instrument, holderKind", "The holder of record, carried from the sealed VDR packet as a pointer (holderId); invested capital and ownership stay in that memory and are certified, never re-typed. Class pointer."),
         ("gap", "slot + period", "slot, period, reason, absenceCode", "A Needs-evidence shelf item. Class gap."),
     ]
     wcsv(os.path.join(S, "entities.csv"), ["kind", "collapses_on", "properties", "note"], ENT)
@@ -239,6 +290,7 @@ def main():
         ("ROLLS_UP", "allowed", "certificate", "Certified kpis only.", "field", "kpi to lp_report"),
         ("REPORTS_TO", "allowed", "owner note", "Both ends must exist.", "period", "lp_report to investor"),
         ("BLOCKED_BY", "allowed", "owner note", "A gap blocks a slot until evidence lands.", "reason", "kpi to gap"),
+        ("SUPERSEDES", "allowed", "owner note (full_owner) + pinned packet hash", "A new version of the same period supersedes a sealed packet; both stay on the record; every restatement prints with the delta and needs an acknowledgement.", "contentHash, reason, version", "process to packet"),
         ("AVERAGE", "forbidden", "none", "Two figures are never blended.", "", ""),
         ("WRITE_PUBLIC", "forbidden", "none", "The room never writes to a public source.", "", ""),
         ("RESTATE_SILENT", "forbidden", "none", "A sealed figure is never edited; a restatement is a CONTRADICTS edge.", "", ""),
@@ -295,16 +347,50 @@ def main():
         "numberRefs": "numberRefs",
         "textProperties": ["answer", "wordingNorm"],
     })
+    # Roles: boolean capability matrix (VDR-302 shape). enforced names the check that holds it.
+    RC = ["role", "may_open", "may_bind_export", "may_answer", "may_ask_question", "may_ack", "may_lock", "may_supersede", "may_compile",
+          "may_seal", "may_draft_prose", "may_write_number", "view", "enforced"]
+    T, F = "true", "false"
     ROLES = [
-        ("full_owner", "every slot, acknowledgements, locks", "edit a sealed figure; a helper-made number", "all"),
-        ("finance_steward", "ledger exports and the source register", "the narrative", "ledger lock, source register"),
-        ("kpi_steward", "kpi definitions (burn, ARR)", "kpi values", "definitions"),
-        ("investor_relations", "asks, milestones, question answers", "kpi values", "asks and answers"),
-        ("briefing_editor", "compile the packet", "an uncertified figure", "compile only; cannot insert a numeral"),
-        ("investor", "ask an in-room question", "any figure", "none"),
-        ("observer", "read", "any write", "none"),
+        ("full_owner", T, T, T, F, T, T, T, T, T, F, T, "founder", "compile: ack/restate/supersede/lock notes must carry source full_owner (permissions blocker)"),
+        ("finance_steward", F, T, F, F, F, F, F, F, F, F, T, "founder", "binds the ledger export; the lock note is full_owner's (a lock by any other source is a permissions blocker)"),
+        ("kpi_steward", F, F, F, F, F, F, F, F, F, F, F, "founder", "definitions are owner notes; values only from certificates"),
+        ("investor_relations", F, F, T, F, F, F, F, F, F, F, F, "founder", "answers are owner-note text; numerals in answers must cite nodes (compile blocker)"),
+        ("briefing_editor", F, F, F, F, F, F, F, T, F, F, F, "founder", "compile never inserts a numeral; only Saved figures print"),
+        ("helper_pcvc", F, F, F, F, F, F, F, F, F, T, F, "none", "pcvcSavedWrites 0; numerals.scan; m2.ban.scan refuses pcvc origin"),
+        ("investor", F, F, F, T, F, F, F, F, F, F, F, "investor", "views: visibility.catalog.csv role investor; own holding and own open questions only"),
+        ("lp", F, F, F, F, F, F, F, F, F, F, F, "lp", "views: visibility.catalog.csv role lp; own fund's roll-up only"),
+        ("observer", F, F, F, F, F, F, F, F, F, F, F, "observer", "views: visibility.catalog.csv role observer; no holdings, no asks"),
     ]
-    wcsv(os.path.join(S, "roles.catalog.csv"), ["role", "may_write", "may_not", "may_lock"], ROLES)
+    wcsv(os.path.join(S, "roles.catalog.csv"), RC, ROLES)
+    # Visibility: section x role -> full | own | pointer | count | hidden (read by bin-concept-update views)
+    VIS = [
+        ("company", "full", "full", "full", "full", "issuer and legal name"),
+        ("period", "full", "full", "full", "full", "period id, start, end, cadence token"),
+        ("cadence", "full", "full", "full", "full", ""),
+        ("status", "full", "full", "full", "full", "sealed or stopped"),
+        ("version", "full", "full", "full", "full", "packet version"),
+        ("supersedes", "full", "full", "full", "full", "the sealed packet this version supersedes"),
+        ("restatements", "full", "full", "full", "full", "both figures and the delta"),
+        ("history", "full", "full", "pointer", "full", "sealed chain; LPs see the count"),
+        ("readiness", "full", "pointer", "pointer", "pointer", "investors see the gate and the ratio, not founder blockers"),
+        ("currentContext", "full", "pointer", "pointer", "pointer", "hashes only"),
+        ("slots", "full", "pointer", "hidden", "pointer", "slot ids and trust states"),
+        ("kpis", "full", "full", "full", "full", "only Saved figures carry values"),
+        ("comparatives", "full", "full", "hidden", "full", "prior-period and memory figures"),
+        ("series", "full", "full", "full", "full", "monthly trend from the locked ledger"),
+        ("conflicts", "full", "full", "count", "full", "both figures print; LPs see the count"),
+        ("questions.answered", "full", "full", "hidden", "full", "Type A answers, remembered"),
+        ("questions.open", "full", "own", "hidden", "hidden", "an investor sees the open questions they asked"),
+        ("asks", "full", "full", "hidden", "hidden", "asks go to investors, not LPs or observers"),
+        ("milestones", "full", "full", "full", "full", ""),
+        ("narrative", "full", "full", "hidden", "full", "helper Draft prose that passed numerals.scan"),
+        ("gaps", "full", "full", "count", "full", "Needs evidence and Absence"),
+        ("sourceRegister", "full", "pointer", "pointer", "pointer", "ids, sha256 and origin; no URIs"),
+        ("holders", "full", "own", "own", "hidden", "each holder sees only its own holding"),
+        ("definitions", "full", "full", "full", "full", "burn, ARR, runway definitions"),
+    ]
+    wcsv(os.path.join(S, "visibility.catalog.csv"), ["section", "founder", "investor", "lp", "observer", "rule"], VIS)
     print("slots", len(SLOTS), "required", len(req), "probes", len(P))
 
 

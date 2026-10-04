@@ -74,10 +74,14 @@ QUESTION = obj({
 
 ASK = obj({
     "id": {"type": "string", "pattern": "^ask\\.[a-z0-9_]+$"}, "node": ID_NODE, "type": {"enum": ["intro", "hire", "help"]},
-    "text": {"type": "string", "minLength": 1}, "status": {"enum": ["open", "fulfilled", "withdrawn"]},
+    "text": {"type": "string", "minLength": 1}, "status": {"enum": ["open", "in_progress", "fulfilled", "withdrawn", "carried"]},
+    "openedIn": nullable(PERIOD), "carriedFrom": nullable(PERIOD), "closedIn": nullable(PERIOD), "outcome": nullable({"type": "string"}),
     "trustState": {"enum": TRUST}, "target": {"type": "string"},
-}, ["id", "node", "type", "text", "status", "trustState"], True, title="Ask (typed node)",
-    description="What the founder asks of investors. Typed (intro, hire, help) so a fund can route it; never a figure.")
+}, ["id", "node", "type", "text", "status", "trustState"], True, title="Ask (typed node with a lifecycle)",
+    description="What the founder asks of investors. Typed (intro, hire, help) so a fund can route it; never a figure. Lifecycle: open -> in_progress -> fulfilled | withdrawn; an ask still open at the next period is carried (carriedFrom = the last sealed period).",
+    allOf=[{"if": {"properties": {"status": {"const": "carried"}}}, "then": {"required": ["carriedFrom"], "properties": {"carriedFrom": PERIOD}}},
+           {"if": {"properties": {"status": {"enum": ["fulfilled", "withdrawn"]}}}, "then": {"required": ["closedIn"], "properties": {"closedIn": PERIOD}}},
+           {"if": {"properties": {"status": {"enum": ["open", "in_progress", "carried"]}}}, "then": {"properties": {"closedIn": {"type": "null"}}}}])
 
 NARR_SENT = obj({"section": {"enum": ["highlights", "lowlights"]}, "text": {"type": "string"}, "cites": {"type": "array", "items": ID_NODE},
                  "numerals": {"type": "array", "items": {"type": "string"}}}, ["section", "text", "cites", "numerals"], True)
@@ -105,7 +109,22 @@ def main():
         **obj({
             "kind": {"const": "tracn.update-packet"}, "specVersion": {"const": 1}, "appId": {"const": "tracn.update"},
             "status": {"const": "sealed"}, "synthetic": {"type": "string"}, "scenario": {"type": "string"},
-            "roomId": {"type": "string"}, "period": obj({"id": PERIOD, "start": DATE, "end": DATE}),
+            "roomId": {"type": "string"}, "period": obj({"id": PERIOD, "start": DATE, "end": DATE, "token": {"type": "string", "pattern": "^(q[1-4]|m(0[1-9]|1[0-2]))$"}, "prior": PERIOD}),
+            "version": {"type": "integer", "minimum": 1},
+            "supersedes": nullable(obj({"contentHash": SHA, "period": PERIOD, "version": {"type": "integer", "minimum": 1}, "reason": {"type": "string", "minLength": 1},
+                                        "verified": {"const": True}})),
+            "restatements": {"type": "array", "items": obj({"kpiRole": {"type": "string"}, "unit": {"enum": UNITS}, "was": DEC, "now": DEC, "delta": DEC,
+                                                              "wasDisplay": {"type": "string"}, "nowDisplay": {"type": "string"}, "deltaDisplay": {"type": "string"},
+                                                              "acknowledged": {"const": True}, "averaged": {"const": False}})},
+            "history": {"type": "array", "items": obj({"relation": {"enum": ["previous_period", "superseded_by_this"]}, "period": PERIOD,
+                                                         "version": {"type": "integer", "minimum": 1}, "contentHash": SHA})},
+            "series": obj({"months": {"type": "array", "items": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$"}},
+                           "cash": {"type": "array", "items": obj({"month": {"type": "string"}, "value": DEC, "display": {"type": "string"}})},
+                           "mrr": {"type": "array", "items": obj({"month": {"type": "string"}, "value": DEC, "display": {"type": "string"}})},
+                           "endMatchesCertified": obj({"cash": {"const": True}, "mrr": {"const": True}}),
+                           "source": obj({"feed": {"const": "ferrow-ledger"}, "sha256": SHA})}),
+            "holders": {"type": "array", "items": obj({"holderId": {"type": "string"}, "name": {"type": "string"}, "kind": {"enum": ["fund", "angel"]},
+                                                         "node": ID_NODE, "trustState": {"enum": TRUST}, "fields": {"type": "object"}})},
             "cadence": {"enum": ["monthly", "quarterly"]}, "cutoff": DATE, "audience": {"type": "string"},
             "company": obj({"node": ID_NODE, "issuerId": {"type": "string"}, "legalName": {"type": "string"}, "trustState": {"enum": TRUST}}, ["node", "issuerId", "trustState"], True),
             "definitions": obj({"burn": {"type": "string"}, "arr": {"type": "string"}, "runway": {"type": "string"}, "currency": {"type": "string"}}, ["burn", "arr", "runway", "currency"], True),
@@ -121,8 +140,12 @@ def main():
                                    "mode2Envelopes": {"type": "array"}}, ["erdSha256", "intakeDigest", "packetSchemaSha256"], True),
             "pcvcSavedWrites": {"const": 0}, "trustRule": {"type": "string"}, "contentHash": SHA,
         }, ["kind", "specVersion", "appId", "status", "roomId", "period", "cadence", "cutoff", "audience", "company", "definitions", "kpis",
-            "conflicts", "gaps", "asks", "questions", "narrative", "slots", "readiness", "sourceRegister", "currentContext", "pcvcSavedWrites", "contentHash"], True),
-        "allOf": [{"properties": {"readiness": {"properties": {"gate": {"const": "passed"}, "blockers": {"maxItems": 0}}}}},
+            "conflicts", "gaps", "asks", "questions", "narrative", "slots", "readiness", "sourceRegister", "currentContext", "pcvcSavedWrites", "contentHash",
+            "version", "supersedes", "restatements", "history", "series", "holders"], True),
+        "allOf": [{"properties": {"readiness": {"properties": {"gate": {"const": "passed"}, "blockers": {"maxItems": 0},
+                                                              "crossCheck": {"required": ["checked", "matched", "mismatches"], "properties": {"mismatches": {"maxItems": 0}}}},
+                                               "required": ["crossCheck"]}}},
+                  {"if": {"properties": {"version": {"minimum": 2}}}, "then": {"properties": {"supersedes": {"type": "object"}}}},
                   {"properties": {"conflicts": {"items": {"properties": {"acknowledged": {"const": True}}}}}}],
     })
     dump("update-stop.schema.json", {
@@ -163,10 +186,26 @@ def main():
             "memory": obj({"lastSealedUpdate": nullable(SHA), "vdrPacket": nullable(SHA)}),
             "draft": {"type": "array", "items": obj({"kpiRole": {"type": "string"}, "unit": {"enum": UNITS}, "statedValue": DEC})},
             "answers": {"type": "array", "items": obj({"questionId": {"type": "string"}, "answer": {"type": "string"}})},
-            "asks": {"type": "array", "items": obj({"id": {"type": "string"}, "type": {"enum": ["intro", "hire", "help"]}, "text": {"type": "string"}})},
+            "asks": {"type": "array", "items": obj({"id": {"type": "string"}, "type": {"enum": ["intro", "hire", "help"]}, "text": {"type": "string"},
+                                                    "status": {"enum": ["open", "in_progress", "fulfilled", "withdrawn", "carried"]}, "carriedFrom": PERIOD}, ["id", "type", "text", "status"])},
+            "supersedes": obj({"contentHash": SHA, "reason": {"type": "string", "minLength": 1}, "acknowledgedRestatements": {"type": "array", "items": {"type": "string"}}}),
             "acknowledgements": {"type": "array", "items": ID_EDGE},
             "absences": {"type": "array", "items": obj({"slot": {"type": "string"}, "absenceCode": {"type": "string"}, "reason": {"type": "string"}}, ["slot", "absenceCode"], True)},
         }, ["kind", "room", "definitions", "exports", "memory", "draft", "answers", "asks", "acknowledgements", "absences"], True)})
+    dump("update-view.schema.json", {
+        "$schema": D, "$id": "tracn.update.view.v1", "title": "Role view of a sealed packet",
+        "description": "The sealed packet narrowed by role x section (schemas/visibility.catalog.csv). A view never adds a figure; bin-concept-update proves each view is a subset of its packet before writing it. Share is derived; there is no share toggle.",
+        **obj({"kind": {"const": "tracn.update-view"}, "specVersion": {"const": 1}, "synthetic": {"type": "string"},
+               "role": {"enum": ["founder", "investor", "lp", "observer"]}, "viewer": nullable({"type": "string"}),
+               "packet": obj({"contentHash": SHA, "version": {"type": "integer", "minimum": 1}, "status": {"const": "sealed"}, "period": PERIOD, "roomId": {"type": "string"}}),
+               "visibility": obj({"catalog": {"const": "schemas/visibility.catalog.csv"}, "sha256": SHA,
+                                  "levels": {"type": "object", "additionalProperties": {"enum": ["full", "own", "pointer", "count", "hidden"]}}}),
+               "sections": {"type": "object"}, "hidden": {"type": "array", "items": {"type": "string"}}, "rule": {"type": "string"},
+               "lpRollup": {"type": "object"}},
+              ["kind", "specVersion", "role", "viewer", "packet", "visibility", "sections", "hidden", "rule"], False,
+              allOf=[{"if": {"properties": {"role": {"enum": ["investor", "lp"]}}}, "then": {"properties": {"viewer": {"type": "string"}}}},
+                     {"if": {"properties": {"role": {"const": "lp"}}}, "then": {"required": ["lpRollup"]}},
+                     {"if": {"properties": {"role": {"not": {"const": "founder"}}}}, "then": {"properties": {"sections": {"properties": {"readiness": {"not": {"required": ["blockers"]}}}}}}}])})
     dump("kpi-catalog.schema.json", {
         "$schema": D, "$id": "tracn.update.kpi-catalog.v1", "title": "Update KPI catalog",
         **obj({"kind": {"const": "tracn.update.kpi-catalog"}, "note": {"type": "string"}, "sources": {"type": "array", "items": {"type": "string"}},

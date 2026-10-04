@@ -1,0 +1,144 @@
+{
+  "kind": "tracn.update-room-intake",
+  "synthetic": "SYNTHETIC - fictional company Ferrow Systems Inc.; every figure is invented for bin-concept-update smoke paths.",
+  "room": {
+    "roomId": "update.ferrow.2026-09",
+    "issuerId": "ferrow-systems",
+    "period": "2026-09",
+    "cadence": "monthly",
+    "cutoff": "2026-10-02",
+    "audience": "investors_of_record",
+    "currency": "USD"
+  },
+  "definitions": {
+    "burn": "operating_net_burn",
+    "arr": "12x_live_mrr"
+  },
+  "exports": [
+    {
+      "feed": "ferrow-ledger",
+      "uri": "datasets/ferrow-ledger.v1.csv",
+      "sha256": "sha256:56cbaf1575fbf43a92dab6776fe0ceb7d4fe3e7d36d51680532ee3ce54596e7a",
+      "origin": "owner",
+      "asOf": "2026-10-02"
+    },
+    {
+      "feed": "ferrow-update-draft",
+      "uri": "datasets/ferrow-update-draft-2026-09.v1.csv",
+      "sha256": "sha256:0be129ebbce1c84c201c88072d10c1165e229f9f29096cc95f0de8177c296f41",
+      "origin": "owner",
+      "asOf": "2026-10-02"
+    },
+    {
+      "feed": "ferrow-sealed-update-m08",
+      "uri": "datasets/ferrow-sealed-update-2026-08.v1.csv",
+      "sha256": "sha256:65102e164fe29cfc31e2a2f53a5f9fa313d8cbc615434dd7ce105f20de9fe11f",
+      "origin": "memory",
+      "asOf": "2026-10-02"
+    },
+    {
+      "feed": "ferrow-vdr-packet",
+      "uri": "datasets/ferrow-vdr-packet-2026-03-31.v1.csv",
+      "sha256": "sha256:2c536bd8b301020e11bb616a45e5d8ec9e3255f53cc994f86c7c61de899bfa50",
+      "origin": "memory",
+      "asOf": "2026-10-02"
+    },
+    {
+      "feed": "ferrow-room-notes",
+      "uri": "datasets/ferrow-room-notes.v1.csv",
+      "sha256": "sha256:2f437bffe6d83e168b3b4e521ceb0209f3d35a64a98b0bd8fe664fcf19b64093",
+      "origin": "owner",
+      "asOf": "2026-10-02"
+    }
+  ],
+  "memory": {
+    "lastSealedUpdate": "sha256:67c64f1778cab590e61ccad683a9fe574d2222847fd1251e21695a1b2298d7e3",
+    "vdrPacket": "sha256:8009eb87f6e5d77646ebca78624af3993399c8a903a23edb64c62e1c304f63f0"
+  },
+  "draft": [
+    {
+      "kpiRole": "mrr",
+      "unit": "USD",
+      "statedValue": "163400"
+    },
+    {
+      "kpiRole": "arr",
+      "unit": "USD",
+      "statedValue": "1960800"
+    },
+    {
+      "kpiRole": "revenue",
+      "unit": "USD",
+      "statedValue": "167300"
+    },
+    {
+      "kpiRole": "growth",
+      "unit": "pct",
+      "statedValue": "5.4"
+    },
+    {
+      "kpiRole": "cash",
+      "unit": "USD",
+      "statedValue": "4802900"
+    },
+    {
+      "kpiRole": "burn",
+      "unit": "USD",
+      "statedValue": "303033"
+    },
+    {
+      "kpiRole": "runway",
+      "unit": "months",
+      "statedValue": "15.8"
+    },
+    {
+      "kpiRole": "headcount",
+      "unit": "count",
+      "statedValue": "22"
+    },
+    {
+      "kpiRole": "customers",
+      "unit": "count",
+      "statedValue": "67"
+    }
+  ],
+  "answers": [
+    {
+      "questionId": "q.burn",
+      "answer": "Two senior hires started in August and the annual insurance premium was prepaid [n.kpi.m09.burn]."
+    },
+    {
+      "questionId": "q.restate",
+      "answer": "Yes. The August bank statement is the figure of record [n.kpi.m08.cash] and it matches the sealed August update [n.pv.m08.cash]."
+    }
+  ],
+  "asks": [
+    {
+      "id": "ask.intro",
+      "type": "intro",
+      "text": "Intros to heads of operations at regional grocery cold-chain fleets",
+      "status": "carried",
+      "carriedFrom": "2026-08"
+    },
+    {
+      "id": "ask.hire",
+      "type": "hire",
+      "text": "VP Sales with mid-market logistics experience",
+      "status": "open"
+    },
+    {
+      "id": "ask.help",
+      "type": "help",
+      "text": "A reference for a SOC 2 Type II auditor",
+      "status": "in_progress"
+    }
+  ],
+  "acknowledgements": [],
+  "absences": [
+    {
+      "slot": "slot.16_nrr.nrr",
+      "absenceCode": "not_tracked",
+      "reason": "cohort revenue not tracked yet"
+    }
+  ]
+}

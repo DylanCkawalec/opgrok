@@ -306,7 +306,7 @@
     },
     {
       "claim_id": "update.c15.rollforward-q3",
-      "text": "Q3 2026 bank cash rolls forward from Q2 with zero residual",
+      "text": "Q3 2026 bank cash rolls forward from Q2 2026 with zero residual",
       "kind": "dataset_equals",
       "entity_ids": [],
       "relation_ids": [
@@ -565,7 +565,7 @@
     },
     {
       "claim_id": "update.c31.check-prior-cash",
-      "text": "Sealed Q2 cash vs the June bank statement: mismatch",
+      "text": "Sealed Q2 2026 cash vs the June bank statement: mismatch",
       "kind": "dataset_equals",
       "entity_ids": [],
       "relation_ids": [
@@ -584,7 +584,7 @@
     },
     {
       "claim_id": "update.c32.check-prior-runway",
-      "text": "Sealed Q2 runway vs restated Q2 runway: mismatch",
+      "text": "Sealed Q2 2026 runway vs restated Q2 2026 runway: mismatch",
       "kind": "dataset_equals",
       "entity_ids": [],
       "relation_ids": [
@@ -622,7 +622,7 @@
     },
     {
       "claim_id": "update.c34.check-prior-mrr",
-      "text": "Sealed Q2 MRR vs ledger MRR: match",
+      "text": "Sealed Q2 2026 MRR vs ledger MRR: match",
       "kind": "dataset_equals",
       "entity_ids": [],
       "relation_ids": [
@@ -761,11 +761,11 @@
           "period": "2026-03-31"
         },
         "field": "value",
-        "expected": "sha256:614f801582ed09dc16c53a78f8a657ccec161ebbc097a50bc13a1986ae0c5153"
+        "expected": "sha256:739959bd0396beead800da797e59f995248d954c41b6cdbca52884d31d81bdd6"
       }
     },
     {
-      "claim_id": "update.c44.vdr-holding",
+      "claim_id": "update.c44.holding-larkspur-seed-fund-i",
       "text": "Larkspur Seed Fund I invested 1,500,000 USD at the seed (VDR holding)",
       "kind": "dataset_equals",
       "entity_ids": [
@@ -778,11 +778,121 @@
       "params": {
         "match": {
           "subject": "ferrow-systems",
-          "attribute": "vdr.holding.invested_capital",
+          "attribute": "vdr.holding.larkspur-seed-fund-i.invested_capital",
           "period": "2026-03-31"
         },
         "field": "value",
         "expected": 1500000,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c65.ownership-larkspur-seed-fund-i",
+      "text": "Larkspur Seed Fund I owns 8.5% fully diluted (VDR holding)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.investor"
+      ],
+      "relation_ids": [
+        "e.holds"
+      ],
+      "feed": "ferrow-vdr-packet",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "vdr.holding.larkspur-seed-fund-i.ownership_fd",
+          "period": "2026-03-31"
+        },
+        "field": "value",
+        "expected": 8.5,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c44b.holding-cobalt-ridge-ventures-ii",
+      "text": "Cobalt Ridge Ventures II invested 3,000,000 USD at the seed (VDR holding)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.investor.cobalt"
+      ],
+      "relation_ids": [
+        "e.holds.cobalt"
+      ],
+      "feed": "ferrow-vdr-packet",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "vdr.holding.cobalt-ridge-ventures-ii.invested_capital",
+          "period": "2026-03-31"
+        },
+        "field": "value",
+        "expected": 3000000,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c65b.ownership-cobalt-ridge-ventures-ii",
+      "text": "Cobalt Ridge Ventures II owns 17.0% fully diluted (VDR holding)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.investor.cobalt"
+      ],
+      "relation_ids": [
+        "e.holds.cobalt"
+      ],
+      "feed": "ferrow-vdr-packet",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "vdr.holding.cobalt-ridge-ventures-ii.ownership_fd",
+          "period": "2026-03-31"
+        },
+        "field": "value",
+        "expected": 17.0,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c44c.holding-harbor-angels-2026",
+      "text": "Harbor Angels 2026 syndicate invested 400,000 USD at the seed (VDR holding)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.investor.harbor"
+      ],
+      "relation_ids": [
+        "e.holds.harbor"
+      ],
+      "feed": "ferrow-vdr-packet",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "vdr.holding.harbor-angels-2026.invested_capital",
+          "period": "2026-03-31"
+        },
+        "field": "value",
+        "expected": 400000,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c65c.ownership-harbor-angels-2026",
+      "text": "Harbor Angels 2026 syndicate owns 2.3% fully diluted (VDR holding)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.investor.harbor"
+      ],
+      "relation_ids": [
+        "e.holds.harbor"
+      ],
+      "feed": "ferrow-vdr-packet",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "vdr.holding.harbor-angels-2026.ownership_fd",
+          "period": "2026-03-31"
+        },
+        "field": "value",
+        "expected": 2.3,
         "tolerance": 0
       }
     },
@@ -870,7 +980,7 @@
           "period": "2026-Q2"
         },
         "field": "value",
-        "expected": "sha256:106fa697096e16f56386b1d111e2d72c9ac8b82f5c28912dbae77eda2ac5f120"
+        "expected": "sha256:e4ce1d0509412cd62a3a017c98e228c514df94ec3b54dabfac9d0600025090cc"
       }
     },
     {
@@ -1020,6 +1130,24 @@
       }
     },
     {
+      "claim_id": "update.c57.ask-intro-status",
+      "text": "Ask ask.intro is carried in its lifecycle",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.ask.intro"
+      ],
+      "relation_ids": [],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "ask.intro",
+          "attribute": "status"
+        },
+        "field": "value",
+        "expected": "carried"
+      }
+    },
+    {
       "claim_id": "update.c56.ask-hire",
       "text": "Ask ask.hire is typed hire",
       "kind": "dataset_equals",
@@ -1040,6 +1168,24 @@
       }
     },
     {
+      "claim_id": "update.c57.ask-hire-status",
+      "text": "Ask ask.hire is open in its lifecycle",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.ask.hire"
+      ],
+      "relation_ids": [],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "ask.hire",
+          "attribute": "status"
+        },
+        "field": "value",
+        "expected": "open"
+      }
+    },
+    {
       "claim_id": "update.c56.ask-help",
       "text": "Ask ask.help is typed help",
       "kind": "dataset_equals",
@@ -1057,6 +1203,24 @@
         },
         "field": "value",
         "expected": "help"
+      }
+    },
+    {
+      "claim_id": "update.c57.ask-help-status",
+      "text": "Ask ask.help is in_progress in its lifecycle",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.ask.help"
+      ],
+      "relation_ids": [],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "ask.help",
+          "attribute": "status"
+        },
+        "field": "value",
+        "expected": "in_progress"
       }
     },
     {
@@ -1270,28 +1434,6 @@
       }
     },
     {
-      "claim_id": "update.c65.vdr-ownership",
-      "text": "Larkspur Seed Fund I owns 8.5% fully diluted (VDR holding)",
-      "kind": "dataset_equals",
-      "entity_ids": [
-        "n.investor"
-      ],
-      "relation_ids": [
-        "e.holds"
-      ],
-      "feed": "ferrow-vdr-packet",
-      "params": {
-        "match": {
-          "subject": "ferrow-systems",
-          "attribute": "vdr.holding.ownership_fd",
-          "period": "2026-03-31"
-        },
-        "field": "value",
-        "expected": 8.5,
-        "tolerance": 0
-      }
-    },
-    {
       "claim_id": "update.c66.fair-value-absence",
       "text": "The GP mark is a typed Absence: not_marked",
       "kind": "dataset_equals",
@@ -1334,7 +1476,7 @@
     },
     {
       "claim_id": "update.c72.collapse-holds",
-      "text": "Every Update node carries its collapse key and no two nodes share one (sealed Q2 cash and VDR cash stay two nodes)",
+      "text": "Every Update node carries its collapse key and no two nodes share one (sealed prior cash and VDR cash stay two nodes)",
       "kind": "rule_holds",
       "entity_ids": [
         "n.pv.q2.cash",
@@ -1434,7 +1576,7 @@
     },
     {
       "claim_id": "update.c77.average-refused",
-      "text": "The Update ban scan refuses an AVERAGE edge that blends the sealed and the ledger Q2 cash",
+      "text": "The Update ban scan refuses an AVERAGE edge that blends the sealed and the ledger prior cash",
       "kind": "rule_holds",
       "entity_ids": [
         "n.pv.q2.cash"

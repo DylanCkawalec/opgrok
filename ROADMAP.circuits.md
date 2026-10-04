@@ -41,7 +41,7 @@ Share of ERD nodes + edges backed by a verified Mode 1 certificate (`certified` 
 |---|---|---|---|---|---|---|---|---|---|
 | `supergrok.sandbox.oscillator` | 5 | 0 | 3 | 0 | 0 | 0 | 2 | **60.0%** | 100.0% |
 | `tracn.desk` | 11 | 9 | 0 | 1 | 1 | 0 | 0 | **81.8%** | 100.0% |
-| `update` | 133 | 119 | 0 | 2 | 6 | 6 | 0 | **89.5%** | 95.2% |
+| `update` | 137 | 123 | 0 | 2 | 6 | 6 | 0 | **89.8%** | 95.3% |
 
 ## Legend
 
