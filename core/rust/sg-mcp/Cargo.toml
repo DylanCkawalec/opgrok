@@ -22,3 +22,7 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 anyhow = { workspace = true }
 clap = { workspace = true }
+
+# supergrok-tracn mode tag (enforced by modes/gate). Legacy v1.0.0 factory: not a circuit.
+[package.metadata.supergrok]
+mode = "control-plane"

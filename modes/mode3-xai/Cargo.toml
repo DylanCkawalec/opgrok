@@ -1,0 +1,31 @@
+[package]
+name = "opgrok-mode3-xai"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "supergrok-tracn Mode 3: xAI predicted responses against a specific ERD slice. Output is always generated and uncertified."
+publish = false
+build = "build.rs"
+
+[package.metadata.supergrok]
+mode = "mode3"
+
+[features]
+default = []
+# Live HTTPS transport to api.x.ai. Off by default: the default build and all unit
+# tests never touch the network.
+http = ["dep:ureq"]
+
+[dependencies]
+opgrok-circuit-artifact = { path = "../artifact" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+ureq = { version = "2.12", optional = true, features = ["json"] }
+
+[[bin]]
+name = "opgrok-m3"
+path = "src/bin/opgrok-m3.rs"

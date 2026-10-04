@@ -1,0 +1,301 @@
+{
+  "spec": "supergrok-tracn.roadmap.v1",
+  "title": "supergrok-tracn \u2014 local binary roadmap",
+  "description": "Each row is one binary circuit: a single context tool for agents, held in a measurable view (typed envelope). Facts come only from Mode 1 certificates (system, pinned source, or deterministic simulation). Mode 3 output is labeled `generated` and is never a fact. Machine-readable source: `ROADMAP.circuits.json`; routing: `modes/ROUTING.json`; constraints: `proofs/CONSTRAINTS.json`.",
+  "legend": {
+    "implemented": "builds, has tests, ran on this box",
+    "skeleton": "builds and is unit-tested; the external path (live xAI / HTTP) has not been exercised",
+    "planned": "named and routed, no code yet",
+    "legacy": "v1.0.0 factory binary; not a Mode 1/2/3 circuit yet (mixes local craft with xAI runs)",
+    "runtime_checked": "checked on each run's data only",
+    "lean_stated": "a Lean statement exists in proofs/ but has NOT been machine-checked (Lean is not installed here)",
+    "none": "no formal statement"
+  },
+  "circuits": [
+    {
+      "id": "m1.intake.certify",
+      "mode": "mode1",
+      "status": "implemented",
+      "binary": "opgrok-m1 certify",
+      "inputs": [
+        "intake digest (supergrok-tracn.intake.v1)",
+        "feeds.json (sha256-pinned datasets)",
+        "ERD graph.json"
+      ],
+      "outputs": [
+        "certificates/<cert-id>.json",
+        "envelopes/m1.intake.certify-*.json",
+        "INDEX.json"
+      ],
+      "provenance": [
+        "core",
+        "source",
+        "simulated"
+      ],
+      "proof": [
+        {
+          "constraint": "C-M1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-M2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-F1",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "HTTP feeds (m1.feed.http); claim kinds for collapse keys"
+    },
+    {
+      "id": "m1.trace",
+      "mode": "mode1",
+      "status": "implemented",
+      "binary": "opgrok-m1 trace",
+      "inputs": [
+        "certificate id | prediction id | ERD id",
+        "store"
+      ],
+      "outputs": [
+        "human-readable trace (binary, commit, source hash, steps, Mode 2 calls, reproduce command)"
+      ],
+      "provenance": [],
+      "proof": [
+        {
+          "constraint": "C-C1",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "--json output for the gateway relay"
+    },
+    {
+      "id": "m1.feed.http",
+      "mode": "mode1",
+      "status": "planned",
+      "binary": null,
+      "inputs": [
+        "https URL + expected sha256/ETag"
+      ],
+      "outputs": [
+        "pinned snapshot feeding m1.intake.certify"
+      ],
+      "provenance": [
+        "source"
+      ],
+      "proof": [
+        {
+          "constraint": "C-F1",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "snapshot-then-pin; no AI"
+    },
+    {
+      "id": "m2.graph.validate",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 graph-check",
+      "inputs": [
+        "TRACN room graph.json"
+      ],
+      "outputs": [
+        "envelope: counts, dangling/duplicate/forbidden/lineup arrays, topo order, mermaid"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-G1",
+          "status": "lean_stated"
+        },
+        {
+          "constraint": "C-G2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-G3",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-G4",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-G5",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-G6",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "run over every APPENDIX/<room>/docs/out/graph.json in CI"
+    },
+    {
+      "id": "m2.sim.oscillator",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 simulate",
+      "inputs": [
+        "k, c, x0, v0, dt, steps, error_bound"
+      ],
+      "outputs": [
+        "envelope: regime, samples, max error vs closed form, energy monotonicity"
+      ],
+      "provenance": [
+        "simulated"
+      ],
+      "proof": [
+        {
+          "constraint": "C-S1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-S2",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "template for other simulate-then-bound circuits"
+    },
+    {
+      "id": "m2.erd.usefulness",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 usefulness",
+      "inputs": [
+        "ERD graph.json",
+        "store (certificates + predictions)"
+      ],
+      "outputs": [
+        "envelope: per-element status, usefulness ratios, tagged mermaid ERD"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-U1",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "per-room trend over time"
+    },
+    {
+      "id": "m2.graph.collapse",
+      "mode": "mode2",
+      "status": "planned",
+      "binary": null,
+      "inputs": [
+        "graph.json",
+        "graph.schema.json (collapse rules)"
+      ],
+      "outputs": [
+        "envelope: nodes whose key != declared collapse"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [],
+      "next": "SCHEMA-ERD-FRONTIER-PLAN defect 7 as a deterministic check"
+    },
+    {
+      "id": "m3.xai.predict",
+      "mode": "mode3",
+      "status": "skeleton",
+      "binary": "opgrok-m3 predict",
+      "inputs": [
+        "m3 request (ERD ids, question, predicted_schema, appendix_folder)",
+        "ERD graph.json"
+      ],
+      "outputs": [
+        "predictions/<pred-id>.json (generated, uncertified)",
+        "envelope(mode3, staged)"
+      ],
+      "provenance": [
+        "generated"
+      ],
+      "proof": [
+        {
+          "constraint": "C-TB1",
+          "status": "lean_stated"
+        },
+        {
+          "constraint": "C-BO1",
+          "status": "lean_stated"
+        },
+        {
+          "constraint": "C-P1",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "first live run with --features http once a key is present; compare against a Mode 1 certificate",
+      "appendix_folder": "opgrok-gateway"
+    },
+    {
+      "id": "m3.question-matrix",
+      "mode": "mode3",
+      "status": "planned",
+      "binary": null,
+      "inputs": [
+        "ERD + probe catalog"
+      ],
+      "outputs": [
+        "matrix of generated predictions per (entity, probe)"
+      ],
+      "provenance": [
+        "generated"
+      ],
+      "proof": [],
+      "next": "stage under APPENDIX before any code",
+      "appendix_folder": "opgrok-gateway"
+    },
+    {
+      "id": "cp.opgrok-sg",
+      "mode": "control-plane",
+      "status": "legacy",
+      "binary": "opgrok-sg",
+      "inputs": [
+        "goal / intent text",
+        "core/skills registry"
+      ],
+      "outputs": [
+        "harness package under core/binaries/<slug>"
+      ],
+      "provenance": [],
+      "proof": [],
+      "next": "split: route/craft are Mode 2-like (local); `run` shells to Python that calls xAI (Mode 3)"
+    },
+    {
+      "id": "cp.opgrok-sg-mcp",
+      "mode": "control-plane",
+      "status": "legacy",
+      "binary": "opgrok-sg-mcp",
+      "inputs": [
+        "registry"
+      ],
+      "outputs": [
+        "skill JSON / tools manifest"
+      ],
+      "provenance": [],
+      "proof": [],
+      "next": "candidate Mode 2 (pure local read)"
+    },
+    {
+      "id": "cp.opgrok-sg-harness",
+      "mode": "control-plane",
+      "status": "legacy",
+      "binary": "opgrok-sg-harness",
+      "inputs": [
+        "goal"
+      ],
+      "outputs": [
+        "generated harness crate (calls xAI via curl)"
+      ],
+      "provenance": [],
+      "proof": [],
+      "next": "generated harnesses are Mode 3 and must stage in APPENDIX"
+    }
+  ]
+}

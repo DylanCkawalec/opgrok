@@ -211,6 +211,8 @@ Foreman rules: [`core/skills/opgrok/SKILL.md`](core/skills/opgrok/SKILL.md).
 
 ## More
 
+- [SUPERGROK_TRACN.md](SUPERGROK_TRACN.md) — supergrok-tracn research harness: Mode 1/2/3 circuits, certificates, roadmap board
+
 - [core/README.md](core/README.md) — kernel layout
 - [core/toolkit/README.md](core/toolkit/README.md) — runtime modules
 - [core/harness/SPEC.md](core/harness/SPEC.md) — harness law

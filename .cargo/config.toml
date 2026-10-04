@@ -1,0 +1,5 @@
+# Keep dependency resolution compatible with the workspace rust-version (1.85):
+# newer icu_* / idna_adapter releases need 1.86–1.88. Cargo.lock is gitignored, so
+# without this a fresh clone resolving the optional `http` feature can pick them.
+[resolver]
+incompatible-rust-versions = "fallback"

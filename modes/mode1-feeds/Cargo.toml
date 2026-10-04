@@ -1,0 +1,26 @@
+[package]
+name = "opgrok-mode1-feeds"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "supergrok-tracn Mode 1: typed intake digest -> verification against pinned feeds/datasets (+ Mode 2 compute) -> CERTIFICATE"
+publish = false
+build = "build.rs"
+
+[package.metadata.supergrok]
+mode = "mode1"
+
+[dependencies]
+opgrok-circuit-artifact = { path = "../artifact" }
+# Mode 1 may call Mode 2 pure compute in-process (never Mode 3).
+opgrok-mode2-runtime = { path = "../mode2-runtime" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+
+[[bin]]
+name = "opgrok-m1"
+path = "src/bin/opgrok-m1.rs"

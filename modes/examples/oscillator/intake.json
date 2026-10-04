@@ -1,0 +1,16 @@
+{
+  "spec": "supergrok-tracn.intake.v1",
+  "intake_id": "osc-intake-001",
+  "observed_at": "2026-10-03T20:00:00Z",
+  "graph": "graph.json",
+  "claims": [
+    {
+      "claim_id": "osc.s1.rk4-matches-prediction",
+      "text": "RK4 (dt=1e-3, 10k steps) stays within 1e-6 of the closed-form prediction for k=4, c=0.4",
+      "kind": "sim_prediction",
+      "entity_ids": ["n.system", "n.prediction"],
+      "relation_ids": ["e.predicts"],
+      "params": {"osc": {"k": 4.0, "c": 0.4, "x0": 1.0, "v0": 0.0, "dt": 0.001, "steps": 10000, "sample_every": 250, "error_bound": 1e-6}, "pointer": "/max_abs_error", "op": "le", "value": 1e-6}
+    }
+  ]
+}

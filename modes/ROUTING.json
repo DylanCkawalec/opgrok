@@ -1,0 +1,164 @@
+{
+  "spec": "supergrok-tracn.routing.v1",
+  "description": "Maps every circuit to exactly one mode, its crate and binary, and (Mode 3) its APPENDIX staging folder. Checked by `opgrok-mode-gate check` (cargo test -p opgrok-mode-gate).",
+  "modes": {
+    "mode1": {
+      "name": "Known Feed & Agent Loops (intake -> verification -> certificate)",
+      "dir": "modes/mode1-feeds",
+      "crate": "opgrok-mode1-feeds",
+      "latency": "external-feed-io",
+      "may_link": [
+        "shared",
+        "mode2"
+      ],
+      "must_not_link": [
+        "mode3",
+        "control-plane",
+        "AI clients"
+      ],
+      "emits": [
+        "certificate",
+        "envelope(mode1)"
+      ]
+    },
+    "mode2": {
+      "name": "Pure Local System Runtimes (no AI, no network)",
+      "dir": "modes/mode2-runtime",
+      "crate": "opgrok-mode2-runtime",
+      "latency": "local-compute",
+      "may_link": [
+        "shared"
+      ],
+      "must_not_link": [
+        "mode1",
+        "mode3",
+        "control-plane",
+        "network/HTTP/TLS/async-runtime/AI crates"
+      ],
+      "emits": [
+        "envelope(mode2)"
+      ]
+    },
+    "mode3": {
+      "name": "Dynamic xAI Context & Research Gateway (generated predictions only)",
+      "dir": "modes/mode3-xai",
+      "crate": "opgrok-mode3-xai",
+      "latency": "external-xai",
+      "may_link": [
+        "shared"
+      ],
+      "must_not_link": [
+        "mode1",
+        "mode2",
+        "control-plane"
+      ],
+      "emits": [
+        "prediction(generated, uncertified)",
+        "envelope(mode3, staged)"
+      ],
+      "staging": "APPENDIX/<folder>/docs/README.md must exist before a Mode 3 prototype is promoted"
+    },
+    "shared": {
+      "crate": "opgrok-circuit-artifact",
+      "dir": "modes/artifact",
+      "rules": "same dependency rules as mode2; links no workspace crate"
+    }
+  },
+  "circuits": [
+    {
+      "id": "m1.intake.certify",
+      "mode": "mode1",
+      "crate": "opgrok-mode1-feeds",
+      "binary": "opgrok-m1",
+      "command": "opgrok-m1 certify --intake <intake.json> --manifest modes/mode1-feeds/feeds.json --store <store>"
+    },
+    {
+      "id": "m1.trace",
+      "mode": "mode1",
+      "crate": "opgrok-mode1-feeds",
+      "binary": "opgrok-m1",
+      "command": "opgrok-m1 trace <cert-id|pred-id|erd-id> --store <store>"
+    },
+    {
+      "id": "m1.feed.http",
+      "mode": "mode1",
+      "crate": null,
+      "binary": null,
+      "command": null
+    },
+    {
+      "id": "m2.graph.validate",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 graph-check --graph <graph.json>"
+    },
+    {
+      "id": "m2.sim.oscillator",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 simulate [--k --c --dt --steps]"
+    },
+    {
+      "id": "m2.erd.usefulness",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 usefulness --graph <graph.json> --store <store>"
+    },
+    {
+      "id": "m2.graph.collapse",
+      "mode": "mode2",
+      "crate": null,
+      "binary": null,
+      "command": null
+    },
+    {
+      "id": "m3.xai.predict",
+      "mode": "mode3",
+      "crate": "opgrok-mode3-xai",
+      "binary": "opgrok-m3",
+      "command": "opgrok-m3 predict --request <req.json> --store <store> [--dry-run|--replay reply.json]",
+      "appendix_folder": "opgrok-gateway"
+    },
+    {
+      "id": "m3.question-matrix",
+      "mode": "mode3",
+      "crate": null,
+      "binary": null,
+      "command": null,
+      "appendix_folder": "opgrok-gateway"
+    },
+    {
+      "id": "cp.opgrok-sg",
+      "mode": "control-plane",
+      "crate": "opgrok-sg-cli",
+      "binary": "opgrok-sg",
+      "command": "opgrok-sg --repo . status|route|craft|..."
+    },
+    {
+      "id": "cp.opgrok-sg-mcp",
+      "mode": "control-plane",
+      "crate": "opgrok-sg-mcp",
+      "binary": "opgrok-sg-mcp",
+      "command": "opgrok-sg-mcp --repo . tools-manifest"
+    },
+    {
+      "id": "cp.opgrok-sg-harness",
+      "mode": "control-plane",
+      "crate": "opgrok-sg-harness",
+      "binary": "opgrok-sg-harness",
+      "command": "opgrok-sg-harness ..."
+    }
+  ],
+  "mode3_prototypes": [
+    {
+      "id": "m3.proto.desk-not-seen",
+      "engine": "m3.xai.predict",
+      "appendix_folder": "m3-desk-not-seen",
+      "status": "staged",
+      "request": "modes/examples/desk/m3-request.json"
+    }
+  ]
+}

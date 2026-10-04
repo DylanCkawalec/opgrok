@@ -1,0 +1,192 @@
+{
+  "spec": "supergrok-tracn.constraints.v1",
+  "description": "Every bound a circuit claims. `lean_stated` means a Lean theorem is written in proofs/SupergrokTracn/*.lean about a Nat/List model of the Rust function; it has NOT been machine-checked in this tree (no Lean toolchain on the box). Nothing here is `lean_verified`; the gate refuses that status unless proofs/lake-build.log records a successful `lake build`.",
+  "constraints": [
+    {
+      "id": "C-G1",
+      "circuit": "m2.graph.validate",
+      "statement": "If the validator reports no dangling edges, every edge endpoint is a node id.",
+      "rust": "opgrok_mode2_runtime::graph::validate (dangling)",
+      "lean": {
+        "file": "proofs/SupergrokTracn/Graph.lean",
+        "theorem": "SupergrokTracn.edgesClosed_sound"
+      },
+      "status": "lean_stated",
+      "tests": [
+        "graph::tests::defects_are_caught"
+      ]
+    },
+    {
+      "id": "C-G2",
+      "circuit": "m2.graph.validate",
+      "statement": "Node and edge ids are unique.",
+      "rust": "graph::validate (duplicate_ids)",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "graph::tests::defects_are_caught"
+      ]
+    },
+    {
+      "id": "C-G3",
+      "circuit": "m2.graph.validate",
+      "statement": "No edge uses a forbidden verb.",
+      "rust": "graph::validate (forbidden_present)",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "graph::tests::defects_are_caught"
+      ]
+    },
+    {
+      "id": "C-G4",
+      "circuit": "m2.graph.validate",
+      "statement": "Every lineup id resolves to a node or edge.",
+      "rust": "graph::validate (lineup_unresolved)",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "graph::tests::defects_are_caught"
+      ]
+    },
+    {
+      "id": "C-G5",
+      "circuit": "m2.graph.validate",
+      "statement": "No Draft id sits in lineup.spine or lineup.support.",
+      "rust": "graph::validate (draft_in_lineup)",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "graph::tests::defects_are_caught"
+      ]
+    },
+    {
+      "id": "C-G6",
+      "circuit": "m2.graph.validate",
+      "statement": "lineup.spine contains edge ids only (SCHEMA-ERD-FRONTIER-PLAN defect 2).",
+      "rust": "graph::validate (spine_not_edges)",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "graph::tests::defects_are_caught"
+      ]
+    },
+    {
+      "id": "C-S1",
+      "circuit": "m2.sim.oscillator",
+      "statement": "Discrete energy is non-increasing step to step (tolerance 1e-12\u00b7E0); continuous dE/dt = -c v^2 <= 0.",
+      "rust": "sim::simulate",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "sim::tests::default_run_passes_and_is_deterministic"
+      ]
+    },
+    {
+      "id": "C-S2",
+      "circuit": "m2.sim.oscillator",
+      "statement": "max |x_rk4 - x_exact| <= error_bound over the run.",
+      "rust": "sim::simulate",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "sim::tests::coarse_step_violates_error_bound"
+      ]
+    },
+    {
+      "id": "C-U1",
+      "circuit": "m2.erd.usefulness",
+      "statement": "An element counts as backed only via a verified, current-graph, certified, non-generated certificate.",
+      "rust": "usefulness::evaluate",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "usefulness::tests::refuted_and_tampered_never_back"
+      ]
+    },
+    {
+      "id": "C-M1",
+      "circuit": "m1.intake.certify",
+      "statement": "Each intake claim yields exactly one sealed certificate (certified, refuted, or inconclusive).",
+      "rust": "store::certify",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "e2e::desk_intake_certifies_refutes_and_traces"
+      ]
+    },
+    {
+      "id": "C-M2",
+      "circuit": "m1.intake.certify",
+      "statement": "No certificate carries provenance=generated with verdict certified.",
+      "rust": "cert::Certificate::seal",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "cert::tests::generated_never_certifies_and_mode_is_mode1"
+      ]
+    },
+    {
+      "id": "C-F1",
+      "circuit": "m1.intake.certify",
+      "statement": "Feed bytes must match the manifest sha256 pin; a mismatch can never certify.",
+      "rust": "feed::LocalFileFeed::fetch",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "feed::tests::pin_mismatch_fails_closed",
+        "e2e::tampered_dataset_pin_is_inconclusive_not_certified"
+      ]
+    },
+    {
+      "id": "C-C1",
+      "circuit": "m1.trace",
+      "statement": "A certificate's id is re-derived and its sha256 recomputed before it is explained.",
+      "rust": "Certificate::verify",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "cert::tests::seal_verify_and_tamper"
+      ]
+    },
+    {
+      "id": "C-TB1",
+      "circuit": "m3.xai.predict",
+      "statement": "Token bucket never exceeds capacity: refill(t, cap, r, dt) <= cap.",
+      "rust": "opgrok_mode3_xai::limiter::refill",
+      "lean": {
+        "file": "proofs/SupergrokTracn/RateLimit.lean",
+        "theorem": "SupergrokTracn.refill_le_cap"
+      },
+      "status": "lean_stated",
+      "tests": [
+        "limiter::tests::refill_never_exceeds_cap"
+      ]
+    },
+    {
+      "id": "C-BO1",
+      "circuit": "m3.xai.predict",
+      "statement": "Backoff delay is capped: min(cap, base*2^n) <= cap.",
+      "rust": "opgrok_mode3_xai::limiter::backoff_delay",
+      "lean": {
+        "file": "proofs/SupergrokTracn/RateLimit.lean",
+        "theorem": "SupergrokTracn.backoff_le_cap"
+      },
+      "status": "lean_stated",
+      "tests": [
+        "limiter::tests::backoff_is_capped_and_jitter_bounded"
+      ]
+    },
+    {
+      "id": "C-P1",
+      "circuit": "m3.xai.predict",
+      "statement": "A prediction is provenance=generated, status=uncertified, targets ERD ids, and names its APPENDIX folder.",
+      "rust": "cert::Prediction::check_rules",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "contract::tests::strict_reply_parsing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "supergrok.sandbox.graph",
+  "specVersion": 1,
+  "app": "supergrok.sandbox.oscillator",
+  "nodes": [
+    {"id": "n.system", "kind": "system", "trust": "Saved", "p": {"model": "x'' + c x' + k x = 0", "k": 4.0, "c": 0.4}},
+    {"id": "n.prediction", "kind": "prediction", "trust": "Saved", "p": {"form": "closed-form underdamped solution"}},
+    {"id": "n.bound", "kind": "bound", "trust": "Draft", "p": {"statement": "RK4 global error is O(dt^4)"}}
+  ],
+  "edges": [
+    {"id": "e.predicts", "v": "PREDICTS", "from": "n.system", "to": "n.prediction", "trust": "Saved", "p": {}},
+    {"id": "e.bounded_by", "v": "BOUNDED_BY", "from": "n.prediction", "to": "n.bound", "trust": "Draft", "p": {}}
+  ],
+  "lineup": {"spine": ["e.predicts"], "support": [], "gaps": [], "bans": [], "omit": []},
+  "forbidden": "AVERAGE"
+}
