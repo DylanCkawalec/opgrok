@@ -1,0 +1,10 @@
+<!-- SCAFFOLD-STUB: mirrors APPENDIX/desk/docs/PACK.md (structure only; the baseline is a read-only reference). Replace with bin-concept-update's own content. -->
+
+# PACK — Desk note
+
+_SCAFFOLD-STUB_
+
+## Lineup
+
+_SCAFFOLD-STUB_
+

@@ -14,6 +14,8 @@ members = [
     "modes/gate",
     # bin-concepts: one folder per app concept (see concepts/README.md)
     "concepts/bin-concept-desk/crate",
+    "concepts/bin-concept-update/kpi",
+    "concepts/bin-concept-update/crate",
 ]
 default-members = [
     "core/rust/sg-runtime",
@@ -27,6 +29,8 @@ default-members = [
     "modes/mode4-verify",
     "modes/gate",
     "concepts/bin-concept-desk/crate",
+    "concepts/bin-concept-update/kpi",
+    "concepts/bin-concept-update/crate",
 ]
 # Generated harness crates must never join this workspace.
 exclude = ["core/binaries", "concepts/bin-concept-template"]
