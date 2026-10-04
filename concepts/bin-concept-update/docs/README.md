@@ -4,8 +4,8 @@ title: "bin-concept-update — Update (app 7) as a binary concept"
 status: canonical
 authority: entry point; MASTER.md (UPD-100) is the charter, SEARCH-MATRIX.md (UPD-020) the lookup
 layer: entry
-tags: [update, investor-update, lp-report, binary-concept, synthetic]
-summary: "What Update is, the golden path in one screen, where everything lives, how to run it and how to verify it."
+tags: [update, investor-update, lp-report, binary-concept, synthetic, north-star, aha-story]
+summary: "What Update is, what success looks like for each reader, a worked Q3 story, the golden path in one screen, where everything lives, how to run it and how to verify it."
 references: [UPD-001, UPD-010, UPD-020, UPD-100, UPD-102, UPD-103, UPD-206]
 ---
 
@@ -18,6 +18,34 @@ After the VDR closes a round, the founder owes investors a monthly or quarterly 
 Workspace memory after the seal: *Ferrow Systems Inc. (SYNTHETIC), 2026-Q3, quarterly, sealed v1, 17 of 17 required, 4 contradictions kept with their deltas, 20 of 20 canvas values equal their certificates, 3 holders, 3 asks (one carried from Q2).*
 
 Every figure here is **SYNTHETIC**: a fictional company (Ferrow Systems Inc.) and three fictional holders (Larkspur Seed Fund I, Cobalt Ridge Ventures II, Harbor Angels 2026). No xAI call was made; Mode 3 is a labelled replay fixture.
+
+## What success looks like
+
+Update succeeds when everyone who touches an investor update ends the period with less work and more trust than an email gives them. These are the end states it is built toward. Each one names the behavior that produces it and the place it is proved today, on the synthetic fixtures. [PRD.md §Success measures](PRD.md) (UPD-102) says plainly which measures are measured today and which are still targets.
+
+| For | Success looks like | Produced by | Shown today |
+|---|---|---|---|
+| **The founder** | The quarterly update takes minutes, because most of it is already filled. The sealed data room supplies who the company is and who holds it; the locked exports supply every KPI. The founder makes a handful of decisions and seals. | Onboarding from the VDR (`onboard`, PRD §Onboarding) → **first update mostly prefilled**. Mode 2 KPI circuits (`kpi::derive`) → **no KPI typed by hand**. The gate lists exactly what is left (PRD §Readiness). | 13 of 17 required slots are filled for the founder (3 prefilled as Draft from the VDR, 8 KPIs and 2 reconciliations computed). The Q3 room needed 5 owner-only decisions: 1 ledger lock and 4 acknowledgements. No session has been timed yet. |
+| **The founder** | Every number is defensible. When an investor asks where a figure came from, the answer is one lookup: a certificate over a pinned export. | Mode 1 certificates (MASTER 4.1); the cross-check (MASTER 4.2) → **the canvas cannot drift**; `trace <id>`. | 81 of 83 claims certified; the other two are shown, not hidden. 20 of 20 canvas values equal their certificates. |
+| **The investor** | They trust every figure without chasing it. Each figure names its certificate, and nothing is averaged or quietly edited. | FACTS lines that carry certificate ids (`project::packet_pdf`); the AVERAGE and RESTATE_SILENT bans (MASTER 4.3) → **no blended figures**. | All 8 FACTS lines in the sealed PDF name their certificate, and Mode 4 Q3 checks that each named certificate verifies and is certified. |
+| **The investor** | They see contradictions before they become surprises. A figure that disagrees with the last update or the data room prints both values and the delta, with the founder's acknowledgement, in the same packet. | The contradiction gate (slot 19; PRD §Readiness term 2; MASTER 4.6) → **no surprise restatements**. Supersession instead of edits (MASTER 4.8) → **corrections stay on the record**. | 4 of 4 seeded mismatches caught in Q3. `smoke unacked` stops until each is acknowledged; `smoke restated` prints 2 of 2 restatements. |
+| **The LP** | A portfolio roll-up with no retyping. The fund's row fills from the same certified nodes the investors saw. | The LP roll-up (`project::lp_rollup`; slot 27; PRD §Sealed artifact) → **no retyping**. | Larkspur's row: 9 of 12 fields Saved, each with its certificate; the other 3 are typed Absences for the GP's own marks. None is typed by hand. |
+| **The LP** | Figures are comparable across companies: the same definitions, field names and units. | The KPI catalog with printed definitions (`schemas/kpi.catalog.json`); an ILPA-analog field name on every roll-up field. | One company in the fixtures, so cross-company comparison is still a target. |
+| **The fund** | Reporting compounds into private memory. Each sealed packet becomes what the next one reconciles against; answered questions are remembered; asks carry forward with their history. | The profile shelf `tracn.update` (APP-MATRIX §Final layer); the two legal starts (MASTER §3); `history::ask_lifecycle`. | The Q3 room recalls the sealed Q2 packet by hash and reconciles against it; 2 answered questions are remembered; 1 ask is carried from Q2. |
+
+## The aha: Ferrow closes Q3
+
+Every fact in this story is read from the SYNTHETIC fixtures in `inputs/` and the outputs in `out/`. Nothing was added for the telling.
+
+Ferrow Systems closed its seed round in a data room sealed at 2026-03-31. When the founder opens the Q3 2026 room, the issuer, the cadence and the three holders of record are already there, carried from the sealed VDR artifact: Larkspur Seed Fund I at 8.5% fully diluted, Cobalt Ridge Ventures II at 17.0%, and Harbor Angels 2026 at 2.3%. The founder locks the ledger export and sets the cut-off to 2026-10-02. MRR, ARR, revenue, growth, cash, burn, runway and headcount compute themselves.
+
+The founder's draft says runway is 18.0 months, typed as an estimate. Update works runway out from the evidence instead: bank cash of $4,802,900 at 2026-09-30, over a trailing three-month burn of $303,033.33 a month, gives 15.8 months. The draft figure is refuted (claim c26), and the room keeps the difference as a contradiction (`e.c.st.runway`, −2.2 months) instead of quietly picking one. It finds three more. The sealed Q2 update printed runway of 20.8 months, where the restated Q2 figure is 20.6. It printed June cash of $5,762,000, where the June bank statement says $5,712,000, because a deposit had not cleared. And the data room showed ARR of $1,560,000 (contracted, including signed-not-live), where 12 × live MRR at the same date is $1,488,000.
+
+The room will not seal until the founder deals with each one. The founder restates on the evidence: the bank and ledger figures are the figures of record, the 18.0 estimate stays visible as the draft it was, and all four differences are acknowledged, so each prints with both values and the delta. When Cobalt Ridge asks whether the restated June cash balance is final, the answer cites the June bank statement and explains the uncleared deposit. The helper's draft prose had also said "Runway is roughly 18 months"; numerals.scan dropped that sentence because its figure is not the certified one.
+
+Then Build: 17 of 17 required slots, 4 of 4 contradictions acknowledged, 20 of 20 canvas values equal to their certificates. The packet seals as version 1, and the room writes a view for each reader. Each investor sees only their own stake. Larkspur's LP row fills from the same certified figures, with the GP's mark left as a typed Absence. Every figure printed as a fact names a certified certificate. The one figure that could not be checked, September customers (no CRM export was attached), prints as Needs evidence rather than as a number.
+
+The aha for the investor is not the chart. It is that the runway they read is the runway the bank statement supports, and that the three older figures that changed are in front of them, explained, before they had to ask. (Nothing is emailed from this concept: the views are files, and delivery is on the road ahead in [PRD.md §The road to success](PRD.md).)
 
 ## The golden path (one period, one screen)
 
@@ -37,6 +65,8 @@ Every figure here is **SYNTHETIC**: a fictional company (Ferrow Systems Inc.) an
 
 | If you need… | Go to |
 |---|---|
+| What success looks like, and how it is measured | §What success looks like above; [PRD.md](PRD.md) §Success measures (UPD-102) |
+| The open gaps, framed as the road to success | [PRD.md](PRD.md) §The road to success; [SEARCH-MATRIX.md](SEARCH-MATRIX.md) §8 (U01–U13) |
 | The charter: what holds, numbered, and what is still outside | [MASTER.md](MASTER.md) (UPD-100) |
 | A quick lookup of any slot, relation, role, view, blocker, or drift item | [SEARCH-MATRIX.md](SEARCH-MATRIX.md) (UPD-020) |
 | Every file with its id, the tie graph, the glossary | [MASTER-APPENDIX.md](MASTER-APPENDIX.md) (UPD-010) |

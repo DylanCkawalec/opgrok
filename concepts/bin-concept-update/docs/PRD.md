@@ -4,12 +4,28 @@ title: "Update — plan and PRD"
 status: canonical
 authority: product law for the Update room; MASTER.md (UPD-100) wins on invariants, slots.catalog.csv wins on slot rows
 layer: product
-tags: [prd, slots, acceptance, investor, lp, cadence, supersession, asks, onboarding]
-summary: "The problem worth solving, who it is for, every slot with its completion rule, the reader experiences, and the acceptance gates before anyone calls Update integrable."
-references: [UPD-100, UPD-103, UPD-205, UPD-400, UPD-401, UPD-403]
+tags: [prd, north-star, success-measures, slots, acceptance, investor, lp, cadence, supersession, asks, onboarding, road-to-success]
+summary: "The product intention and what success looks like for each reader, the problem worth solving, who it is for, every slot with its completion rule, the reader experiences, the acceptance gates, the success measures (measured vs target), and the road to success."
+references: [UPD-000, UPD-020, UPD-100, UPD-103, UPD-200, UPD-201, UPD-204, UPD-205, UPD-400, UPD-401, UPD-403, UPD-512]
 ---
 
 # Update — plan and PRD
+
+## Product intention
+Update turns the investor update from a hand-typed email into a sealed packet that fills itself from two things the company already has: its own exports, and the data room its investors relied on at the close. The intention is simple to state. After a round closes, every figure an investor reads can be traced to its evidence, every change from what they saw before is shown, explained and acknowledged, and the same certified figures reach each fund's LP report without anyone typing them again. The aim is that the founder spends minutes on it, not an afternoon, and stands behind every number. This is app 7 of the TRACN private-memory rooms: it reads the same Current Context the VDR room sealed and keeps it honest every period after.
+
+## What success looks like
+The north star is a reporting loop in which nobody has to take a figure on faith. Each end state below is concrete, names the behavior that produces it, and points to its measure in [§Success measures](#success-measures). The README (UPD-000) tells the same thing as a worked Q3 story.
+
+| # | For | End state | Behavior that produces it | Doc IDs | Measures |
+|---|---|---|---|---|---|
+| N1 | Founder | The quarterly update takes minutes because most of it is already filled. | Onboarding from the VDR → first update mostly prefilled; Mode 2 circuits → no KPI typed by hand; the gate lists exactly what is left | §Onboarding, §Readiness; MASTER §3; APP-MATRIX (UPD-103) golden path A | S6, S7, S8 |
+| N2 | Founder | Every number is defensible: one lookup from figure to certificate to pinned export. | Mode 1 certificates; trust projection; cross-check; `trace` | MASTER 4.1, 4.2; LOOP (UPD-200) `update.trace` | S1, S2, S3 |
+| N3 | Investor | They trust every figure without chasing it. | FACTS lines carry certificate ids; AVERAGE, RESTATE_SILENT and ESTIMATE are refused | MASTER 4.3, 4.4; §Refuses | S2, S11 |
+| N4 | Investor | They see contradictions before they become surprises. | Contradiction gate → no surprise restatements; supersession → corrections stay on the record | §Readiness terms 2 and 6; §History and supersession; MASTER 4.6, 4.8 | S4, S5 |
+| N5 | LP | A portfolio roll-up with no retyping. | LP roll-up from the same certified nodes → no retyping; reader views → each fund sees its own row | §Sealed artifact; slot 27; MASTER 4.9 | S9, S10 |
+| N6 | LP | Figures are comparable across companies. | One KPI catalog with printed definitions; ILPA-analog field names on the roll-up | `schemas/kpi.catalog.json`; `lp-rollup.schema.json` (UPD-512) | S13 |
+| N7 | Fund | Reporting compounds into private memory. | Each sealed packet is recalled by hash as the next period's reconciliation target; Questions are remembered; asks carry forward | MASTER §3; APP-MATRIX §Final layer; §Asks lifecycle | S14 |
 
 ## User problem worth validating
 After a round closes, the founder owes investors an update every month or quarter, and every fund owes its LPs a portfolio report. Both are hand-written. The KPI table in the email cannot be checked: nobody can tell which figure came from the bank statement, which was typed from memory, which was quietly restated since the last update, or whether the ARR in this update is the ARR the VDR packet showed at the close. Each fund then retypes the same figures into its LP report, and the error travels three times.
@@ -128,6 +144,41 @@ Founder side: `out/packet/update-packet.json`, `.csv`, `.pdf` (FACTS, TRENDS wit
 | 3 | **PCVC**: the helper never writes a number or a Saved node | `pcvcSavedWrites` 0, numerals.scan, c77–c81 | a live helper behind the routing |
 | 4 | **Web + output**: the PDF and the views say only what the packet says | `is_subset` per view, chart check, `m2.letter.subset` | the Vue app |
 | 5 | **Security + recovery**: owner-only writes, reader isolation, supersession instead of edits | permissions blocker, `smoke forged`, `smoke restated`, visibility catalog | real auth, RLS, signer identity |
+
+## Success measures
+Each measure maps an output the build already writes to the outcome it stands for. **Measured** means the number below was produced by this concept's build on the SYNTHETIC fixtures and can be re-run. **Target** means the measure is defined but needs something that is not here yet (real users, more companies, a server). A measured number on fixtures shows that the mechanism works; it is not evidence of adoption.
+
+| ID | Outcome (north star) | Metric | Today | Where it is written | Status |
+|---|---|---|---|---|---|
+| S1 | Every number defensible (N2) | Usefulness: share of ERD elements (55 nodes + 82 edges) backed by a certified certificate | 0.898 (123 of 137); backed vs generated 0.953 | `out/usefulness/tracn.update.json`; Mode 4 Q2 | Measured |
+| S2 | Every number defensible (N2, N3) | Claims certified / refuted / inconclusive | 81 / 1 / 1 of 83. Both exceptions are intended and printed: c26 (the draft's 18.0-month runway) is refuted, c04 (September customers, no CRM export) is inconclusive | `out/INDEX.json`, `out/certificates/` | Measured |
+| S3 | The canvas cannot drift (N2) | Canvas values equal to their certified value | 20 of 20; `smoke drift` stops on a $1,000 edit | packet `readiness.crossCheck`; `out/smoke/SMOKE-RESULTS.json` | Measured |
+| S4 | No surprise restatements (N4) | Seeded mismatches caught and printed with both figures and the delta | 4 of 4 in Q3; 2 of 2 restatements printed and acknowledged in v2 (`restated`) | packet `conflicts[]`, `restatements[]` | Measured |
+| S5 | The gate holds (N4) | Smoke paths that end as designed (4 seal, 4 must stop), byte-stable across two runs | 8 of 8 | `out/smoke/SMOKE-RESULTS.json`; SMOKE (UPD-201) | Measured |
+| S6 | First update mostly prefilled (N1) | Required slots filled for the founder (prefilled as Draft or computed) | 13 of 17: 3 from the VDR seed (issuer, period, cadence), 8 KPI slots and 2 reconciliations computed by Mode 2 | `schemas/slots.catalog.csv`, `out/onboarding/`, `inputs/datasets/update-kpi-derived.v1.csv` | Measured (counted from the catalog and fixtures) |
+| S7 | Most checks answer themselves (N1) | Hidden probes resolved by core memory, a Mode 1 certificate or a Mode 2 circuit, with no owner note | 17 of 41 (core memory 7, Mode 2 7, Mode 1 3) | `out/probe-resolution.json` | Measured |
+| S8 | The update takes minutes (N1) | Proxy for time-to-seal: owner-only decisions per sealed period, and KPI figures the founder must type | 5 decisions (1 ledger lock, 4 acknowledgements); 0 KPI figures (the draft is optional) | `inputs/sources/ferrow-room-notes.v1.csv` (`source = full_owner`) | Measured proxy. **Target:** about ten minutes to seal in a timed session with a real founder (Acceptance gate 1) |
+| S9 | No retyping for LPs (N5) | LP roll-up fields filled from certified nodes, against fields typed by hand | 9 Saved fields, each naming its certificate, plus 3 typed Absences (GP mark, assessment, TTM revenue); 0 typed | `out/packet/lp-rollup.json` | Measured |
+| S10 | Each reader sees only their part (N5) | Reader views proven to be subsets of the sealed packet | 7 of 7 (founder, 3 investors, 2 LPs, observer) | `views::is_subset` at build; `out/packet/views/` | Measured |
+| S11 | No helper-made number (N3) | Saved writes by pcvc or Mode 3; helper sentences kept by numerals.scan | 0 Saved writes; 7 of 10 replay sentences kept (the 3 dropped include "Runway is roughly 18 months") | packet `pcvcSavedWrites`, `narrative.rejected` | Measured |
+| S12 | Same context, same bytes (all) | Consecutive rebuilds at the fixed point are byte-identical | yes (see PASS-LOG, UPD-204) | PASS-LOG; QUALITY-REVIEW (UPD-030) | Measured |
+| S13 | Comparable across companies (N6) | Roll-ups from two or more companies with the same definitions and field names | one company in the fixtures | — | **Target** |
+| S14 | Memory compounds (N7) | Periods that reconcile against the prior sealed packet by hash; Questions answered once and remembered | Q3 reconciles to sealed Q2 (c48); 2 of 3 Questions answered and remembered, 1 open | packet `history[]`, `questions[]` | Measured on two periods. **Target:** a multi-period, multi-company shelf |
+| S15 | Investors trust without chasing (N3) | Share of investors in a session who can name the certificate behind any figure they are shown | not run | — | **Target** (Acceptance gate 1) |
+
+## The road to success
+The open gaps are listed here as the steps between this concept and the end states above. None of them is hidden, and none is solved by a fixture or by prose. Their IDs are the drift register in [SEARCH-MATRIX.md](SEARCH-MATRIX.md) §8.
+
+| Step | Gap today | What closing it makes possible |
+|---|---|---|
+| Real auth and a server | U01 (the note's `source` column is trusted as its author), U02 (views are files), U06 (the cross-check runs at compile, not on every write) | N2–N5 for real readers: views served per session, owner-only writes enforced by identity, drift refused on every write |
+| A live helper | U04 (Mode 3 is a replay fixture), U05 (the monthly room drops 7 of 10 replay sentences) | Highlights and lowlights drafted for the founder, still filtered by numerals.scan (N1) |
+| Live feeds | bank and billing feeds are not built; fixtures only | The update that truly fills itself each period (N1) |
+| Signed artifacts | U03 (the VDR artifact is trusted by hash, not by signer) | Onboarding an investor can verify end to end (N2) |
+| Reader notification | U07 | Readers hear about a superseding version the day it seals (N4) |
+| Model-checked behavior | U09 (TLA+ `ToolDoc.tla.md` is written but not checked by TLC) | The state machine proved beyond the tests that already hold it |
+| A one-pass fixed point | U13 (certificate c76 binds the previous build's `out/sources/source.json`, so outputs settle on the second build after a change) | A rebuild that is byte-identical on the first pass |
+| SQL, FX, accessibility, real frames | U08, U11, U12, U10 | A database generated from the grammar, multi-currency KPIs (N6), an accessible PDF, frames from the real app |
 
 ## Refuses
 A figure that no certificate backs; a canvas value that differs from its certificate; an AVERAGE of two figures; editing a sealed figure (RESTATE_SILENT); a helper-made figure (ESTIMATE, a forecast node, origin pcvc or model); a narrative sentence whose figure is not the display of a cited Saved node; a hedge token in a letter line; a source dated after the cut-off; an owner-only note written by anyone else; a view that shows a reader something the catalog hides; a supersession whose pinned hash does not match.
