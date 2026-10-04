@@ -145,7 +145,7 @@ svg .e{{fill:none;stroke:#b8c0cc;stroke-width:1}} svg .e.certified{{stroke:#48a8
 <section id="canvas"><h2>What happened this period, and which figures are certified?</h2>
 <div class="legend"><span class="pill certified">C certified</span><span class="pill">S simulated</span><span class="pill generated">G generated (prediction, never a fact)</span><span class="pill refuted">R refuted / I inconclusive</span><span class="pill">- uncovered</span><span class="pill refuted">orange edge = CONTRADICTS</span></div>
 <div id="frame"></div>
-<h3>ERD (pack graph, tagged by certificate status)</h3>
+<h3 id="erdh">ERD (pack graph, tagged by certificate status)</h3>
 {svg}
 </section>
 </main>
@@ -155,16 +155,17 @@ const D = {data_s};
 const frame = new URLSearchParams(location.search).get("frame") || "05";
 const STATES = {{"01":"Unbound","02":"Filling","03":"Proposal (helper Draft)","04":"Contradiction and Absence","05":"Ready","06":"Sealed packet"}};
 document.getElementById("state").textContent = frame + " " + STATES[frame];
+if (frame <= "04") document.getElementById("erdh").textContent = "ERD as sealed at the end of this build (reference; this frame shows an earlier state)";
 const el = h => {{ const d = document.createElement("div"); d.innerHTML = h; return d; }};
 const rail = document.getElementById("rail"), f = document.getElementById("frame"), P = D.packet;
-rail.append(el(`<h2>Face ${{P.readiness.requiredResolved}} / ${{P.readiness.required}} required</h2>`));
+rail.append(el(frame <= "03" ? (frame === "01" ? `<h2>Face 0 / ${{P.readiness.required}} required</h2>` : `<h2>Face: filling (${{P.readiness.required}} required)</h2>`) : `<h2>Face ${{P.readiness.requiredResolved}} / ${{P.readiness.required}} required</h2>`));
 (P.kpis||[]).forEach(k => {{
   let st = k.trustState, label = st === "Saved" ? k.display : (k.absenceCode || st);
   if (frame === "01") {{ st = "none"; label = "waits"; }}
   if (frame === "02" && st === "Saved" && ["growth","runway","burn"].includes(k.kpiRole)) {{ st = "Draft"; label = "computing"; }}
   rail.append(el(`<div class="row"><span>${{k.label}}</span><span class="pill ${{st}}">${{label}}</span></div>`));
 }});
-rail.append(el(`<h3>Probes resolved at</h3>`));
+rail.append(el(`<h3>Probes resolved at${{frame <= "04" ? " (end of build)" : ""}}</h3>`));
 Object.entries(D.probes||{{}}).forEach(([k,v]) => rail.append(el(`<div class="row"><span>${{k}}</span><span class="pill">${{v}}</span></div>`)));
 if (D.smoke) {{ rail.append(el(`<h3>Smoke</h3>`)); (D.smoke.results||[]).forEach(s => rail.append(el(`<div class="row"><span>${{s.scenario}}</span><span class="pill ${{s.pass?'certified':'refuted'}}">${{s.status}} ${{s.pass?'as expected':'UNEXPECTED'}}</span></div>`))); }}
 if (frame === "01") f.append(el(`<p>Unbound. The room has a company and a cut-off; no export is pinned yet.</p>`));
