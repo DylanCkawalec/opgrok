@@ -387,19 +387,130 @@ impl fmt::Display for EnvelopeError {
 
 impl std::error::Error for EnvelopeError {}
 
-/// Canonical JSON: object keys sorted, no insignificant whitespace. Independent of
-/// serde_json's `preserve_order` feature so hashes stay stable under feature unification.
+/// Canonical JSON, byte-identical to TRACN room-kernel `canonical()` in
+/// `room-kernel/src/hash.ts` (`JSON.stringify(sortValue(value))`), so opgrok seals and
+/// production hashes agree. Independent of serde_json's `preserve_order` feature.
+///
+/// Matches the ECMAScript semantics room-kernel inherits (cross-checked by
+/// `tests/canonical_xcheck.rs` against the real hash.ts; see `xcheck/run.sh`):
+/// - **Key order:** array-index keys ("0".."4294967294", no leading zeros) come first in
+///   numeric order, because JS objects enumerate them first whatever the insertion order;
+///   every other key follows, sorted by UTF-16 code units (`Array.prototype.sort`).
+/// - **`__proto__` keys are dropped**, because `out["__proto__"] = v` in sortValue sets the
+///   prototype instead of an own property. Concepts must never use that key.
+/// - **Numbers** print as `Number.prototype.toString`: `1.0` is `1`, `-0` is `0`, `1e21` is
+///   `1e+21`, `1e20` is `100000000000000000000`, `1e-6` is `0.000001`; integers beyond
+///   2^53 are rounded to the nearest f64 first, as `JSON.parse` does.
+/// - **Strings** escape exactly as `JSON.stringify` (`\b \f \n \r \t`, other controls as
+///   lowercase `\u00xx`, U+2028/U+2029 and DEL left raw), which serde_json already matches.
 pub fn canonical_json(v: &Value) -> String {
     let mut s = String::new();
     write_canonical(v, &mut s);
     s
 }
 
+/// ECMAScript array index: canonical decimal string of an integer in 0..2^32-1.
+fn js_array_index(k: &str) -> Option<u32> {
+    if k.is_empty() || k.len() > 10 || !k.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    if k.len() > 1 && k.starts_with('0') {
+        return None;
+    }
+    let n: u64 = k.parse().ok()?;
+    (n < u32::MAX as u64).then_some(n as u32)
+}
+
+fn js_key_order(a: &str, b: &str) -> std::cmp::Ordering {
+    match (js_array_index(a), js_array_index(b)) {
+        (Some(x), Some(y)) => x.cmp(&y),
+        (Some(_), None) => std::cmp::Ordering::Less,
+        (None, Some(_)) => std::cmp::Ordering::Greater,
+        (None, None) => a.encode_utf16().cmp(b.encode_utf16()),
+    }
+}
+
+/// `Number.prototype.toString(10)` for a finite f64 (ECMA-262 Number::toString).
+/// Rust's `{:e}` gives the shortest round-trip digits, the same digit string JS picks.
+pub fn js_number_to_string(f: f64) -> String {
+    if f == 0.0 || !f.is_finite() {
+        // serde_json Values are always finite; -0 prints as "0" like JS.
+        return "0".into();
+    }
+    let a = f.abs();
+    let mut sci = format!("{:e}", a);
+    // Shortest mode can round a halfway tie up; ECMA-262 picks the candidate closest to
+    // the exact value and, on a tie, the even one. Rust's exact mode rounds half to even,
+    // so re-round the exact value to the same digit count and keep it if it round-trips.
+    let k0 = sci
+        .split_once('e')
+        .map_or(1, |(m, _)| m.chars().filter(|c| c.is_ascii_digit()).count());
+    let exact = format!("{:.*e}", k0 - 1, a);
+    if exact != sci && exact.parse::<f64>().ok() == Some(a) {
+        sci = exact;
+    }
+    let (mant, exp) = sci
+        .split_once('e')
+        .expect("LowerExp always has an exponent");
+    let exp: i32 = exp.parse().expect("integer exponent");
+    let digits: String = mant.chars().filter(|c| *c != '.').collect();
+    let digits = match digits.trim_end_matches('0') {
+        "" => "0".to_string(),
+        d => d.to_string(),
+    };
+    let k = digits.len() as i32;
+    let n = exp + 1;
+    let mut s = String::new();
+    if f < 0.0 {
+        s.push('-');
+    }
+    if k <= n && n <= 21 {
+        s.push_str(&digits);
+        s.push_str(&"0".repeat((n - k) as usize));
+    } else if 0 < n && n <= 21 {
+        s.push_str(&digits[..n as usize]);
+        s.push('.');
+        s.push_str(&digits[n as usize..]);
+    } else if -6 < n && n <= 0 {
+        s.push_str("0.");
+        s.push_str(&"0".repeat((-n) as usize));
+        s.push_str(&digits);
+    } else {
+        s.push_str(&digits[..1]);
+        if k > 1 {
+            s.push('.');
+            s.push_str(&digits[1..]);
+        }
+        let e = n - 1;
+        s.push('e');
+        s.push(if e >= 0 { '+' } else { '-' });
+        s.push_str(&e.abs().to_string());
+    }
+    s
+}
+
+const JS_MAX_SAFE: u64 = 1 << 53;
+
+fn write_number(n: &serde_json::Number, out: &mut String) {
+    if let Some(i) = n.as_i64() {
+        if i.unsigned_abs() <= JS_MAX_SAFE {
+            out.push_str(&i.to_string());
+            return;
+        }
+    } else if let Some(u) = n.as_u64() {
+        if u <= JS_MAX_SAFE {
+            out.push_str(&u.to_string());
+            return;
+        }
+    }
+    out.push_str(&js_number_to_string(n.as_f64().unwrap_or(0.0)));
+}
+
 fn write_canonical(v: &Value, out: &mut String) {
     match v {
         Value::Object(m) => {
-            let mut keys: Vec<&String> = m.keys().collect();
-            keys.sort();
+            let mut keys: Vec<&String> = m.keys().filter(|k| k.as_str() != "__proto__").collect();
+            keys.sort_by(|a, b| js_key_order(a, b));
             out.push('{');
             for (i, k) in keys.iter().enumerate() {
                 if i > 0 {
@@ -421,6 +532,7 @@ fn write_canonical(v: &Value, out: &mut String) {
             }
             out.push(']');
         }
+        Value::Number(n) => write_number(n, out),
         other => out.push_str(&other.to_string()),
     }
 }
@@ -605,6 +717,18 @@ mod tests {
     fn canonical_json_sorts_keys() {
         let a = json!({"b": 1, "a": {"d": [1, 2], "c": null}});
         assert_eq!(canonical_json(&a), r#"{"a":{"c":null,"d":[1,2]},"b":1}"#);
+    }
+
+    #[test]
+    fn canonical_json_follows_room_kernel_js_semantics() {
+        let v: Value = serde_json::from_str(
+            r#"{"b":1.0,"10":-0.0,"9":1e21,"a":1e-7,"__proto__":3,"c":0.000001,"d":18446744073709551615}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            canonical_json(&v),
+            r#"{"9":1e+21,"10":0,"a":1e-7,"b":1,"c":0.000001,"d":18446744073709552000}"#
+        );
     }
 
     #[test]
