@@ -19,7 +19,13 @@ pub struct UreqTransport;
 
 #[cfg(feature = "http")]
 impl crate::client::Transport for UreqTransport {
-    fn post_json(&mut self, url: &str, bearer: &str, body: &serde_json::Value, timeout_s: u64) -> Result<crate::client::HttpReply, String> {
+    fn post_json(
+        &mut self,
+        url: &str,
+        bearer: &str,
+        body: &serde_json::Value,
+        timeout_s: u64,
+    ) -> Result<crate::client::HttpReply, String> {
         use crate::limiter::parse_retry_after;
         let req = ureq::post(url)
             .set("Authorization", bearer)
@@ -30,12 +36,22 @@ impl crate::client::Transport for UreqTransport {
             Ok(resp) => {
                 let status = resp.status();
                 let body: serde_json::Value = resp.into_json().map_err(|e| e.to_string())?;
-                Ok(crate::client::HttpReply { status, retry_after_ms: None, body })
+                Ok(crate::client::HttpReply {
+                    status,
+                    retry_after_ms: None,
+                    body,
+                })
             }
             Err(ureq::Error::Status(status, resp)) => {
                 let retry_after_ms = resp.header("retry-after").and_then(parse_retry_after);
-                let body = resp.into_json::<serde_json::Value>().unwrap_or(serde_json::Value::Null);
-                Ok(crate::client::HttpReply { status, retry_after_ms, body })
+                let body = resp
+                    .into_json::<serde_json::Value>()
+                    .unwrap_or(serde_json::Value::Null);
+                Ok(crate::client::HttpReply {
+                    status,
+                    retry_after_ms,
+                    body,
+                })
             }
             Err(e) => Err(e.to_string()),
         }

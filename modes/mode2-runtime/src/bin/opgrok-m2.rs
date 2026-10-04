@@ -9,15 +9,18 @@
 //! Exit codes: 0 PASS, 2 FAIL verdict, 1 usage / input error.
 
 use clap::{Parser, Subcommand};
-use opgrok_circuit_artifact::{Envelope, Verdict};
 use opgrok_circuit_artifact::cert::{Certificate, Prediction};
+use opgrok_circuit_artifact::{Envelope, Verdict};
 use opgrok_mode2_runtime::usefulness;
 use opgrok_mode2_runtime::{graph, sim};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
 #[derive(Parser)]
-#[command(name = "opgrok-m2", about = "supergrok-tracn Mode 2: deterministic local circuits")]
+#[command(
+    name = "opgrok-m2",
+    about = "supergrok-tracn Mode 2: deterministic local circuits"
+)]
 struct Cli {
     #[command(subcommand)]
     cmd: Cmd,
@@ -78,18 +81,32 @@ fn emit(env: &Envelope, out: Option<PathBuf>) -> ExitCode {
                 eprintln!("error: write {}: {e}", p.display());
                 return ExitCode::from(1);
             }
-            eprintln!("{} {:?} {} -> {}", env.circuit_id, env.verdict, env.content_hash, p.display());
+            eprintln!(
+                "{} {:?} {} -> {}",
+                env.circuit_id,
+                env.verdict,
+                env.content_hash,
+                p.display()
+            );
         }
         None => print!("{body}"),
     }
-    if env.verdict == Verdict::Pass { ExitCode::SUCCESS } else { ExitCode::from(2) }
+    if env.verdict == Verdict::Pass {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::from(2)
+    }
 }
 
 use usefulness::load_dir;
 
 fn main() -> ExitCode {
     match Cli::parse().cmd {
-        Cmd::GraphCheck { graph: path, forbid, out } => {
+        Cmd::GraphCheck {
+            graph: path,
+            forbid,
+            out,
+        } => {
             let bytes = match std::fs::read(&path) {
                 Ok(b) => b,
                 Err(e) => {
@@ -105,8 +122,27 @@ fn main() -> ExitCode {
                 }
             }
         }
-        Cmd::Simulate { k, c, x0, v0, dt, steps, sample_every, error_bound, out } => {
-            let p = sim::OscParams { k, c, x0, v0, dt, steps, sample_every, error_bound };
+        Cmd::Simulate {
+            k,
+            c,
+            x0,
+            v0,
+            dt,
+            steps,
+            sample_every,
+            error_bound,
+            out,
+        } => {
+            let p = sim::OscParams {
+                k,
+                c,
+                x0,
+                v0,
+                dt,
+                steps,
+                sample_every,
+                error_bound,
+            };
             match sim::simulate(&p) {
                 Ok(env) => emit(&env, out),
                 Err(e) => {
@@ -115,7 +151,11 @@ fn main() -> ExitCode {
                 }
             }
         }
-        Cmd::Usefulness { graph: gpath, store, out } => {
+        Cmd::Usefulness {
+            graph: gpath,
+            store,
+            out,
+        } => {
             let bytes = match std::fs::read(&gpath) {
                 Ok(b) => b,
                 Err(e) => {
@@ -157,7 +197,10 @@ fn main() -> ExitCode {
             };
             match env.verify() {
                 Ok(()) => {
-                    println!("OK {} {} {:?} {}", env.circuit_id, env.mode, env.verdict, env.content_hash);
+                    println!(
+                        "OK {} {} {:?} {}",
+                        env.circuit_id, env.mode, env.verdict, env.content_hash
+                    );
                     ExitCode::SUCCESS
                 }
                 Err(e) => {

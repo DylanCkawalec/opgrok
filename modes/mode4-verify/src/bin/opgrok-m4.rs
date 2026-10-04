@@ -13,7 +13,11 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 #[derive(Parser)]
-#[command(name = "opgrok-m4", version, about = "supergrok-tracn Mode 4: bin-concept readiness (parity, integrity, quality) against the read-only APPENDIX baseline")]
+#[command(
+    name = "opgrok-m4",
+    version,
+    about = "supergrok-tracn Mode 4: bin-concept readiness (parity, integrity, quality) against the read-only APPENDIX baseline"
+)]
 struct Cli {
     #[command(subcommand)]
     cmd: Cmd,
@@ -35,8 +39,17 @@ enum Cmd {
 }
 
 fn main() -> ExitCode {
-    let Cmd::Verify { concept, baseline, app, no_write } = Cli::parse().cmd;
-    let o = Options { concept, baseline, app };
+    let Cmd::Verify {
+        concept,
+        baseline,
+        app,
+        no_write,
+    } = Cli::parse().cmd;
+    let o = Options {
+        concept,
+        baseline,
+        app,
+    };
     let r = match verify(&o) {
         Ok(r) => r,
         Err(e) => {
@@ -45,12 +58,25 @@ fn main() -> ExitCode {
         }
     };
     for c in r.json["checks"].as_array().into_iter().flatten() {
-        println!("{:<6} {:<10} {:<4}  {}  — {}", c["id"].as_str().unwrap_or(""), c["group"].as_str().unwrap_or(""), if c["pass"] == true { "PASS" } else { "FAIL" }, c["name"].as_str().unwrap_or(""), c["detail"].as_str().unwrap_or(""));
+        println!(
+            "{:<6} {:<10} {:<4}  {}  — {}",
+            c["id"].as_str().unwrap_or(""),
+            c["group"].as_str().unwrap_or(""),
+            if c["pass"] == true { "PASS" } else { "FAIL" },
+            c["name"].as_str().unwrap_or(""),
+            c["detail"].as_str().unwrap_or("")
+        );
         for i in c["items"].as_array().into_iter().flatten().take(8) {
             println!("         - {}", i.as_str().unwrap_or(""));
         }
     }
-    println!("docs that would go to APPENDIX: {}", r.json["docs_for_appendix"].as_array().map(|a| a.len()).unwrap_or(0));
+    println!(
+        "docs that would go to APPENDIX: {}",
+        r.json["docs_for_appendix"]
+            .as_array()
+            .map(|a| a.len())
+            .unwrap_or(0)
+    );
     if !no_write {
         match write_report(&o, &r) {
             Ok(d) => println!("report: {}", d.display()),
@@ -61,5 +87,9 @@ fn main() -> ExitCode {
         }
     }
     println!("{}", r.json["final_step"].as_str().unwrap_or(""));
-    if r.ready { ExitCode::SUCCESS } else { ExitCode::from(2) }
+    if r.ready {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::from(2)
+    }
 }

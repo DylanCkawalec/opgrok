@@ -131,10 +131,20 @@ pub struct FieldSpec {
 
 impl FieldSpec {
     pub fn req(name: &str, ty: FieldType, doc: &str) -> Self {
-        FieldSpec { name: name.into(), ty, required: true, doc: doc.into() }
+        FieldSpec {
+            name: name.into(),
+            ty,
+            required: true,
+            doc: doc.into(),
+        }
     }
     pub fn opt(name: &str, ty: FieldType, doc: &str) -> Self {
-        FieldSpec { name: name.into(), ty, required: false, doc: doc.into() }
+        FieldSpec {
+            name: name.into(),
+            ty,
+            required: false,
+            doc: doc.into(),
+        }
     }
 }
 
@@ -160,13 +170,22 @@ pub struct SchemaViolation {
 
 impl fmt::Display for SchemaViolation {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}: field `{}` {}", self.schema, self.field, self.problem)
+        write!(
+            f,
+            "{}: field `{}` {}",
+            self.schema, self.field, self.problem
+        )
     }
 }
 
 impl SchemaRef {
     pub fn new(id: &str, version: u32, fields: Vec<FieldSpec>) -> Self {
-        SchemaRef { id: id.into(), version, fields, closed: true }
+        SchemaRef {
+            id: id.into(),
+            version,
+            fields,
+            closed: true,
+        }
     }
 
     pub fn validate(&self, v: &Value) -> Result<(), Vec<SchemaViolation>> {
@@ -356,7 +375,10 @@ impl fmt::Display for EnvelopeError {
             EnvelopeError::StagingNotAllowed(m) => write!(f, "{m} envelopes carry no staging"),
             EnvelopeError::VerdictInconsistent(s) => write!(f, "verdict inconsistent: {s}"),
             EnvelopeError::HashMismatch { expected, actual } => {
-                write!(f, "content hash mismatch: recorded {expected}, recomputed {actual}")
+                write!(
+                    f,
+                    "content hash mismatch: recorded {expected}, recomputed {actual}"
+                )
             }
             EnvelopeError::BadSpec(s) => write!(f, "unknown envelope spec {s}"),
         }
@@ -485,7 +507,9 @@ impl Envelope {
             (false, Some(_)) => return Err(EnvelopeError::StagingNotAllowed(self.mode)),
             _ => {}
         }
-        if self.verdict == Verdict::Dry && matches!(self.mode, Mode::Mode2Runtime | Mode::Mode4Verify) {
+        if self.verdict == Verdict::Dry
+            && matches!(self.mode, Mode::Mode2Runtime | Mode::Mode4Verify)
+        {
             return Err(EnvelopeError::VerdictInconsistent(
                 "mode2 has no external call, so it has no DRY verdict".into(),
             ));
@@ -560,7 +584,12 @@ mod tests {
 
     #[test]
     fn mode_tags_roundtrip() {
-        for m in [Mode::Mode1Feed, Mode::Mode2Runtime, Mode::Mode3Xai, Mode::Mode4Verify] {
+        for m in [
+            Mode::Mode1Feed,
+            Mode::Mode2Runtime,
+            Mode::Mode3Xai,
+            Mode::Mode4Verify,
+        ] {
             let s = serde_json::to_string(&m).unwrap();
             assert_eq!(s, format!("\"{}\"", m.tag()));
             assert_eq!(Mode::parse(m.tag()), Some(m));
@@ -600,7 +629,10 @@ mod tests {
     fn tamper_is_detected() {
         let mut e = env(Mode::Mode2Runtime).seal().unwrap();
         e.output = json!({"y": 5.0});
-        assert!(matches!(e.verify(), Err(EnvelopeError::HashMismatch { .. })));
+        assert!(matches!(
+            e.verify(),
+            Err(EnvelopeError::HashMismatch { .. })
+        ));
     }
 
     #[test]
@@ -615,20 +647,35 @@ mod tests {
 
     #[test]
     fn mode3_requires_staging_and_others_refuse_it() {
-        assert_eq!(env(Mode::Mode3Xai).seal().unwrap_err(), EnvelopeError::MissingStaging);
+        assert_eq!(
+            env(Mode::Mode3Xai).seal().unwrap_err(),
+            EnvelopeError::MissingStaging
+        );
         let mut e = env(Mode::Mode3Xai);
-        e.staging = Some(Staging { concept: "bin-concept-desk".into(), status: "staged".into() });
+        e.staging = Some(Staging {
+            concept: "bin-concept-desk".into(),
+            status: "staged".into(),
+        });
         e.seal().unwrap();
         let mut m2 = env(Mode::Mode2Runtime);
-        m2.staging = Some(Staging { concept: "bin-concept-x".into(), status: "staged".into() });
-        assert!(matches!(m2.seal(), Err(EnvelopeError::StagingNotAllowed(_))));
+        m2.staging = Some(Staging {
+            concept: "bin-concept-x".into(),
+            status: "staged".into(),
+        });
+        assert!(matches!(
+            m2.seal(),
+            Err(EnvelopeError::StagingNotAllowed(_))
+        ));
     }
 
     #[test]
     fn mode2_cannot_be_dry_and_pass_needs_constraints_to_hold() {
         let mut e = env(Mode::Mode2Runtime);
         e.verdict = Verdict::Dry;
-        assert!(matches!(e.seal(), Err(EnvelopeError::VerdictInconsistent(_))));
+        assert!(matches!(
+            e.seal(),
+            Err(EnvelopeError::VerdictInconsistent(_))
+        ));
         let mut e = env(Mode::Mode2Runtime);
         e.constraints.push(ConstraintCheck {
             constraint_id: "C".into(),
@@ -636,7 +683,10 @@ mod tests {
             proof_status: ProofStatus::RuntimeChecked,
             detail: String::new(),
         });
-        assert!(matches!(e.seal(), Err(EnvelopeError::VerdictInconsistent(_))));
+        assert!(matches!(
+            e.seal(),
+            Err(EnvelopeError::VerdictInconsistent(_))
+        ));
     }
 
     #[test]

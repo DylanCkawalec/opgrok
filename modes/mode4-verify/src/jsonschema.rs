@@ -4,10 +4,38 @@
 use regex::Regex;
 use serde_json::Value;
 
-const ANNOTATIONS: &[&str] = &["$schema", "$id", "title", "description", "format", "default", "examples", "$comment", "deprecated", "readOnly"];
+const ANNOTATIONS: &[&str] = &[
+    "$schema",
+    "$id",
+    "title",
+    "description",
+    "format",
+    "default",
+    "examples",
+    "$comment",
+    "deprecated",
+    "readOnly",
+];
 const SUPPORTED: &[&str] = &[
-    "type", "properties", "required", "additionalProperties", "items", "enum", "const", "oneOf", "anyOf", "allOf", "not",
-    "minItems", "maxItems", "minimum", "maximum", "minLength", "pattern", "$ref", "$defs",
+    "type",
+    "properties",
+    "required",
+    "additionalProperties",
+    "items",
+    "enum",
+    "const",
+    "oneOf",
+    "anyOf",
+    "allOf",
+    "not",
+    "minItems",
+    "maxItems",
+    "minimum",
+    "maximum",
+    "minLength",
+    "pattern",
+    "$ref",
+    "$defs",
 ];
 
 pub fn validate(schema: &Value, instance: &Value) -> Vec<String> {
@@ -42,8 +70,13 @@ fn check(root: &Value, s: &Value, v: &Value, at: &str, errs: &mut Vec<String>) {
         return;
     };
     for k in obj.keys() {
-        if !ANNOTATIONS.contains(&k.as_str()) && !SUPPORTED.contains(&k.as_str()) && !k.starts_with("x-") {
-            errs.push(format!("{at}: unsupported schema keyword `{k}` (Mode 4 refuses to guess)"));
+        if !ANNOTATIONS.contains(&k.as_str())
+            && !SUPPORTED.contains(&k.as_str())
+            && !k.starts_with("x-")
+        {
+            errs.push(format!(
+                "{at}: unsupported schema keyword `{k}` (Mode 4 refuses to guess)"
+            ));
         }
     }
     if let Some(r) = obj.get("$ref").and_then(|r| r.as_str()) {
@@ -65,7 +98,11 @@ fn check(root: &Value, s: &Value, v: &Value, at: &str, errs: &mut Vec<String>) {
     }
     if let Some(e) = obj.get("enum").and_then(|e| e.as_array()) {
         if !e.contains(v) {
-            errs.push(format!("{at}: {} not in enum {}", short(v), Value::Array(e.clone())));
+            errs.push(format!(
+                "{at}: {} not in enum {}",
+                short(v),
+                Value::Array(e.clone())
+            ));
         }
     }
     if let Some(c) = obj.get("const") {
@@ -127,7 +164,9 @@ fn check(root: &Value, s: &Value, v: &Value, at: &str, errs: &mut Vec<String>) {
             match props.and_then(|p| p.get(k)) {
                 Some(ps) => check(root, ps, x, &format!("{at}.{k}"), errs),
                 None => match obj.get("additionalProperties") {
-                    Some(Value::Bool(false)) => errs.push(format!("{at}: unexpected property `{k}`")),
+                    Some(Value::Bool(false)) => {
+                        errs.push(format!("{at}: unexpected property `{k}`"))
+                    }
                     Some(ap @ Value::Object(_)) => check(root, ap, x, &format!("{at}.{k}"), errs),
                     _ => {}
                 },
@@ -136,9 +175,15 @@ fn check(root: &Value, s: &Value, v: &Value, at: &str, errs: &mut Vec<String>) {
     }
     for (kw, need) in [("oneOf", 1usize), ("anyOf", 0)] {
         if let Some(subs) = obj.get(kw).and_then(|x| x.as_array()) {
-            let ok = subs.iter().filter(|sub| validate_from(root, sub, v).is_empty()).count();
+            let ok = subs
+                .iter()
+                .filter(|sub| validate_from(root, sub, v).is_empty())
+                .count();
             if (kw == "oneOf" && ok != need) || (kw == "anyOf" && ok == 0) {
-                errs.push(format!("{at}: {kw} matched {ok} of {} branches", subs.len()));
+                errs.push(format!(
+                    "{at}: {kw} matched {ok} of {} branches",
+                    subs.len()
+                ));
             }
         }
     }
@@ -179,7 +224,10 @@ mod tests {
             "properties": {"a": {"type": "string", "pattern": "^cert-[0-9a-f]{4}$"}, "b": {"$ref": "#/$defs/n"}},
             "$defs": {"n": {"enum": [1, 2]}}});
         assert!(validate(&s, &json!({"a": "cert-00ff", "b": 2})).is_empty());
-        assert_eq!(validate(&s, &json!({"a": "cert-zz", "c": 1, "b": 3})).len(), 3);
+        assert_eq!(
+            validate(&s, &json!({"a": "cert-zz", "c": 1, "b": 3})).len(),
+            3
+        );
         assert!(!validate(&json!({"uniqueItems": true}), &json!([1])).is_empty());
         let one = json!({"oneOf": [{"type": "null"}, {"type": "object", "required": ["x"]}]});
         assert!(validate(&one, &Value::Null).is_empty());

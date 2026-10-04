@@ -41,15 +41,34 @@ fn walk(root: &Path, dir: &Path, out: &mut Vec<TreeEntry>) -> std::io::Result<()
         }
         let p = e.path();
         let md = std::fs::symlink_metadata(&p)?;
-        let rel = p.strip_prefix(root).unwrap_or(&p).to_string_lossy().replace('\\', "/");
+        let rel = p
+            .strip_prefix(root)
+            .unwrap_or(&p)
+            .to_string_lossy()
+            .replace('\\', "/");
         if md.file_type().is_symlink() {
-            out.push(TreeEntry { path: rel, is_dir: false, size: 0, sha256: "symlink-not-followed".into() });
+            out.push(TreeEntry {
+                path: rel,
+                is_dir: false,
+                size: 0,
+                sha256: "symlink-not-followed".into(),
+            });
         } else if md.is_dir() {
-            out.push(TreeEntry { path: rel, is_dir: true, size: 0, sha256: String::new() });
+            out.push(TreeEntry {
+                path: rel,
+                is_dir: true,
+                size: 0,
+                sha256: String::new(),
+            });
             walk(root, &p, out)?;
         } else {
             let bytes = std::fs::read(&p)?;
-            out.push(TreeEntry { path: rel, is_dir: false, size: bytes.len() as u64, sha256: sha256_tag(&bytes) });
+            out.push(TreeEntry {
+                path: rel,
+                is_dir: false,
+                size: bytes.len() as u64,
+                sha256: sha256_tag(&bytes),
+            });
         }
     }
     Ok(())
@@ -70,10 +89,11 @@ pub fn tree_sha256(entries: &[TreeEntry]) -> String {
 
 fn hex(b: &[u8]) -> String {
     use std::fmt::Write;
-    b.iter().fold(String::with_capacity(b.len() * 2), |mut s, x| {
-        let _ = write!(s, "{x:02x}");
-        s
-    })
+    b.iter()
+        .fold(String::with_capacity(b.len() * 2), |mut s, x| {
+            let _ = write!(s, "{x:02x}");
+            s
+        })
 }
 
 /// Apps in a baseline: every direct child folder that has a `docs/` folder.
@@ -95,11 +115,17 @@ pub fn list_apps(baseline: &Path) -> std::io::Result<Vec<String>> {
 
 /// Relative paths (files and dirs) of `APPENDIX/<app>/docs/`.
 pub fn app_paths(baseline: &Path, app: &str) -> std::io::Result<BTreeSet<String>> {
-    Ok(list_tree(&baseline.join(app).join("docs"))?.into_iter().map(|e| e.path).collect())
+    Ok(list_tree(&baseline.join(app).join("docs"))?
+        .into_iter()
+        .map(|e| e.path)
+        .collect())
 }
 
 /// Rank baseline apps by Jaccard similarity of their docs path set to `paths`.
-pub fn nearest_apps(baseline: &Path, paths: &BTreeSet<String>) -> std::io::Result<Vec<(String, f64)>> {
+pub fn nearest_apps(
+    baseline: &Path,
+    paths: &BTreeSet<String>,
+) -> std::io::Result<Vec<(String, f64)>> {
     let mut out = Vec::new();
     for app in list_apps(baseline)? {
         let b = app_paths(baseline, &app)?;
@@ -107,7 +133,11 @@ pub fn nearest_apps(baseline: &Path, paths: &BTreeSet<String>) -> std::io::Resul
         let union = b.union(paths).count() as f64;
         out.push((app, if union == 0.0 { 0.0 } else { inter / union }));
     }
-    out.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap_or(std::cmp::Ordering::Equal).then(a.0.cmp(&b.0)));
+    out.sort_by(|a, b| {
+        b.1.partial_cmp(&a.1)
+            .unwrap_or(std::cmp::Ordering::Equal)
+            .then(a.0.cmp(&b.0))
+    });
     Ok(out)
 }
 
@@ -119,7 +149,10 @@ mod tests {
     fn lists_hashes_and_ranks_without_writing() {
         let d = std::env::temp_dir().join(format!("sg-baseline-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
-        for (app, files) in [("a", vec!["README.md", "design/ERD.md"]), ("b", vec!["README.md", "x/y.md", "z.md"])] {
+        for (app, files) in [
+            ("a", vec!["README.md", "design/ERD.md"]),
+            ("b", vec!["README.md", "x/y.md", "z.md"]),
+        ] {
             for f in files {
                 let p = d.join(app).join("docs").join(f);
                 std::fs::create_dir_all(p.parent().unwrap()).unwrap();
@@ -128,11 +161,17 @@ mod tests {
         }
         std::fs::write(d.join("a/docs/._README.md"), "appledouble").unwrap();
         let t = list_tree(&d.join("a/docs")).unwrap();
-        assert_eq!(t.iter().map(|e| e.path.as_str()).collect::<Vec<_>>(), vec!["README.md", "design", "design/ERD.md"]);
+        assert_eq!(
+            t.iter().map(|e| e.path.as_str()).collect::<Vec<_>>(),
+            vec!["README.md", "design", "design/ERD.md"]
+        );
         let h1 = tree_sha256(&t);
         assert_eq!(h1, tree_sha256(&list_tree(&d.join("a/docs")).unwrap()));
         assert_eq!(list_apps(&d).unwrap(), vec!["a", "b"]);
-        let want: BTreeSet<String> = ["README.md", "design", "design/ERD.md"].iter().map(|s| s.to_string()).collect();
+        let want: BTreeSet<String> = ["README.md", "design", "design/ERD.md"]
+            .iter()
+            .map(|s| s.to_string())
+            .collect();
         let r = nearest_apps(&d, &want).unwrap();
         assert_eq!(r[0].0, "a");
         assert!((r[0].1 - 1.0).abs() < 1e-9);

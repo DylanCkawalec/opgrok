@@ -34,7 +34,13 @@ impl std::fmt::Display for XaiError {
 impl std::error::Error for XaiError {}
 
 pub trait Transport {
-    fn post_json(&mut self, url: &str, bearer: &str, body: &Value, timeout_s: u64) -> Result<HttpReply, String>;
+    fn post_json(
+        &mut self,
+        url: &str,
+        bearer: &str,
+        body: &Value,
+        timeout_s: u64,
+    ) -> Result<HttpReply, String>;
 }
 
 fn retryable(status: u16) -> bool {
@@ -54,7 +60,14 @@ impl<T: Transport, C: Clock, S: Sleeper> XaiClient<T, C, S> {
     pub fn new(cfg: XaiConfig, transport: T, clock: C, sleeper: S) -> Self {
         let bucket = TokenBucket::per_minute(cfg.rpm, cfg.burst, clock.now_ms());
         let backoff = Backoff::new(500, 30_000, cfg.max_attempts.max(1), 0x5eed);
-        XaiClient { cfg, transport, clock, sleeper, bucket, backoff }
+        XaiClient {
+            cfg,
+            transport,
+            clock,
+            sleeper,
+            bucket,
+            backoff,
+        }
     }
 
     /// POST the body with rate limiting, honoring Retry-After, retrying 408/429/5xx.
@@ -65,38 +78,74 @@ impl<T: Transport, C: Clock, S: Sleeper> XaiClient<T, C, S> {
         let mut last = String::new();
         for attempt in 0..self.backoff.max_attempts {
             while let Err(wait) = self.bucket.try_take(self.clock.now_ms()) {
-                tel.transition("ready", "throttled", self.clock.now_ms() * 1000, format!("token bucket: wait {wait} ms"));
+                tel.transition(
+                    "ready",
+                    "throttled",
+                    self.clock.now_ms() * 1000,
+                    format!("token bucket: wait {wait} ms"),
+                );
                 tel.count("throttle_wait_ms", wait as f64);
                 self.sleeper.sleep_ms(wait);
             }
-            tel.transition("ready", &format!("request:{attempt}"), self.clock.now_ms() * 1000, url.clone());
+            tel.transition(
+                "ready",
+                &format!("request:{attempt}"),
+                self.clock.now_ms() * 1000,
+                url.clone(),
+            );
             tel.count("http_attempts", 1.0);
-            match self.transport.post_json(&url, &bearer, body, self.cfg.timeout_s) {
+            match self
+                .transport
+                .post_json(&url, &bearer, body, self.cfg.timeout_s)
+            {
                 Ok(r) if (200..300).contains(&r.status) => {
-                    tel.transition(&format!("request:{attempt}"), "replied", self.clock.now_ms() * 1000, format!("http {}", r.status));
+                    tel.transition(
+                        &format!("request:{attempt}"),
+                        "replied",
+                        self.clock.now_ms() * 1000,
+                        format!("http {}", r.status),
+                    );
                     return Ok(r.body);
                 }
                 Ok(r) if retryable(r.status) => {
                     let wait = self.backoff.delay_with_hint(attempt, r.retry_after_ms);
                     last = format!("http {}", r.status);
-                    tel.transition(&format!("request:{attempt}"), "backoff", self.clock.now_ms() * 1000, format!("{last}; wait {wait} ms"));
+                    tel.transition(
+                        &format!("request:{attempt}"),
+                        "backoff",
+                        self.clock.now_ms() * 1000,
+                        format!("{last}; wait {wait} ms"),
+                    );
                     tel.count("backoff_wait_ms", wait as f64);
                     self.sleeper.sleep_ms(wait);
                 }
                 Ok(r) => {
                     let detail: String = r.body.to_string().chars().take(500).collect();
-                    tel.transition(&format!("request:{attempt}"), "failed", self.clock.now_ms() * 1000, format!("http {}", r.status));
+                    tel.transition(
+                        &format!("request:{attempt}"),
+                        "failed",
+                        self.clock.now_ms() * 1000,
+                        format!("http {}", r.status),
+                    );
                     return Err(XaiError::Status(r.status, detail));
                 }
                 Err(e) => {
                     let wait = self.backoff.delay_ms(attempt);
                     last = e.clone();
-                    tel.transition(&format!("request:{attempt}"), "backoff", self.clock.now_ms() * 1000, format!("transport {e}; wait {wait} ms"));
+                    tel.transition(
+                        &format!("request:{attempt}"),
+                        "backoff",
+                        self.clock.now_ms() * 1000,
+                        format!("transport {e}; wait {wait} ms"),
+                    );
                     self.sleeper.sleep_ms(wait);
                 }
             }
         }
-        Err(XaiError::Exhausted { attempts: self.backoff.max_attempts, last })
+        Err(XaiError::Exhausted {
+            attempts: self.backoff.max_attempts,
+            last,
+        })
     }
 }
 
@@ -129,7 +178,13 @@ mod tests {
     }
     struct Script(Vec<Result<HttpReply, String>>, u32);
     impl Transport for Script {
-        fn post_json(&mut self, _u: &str, b: &str, _body: &Value, _t: u64) -> Result<HttpReply, String> {
+        fn post_json(
+            &mut self,
+            _u: &str,
+            b: &str,
+            _body: &Value,
+            _t: u64,
+        ) -> Result<HttpReply, String> {
             assert!(b.starts_with("Bearer "));
             self.1 += 1;
             self.0.remove(0)
@@ -149,25 +204,50 @@ mod tests {
         }
     }
 
-    fn client(key: bool, script: Vec<Result<HttpReply, String>>) -> XaiClient<Script, FakeClock, FakeSleeper> {
+    fn client(
+        key: bool,
+        script: Vec<Result<HttpReply, String>>,
+    ) -> XaiClient<Script, FakeClock, FakeSleeper> {
         let t = Rc::new(Cell::new(0));
-        XaiClient::new(cfg(key), Script(script, 0), FakeClock(t.clone()), FakeSleeper(t, vec![]))
+        XaiClient::new(
+            cfg(key),
+            Script(script, 0),
+            FakeClock(t.clone()),
+            FakeSleeper(t, vec![]),
+        )
     }
 
     fn ok() -> Result<HttpReply, String> {
-        Ok(HttpReply { status: 200, retry_after_ms: None, body: serde_json::json!({"ok": true}) })
+        Ok(HttpReply {
+            status: 200,
+            retry_after_ms: None,
+            body: serde_json::json!({"ok": true}),
+        })
     }
 
     #[test]
     fn no_key_no_call() {
         let mut c = client(false, vec![]);
-        assert_eq!(c.chat(&Value::Null, &mut Telemetry::default()), Err(XaiError::NoKey));
+        assert_eq!(
+            c.chat(&Value::Null, &mut Telemetry::default()),
+            Err(XaiError::NoKey)
+        );
         assert_eq!(c.transport.1, 0);
     }
 
     #[test]
     fn retries_429_with_retry_after_then_succeeds() {
-        let mut c = client(true, vec![Ok(HttpReply { status: 429, retry_after_ms: Some(2000), body: Value::Null }), ok()]);
+        let mut c = client(
+            true,
+            vec![
+                Ok(HttpReply {
+                    status: 429,
+                    retry_after_ms: Some(2000),
+                    body: Value::Null,
+                }),
+                ok(),
+            ],
+        );
         let mut tel = Telemetry::default();
         assert!(c.chat(&Value::Null, &mut tel).is_ok());
         assert_eq!(c.transport.1, 2);
@@ -181,15 +261,42 @@ mod tests {
         let mut tel = Telemetry::default();
         c.chat(&Value::Null, &mut tel).unwrap();
         c.chat(&Value::Null, &mut tel).unwrap();
-        assert!(tel.transitions.iter().any(|t| t.to == "throttled"), "burst=1 forces a wait");
+        assert!(
+            tel.transitions.iter().any(|t| t.to == "throttled"),
+            "burst=1 forces a wait"
+        );
     }
 
     #[test]
     fn non_retryable_status_fails_fast_and_exhaustion_is_bounded() {
-        let mut c = client(true, vec![Ok(HttpReply { status: 400, retry_after_ms: None, body: Value::Null })]);
-        assert!(matches!(c.chat(&Value::Null, &mut Telemetry::default()), Err(XaiError::Status(400, _))));
-        let mut c = client(true, (0..4).map(|_| Ok(HttpReply { status: 503, retry_after_ms: None, body: Value::Null })).collect());
-        assert!(matches!(c.chat(&Value::Null, &mut Telemetry::default()), Err(XaiError::Exhausted { attempts: 4, .. })));
+        let mut c = client(
+            true,
+            vec![Ok(HttpReply {
+                status: 400,
+                retry_after_ms: None,
+                body: Value::Null,
+            })],
+        );
+        assert!(matches!(
+            c.chat(&Value::Null, &mut Telemetry::default()),
+            Err(XaiError::Status(400, _))
+        ));
+        let mut c = client(
+            true,
+            (0..4)
+                .map(|_| {
+                    Ok(HttpReply {
+                        status: 503,
+                        retry_after_ms: None,
+                        body: Value::Null,
+                    })
+                })
+                .collect(),
+        );
+        assert!(matches!(
+            c.chat(&Value::Null, &mut Telemetry::default()),
+            Err(XaiError::Exhausted { attempts: 4, .. })
+        ));
         assert_eq!(c.transport.1, 4);
     }
 }

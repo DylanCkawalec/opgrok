@@ -17,7 +17,10 @@ pub fn ascii(s: &str) -> String {
 }
 
 fn esc(s: &str) -> String {
-    ascii(s).replace('\\', "\\\\").replace('(', "\\(").replace(')', "\\)")
+    ascii(s)
+        .replace('\\', "\\\\")
+        .replace('(', "\\(")
+        .replace(')', "\\)")
 }
 
 /// Wrap long lines at `width` characters.
@@ -53,21 +56,36 @@ pub fn wrap(lines: &[String], width: usize) -> Vec<String> {
 /// Render text lines into a letter-size PDF, 56 lines per page.
 pub fn render(title: &str, lines: &[String]) -> Vec<u8> {
     let lines = wrap(lines, 95);
-    let pages: Vec<&[String]> = if lines.is_empty() { vec![&[][..]] } else { lines.chunks(56).collect() };
+    let pages: Vec<&[String]> = if lines.is_empty() {
+        vec![&[][..]]
+    } else {
+        lines.chunks(56).collect()
+    };
     let n = pages.len();
     // objects: 1 catalog, 2 pages, 3 font, 4 info, then per page: page obj, content obj
     let mut objs: Vec<String> = Vec::new();
     objs.push("<< /Type /Catalog /Pages 2 0 R >>".into());
     let kids: Vec<String> = (0..n).map(|i| format!("{} 0 R", 5 + 2 * i)).collect();
-    objs.push(format!("<< /Type /Pages /Kids [{}] /Count {n} >>", kids.join(" ")));
-    objs.push("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>".into());
-    objs.push(format!("<< /Title ({}) /Producer (bin-concept-desk) >>", esc(title)));
+    objs.push(format!(
+        "<< /Type /Pages /Kids [{}] /Count {n} >>",
+        kids.join(" ")
+    ));
+    objs.push(
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>".into(),
+    );
+    objs.push(format!(
+        "<< /Title ({}) /Producer (bin-concept-desk) >>",
+        esc(title)
+    ));
     for (i, page) in pages.iter().enumerate() {
         let mut c = String::from("BT /F1 10 Tf 13 TL 50 750 Td\n");
         for l in page.iter() {
             c.push_str(&format!("({}) Tj T*\n", esc(l)));
         }
-        c.push_str(&format!("ET\nBT /F1 8 Tf 50 30 Td (page {} of {n}) Tj ET\n", i + 1));
+        c.push_str(&format!(
+            "ET\nBT /F1 8 Tf 50 30 Td (page {} of {n}) Tj ET\n",
+            i + 1
+        ));
         objs.push(format!("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents {} 0 R >>", 6 + 2 * i));
         objs.push(format!("<< /Length {} >>\nstream\n{c}endstream", c.len()));
     }
@@ -82,7 +100,13 @@ pub fn render(title: &str, lines: &[String]) -> Vec<u8> {
     for off in offsets {
         out.extend_from_slice(format!("{off:010} 00000 n \n").as_bytes());
     }
-    out.extend_from_slice(format!("trailer\n<< /Size {} /Root 1 0 R /Info 4 0 R >>\nstartxref\n{xref}\n%%EOF\n", objs.len() + 1).as_bytes());
+    out.extend_from_slice(
+        format!(
+            "trailer\n<< /Size {} /Root 1 0 R /Info 4 0 R >>\nstartxref\n{xref}\n%%EOF\n",
+            objs.len() + 1
+        )
+        .as_bytes(),
+    );
     out
 }
 
@@ -94,7 +118,12 @@ pub fn text_lines(pdf: &[u8]) -> Vec<String> {
     for l in s.lines() {
         if let Some(rest) = l.strip_prefix('(') {
             if let Some(end) = rest.rfind(") Tj") {
-                out.push(rest[..end].replace("\\(", "(").replace("\\)", ")").replace("\\\\", "\\"));
+                out.push(
+                    rest[..end]
+                        .replace("\\(", "(")
+                        .replace("\\)", ")")
+                        .replace("\\\\", "\\"),
+                );
             }
         }
     }

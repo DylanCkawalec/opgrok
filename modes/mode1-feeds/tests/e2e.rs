@@ -26,20 +26,55 @@ fn desk_intake_certifies_refutes_and_traces() {
     )
     .unwrap();
     env.verify().unwrap();
-    let v: Vec<(String, CertVerdict, Provenance)> = certs.iter().map(|c| (c.claim.claim_id.clone(), c.verdict, c.provenance)).collect();
-    assert_eq!(v, vec![
-        ("desk.c1.measure-locked".into(), CertVerdict::Certified, Provenance::Source),
-        ("desk.c2.filing-date".into(), CertVerdict::Certified, Provenance::Source),
-        ("desk.c3.view-number".into(), CertVerdict::Refuted, Provenance::Source),
-        ("desk.c4.graph-sound".into(), CertVerdict::Certified, Provenance::Core),
-        ("desk.c5.channel-lock".into(), CertVerdict::Inconclusive, Provenance::Source),
-    ]);
+    let v: Vec<(String, CertVerdict, Provenance)> = certs
+        .iter()
+        .map(|c| (c.claim.claim_id.clone(), c.verdict, c.provenance))
+        .collect();
+    assert_eq!(
+        v,
+        vec![
+            (
+                "desk.c1.measure-locked".into(),
+                CertVerdict::Certified,
+                Provenance::Source
+            ),
+            (
+                "desk.c2.filing-date".into(),
+                CertVerdict::Certified,
+                Provenance::Source
+            ),
+            (
+                "desk.c3.view-number".into(),
+                CertVerdict::Refuted,
+                Provenance::Source
+            ),
+            (
+                "desk.c4.graph-sound".into(),
+                CertVerdict::Certified,
+                Provenance::Core
+            ),
+            (
+                "desk.c5.channel-lock".into(),
+                CertVerdict::Inconclusive,
+                Provenance::Source
+            ),
+        ]
+    );
     for c in &certs {
         c.verify().unwrap();
     }
     // Same inputs -> same certificate ids (timestamps are not part of the id).
-    let (_, again) = store::certify(&r.join("concepts/bin-concept-desk/inputs/intake.json"), &r.join("concepts/bin-concept-desk/inputs/feeds.json"), &st, None).unwrap();
-    assert_eq!(certs.iter().map(|c| &c.certificate_id).collect::<Vec<_>>(), again.iter().map(|c| &c.certificate_id).collect::<Vec<_>>());
+    let (_, again) = store::certify(
+        &r.join("concepts/bin-concept-desk/inputs/intake.json"),
+        &r.join("concepts/bin-concept-desk/inputs/feeds.json"),
+        &st,
+        None,
+    )
+    .unwrap();
+    assert_eq!(
+        certs.iter().map(|c| &c.certificate_id).collect::<Vec<_>>(),
+        again.iter().map(|c| &c.certificate_id).collect::<Vec<_>>()
+    );
 
     let t = store::trace(&st, &certs[3].certificate_id).unwrap();
     assert!(t.contains("integrity      OK"));
@@ -58,14 +93,38 @@ fn tampered_dataset_pin_is_inconclusive_not_certified() {
     let r = root();
     let work = tmp("pin-work");
     std::fs::create_dir_all(work.join("datasets")).unwrap();
-    std::fs::copy(r.join("concepts/bin-concept-desk/inputs/feeds.json"), work.join("feeds.json")).unwrap();
-    let mut csv = std::fs::read_to_string(r.join("concepts/bin-concept-desk/inputs/datasets/desk-fixture-facts.v1.csv")).unwrap();
+    std::fs::copy(
+        r.join("concepts/bin-concept-desk/inputs/feeds.json"),
+        work.join("feeds.json"),
+    )
+    .unwrap();
+    let mut csv = std::fs::read_to_string(
+        r.join("concepts/bin-concept-desk/inputs/datasets/desk-fixture-facts.v1.csv"),
+    )
+    .unwrap();
     csv = csv.replace("1250000", "1500000");
     std::fs::write(work.join("datasets/desk-fixture-facts.v1.csv"), csv).unwrap();
-    let (_, certs) = store::certify(&r.join("concepts/bin-concept-desk/inputs/intake.json"), &work.join("feeds.json"), &st, None).unwrap();
-    let c3 = certs.iter().find(|c| c.claim.claim_id == "desk.c3.view-number").unwrap();
-    assert_eq!(c3.verdict, CertVerdict::Inconclusive, "edited bytes must not certify the 1.5M claim");
-    assert!(c3.method.steps.iter().any(|s| s.op == "feed.fetch" && !s.ok));
+    let (_, certs) = store::certify(
+        &r.join("concepts/bin-concept-desk/inputs/intake.json"),
+        &work.join("feeds.json"),
+        &st,
+        None,
+    )
+    .unwrap();
+    let c3 = certs
+        .iter()
+        .find(|c| c.claim.claim_id == "desk.c3.view-number")
+        .unwrap();
+    assert_eq!(
+        c3.verdict,
+        CertVerdict::Inconclusive,
+        "edited bytes must not certify the 1.5M claim"
+    );
+    assert!(c3
+        .method
+        .steps
+        .iter()
+        .any(|s| s.op == "feed.fetch" && !s.ok));
     let _ = std::fs::remove_dir_all(st);
     let _ = std::fs::remove_dir_all(work);
 }
@@ -74,9 +133,18 @@ fn tampered_dataset_pin_is_inconclusive_not_certified() {
 fn oscillator_intake_is_simulated() {
     let st = tmp("osc");
     let r = root();
-    let (_, certs) = store::certify(&r.join("modes/examples/oscillator/intake.json"), &r.join("modes/examples/oscillator/feeds.json"), &st, None).unwrap();
+    let (_, certs) = store::certify(
+        &r.join("modes/examples/oscillator/intake.json"),
+        &r.join("modes/examples/oscillator/feeds.json"),
+        &st,
+        None,
+    )
+    .unwrap();
     assert_eq!(certs[0].verdict, CertVerdict::Certified);
     assert_eq!(certs[0].provenance, Provenance::Simulated);
-    assert_eq!(certs[0].method.mode2_calls[0].circuit_id, "m2.sim.oscillator");
+    assert_eq!(
+        certs[0].method.mode2_calls[0].circuit_id,
+        "m2.sim.oscillator"
+    );
     let _ = std::fs::remove_dir_all(st);
 }

@@ -89,7 +89,8 @@ impl IntakeDigest {
     pub fn parse(raw: &str) -> Result<(IntakeDigest, String), String> {
         let v: Value = serde_json::from_str(raw).map_err(|e| format!("intake json: {e}"))?;
         let digest = sha256_tag(canonical_json(&v).as_bytes());
-        let d: IntakeDigest = serde_json::from_value(v).map_err(|e| format!("intake schema: {e}"))?;
+        let d: IntakeDigest =
+            serde_json::from_value(v).map_err(|e| format!("intake schema: {e}"))?;
         d.check()?;
         Ok((d, digest))
     }
@@ -112,15 +113,21 @@ impl IntakeDigest {
             match c.kind {
                 ClaimKind::DatasetEquals => {
                     if c.feed.is_none() {
-                        return Err(format!("claim {} (dataset_equals) needs `feed`", c.claim_id));
+                        return Err(format!(
+                            "claim {} (dataset_equals) needs `feed`",
+                            c.claim_id
+                        ));
                     }
-                    serde_json::from_value::<DatasetEqualsParams>(c.params.clone()).map_err(|e| format!("claim {} params: {e}", c.claim_id))?;
+                    serde_json::from_value::<DatasetEqualsParams>(c.params.clone())
+                        .map_err(|e| format!("claim {} params: {e}", c.claim_id))?;
                 }
                 ClaimKind::GraphStructure => {
-                    serde_json::from_value::<GraphStructureParams>(c.params.clone()).map_err(|e| format!("claim {} params: {e}", c.claim_id))?;
+                    serde_json::from_value::<GraphStructureParams>(c.params.clone())
+                        .map_err(|e| format!("claim {} params: {e}", c.claim_id))?;
                 }
                 ClaimKind::SimPrediction => {
-                    serde_json::from_value::<SimPredictionParams>(c.params.clone()).map_err(|e| format!("claim {} params: {e}", c.claim_id))?;
+                    serde_json::from_value::<SimPredictionParams>(c.params.clone())
+                        .map_err(|e| format!("claim {} params: {e}", c.claim_id))?;
                 }
             }
         }
@@ -138,7 +145,10 @@ mod tests {
           "claims":[{"claim_id":"c","text":"x","kind":"graph_structure","entity_ids":["n.a"],"params":{}}]}"#;
         let b = r#"{"intake_id":"i","spec":"supergrok-tracn.intake.v1","graph":"g.json","observed_at":"t",
           "claims":[{"params":{},"kind":"graph_structure","claim_id":"c","text":"x","entity_ids":["n.a"]}]}"#;
-        assert_eq!(IntakeDigest::parse(a).unwrap().1, IntakeDigest::parse(b).unwrap().1);
+        assert_eq!(
+            IntakeDigest::parse(a).unwrap().1,
+            IntakeDigest::parse(b).unwrap().1
+        );
     }
 
     #[test]
@@ -147,9 +157,13 @@ mod tests {
         assert!(IntakeDigest::parse(unknown).is_err());
         let no_ids = r#"{"spec":"supergrok-tracn.intake.v1","intake_id":"i","observed_at":"t","graph":"g",
           "claims":[{"claim_id":"c","text":"x","kind":"graph_structure","params":{}}]}"#;
-        assert!(IntakeDigest::parse(no_ids).unwrap_err().contains("no ERD ids"));
+        assert!(IntakeDigest::parse(no_ids)
+            .unwrap_err()
+            .contains("no ERD ids"));
         let no_feed = r#"{"spec":"supergrok-tracn.intake.v1","intake_id":"i","observed_at":"t","graph":"g",
           "claims":[{"claim_id":"c","text":"x","kind":"dataset_equals","entity_ids":["n"],"params":{"match":{},"field":"v","expected":1}}]}"#;
-        assert!(IntakeDigest::parse(no_feed).unwrap_err().contains("needs `feed`"));
+        assert!(IntakeDigest::parse(no_feed)
+            .unwrap_err()
+            .contains("needs `feed`"));
     }
 }

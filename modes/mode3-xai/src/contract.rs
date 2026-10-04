@@ -70,28 +70,52 @@ impl std::fmt::Display for ContractError {
 impl std::error::Error for ContractError {}
 
 fn graph_ids(g: &Value) -> BTreeSet<String> {
-    ["nodes", "edges"].iter().flat_map(|k| g[*k].as_array().into_iter().flatten()).filter_map(|x| x["id"].as_str().map(String::from)).collect()
+    ["nodes", "edges"]
+        .iter()
+        .flat_map(|k| g[*k].as_array().into_iter().flatten())
+        .filter_map(|x| x["id"].as_str().map(String::from))
+        .collect()
 }
 
 impl PredictionRequest {
     pub fn targets(&self) -> Vec<String> {
-        self.entity_ids.iter().chain(self.relation_ids.iter()).cloned().collect()
+        self.entity_ids
+            .iter()
+            .chain(self.relation_ids.iter())
+            .cloned()
+            .collect()
     }
 
     pub fn check(&self, graph: &Value) -> Result<(), ContractError> {
         if self.spec != REQUEST_SPEC {
-            return Err(ContractError::Request(format!("spec {} != {REQUEST_SPEC}", self.spec)));
+            return Err(ContractError::Request(format!(
+                "spec {} != {REQUEST_SPEC}",
+                self.spec
+            )));
         }
-        if !self.concept.starts_with("bin-concept-") || self.concept.contains('/') || self.concept.contains("..") {
-            return Err(ContractError::Request("concept must be one bin-concept-<app> folder name under concepts/".into()));
+        if !self.concept.starts_with("bin-concept-")
+            || self.concept.contains('/')
+            || self.concept.contains("..")
+        {
+            return Err(ContractError::Request(
+                "concept must be one bin-concept-<app> folder name under concepts/".into(),
+            ));
         }
         if self.targets().is_empty() {
-            return Err(ContractError::Request("a prediction must target at least one ERD id".into()));
+            return Err(ContractError::Request(
+                "a prediction must target at least one ERD id".into(),
+            ));
         }
         let ids = graph_ids(graph);
-        let missing: Vec<String> = self.targets().into_iter().filter(|t| !ids.contains(t)).collect();
+        let missing: Vec<String> = self
+            .targets()
+            .into_iter()
+            .filter(|t| !ids.contains(t))
+            .collect();
         if !missing.is_empty() {
-            return Err(ContractError::Request(format!("target ids not in graph: {missing:?}")));
+            return Err(ContractError::Request(format!(
+                "target ids not in graph: {missing:?}"
+            )));
         }
         if self.question.trim().is_empty() {
             return Err(ContractError::Request("empty question".into()));
@@ -103,10 +127,15 @@ impl PredictionRequest {
     /// minimal ERD slice, never the whole profile graph.
     pub fn erd_slice(&self, graph: &Value) -> Value {
         let targets: BTreeSet<String> = self.targets().into_iter().collect();
-        let edges: Vec<&Value> = graph["edges"].as_array().into_iter().flatten()
+        let edges: Vec<&Value> = graph["edges"]
+            .as_array()
+            .into_iter()
+            .flatten()
             .filter(|e| {
                 let id = e["id"].as_str().unwrap_or("");
-                targets.contains(id) || targets.contains(e["from"].as_str().unwrap_or("")) || targets.contains(e["to"].as_str().unwrap_or(""))
+                targets.contains(id)
+                    || targets.contains(e["from"].as_str().unwrap_or(""))
+                    || targets.contains(e["to"].as_str().unwrap_or(""))
             })
             .collect();
         let mut node_ids = targets.clone();
@@ -135,7 +164,8 @@ impl PredictionRequest {
                 opgrok_circuit_artifact::FieldType::Number => "number",
                 opgrok_circuit_artifact::FieldType::Bool => "boolean",
                 opgrok_circuit_artifact::FieldType::Array => "array",
-                opgrok_circuit_artifact::FieldType::Object | opgrok_circuit_artifact::FieldType::Any => "object",
+                opgrok_circuit_artifact::FieldType::Object
+                | opgrok_circuit_artifact::FieldType::Any => "object",
             };
             props.insert(f.name.clone(), json!({"type": ty, "description": f.doc}));
             if f.required {
@@ -179,19 +209,44 @@ Reply with JSON matching the schema; no prose outside JSON.";
     }
 
     /// Parse and strictly validate a Chat Completions reply.
-    pub fn parse_reply(&self, reply: &Value) -> Result<(PredictionResponse, String), ContractError> {
-        let content = reply.pointer("/choices/0/message/content").and_then(Value::as_str).ok_or_else(|| ContractError::NotJson("no choices[0].message.content".into()))?;
+    pub fn parse_reply(
+        &self,
+        reply: &Value,
+    ) -> Result<(PredictionResponse, String), ContractError> {
+        let content = reply
+            .pointer("/choices/0/message/content")
+            .and_then(Value::as_str)
+            .ok_or_else(|| ContractError::NotJson("no choices[0].message.content".into()))?;
         let model = reply["model"].as_str().unwrap_or("unknown").to_string();
-        let t = content.trim().trim_start_matches("```json").trim_start_matches("```").trim_end_matches("```").trim();
-        let r: PredictionResponse = serde_json::from_str(t).map_err(|e| ContractError::NotJson(e.to_string()))?;
+        let t = content
+            .trim()
+            .trim_start_matches("```json")
+            .trim_start_matches("```")
+            .trim_end_matches("```")
+            .trim();
+        let r: PredictionResponse =
+            serde_json::from_str(t).map_err(|e| ContractError::NotJson(e.to_string()))?;
         if !(0.0..=1.0).contains(&r.confidence) || !r.confidence.is_finite() {
-            return Err(ContractError::Shape(format!("confidence {} outside [0,1]", r.confidence)));
+            return Err(ContractError::Shape(format!(
+                "confidence {} outside [0,1]",
+                r.confidence
+            )));
         }
         let allowed: BTreeSet<String> = self.targets().into_iter().collect();
         if r.target_ids.is_empty() || r.target_ids.iter().any(|t| !allowed.contains(t)) {
-            return Err(ContractError::Shape(format!("target_ids {:?} must be a non-empty subset of {:?}", r.target_ids, allowed)));
+            return Err(ContractError::Shape(format!(
+                "target_ids {:?} must be a non-empty subset of {:?}",
+                r.target_ids, allowed
+            )));
         }
-        self.predicted_schema.validate(&r.predicted).map_err(|v| ContractError::Shape(v.iter().map(|x| x.to_string()).collect::<Vec<_>>().join("; ")))?;
+        self.predicted_schema.validate(&r.predicted).map_err(|v| {
+            ContractError::Shape(
+                v.iter()
+                    .map(|x| x.to_string())
+                    .collect::<Vec<_>>()
+                    .join("; "),
+            )
+        })?;
         Ok((r, model))
     }
 }
@@ -208,9 +263,19 @@ pub(crate) mod tests {
 
     pub fn req() -> PredictionRequest {
         PredictionRequest {
-            spec: REQUEST_SPEC.into(), request_id: "r1".into(), concept: "bin-concept-desk".into(), graph: "g.json".into(),
-            entity_ids: vec!["n.b".into()], relation_ids: vec![], question: "What is likely missing?".into(), context_frames: vec![],
-            predicted_schema: SchemaRef::new("p", 1, vec![FieldSpec::req("items", FieldType::Array, "")]),
+            spec: REQUEST_SPEC.into(),
+            request_id: "r1".into(),
+            concept: "bin-concept-desk".into(),
+            graph: "g.json".into(),
+            entity_ids: vec!["n.b".into()],
+            relation_ids: vec![],
+            question: "What is likely missing?".into(),
+            context_frames: vec![],
+            predicted_schema: SchemaRef::new(
+                "p",
+                1,
+                vec![FieldSpec::req("items", FieldType::Array, "")],
+            ),
         }
     }
 
@@ -232,8 +297,17 @@ pub(crate) mod tests {
     #[test]
     fn slice_is_minimal() {
         let s = req().erd_slice(&graph());
-        let ids: Vec<&str> = s["nodes"].as_array().unwrap().iter().map(|n| n["id"].as_str().unwrap()).collect();
-        assert_eq!(ids, ["n.a", "n.b"], "n.z is not a neighbour and must not be sent");
+        let ids: Vec<&str> = s["nodes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|n| n["id"].as_str().unwrap())
+            .collect();
+        assert_eq!(
+            ids,
+            ["n.a", "n.b"],
+            "n.z is not a neighbour and must not be sent"
+        );
     }
 
     #[test]

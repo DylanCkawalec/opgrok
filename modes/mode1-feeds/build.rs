@@ -14,7 +14,11 @@ fn main() {
         .status()
         .map(|s| !s.success())
         .unwrap_or(false);
-    let tag = if dirty { format!("{commit}-dirty") } else { commit };
+    let tag = if dirty {
+        format!("{commit}-dirty")
+    } else {
+        commit
+    };
     println!("cargo:rustc-env=SUPERGROK_GIT_COMMIT={tag}");
     println!("cargo:rerun-if-changed=../../.git/HEAD");
     println!("cargo:rerun-if-changed=../../.git/index");

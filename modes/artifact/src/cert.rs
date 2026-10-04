@@ -186,11 +186,20 @@ impl fmt::Display for CertError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             CertError::BadSpec(s) => write!(f, "unknown spec {s}"),
-            CertError::GeneratedCannotCertify => f.write_str("provenance=generated can never be certified"),
+            CertError::GeneratedCannotCertify => {
+                f.write_str("provenance=generated can never be certified")
+            }
             CertError::NoErdIds => f.write_str("a certificate must cover at least one ERD id"),
-            CertError::WrongMode(m) => write!(f, "certificates are issued by mode1 binaries, not {m}"),
-            CertError::IdMismatch { expected, actual } => write!(f, "certificate_id {actual} != derived {expected}"),
-            CertError::HashMismatch { expected, actual } => write!(f, "certificate_sha256 recorded {expected}, recomputed {actual}"),
+            CertError::WrongMode(m) => {
+                write!(f, "certificates are issued by mode1 binaries, not {m}")
+            }
+            CertError::IdMismatch { expected, actual } => {
+                write!(f, "certificate_id {actual} != derived {expected}")
+            }
+            CertError::HashMismatch { expected, actual } => write!(
+                f,
+                "certificate_sha256 recorded {expected}, recomputed {actual}"
+            ),
         }
     }
 }
@@ -207,14 +216,18 @@ pub fn derive_certificate_id(
     binary_version: &str,
     method_id: &str,
 ) -> String {
-    let basis = format!("{claim_id}\n{intake_digest}\n{source_sha256}\n{binary_name}@{binary_version}\n{method_id}");
+    let basis = format!(
+        "{claim_id}\n{intake_digest}\n{source_sha256}\n{binary_name}@{binary_version}\n{method_id}"
+    );
     format!("cert-{}", &sha256_hex(basis.as_bytes())[..16])
 }
 
 impl Certificate {
     fn body_hash(&self) -> String {
         let mut v = serde_json::to_value(self).expect("certificate serializes");
-        v.as_object_mut().expect("object").remove("certificate_sha256");
+        v.as_object_mut()
+            .expect("object")
+            .remove("certificate_sha256");
         sha256_tag(canonical_json(&v).as_bytes())
     }
 
@@ -257,11 +270,17 @@ impl Certificate {
         self.check_rules()?;
         let id = self.derived_id();
         if id != self.certificate_id {
-            return Err(CertError::IdMismatch { expected: id, actual: self.certificate_id.clone() });
+            return Err(CertError::IdMismatch {
+                expected: id,
+                actual: self.certificate_id.clone(),
+            });
         }
         let h = self.body_hash();
         if h != self.certificate_sha256 {
-            return Err(CertError::HashMismatch { expected: self.certificate_sha256.clone(), actual: h });
+            return Err(CertError::HashMismatch {
+                expected: self.certificate_sha256.clone(),
+                actual: h,
+            });
         }
         Ok(())
     }
@@ -303,7 +322,9 @@ pub struct Prediction {
 impl Prediction {
     fn body_hash(&self) -> String {
         let mut v = serde_json::to_value(self).expect("prediction serializes");
-        v.as_object_mut().expect("object").remove("prediction_sha256");
+        v.as_object_mut()
+            .expect("object")
+            .remove("prediction_sha256");
         sha256_tag(canonical_json(&v).as_bytes())
     }
 
@@ -323,7 +344,10 @@ impl Prediction {
         if self.erd.entity_ids.is_empty() && self.erd.relation_ids.is_empty() {
             return Err("a prediction must reference the ERD ids it predicts for".into());
         }
-        if !self.concept.starts_with("bin-concept-") || self.concept.contains('/') || self.concept.contains("..") {
+        if !self.concept.starts_with("bin-concept-")
+            || self.concept.contains('/')
+            || self.concept.contains("..")
+        {
             return Err("a prediction must name its bin-concept folder (bin-concept-<app>)".into());
         }
         Ok(())
@@ -344,7 +368,10 @@ impl Prediction {
         self.check_rules()?;
         let h = self.body_hash();
         if h != self.prediction_sha256 {
-            return Err(format!("prediction_sha256 recorded {}, recomputed {h}", self.prediction_sha256));
+            return Err(format!(
+                "prediction_sha256 recorded {}, recomputed {h}",
+                self.prediction_sha256
+            ));
         }
         Ok(())
     }
@@ -370,7 +397,12 @@ pub fn rfc3339_utc(unix_secs: u64) -> String {
 }
 
 pub fn now_rfc3339() -> String {
-    rfc3339_utc(SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0))
+    rfc3339_utc(
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .map(|d| d.as_secs())
+            .unwrap_or(0),
+    )
 }
 
 #[cfg(test)]
@@ -382,7 +414,11 @@ mod tests {
         Certificate {
             spec: CERTIFICATE_SPEC.into(),
             certificate_id: String::new(),
-            claim: ClaimRef { claim_id: "c1".into(), text: "x = 1".into(), kind: "dataset_equals".into() },
+            claim: ClaimRef {
+                claim_id: "c1".into(),
+                text: "x = 1".into(),
+                kind: "dataset_equals".into(),
+            },
             erd: ErdRef {
                 graph: "tracn.t".into(),
                 graph_source: "g.json".into(),
@@ -390,21 +426,47 @@ mod tests {
                 entity_ids: vec!["n.a".into()],
                 relation_ids: vec![],
             },
-            intake: IntakeRef { intake_id: "i1".into(), schema: "s".into(), digest_sha256: "sha256:11".into() },
-            source: SourceRef { kind: "dataset".into(), id: "d".into(), uri: "d.csv".into(), version: "1".into(), sha256: "sha256:22".into() },
-            binary: BinaryInfo { name: "opgrok-m1".into(), version: "0.1.0".into(), mode: Mode::Mode1Feed, git_commit: "abc".into(), content_hash: "sha256:33".into() },
-            method: Method { id: "dataset_equals.v1".into(), steps: vec![], mode2_calls: vec![] },
+            intake: IntakeRef {
+                intake_id: "i1".into(),
+                schema: "s".into(),
+                digest_sha256: "sha256:11".into(),
+            },
+            source: SourceRef {
+                kind: "dataset".into(),
+                id: "d".into(),
+                uri: "d.csv".into(),
+                version: "1".into(),
+                sha256: "sha256:22".into(),
+            },
+            binary: BinaryInfo {
+                name: "opgrok-m1".into(),
+                version: "0.1.0".into(),
+                mode: Mode::Mode1Feed,
+                git_commit: "abc".into(),
+                content_hash: "sha256:33".into(),
+            },
+            method: Method {
+                id: "dataset_equals.v1".into(),
+                steps: vec![],
+                mode2_calls: vec![],
+            },
             result: json!({"observed": 1}),
             verdict,
             provenance,
-            timestamps: Timestamps { issued_at: "2026-10-04T03:30:00Z".into(), intake_observed_at: "2026-10-04T03:00:00Z".into(), source_as_of: "".into() },
+            timestamps: Timestamps {
+                issued_at: "2026-10-04T03:30:00Z".into(),
+                intake_observed_at: "2026-10-04T03:00:00Z".into(),
+                source_as_of: "".into(),
+            },
             certificate_sha256: String::new(),
         }
     }
 
     #[test]
     fn seal_verify_and_tamper() {
-        let c = sample(CertVerdict::Certified, Provenance::Source).seal().unwrap();
+        let c = sample(CertVerdict::Certified, Provenance::Source)
+            .seal()
+            .unwrap();
         assert!(c.certificate_id.starts_with("cert-"));
         c.verify().unwrap();
         let mut t = c.clone();
@@ -417,7 +479,9 @@ mod tests {
 
     #[test]
     fn id_is_stable_across_timestamps() {
-        let a = sample(CertVerdict::Certified, Provenance::Source).seal().unwrap();
+        let a = sample(CertVerdict::Certified, Provenance::Source)
+            .seal()
+            .unwrap();
         let mut b = sample(CertVerdict::Certified, Provenance::Source);
         b.timestamps.issued_at = "2030-01-01T00:00:00Z".into();
         let b = b.seal().unwrap();
@@ -428,7 +492,9 @@ mod tests {
     #[test]
     fn generated_never_certifies_and_mode_is_mode1() {
         assert_eq!(
-            sample(CertVerdict::Certified, Provenance::Generated).seal().unwrap_err(),
+            sample(CertVerdict::Certified, Provenance::Generated)
+                .seal()
+                .unwrap_err(),
             CertError::GeneratedCannotCertify
         );
         let mut c = sample(CertVerdict::Certified, Provenance::Source);

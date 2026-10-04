@@ -13,7 +13,12 @@ use std::path::{Path, PathBuf};
 pub const PACK_KIND: &str = "supergrok-tracn.pack-certificate.v1";
 /// Members of a concept pack, relative to its `out/` folder. The room packs use
 /// `graph.json`, `letter.pdf`, `sources/source.json` (+ `graph-rag.json` since P3).
-pub const PACK_MEMBERS: [&str; 4] = ["graph.json", "graph-rag.json", "letter.pdf", "sources/source.json"];
+pub const PACK_MEMBERS: [&str; 4] = [
+    "graph.json",
+    "graph-rag.json",
+    "letter.pdf",
+    "sources/source.json",
+];
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -43,7 +48,9 @@ pub struct PackCertificate {
 
 fn body_hash(c: &PackCertificate) -> String {
     let mut v = serde_json::to_value(c).expect("pack certificate serializes");
-    v.as_object_mut().expect("object").remove("certificateSha256");
+    v.as_object_mut()
+        .expect("object")
+        .remove("certificateSha256");
     sha256_tag(canonical_json(&v).as_bytes())
 }
 
@@ -51,7 +58,10 @@ fn body_hash(c: &PackCertificate) -> String {
 pub fn record_hashes(graph: &Value) -> BTreeMap<String, String> {
     let mut m = BTreeMap::new();
     for k in ["nodes", "edges", "lineup"] {
-        m.insert(k.to_string(), sha256_tag(canonical_json(&graph[k]).as_bytes()));
+        m.insert(
+            k.to_string(),
+            sha256_tag(canonical_json(&graph[k]).as_bytes()),
+        );
     }
     m
 }
@@ -72,21 +82,36 @@ pub fn generated_saved_writes(graph: &Value) -> u32 {
 }
 
 fn member_path(out_dir: &Path, member: &str, overrides: &BTreeMap<String, PathBuf>) -> PathBuf {
-    overrides.get(member).cloned().unwrap_or_else(|| out_dir.join(member))
+    overrides
+        .get(member)
+        .cloned()
+        .unwrap_or_else(|| out_dir.join(member))
 }
 
 impl PackCertificate {
     /// Seal over the members currently in `out_dir`.
-    pub fn seal(out_dir: &Path, app_id: &str, concept_id: &str, packed_at: &str, binary: BinaryInfo, claims: Vec<ClaimRef>) -> Result<Self, String> {
+    pub fn seal(
+        out_dir: &Path,
+        app_id: &str,
+        concept_id: &str,
+        packed_at: &str,
+        binary: BinaryInfo,
+        claims: Vec<ClaimRef>,
+    ) -> Result<Self, String> {
         let mut members = BTreeMap::new();
         for m in PACK_MEMBERS {
             let b = std::fs::read(out_dir.join(m)).map_err(|e| format!("pack member {m}: {e}"))?;
             members.insert(m.to_string(), sha256_tag(&b));
         }
-        let graph: Value = serde_json::from_slice(&std::fs::read(out_dir.join("graph.json")).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+        let graph: Value = serde_json::from_slice(
+            &std::fs::read(out_dir.join("graph.json")).map_err(|e| e.to_string())?,
+        )
+        .map_err(|e| e.to_string())?;
         let gsw = generated_saved_writes(&graph);
         if gsw != 0 {
-            return Err(format!("{gsw} generated-only element(s) marked as fact; refusing to seal"));
+            return Err(format!(
+                "{gsw} generated-only element(s) marked as fact; refusing to seal"
+            ));
         }
         let mut c = PackCertificate {
             kind: PACK_KIND.into(),
@@ -107,7 +132,11 @@ impl PackCertificate {
 
     /// Recompute everything. `overrides` substitutes a member file (used to prove that a
     /// tampered member fails closed).
-    pub fn verify_with(&self, out_dir: &Path, overrides: &BTreeMap<String, PathBuf>) -> Result<(), Vec<String>> {
+    pub fn verify_with(
+        &self,
+        out_dir: &Path,
+        overrides: &BTreeMap<String, PathBuf>,
+    ) -> Result<(), Vec<String>> {
         let mut errs = Vec::new();
         if self.kind != PACK_KIND {
             errs.push(format!("unknown kind {}", self.kind));
@@ -120,16 +149,24 @@ impl PackCertificate {
                 Ok(b) => {
                     let h = sha256_tag(&b);
                     if self.members.get(m) != Some(&h) {
-                        errs.push(format!("member {m} hash moved: recorded {:?}, now {h}", self.members.get(m)));
+                        errs.push(format!(
+                            "member {m} hash moved: recorded {:?}, now {h}",
+                            self.members.get(m)
+                        ));
                     }
                 }
                 Err(e) => errs.push(format!("member {m}: {e}")),
             }
         }
-        match std::fs::read(member_path(out_dir, "graph.json", overrides)).ok().and_then(|b| serde_json::from_slice::<Value>(&b).ok()) {
+        match std::fs::read(member_path(out_dir, "graph.json", overrides))
+            .ok()
+            .and_then(|b| serde_json::from_slice::<Value>(&b).ok())
+        {
             Some(g) => {
                 if record_hashes(&g) != self.records {
-                    errs.push("record hashes (nodes / edges / lineup) do not match graph.json".into());
+                    errs.push(
+                        "record hashes (nodes / edges / lineup) do not match graph.json".into(),
+                    );
                 }
                 let gsw = generated_saved_writes(&g);
                 if gsw != 0 || self.generated_saved_writes != 0 {
@@ -167,8 +204,22 @@ mod tests {
         std::fs::write(d.join("graph-rag.json"), b"{}").unwrap();
         std::fs::write(d.join("letter.pdf"), b"%PDF-1.4").unwrap();
         std::fs::write(d.join("sources/source.json"), b"{}").unwrap();
-        let bin = BinaryInfo { name: "bin-concept-x".into(), version: "0.1.0".into(), mode: Mode::Mode1Feed, git_commit: "c".into(), content_hash: "sha256:00".into() };
-        let c = PackCertificate::seal(&d, "tracn.x", "bin-concept-x", "2026-10-03T00:00:00Z", bin.clone(), vec![]).unwrap();
+        let bin = BinaryInfo {
+            name: "bin-concept-x".into(),
+            version: "0.1.0".into(),
+            mode: Mode::Mode1Feed,
+            git_commit: "c".into(),
+            content_hash: "sha256:00".into(),
+        };
+        let c = PackCertificate::seal(
+            &d,
+            "tracn.x",
+            "bin-concept-x",
+            "2026-10-03T00:00:00Z",
+            bin.clone(),
+            vec![],
+        )
+        .unwrap();
         assert!(c.verify(&d).is_ok());
         // generated element presented as fact: tamper copy must fail, and sealing it is refused
         let mut t = g.clone();
@@ -183,7 +234,11 @@ mod tests {
         assert!(PackCertificate::seal(&d, "tracn.x", "bin-concept-x", "t", bin, vec![]).is_err());
         let mut c2 = c.clone();
         c2.app_id = "other".into();
-        assert!(c2.verify(&d).unwrap_err().iter().any(|e| e.contains("certificateSha256")));
+        assert!(c2
+            .verify(&d)
+            .unwrap_err()
+            .iter()
+            .any(|e| e.contains("certificateSha256")));
         std::fs::remove_dir_all(&d).unwrap();
     }
 }

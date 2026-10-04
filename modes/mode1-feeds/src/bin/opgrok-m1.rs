@@ -15,7 +15,11 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 #[derive(Parser)]
-#[command(name = "opgrok-m1", version, about = "supergrok-tracn Mode 1: intake -> verification -> certificate")]
+#[command(
+    name = "opgrok-m1",
+    version,
+    about = "supergrok-tracn Mode 1: intake -> verification -> certificate"
+)]
 struct Cli {
     #[command(subcommand)]
     cmd: Cmd,
@@ -52,12 +56,30 @@ enum Cmd {
 
 fn main() -> ExitCode {
     match Cli::parse().cmd {
-        Cmd::Certify { intake, manifest, store: dir, now } => match store::certify(&intake, &manifest, &dir, now) {
+        Cmd::Certify {
+            intake,
+            manifest,
+            store: dir,
+            now,
+        } => match store::certify(&intake, &manifest, &dir, now) {
             Ok((env, certs)) => {
                 for c in &certs {
-                    println!("{}  {:<12} {:<9} {}  {}", c.certificate_id, format!("{:?}", c.verdict).to_lowercase(), format!("{:?}", c.provenance).to_lowercase(), c.claim.claim_id, c.claim.text);
+                    println!(
+                        "{}  {:<12} {:<9} {}  {}",
+                        c.certificate_id,
+                        format!("{:?}", c.verdict).to_lowercase(),
+                        format!("{:?}", c.provenance).to_lowercase(),
+                        c.claim.claim_id,
+                        c.claim.text
+                    );
                 }
-                println!("run {} {:?} {} -> {}", env.circuit_id, env.verdict, env.content_hash, store::envelope_file(&env));
+                println!(
+                    "run {} {:?} {} -> {}",
+                    env.circuit_id,
+                    env.verdict,
+                    env.content_hash,
+                    store::envelope_file(&env)
+                );
                 ExitCode::SUCCESS
             }
             Err(e) => {
@@ -76,7 +98,10 @@ fn main() -> ExitCode {
             }
         },
         Cmd::VerifyCert { path } => {
-            let c: Certificate = match std::fs::read_to_string(&path).map_err(|e| e.to_string()).and_then(|r| serde_json::from_str(&r).map_err(|e| e.to_string())) {
+            let c: Certificate = match std::fs::read_to_string(&path)
+                .map_err(|e| e.to_string())
+                .and_then(|r| serde_json::from_str(&r).map_err(|e| e.to_string()))
+            {
                 Ok(c) => c,
                 Err(e) => {
                     eprintln!("error: {e}");
@@ -85,7 +110,10 @@ fn main() -> ExitCode {
             };
             match c.verify() {
                 Ok(()) => {
-                    println!("OK {} {:?} {:?} {}", c.certificate_id, c.verdict, c.provenance, c.certificate_sha256);
+                    println!(
+                        "OK {} {:?} {:?} {}",
+                        c.certificate_id, c.verdict, c.provenance, c.certificate_sha256
+                    );
                     ExitCode::SUCCESS
                 }
                 Err(e) => {

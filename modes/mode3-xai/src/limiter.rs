@@ -68,7 +68,13 @@ impl TokenBucket {
     pub fn per_minute(rpm: u32, burst: u32, now_ms: u64) -> Self {
         let cap = (burst.clamp(1, MAX_BURST) as u64) * MILLI;
         let rate_num = (rpm.clamp(1, MAX_RPM) as u64) * MILLI;
-        TokenBucket { cap_milli: cap, tokens_milli: cap, rate_num, rem: 0, last_ms: now_ms }
+        TokenBucket {
+            cap_milli: cap,
+            tokens_milli: cap,
+            rate_num,
+            rem: 0,
+            last_ms: now_ms,
+        }
     }
 
     /// Requests per minute this bucket refills at.
@@ -119,7 +125,12 @@ pub struct Backoff {
 
 impl Backoff {
     pub fn new(base_ms: u64, cap_ms: u64, max_attempts: u32, seed: u64) -> Self {
-        Backoff { base_ms, cap_ms, max_attempts, seed: seed | 1 }
+        Backoff {
+            base_ms,
+            cap_ms,
+            max_attempts,
+            seed: seed | 1,
+        }
     }
 
     /// Full jitter in `[delay/2, delay]`, deterministic per seed (xorshift64).
@@ -129,7 +140,11 @@ impl Backoff {
         self.seed ^= self.seed >> 7;
         self.seed ^= self.seed << 17;
         let half = d / 2;
-        half + if d - half == 0 { 0 } else { self.seed % (d - half + 1) }
+        half + if d - half == 0 {
+            0
+        } else {
+            self.seed % (d - half + 1)
+        }
     }
 
     /// Server `Retry-After` wins when present, still capped.
@@ -143,7 +158,11 @@ impl Backoff {
 
 /// Parse an HTTP `Retry-After` value given in seconds.
 pub fn parse_retry_after(v: &str) -> Option<u64> {
-    v.trim().parse::<f64>().ok().filter(|s| s.is_finite() && *s >= 0.0).map(|s| (s * 1000.0) as u64)
+    v.trim()
+        .parse::<f64>()
+        .ok()
+        .filter(|s| s.is_finite() && *s >= 0.0)
+        .map(|s| (s * 1000.0) as u64)
 }
 
 #[cfg(test)]
@@ -195,7 +214,11 @@ mod tests {
         assert_eq!(admitted(61, 2, 60_000, 1), 2 + 61);
         let mut b = TokenBucket::per_minute(30, 1, 0);
         assert!(b.try_take(0).is_ok());
-        assert_eq!(b.try_take(0).unwrap_err(), 2000, "30 rpm = one request every 2 s");
+        assert_eq!(
+            b.try_take(0).unwrap_err(),
+            2000,
+            "30 rpm = one request every 2 s"
+        );
         assert!(b.try_take(1999).is_err());
         assert!(b.try_take(2000).is_ok());
         let mut b = TokenBucket::per_minute(7, 1, 0);
@@ -215,7 +238,10 @@ mod tests {
                 for (w, step) in [(60_000u64, 1u64), (125_000, 17), (600_000, 997)] {
                     let n = admitted(rpm, burst, w, step);
                     let bound = burst as u64 + rpm as u64 * w / 60_000;
-                    assert!(n <= bound, "rpm {rpm} burst {burst} window {w}: {n} > {bound}");
+                    assert!(
+                        n <= bound,
+                        "rpm {rpm} burst {burst} window {w}: {n} > {bound}"
+                    );
                 }
             }
         }
@@ -231,7 +257,10 @@ mod tests {
         assert_eq!(b.cap_milli, MILLI);
         let mut b = TokenBucket::per_minute(600, 1, 0);
         assert!(b.try_take(0).is_ok());
-        assert!(b.try_take(u64::MAX).is_ok(), "huge dt saturates, no overflow");
+        assert!(
+            b.try_take(u64::MAX).is_ok(),
+            "huge dt saturates, no overflow"
+        );
         assert!(b.tokens_milli <= b.cap_milli);
     }
 

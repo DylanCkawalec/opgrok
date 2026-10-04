@@ -12,6 +12,10 @@ fn real_workspace_obeys_mode_rules() {
         .output()
         .expect("run gate");
     let stdout = String::from_utf8_lossy(&out.stdout);
-    assert!(out.status.success(), "gate failed:\n{stdout}\n{}", String::from_utf8_lossy(&out.stderr));
+    assert!(
+        out.status.success(),
+        "gate failed:\n{stdout}\n{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
     assert!(stdout.contains("MODE GATE: PASS"));
 }

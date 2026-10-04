@@ -8,15 +8,33 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 
 /// Where `xai-audit` looks (including gitignored, box-local files).
-const XAI_AUDIT_ROOTS: &[&str] = &[".", ];
+const XAI_AUDIT_ROOTS: &[&str] = &["."];
 
 /// R15 scope: every file git would ship (tracked + untracked-not-ignored).
 fn shipped_files(repo: &Path) -> Result<Vec<PathBuf>, String> {
-    let out = Command::new("git").args(["ls-files", "-z", "--cached", "--others", "--exclude-standard"]).current_dir(repo).output().map_err(|e| format!("git ls-files: {e}"))?;
+    let out = Command::new("git")
+        .args([
+            "ls-files",
+            "-z",
+            "--cached",
+            "--others",
+            "--exclude-standard",
+        ])
+        .current_dir(repo)
+        .output()
+        .map_err(|e| format!("git ls-files: {e}"))?;
     if !out.status.success() {
-        return Err(format!("git ls-files: {}", String::from_utf8_lossy(&out.stderr)));
+        return Err(format!(
+            "git ls-files: {}",
+            String::from_utf8_lossy(&out.stderr)
+        ));
     }
-    Ok(out.stdout.split(|b| *b == 0).filter(|s| !s.is_empty()).map(|s| repo.join(String::from_utf8_lossy(s).as_ref())).collect())
+    Ok(out
+        .stdout
+        .split(|b| *b == 0)
+        .filter(|s| !s.is_empty())
+        .map(|s| repo.join(String::from_utf8_lossy(s).as_ref()))
+        .collect())
 }
 
 fn read_json(p: &Path) -> Result<Value, String> {
@@ -27,14 +45,24 @@ fn read_json(p: &Path) -> Result<Value, String> {
 pub fn cargo_metadata(repo: &Path) -> Result<Value, String> {
     let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".into());
     let out = Command::new(cargo)
-        .args(["metadata", "--format-version", "1", "--all-features", "--locked"])
+        .args([
+            "metadata",
+            "--format-version",
+            "1",
+            "--all-features",
+            "--locked",
+        ])
         .current_dir(repo)
         .output()
         .map_err(|e| e.to_string())?;
     if !out.status.success() {
         // --locked fails if Cargo.lock is stale or absent (it is gitignored); retry without.
         let cargo = std::env::var("CARGO").unwrap_or_else(|_| "cargo".into());
-        let out = Command::new(cargo).args(["metadata", "--format-version", "1", "--all-features"]).current_dir(repo).output().map_err(|e| e.to_string())?;
+        let out = Command::new(cargo)
+            .args(["metadata", "--format-version", "1", "--all-features"])
+            .current_dir(repo)
+            .output()
+            .map_err(|e| e.to_string())?;
         if !out.status.success() {
             return Err(String::from_utf8_lossy(&out.stderr).into());
         }
@@ -47,17 +75,31 @@ fn usefulness_rows(repo: &Path) -> Vec<(String, Value)> {
     let mut rows = Vec::new();
     let mut paths: Vec<PathBuf> = Vec::new();
     for parent in ["concepts", "modes/examples"] {
-        let Ok(rd) = std::fs::read_dir(repo.join(parent)) else { continue };
+        let Ok(rd) = std::fs::read_dir(repo.join(parent)) else {
+            continue;
+        };
         for e in rd.flatten() {
-            let dir = if parent == "concepts" { e.path().join("docs/out/usefulness") } else { e.path().join("out/usefulness") };
-            let Ok(u) = std::fs::read_dir(&dir) else { continue };
-            paths.extend(u.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "json") && !p.file_name().unwrap().to_string_lossy().starts_with("._")));
+            let dir = if parent == "concepts" {
+                e.path().join("docs/out/usefulness")
+            } else {
+                e.path().join("out/usefulness")
+            };
+            let Ok(u) = std::fs::read_dir(&dir) else {
+                continue;
+            };
+            paths.extend(u.flatten().map(|e| e.path()).filter(|p| {
+                p.extension().is_some_and(|x| x == "json")
+                    && !p.file_name().unwrap().to_string_lossy().starts_with("._")
+            }));
         }
     }
     paths.sort_by_key(|p| p.file_name().map(|n| n.to_os_string()));
     for p in paths {
         if let Ok(v) = read_json(&p) {
-            rows.push((v["output"]["graph"].as_str().unwrap_or("?").to_string(), v["output"]["metrics"].clone()));
+            rows.push((
+                v["output"]["graph"].as_str().unwrap_or("?").to_string(),
+                v["output"]["metrics"].clone(),
+            ));
         }
     }
     rows
@@ -67,11 +109,16 @@ pub fn run_check(repo: &Path) -> Result<Vec<Violation>, String> {
     let meta = cargo_metadata(repo)?;
     let mut out = check_dependency_rules(&meta);
     let modes = workspace_modes(&meta);
-    let dirs: Vec<(String, String, PathBuf)> = meta["packages"].as_array().into_iter().flatten()
+    let dirs: Vec<(String, String, PathBuf)> = meta["packages"]
+        .as_array()
+        .into_iter()
+        .flatten()
         .filter_map(|p| {
             let name = p["name"].as_str()?.to_string();
             let mode = modes.get(&name)?.clone()?;
-            let dir = Path::new(p["manifest_path"].as_str()?).parent()?.join("src");
+            let dir = Path::new(p["manifest_path"].as_str()?)
+                .parent()?
+                .join("src");
             Some((name, mode, dir))
         })
         .collect();
@@ -79,15 +126,37 @@ pub fn run_check(repo: &Path) -> Result<Vec<Violation>, String> {
     let routing = read_json(&repo.join("modes/ROUTING.json"))?;
     let roadmap = read_json(&repo.join("ROADMAP.circuits.json"))?;
     let constraints = read_json(&repo.join("proofs/CONSTRAINTS.json"))?;
-    out.extend(check_routing(&routing, &roadmap, &constraints, &modes, repo));
-    out.extend(check_no_appendix_writers(repo, &[("modes/ROUTING.json", &routing), ("ROADMAP.circuits.json", &roadmap)]));
-    let baseline = std::env::var("SUPERGROK_BASELINE_DIR").ok().map(PathBuf::from);
+    out.extend(check_routing(
+        &routing,
+        &roadmap,
+        &constraints,
+        &modes,
+        repo,
+    ));
+    out.extend(check_no_appendix_writers(
+        repo,
+        &[
+            ("modes/ROUTING.json", &routing),
+            ("ROADMAP.circuits.json", &roadmap),
+        ],
+    ));
+    let baseline = std::env::var("SUPERGROK_BASELINE_DIR")
+        .ok()
+        .map(PathBuf::from);
     out.extend(check_concepts(repo, &modes, baseline.as_deref()));
     out.extend(check_mode3_http_mac_only(&meta));
     out.extend(check_xai_mac_only(repo, &shipped_files(repo)?));
     let md = render_roadmap_md(&roadmap, &usefulness_rows(repo));
-    if std::fs::read_to_string(repo.join("ROADMAP.circuits.md")).ok().as_deref() != Some(md.as_str()) {
-        out.push(Violation { rule: "R6-board-sync", subject: "ROADMAP.circuits.md".into(), detail: "out of date; run `opgrok-mode-gate roadmap-md`".into() });
+    if std::fs::read_to_string(repo.join("ROADMAP.circuits.md"))
+        .ok()
+        .as_deref()
+        != Some(md.as_str())
+    {
+        out.push(Violation {
+            rule: "R6-board-sync",
+            subject: "ROADMAP.circuits.md".into(),
+            detail: "out of date; run `opgrok-mode-gate roadmap-md`".into(),
+        });
     }
     Ok(out)
 }
@@ -149,9 +218,14 @@ fn main() -> ExitCode {
         Some("xai-audit") => {
             // Informational: also lists gitignored, box-local files that R15 does not gate.
             let all = walk_files(&repo, XAI_AUDIT_ROOTS);
-            let shipped: std::collections::BTreeSet<PathBuf> = shipped_files(&repo).unwrap_or_default().into_iter().map(|p| p.canonicalize().unwrap_or(p)).collect();
+            let shipped: std::collections::BTreeSet<PathBuf> = shipped_files(&repo)
+                .unwrap_or_default()
+                .into_iter()
+                .map(|p| p.canonicalize().unwrap_or(p))
+                .collect();
             let v = check_xai_mac_only(&repo, &all);
-            let mut by_file: std::collections::BTreeMap<String, usize> = std::collections::BTreeMap::new();
+            let mut by_file: std::collections::BTreeMap<String, usize> =
+                std::collections::BTreeMap::new();
             for x in &v {
                 *by_file.entry(x.subject.clone()).or_default() += 1;
             }
@@ -162,7 +236,10 @@ fn main() -> ExitCode {
                 if is_shipped {
                     gated += 1;
                 }
-                println!("{:<8} {n:>3}  {f}", if is_shipped { "SHIPPED" } else { "local" });
+                println!(
+                    "{:<8} {n:>3}  {f}",
+                    if is_shipped { "SHIPPED" } else { "local" }
+                );
             }
             println!("xai-audit: {} file(s) name the xAI endpoint or read the key outside a mac-only module; {gated} shipped (gated by R15), {} gitignored/box-local (not gated, not modified)", by_file.len(), by_file.len() - gated);
             ExitCode::SUCCESS
@@ -181,14 +258,32 @@ fn main() -> ExitCode {
                     return ExitCode::from(1);
                 }
             };
-            let receipt = std::fs::read(repo.join(PROOF_RECEIPT)).ok().and_then(|b| serde_json::from_slice::<Value>(&b).ok());
-            for k in c["constraints"].as_array().into_iter().flatten().filter(|k| !k["lean"].is_null()) {
+            let receipt = std::fs::read(repo.join(PROOF_RECEIPT))
+                .ok()
+                .and_then(|b| serde_json::from_slice::<Value>(&b).ok());
+            for k in c["constraints"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter(|k| !k["lean"].is_null())
+            {
                 let st = proof_status(k, receipt.as_ref(), &repo);
-                println!("{:<8} {:<14} receipt {}", k["id"].as_str().unwrap_or("?"), k["status"].as_str().unwrap_or("?"), match &st { Ok(()) => "holds".to_string(), Err(e) => format!("does not hold: {e}") });
+                println!(
+                    "{:<8} {:<14} receipt {}",
+                    k["id"].as_str().unwrap_or("?"),
+                    k["status"].as_str().unwrap_or("?"),
+                    match &st {
+                        Ok(()) => "holds".to_string(),
+                        Err(e) => format!("does not hold: {e}"),
+                    }
+                );
             }
             let changes = recompute_proof_statuses(&mut c, &repo, promote);
             for (id, old, new, why) in &changes {
-                println!("{} {id}: {old} -> {new} ({why})", if write { "changed" } else { "would change" });
+                println!(
+                    "{} {id}: {old} -> {new} ({why})",
+                    if write { "changed" } else { "would change" }
+                );
             }
             if write && !changes.is_empty() {
                 let mut t = serde_json::to_string_pretty(&c).unwrap();

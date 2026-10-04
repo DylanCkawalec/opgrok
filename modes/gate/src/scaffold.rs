@@ -42,7 +42,9 @@ pub const SCHEMA_COPIES: &[(&str, &str)] = &[
 ];
 
 fn arg(args: &[String], k: &str) -> Option<String> {
-    args.iter().position(|a| a == k).and_then(|i| args.get(i + 1).cloned())
+    args.iter()
+        .position(|a| a == k)
+        .and_then(|i| args.get(i + 1).cloned())
 }
 
 fn canon_ancestor(p: &Path) -> PathBuf {
@@ -75,7 +77,10 @@ impl Writer {
     fn put(&mut self, root: &Path, rel: &str, bytes: &[u8]) -> Result<(), String> {
         let p = root.join(rel);
         if canon_ancestor(&p).starts_with(canon_ancestor(&self.baseline)) {
-            return Err(format!("refusing to write {} inside the read-only baseline", p.display()));
+            return Err(format!(
+                "refusing to write {} inside the read-only baseline",
+                p.display()
+            ));
         }
         if let Some(d) = p.parent() {
             std::fs::create_dir_all(d).map_err(|e| format!("mkdir {}: {e}", d.display()))?;
@@ -87,7 +92,10 @@ impl Writer {
     fn dir(&mut self, root: &Path, rel: &str) -> Result<(), String> {
         let p = root.join(rel);
         if canon_ancestor(&p).starts_with(canon_ancestor(&self.baseline)) {
-            return Err(format!("refusing to create {} inside the read-only baseline", p.display()));
+            return Err(format!(
+                "refusing to create {} inside the read-only baseline",
+                p.display()
+            ));
         }
         std::fs::create_dir_all(&p).map_err(|e| format!("mkdir {}: {e}", p.display()))
     }
@@ -101,16 +109,26 @@ pub fn canonical_layout(base: &Path) -> Result<CanonicalLayout, String> {
     let apps = baseline::list_apps(base).map_err(|e| e.to_string())?;
     let mut groups: BTreeMap<Vec<String>, Vec<String>> = BTreeMap::new();
     for a in &apps {
-        let paths: Vec<String> = baseline::app_paths(base, a).map_err(|e| e.to_string())?.into_iter().collect();
+        let paths: Vec<String> = baseline::app_paths(base, a)
+            .map_err(|e| e.to_string())?
+            .into_iter()
+            .collect();
         groups.entry(paths).or_default().push(a.clone());
     }
-    let (paths, members) = groups.iter().max_by(|a, b| a.1.len().cmp(&b.1.len()).then(b.1.cmp(a.1))).ok_or("baseline has no apps")?;
-    let per_app: BTreeMap<String, Vec<String>> = groups.iter().flat_map(|(p, apps)| apps.iter().map(move |a| (a.clone(), p.clone()))).collect();
+    let (paths, members) = groups
+        .iter()
+        .max_by(|a, b| a.1.len().cmp(&b.1.len()).then(b.1.cmp(a.1)))
+        .ok_or("baseline has no apps")?;
+    let per_app: BTreeMap<String, Vec<String>> = groups
+        .iter()
+        .flat_map(|(p, apps)| apps.iter().map(move |a| (a.clone(), p.clone())))
+        .collect();
     Ok((members.clone(), paths.iter().cloned().collect(), per_app))
 }
 
 pub fn pin_block(base: &Path, app: &str) -> Result<Value, String> {
-    let t = baseline::list_tree(&base.join(app).join("docs")).map_err(|e| format!("baseline app {app}: {e}"))?;
+    let t = baseline::list_tree(&base.join(app).join("docs"))
+        .map_err(|e| format!("baseline app {app}: {e}"))?;
     Ok(json!({
         "app": app,
         "source": format!("APPENDIX/{app}/docs"),
@@ -124,29 +142,59 @@ pub fn pin_block(base: &Path, app: &str) -> Result<Value, String> {
 }
 
 fn headings(md: &str) -> Vec<String> {
-    md.lines().filter(|l| l.starts_with('#')).map(String::from).collect()
+    md.lines()
+        .filter(|l| l.starts_with('#'))
+        .map(String::from)
+        .collect()
 }
 
 fn ext(p: &str) -> String {
-    Path::new(p).extension().map(|x| x.to_string_lossy().to_lowercase()).unwrap_or_default()
+    Path::new(p)
+        .extension()
+        .map(|x| x.to_string_lossy().to_lowercase())
+        .unwrap_or_default()
 }
 
 fn default_route(origin: &str) -> Value {
     let order: &[&str] = match origin {
         "owner" => &["core-memory", "owner-note"],
-        "public" => &["core-memory", "m1-certificate", "external-source", "owner-note"],
-        _ => &["core-memory", "m1-certificate", "m2-compute", "external-source", "owner-note", "m3-generation"],
+        "public" => &[
+            "core-memory",
+            "m1-certificate",
+            "external-source",
+            "owner-note",
+        ],
+        _ => &[
+            "core-memory",
+            "m1-certificate",
+            "m2-compute",
+            "external-source",
+            "owner-note",
+            "m3-generation",
+        ],
     };
     json!({"order": order, "claims": [], "generated_may_save": false})
 }
 
 pub fn new_concept(repo: &Path, args: &[String]) -> Result<String, String> {
-    let app = args.first().filter(|a| !a.starts_with("--")).ok_or("usage: concept new <APP> --baseline <APPENDIX> [--like <app>] [--into <dir>]")?.to_string();
-    if !app.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-') || app.is_empty() {
+    let app = args
+        .first()
+        .filter(|a| !a.starts_with("--"))
+        .ok_or("usage: concept new <APP> --baseline <APPENDIX> [--like <app>] [--into <dir>]")?
+        .to_string();
+    if !app
+        .chars()
+        .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+        || app.is_empty()
+    {
         return Err(format!("APP `{app}` must be [a-z0-9-]+"));
     }
-    let base = PathBuf::from(arg(args, "--baseline").ok_or("--baseline <APPENDIX> is required (read-only reference)")?);
-    let into = arg(args, "--into").map(PathBuf::from).unwrap_or_else(|| repo.join("concepts"));
+    let base = PathBuf::from(
+        arg(args, "--baseline").ok_or("--baseline <APPENDIX> is required (read-only reference)")?,
+    );
+    let into = arg(args, "--into")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| repo.join("concepts"));
     let template = repo.join("concepts/bin-concept-template");
     let concept = format!("bin-concept-{app}");
     let root = into.join(&concept);
@@ -154,7 +202,10 @@ pub fn new_concept(repo: &Path, args: &[String]) -> Result<String, String> {
         return Err(format!("{} already exists", root.display()));
     }
     if canon_ancestor(&root).starts_with(canon_ancestor(&base)) {
-        return Err(format!("refusing to scaffold {} inside the read-only baseline", root.display()));
+        return Err(format!(
+            "refusing to scaffold {} inside the read-only baseline",
+            root.display()
+        ));
     }
     let apps = baseline::list_apps(&base).map_err(|e| e.to_string())?;
     let (canon_apps, _, _) = canonical_layout(&base)?;
@@ -164,17 +215,33 @@ pub fn new_concept(repo: &Path, args: &[String]) -> Result<String, String> {
         None => canon_apps.first().cloned().ok_or("no canonical app")?,
     };
     if !apps.contains(&like) {
-        return Err(format!("--like {like}: no APPENDIX/{like}/docs in the baseline"));
+        return Err(format!(
+            "--like {like}: no APPENDIX/{like}/docs in the baseline"
+        ));
     }
     let same_app = like == app;
-    let tree: Vec<TreeEntry> = baseline::list_tree(&base.join(&like).join("docs")).map_err(|e| e.to_string())?;
-    let out_top: BTreeSet<String> = tree.iter().filter_map(|e| e.path.strip_prefix("out/").filter(|r| !r.contains('/')).map(String::from)).collect();
-    let mut w = Writer { baseline: base.clone(), written: Vec::new() };
+    let tree: Vec<TreeEntry> =
+        baseline::list_tree(&base.join(&like).join("docs")).map_err(|e| e.to_string())?;
+    let out_top: BTreeSet<String> = tree
+        .iter()
+        .filter_map(|e| {
+            e.path
+                .strip_prefix("out/")
+                .filter(|r| !r.contains('/'))
+                .map(String::from)
+        })
+        .collect();
+    let mut w = Writer {
+        baseline: base.clone(),
+        written: Vec::new(),
+    };
     let mut stubs = Vec::new();
     let mut to_build = Vec::new();
     let mut media = Vec::new();
     let mut copied = Vec::new();
-    let stub_line = |p: &str| format!("SCAFFOLD-STUB: mirrors APPENDIX/{like}/docs/{p} (structure only; the baseline is a read-only reference). Replace with {concept}'s own content.");
+    let stub_line = |p: &str| {
+        format!("SCAFFOLD-STUB: mirrors APPENDIX/{like}/docs/{p} (structure only; the baseline is a read-only reference). Replace with {concept}'s own content.")
+    };
     for e in &tree {
         let rel = format!("docs/{}", e.path);
         if e.is_dir {
@@ -182,7 +249,8 @@ pub fn new_concept(repo: &Path, args: &[String]) -> Result<String, String> {
             continue;
         }
         let x = ext(&e.path);
-        let built = (e.path.starts_with("out/") && x != "md") || (!e.path.contains('/') && out_top.contains(&e.path));
+        let built = (e.path.starts_with("out/") && x != "md")
+            || (!e.path.contains('/') && out_top.contains(&e.path));
         if built {
             to_build.push(e.path.clone());
             continue;
@@ -225,18 +293,26 @@ pub fn new_concept(repo: &Path, args: &[String]) -> Result<String, String> {
     }
     // binary docs
     for (copy, src) in SCHEMA_COPIES {
-        let b = std::fs::read(repo.join("modes/schemas").join(src)).map_err(|e| format!("modes/schemas/{src}: {e}"))?;
+        let b = std::fs::read(repo.join("modes/schemas").join(src))
+            .map_err(|e| format!("modes/schemas/{src}: {e}"))?;
         w.put(&root, &format!("docs/schemas/{copy}"), &b)?;
     }
-    let q = std::fs::read(template.join("docs/schemas/question.schema.json")).map_err(|e| format!("template question.schema.json: {e}"))?;
+    let q = std::fs::read(template.join("docs/schemas/question.schema.json"))
+        .map_err(|e| format!("template question.schema.json: {e}"))?;
     w.put(&root, "docs/schemas/question.schema.json", &q)?;
-    let probes: Vec<Value> = std::fs::read(root.join("docs/schemas/probes.catalog.json")).ok().and_then(|b| serde_json::from_slice::<Value>(&b).ok())
-        .and_then(|v| v["probes"].as_array().cloned()).unwrap_or_default();
-    let routes: Vec<Value> = probes.iter().map(|p| {
-        let mut r = default_route(p["origin"].as_str().unwrap_or("either"));
-        r["probe_id"] = p["id"].clone();
-        r
-    }).collect();
+    let probes: Vec<Value> = std::fs::read(root.join("docs/schemas/probes.catalog.json"))
+        .ok()
+        .and_then(|b| serde_json::from_slice::<Value>(&b).ok())
+        .and_then(|v| v["probes"].as_array().cloned())
+        .unwrap_or_default();
+    let routes: Vec<Value> = probes
+        .iter()
+        .map(|p| {
+            let mut r = default_route(p["origin"].as_str().unwrap_or("either"));
+            r["probe_id"] = p["id"].clone();
+            r
+        })
+        .collect();
     let routing = json!({
         "spec": "supergrok-tracn.probe-routing.v1",
         "concept": concept,
@@ -244,24 +320,57 @@ pub fn new_concept(repo: &Path, args: &[String]) -> Result<String, String> {
         "order": ["core-memory", "m1-certificate", "m2-compute", "external-source", "owner-note", "m3-generation"],
         "routes": routes,
     });
-    w.put(&root, "docs/schemas/probe-routing.json", (serde_json::to_string_pretty(&routing).unwrap() + "\n").as_bytes())?;
-    let gs: Value = std::fs::read(base.join(&like).join("docs/schemas/graph.schema.json")).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or(Value::Null);
-    let list = |k: &str| gs[k].as_array().map(|a| a.iter().filter_map(|x| x.as_str()).collect::<Vec<_>>().join(", ")).unwrap_or_else(|| "(none in baseline)".into());
-    let tmpl = std::fs::read_to_string(template.join("docs/schemas/BINARY.md.tmpl")).map_err(|e| format!("template BINARY.md.tmpl: {e}"))?;
-    let fill = |s: &str| s.replace("{{APP}}", &app).replace("{{CONCEPT}}", &concept).replace("{{LIKE}}", &like).replace("{{CRATE}}", &format!("opgrok-concept-{app}"))
-        .replace("{{NODE_KINDS}}", &list("nodeKinds")).replace("{{EDGE_VERBS}}", &list("edgeVerbs")).replace("{{PROBE_COUNT}}", &probes.len().to_string());
+    w.put(
+        &root,
+        "docs/schemas/probe-routing.json",
+        (serde_json::to_string_pretty(&routing).unwrap() + "\n").as_bytes(),
+    )?;
+    let gs: Value = std::fs::read(base.join(&like).join("docs/schemas/graph.schema.json"))
+        .ok()
+        .and_then(|b| serde_json::from_slice(&b).ok())
+        .unwrap_or(Value::Null);
+    let list = |k: &str| {
+        gs[k]
+            .as_array()
+            .map(|a| {
+                a.iter()
+                    .filter_map(|x| x.as_str())
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            })
+            .unwrap_or_else(|| "(none in baseline)".into())
+    };
+    let tmpl = std::fs::read_to_string(template.join("docs/schemas/BINARY.md.tmpl"))
+        .map_err(|e| format!("template BINARY.md.tmpl: {e}"))?;
+    let fill = |s: &str| {
+        s.replace("{{APP}}", &app)
+            .replace("{{CONCEPT}}", &concept)
+            .replace("{{LIKE}}", &like)
+            .replace("{{CRATE}}", &format!("opgrok-concept-{app}"))
+            .replace("{{NODE_KINDS}}", &list("nodeKinds"))
+            .replace("{{EDGE_VERBS}}", &list("edgeVerbs"))
+            .replace("{{PROBE_COUNT}}", &probes.len().to_string())
+    };
     w.put(&root, "docs/schemas/BINARY.md", fill(&tmpl).as_bytes())?;
     // inputs + crate
     let feeds = std::fs::read(template.join("inputs/feeds.json")).map_err(|e| e.to_string())?;
     w.put(&root, "inputs/feeds.json", &feeds)?;
     let intake = json!({"spec": "supergrok-tracn.intake.v1", "intake_id": format!("{app}-intake-001"), "observed_at": "1970-01-01T00:00:00Z", "graph": "erd.graph.json", "claims": []});
-    w.put(&root, "inputs/intake.json", (serde_json::to_string_pretty(&intake).unwrap() + "\n").as_bytes())?;
+    w.put(
+        &root,
+        "inputs/intake.json",
+        (serde_json::to_string_pretty(&intake).unwrap() + "\n").as_bytes(),
+    )?;
     if let Ok(g) = std::fs::read(base.join(&like).join("docs/graph.json")) {
         w.put(&root, "inputs/erd.graph.json", &g)?;
         copied.push(json!({"path": "inputs/erd.graph.json", "from": format!("APPENDIX/{like}/docs/graph.json"), "sha256": sha256_tag(&g)}));
     }
-    for (t, dst) in [("crate/Cargo.toml.tmpl", "crate/Cargo.toml"), ("crate/src/main.rs.tmpl", "crate/src/main.rs")] {
-        let s = std::fs::read_to_string(template.join(t)).map_err(|e| format!("template {t}: {e}"))?;
+    for (t, dst) in [
+        ("crate/Cargo.toml.tmpl", "crate/Cargo.toml"),
+        ("crate/src/main.rs.tmpl", "crate/src/main.rs"),
+    ] {
+        let s =
+            std::fs::read_to_string(template.join(t)).map_err(|e| format!("template {t}: {e}"))?;
         w.put(&root, dst, fill(&s).as_bytes())?;
     }
     let meta = json!({
@@ -277,18 +386,28 @@ pub fn new_concept(repo: &Path, args: &[String]) -> Result<String, String> {
         "extra_binary_docs": BINARY_DOCS,
         "scaffolded_from": {"template": "concepts/bin-concept-template", "like": like},
     });
-    w.put(&root, "CONCEPT.json", (serde_json::to_string_pretty(&meta).unwrap() + "\n").as_bytes())?;
+    w.put(
+        &root,
+        "CONCEPT.json",
+        (serde_json::to_string_pretty(&meta).unwrap() + "\n").as_bytes(),
+    )?;
     let mut todo = format!("# {concept} — scaffold TODO\n\nGenerated by `opgrok-mode-gate concept new {app}` from the read-only layout of `APPENDIX/{like}/docs/`. Mode 4 (`opgrok-m4 verify`) reports NOT READY while this file exists (check Q6).\n\n");
     todo.push_str(&format!("1. Add `concepts/{concept}/crate` to `members` and `default-members` in the root `Cargo.toml`.\n2. Write the `build` command (model: `concepts/bin-concept-desk/crate/src/main.rs`).\n3. Replace every SCAFFOLD-STUB.\n4. Delete this file and run `opgrok-m4 verify concepts/{concept} --baseline <APPENDIX>`.\n\n"));
     todo.push_str(&format!("## Stubs to write ({})\n\n", stubs.len()));
     for s in &stubs {
         todo.push_str(&format!("- docs/{s}\n"));
     }
-    todo.push_str(&format!("\n## Produced by the concept binary's build ({})\n\n", to_build.len()));
+    todo.push_str(&format!(
+        "\n## Produced by the concept binary's build ({})\n\n",
+        to_build.len()
+    ));
     for s in &to_build {
         todo.push_str(&format!("- docs/{s}\n"));
     }
-    todo.push_str(&format!("\n## Media to make for real, not copied ({})\n\n", media.len()));
+    todo.push_str(&format!(
+        "\n## Media to make for real, not copied ({})\n\n",
+        media.len()
+    ));
     for s in &media {
         todo.push_str(&format!("- docs/{s}\n"));
     }
@@ -298,18 +417,37 @@ pub fn new_concept(repo: &Path, args: &[String]) -> Result<String, String> {
 }
 
 pub fn pin(args: &[String]) -> Result<String, String> {
-    let dir = PathBuf::from(args.first().filter(|a| !a.starts_with("--")).ok_or("usage: concept pin <concept-dir> --baseline <APPENDIX>")?);
+    let dir = PathBuf::from(
+        args.first()
+            .filter(|a| !a.starts_with("--"))
+            .ok_or("usage: concept pin <concept-dir> --baseline <APPENDIX>")?,
+    );
     let base = PathBuf::from(arg(args, "--baseline").ok_or("--baseline is required")?);
     let p = dir.join("CONCEPT.json");
-    let mut meta: Value = serde_json::from_slice(&std::fs::read(&p).map_err(|e| format!("{}: {e}", p.display()))?).map_err(|e| e.to_string())?;
-    let app = arg(args, "--app").or_else(|| meta["baseline"]["app"].as_str().map(String::from)).or_else(|| meta["app"].as_str().map(String::from)).ok_or("no app")?;
+    let mut meta: Value =
+        serde_json::from_slice(&std::fs::read(&p).map_err(|e| format!("{}: {e}", p.display()))?)
+            .map_err(|e| e.to_string())?;
+    let app = arg(args, "--app")
+        .or_else(|| meta["baseline"]["app"].as_str().map(String::from))
+        .or_else(|| meta["app"].as_str().map(String::from))
+        .ok_or("no app")?;
     meta["baseline"] = pin_block(&base, &app)?;
     let mut mism = Vec::new();
-    for c in meta["copied_from_baseline"].as_array_mut().into_iter().flatten() {
-        let from = c["from"].as_str().unwrap_or("").trim_start_matches("APPENDIX/").to_string();
+    for c in meta["copied_from_baseline"]
+        .as_array_mut()
+        .into_iter()
+        .flatten()
+    {
+        let from = c["from"]
+            .as_str()
+            .unwrap_or("")
+            .trim_start_matches("APPENDIX/")
+            .to_string();
         let b = std::fs::read(base.join(&from)).map_err(|e| format!("baseline {from}: {e}"))?;
         c["sha256"] = json!(sha256_tag(&b));
-        let mine = std::fs::read(dir.join(c["path"].as_str().unwrap_or(""))).ok().map(|x| sha256_tag(&x));
+        let mine = std::fs::read(dir.join(c["path"].as_str().unwrap_or("")))
+            .ok()
+            .map(|x| sha256_tag(&x));
         if mine.as_deref() != Some(&sha256_tag(&b)) {
             mism.push(c["path"].as_str().unwrap_or("").to_string());
         }
@@ -317,9 +455,24 @@ pub fn pin(args: &[String]) -> Result<String, String> {
     if !mism.is_empty() {
         return Err(format!("copies differ from the baseline: {mism:?}"));
     }
-    let mut w = Writer { baseline: base.clone(), written: Vec::new() };
-    w.put(&dir, "CONCEPT.json", (serde_json::to_string_pretty(&meta).unwrap() + "\n").as_bytes())?;
-    Ok(format!("pinned {} to APPENDIX/{app}/docs {} ({} paths)\n", dir.display(), meta["baseline"]["tree_sha256"].as_str().unwrap_or(""), meta["baseline"]["paths"].as_array().map(|a| a.len()).unwrap_or(0)))
+    let mut w = Writer {
+        baseline: base.clone(),
+        written: Vec::new(),
+    };
+    w.put(
+        &dir,
+        "CONCEPT.json",
+        (serde_json::to_string_pretty(&meta).unwrap() + "\n").as_bytes(),
+    )?;
+    Ok(format!(
+        "pinned {} to APPENDIX/{app}/docs {} ({} paths)\n",
+        dir.display(),
+        meta["baseline"]["tree_sha256"].as_str().unwrap_or(""),
+        meta["baseline"]["paths"]
+            .as_array()
+            .map(|a| a.len())
+            .unwrap_or(0)
+    ))
 }
 
 pub fn layout(repo: &Path, args: &[String]) -> Result<String, String> {
@@ -343,8 +496,15 @@ pub fn layout(repo: &Path, args: &[String]) -> Result<String, String> {
     });
     let s = serde_json::to_string_pretty(&v).unwrap() + "\n";
     if args.iter().any(|a| a == "--write") {
-        let mut w = Writer { baseline: base, written: Vec::new() };
-        w.put(&repo.join("concepts/bin-concept-template"), "LAYOUT.json", s.as_bytes())?;
+        let mut w = Writer {
+            baseline: base,
+            written: Vec::new(),
+        };
+        w.put(
+            &repo.join("concepts/bin-concept-template"),
+            "LAYOUT.json",
+            s.as_bytes(),
+        )?;
         Ok(format!("wrote concepts/bin-concept-template/LAYOUT.json (canonical apps {members:?}, {} paths)\n", paths.len()))
     } else {
         Ok(s)

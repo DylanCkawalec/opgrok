@@ -20,7 +20,14 @@ pub const CIRCUIT_ID: &str = "m2.erd.usefulness";
 pub const CIRCUIT_VERSION: &str = "0.1.0";
 
 /// Element status, strongest first.
-pub const STATUSES: [&str; 6] = ["certified", "simulated", "refuted", "inconclusive", "generated", "none"];
+pub const STATUSES: [&str; 6] = [
+    "certified",
+    "simulated",
+    "refuted",
+    "inconclusive",
+    "generated",
+    "none",
+];
 
 pub fn input_schema() -> SchemaRef {
     SchemaRef::new(
@@ -42,9 +49,21 @@ pub fn output_schema() -> SchemaRef {
         vec![
             FieldSpec::req("graph", T::String, "app graph id"),
             FieldSpec::req("metrics", T::Object, "counts + usefulness ratios"),
-            FieldSpec::req("elements", T::Array, "per node/edge status with certificate links"),
-            FieldSpec::req("rejected", T::Array, "artifacts that failed verification or are stale"),
-            FieldSpec::req("mermaid", T::String, "ERD tagged certified/simulated/generated"),
+            FieldSpec::req(
+                "elements",
+                T::Array,
+                "per node/edge status with certificate links",
+            ),
+            FieldSpec::req(
+                "rejected",
+                T::Array,
+                "artifacts that failed verification or are stale",
+            ),
+            FieldSpec::req(
+                "mermaid",
+                T::String,
+                "ERD tagged certified/simulated/generated",
+            ),
         ],
     )
 }
@@ -56,25 +75,41 @@ pub struct Loaded<T> {
 }
 
 /// Load every `<store>/<sub>/*.json` as `T` (sorted by file name). Read-only.
-pub fn load_dir<T: serde::de::DeserializeOwned>(store: &std::path::Path, sub: &str) -> Result<Vec<Loaded<T>>, String> {
+pub fn load_dir<T: serde::de::DeserializeOwned>(
+    store: &std::path::Path,
+    sub: &str,
+) -> Result<Vec<Loaded<T>>, String> {
     let dir = store.join(sub);
     let mut out = Vec::new();
-    let Ok(rd) = std::fs::read_dir(&dir) else { return Ok(out) };
+    let Ok(rd) = std::fs::read_dir(&dir) else {
+        return Ok(out);
+    };
     let mut paths: Vec<std::path::PathBuf> = rd
         .filter_map(|e| e.ok().map(|e| e.path()))
-        .filter(|p| p.extension().is_some_and(|x| x == "json") && !p.file_name().is_some_and(|n| n.to_string_lossy().starts_with("._")))
+        .filter(|p| {
+            p.extension().is_some_and(|x| x == "json")
+                && !p
+                    .file_name()
+                    .is_some_and(|n| n.to_string_lossy().starts_with("._"))
+        })
         .collect();
     paths.sort();
     for p in paths {
         let raw = std::fs::read_to_string(&p).map_err(|e| format!("read {}: {e}", p.display()))?;
-        let item: T = serde_json::from_str(&raw).map_err(|e| format!("parse {}: {e}", p.display()))?;
-        out.push(Loaded { path: format!("{sub}/{}", p.file_name().unwrap().to_string_lossy()), item });
+        let item: T =
+            serde_json::from_str(&raw).map_err(|e| format!("parse {}: {e}", p.display()))?;
+        out.push(Loaded {
+            path: format!("{sub}/{}", p.file_name().unwrap().to_string_lossy()),
+            item,
+        });
     }
     Ok(out)
 }
 
 fn mid(id: &str) -> String {
-    id.chars().map(|c| if c.is_ascii_alphanumeric() { c } else { '_' }).collect()
+    id.chars()
+        .map(|c| if c.is_ascii_alphanumeric() { c } else { '_' })
+        .collect()
 }
 
 pub fn evaluate(
@@ -86,21 +121,48 @@ pub fn evaluate(
     let clock = RunClock::start();
     let g: Value = serde_json::from_slice(graph_bytes).map_err(|e| format!("graph json: {e}"))?;
     let graph_sha = sha256_tag(graph_bytes);
-    let app = g.get("app").or_else(|| g.get("appId")).and_then(|v| v.as_str()).unwrap_or("").to_string();
+    let app = g
+        .get("app")
+        .or_else(|| g.get("appId"))
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_string();
 
-    let mut env = Envelope::new(CIRCUIT_ID, CIRCUIT_VERSION, Mode::Mode2Runtime, input_schema(), output_schema());
+    let mut env = Envelope::new(
+        CIRCUIT_ID,
+        CIRCUIT_VERSION,
+        Mode::Mode2Runtime,
+        input_schema(),
+        output_schema(),
+    );
     env.telemetry.run_id = format!("m2-useful-{}", &graph_sha[7..19]);
 
     // (id, type, kind, from, to)
     let mut elems: Vec<(String, &str, String, String, String)> = Vec::new();
     for n in g["nodes"].as_array().into_iter().flatten() {
         let id = n["id"].as_str().unwrap_or("").to_string();
-        let kind = n.get("kind").or_else(|| n.get("k")).and_then(|v| v.as_str()).unwrap_or("").to_string();
+        let kind = n
+            .get("kind")
+            .or_else(|| n.get("k"))
+            .and_then(|v| v.as_str())
+            .unwrap_or("")
+            .to_string();
         elems.push((id, "node", kind, String::new(), String::new()));
     }
     for e in g["edges"].as_array().into_iter().flatten() {
-        let s = |k: &[&str]| k.iter().find_map(|x| e.get(*x).and_then(|v| v.as_str())).unwrap_or("").to_string();
-        elems.push((s(&["id"]), "edge", s(&["v", "verb"]), s(&["from", "src"]), s(&["to", "dst"])));
+        let s = |k: &[&str]| {
+            k.iter()
+                .find_map(|x| e.get(*x).and_then(|v| v.as_str()))
+                .unwrap_or("")
+                .to_string()
+        };
+        elems.push((
+            s(&["id"]),
+            "edge",
+            s(&["v", "verb"]),
+            s(&["from", "src"]),
+            s(&["to", "dst"]),
+        ));
     }
 
     let mut rejected = Vec::new();
@@ -114,7 +176,9 @@ pub fn evaluate(
             continue;
         }
         if let Err(e) = c.item.verify() {
-            rejected.push(json!({"id": c.item.certificate_id, "path": c.path, "reason": e.to_string()}));
+            rejected.push(
+                json!({"id": c.item.certificate_id, "path": c.path, "reason": e.to_string()}),
+            );
         } else if c.item.erd.graph_sha256 != graph_sha {
             rejected.push(json!({"id": c.item.certificate_id, "path": c.path, "reason": "stale: certificate covers a different graph hash"}));
         } else {
@@ -137,7 +201,17 @@ pub fn evaluate(
             good_preds.push(p);
         }
     }
-    env.telemetry.transition("init", "verified", clock.us(), format!("{} certs ok, {} preds ok, {} rejected", good_certs.len(), good_preds.len(), rejected.len()));
+    env.telemetry.transition(
+        "init",
+        "verified",
+        clock.us(),
+        format!(
+            "{} certs ok, {} preds ok, {} rejected",
+            good_certs.len(),
+            good_preds.len(),
+            rejected.len()
+        ),
+    );
 
     let mut counts: BTreeMap<&str, u64> = STATUSES.iter().map(|s| (*s, 0)).collect();
     let mut elements = Vec::new();
@@ -146,14 +220,27 @@ pub fn evaluate(
     let mut class_lines = String::new();
     let mut edge_idx = 0usize;
     for (id, ty, kind, from, to) in &elems {
-        let covering: Vec<&&Loaded<Certificate>> = good_certs.iter().filter(|c| c.item.covers(id)).collect();
-        let pcov: Vec<&&Loaded<Prediction>> = good_preds.iter().filter(|p| p.item.erd.all_ids().any(|x| x == id)).collect();
-        let certified: Vec<_> = covering.iter().filter(|c| c.item.verdict == CertVerdict::Certified).collect();
-        let status = if certified.iter().any(|c| c.item.provenance != Provenance::Simulated) {
+        let covering: Vec<&&Loaded<Certificate>> =
+            good_certs.iter().filter(|c| c.item.covers(id)).collect();
+        let pcov: Vec<&&Loaded<Prediction>> = good_preds
+            .iter()
+            .filter(|p| p.item.erd.all_ids().any(|x| x == id))
+            .collect();
+        let certified: Vec<_> = covering
+            .iter()
+            .filter(|c| c.item.verdict == CertVerdict::Certified)
+            .collect();
+        let status = if certified
+            .iter()
+            .any(|c| c.item.provenance != Provenance::Simulated)
+        {
             "certified"
         } else if !certified.is_empty() {
             "simulated"
-        } else if covering.iter().any(|c| c.item.verdict == CertVerdict::Refuted) {
+        } else if covering
+            .iter()
+            .any(|c| c.item.verdict == CertVerdict::Refuted)
+        {
             "refuted"
         } else if !covering.is_empty() {
             "inconclusive"
@@ -177,24 +264,48 @@ pub fn evaluate(
             })).collect::<Vec<_>>(),
         }));
         if *ty == "node" {
-            mer.push_str(&format!("  {}[\"{}<br/>{} · {}\"]\n", mid(id), id, kind, status));
+            mer.push_str(&format!(
+                "  {}[\"{}<br/>{} · {}\"]\n",
+                mid(id),
+                id,
+                kind,
+                status
+            ));
             class_lines.push_str(&format!("  class {} st_{}\n", mid(id), status));
         } else {
-            edge_lines.push_str(&format!("  {} -->|{} · {}| {}\n", mid(from), kind, status, mid(to)));
-            class_lines.push_str(&format!("  linkStyle {edge_idx} stroke:{}\n", color(status)));
+            edge_lines.push_str(&format!(
+                "  {} -->|{} · {}| {}\n",
+                mid(from),
+                kind,
+                status,
+                mid(to)
+            ));
+            class_lines.push_str(&format!(
+                "  linkStyle {edge_idx} stroke:{}\n",
+                color(status)
+            ));
             edge_idx += 1;
         }
     }
     mer.push_str(&edge_lines);
     for s in STATUSES {
-        mer.push_str(&format!("  classDef st_{s} fill:{},stroke:#333,color:#111\n", color(s)));
+        mer.push_str(&format!(
+            "  classDef st_{s} fill:{},stroke:#333,color:#111\n",
+            color(s)
+        ));
     }
     mer.push_str(&class_lines);
 
     let total = elems.len() as u64;
     let backed = counts["certified"] + counts["simulated"];
     let gen_only = counts["generated"];
-    let ratio = |a: u64, b: u64| if b == 0 { Value::Null } else { json!((a as f64) / (b as f64)) };
+    let ratio = |a: u64, b: u64| {
+        if b == 0 {
+            Value::Null
+        } else {
+            json!((a as f64) / (b as f64))
+        }
+    };
     let metrics = json!({
         "total_elements": total,
         "nodes": elems.iter().filter(|e| e.1 == "node").count(),
@@ -212,7 +323,13 @@ pub fn evaluate(
     });
     let no_gen_backing = elements.iter().all(|e| {
         e["status"] != "certified" && e["status"] != "simulated"
-            || e["certificates"].as_array().map(|a| a.iter().any(|c| c["verdict"] == "certified" && c["provenance"] != "generated")).unwrap_or(false)
+            || e["certificates"]
+                .as_array()
+                .map(|a| {
+                    a.iter()
+                        .any(|c| c["verdict"] == "certified" && c["provenance"] != "generated")
+                })
+                .unwrap_or(false)
     });
     env.constraints.push(ConstraintCheck {
         constraint_id: "C-U1".into(),
@@ -220,7 +337,11 @@ pub fn evaluate(
         proof_status: ProofStatus::RuntimeChecked,
         detail: "every backed element has a verified non-generated certified certificate".into(),
     });
-    env.verdict = if no_gen_backing { Verdict::Pass } else { Verdict::Fail };
+    env.verdict = if no_gen_backing {
+        Verdict::Pass
+    } else {
+        Verdict::Fail
+    };
     env.input = json!({
         "graph_source": graph_source,
         "graph_sha256": graph_sha,
@@ -243,7 +364,12 @@ pub fn evaluate(
     };
     env.telemetry.count("elements", total as f64);
     env.telemetry.wall_time_us = clock.us();
-    env.telemetry.transition("verified", "sealed", clock.us(), format!("usefulness {u:.4}"));
+    env.telemetry.transition(
+        "verified",
+        "sealed",
+        clock.us(),
+        format!("usefulness {u:.4}"),
+    );
     env.seal().map_err(|e| e.to_string())
 }
 
@@ -270,38 +396,116 @@ mod tests {
         let c = Certificate {
             spec: CERTIFICATE_SPEC.into(),
             certificate_id: String::new(),
-            claim: ClaimRef { claim_id: ids.join("+"), text: "t".into(), kind: "k".into() },
-            erd: ErdRef { graph: "tracn.t".into(), graph_source: "g".into(), graph_sha256: graph_sha.into(), entity_ids: ids.iter().map(|s| s.to_string()).collect(), relation_ids: vec![] },
-            intake: IntakeRef { intake_id: "i".into(), schema: "s".into(), digest_sha256: "sha256:1".into() },
-            source: SourceRef { kind: "dataset".into(), id: "d".into(), uri: "u".into(), version: "1".into(), sha256: "sha256:2".into() },
-            binary: BinaryInfo { name: "opgrok-m1".into(), version: "0.1.0".into(), mode: Mode::Mode1Feed, git_commit: "c".into(), content_hash: "".into() },
-            method: Method { id: "m".into(), steps: vec![], mode2_calls: vec![] },
-            result: json!({}), verdict: v, provenance: p,
-            timestamps: Timestamps { issued_at: "t".into(), intake_observed_at: "t".into(), source_as_of: "".into() },
+            claim: ClaimRef {
+                claim_id: ids.join("+"),
+                text: "t".into(),
+                kind: "k".into(),
+            },
+            erd: ErdRef {
+                graph: "tracn.t".into(),
+                graph_source: "g".into(),
+                graph_sha256: graph_sha.into(),
+                entity_ids: ids.iter().map(|s| s.to_string()).collect(),
+                relation_ids: vec![],
+            },
+            intake: IntakeRef {
+                intake_id: "i".into(),
+                schema: "s".into(),
+                digest_sha256: "sha256:1".into(),
+            },
+            source: SourceRef {
+                kind: "dataset".into(),
+                id: "d".into(),
+                uri: "u".into(),
+                version: "1".into(),
+                sha256: "sha256:2".into(),
+            },
+            binary: BinaryInfo {
+                name: "opgrok-m1".into(),
+                version: "0.1.0".into(),
+                mode: Mode::Mode1Feed,
+                git_commit: "c".into(),
+                content_hash: "".into(),
+            },
+            method: Method {
+                id: "m".into(),
+                steps: vec![],
+                mode2_calls: vec![],
+            },
+            result: json!({}),
+            verdict: v,
+            provenance: p,
+            timestamps: Timestamps {
+                issued_at: "t".into(),
+                intake_observed_at: "t".into(),
+                source_as_of: "".into(),
+            },
             certificate_sha256: String::new(),
-        }.seal().unwrap();
-        Loaded { path: "c.json".into(), item: c }
+        }
+        .seal()
+        .unwrap();
+        Loaded {
+            path: "c.json".into(),
+            item: c,
+        }
     }
 
     fn pred(ids: &[&str], graph_sha: &str) -> Loaded<Prediction> {
         let p = Prediction {
-            spec: PREDICTION_SPEC.into(), prediction_id: String::new(), question: "q".into(),
-            erd: ErdRef { graph: "tracn.t".into(), graph_source: "g".into(), graph_sha256: graph_sha.into(), entity_ids: ids.iter().map(|s| s.to_string()).collect(), relation_ids: vec![] },
-            predicted: json!({}), provenance: Provenance::Generated, status: "uncertified".into(),
-            binary: BinaryInfo { name: "opgrok-m3".into(), version: "0.1.0".into(), mode: Mode::Mode3Xai, git_commit: "c".into(), content_hash: "".into() },
-            model: "replay-fixture".into(), request_sha256: "".into(), response_sha256: "".into(), replay: true,
-            concept: "bin-concept-desk".into(), created_at: "t".into(), notes: vec![], prediction_sha256: String::new(),
-        }.seal().unwrap();
-        Loaded { path: "p.json".into(), item: p }
+            spec: PREDICTION_SPEC.into(),
+            prediction_id: String::new(),
+            question: "q".into(),
+            erd: ErdRef {
+                graph: "tracn.t".into(),
+                graph_source: "g".into(),
+                graph_sha256: graph_sha.into(),
+                entity_ids: ids.iter().map(|s| s.to_string()).collect(),
+                relation_ids: vec![],
+            },
+            predicted: json!({}),
+            provenance: Provenance::Generated,
+            status: "uncertified".into(),
+            binary: BinaryInfo {
+                name: "opgrok-m3".into(),
+                version: "0.1.0".into(),
+                mode: Mode::Mode3Xai,
+                git_commit: "c".into(),
+                content_hash: "".into(),
+            },
+            model: "replay-fixture".into(),
+            request_sha256: "".into(),
+            response_sha256: "".into(),
+            replay: true,
+            concept: "bin-concept-desk".into(),
+            created_at: "t".into(),
+            notes: vec![],
+            prediction_sha256: String::new(),
+        }
+        .seal()
+        .unwrap();
+        Loaded {
+            path: "p.json".into(),
+            item: p,
+        }
     }
 
     #[test]
     fn metric_counts_backed_vs_generated() {
         let gs = sha256_tag(G.as_bytes());
         let certs = vec![
-            cert(&["n.a", "e.ab"], CertVerdict::Certified, Provenance::Source, &gs),
+            cert(
+                &["n.a", "e.ab"],
+                CertVerdict::Certified,
+                Provenance::Source,
+                &gs,
+            ),
             cert(&["n.b"], CertVerdict::Certified, Provenance::Simulated, &gs),
-            cert(&["n.c"], CertVerdict::Certified, Provenance::Source, "sha256:old"),
+            cert(
+                &["n.c"],
+                CertVerdict::Certified,
+                Provenance::Source,
+                "sha256:old",
+            ),
         ];
         let preds = vec![pred(&["n.c", "n.a"], &gs)];
         let e = evaluate("g", G.as_bytes(), &certs, &preds).unwrap();
@@ -309,7 +513,10 @@ mod tests {
         assert_eq!(m["total_elements"], 4);
         assert_eq!(m["counts"]["certified"], 2);
         assert_eq!(m["counts"]["simulated"], 1);
-        assert_eq!(m["counts"]["generated"], 1, "n.c: stale cert does not back it; prediction only");
+        assert_eq!(
+            m["counts"]["generated"], 1,
+            "n.c: stale cert does not back it; prediction only"
+        );
         assert_eq!(m["usefulness"], json!(0.75));
         assert_eq!(m["backed_vs_generated"], json!(0.75));
         assert_eq!(e.output["rejected"].as_array().unwrap().len(), 1);
@@ -323,7 +530,10 @@ mod tests {
         let gs = sha256_tag(G.as_bytes());
         let mut bad = cert(&["n.b"], CertVerdict::Certified, Provenance::Source, &gs);
         bad.item.result = json!({"forged": true});
-        let certs = vec![cert(&["n.a"], CertVerdict::Refuted, Provenance::Source, &gs), bad];
+        let certs = vec![
+            cert(&["n.a"], CertVerdict::Refuted, Provenance::Source, &gs),
+            bad,
+        ];
         let e = evaluate("g", G.as_bytes(), &certs, &[]).unwrap();
         let m = &e.output["metrics"];
         assert_eq!(m["backed"], 0);

@@ -355,7 +355,6 @@ Leslie seals this WC as the only acceptance bar for package completeness.
     Ok(())
 }
 
-
 fn write_crate(crate_dir: &Path, slug: &str, goal: &str, graph: &HarnessGraph) -> Result<()> {
     fs::create_dir_all(crate_dir.join("src"))?;
     let pkg = format!("opgrok-{slug}");
@@ -562,7 +561,6 @@ fn update_registry(repo: &Path, slug: &str, goal: &str, hired: &[String]) -> Res
     fs::write(path, serde_json::to_string_pretty(&reg)? + "\n")?;
     Ok(())
 }
-
 
 /// Craft a full harness package for `goal` under `repo_root/core/binaries/<slug>/`.
 pub fn craft(repo_root: impl AsRef<Path>, goal: &str, hire_limit: usize) -> Result<HarnessPackage> {

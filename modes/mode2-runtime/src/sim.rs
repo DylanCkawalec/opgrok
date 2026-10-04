@@ -31,13 +31,24 @@ pub struct OscParams {
 
 impl Default for OscParams {
     fn default() -> Self {
-        OscParams { k: 4.0, c: 0.4, x0: 1.0, v0: 0.0, dt: 1e-3, steps: 10_000, sample_every: 250, error_bound: 1e-6 }
+        OscParams {
+            k: 4.0,
+            c: 0.4,
+            x0: 1.0,
+            v0: 0.0,
+            dt: 1e-3,
+            steps: 10_000,
+            sample_every: 250,
+            error_bound: 1e-6,
+        }
     }
 }
 
 impl OscParams {
     pub fn check(&self) -> Result<(), String> {
-        let finite = [self.k, self.c, self.x0, self.v0, self.dt, self.error_bound].iter().all(|v| v.is_finite());
+        let finite = [self.k, self.c, self.x0, self.v0, self.dt, self.error_bound]
+            .iter()
+            .all(|v| v.is_finite());
         if !finite {
             return Err("all parameters must be finite".into());
         }
@@ -54,7 +65,9 @@ impl OscParams {
             return Err(format!("steps must be in 1..={MAX_STEPS}"));
         }
         if self.sample_every == 0 || self.steps / self.sample_every > MAX_SAMPLES {
-            return Err(format!("sample_every must be >= 1 and yield <= {MAX_SAMPLES} samples"));
+            return Err(format!(
+                "sample_every must be >= 1 and yield <= {MAX_SAMPLES} samples"
+            ));
         }
         if self.error_bound <= 0.0 {
             return Err("error_bound must be > 0".into());
@@ -91,7 +104,11 @@ pub fn output_schema() -> SchemaRef {
             FieldSpec::req("zeta", T::Number, "damping ratio c / (2 sqrt k)"),
             FieldSpec::req("energy_initial", T::Number, ""),
             FieldSpec::req("final", T::Object, "{t, x, v, energy, x_exact}"),
-            FieldSpec::req("max_energy_step_increase", T::Number, "max(E[n+1]-E[n]); <= 0 when monotone"),
+            FieldSpec::req(
+                "max_energy_step_increase",
+                T::Number,
+                "max(E[n+1]-E[n]); <= 0 when monotone",
+            ),
             FieldSpec::req("max_abs_error", T::Number, "max |x_sim - x_exact|"),
             FieldSpec::req("samples", T::Array, "[t, x, v, energy, x_exact] rows"),
         ],
@@ -123,12 +140,18 @@ pub fn exact_x(p: &OscParams, t: f64) -> (f64, &'static str) {
     let w0 = p.k.sqrt();
     let disc = p.c * p.c - 4.0 * p.k;
     if disc.abs() < 1e-12 {
-        ((p.x0 + (p.v0 + w0 * p.x0) * t) * (-w0 * t).exp(), "critical")
+        (
+            (p.x0 + (p.v0 + w0 * p.x0) * t) * (-w0 * t).exp(),
+            "critical",
+        )
     } else if disc < 0.0 {
         let zeta = p.c / (2.0 * w0);
         let wd = w0 * (1.0 - zeta * zeta).sqrt();
         let b = (p.v0 + zeta * w0 * p.x0) / wd;
-        ((-zeta * w0 * t).exp() * (p.x0 * (wd * t).cos() + b * (wd * t).sin()), "underdamped")
+        (
+            (-zeta * w0 * t).exp() * (p.x0 * (wd * t).cos() + b * (wd * t).sin()),
+            "underdamped",
+        )
     } else {
         let sq = disc.sqrt();
         let (r1, r2) = ((-p.c + sq) / 2.0, (-p.c - sq) / 2.0);
@@ -141,9 +164,16 @@ pub fn exact_x(p: &OscParams, t: f64) -> (f64, &'static str) {
 pub fn simulate(p: &OscParams) -> Result<Envelope, String> {
     p.check()?;
     let clock = RunClock::start();
-    let mut env = Envelope::new(CIRCUIT_ID, CIRCUIT_VERSION, Mode::Mode2Runtime, input_schema(), output_schema());
+    let mut env = Envelope::new(
+        CIRCUIT_ID,
+        CIRCUIT_VERSION,
+        Mode::Mode2Runtime,
+        input_schema(),
+        output_schema(),
+    );
     env.telemetry.run_id = format!("m2-sim-{}", p.steps);
-    env.telemetry.transition("init", "integrating", clock.us(), "params validated");
+    env.telemetry
+        .transition("init", "integrating", clock.us(), "params validated");
 
     let (mut x, mut v) = (p.x0, p.v0);
     let e0 = energy(p.k, x, v);
@@ -166,7 +196,12 @@ pub fn simulate(p: &OscParams) -> Result<Envelope, String> {
     }
     let t_end = p.steps as f64 * p.dt;
     let (xe_end, _) = exact_x(p, t_end);
-    env.telemetry.transition("integrating", "checked", clock.us(), format!("{} RK4 steps", p.steps));
+    env.telemetry.transition(
+        "integrating",
+        "checked",
+        clock.us(),
+        format!("{} RK4 steps", p.steps),
+    );
 
     // C-S1: with c >= 0 the continuous energy is non-increasing (dE/dt = -c v^2).
     // We check the discrete trajectory with a tolerance of 1e-12 * E0.
@@ -184,10 +219,17 @@ pub fn simulate(p: &OscParams) -> Result<Envelope, String> {
             constraint_id: "C-S2".into(),
             holds: s2,
             proof_status: ProofStatus::RuntimeChecked,
-            detail: format!("max |x_sim - x_exact| = {max_err:e} vs bound {:e}", p.error_bound),
+            detail: format!(
+                "max |x_sim - x_exact| = {max_err:e} vs bound {:e}",
+                p.error_bound
+            ),
         },
     ];
-    env.verdict = if s1 && s2 { Verdict::Pass } else { Verdict::Fail };
+    env.verdict = if s1 && s2 {
+        Verdict::Pass
+    } else {
+        Verdict::Fail
+    };
     let w0 = p.k.sqrt();
     env.input = serde_json::to_value(p).expect("params serialize");
     env.output = json!({
@@ -214,9 +256,20 @@ pub fn simulate(p: &OscParams) -> Result<Envelope, String> {
         read_first: vec!["docs/ARCHITECTURE_MODES.md#mode-2".into()],
     };
     env.telemetry.count("rk4_steps", p.steps as f64);
-    env.telemetry.count("samples", (env.output["samples"].as_array().map(|a| a.len()).unwrap_or(0)) as f64);
+    env.telemetry.count(
+        "samples",
+        (env.output["samples"]
+            .as_array()
+            .map(|a| a.len())
+            .unwrap_or(0)) as f64,
+    );
     env.telemetry.wall_time_us = clock.us();
-    env.telemetry.transition("checked", "sealed", clock.us(), format!("verdict {:?}", env.verdict));
+    env.telemetry.transition(
+        "checked",
+        "sealed",
+        clock.us(),
+        format!("verdict {:?}", env.verdict),
+    );
     env.seal().map_err(|e| e.to_string())
 }
 
@@ -238,7 +291,10 @@ mod tests {
     #[test]
     fn overdamped_and_critical_predictions_match() {
         for (c, regime) in [(5.0, "overdamped"), (4.0, "critical")] {
-            let p = OscParams { c, ..OscParams::default() };
+            let p = OscParams {
+                c,
+                ..OscParams::default()
+            };
             let e = simulate(&p).unwrap();
             assert_eq!(e.output["regime"], regime);
             assert_eq!(e.verdict, Verdict::Pass, "{regime}: {:?}", e.constraints);
@@ -247,7 +303,13 @@ mod tests {
 
     #[test]
     fn coarse_step_violates_error_bound() {
-        let p = OscParams { dt: 0.2, steps: 50, sample_every: 1, error_bound: 1e-9, ..OscParams::default() };
+        let p = OscParams {
+            dt: 0.2,
+            steps: 50,
+            sample_every: 1,
+            error_bound: 1e-9,
+            ..OscParams::default()
+        };
         let e = simulate(&p).unwrap();
         assert_eq!(e.verdict, Verdict::Fail);
         assert!(!e.constraints[1].holds);
@@ -255,9 +317,21 @@ mod tests {
 
     #[test]
     fn invalid_params_rejected() {
-        assert!(simulate(&OscParams { k: 0.0, ..OscParams::default() }).is_err());
-        assert!(simulate(&OscParams { dt: f64::NAN, ..OscParams::default() }).is_err());
-        assert!(simulate(&OscParams { steps: MAX_STEPS + 1, ..OscParams::default() }).is_err());
+        assert!(simulate(&OscParams {
+            k: 0.0,
+            ..OscParams::default()
+        })
+        .is_err());
+        assert!(simulate(&OscParams {
+            dt: f64::NAN,
+            ..OscParams::default()
+        })
+        .is_err());
+        assert!(simulate(&OscParams {
+            steps: MAX_STEPS + 1,
+            ..OscParams::default()
+        })
+        .is_err());
     }
 
     #[test]

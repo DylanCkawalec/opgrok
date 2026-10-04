@@ -20,7 +20,10 @@ mod pdf;
 use clap::{Parser, Subcommand};
 use opgrok_circuit_artifact::cert::{BinaryInfo, CertVerdict, Certificate, Prediction};
 use opgrok_circuit_artifact::pack::{ClaimRef, PackCertificate};
-use opgrok_circuit_artifact::{sha256_tag, ConstraintCheck, Envelope, FieldSpec, FieldType as T, Guidance, Mode, ProofStatus, SchemaRef, Verdict};
+use opgrok_circuit_artifact::{
+    sha256_tag, ConstraintCheck, Envelope, FieldSpec, FieldType as T, Guidance, Mode, ProofStatus,
+    SchemaRef, Verdict,
+};
 use opgrok_mode1_feeds::store;
 use opgrok_mode2_runtime::usefulness::{self, load_dir};
 use serde_json::{json, Value};
@@ -35,7 +38,12 @@ const VERSION: &str = env!("CARGO_PKG_VERSION");
 const BUILD_CIRCUIT: &str = "concept.desk.build";
 
 fn me() -> BinaryInfo {
-    BinaryInfo::current(NAME, VERSION, Mode::Mode1Feed, opgrok_mode1_feeds::GIT_COMMIT)
+    BinaryInfo::current(
+        NAME,
+        VERSION,
+        Mode::Mode1Feed,
+        opgrok_mode1_feeds::GIT_COMMIT,
+    )
 }
 
 fn default_concept() -> PathBuf {
@@ -48,7 +56,11 @@ fn default_concept() -> PathBuf {
 }
 
 #[derive(Parser)]
-#[command(name = "bin-concept-desk", version, about = "bin-concept-desk: intake -> certificates -> sealed concept pack (Mode 1)")]
+#[command(
+    name = "bin-concept-desk",
+    version,
+    about = "bin-concept-desk: intake -> certificates -> sealed concept pack (Mode 1)"
+)]
 struct Cli {
     #[command(subcommand)]
     cmd: Cmd,
@@ -90,16 +102,36 @@ enum Cmd {
 fn main() -> ExitCode {
     let r = match Cli::parse().cmd {
         Cmd::Build { concept, now } => build(&concept.unwrap_or_else(default_concept), now),
-        Cmd::Certify { intake, manifest, store: s, now } => store::certify_as(me(), &intake, &manifest, &s, now).map(|(env, certs)| {
+        Cmd::Certify {
+            intake,
+            manifest,
+            store: s,
+            now,
+        } => store::certify_as(me(), &intake, &manifest, &s, now).map(|(env, certs)| {
             let mut o = String::new();
             for c in &certs {
-                let _ = writeln!(o, "{}  {:<12} {}", c.certificate_id, format!("{:?}", c.verdict).to_lowercase(), c.claim.claim_id);
+                let _ = writeln!(
+                    o,
+                    "{}  {:<12} {}",
+                    c.certificate_id,
+                    format!("{:?}", c.verdict).to_lowercase(),
+                    c.claim.claim_id
+                );
             }
-            let _ = writeln!(o, "run {} {:?} {}", env.circuit_id, env.verdict, env.content_hash);
+            let _ = writeln!(
+                o,
+                "run {} {:?} {}",
+                env.circuit_id, env.verdict, env.content_hash
+            );
             o
         }),
-        Cmd::Trace { id, concept } => store::trace_as(&me(), &concept.unwrap_or_else(default_concept).join("docs/out"), &id),
-        Cmd::VerifyPack { concept } => verify_pack(&concept.unwrap_or_else(default_concept)).map(|lines| lines.join("\n") + "\n"),
+        Cmd::Trace { id, concept } => store::trace_as(
+            &me(),
+            &concept.unwrap_or_else(default_concept).join("docs/out"),
+            &id,
+        ),
+        Cmd::VerifyPack { concept } => verify_pack(&concept.unwrap_or_else(default_concept))
+            .map(|lines| lines.join("\n") + "\n"),
     };
     match r {
         Ok(s) => {
@@ -139,17 +171,39 @@ fn build(c: &Path, now: Option<String>) -> Result<String, String> {
     let mut log = String::new();
 
     // 1. Mode 1: intake digest -> certificates named after this binary.
-    let (run, certs_issued) = store::certify_as(me(), &inputs.join("intake.json"), &inputs.join("feeds.json"), &out, Some(now.clone()))?;
-    let _ = writeln!(log, "certify   {} {:?} -> {} certificate(s)", run.circuit_id, run.verdict, certs_issued.len());
+    let (run, certs_issued) = store::certify_as(
+        me(),
+        &inputs.join("intake.json"),
+        &inputs.join("feeds.json"),
+        &out,
+        Some(now.clone()),
+    )?;
+    let _ = writeln!(
+        log,
+        "certify   {} {:?} -> {} certificate(s)",
+        run.circuit_id,
+        run.verdict,
+        certs_issued.len()
+    );
 
     // 2. Mode 2: deterministic graph check of the ERD (also recorded as a run).
     let erd_path = inputs.join("erd.graph.json");
     let erd_bytes = read(&erd_path)?;
     let erd: Value = serde_json::from_slice(&erd_bytes).map_err(|e| format!("erd json: {e}"))?;
-    let app = erd.get("appId").or_else(|| erd.get("app")).and_then(|v| v.as_str()).unwrap_or("").to_string();
-    let gv = opgrok_mode2_runtime::graph::validate(&erd_path.display().to_string(), &erd_bytes, &[])?;
+    let app = erd
+        .get("appId")
+        .or_else(|| erd.get("app"))
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_string();
+    let gv =
+        opgrok_mode2_runtime::graph::validate(&erd_path.display().to_string(), &erd_bytes, &[])?;
     write_json(&out.join("runs/m2.graph.validate.erd.json"), &gv)?;
-    let _ = writeln!(log, "mode2     m2.graph.validate {:?} {}", gv.verdict, gv.content_hash);
+    let _ = writeln!(
+        log,
+        "mode2     m2.graph.validate {:?} {}",
+        gv.verdict, gv.content_hash
+    );
 
     // 3. Mode 2: usefulness over every certificate and prediction in the store.
     let certs = load_dir::<Certificate>(&out, "certificates")?;
@@ -158,27 +212,54 @@ fn build(c: &Path, now: Option<String>) -> Result<String, String> {
     let ufile = format!("usefulness/{app}.json");
     write_json(&out.join(&ufile), &useful)?;
     let m = &useful.output["metrics"];
-    let _ = writeln!(log, "mode2     m2.erd.usefulness {:?} usefulness {:.3} ({} of {} backed, {} generated-only)", useful.verdict,
-        m["usefulness"].as_f64().unwrap_or(0.0), m["backed"], m["total_elements"], m["generated_only"]);
+    let _ = writeln!(
+        log,
+        "mode2     m2.erd.usefulness {:?} usefulness {:.3} ({} of {} backed, {} generated-only)",
+        useful.verdict,
+        m["usefulness"].as_f64().unwrap_or(0.0),
+        m["backed"],
+        m["total_elements"],
+        m["generated_only"]
+    );
 
     // 4. Pack members.
-    let elements: BTreeMap<String, Value> = useful.output["elements"].as_array().into_iter().flatten()
-        .filter_map(|e| e["id"].as_str().map(|id| (id.to_string(), e.clone()))).collect();
+    let elements: BTreeMap<String, Value> = useful.output["elements"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|e| e["id"].as_str().map(|id| (id.to_string(), e.clone())))
+        .collect();
     let pack_graph = pack_graph(&erd, &erd_path, &erd_bytes, &elements, &useful, &app);
     write_json(&out.join("graph.json"), &pack_graph)?;
     let sources = sources_doc(&inputs, &out, &erd_path, &erd_bytes, &app)?;
     write_json(&out.join("sources/source.json"), &sources)?;
-    write_json(&out.join("graph-rag.json"), &graph_rag(&elements, &certs, &preds, &app))?;
+    write_json(
+        &out.join("graph-rag.json"),
+        &graph_rag(&elements, &certs, &preds, &app),
+    )?;
     let letter = letter_lines(&app, &erd_bytes, &elements, &useful, &now);
-    write(&out.join("letter.pdf"), &pdf::render("bin-concept-desk concept note", &letter))?;
+    write(
+        &out.join("letter.pdf"),
+        &pdf::render("bin-concept-desk concept note", &letter),
+    )?;
 
-    let claims: Vec<ClaimRef> = certs.iter().map(|c| ClaimRef { id: c.item.certificate_id.clone(), certificate_sha256: c.item.certificate_sha256.clone(), verdict: format!("{:?}", c.item.verdict).to_lowercase() }).collect();
+    let claims: Vec<ClaimRef> = certs
+        .iter()
+        .map(|c| ClaimRef {
+            id: c.item.certificate_id.clone(),
+            certificate_sha256: c.item.certificate_sha256.clone(),
+            verdict: format!("{:?}", c.item.verdict).to_lowercase(),
+        })
+        .collect();
     let pc = PackCertificate::seal(&out, &app, CONCEPT, &now, me(), claims)?;
     write_json(&out.join("CERTIFICATE.json"), &pc)?;
 
     // Tamper copy: one generated-only element presented as a fact. Must fail closed.
     let mut tamper = pack_graph.clone();
-    if let Some(n) = tamper["nodes"].as_array_mut().and_then(|a| a.iter_mut().find(|n| n["status"] == "generated")) {
+    if let Some(n) = tamper["nodes"]
+        .as_array_mut()
+        .and_then(|a| a.iter_mut().find(|n| n["status"] == "generated"))
+    {
         n["status"] = json!("certified");
         n["fact"] = json!(true);
     }
@@ -192,7 +273,11 @@ fn build(c: &Path, now: Option<String>) -> Result<String, String> {
     store::rebuild_index(&out)?;
     let mut trace = String::new();
     let mut ids: Vec<String> = Vec::new();
-    for v in [CertVerdict::Certified, CertVerdict::Refuted, CertVerdict::Inconclusive] {
+    for v in [
+        CertVerdict::Certified,
+        CertVerdict::Refuted,
+        CertVerdict::Inconclusive,
+    ] {
         if let Some(c) = certs.iter().find(|c| c.item.verdict == v) {
             ids.push(c.item.certificate_id.clone());
         }
@@ -205,7 +290,9 @@ fn build(c: &Path, now: Option<String>) -> Result<String, String> {
         } else {
             let _ = writeln!(trace, "$ bin-concept-desk trace {id}");
         }
-        trace.push_str(&store::trace_as(&me(), &out, id).unwrap_or_else(|e| format!("error: {e}\n")));
+        trace.push_str(
+            &store::trace_as(&me(), &out, id).unwrap_or_else(|e| format!("error: {e}\n")),
+        );
         trace.push('\n');
     }
     write(&out.join("TRACE.txt"), trace.as_bytes())?;
@@ -213,17 +300,49 @@ fn build(c: &Path, now: Option<String>) -> Result<String, String> {
     // 6. Build envelope: the measurable view container for this whole run.
     let checks = verify_pack(c);
     let ok = checks.is_ok();
-    let mut env = Envelope::new(BUILD_CIRCUIT, VERSION, Mode::Mode1Feed,
-        SchemaRef { id: "concept.build.input".into(), version: 1, fields: vec![
-            FieldSpec::req("concept", T::String, ""), FieldSpec::req("intake_digest", T::String, ""), FieldSpec::req("erd_sha256", T::String, "")], closed: true },
-        SchemaRef { id: "concept.build.output".into(), version: 1, fields: vec![
-            FieldSpec::req("pack_certificate_sha256", T::String, ""), FieldSpec::req("members", T::Object, ""),
-            FieldSpec::req("certificates", T::Integer, ""), FieldSpec::req("predictions", T::Integer, ""), FieldSpec::req("usefulness", T::Number, "")], closed: true });
+    let mut env = Envelope::new(
+        BUILD_CIRCUIT,
+        VERSION,
+        Mode::Mode1Feed,
+        SchemaRef {
+            id: "concept.build.input".into(),
+            version: 1,
+            fields: vec![
+                FieldSpec::req("concept", T::String, ""),
+                FieldSpec::req("intake_digest", T::String, ""),
+                FieldSpec::req("erd_sha256", T::String, ""),
+            ],
+            closed: true,
+        },
+        SchemaRef {
+            id: "concept.build.output".into(),
+            version: 1,
+            fields: vec![
+                FieldSpec::req("pack_certificate_sha256", T::String, ""),
+                FieldSpec::req("members", T::Object, ""),
+                FieldSpec::req("certificates", T::Integer, ""),
+                FieldSpec::req("predictions", T::Integer, ""),
+                FieldSpec::req("usefulness", T::Number, ""),
+            ],
+            closed: true,
+        },
+    );
     env.input = json!({"concept": CONCEPT, "intake_digest": run.input["intake_digest"], "erd_sha256": sha256_tag(&erd_bytes)});
     env.output = json!({"pack_certificate_sha256": pc.certificate_sha256, "members": pc.members, "certificates": certs.len(), "predictions": preds.len(), "usefulness": m["usefulness"]});
     env.constraints = vec![
-        ConstraintCheck { constraint_id: "C-PK1".into(), holds: ok, proof_status: ProofStatus::RuntimeChecked, detail: "pack certificate verifies, tamper/ fails closed, root copies equal out/".into() },
-        ConstraintCheck { constraint_id: "C-PK2".into(), holds: pc.generated_saved_writes == 0, proof_status: ProofStatus::RuntimeChecked, detail: "no generated-only element is marked as fact".into() },
+        ConstraintCheck {
+            constraint_id: "C-PK1".into(),
+            holds: ok,
+            proof_status: ProofStatus::RuntimeChecked,
+            detail: "pack certificate verifies, tamper/ fails closed, root copies equal out/"
+                .into(),
+        },
+        ConstraintCheck {
+            constraint_id: "C-PK2".into(),
+            holds: pc.generated_saved_writes == 0,
+            proof_status: ProofStatus::RuntimeChecked,
+            detail: "no generated-only element is marked as fact".into(),
+        },
     ];
     env.verdict = if ok { Verdict::Pass } else { Verdict::Fail };
     env.guidance = Guidance {
@@ -234,7 +353,11 @@ fn build(c: &Path, now: Option<String>) -> Result<String, String> {
     env.telemetry.run_id = format!("concept-desk-{}", &pc.certificate_sha256[7..19]);
     let env = env.seal().map_err(|e| e.to_string())?;
     write_json(&out.join(store::envelope_file(&env)), &env)?;
-    let _ = writeln!(log, "pack      CERTIFICATE.json {} ({:?})", pc.certificate_sha256, env.verdict);
+    let _ = writeln!(
+        log,
+        "pack      CERTIFICATE.json {} ({:?})",
+        pc.certificate_sha256, env.verdict
+    );
     match checks {
         Ok(lines) => {
             for l in lines {
@@ -246,7 +369,14 @@ fn build(c: &Path, now: Option<String>) -> Result<String, String> {
     }
 }
 
-fn pack_graph(erd: &Value, erd_path: &Path, erd_bytes: &[u8], el: &BTreeMap<String, Value>, useful: &Envelope, app: &str) -> Value {
+fn pack_graph(
+    erd: &Value,
+    erd_path: &Path,
+    erd_bytes: &[u8],
+    el: &BTreeMap<String, Value>,
+    useful: &Envelope,
+    app: &str,
+) -> Value {
     let tag = |x: &Value| -> Value {
         let id = x["id"].as_str().unwrap_or("");
         let e = el.get(id).cloned().unwrap_or(json!({}));
@@ -255,11 +385,27 @@ fn pack_graph(erd: &Value, erd_path: &Path, erd_bytes: &[u8], el: &BTreeMap<Stri
         n["status"] = json!(status);
         n["fact"] = json!(status == "certified" || status == "simulated");
         n["certificates"] = json!(e["certificates"].as_array().map(|a| a.iter().map(|c| json!({"id": c["id"], "verdict": c["verdict"], "provenance": c["provenance"], "path": c["path"]})).collect::<Vec<_>>()).unwrap_or_default());
-        n["predictions"] = json!(e["predictions"].as_array().map(|a| a.iter().map(|p| json!({"id": p["id"], "status": p["status"], "path": p["path"]})).collect::<Vec<_>>()).unwrap_or_default());
+        n["predictions"] = json!(e["predictions"]
+            .as_array()
+            .map(|a| a
+                .iter()
+                .map(|p| json!({"id": p["id"], "status": p["status"], "path": p["path"]}))
+                .collect::<Vec<_>>())
+            .unwrap_or_default());
         n
     };
-    let nodes: Vec<Value> = erd["nodes"].as_array().into_iter().flatten().map(tag).collect();
-    let edges: Vec<Value> = erd["edges"].as_array().into_iter().flatten().map(tag).collect();
+    let nodes: Vec<Value> = erd["nodes"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(tag)
+        .collect();
+    let edges: Vec<Value> = erd["edges"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(tag)
+        .collect();
     json!({
         "kind": "supergrok-tracn.concept-graph.v1",
         "appId": app,
@@ -276,13 +422,22 @@ fn pack_graph(erd: &Value, erd_path: &Path, erd_bytes: &[u8], el: &BTreeMap<Stri
     })
 }
 
-fn sources_doc(inputs: &Path, out: &Path, erd_path: &Path, erd_bytes: &[u8], app: &str) -> Result<Value, String> {
+fn sources_doc(
+    inputs: &Path,
+    out: &Path,
+    erd_path: &Path,
+    erd_bytes: &[u8],
+    app: &str,
+) -> Result<Value, String> {
     let feeds = read_json(&inputs.join("feeds.json"))?;
     let mut items = Vec::new();
     for f in feeds["feeds"].as_array().into_iter().flatten() {
         let uri = f["uri"].as_str().unwrap_or("");
         let bytes = read(&inputs.join(uri))?;
-        let name = Path::new(uri).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+        let name = Path::new(uri)
+            .file_name()
+            .map(|n| n.to_string_lossy().to_string())
+            .unwrap_or_default();
         write(&out.join("sources").join(&name), &bytes)?;
         items.push(json!({"id": f["id"], "filename": name, "mime": "text/csv", "sha256": sha256_tag(&bytes), "size": bytes.len(),
             "origin": "owner", "url": null, "observedOn": f["as_of"], "pinnedBy": "inputs/feeds.json",
@@ -297,21 +452,32 @@ fn sources_doc(inputs: &Path, out: &Path, erd_path: &Path, erd_bytes: &[u8], app
         "sha256": sha256_tag(erd_bytes), "size": erd_bytes.len(), "origin": "owner", "url": null,
         "preview": "The ERD the claims are about; byte copy of the APPENDIX desk fixture graph (read-only reference)."}));
     let owner = items.iter().filter(|i| i["origin"] == "owner").count();
-    Ok(json!({"appId": app, "conceptId": CONCEPT, "items": items, "originCounts": {"owner": owner, "tracn": items.len() - owner}}))
+    Ok(
+        json!({"appId": app, "conceptId": CONCEPT, "items": items, "originCounts": {"owner": owner, "tracn": items.len() - owner}}),
+    )
 }
 
-fn graph_rag(el: &BTreeMap<String, Value>, certs: &[usefulness::Loaded<Certificate>], preds: &[usefulness::Loaded<Prediction>], app: &str) -> Value {
+fn graph_rag(
+    el: &BTreeMap<String, Value>,
+    certs: &[usefulness::Loaded<Certificate>],
+    preds: &[usefulness::Loaded<Prediction>],
+    app: &str,
+) -> Value {
     let mut chunks = Vec::new();
     for (id, e) in el {
         for c in e["certificates"].as_array().into_iter().flatten() {
-            let full = certs.iter().find(|x| x.item.certificate_id == c["id"].as_str().unwrap_or(""));
+            let full = certs
+                .iter()
+                .find(|x| x.item.certificate_id == c["id"].as_str().unwrap_or(""));
             chunks.push(json!({"id": format!("chunk.{}.{}", c["id"].as_str().unwrap_or(""), id), "elementId": id, "kind": "certificate",
                 "certificateId": c["id"], "verdict": c["verdict"], "provenance": c["provenance"],
                 "sourceId": full.map(|f| f.item.source.id.clone()), "origin": full.map(|f| if f.item.source.kind == "dataset" { "owner" } else { "system" }),
                 "text": c["claim"]}));
         }
         for p in e["predictions"].as_array().into_iter().flatten() {
-            let full = preds.iter().find(|x| x.item.prediction_id == p["id"].as_str().unwrap_or(""));
+            let full = preds
+                .iter()
+                .find(|x| x.item.prediction_id == p["id"].as_str().unwrap_or(""));
             chunks.push(json!({"id": format!("chunk.{}.{}", p["id"].as_str().unwrap_or(""), id), "elementId": id, "kind": "prediction",
                 "predictionId": p["id"], "status": "uncertified", "provenance": "generated", "origin": "generated",
                 "text": format!("GENERATED (not a fact): {}", full.map(|f| f.item.question.as_str()).unwrap_or(""))}));
@@ -322,18 +488,29 @@ fn graph_rag(el: &BTreeMap<String, Value>, certs: &[usefulness::Loaded<Certifica
     }
     let mut stats = BTreeMap::new();
     for c in &chunks {
-        *stats.entry(c["kind"].as_str().unwrap_or("").to_string()).or_insert(0) += 1;
+        *stats
+            .entry(c["kind"].as_str().unwrap_or("").to_string())
+            .or_insert(0) += 1;
     }
     json!({"kind": "supergrok-tracn.concept-graph-rag.v1", "appId": app, "conceptId": CONCEPT, "chunks": chunks, "stats": stats})
 }
 
-fn letter_lines(app: &str, erd_bytes: &[u8], el: &BTreeMap<String, Value>, useful: &Envelope, now: &str) -> Vec<String> {
+fn letter_lines(
+    app: &str,
+    erd_bytes: &[u8],
+    el: &BTreeMap<String, Value>,
+    useful: &Envelope,
+    now: &str,
+) -> Vec<String> {
     let b = me();
     let m = &useful.output["metrics"];
     let mut l = vec![
         "bin-concept-desk - concept note".to_string(),
         format!("App {app}   ERD {}", sha256_tag(erd_bytes)),
-        format!("Packed {now}   by {} {} commit {}", b.name, b.version, b.git_commit),
+        format!(
+            "Packed {now}   by {} {} commit {}",
+            b.name, b.version, b.git_commit
+        ),
         String::new(),
     ];
     let section = |l: &mut Vec<String>, title: &str, statuses: &[&str], fact: bool| {
@@ -345,14 +522,32 @@ fn letter_lines(app: &str, erd_bytes: &[u8], el: &BTreeMap<String, Value>, usefu
             }
             any = true;
             if e["status"] == "generated" || e["status"] == "none" {
-                let p: Vec<String> = e["predictions"].as_array().into_iter().flatten().filter_map(|p| p["id"].as_str().map(String::from)).collect();
-                l.push(format!("  - {id}: {}", if p.is_empty() { "no certificate, no prediction".into() } else { format!("predicted by {} (uncertified)", p.join(", ")) }));
+                let p: Vec<String> = e["predictions"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|p| p["id"].as_str().map(String::from))
+                    .collect();
+                l.push(format!(
+                    "  - {id}: {}",
+                    if p.is_empty() {
+                        "no certificate, no prediction".into()
+                    } else {
+                        format!("predicted by {} (uncertified)", p.join(", "))
+                    }
+                ));
             } else {
                 for c in e["certificates"].as_array().into_iter().flatten() {
                     if fact && c["verdict"] != "certified" {
                         continue;
                     }
-                    l.push(format!("  - {id}: {} [{} {} {}]", c["claim"].as_str().unwrap_or(""), c["id"].as_str().unwrap_or(""), c["verdict"].as_str().unwrap_or(""), c["provenance"].as_str().unwrap_or("")));
+                    l.push(format!(
+                        "  - {id}: {} [{} {} {}]",
+                        c["claim"].as_str().unwrap_or(""),
+                        c["id"].as_str().unwrap_or(""),
+                        c["verdict"].as_str().unwrap_or(""),
+                        c["provenance"].as_str().unwrap_or("")
+                    ));
                 }
             }
         }
@@ -361,13 +556,38 @@ fn letter_lines(app: &str, erd_bytes: &[u8], el: &BTreeMap<String, Value>, usefu
         }
         l.push(String::new());
     };
-    section(&mut l, "FACTS - backed by a verified Mode 1 certificate (certified or simulated)", &["certified", "simulated"], true);
-    section(&mut l, "REFUTED - a certificate says the claim is false", &["refuted"], false);
-    section(&mut l, "INCONCLUSIVE - a certificate could not decide", &["inconclusive"], false);
-    section(&mut l, "GENERATED - Mode 3 predictions, NOT facts", &["generated"], false);
+    section(
+        &mut l,
+        "FACTS - backed by a verified Mode 1 certificate (certified or simulated)",
+        &["certified", "simulated"],
+        true,
+    );
+    section(
+        &mut l,
+        "REFUTED - a certificate says the claim is false",
+        &["refuted"],
+        false,
+    );
+    section(
+        &mut l,
+        "INCONCLUSIVE - a certificate could not decide",
+        &["inconclusive"],
+        false,
+    );
+    section(
+        &mut l,
+        "GENERATED - Mode 3 predictions, NOT facts",
+        &["generated"],
+        false,
+    );
     section(&mut l, "UNCOVERED", &["none"], false);
-    l.push(format!("Usefulness {} of {} elements backed = {:.1}%   backed vs generated {:.1}%",
-        m["backed"], m["total_elements"], 100.0 * m["usefulness"].as_f64().unwrap_or(0.0), 100.0 * m["backed_vs_generated"].as_f64().unwrap_or(0.0)));
+    l.push(format!(
+        "Usefulness {} of {} elements backed = {:.1}%   backed vs generated {:.1}%",
+        m["backed"],
+        m["total_elements"],
+        100.0 * m["usefulness"].as_f64().unwrap_or(0.0),
+        100.0 * m["backed_vs_generated"].as_f64().unwrap_or(0.0)
+    ));
     l.push("A refuted or inconclusive element is a reason to ask the owner, not an answer. The owner locks.".into());
     l
 }
@@ -375,18 +595,26 @@ fn letter_lines(app: &str, erd_bytes: &[u8], el: &BTreeMap<String, Value>, usefu
 fn verify_pack(c: &Path) -> Result<Vec<String>, String> {
     let docs = c.join("docs");
     let out = docs.join("out");
-    let pc: PackCertificate = serde_json::from_value(read_json(&out.join("CERTIFICATE.json"))?).map_err(|e| format!("CERTIFICATE.json: {e}"))?;
+    let pc: PackCertificate = serde_json::from_value(read_json(&out.join("CERTIFICATE.json"))?)
+        .map_err(|e| format!("CERTIFICATE.json: {e}"))?;
     let mut lines = Vec::new();
     let mut errs = Vec::new();
     match pc.verify(&out) {
-        Ok(()) => lines.push(format!("pack verifies: {} members, {}", pc.members.len(), pc.certificate_sha256)),
+        Ok(()) => lines.push(format!(
+            "pack verifies: {} members, {}",
+            pc.members.len(),
+            pc.certificate_sha256
+        )),
         Err(e) => errs.push(format!("pack does not verify: {}", e.join("; "))),
     }
     let mut ov = BTreeMap::new();
     ov.insert("graph.json".to_string(), out.join("tamper/graph.json"));
     match pc.verify_with(&out, &ov) {
         Ok(()) => errs.push("tamper/graph.json VERIFIED — it must fail closed".into()),
-        Err(e) => lines.push(format!("tamper/graph.json fails closed ({} reason(s))", e.len())),
+        Err(e) => lines.push(format!(
+            "tamper/graph.json fails closed ({} reason(s))",
+            e.len()
+        )),
     }
     for f in ["graph.json", "letter.pdf", "CERTIFICATE.json"] {
         if read(&docs.join(f))? != read(&out.join(f))? {
@@ -395,14 +623,18 @@ fn verify_pack(c: &Path) -> Result<Vec<String>, String> {
     }
     for cr in &pc.claim_certificates {
         let p = out.join("certificates").join(format!("{}.json", cr.id));
-        let cert: Certificate = serde_json::from_value(read_json(&p)?).map_err(|e| e.to_string())?;
+        let cert: Certificate =
+            serde_json::from_value(read_json(&p)?).map_err(|e| e.to_string())?;
         if let Err(e) = cert.verify() {
             errs.push(format!("{}: {e}", cr.id));
         } else if cert.certificate_sha256 != cr.certificate_sha256 {
             errs.push(format!("{}: sha differs from the pack record", cr.id));
         }
     }
-    lines.push(format!("{} claim certificate(s) verify and match the pack record", pc.claim_certificates.len()));
+    lines.push(format!(
+        "{} claim certificate(s) verify and match the pack record",
+        pc.claim_certificates.len()
+    ));
     if errs.is_empty() {
         Ok(lines)
     } else {
