@@ -7,8 +7,9 @@ Each shift finishes any unfinished work first, then does one item, then commits 
 
 | When (PT) | Shift | Item | Result | Commit |
 |---|---|---|---|---|
-| 2026-10-04 14:05-14:35 | kickoff | Plan 04 master plan + GOLD 100 registry (100 entries) + SHIFT-LOG | written; registry validated (100 ids, 7 built, 93 planned) | see git log: "plans: add plan 04" |
-| 2026-10-04 14:05-14:40 | kickoff | 2530.html product and consensus document | html5lib strict parse clean; no CSS or JS; 99/99 anchors resolve; uploaded to the drafts Drive | see git log: "plans: add 2530.html" |
+| 2026-10-04 14:05-14:35 | kickoff | Plan 04 master plan + GOLD 100 registry (100 entries) + SHIFT-LOG | written; registry validated (100 ids, 7 built, 93 planned) | 4c6c556 |
+| 2026-10-04 14:05-14:40 | kickoff | 2530.html product and consensus document | html5lib strict parse clean; no CSS or JS; 99/99 anchors resolve; uploaded to the drafts Drive | 49c5510 |
+| 2026-10-04 14:30 | kickoff | Drive upload | 2530.html at the top level of the drafts folder, text/html, no conversion, 252108 bytes, byte-identical on re-download (Drive id 1XQDxTOMIXrKE0hy2TsAhdrtIA0pilomP); nothing trashed; sharing unchanged | this commit |
 
 ## Next shift (Mon Oct 5, starting at 00:37 PT)
 - Week 1 constitution: `question-callback.schema.json` v1, the conformance gate, and the JUDGES.md template.
