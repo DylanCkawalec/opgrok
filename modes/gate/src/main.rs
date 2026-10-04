@@ -99,7 +99,7 @@ fn main() -> ExitCode {
         Some("check") => match run_check(&repo) {
             Ok(v) if v.is_empty() => {
                 let base = std::env::var("SUPERGROK_BASELINE_DIR").map(|a| format!("; R14 baseline drift checked read-only against {a}")).unwrap_or_else(|_| "; R14 baseline drift NOT checked (set SUPERGROK_BASELINE_DIR to a read-only APPENDIX)".into());
-                println!("MODE GATE: PASS — R1–R4 dependencies, R5 source scan, R6 board sync, R7 one mode, R8 Mode 3 staged in concepts/, R9 proof honesty, R10 Mode 4 local, R11 APPENDIX read-only, R12–R13 concept shape + schema sync, R15 xAI macOS-only{base}");
+                println!("MODE GATE: PASS — R1–R4 dependencies, R5 source scan, R6 board sync, R7 one mode, R8 Mode 3 staged in concepts/, R9 proof receipt, R10 Mode 4 local, R11 APPENDIX read-only, R12–R13 concept shape + schema sync, R15 xAI macOS-only{base}");
                 ExitCode::SUCCESS
             }
             Ok(v) => {
@@ -165,6 +165,39 @@ fn main() -> ExitCode {
                 println!("{:<8} {n:>3}  {f}", if is_shipped { "SHIPPED" } else { "local" });
             }
             println!("xai-audit: {} file(s) name the xAI endpoint or read the key outside a mac-only module; {gated} shipped (gated by R15), {} gitignored/box-local (not gated, not modified)", by_file.len(), by_file.len() - gated);
+            ExitCode::SUCCESS
+        }
+        Some("proofs") if args.get(1).map(String::as_str) == Some("status") => {
+            // Effective Lean status of every constraint from proofs/PROOF_RECEIPT.json.
+            // --write demotes stale `lean_verified`; --write --promote also promotes `lean_stated`
+            // whose receipt holds. Promotion is never typed by hand.
+            let write = args.iter().any(|a| a == "--write");
+            let promote = args.iter().any(|a| a == "--promote");
+            let path = repo.join("proofs/CONSTRAINTS.json");
+            let mut c = match read_json(&path) {
+                Ok(c) => c,
+                Err(e) => {
+                    eprintln!("error: {e}");
+                    return ExitCode::from(1);
+                }
+            };
+            let receipt = std::fs::read(repo.join(PROOF_RECEIPT)).ok().and_then(|b| serde_json::from_slice::<Value>(&b).ok());
+            for k in c["constraints"].as_array().into_iter().flatten().filter(|k| !k["lean"].is_null()) {
+                let st = proof_status(k, receipt.as_ref(), &repo);
+                println!("{:<8} {:<14} receipt {}", k["id"].as_str().unwrap_or("?"), k["status"].as_str().unwrap_or("?"), match &st { Ok(()) => "holds".to_string(), Err(e) => format!("does not hold: {e}") });
+            }
+            let changes = recompute_proof_statuses(&mut c, &repo, promote);
+            for (id, old, new, why) in &changes {
+                println!("{} {id}: {old} -> {new} ({why})", if write { "changed" } else { "would change" });
+            }
+            if write && !changes.is_empty() {
+                let mut t = serde_json::to_string_pretty(&c).unwrap();
+                t.push('\n');
+                if let Err(e) = std::fs::write(&path, t) {
+                    eprintln!("error: {e}");
+                    return ExitCode::from(1);
+                }
+            }
             ExitCode::SUCCESS
         }
         Some("concept") => match scaffold::run(&repo, &args[1..]) {

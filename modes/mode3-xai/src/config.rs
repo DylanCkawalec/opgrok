@@ -13,6 +13,11 @@ fn default_base_url() -> String {
     String::new()
 }
 pub const DEFAULT_MODEL: &str = "grok-4.6";
+pub use crate::limiter::{MAX_BURST, MAX_RPM};
+pub const DEFAULT_RPM: u32 = 30;
+pub const DEFAULT_BURST: u32 = 2;
+pub const MAX_ATTEMPTS: u32 = 10;
+pub const MAX_TOKENS: u32 = 131_072;
 
 #[derive(Clone)]
 pub struct XaiConfig {
@@ -46,16 +51,19 @@ impl XaiConfig {
     /// Read tuning knobs from a lookup function (env in production, a map in tests). It
     /// never reads a key; see [`XaiConfig::from_env`] and [`XaiConfig::with_api_key`].
     pub fn from_lookup(get: impl Fn(&str) -> Option<String>) -> Self {
-        let num = |k: &str, d: u64| get(k).and_then(|v| v.parse().ok()).unwrap_or(d);
+        let num = |k: &str, d: u64| get(k).and_then(|v| v.trim().parse::<u64>().ok()).unwrap_or(d);
+        // Bounded u32 knobs: out-of-range values are clamped, never truncated by `as` (which
+        // wraps, e.g. 4294967326 -> 30).
+        let bounded = |k: &str, d: u32, lo: u32, hi: u32| (num(k, d as u64).clamp(lo as u64, hi as u64)) as u32;
         XaiConfig {
             api_key: None,
             base_url: get("XAI_BASE_URL").unwrap_or_else(default_base_url),
             model: get("SUPERGROK_XAI_MODEL").or_else(|| get("OPGROK_MODEL")).unwrap_or_else(|| DEFAULT_MODEL.into()),
             timeout_s: num("OPGROK_HTTP_TIMEOUT", 120),
-            max_tokens: num("SUPERGROK_XAI_MAX_TOKENS", 4096) as u32,
-            rpm: num("SUPERGROK_XAI_RPM", 30) as u32,
-            burst: num("SUPERGROK_XAI_BURST", 2) as u32,
-            max_attempts: num("SUPERGROK_XAI_MAX_ATTEMPTS", 4) as u32,
+            max_tokens: bounded("SUPERGROK_XAI_MAX_TOKENS", 4096, 1, MAX_TOKENS),
+            rpm: bounded("SUPERGROK_XAI_RPM", DEFAULT_RPM, 1, MAX_RPM),
+            burst: bounded("SUPERGROK_XAI_BURST", DEFAULT_BURST, 1, MAX_BURST),
+            max_attempts: bounded("SUPERGROK_XAI_MAX_ATTEMPTS", 4, 1, MAX_ATTEMPTS),
         }
     }
 
@@ -107,6 +115,25 @@ mod tests {
         let dbg = format!("{c:?}");
         assert!(!dbg.contains("xai-secret") && dbg.contains("<redacted>"));
         assert!(!XaiConfig::from_lookup(|_| None).with_api_key(" ").has_key());
+    }
+
+    #[test]
+    fn rpm_and_burst_from_env_are_bounded() {
+        let look = |pairs: &'static [(&'static str, &'static str)]| {
+            let m: HashMap<&str, &str> = pairs.iter().copied().collect();
+            XaiConfig::from_lookup(move |k| m.get(k).map(|v| v.to_string()))
+        };
+        let c = look(&[]);
+        assert_eq!((c.rpm, c.burst), (DEFAULT_RPM, DEFAULT_BURST));
+        let c = look(&[("SUPERGROK_XAI_RPM", "100000"), ("SUPERGROK_XAI_BURST", "5000")]);
+        assert_eq!((c.rpm, c.burst), (MAX_RPM, MAX_BURST));
+        // would wrap to 30 / 2 with `as u32`
+        let c = look(&[("SUPERGROK_XAI_RPM", "4294967326"), ("SUPERGROK_XAI_BURST", "4294967298")]);
+        assert_eq!((c.rpm, c.burst), (MAX_RPM, MAX_BURST));
+        let c = look(&[("SUPERGROK_XAI_RPM", "0"), ("SUPERGROK_XAI_BURST", "0"), ("SUPERGROK_XAI_MAX_ATTEMPTS", "999")]);
+        assert_eq!((c.rpm, c.burst, c.max_attempts), (1, 1, MAX_ATTEMPTS));
+        let c = look(&[("SUPERGROK_XAI_RPM", "-5"), ("SUPERGROK_XAI_BURST", "lots")]);
+        assert_eq!((c.rpm, c.burst), (DEFAULT_RPM, DEFAULT_BURST), "unparsable falls back to the default");
     }
 
     #[cfg(not(target_os = "macos"))]

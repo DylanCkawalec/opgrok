@@ -1,5 +1,6 @@
 //! Token bucket + capped exponential backoff, in integer milli-units so the Rust code
-//! matches the Nat model stated in `proofs/` (constraints C-TB1, C-BO1).
+//! matches the Nat model stated in `proofs/` (constraints C-TB1, C-BO1). The refill rate is
+//! an exact rational with a carried remainder (C-TB2), so rpm below 60 is not rounded up.
 
 /// Monotonic millisecond clock (injectable for tests).
 pub trait Clock {
@@ -38,40 +39,66 @@ pub fn refill(tokens: u64, cap: u64, rate_per_ms: u64, dt_ms: u64) -> u64 {
     cap.min(tokens.saturating_add(rate_per_ms.saturating_mul(dt_ms)))
 }
 
-/// Token bucket in milli-tokens (1 request = 1000).
+/// Upper bounds for the bucket. Larger values from the environment or a caller are clamped.
+pub const MAX_RPM: u32 = 600;
+pub const MAX_BURST: u32 = 20;
+
+/// Milli-tokens per request.
+pub const MILLI: u64 = 1000;
+/// The refill rate is the exact rational `rpm * MILLI / RATE_DEN_MS` milli-tokens per ms.
+pub const RATE_DEN_MS: u64 = 60_000;
+
+/// Token bucket in milli-tokens (1 request = 1000). The refill rate is an exact fraction
+/// (`rate_num / RATE_DEN_MS` milli-tokens per ms) with the remainder carried between calls, so
+/// any rpm from 1 to [`MAX_RPM`] is honoured exactly. There is no integer rounding to a 1/ms floor.
 #[derive(Debug, Clone)]
 pub struct TokenBucket {
     pub cap_milli: u64,
     pub tokens_milli: u64,
-    /// milli-tokens added per millisecond.
-    pub rate_milli_per_ms: u64,
+    /// Numerator of the refill rate: `rpm * MILLI` milli-tokens per `RATE_DEN_MS` ms.
+    pub rate_num: u64,
+    /// Carried remainder (`< RATE_DEN_MS`) of `rate_num * dt` not yet whole milli-tokens.
+    pub rem: u64,
     pub last_ms: u64,
 }
 
 impl TokenBucket {
-    /// `rpm` requests per minute, `burst` max stored requests. Starts full.
+    /// `rpm` requests per minute (clamped to `1..=MAX_RPM`), `burst` max stored requests
+    /// (clamped to `1..=MAX_BURST`). Starts full.
     pub fn per_minute(rpm: u32, burst: u32, now_ms: u64) -> Self {
-        let cap = (burst.max(1) as u64) * 1000;
-        // rpm * 1000 milli-tokens / 60_000 ms, at least 1 so it always refills.
-        let rate = ((rpm.max(1) as u64) * 1000 / 60_000).max(1);
-        TokenBucket { cap_milli: cap, tokens_milli: cap, rate_milli_per_ms: rate, last_ms: now_ms }
+        let cap = (burst.clamp(1, MAX_BURST) as u64) * MILLI;
+        let rate_num = (rpm.clamp(1, MAX_RPM) as u64) * MILLI;
+        TokenBucket { cap_milli: cap, tokens_milli: cap, rate_num, rem: 0, last_ms: now_ms }
+    }
+
+    /// Requests per minute this bucket refills at.
+    pub fn rpm(&self) -> u64 {
+        self.rate_num / MILLI
     }
 
     fn advance(&mut self, now_ms: u64) {
         let dt = now_ms.saturating_sub(self.last_ms);
-        self.tokens_milli = refill(self.tokens_milli, self.cap_milli, self.rate_milli_per_ms, dt);
+        // u128: rate_num <= 600_000, so this cannot overflow for any u64 dt.
+        let total = self.rem as u128 + self.rate_num as u128 * dt as u128;
+        let add = u64::try_from(total / RATE_DEN_MS as u128).unwrap_or(u64::MAX);
+        self.rem = (total % RATE_DEN_MS as u128) as u64;
+        // C-TB1: refill(tokens, cap, 1, add) = min(cap, tokens + add) <= cap
+        self.tokens_milli = refill(self.tokens_milli, self.cap_milli, 1, add);
+        if self.tokens_milli == self.cap_milli {
+            self.rem = 0; // a full bucket stores no partial credit
+        }
         self.last_ms = now_ms.max(self.last_ms);
     }
 
-    /// Take one request if available; otherwise return ms to wait.
+    /// Take one request if available; otherwise return ms to wait (exact, rounded up).
     pub fn try_take(&mut self, now_ms: u64) -> Result<(), u64> {
         self.advance(now_ms);
-        if self.tokens_milli >= 1000 {
-            self.tokens_milli -= 1000;
+        if self.tokens_milli >= MILLI {
+            self.tokens_milli -= MILLI;
             Ok(())
         } else {
-            let need = 1000 - self.tokens_milli;
-            Err(need.div_ceil(self.rate_milli_per_ms))
+            let need = (MILLI - self.tokens_milli) * RATE_DEN_MS - self.rem;
+            Err(need.div_ceil(self.rate_num))
         }
     }
 }
@@ -141,6 +168,70 @@ mod tests {
         assert_eq!(wait, 1000);
         assert!(b.try_take(999).is_err());
         assert!(b.try_take(1000).is_ok());
+        assert!(b.tokens_milli <= b.cap_milli);
+    }
+
+    /// Count requests admitted by a bucket that is polled every `step` ms for `window` ms.
+    fn admitted(rpm: u32, burst: u32, window: u64, step: u64) -> u64 {
+        let mut b = TokenBucket::per_minute(rpm, burst, 0);
+        let mut n = 0;
+        let mut t = 0;
+        while t <= window {
+            while b.try_take(t).is_ok() {
+                n += 1;
+            }
+            t += step;
+        }
+        n
+    }
+
+    #[test]
+    fn sub_60_rpm_is_honoured_not_rounded_to_60() {
+        // Regression: integer rounding used to make every rpm < 60 refill at 60/min.
+        // Over 10 minutes at rpm 30, burst 2: at most 2 + 30*10 = 302 requests.
+        assert_eq!(admitted(30, 2, 600_000, 8), 302); // the old code admitted 2 + 600 = 602
+        assert_eq!(admitted(1, 1, 600_000, 10), 1 + 10);
+        assert_eq!(admitted(59, 2, 60_000, 1), 2 + 59);
+        assert_eq!(admitted(61, 2, 60_000, 1), 2 + 61);
+        let mut b = TokenBucket::per_minute(30, 1, 0);
+        assert!(b.try_take(0).is_ok());
+        assert_eq!(b.try_take(0).unwrap_err(), 2000, "30 rpm = one request every 2 s");
+        assert!(b.try_take(1999).is_err());
+        assert!(b.try_take(2000).is_ok());
+        let mut b = TokenBucket::per_minute(7, 1, 0);
+        assert!(b.try_take(0).is_ok());
+        let w = b.try_take(0).unwrap_err();
+        assert_eq!(w, 60_000u64.div_ceil(7));
+        assert!(b.try_take(w - 1).is_err());
+        assert!(b.try_take(w).is_ok(), "the reported wait is exact");
+    }
+
+    #[test]
+    fn window_bound_holds_for_many_rates() {
+        // C-TB2 (runtime-checked): over a window of W ms the bucket admits at most
+        // burst + floor(rpm * W / 60_000) requests, and the bucket never exceeds its cap.
+        for rpm in [1u32, 2, 7, 29, 30, 59, 60, 61, 120, 599, 600] {
+            for burst in [1u32, 2, 5] {
+                for (w, step) in [(60_000u64, 1u64), (125_000, 17), (600_000, 997)] {
+                    let n = admitted(rpm, burst, w, step);
+                    let bound = burst as u64 + rpm as u64 * w / 60_000;
+                    assert!(n <= bound, "rpm {rpm} burst {burst} window {w}: {n} > {bound}");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn rpm_and_burst_are_clamped() {
+        let b = TokenBucket::per_minute(u32::MAX, u32::MAX, 0);
+        assert_eq!(b.rpm(), MAX_RPM as u64);
+        assert_eq!(b.cap_milli, MAX_BURST as u64 * MILLI);
+        let b = TokenBucket::per_minute(0, 0, 0);
+        assert_eq!(b.rpm(), 1);
+        assert_eq!(b.cap_milli, MILLI);
+        let mut b = TokenBucket::per_minute(600, 1, 0);
+        assert!(b.try_take(0).is_ok());
+        assert!(b.try_take(u64::MAX).is_ok(), "huge dt saturates, no overflow");
         assert!(b.tokens_milli <= b.cap_milli);
     }
 

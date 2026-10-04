@@ -91,7 +91,7 @@ macOS). It is never built or run on this Linux box.
 | Check | Result |
 |---|---|
 | `cargo build` (workspace, default features) | pass |
-| `cargo test --workspace` | pass: 65 tests (artifact 15, concept-desk 1, gate 7 + 1 workspace integration, mode1 5 + 3 e2e, mode2 11, mode3 14, mode4 8); legacy crates have 0 tests |
+| `cargo test --workspace` | pass: 72 tests (artifact 15, concept-desk 1, gate 10 + 1 workspace integration, mode1 5 + 3 e2e, mode2 11, mode3 18, mode4 8); legacy crates have 0 tests |
 | `opgrok-mode-gate check` | PASS (R1-R15); with `SUPERGROK_BASELINE_DIR` R14 drift also checked, PASS |
 | `opgrok-mode-gate roadmap-md --check` | in sync |
 | `opgrok-mode-gate xai-audit` | 0 shipped violations; 65 gitignored box-local files listed, not modified |

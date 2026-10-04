@@ -1,6 +1,6 @@
 {
   "spec": "supergrok-tracn.constraints.v1",
-  "description": "Every bound a circuit claims. `lean_stated` means a Lean theorem is written in proofs/SupergrokTracn/*.lean about a Nat/List model of the Rust function; it has NOT been machine-checked in this tree (no Lean toolchain on the box). Nothing here is `lean_verified`; the gate refuses that status unless proofs/lake-build.log records a successful `lake build`.",
+  "description": "Every bound a circuit claims. `lean_stated` means a Lean theorem is written in proofs/SupergrokTracn/*.lean about a Nat/List model of the Rust function and has NOT been machine-checked. `lean_verified` is computed, never typed: gate rule R9 accepts it only if proofs/PROOF_RECEIPT.json (written by ops/ci/lean-receipt.sh) records `lake build --wfail` exit 0, an axiom audit with exit 0 that lists the theorem as kernel-checked with no sorryAx and only permitted axioms, and sha256 hashes of the proof file (plus lean.imports) and the build inputs that equal the files on disk. Any edit demotes it (`opgrok-mode-gate proofs status --write`).",
   "constraints": [
     {
       "id": "C-G1",
@@ -153,7 +153,7 @@
       "id": "C-TB1",
       "circuit": "m3.xai.predict",
       "statement": "Token bucket never exceeds capacity: refill(t, cap, r, dt) <= cap.",
-      "rust": "opgrok_mode3_xai::limiter::refill",
+      "rust": "opgrok_mode3_xai::limiter::refill (TokenBucket::advance calls refill(tokens, cap, 1, whole_milli_tokens))",
       "lean": {
         "file": "proofs/SupergrokTracn/RateLimit.lean",
         "theorem": "SupergrokTracn.refill_le_cap"
@@ -161,6 +161,20 @@
       "status": "lean_stated",
       "tests": [
         "limiter::tests::refill_never_exceeds_cap"
+      ]
+    },
+    {
+      "id": "C-TB2",
+      "circuit": "m3.xai.predict",
+      "statement": "Over any window of W ms the token bucket admits at most burst + floor(rpm * W / 60000) requests; rpm is honoured exactly for every rpm in 1..=MAX_RPM (600) and burst in 1..=MAX_BURST (20). The refill rate is the exact rational rpm*1000/60000 milli-tokens per ms with the remainder carried; env values outside the bounds are clamped (never wrapped by `as u32`).",
+      "rust": "opgrok_mode3_xai::limiter::TokenBucket::{per_minute, advance, try_take}; config::XaiConfig::from_lookup",
+      "lean": null,
+      "status": "runtime_checked",
+      "tests": [
+        "limiter::tests::sub_60_rpm_is_honoured_not_rounded_to_60",
+        "limiter::tests::window_bound_holds_for_many_rates",
+        "limiter::tests::rpm_and_burst_are_clamped",
+        "config::tests::rpm_and_burst_from_env_are_bounded"
       ]
     },
     {

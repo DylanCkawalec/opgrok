@@ -168,18 +168,137 @@ pub fn check_sources(crate_dirs: &[(String, String, std::path::PathBuf)]) -> Vec
     out
 }
 
+// ---------------- R9: honest proofs (proof receipt) ----------------
+
+/// Repo-relative path of the proof receipt written by `ops/ci/lean-receipt.sh`.
+pub const PROOF_RECEIPT: &str = "proofs/PROOF_RECEIPT.json";
+pub const PROOF_RECEIPT_SPEC: &str = "supergrok-tracn.proof-receipt.v1";
+/// Lean's standard axioms. Anything else (e.g. `Lean.ofReduceBool` from `native_decide`) must
+/// be allowed per constraint in `lean.permitted_axioms`. `sorryAx` is never allowed.
+pub const DEFAULT_PERMITTED_AXIOMS: &[&str] = &["propext", "Quot.sound", "Classical.choice"];
+/// Build inputs that every theorem depends on: if one changed since the receipt, every
+/// constraint is demoted.
+pub const PROOF_INFRA_FILES: &[&str] = &["proofs/lean-toolchain", "proofs/lakefile.lean", "proofs/lakefile.toml", "proofs/lake-manifest.json", "proofs/SupergrokTracn.lean"];
+
+fn file_sha(repo: &Path, rel: &str) -> Option<String> {
+    std::fs::read(repo.join(rel)).ok().map(|b| opgrok_circuit_artifact::sha256_tag(&b))
+}
+
+/// May constraint `c` carry `lean_verified`? `Ok(())` only if the receipt records a
+/// `lake build --wfail` with exit 0 and an axiom audit with exit 0, lists `c`'s theorem as
+/// kernel-checked with axioms that exclude `sorryAx` and stay within the permitted set,
+/// and every recorded hash of `c`'s proof file, its declared `lean.imports` and the build
+/// inputs equals the file on disk. A log line such as "Build completed successfully" counts for nothing.
+pub fn proof_status(c: &Value, receipt: Option<&Value>, repo: &Path) -> Result<(), String> {
+    let lean = &c["lean"];
+    let (Some(file), Some(thm)) = (lean["file"].as_str(), lean["theorem"].as_str()) else {
+        return Err("no lean.file / lean.theorem".into());
+    };
+    let Some(r) = receipt else {
+        return Err(format!("no {PROOF_RECEIPT} (run ops/ci/lean-receipt.sh)"));
+    };
+    if r["spec"] != PROOF_RECEIPT_SPEC {
+        return Err(format!("receipt spec is not {PROOF_RECEIPT_SPEC}"));
+    }
+    let cmd = r["build"]["command"].as_str().unwrap_or("");
+    if !(cmd.contains("lake build") && cmd.split_whitespace().any(|w| w == "--wfail")) {
+        return Err(format!("receipt build command `{cmd}` is not `lake build --wfail` (plain `lake build` passes with `sorry`)"));
+    }
+    if r["build"]["exit_code"] != 0 {
+        return Err("receipt records a failed lake build".into());
+    }
+    if r["axiom_audit"]["exit_code"] != 0 || r["axiom_audit"]["command"].as_str().is_none() {
+        return Err("receipt has no successful axiom audit".into());
+    }
+    let Some(t) = r["theorems"].as_array().into_iter().flatten().find(|t| t["theorem"] == thm) else {
+        return Err(format!("theorem {thm} is not in the receipt's axiom audit"));
+    };
+    if t["kernel_checked"] != true {
+        return Err(format!("{thm} was not kernel-checked"));
+    }
+    let Some(axioms) = t["axioms"].as_array() else {
+        return Err(format!("{thm}: axiom list missing"));
+    };
+    let mut permitted: BTreeSet<&str> = DEFAULT_PERMITTED_AXIOMS.iter().copied().collect();
+    permitted.extend(lean["permitted_axioms"].as_array().into_iter().flatten().filter_map(|a| a.as_str()));
+    for a in axioms {
+        let a = a.as_str().unwrap_or("?");
+        if a == "sorryAx" {
+            return Err(format!("{thm} depends on sorryAx (a `sorry` is in the proof)"));
+        }
+        if !permitted.contains(a) {
+            return Err(format!("{thm} depends on axiom `{a}`, not in permitted_axioms"));
+        }
+    }
+    let recorded = &r["files"];
+    let mut must: Vec<&str> = vec![file];
+    must.extend(lean["imports"].as_array().into_iter().flatten().filter_map(|x| x.as_str()));
+    for f in must {
+        match (recorded[f].as_str(), file_sha(repo, f)) {
+            (None, _) => return Err(format!("receipt has no sha256 for {f}")),
+            (_, None) => return Err(format!("{f} is missing on disk")),
+            (Some(a), Some(b)) if a != b => return Err(format!("demoted: {f} changed since the receipt ({a} -> {b}); rebuild")),
+            _ => {}
+        }
+    }
+    for f in PROOF_INFRA_FILES {
+        let now = file_sha(repo, f);
+        let then = recorded[*f].as_str().map(String::from);
+        if now != then {
+            return Err(format!("demoted: build input {f} changed since the receipt; rebuild"));
+        }
+    }
+    Ok(())
+}
+
+fn read_receipt(repo: &Path) -> Option<Value> {
+    std::fs::read(repo.join(PROOF_RECEIPT)).ok().and_then(|b| serde_json::from_slice(&b).ok())
+}
+
+/// R9: no constraint is `lean_verified` unless [`proof_status`] allows it.
+pub fn check_proofs(constraints: &Value, repo: &Path) -> Vec<Violation> {
+    let receipt = read_receipt(repo);
+    let mut out = Vec::new();
+    for c in constraints["constraints"].as_array().into_iter().flatten() {
+        if c["status"] == "lean_verified" {
+            if let Err(e) = proof_status(c, receipt.as_ref(), repo) {
+                out.push(v("R9-honest-proofs", c["id"].as_str().unwrap_or("?"), format!("status lean_verified refused: {e}")));
+            }
+        }
+    }
+    out
+}
+
+/// Recompute statuses from the receipt: `lean_verified` that no longer holds becomes
+/// `lean_stated` (always); with `promote`, a `lean_stated` constraint whose receipt holds
+/// becomes `lean_verified`. Returns `(id, old, new, reason)` for every change.
+pub fn recompute_proof_statuses(constraints: &mut Value, repo: &Path, promote: bool) -> Vec<(String, String, String, String)> {
+    let receipt = read_receipt(repo);
+    let mut changes = Vec::new();
+    for c in constraints["constraints"].as_array_mut().into_iter().flatten() {
+        if c["lean"].is_null() {
+            continue;
+        }
+        let id = c["id"].as_str().unwrap_or("?").to_string();
+        let old = c["status"].as_str().unwrap_or("").to_string();
+        let st = proof_status(c, receipt.as_ref(), repo);
+        let new = match (&st, old.as_str()) {
+            (Err(_), "lean_verified") => "lean_stated",
+            (Ok(()), "lean_stated") if promote => "lean_verified",
+            _ => continue,
+        };
+        c["status"] = Value::from(new);
+        changes.push((id, old, new.to_string(), st.err().unwrap_or_else(|| "receipt holds".into())));
+    }
+    changes
+}
+
 pub fn check_routing(routing: &Value, roadmap: &Value, constraints: &Value, modes: &BTreeMap<String, Option<String>>, repo: &Path) -> Vec<Violation> {
     let mut out = Vec::new();
     let r_c: BTreeMap<String, &Value> = routing["circuits"].as_array().into_iter().flatten().map(|c| (c["id"].as_str().unwrap_or("").to_string(), c)).collect();
     let b_c: BTreeMap<String, &Value> = roadmap["circuits"].as_array().into_iter().flatten().map(|c| (c["id"].as_str().unwrap_or("").to_string(), c)).collect();
     let known_constraints: BTreeSet<String> = constraints["constraints"].as_array().into_iter().flatten().filter_map(|c| c["id"].as_str().map(String::from)).collect();
-    let lean_log = repo.join("proofs/lake-build.log");
-    let lean_ok = std::fs::read_to_string(&lean_log).map(|s| s.contains("Build completed successfully")).unwrap_or(false);
-    for c in constraints["constraints"].as_array().into_iter().flatten() {
-        if c["status"] == "lean_verified" && !lean_ok {
-            out.push(v("R9-honest-proofs", c["id"].as_str().unwrap_or("?"), "status lean_verified but proofs/lake-build.log shows no successful lake build".into()));
-        }
-    }
+    out.extend(check_proofs(constraints, repo));
     for id in r_c.keys().filter(|k| !b_c.contains_key(*k)) {
         out.push(v("R6-board-sync", id, "in ROUTING.json but not on ROADMAP.circuits.json".into()));
     }
@@ -604,5 +723,101 @@ mod tests {
         let mut m = meta(None);
         m["packages"][1]["metadata"] = Value::Null;
         assert!(check_dependency_rules(&m).iter().any(|x| x.rule == "R1-mode-tag"));
+    }
+
+    // ---- R9 proof receipt ----
+    fn proof_fixture() -> (std::path::PathBuf, Value, Value) {
+        let d = std::env::temp_dir().join(format!("sg-gate-r9-{}-{}", std::process::id(), rand_suffix()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(d.join("proofs/SupergrokTracn")).unwrap();
+        std::fs::write(d.join("proofs/lean-toolchain"), "leanprover/lean4:v4.12.0\n").unwrap();
+        std::fs::write(d.join("proofs/lakefile.lean"), "import Lake\n").unwrap();
+        std::fs::write(d.join("proofs/SupergrokTracn/RateLimit.lean"), "theorem t : True := trivial\n").unwrap();
+        let sha = |p: &str| opgrok_circuit_artifact::sha256_tag(&std::fs::read(d.join(p)).unwrap());
+        let receipt = json!({
+            "spec": PROOF_RECEIPT_SPEC,
+            "build": {"command": "lake build --wfail", "exit_code": 0},
+            "axiom_audit": {"command": "lake env lean Audit/Axioms.lean", "exit_code": 0},
+            "theorems": [{"constraint": "C-TB1", "theorem": "SupergrokTracn.refill_le_cap", "kernel_checked": true, "axioms": ["propext"]}],
+            "files": {
+                "proofs/lean-toolchain": sha("proofs/lean-toolchain"),
+                "proofs/lakefile.lean": sha("proofs/lakefile.lean"),
+                "proofs/SupergrokTracn/RateLimit.lean": sha("proofs/SupergrokTracn/RateLimit.lean"),
+            }
+        });
+        let constraints = json!({"constraints": [{"id": "C-TB1", "status": "lean_verified",
+            "lean": {"file": "proofs/SupergrokTracn/RateLimit.lean", "theorem": "SupergrokTracn.refill_le_cap"}}]});
+        (d, receipt, constraints)
+    }
+    fn rand_suffix() -> u64 {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static N: AtomicU64 = AtomicU64::new(0);
+        N.fetch_add(1, Ordering::SeqCst)
+    }
+    fn write_receipt(d: &Path, r: &Value) {
+        std::fs::write(d.join(PROOF_RECEIPT), serde_json::to_string_pretty(r).unwrap()).unwrap();
+    }
+
+    #[test]
+    fn r9_forged_log_line_is_not_enough() {
+        let (d, _r, c) = proof_fixture();
+        std::fs::write(d.join("proofs/lake-build.log"), "Build completed successfully.\n").unwrap();
+        let v = check_proofs(&c, &d);
+        assert!(v.iter().any(|x| x.rule == "R9-honest-proofs" && x.detail.contains("PROOF_RECEIPT")), "{v:?}");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn r9_valid_receipt_passes_and_bad_receipts_fail() {
+        let (d, r, c) = proof_fixture();
+        write_receipt(&d, &r);
+        assert!(check_proofs(&c, &d).is_empty(), "{:?}", check_proofs(&c, &d));
+        let cases: Vec<(&str, Box<dyn Fn(&mut Value)>)> = vec![
+            ("sorryAx", Box::new(|r: &mut Value| r["theorems"][0]["axioms"] = json!(["propext", "sorryAx"]))),
+            ("lake build --wfail", Box::new(|r: &mut Value| r["build"]["command"] = json!("lake build"))),
+            ("failed lake build", Box::new(|r: &mut Value| r["build"]["exit_code"] = json!(1))),
+            ("axiom audit", Box::new(|r: &mut Value| r["axiom_audit"] = json!(null))),
+            ("not kernel-checked", Box::new(|r: &mut Value| r["theorems"][0]["kernel_checked"] = json!(false))),
+            ("Lean.ofReduceBool", Box::new(|r: &mut Value| r["theorems"][0]["axioms"] = json!(["Lean.ofReduceBool"]))),
+            ("not in the receipt", Box::new(|r: &mut Value| r["theorems"] = json!([]))),
+            ("no sha256", Box::new(|r: &mut Value| r["files"].as_object_mut().unwrap().remove("proofs/SupergrokTracn/RateLimit.lean").map(|_| ()).unwrap())),
+        ];
+        for (want, f) in cases {
+            let mut bad = r.clone();
+            f(&mut bad);
+            write_receipt(&d, &bad);
+            let v = check_proofs(&c, &d);
+            assert!(v.iter().any(|x| x.detail.contains(want)), "case {want}: {v:?}");
+        }
+        // a non-default axiom passes only when the constraint permits it
+        let mut ok = r.clone();
+        ok["theorems"][0]["axioms"] = json!(["Lean.ofReduceBool"]);
+        write_receipt(&d, &ok);
+        let mut c2 = c.clone();
+        c2["constraints"][0]["lean"]["permitted_axioms"] = json!(["Lean.ofReduceBool"]);
+        assert!(check_proofs(&c2, &d).is_empty());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn r9_changed_proof_file_demotes() {
+        let (d, r, mut c) = proof_fixture();
+        write_receipt(&d, &r);
+        assert!(check_proofs(&c, &d).is_empty());
+        std::fs::write(d.join("proofs/SupergrokTracn/RateLimit.lean"), "theorem t : True := sorry\n").unwrap();
+        let v = check_proofs(&c, &d);
+        assert!(v.iter().any(|x| x.detail.contains("demoted") && x.detail.contains("RateLimit.lean")), "{v:?}");
+        let ch = recompute_proof_statuses(&mut c, &d, false);
+        assert_eq!(ch.len(), 1);
+        assert_eq!(c["constraints"][0]["status"], "lean_stated");
+        assert!(check_proofs(&c, &d).is_empty(), "demoted constraint no longer violates");
+        // restoring the file and promoting brings it back only through the receipt
+        std::fs::write(d.join("proofs/SupergrokTracn/RateLimit.lean"), "theorem t : True := trivial\n").unwrap();
+        recompute_proof_statuses(&mut c, &d, true);
+        assert_eq!(c["constraints"][0]["status"], "lean_verified");
+        // a toolchain change demotes too
+        std::fs::write(d.join("proofs/lean-toolchain"), "leanprover/lean4:v4.34.1\n").unwrap();
+        assert!(check_proofs(&c, &d).iter().any(|x| x.detail.contains("lean-toolchain")));
+        let _ = std::fs::remove_dir_all(&d);
     }
 }

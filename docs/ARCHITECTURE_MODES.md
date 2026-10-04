@@ -133,7 +133,7 @@ inside `cargo test` (`modes/gate/tests/workspace_gate.rs`), so a violating chang
 | R6 | `modes/ROUTING.json` and `ROADMAP.circuits.json` list the same circuit ids with the same modes; `ROADMAP.circuits.md` equals its rendering | file sync |
 | R7 | Each circuit has exactly one mode (mode1-4 or legacy control-plane), and its crate's tag matches | routing ↔ metadata |
 | R8 | Every Mode 3 circuit and prototype names a `concept` that has `concepts/<concept>/CONCEPT.json` (Mode 3 stages inside a bin-concept, never in APPENDIX) | routing ↔ filesystem |
-| R9 | No constraint is `lean_verified` without a recorded successful `lake build`; every constraint the board names exists in `proofs/CONSTRAINTS.json` | proof manifest |
+| R9 | No constraint is `lean_verified` unless `proofs/PROOF_RECEIPT.json` records `lake build --wfail` exit 0, an axiom audit without `sorryAx` (only permitted axioms), and proof-file and build-input sha256 values equal to the files on disk; a changed file demotes. Every constraint the board names exists in `proofs/CONSTRAINTS.json` | proof receipt + manifest |
 | R10 | **Mode 4**: links only shared + Mode 2; no network/AI crates; source scan as Mode 2 | resolved dep graph + token scan |
 | R11 | APPENDIX is read-only: no `appendix_folder` in ROUTING/ROADMAP; no script that targets APPENDIX or writes into `$BASELINE` | manifests + script scan |
 | R12 | Concept shape: CONCEPT.json spec/name, `baseline.access = read-only`, binary crate is a mode1 member, every pinned baseline path exists under `docs/` | filesystem |
@@ -214,7 +214,7 @@ was blocked by the environment's safety review. Binding:
 1. Lean model + theorem in `proofs/SupergrokTracn/`.
 2. Manifest entry: constraint id → circuit, Rust symbol, Lean file/theorem, Rust tests that check the same property on concrete values.
 3. Each run records a `ConstraintCheck` with `proof_status` from the manifest.
-4. Promote to `lean_verified` only after `lake build` passes and its log is committed (`proofs/lake-build.log`); gate rule R9 enforces this.
+4. Promote to `lean_verified` only through `proofs/PROOF_RECEIPT.json` (`ops/ci/lean-receipt.sh`): it records `lake build --wfail` exit 0, an axiom audit with no `sorryAx` and only permitted axioms, and the sha256 of every proof file and build input. Gate rule R9 refuses `lean_verified` otherwise, and a changed proof file demotes it (`opgrok-mode-gate proofs status --write`). See `proofs/README.md`.
 5. Later: close the model↔code gap with extraction or translation validation (e.g. Aeneas/Charon over MIR). Until then the proof is about the model.
 
 ## 7. Build and test record
