@@ -16,4 +16,4 @@ references: [UPD-000, UPD-001]
 3. **Changes:** a contradiction prints both figures; a correction is a new version that pins the old one.
 4. **Data:** SYNTHETIC (Ferrow Systems Inc.; three fictional holders). No xAI call.
 5. **Proof:** 83 certificates, 8 smoke paths (incl. drift and forged), S0 10/10, Mode 4 READY 16/16.
-6. **Start:** `README.md`, then `MASTER.md`, then `out/packet/update-packet.pdf`.
+6. **Start:** `README.md` (what success looks like, then the Q3 story), then `MASTER.md`, then `out/packet/update-packet.pdf`.

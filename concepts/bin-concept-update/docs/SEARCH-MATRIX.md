@@ -4,8 +4,8 @@ title: "SEARCH-MATRIX — Update lookup"
 status: canonical
 authority: a lookup over the catalogs and the binary; when it disagrees with a catalog the catalog wins and this file is regenerated
 layer: navigation
-tags: [search, lookup, slots, relations, views, blockers, drift]
-summary: "Find any query's owner, any slot's probes and claims, any relation's rule, any reader's visibility, any blocker's meaning, and every open drift item with the gate it needs."
+tags: [search, lookup, slots, relations, views, blockers, drift, north-star, success-measures]
+summary: "Find any query's owner (including what success looks like and how it is measured), any slot's probes and claims, any relation's rule, any reader's visibility, any blocker's meaning, and every open drift item with the gate it needs."
 references: [UPD-000, UPD-010, UPD-100, UPD-102, UPD-403]
 ---
 
@@ -16,6 +16,10 @@ references: [UPD-000, UPD-010, UPD-100, UPD-102, UPD-403]
 ## 0. Query → owner
 | Query | Canonical owner | Observed boundary |
 |---|---|---|
+| What does success look like for each reader? | README (UPD-000) §What success looks like; PRD (UPD-102) §What success looks like (N1–N7) | each end state names the behavior and doc ID that produce it |
+| How is success measured, and what is still a target? | PRD (UPD-102) §Success measures (S1–S15) | each row is marked Measured or Target |
+| What does the product do, in one story? | README (UPD-000) §The aha: Ferrow closes Q3 | every fact read from `inputs/` and `out/` |
+| What stands between the concept and those end states? | PRD (UPD-102) §The road to success; §8 below | U01–U13 |
 | What is a KPI's value? | the certified claim named by the node's `lockId` | `crosscheck` refuses a canvas that differs |
 | Is the room ready? | `compile` gate (PRD "Readiness", 8 terms) | `readiness` in the packet / `STOP.json` |
 | Who may acknowledge? | `roles.catalog.csv` `may_ack` | `permissions:` blocker |
@@ -28,6 +32,11 @@ references: [UPD-000, UPD-010, UPD-100, UPD-102, UPD-403]
 ## 1. Tag → where
 | Tag | Docs | Owning authority |
 |---|---|---|
+| north-star | README §What success looks like, PRD §What success looks like (N1–N7), BRIEFING §What success looks like for you, MASTER §1 | PRD (UPD-102) |
+| success-measures | PRD §Success measures (S1–S15) | the outputs each row names (`out/usefulness/`, `out/INDEX.json`, `out/smoke/`, `out/packet/`) |
+| aha-story | README §The aha: Ferrow closes Q3, APP-MATRIX §Process, as a story | the fixtures in `inputs/` and outputs in `out/` |
+| so-that | APP-MATRIX (frames, readers, golden path, stop paths, functions, checksum events), LOOP (tools, gate terms), MASTER 4.1–4.12 | the spec in the same row |
+| road-to-success | PRD §The road to success, MASTER §7, §8 below | the drift register U01–U13 |
 | cadence | PRD §Cadence, MODULES `kpi::derive`, SMOKE monthly | `kpi::derive` |
 | cross-check | MASTER 4.2, BEHAVIOR §H, ERD last section | `crosscheck.rs` |
 | supersession | PRD §History, state-machine, PACK §History | `history.rs` |
@@ -166,7 +175,7 @@ Production caution: CONTRADICTS and SUPERSEDES are the two verbs that carry hist
 | `graph:` | the graph_structure claim is not certified | fix dangling edges / duplicate ids |
 
 ## 8. Drift and compatibility register
-None of these is solved by a fixture or by prose.
+None of these is solved by a fixture or by prose. Each is a step on the road to the end states in PRD §What success looks like; PRD §The road to success says what closing each one makes possible.
 
 | ID | Issue | Required gate before any production claim |
 |---|---|---|
@@ -187,6 +196,9 @@ None of these is solved by a fixture or by prose.
 ## 9. Quick answers
 | If you need… | Go to… |
 |---|---|
+| what success looks like | README (UPD-000), PRD (UPD-102) §What success looks like |
+| how success is measured | PRD (UPD-102) §Success measures |
+| the worked Q3 story | README (UPD-000) §The aha |
 | the golden path | README (UPD-000) |
 | every invariant | MASTER (UPD-100) |
 | a slot's completion rule | PRD §Questions or `slots.catalog.csv` `complete_when` |

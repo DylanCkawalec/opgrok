@@ -12,13 +12,14 @@ references: [UPD-000, UPD-002, UPD-010, UPD-202]
 # Update — Drive index
 
 ## Read in this order
-1. `README.md` (UPD-000): the question, the golden path, navigate, run, verify.
-2. `MASTER.md` (UPD-100): the charter, twelve invariants, what tests hold.
-3. `out/packet/update-packet.pdf`: the sealed Q3 packet (FACTS, TRENDS, HISTORY, CONTRADICTIONS).
-4. `out/packet/views/`: what each reader sees.
-5. `PRD.md` (UPD-102) and `APP-MATRIX.md` (UPD-103): the product law and behavior contract.
-6. `design/BEHAVIOR.md`, `design/state-machine.md`: states, actions, error copy, theorems.
-7. `QUALITY-REVIEW.md` (UPD-030): how this compares with the VDR and the five rooms.
+1. `README.md` (UPD-000): what success looks like for each reader, the worked Q3 story (Ferrow closes Q3), then the golden path, navigate, run, verify.
+2. `PRD.md` (UPD-102) §Product intention, §What success looks like and §Success measures: the intention, the end states and how each is measured today.
+3. `MASTER.md` (UPD-100): the charter, twelve invariants with the outcome each serves, what tests hold.
+4. `out/packet/update-packet.pdf`: the sealed Q3 packet (FACTS, TRENDS, HISTORY, CONTRADICTIONS).
+5. `out/packet/views/`: what each reader sees.
+6. The rest of `PRD.md` and `APP-MATRIX.md` (UPD-103): the product law and behavior contract.
+7. `design/BEHAVIOR.md`, `design/state-machine.md`: states, actions, error copy, theorems.
+8. `QUALITY-REVIEW.md` (UPD-030): how this compares with the VDR and the five rooms.
 
 ## What is sealed
 ```
