@@ -1,0 +1,70 @@
+# JUDGES: {{APP}}
+
+The four-judge panel for `{{CONCEPT}}` (plan 04 §4, skill `context-tool-judge-panel`).
+Each judge reads only this concept's docs and outputs, never the builder's notes, and gives
+constructive findings, not just a score. The concept passes only when all four judges pass.
+Failing judges are re-run after fixes, and each run gets its own dated block below.
+
+Baseline for scores: the best APPENDIX app on that dimension (1 to 5).
+
+## Run {{N}}: {{DATE}} PT, commit {{COMMIT}}
+
+| Judge | Verdict | Score vs best baseline | Open findings |
+|---|---|---|---|
+| Thesis | pass / fail | x / 5 vs y / 5 ({{BASELINE_APP}}) | n |
+| Investor | pass / fail | x / 5 vs y / 5 | n |
+| Focus and clarity | pass / fail | x / 5 vs y / 5 | n |
+| Logic and contract | pass / fail | x / 5 vs y / 5 | n |
+
+### 1. Thesis judge
+Asks: is the problem real and painful, is the incumbent named correctly, does the deliverable
+beat the incumbent's (specifically how), and is "What success looks like" concrete and tied to
+real behaviors?
+
+| # | Finding | Where | Fix or justification | Status |
+|---|---|---|---|---|
+| T1 | | | | open / fixed (commit) / justified |
+
+### 2. Investor judge
+Asks: why now, why this wedge, who pays and how much, what is defensible, why this isn't just an
+incumbent feature, how fast the first customer's aha arrives, and what is still unproven.
+
+| # | Question | Answered where (doc and section) | Finding | Fix or justification | Status |
+|---|---|---|---|---|---|
+| I1 | Why now? | | | | |
+| I2 | Why this wedge? | | | | |
+| I3 | Who pays, how much? | | | | |
+| I4 | What is defensible? | | | | |
+| I5 | Why not an incumbent feature? | | | | |
+| I6 | First aha, how fast? | | | | |
+| I7 | What must be true, what is unproven? | | | | |
+
+### 3. Focus and clarity judge
+Asks: any over-generalization, listy sprawl or unexplained jargon; anything shown to the user
+that should be hidden logic; can a newcomer tell what the app does from the README's first screen?
+
+| # | Finding | Where | Fix or justification | Status |
+|---|---|---|---|---|
+| F1 | | | | |
+
+### 4. Logic and contract judge
+Asks: does every question in `docs/schemas/questions.catalog.json` pass
+`modes/schemas/question-callback.schema.json` and `m2.question.conform` (no orphan or unreachable
+question); does every axiom lead to a theorem tied to a test; does the logic port to server-side
+TypeScript with the fixtures as acceptance tests; are certified, generated and user-claimed values
+always distinguishable?
+
+| Check | Result | Evidence (command and output digest) |
+|---|---|---|
+| Catalog validates against the schema | | |
+| m2.question.conform (axioms 1-5, routes, entities) | | |
+| Every theorem has a test | | |
+| Fixtures usable as TypeScript acceptance tests | | |
+| Trust story (certified, generated, claim) holds | | |
+
+| # | Finding | Where | Fix or justification | Status |
+|---|---|---|---|---|
+| L1 | | | | |
+
+## Verdict
+All four pass: yes / no. If no, the failing judges and the next run's planned fixes.
