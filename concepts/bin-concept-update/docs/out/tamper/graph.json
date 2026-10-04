@@ -1,0 +1,3884 @@
+{
+  "appId": "tracn.update",
+  "baselineReference": "none copied: the update ERD is authored for app 7 (inputs/make_inputs.py); APPENDIX/desk/docs is the read-only layout reference",
+  "conceptId": "bin-concept-update",
+  "edges": [
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The issuer is ferrow-systems",
+          "id": "cert-dad5c0bb293d7675",
+          "path": "certificates/cert-dad5c0bb293d7675.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.company",
+      "id": "e.rep.q1",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.period.q1",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "REPORTS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The issuer is ferrow-systems",
+          "id": "cert-dad5c0bb293d7675",
+          "path": "certificates/cert-dad5c0bb293d7675.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.company",
+      "id": "e.rep.q2",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.period.q2",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "REPORTS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The issuer is ferrow-systems",
+          "id": "cert-dad5c0bb293d7675",
+          "path": "certificates/cert-dad5c0bb293d7675.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.company",
+      "id": "e.rep.q3",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.period.q3",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "REPORTS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The room cut-off is 2026-10-02",
+          "id": "cert-d7f2349cc5a69377",
+          "path": "certificates/cert-d7f2349cc5a69377.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "gate",
+      "from": "n.period.q3",
+      "id": "e.gates",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.process",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "GATES"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Larkspur Seed Fund I owns 8.5% fully diluted (VDR holding)",
+          "id": "cert-6b9f119134754d41",
+          "path": "certificates/cert-6b9f119134754d41.json",
+          "provenance": "source",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Larkspur Seed Fund I invested 1,500,000 USD at the seed (VDR holding)",
+          "id": "cert-bc20eab85269d821",
+          "path": "certificates/cert-bc20eab85269d821.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.investor",
+      "id": "e.holds",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.company",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "HOLDS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The VDR deal artifact on file hashes to the pinned packet sha256",
+          "id": "cert-22205e0892940fa7",
+          "path": "certificates/cert-22205e0892940fa7.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.pk.vdr",
+      "id": "e.cov.vdr",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.period.q1",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "COVERS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The sealed Q2 packet on file hashes to the pinned sha256",
+          "id": "cert-cad8ac38d1ce8fdf",
+          "path": "certificates/cert-cad8ac38d1ce8fdf.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.pk.q2",
+      "id": "e.cov.q2",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.period.q2",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "COVERS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "MRR at 2026-09-30 is 163,400 USD (billing export)",
+          "id": "cert-2d48d9012950ee9f",
+          "path": "certificates/cert-2d48d9012950ee9f.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.kpi.q3.mrr",
+      "id": "e.mi.q3.mrr",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.period.q3",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "MEASURED_IN"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "ARR at Q3 2026 is 1960800 USD (12 x live MRR)",
+          "id": "cert-d9583f5d71cfe186",
+          "path": "certificates/cert-d9583f5d71cfe186.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.kpi.q3.arr",
+      "id": "e.mi.q3.arr",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.period.q3",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "MEASURED_IN"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Q3 2026 revenue is 479400 USD (sum of monthly GL revenue)",
+          "id": "cert-742149c1995a4020",
+          "path": "certificates/cert-742149c1995a4020.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.kpi.q3.revenue",
+      "id": "e.mi.q3.revenue",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.period.q3",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "MEASURED_IN"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "MRR grew 15.2% QoQ in Q3 2026",
+          "id": "cert-230e865dbb38ea3d",
+          "path": "certificates/cert-230e865dbb38ea3d.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.kpi.q3.growth",
+      "id": "e.mi.q3.growth",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.period.q3",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "MEASURED_IN"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Bank cash at 2026-09-30 is 4802900 USD (bank statement)",
+          "id": "cert-4b7dca6962f9cefa",
+          "path": "certificates/cert-4b7dca6962f9cefa.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.kpi.q3.cash",
+      "id": "e.mi.q3.cash",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.period.q3",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "MEASURED_IN"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Q3 2026 operating net burn (T3M mean) is 303033.33 USD per month",
+          "id": "cert-f72a688428c023e7",
+          "path": "certificates/cert-f72a688428c023e7.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.kpi.q3.burn",
+      "id": "e.mi.q3.burn",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.period.q3",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "MEASURED_IN"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Runway at Q3 2026 is 15.8 months (bank cash / T3M burn, floored)",
+          "id": "cert-1d98a54c18b7d142",
+          "path": "certificates/cert-1d98a54c18b7d142.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.kpi.q3.runway",
+      "id": "e.mi.q3.runway",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.period.q3",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "MEASURED_IN"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Headcount at 2026-09-30 is 22",
+          "id": "cert-55672ac7cc83fca7",
+          "path": "certificates/cert-55672ac7cc83fca7.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.kpi.q3.headcount",
+      "id": "e.mi.q3.headcount",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.period.q3",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "MEASURED_IN"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Customers at 2026-09-30: the draft says 67",
+          "id": "cert-9010d566aa37cb12",
+          "path": "certificates/cert-9010d566aa37cb12.json",
+          "provenance": "source",
+          "verdict": "inconclusive"
+        }
+      ],
+      "declaredTrust": "Needs evidence",
+      "fact": false,
+      "fam": "support",
+      "from": "n.kpi.q3.customers",
+      "id": "e.mi.q3.customers",
+      "p": {},
+      "predictions": [],
+      "status": "inconclusive",
+      "to": "n.period.q3",
+      "trust": "Needs evidence",
+      "trustState": "Needs evidence",
+      "v": "MEASURED_IN"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "NRR is a typed Absence: not_tracked",
+          "id": "cert-8f23363ac2dee311",
+          "path": "certificates/cert-8f23363ac2dee311.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Absence",
+      "fact": true,
+      "fam": "support",
+      "from": "n.kpi.q3.nrr",
+      "id": "e.mi.q3.nrr",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.period.q3",
+      "trust": "Absence",
+      "trustState": "Absence",
+      "v": "MEASURED_IN"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "MRR at 2026-09-30 is 163,400 USD (billing export)",
+          "id": "cert-2d48d9012950ee9f",
+          "path": "certificates/cert-2d48d9012950ee9f.json",
+          "provenance": "source",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The Update ERD conforms to the full Update grammar (kinds, verbs, endpoints, record shapes, property names, vocabularies)",
+          "id": "cert-775c34572f05ba1e",
+          "path": "certificates/cert-775c34572f05ba1e.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.kpi.q3.mrr",
+      "id": "e.src.q3.mrr",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.ev.ledger",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "SOURCED_FROM"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Q3 2026 revenue is 479400 USD (sum of monthly GL revenue)",
+          "id": "cert-742149c1995a4020",
+          "path": "certificates/cert-742149c1995a4020.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.kpi.q3.revenue",
+      "id": "e.src.q3.revenue",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.ev.ledger",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "SOURCED_FROM"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Bank cash at 2026-09-30 is 4802900 USD (bank statement)",
+          "id": "cert-4b7dca6962f9cefa",
+          "path": "certificates/cert-4b7dca6962f9cefa.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.kpi.q3.cash",
+      "id": "e.src.q3.cash",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.ev.ledger",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "SOURCED_FROM"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Q3 2026 operating net burn (T3M mean) is 303033.33 USD per month",
+          "id": "cert-f72a688428c023e7",
+          "path": "certificates/cert-f72a688428c023e7.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.kpi.q3.burn",
+      "id": "e.src.q3.burn",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.ev.ledger",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "SOURCED_FROM"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Headcount at 2026-09-30 is 22",
+          "id": "cert-55672ac7cc83fca7",
+          "path": "certificates/cert-55672ac7cc83fca7.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.kpi.q3.headcount",
+      "id": "e.src.q3.headcount",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.ev.ledger",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "SOURCED_FROM"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Customers at 2026-09-30: the draft says 67",
+          "id": "cert-9010d566aa37cb12",
+          "path": "certificates/cert-9010d566aa37cb12.json",
+          "provenance": "source",
+          "verdict": "inconclusive"
+        }
+      ],
+      "declaredTrust": "Needs evidence",
+      "fact": false,
+      "fam": "spine",
+      "from": "n.kpi.q3.customers",
+      "id": "e.src.q3.customers",
+      "p": {},
+      "predictions": [],
+      "status": "inconclusive",
+      "to": "n.ev.ledger",
+      "trust": "Needs evidence",
+      "trustState": "Needs evidence",
+      "v": "SOURCED_FROM"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "MRR at 2026-06-30 is 141900 USD",
+          "id": "cert-14c4d5a44e2af71f",
+          "path": "certificates/cert-14c4d5a44e2af71f.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.kpi.q2.mrr",
+      "id": "e.src.q2.mrr",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.ev.ledger",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "SOURCED_FROM"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Bank cash at 2026-06-30 is 5712000 USD (June statement)",
+          "id": "cert-7d2a74fb34394621",
+          "path": "certificates/cert-7d2a74fb34394621.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.kpi.q2.cash",
+      "id": "e.src.q2.cash",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.ev.ledger",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "SOURCED_FROM"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "ARR at 2026-03-31 is 1488000 USD (12 x live MRR)",
+          "id": "cert-f17509cdcddd132a",
+          "path": "certificates/cert-f17509cdcddd132a.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.kpi.q1.arr",
+      "id": "e.src.q1.arr",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.ev.ledger",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "SOURCED_FROM"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Bank cash at 2026-03-31 is 6541700 USD",
+          "id": "cert-d726175ec62e2483",
+          "path": "certificates/cert-d726175ec62e2483.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.kpi.q1.cash",
+      "id": "e.src.q1.cash",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.ev.ledger",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "SOURCED_FROM"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Headcount at 2026-03-31 is 14",
+          "id": "cert-e316588f6e3ce400",
+          "path": "certificates/cert-e316588f6e3ce400.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.kpi.q1.headcount",
+      "id": "e.src.q1.headcount",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.ev.ledger",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "SOURCED_FROM"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "ARR at Q3 2026 is 1960800 USD (12 x live MRR)",
+          "id": "cert-d9583f5d71cfe186",
+          "path": "certificates/cert-d9583f5d71cfe186.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.kpi.q3.arr",
+      "id": "e.der.q3.arr.q3.mrr",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q3.mrr",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "DERIVED_FROM"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "MRR grew 15.2% QoQ in Q3 2026",
+          "id": "cert-230e865dbb38ea3d",
+          "path": "certificates/cert-230e865dbb38ea3d.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.kpi.q3.growth",
+      "id": "e.der.q3.growth.q3.mrr",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q3.mrr",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "DERIVED_FROM"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "MRR grew 15.2% QoQ in Q3 2026",
+          "id": "cert-230e865dbb38ea3d",
+          "path": "certificates/cert-230e865dbb38ea3d.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.kpi.q3.growth",
+      "id": "e.der.q3.growth.q2.mrr",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q2.mrr",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "DERIVED_FROM"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Runway at Q3 2026 is 15.8 months (bank cash / T3M burn, floored)",
+          "id": "cert-1d98a54c18b7d142",
+          "path": "certificates/cert-1d98a54c18b7d142.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.kpi.q3.runway",
+      "id": "e.der.q3.runway.q3.cash",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q3.cash",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "DERIVED_FROM"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Runway at Q3 2026 is 15.8 months (bank cash / T3M burn, floored)",
+          "id": "cert-1d98a54c18b7d142",
+          "path": "certificates/cert-1d98a54c18b7d142.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.kpi.q3.runway",
+      "id": "e.der.q3.runway.q3.burn",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q3.burn",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "DERIVED_FROM"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Restated Q2 2026 runway is 20.6 months",
+          "id": "cert-266d4e1a9ba295d9",
+          "path": "certificates/cert-266d4e1a9ba295d9.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.kpi.q2.runway",
+      "id": "e.der.q2.runway.q2.cash",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q2.cash",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "DERIVED_FROM"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Q3 2026 bank cash rolls forward from Q2 with zero residual",
+          "id": "cert-ed7bb9c73ffaf937",
+          "path": "certificates/cert-ed7bb9c73ffaf937.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.kpi.q3.cash",
+      "id": "e.rf.q3",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q2.cash",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "ROLLS_FORWARD"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft states Q3 mrr as 163400 USD",
+          "id": "cert-801a79249c76bad4",
+          "path": "certificates/cert-801a79249c76bad4.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "support",
+      "from": "n.st.mrr",
+      "id": "e.st.mrr",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q3.mrr",
+      "trust": "Draft",
+      "trustState": "Draft",
+      "v": "STATES"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft states Q3 arr as 1960800 USD",
+          "id": "cert-9193cfb5b678e462",
+          "path": "certificates/cert-9193cfb5b678e462.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "support",
+      "from": "n.st.arr",
+      "id": "e.st.arr",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q3.arr",
+      "trust": "Draft",
+      "trustState": "Draft",
+      "v": "STATES"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft states Q3 revenue as 479400 USD",
+          "id": "cert-057858362ea8fa89",
+          "path": "certificates/cert-057858362ea8fa89.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "support",
+      "from": "n.st.revenue",
+      "id": "e.st.revenue",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q3.revenue",
+      "trust": "Draft",
+      "trustState": "Draft",
+      "v": "STATES"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft states Q3 growth as 15.2 pct",
+          "id": "cert-cf02a892a38e97e0",
+          "path": "certificates/cert-cf02a892a38e97e0.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "support",
+      "from": "n.st.growth",
+      "id": "e.st.growth",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q3.growth",
+      "trust": "Draft",
+      "trustState": "Draft",
+      "v": "STATES"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft states Q3 cash as 4802900 USD",
+          "id": "cert-b12d1c1be3107c83",
+          "path": "certificates/cert-b12d1c1be3107c83.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "support",
+      "from": "n.st.cash",
+      "id": "e.st.cash",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q3.cash",
+      "trust": "Draft",
+      "trustState": "Draft",
+      "v": "STATES"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft states Q3 burn as 303033 USD",
+          "id": "cert-07baf59000fed967",
+          "path": "certificates/cert-07baf59000fed967.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "support",
+      "from": "n.st.burn",
+      "id": "e.st.burn",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q3.burn",
+      "trust": "Draft",
+      "trustState": "Draft",
+      "v": "STATES"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft states Q3 runway as 18.0 months",
+          "id": "cert-b2a522b292a5947a",
+          "path": "certificates/cert-b2a522b292a5947a.json",
+          "provenance": "source",
+          "verdict": "refuted"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": false,
+      "fam": "support",
+      "from": "n.st.runway",
+      "id": "e.st.runway",
+      "p": {},
+      "predictions": [],
+      "status": "refuted",
+      "to": "n.kpi.q3.runway",
+      "trust": "Draft",
+      "trustState": "Draft",
+      "v": "STATES"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft states Q3 headcount as 22 count",
+          "id": "cert-34283b0e4b0f82ce",
+          "path": "certificates/cert-34283b0e4b0f82ce.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "support",
+      "from": "n.st.headcount",
+      "id": "e.st.headcount",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q3.headcount",
+      "trust": "Draft",
+      "trustState": "Draft",
+      "v": "STATES"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Customers at 2026-09-30: the draft says 67",
+          "id": "cert-9010d566aa37cb12",
+          "path": "certificates/cert-9010d566aa37cb12.json",
+          "provenance": "source",
+          "verdict": "inconclusive"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": false,
+      "fam": "support",
+      "from": "n.st.customers",
+      "id": "e.st.customers",
+      "p": {},
+      "predictions": [],
+      "status": "inconclusive",
+      "to": "n.kpi.q3.customers",
+      "trust": "Draft",
+      "trustState": "Draft",
+      "v": "STATES"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft's Q3 runway vs the computed runway: mismatch",
+          "id": "cert-0f5ee0fff1a2b979",
+          "path": "certificates/cert-0f5ee0fff1a2b979.json",
+          "provenance": "source",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The owner acknowledged contradiction e.c.st.runway (both figures print)",
+          "id": "cert-40ce5a652e34d321",
+          "path": "certificates/cert-40ce5a652e34d321.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.st.runway",
+      "id": "e.c.st.runway",
+      "p": {
+        "averaged": false
+      },
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q3.runway",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "CONTRADICTS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The owner acknowledged contradiction e.c.q2.cash (both figures print)",
+          "id": "cert-567b31872f9a93ca",
+          "path": "certificates/cert-567b31872f9a93ca.json",
+          "provenance": "source",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Sealed Q2 cash vs the June bank statement: mismatch",
+          "id": "cert-dfbd286fd863e48c",
+          "path": "certificates/cert-dfbd286fd863e48c.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.pv.q2.cash",
+      "id": "e.c.q2.cash",
+      "p": {
+        "averaged": false
+      },
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q2.cash",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "CONTRADICTS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Sealed Q2 runway vs restated Q2 runway: mismatch",
+          "id": "cert-acaf5e291dd4edd2",
+          "path": "certificates/cert-acaf5e291dd4edd2.json",
+          "provenance": "source",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The owner acknowledged contradiction e.c.q2.runway (both figures print)",
+          "id": "cert-d97bce0e83d79ab6",
+          "path": "certificates/cert-d97bce0e83d79ab6.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.pv.q2.runway",
+      "id": "e.c.q2.runway",
+      "p": {
+        "averaged": false
+      },
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q2.runway",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "CONTRADICTS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "VDR ARR vs ledger ARR at 2026-03-31: mismatch",
+          "id": "cert-a57c6c88d300a7d7",
+          "path": "certificates/cert-a57c6c88d300a7d7.json",
+          "provenance": "source",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The owner acknowledged contradiction e.c.vdr.arr (both figures print)",
+          "id": "cert-ad09c0f068184e1c",
+          "path": "certificates/cert-ad09c0f068184e1c.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.pv.vdr.arr",
+      "id": "e.c.vdr.arr",
+      "p": {
+        "averaged": false
+      },
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q1.arr",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "CONTRADICTS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Sealed Q2 MRR vs ledger MRR: match",
+          "id": "cert-2d125142a8850fab",
+          "path": "certificates/cert-2d125142a8850fab.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.pv.q2.mrr",
+      "id": "e.r.q2.mrr",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q2.mrr",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "RECONCILES"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "VDR cash vs ledger cash at 2026-03-31: match",
+          "id": "cert-138206b627655f42",
+          "path": "certificates/cert-138206b627655f42.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.pv.vdr.cash",
+      "id": "e.r.vdr.cash",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q1.cash",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "RECONCILES"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "VDR headcount vs ledger headcount at 2026-03-31: match",
+          "id": "cert-fe246990091987bf",
+          "path": "certificates/cert-fe246990091987bf.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "spine",
+      "from": "n.pv.vdr.headcount",
+      "id": "e.r.vdr.headcount",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q1.headcount",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "RECONCILES"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The sealed Q2 packet printed MRR 141900 USD",
+          "id": "cert-67adf055aa06cc4e",
+          "path": "certificates/cert-67adf055aa06cc4e.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.pk.q2",
+      "id": "e.in.q2.mrr",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.pv.q2.mrr",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "CONTAINS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The sealed Q2 packet printed cash 5762000 USD",
+          "id": "cert-81cf44732de4a3c5",
+          "path": "certificates/cert-81cf44732de4a3c5.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.pk.q2",
+      "id": "e.in.q2.cash",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.pv.q2.cash",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "CONTAINS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The sealed Q2 packet printed runway 20.8 months",
+          "id": "cert-8a2ed7bfefa187b5",
+          "path": "certificates/cert-8a2ed7bfefa187b5.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.pk.q2",
+      "id": "e.in.q2.runway",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.pv.q2.runway",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "CONTAINS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The sealed VDR packet printed ARR 1560000 USD",
+          "id": "cert-68cbbfa659e23515",
+          "path": "certificates/cert-68cbbfa659e23515.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.pk.vdr",
+      "id": "e.in.vdr.arr",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.pv.vdr.arr",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "CONTAINS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The sealed VDR packet printed cash 6541700 USD",
+          "id": "cert-ff2790a38d857437",
+          "path": "certificates/cert-ff2790a38d857437.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.pk.vdr",
+      "id": "e.in.vdr.cash",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.pv.vdr.cash",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "CONTAINS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The sealed VDR packet printed headcount 14",
+          "id": "cert-cba2a3740aca472b",
+          "path": "certificates/cert-cba2a3740aca472b.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.pk.vdr",
+      "id": "e.in.vdr.headcount",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.pv.vdr.headcount",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "CONTAINS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Investor question q.burn is answered",
+          "id": "cert-9df7364fca527756",
+          "path": "certificates/cert-9df7364fca527756.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.q.burn",
+      "id": "e.ans.burn",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q3.burn",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "ANSWERS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Investor question q.restate is answered",
+          "id": "cert-3ef83703af84b0d6",
+          "path": "certificates/cert-3ef83703af84b0d6.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.q.restate",
+      "id": "e.ans.restate",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.kpi.q2.cash",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "ANSWERS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Investor question q.burn is answered",
+          "id": "cert-9df7364fca527756",
+          "path": "certificates/cert-9df7364fca527756.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.q.burn",
+      "id": "e.raised.burn",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.process",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "RAISED_IN"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Investor question q.restate is answered",
+          "id": "cert-3ef83703af84b0d6",
+          "path": "certificates/cert-3ef83703af84b0d6.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.q.restate",
+      "id": "e.raised.restate",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.process",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "RAISED_IN"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Investor question q.pipeline is open",
+          "id": "cert-cb5ecd937c11bb9f",
+          "path": "certificates/cert-cb5ecd937c11bb9f.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "support",
+      "from": "n.q.pipeline",
+      "id": "e.raised.pipeline",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.process",
+      "trust": "Draft",
+      "trustState": "Draft",
+      "v": "RAISED_IN"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Ask ask.intro is typed intro",
+          "id": "cert-597cd4f116f0e57b",
+          "path": "certificates/cert-597cd4f116f0e57b.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.ask.intro",
+      "id": "e.ask.intro",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.investor",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "ASKS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Ask ask.hire is typed hire",
+          "id": "cert-12aa7a1f0188a102",
+          "path": "certificates/cert-12aa7a1f0188a102.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.ask.hire",
+      "id": "e.ask.hire",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.investor",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "ASKS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Ask ask.help is typed help",
+          "id": "cert-dfdce3ea8eb54307",
+          "path": "certificates/cert-dfdce3ea8eb54307.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.ask.help",
+      "id": "e.ask.help",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.investor",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "ASKS"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "SOC 2 Type I report issued 2026-08-14",
+          "id": "cert-d86de1bba5a58734",
+          "path": "certificates/cert-d86de1bba5a58734.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.ms.soc2",
+      "id": "e.occ.soc2",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.period.q3",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "OCCURRED_IN"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Paid pilot signed 2026-09-22",
+          "id": "cert-39115ba8dd21fe4c",
+          "path": "certificates/cert-39115ba8dd21fe4c.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.ms.pilot",
+      "id": "e.occ.pilot",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.period.q3",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "OCCURRED_IN"
+    },
+    {
+      "certificates": [],
+      "declaredTrust": "Draft",
+      "fact": false,
+      "fam": "support",
+      "from": "n.narrative",
+      "id": "e.cite.mrr",
+      "p": {},
+      "predictions": [
+        {
+          "binary": "opgrok-m3@0.1.0",
+          "id": "pred-ebf5b7a9aaf02f0d",
+          "model": "replay-fixture",
+          "path": "predictions/pred-ebf5b7a9aaf02f0d.json",
+          "replay": true,
+          "status": "uncertified"
+        }
+      ],
+      "status": "generated",
+      "to": "n.kpi.q3.mrr",
+      "trust": "Draft",
+      "trustState": "Draft",
+      "v": "CITES"
+    },
+    {
+      "certificates": [],
+      "declaredTrust": "Draft",
+      "fact": false,
+      "fam": "support",
+      "from": "n.narrative",
+      "id": "e.cite.arr",
+      "p": {},
+      "predictions": [
+        {
+          "binary": "opgrok-m3@0.1.0",
+          "id": "pred-ebf5b7a9aaf02f0d",
+          "model": "replay-fixture",
+          "path": "predictions/pred-ebf5b7a9aaf02f0d.json",
+          "replay": true,
+          "status": "uncertified"
+        }
+      ],
+      "status": "generated",
+      "to": "n.kpi.q3.arr",
+      "trust": "Draft",
+      "trustState": "Draft",
+      "v": "CITES"
+    },
+    {
+      "certificates": [],
+      "declaredTrust": "Draft",
+      "fact": false,
+      "fam": "support",
+      "from": "n.narrative",
+      "id": "e.cite.growth",
+      "p": {},
+      "predictions": [
+        {
+          "binary": "opgrok-m3@0.1.0",
+          "id": "pred-ebf5b7a9aaf02f0d",
+          "model": "replay-fixture",
+          "path": "predictions/pred-ebf5b7a9aaf02f0d.json",
+          "replay": true,
+          "status": "uncertified"
+        }
+      ],
+      "status": "generated",
+      "to": "n.kpi.q3.growth",
+      "trust": "Draft",
+      "trustState": "Draft",
+      "v": "CITES"
+    },
+    {
+      "certificates": [],
+      "declaredTrust": "Draft",
+      "fact": false,
+      "fam": "support",
+      "from": "n.narrative",
+      "id": "e.cite.cash",
+      "p": {},
+      "predictions": [
+        {
+          "binary": "opgrok-m3@0.1.0",
+          "id": "pred-ebf5b7a9aaf02f0d",
+          "model": "replay-fixture",
+          "path": "predictions/pred-ebf5b7a9aaf02f0d.json",
+          "replay": true,
+          "status": "uncertified"
+        }
+      ],
+      "status": "generated",
+      "to": "n.kpi.q3.cash",
+      "trust": "Draft",
+      "trustState": "Draft",
+      "v": "CITES"
+    },
+    {
+      "certificates": [],
+      "declaredTrust": "Draft",
+      "fact": false,
+      "fam": "support",
+      "from": "n.narrative",
+      "id": "e.cite.runway",
+      "p": {},
+      "predictions": [
+        {
+          "binary": "opgrok-m3@0.1.0",
+          "id": "pred-ebf5b7a9aaf02f0d",
+          "model": "replay-fixture",
+          "path": "predictions/pred-ebf5b7a9aaf02f0d.json",
+          "replay": true,
+          "status": "uncertified"
+        }
+      ],
+      "status": "generated",
+      "to": "n.kpi.q3.runway",
+      "trust": "Draft",
+      "trustState": "Draft",
+      "v": "CITES"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The update room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC/RESTATE_SILENT/ESTIMATE, lineup resolves, spine is edges, no Draft in the lineup",
+          "id": "cert-bcfdc3a94bf836be",
+          "path": "certificates/cert-bcfdc3a94bf836be.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.kpi.q3.revenue",
+      "id": "e.up.revenue",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.lp.rollup",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "ROLLS_UP"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The update room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC/RESTATE_SILENT/ESTIMATE, lineup resolves, spine is edges, no Draft in the lineup",
+          "id": "cert-bcfdc3a94bf836be",
+          "path": "certificates/cert-bcfdc3a94bf836be.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.kpi.q3.arr",
+      "id": "e.up.arr",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.lp.rollup",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "ROLLS_UP"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The update room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC/RESTATE_SILENT/ESTIMATE, lineup resolves, spine is edges, no Draft in the lineup",
+          "id": "cert-bcfdc3a94bf836be",
+          "path": "certificates/cert-bcfdc3a94bf836be.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.kpi.q3.cash",
+      "id": "e.up.cash",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.lp.rollup",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "ROLLS_UP"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The update room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC/RESTATE_SILENT/ESTIMATE, lineup resolves, spine is edges, no Draft in the lineup",
+          "id": "cert-bcfdc3a94bf836be",
+          "path": "certificates/cert-bcfdc3a94bf836be.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.kpi.q3.burn",
+      "id": "e.up.burn",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.lp.rollup",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "ROLLS_UP"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The update room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC/RESTATE_SILENT/ESTIMATE, lineup resolves, spine is edges, no Draft in the lineup",
+          "id": "cert-bcfdc3a94bf836be",
+          "path": "certificates/cert-bcfdc3a94bf836be.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.kpi.q3.runway",
+      "id": "e.up.runway",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.lp.rollup",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "ROLLS_UP"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The update room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC/RESTATE_SILENT/ESTIMATE, lineup resolves, spine is edges, no Draft in the lineup",
+          "id": "cert-bcfdc3a94bf836be",
+          "path": "certificates/cert-bcfdc3a94bf836be.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.kpi.q3.headcount",
+      "id": "e.up.headcount",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.lp.rollup",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "ROLLS_UP"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The GP mark is a typed Absence: not_marked",
+          "id": "cert-71c4e3f45de97d5e",
+          "path": "certificates/cert-71c4e3f45de97d5e.json",
+          "provenance": "source",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The update room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC/RESTATE_SILENT/ESTIMATE, lineup resolves, spine is edges, no Draft in the lineup",
+          "id": "cert-bcfdc3a94bf836be",
+          "path": "certificates/cert-bcfdc3a94bf836be.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "support",
+      "from": "n.lp.rollup",
+      "id": "e.lp.to",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.investor",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "REPORTS_TO"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Customers at 2026-09-30: the draft says 67",
+          "id": "cert-9010d566aa37cb12",
+          "path": "certificates/cert-9010d566aa37cb12.json",
+          "provenance": "source",
+          "verdict": "inconclusive"
+        }
+      ],
+      "declaredTrust": "Needs evidence",
+      "fact": false,
+      "fam": "gate",
+      "from": "n.kpi.q3.customers",
+      "id": "e.blk.customers",
+      "p": {},
+      "predictions": [],
+      "status": "inconclusive",
+      "to": "n.gap.customers",
+      "trust": "Needs evidence",
+      "trustState": "Needs evidence",
+      "v": "BLOCKED_BY"
+    }
+  ],
+  "erdSha256": "sha256:bdf8779e28ef2983f4975d04a446070e350316f27f7de26ecc03fbe0e82dc2b1",
+  "erdSource": "concepts/bin-concept-update/inputs/erd.graph.json",
+  "forbidden": "AVERAGE,WRITE_PUBLIC,RESTATE_SILENT,ESTIMATE",
+  "kind": "supergrok-tracn.concept-graph.v1",
+  "lineup": {
+    "bans": [],
+    "gaps": [
+      "n.gap.customers"
+    ],
+    "omit": [
+      "e.cite.arr",
+      "e.cite.cash",
+      "e.cite.growth",
+      "e.cite.mrr",
+      "e.cite.runway",
+      "e.raised.pipeline",
+      "e.st.arr",
+      "e.st.burn",
+      "e.st.cash",
+      "e.st.customers",
+      "e.st.growth",
+      "e.st.headcount",
+      "e.st.mrr",
+      "e.st.revenue",
+      "e.st.runway",
+      "n.ev.draft",
+      "n.narrative",
+      "n.q.pipeline",
+      "n.st.arr",
+      "n.st.burn",
+      "n.st.cash",
+      "n.st.customers",
+      "n.st.growth",
+      "n.st.headcount",
+      "n.st.mrr",
+      "n.st.revenue",
+      "n.st.runway"
+    ],
+    "spine": [
+      "e.src.q3.mrr",
+      "e.src.q3.revenue",
+      "e.src.q3.cash",
+      "e.src.q3.burn",
+      "e.src.q3.headcount",
+      "e.src.q2.mrr",
+      "e.src.q2.cash",
+      "e.src.q1.arr",
+      "e.src.q1.cash",
+      "e.src.q1.headcount",
+      "e.der.q3.arr.q3.mrr",
+      "e.der.q3.growth.q3.mrr",
+      "e.der.q3.growth.q2.mrr",
+      "e.der.q3.runway.q3.cash",
+      "e.der.q3.runway.q3.burn",
+      "e.der.q2.runway.q2.cash",
+      "e.rf.q3",
+      "e.c.q2.cash",
+      "e.c.q2.runway",
+      "e.c.vdr.arr",
+      "e.r.q2.mrr",
+      "e.r.vdr.cash",
+      "e.r.vdr.headcount"
+    ],
+    "support": [
+      "e.rep.q1",
+      "e.rep.q2",
+      "e.rep.q3",
+      "e.holds",
+      "e.cov.vdr",
+      "e.cov.q2",
+      "e.mi.q3.mrr",
+      "e.mi.q3.arr",
+      "e.mi.q3.revenue",
+      "e.mi.q3.growth",
+      "e.mi.q3.cash",
+      "e.mi.q3.burn",
+      "e.mi.q3.runway",
+      "e.mi.q3.headcount",
+      "e.c.st.runway",
+      "e.in.q2.mrr",
+      "e.in.q2.cash",
+      "e.in.q2.runway",
+      "e.in.vdr.arr",
+      "e.in.vdr.cash",
+      "e.in.vdr.headcount",
+      "e.ans.burn",
+      "e.ans.restate",
+      "e.raised.burn",
+      "e.raised.restate",
+      "e.ask.intro",
+      "e.ask.hire",
+      "e.ask.help",
+      "e.occ.soc2",
+      "e.occ.pilot",
+      "e.up.revenue",
+      "e.up.arr",
+      "e.up.cash",
+      "e.up.burn",
+      "e.up.runway",
+      "e.up.headcount",
+      "e.lp.to"
+    ]
+  },
+  "nodes": [
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The issuer is ferrow-systems",
+          "id": "cert-dad5c0bb293d7675",
+          "path": "certificates/cert-dad5c0bb293d7675.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "fact",
+      "id": "n.company",
+      "key": "ferrow-systems",
+      "kind": "company",
+      "name": "Ferrow Systems Inc. (SYNTHETIC)",
+      "p": {
+        "issuerId": "ferrow-systems",
+        "legalName": "Ferrow Systems Inc. (SYNTHETIC)"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The Update ban scan refuses the hedge token in that letter line",
+          "id": "cert-1de2a1a4f940a0f9",
+          "path": "certificates/cert-1de2a1a4f940a0f9.json",
+          "provenance": "core",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The audience is the investors of record",
+          "id": "cert-328d898960890b98",
+          "path": "certificates/cert-328d898960890b98.json",
+          "provenance": "source",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "A letter line that says runway is roughly 18 months is refused twice: an unbound numeral and a banned hedge token",
+          "id": "cert-3d334cf30208353e",
+          "path": "certificates/cert-3d334cf30208353e.json",
+          "provenance": "core",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The update cadence is quarterly",
+          "id": "cert-718a72eb872a0cd1",
+          "path": "certificates/cert-718a72eb872a0cd1.json",
+          "provenance": "source",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The Update ban scan refuses a helper-made forecast node and a pcvc-origin figure",
+          "id": "cert-88f37d6a1fcae9e7",
+          "path": "certificates/cert-88f37d6a1fcae9e7.json",
+          "provenance": "core",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Every packet letter line names only printed nodes and edges",
+          "id": "cert-8c7b296f40e7d54b",
+          "path": "certificates/cert-8c7b296f40e7d54b.json",
+          "provenance": "core",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The room cut-off is 2026-10-02",
+          "id": "cert-d7f2349cc5a69377",
+          "path": "certificates/cert-d7f2349cc5a69377.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "classification",
+      "id": "n.process",
+      "key": "update.ferrow.2026-Q3",
+      "kind": "process",
+      "name": "Q3 2026 update room",
+      "p": {
+        "audience": "investors_of_record",
+        "cadence": "quarterly",
+        "cutoff": "2026-10-02",
+        "period": "2026-Q3",
+        "roomId": "update.ferrow.2026-Q3"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Larkspur Seed Fund I owns 8.5% fully diluted (VDR holding)",
+          "id": "cert-6b9f119134754d41",
+          "path": "certificates/cert-6b9f119134754d41.json",
+          "provenance": "source",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Larkspur Seed Fund I invested 1,500,000 USD at the seed (VDR holding)",
+          "id": "cert-bc20eab85269d821",
+          "path": "certificates/cert-bc20eab85269d821.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "pointer",
+      "id": "n.investor",
+      "key": "larkspur-seed-fund-i",
+      "kind": "investor",
+      "name": "Larkspur Seed Fund I (SYNTHETIC)",
+      "p": {
+        "fundName": "Larkspur Seed Fund I (SYNTHETIC)",
+        "holderId": "larkspur-seed-fund-i",
+        "instrument": "series_seed_preferred"
+      },
+      "predictions": [],
+      "share": "pointer",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The issuer is ferrow-systems",
+          "id": "cert-dad5c0bb293d7675",
+          "path": "certificates/cert-dad5c0bb293d7675.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "classification",
+      "id": "n.period.q1",
+      "key": "2026-Q1",
+      "kind": "period",
+      "name": "2026-Q1",
+      "p": {
+        "end": "2026-03-31",
+        "kind": "quarter",
+        "periodId": "2026-Q1",
+        "start": "2026-01-01"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The issuer is ferrow-systems",
+          "id": "cert-dad5c0bb293d7675",
+          "path": "certificates/cert-dad5c0bb293d7675.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "classification",
+      "id": "n.period.q2",
+      "key": "2026-Q2",
+      "kind": "period",
+      "name": "2026-Q2",
+      "p": {
+        "end": "2026-06-30",
+        "kind": "quarter",
+        "periodId": "2026-Q2",
+        "start": "2026-04-01"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The room cut-off is 2026-10-02",
+          "id": "cert-d7f2349cc5a69377",
+          "path": "certificates/cert-d7f2349cc5a69377.json",
+          "provenance": "source",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The Update lineup projects: no Draft id prints, the spine is edges with Saved endpoints, printed nodes are shared",
+          "id": "cert-fb9f150d1996e7c3",
+          "path": "certificates/cert-fb9f150d1996e7c3.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "classification",
+      "id": "n.period.q3",
+      "key": "2026-Q3",
+      "kind": "period",
+      "name": "2026-Q3",
+      "p": {
+        "end": "2026-09-30",
+        "kind": "quarter",
+        "periodId": "2026-Q3",
+        "start": "2026-07-01"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The cutoff gate refuses a ledger export observed after the cut-off",
+          "id": "cert-35aafeccf7db782e",
+          "path": "certificates/cert-35aafeccf7db782e.json",
+          "provenance": "core",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "No locked Update element is dated or sourced after the 2026-10-02 cut-off",
+          "id": "cert-c6c50564e1f536f0",
+          "path": "certificates/cert-c6c50564e1f536f0.json",
+          "provenance": "core",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The owner locked the ledger export by its sha256",
+          "id": "cert-f54f007d935d3564",
+          "path": "certificates/cert-f54f007d935d3564.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "evidence",
+      "id": "n.ev.ledger",
+      "key": "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691",
+      "kind": "evidence",
+      "name": "Owner ledger export (bank, billing, GL, HRIS, CRM)",
+      "p": {
+        "asOf": "2026-10-02",
+        "filename": "ferrow-ledger.v1.csv",
+        "origin": "owner",
+        "sha256": "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The owner locked the ledger export by its sha256",
+          "id": "cert-f54f007d935d3564",
+          "path": "certificates/cert-f54f007d935d3564.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "evidence",
+      "id": "n.ev.notes",
+      "key": "sha256:b976198de7a5880b9a47f1a64632fbd19191b26496b98d0244e6e413775b6303",
+      "kind": "evidence",
+      "name": "Owner room notes (answers, asks, locks)",
+      "p": {
+        "asOf": "2026-10-02",
+        "filename": "ferrow-room-notes.v1.csv",
+        "origin": "owner",
+        "sha256": "sha256:b976198de7a5880b9a47f1a64632fbd19191b26496b98d0244e6e413775b6303"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft states Q3 mrr as 163400 USD",
+          "id": "cert-801a79249c76bad4",
+          "path": "certificates/cert-801a79249c76bad4.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "evidence",
+      "id": "n.ev.draft",
+      "key": "sha256:56cefefb3e67d90f0516d4a238e13035bf26f79add88a9ffde74e624feb18285",
+      "kind": "evidence",
+      "name": "Founder's draft figures",
+      "p": {
+        "asOf": "2026-10-01",
+        "filename": "ferrow-update-draft-2026-Q3.v1.csv",
+        "origin": "owner",
+        "sha256": "sha256:56cefefb3e67d90f0516d4a238e13035bf26f79add88a9ffde74e624feb18285"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Draft",
+      "trustState": "Draft"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The VDR deal artifact on file hashes to the pinned packet sha256",
+          "id": "cert-22205e0892940fa7",
+          "path": "certificates/cert-22205e0892940fa7.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "pointer",
+      "id": "n.pk.vdr",
+      "key": "sha256:614f801582ed09dc16c53a78f8a657ccec161ebbc097a50bc13a1986ae0c5153",
+      "kind": "packet",
+      "name": "Sealed VDR deal artifact (2026-03-31)",
+      "p": {
+        "asOf": "2026-03-31",
+        "contentHash": "sha256:614f801582ed09dc16c53a78f8a657ccec161ebbc097a50bc13a1986ae0c5153",
+        "packetKind": "vdr_deal_artifact",
+        "roomId": "vdr.ferrow-seed-2026"
+      },
+      "predictions": [],
+      "share": "pointer",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The sealed Q2 packet on file hashes to the pinned sha256",
+          "id": "cert-cad8ac38d1ce8fdf",
+          "path": "certificates/cert-cad8ac38d1ce8fdf.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "pointer",
+      "id": "n.pk.q2",
+      "key": "sha256:106fa697096e16f56386b1d111e2d72c9ac8b82f5c28912dbae77eda2ac5f120",
+      "kind": "packet",
+      "name": "Sealed Q2 2026 update packet",
+      "p": {
+        "asOf": "2026-07-02",
+        "contentHash": "sha256:106fa697096e16f56386b1d111e2d72c9ac8b82f5c28912dbae77eda2ac5f120",
+        "packetKind": "update_packet",
+        "roomId": "update.ferrow.2026-Q2"
+      },
+      "predictions": [],
+      "share": "pointer",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "MRR at 2026-09-30 is 163,400 USD (billing export)",
+          "id": "cert-2d48d9012950ee9f",
+          "path": "certificates/cert-2d48d9012950ee9f.json",
+          "provenance": "source",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Every figure in the packet letter lines is the value of a Saved node the line names",
+          "id": "cert-e33c708a08342934",
+          "path": "certificates/cert-e33c708a08342934.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.kpi.q3.mrr",
+      "key": "mrr~2026-Q3~ledger",
+      "kind": "kpi",
+      "name": "MRR at period end",
+      "p": {
+        "kpiRole": "mrr",
+        "lockId": "update.c01.mrr-q3",
+        "period": "2026-Q3",
+        "source": "ledger",
+        "unit": "USD",
+        "value": 163400
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "ARR at Q3 2026 is 1960800 USD (12 x live MRR)",
+          "id": "cert-d9583f5d71cfe186",
+          "path": "certificates/cert-d9583f5d71cfe186.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.kpi.q3.arr",
+      "key": "arr~2026-Q3~ledger",
+      "kind": "kpi",
+      "name": "ARR (12 x MRR)",
+      "p": {
+        "kpiRole": "arr",
+        "lockId": "update.c11.arr-q3",
+        "period": "2026-Q3",
+        "source": "ledger",
+        "unit": "USD",
+        "value": 1960800
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Q3 2026 revenue is 479400 USD (sum of monthly GL revenue)",
+          "id": "cert-742149c1995a4020",
+          "path": "certificates/cert-742149c1995a4020.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.kpi.q3.revenue",
+      "key": "revenue~2026-Q3~ledger",
+      "kind": "kpi",
+      "name": "Revenue (quarter)",
+      "p": {
+        "kpiRole": "revenue",
+        "lockId": "update.c10.revenue-q3",
+        "period": "2026-Q3",
+        "source": "ledger",
+        "unit": "USD",
+        "value": 479400
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "MRR grew 15.2% QoQ in Q3 2026",
+          "id": "cert-230e865dbb38ea3d",
+          "path": "certificates/cert-230e865dbb38ea3d.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.kpi.q3.growth",
+      "key": "growth~2026-Q3~ledger",
+      "kind": "kpi",
+      "name": "MRR growth QoQ",
+      "p": {
+        "kpiRole": "growth",
+        "lockId": "update.c12.growth-q3",
+        "period": "2026-Q3",
+        "source": "ledger",
+        "unit": "pct",
+        "value": 15.2
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Bank cash at 2026-09-30 is 4802900 USD (bank statement)",
+          "id": "cert-4b7dca6962f9cefa",
+          "path": "certificates/cert-4b7dca6962f9cefa.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.kpi.q3.cash",
+      "key": "cash~2026-Q3~ledger",
+      "kind": "kpi",
+      "name": "Bank cash at period end",
+      "p": {
+        "kpiRole": "cash",
+        "lockId": "update.c02.cash-q3",
+        "period": "2026-Q3",
+        "source": "ledger",
+        "unit": "USD",
+        "value": 4802900
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Burn is operating net burn (financing excluded)",
+          "id": "cert-ad0821a527c9d919",
+          "path": "certificates/cert-ad0821a527c9d919.json",
+          "provenance": "source",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Q3 2026 operating net burn (T3M mean) is 303033.33 USD per month",
+          "id": "cert-f72a688428c023e7",
+          "path": "certificates/cert-f72a688428c023e7.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.kpi.q3.burn",
+      "key": "burn~2026-Q3~ledger",
+      "kind": "kpi",
+      "name": "Net burn (T3M mean)",
+      "p": {
+        "kpiRole": "burn",
+        "lockId": "update.c13.burn-q3",
+        "period": "2026-Q3",
+        "source": "ledger",
+        "unit": "USD",
+        "value": 303033.33
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Runway at Q3 2026 is 15.8 months (bank cash / T3M burn, floored)",
+          "id": "cert-1d98a54c18b7d142",
+          "path": "certificates/cert-1d98a54c18b7d142.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.kpi.q3.runway",
+      "key": "runway~2026-Q3~ledger",
+      "kind": "kpi",
+      "name": "Runway (months)",
+      "p": {
+        "kpiRole": "runway",
+        "lockId": "update.c14.runway-q3",
+        "period": "2026-Q3",
+        "source": "ledger",
+        "unit": "months",
+        "value": 15.8
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Headcount at 2026-09-30 is 22",
+          "id": "cert-55672ac7cc83fca7",
+          "path": "certificates/cert-55672ac7cc83fca7.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.kpi.q3.headcount",
+      "key": "headcount~2026-Q3~ledger",
+      "kind": "kpi",
+      "name": "Headcount",
+      "p": {
+        "kpiRole": "headcount",
+        "lockId": "update.c03.headcount-q3",
+        "period": "2026-Q3",
+        "source": "ledger",
+        "unit": "count",
+        "value": 22
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Customers at 2026-09-30: the draft says 67",
+          "id": "cert-9010d566aa37cb12",
+          "path": "certificates/cert-9010d566aa37cb12.json",
+          "provenance": "source",
+          "verdict": "inconclusive"
+        }
+      ],
+      "declaredTrust": "Needs evidence",
+      "fact": false,
+      "fam": "measurement",
+      "id": "n.kpi.q3.customers",
+      "key": "customers~2026-Q3~ledger",
+      "kind": "kpi",
+      "name": "Customers",
+      "p": {
+        "kpiRole": "customers",
+        "period": "2026-Q3",
+        "source": "ledger"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "inconclusive",
+      "trust": "Needs evidence",
+      "trustState": "Needs evidence"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "NRR is a typed Absence: not_tracked",
+          "id": "cert-8f23363ac2dee311",
+          "path": "certificates/cert-8f23363ac2dee311.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Absence",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.kpi.q3.nrr",
+      "key": "nrr~2026-Q3~ledger",
+      "kind": "kpi",
+      "name": "Net revenue retention",
+      "p": {
+        "absenceCode": "not_tracked",
+        "kpiRole": "nrr",
+        "period": "2026-Q3",
+        "source": "ledger"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Absence",
+      "trustState": "Absence"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "MRR at 2026-06-30 is 141900 USD",
+          "id": "cert-14c4d5a44e2af71f",
+          "path": "certificates/cert-14c4d5a44e2af71f.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.kpi.q2.mrr",
+      "key": "mrr~2026-Q2~ledger",
+      "kind": "kpi",
+      "name": "MRR at 2026-06-30",
+      "p": {
+        "kpiRole": "mrr",
+        "lockId": "update.c05.mrr-q2",
+        "period": "2026-Q2",
+        "source": "ledger",
+        "unit": "USD",
+        "value": 141900
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Bank cash at 2026-06-30 is 5712000 USD (June statement)",
+          "id": "cert-7d2a74fb34394621",
+          "path": "certificates/cert-7d2a74fb34394621.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.kpi.q2.cash",
+      "key": "cash~2026-Q2~ledger",
+      "kind": "kpi",
+      "name": "Bank cash at 2026-06-30",
+      "p": {
+        "kpiRole": "cash",
+        "lockId": "update.c06.cash-q2",
+        "period": "2026-Q2",
+        "source": "ledger",
+        "unit": "USD",
+        "value": 5712000
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Restated Q2 2026 runway is 20.6 months",
+          "id": "cert-266d4e1a9ba295d9",
+          "path": "certificates/cert-266d4e1a9ba295d9.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.kpi.q2.runway",
+      "key": "runway~2026-Q2~ledger",
+      "kind": "kpi",
+      "name": "Runway at Q2 (restated)",
+      "p": {
+        "kpiRole": "runway",
+        "lockId": "update.c17.runway-q2",
+        "period": "2026-Q2",
+        "source": "ledger",
+        "unit": "months",
+        "value": 20.6
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "ARR at 2026-03-31 is 1488000 USD (12 x live MRR)",
+          "id": "cert-f17509cdcddd132a",
+          "path": "certificates/cert-f17509cdcddd132a.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.kpi.q1.arr",
+      "key": "arr~2026-Q1~ledger",
+      "kind": "kpi",
+      "name": "ARR at 2026-03-31 (live MRR x 12)",
+      "p": {
+        "kpiRole": "arr",
+        "lockId": "update.c16.arr-q1",
+        "period": "2026-Q1",
+        "source": "ledger",
+        "unit": "USD",
+        "value": 1488000
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Bank cash at 2026-03-31 is 6541700 USD",
+          "id": "cert-d726175ec62e2483",
+          "path": "certificates/cert-d726175ec62e2483.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.kpi.q1.cash",
+      "key": "cash~2026-Q1~ledger",
+      "kind": "kpi",
+      "name": "Bank cash at 2026-03-31",
+      "p": {
+        "kpiRole": "cash",
+        "lockId": "update.c07.cash-q1",
+        "period": "2026-Q1",
+        "source": "ledger",
+        "unit": "USD",
+        "value": 6541700
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Headcount at 2026-03-31 is 14",
+          "id": "cert-e316588f6e3ce400",
+          "path": "certificates/cert-e316588f6e3ce400.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.kpi.q1.headcount",
+      "key": "headcount~2026-Q1~ledger",
+      "kind": "kpi",
+      "name": "Headcount at 2026-03-31",
+      "p": {
+        "kpiRole": "headcount",
+        "lockId": "update.c08.headcount-q1",
+        "period": "2026-Q1",
+        "source": "ledger",
+        "unit": "count",
+        "value": 14
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The sealed Q2 packet printed MRR 141900 USD",
+          "id": "cert-67adf055aa06cc4e",
+          "path": "certificates/cert-67adf055aa06cc4e.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.pv.q2.mrr",
+      "key": "mrr~2026-Q2~sealed_q2",
+      "kind": "kpi",
+      "name": "Sealed Q2 MRR",
+      "p": {
+        "kpiRole": "mrr",
+        "lockId": "update.c46.sealed-q2-mrr",
+        "period": "2026-Q2",
+        "source": "sealed_q2",
+        "unit": "USD",
+        "value": 141900
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The Update ban scan refuses an AVERAGE edge that blends the sealed and the ledger Q2 cash",
+          "id": "cert-041e49fcb294d38d",
+          "path": "certificates/cert-041e49fcb294d38d.json",
+          "provenance": "core",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The Update ban scan refuses a RESTATE_SILENT edge (a sealed figure is never edited)",
+          "id": "cert-3114e83b5570be23",
+          "path": "certificates/cert-3114e83b5570be23.json",
+          "provenance": "core",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Every Update node carries its collapse key and no two nodes share one (sealed Q2 cash and VDR cash stay two nodes)",
+          "id": "cert-66fc44f09acc8b57",
+          "path": "certificates/cert-66fc44f09acc8b57.json",
+          "provenance": "core",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The sealed Q2 packet printed cash 5762000 USD",
+          "id": "cert-81cf44732de4a3c5",
+          "path": "certificates/cert-81cf44732de4a3c5.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.pv.q2.cash",
+      "key": "cash~2026-Q2~sealed_q2",
+      "kind": "kpi",
+      "name": "Sealed Q2 cash",
+      "p": {
+        "kpiRole": "cash",
+        "lockId": "update.c45.sealed-q2-cash",
+        "period": "2026-Q2",
+        "source": "sealed_q2",
+        "unit": "USD",
+        "value": 5762000
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The sealed Q2 packet printed runway 20.8 months",
+          "id": "cert-8a2ed7bfefa187b5",
+          "path": "certificates/cert-8a2ed7bfefa187b5.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.pv.q2.runway",
+      "key": "runway~2026-Q2~sealed_q2",
+      "kind": "kpi",
+      "name": "Sealed Q2 runway",
+      "p": {
+        "kpiRole": "runway",
+        "lockId": "update.c47.sealed-q2-runway",
+        "period": "2026-Q2",
+        "source": "sealed_q2",
+        "unit": "months",
+        "value": 20.8
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The sealed VDR packet printed ARR 1560000 USD",
+          "id": "cert-68cbbfa659e23515",
+          "path": "certificates/cert-68cbbfa659e23515.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.pv.vdr.arr",
+      "key": "arr~2026-Q1~sealed_vdr",
+      "kind": "kpi",
+      "name": "VDR ARR",
+      "p": {
+        "kpiRole": "arr",
+        "lockId": "update.c40.vdr-arr",
+        "period": "2026-Q1",
+        "source": "sealed_vdr",
+        "unit": "USD",
+        "value": 1560000
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Every Update node carries its collapse key and no two nodes share one (sealed Q2 cash and VDR cash stay two nodes)",
+          "id": "cert-66fc44f09acc8b57",
+          "path": "certificates/cert-66fc44f09acc8b57.json",
+          "provenance": "core",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The sealed VDR packet printed cash 6541700 USD",
+          "id": "cert-ff2790a38d857437",
+          "path": "certificates/cert-ff2790a38d857437.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.pv.vdr.cash",
+      "key": "cash~2026-Q1~sealed_vdr",
+      "kind": "kpi",
+      "name": "VDR cash",
+      "p": {
+        "kpiRole": "cash",
+        "lockId": "update.c41.vdr-cash",
+        "period": "2026-Q1",
+        "source": "sealed_vdr",
+        "unit": "USD",
+        "value": 6541700
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The sealed VDR packet printed headcount 14",
+          "id": "cert-cba2a3740aca472b",
+          "path": "certificates/cert-cba2a3740aca472b.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.pv.vdr.headcount",
+      "key": "headcount~2026-Q1~sealed_vdr",
+      "kind": "kpi",
+      "name": "VDR headcount",
+      "p": {
+        "kpiRole": "headcount",
+        "lockId": "update.c42.vdr-headcount",
+        "period": "2026-Q1",
+        "source": "sealed_vdr",
+        "unit": "count",
+        "value": 14
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft states Q3 mrr as 163400 USD",
+          "id": "cert-801a79249c76bad4",
+          "path": "certificates/cert-801a79249c76bad4.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "assertion",
+      "id": "n.st.mrr",
+      "key": "mrr~2026-Q3~founder",
+      "kind": "statement",
+      "name": "Founder states mrr",
+      "p": {
+        "author": "founder",
+        "kpiRole": "mrr",
+        "period": "2026-Q3"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Draft",
+      "trustState": "Draft"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft states Q3 arr as 1960800 USD",
+          "id": "cert-9193cfb5b678e462",
+          "path": "certificates/cert-9193cfb5b678e462.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "assertion",
+      "id": "n.st.arr",
+      "key": "arr~2026-Q3~founder",
+      "kind": "statement",
+      "name": "Founder states arr",
+      "p": {
+        "author": "founder",
+        "kpiRole": "arr",
+        "period": "2026-Q3"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Draft",
+      "trustState": "Draft"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft states Q3 revenue as 479400 USD",
+          "id": "cert-057858362ea8fa89",
+          "path": "certificates/cert-057858362ea8fa89.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "assertion",
+      "id": "n.st.revenue",
+      "key": "revenue~2026-Q3~founder",
+      "kind": "statement",
+      "name": "Founder states revenue",
+      "p": {
+        "author": "founder",
+        "kpiRole": "revenue",
+        "period": "2026-Q3"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Draft",
+      "trustState": "Draft"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft states Q3 growth as 15.2 pct",
+          "id": "cert-cf02a892a38e97e0",
+          "path": "certificates/cert-cf02a892a38e97e0.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "assertion",
+      "id": "n.st.growth",
+      "key": "growth~2026-Q3~founder",
+      "kind": "statement",
+      "name": "Founder states growth",
+      "p": {
+        "author": "founder",
+        "kpiRole": "growth",
+        "period": "2026-Q3"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Draft",
+      "trustState": "Draft"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft states Q3 cash as 4802900 USD",
+          "id": "cert-b12d1c1be3107c83",
+          "path": "certificates/cert-b12d1c1be3107c83.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "assertion",
+      "id": "n.st.cash",
+      "key": "cash~2026-Q3~founder",
+      "kind": "statement",
+      "name": "Founder states cash",
+      "p": {
+        "author": "founder",
+        "kpiRole": "cash",
+        "period": "2026-Q3"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Draft",
+      "trustState": "Draft"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft states Q3 burn as 303033 USD",
+          "id": "cert-07baf59000fed967",
+          "path": "certificates/cert-07baf59000fed967.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "assertion",
+      "id": "n.st.burn",
+      "key": "burn~2026-Q3~founder",
+      "kind": "statement",
+      "name": "Founder states burn",
+      "p": {
+        "author": "founder",
+        "kpiRole": "burn",
+        "period": "2026-Q3"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Draft",
+      "trustState": "Draft"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft states Q3 runway as 18.0 months",
+          "id": "cert-b2a522b292a5947a",
+          "path": "certificates/cert-b2a522b292a5947a.json",
+          "provenance": "source",
+          "verdict": "refuted"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": false,
+      "fam": "assertion",
+      "id": "n.st.runway",
+      "key": "runway~2026-Q3~founder",
+      "kind": "statement",
+      "name": "Founder states runway",
+      "p": {
+        "author": "founder",
+        "kpiRole": "runway",
+        "period": "2026-Q3"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "refuted",
+      "trust": "Draft",
+      "trustState": "Draft"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The draft states Q3 headcount as 22 count",
+          "id": "cert-34283b0e4b0f82ce",
+          "path": "certificates/cert-34283b0e4b0f82ce.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "assertion",
+      "id": "n.st.headcount",
+      "key": "headcount~2026-Q3~founder",
+      "kind": "statement",
+      "name": "Founder states headcount",
+      "p": {
+        "author": "founder",
+        "kpiRole": "headcount",
+        "period": "2026-Q3"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Draft",
+      "trustState": "Draft"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Customers at 2026-09-30: the draft says 67",
+          "id": "cert-9010d566aa37cb12",
+          "path": "certificates/cert-9010d566aa37cb12.json",
+          "provenance": "source",
+          "verdict": "inconclusive"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": false,
+      "fam": "assertion",
+      "id": "n.st.customers",
+      "key": "customers~2026-Q3~founder",
+      "kind": "statement",
+      "name": "Founder states customers",
+      "p": {
+        "author": "founder",
+        "kpiRole": "customers",
+        "period": "2026-Q3"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "inconclusive",
+      "trust": "Draft",
+      "trustState": "Draft"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Investor question q.burn is answered",
+          "id": "cert-9df7364fca527756",
+          "path": "certificates/cert-9df7364fca527756.json",
+          "provenance": "source",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Each remembered investor answer is a verbatim quote of the pinned room-notes bytes",
+          "id": "cert-eb60798615c5e940",
+          "path": "certificates/cert-eb60798615c5e940.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "assertion",
+      "id": "n.q.burn",
+      "key": "q.burn",
+      "kind": "question",
+      "name": "What drove the August burn step-up?",
+      "p": {
+        "answer": "Two senior hires started in August and the annual insurance premium was prepaid [n.kpi.q3.burn].",
+        "askedBy": "investor",
+        "firstAnswered": "2026-Q3",
+        "questionId": "q.burn",
+        "quote": "Two senior hires started in August and the annual insurance premium was prepaid [n.kpi.q3.burn].",
+        "sourceSha256": "sha256:b976198de7a5880b9a47f1a64632fbd19191b26496b98d0244e6e413775b6303",
+        "status": "answered"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Investor question q.restate is answered",
+          "id": "cert-3ef83703af84b0d6",
+          "path": "certificates/cert-3ef83703af84b0d6.json",
+          "provenance": "source",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Each remembered investor answer is a verbatim quote of the pinned room-notes bytes",
+          "id": "cert-eb60798615c5e940",
+          "path": "certificates/cert-eb60798615c5e940.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "assertion",
+      "id": "n.q.restate",
+      "key": "q.restate",
+      "kind": "question",
+      "name": "Is the restated June cash balance final?",
+      "p": {
+        "answer": "Yes. The June bank statement is the figure of record [n.kpi.q2.cash]; the sealed Q2 figure [n.pv.q2.cash] counted an uncleared deposit. Both stay on the record.",
+        "askedBy": "investor",
+        "firstAnswered": "2026-Q3",
+        "questionId": "q.restate",
+        "quote": "Yes. The June bank statement is the figure of record [n.kpi.q2.cash]; the sealed Q2 figure [n.pv.q2.cash] counted an uncleared deposit. Both stay on the record.",
+        "sourceSha256": "sha256:b976198de7a5880b9a47f1a64632fbd19191b26496b98d0244e6e413775b6303",
+        "status": "answered"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Investor question q.pipeline is open",
+          "id": "cert-cb5ecd937c11bb9f",
+          "path": "certificates/cert-cb5ecd937c11bb9f.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "assertion",
+      "id": "n.q.pipeline",
+      "key": "q.pipeline",
+      "kind": "question",
+      "name": "When does the fleet pilot convert?",
+      "p": {
+        "askedBy": "investor",
+        "questionId": "q.pipeline",
+        "status": "open"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Draft",
+      "trustState": "Draft"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Ask ask.intro is typed intro",
+          "id": "cert-597cd4f116f0e57b",
+          "path": "certificates/cert-597cd4f116f0e57b.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "classification",
+      "id": "n.ask.intro",
+      "key": "intro~heads-of-ops-regional-grocery-fleets",
+      "kind": "ask",
+      "name": "Ask: intro",
+      "p": {
+        "askType": "intro",
+        "status": "open",
+        "target": "heads-of-ops-regional-grocery-fleets"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Ask ask.hire is typed hire",
+          "id": "cert-12aa7a1f0188a102",
+          "path": "certificates/cert-12aa7a1f0188a102.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "classification",
+      "id": "n.ask.hire",
+      "key": "hire~vp-sales-mid-market-logistics",
+      "kind": "ask",
+      "name": "Ask: hire",
+      "p": {
+        "askType": "hire",
+        "status": "open",
+        "target": "vp-sales-mid-market-logistics"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Ask ask.help is typed help",
+          "id": "cert-dfdce3ea8eb54307",
+          "path": "certificates/cert-dfdce3ea8eb54307.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "classification",
+      "id": "n.ask.help",
+      "key": "help~soc2-type2-auditor-reference",
+      "kind": "ask",
+      "name": "Ask: help",
+      "p": {
+        "askType": "help",
+        "status": "open",
+        "target": "soc2-type2-auditor-reference"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "SOC 2 Type I report issued 2026-08-14",
+          "id": "cert-d86de1bba5a58734",
+          "path": "certificates/cert-d86de1bba5a58734.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "assertion",
+      "id": "n.ms.soc2",
+      "key": "ms.soc2",
+      "kind": "milestone",
+      "name": "SOC 2 Type I report issued",
+      "p": {
+        "date": "2026-08-14",
+        "milestoneId": "ms.soc2"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "Paid pilot signed 2026-09-22",
+          "id": "cert-39115ba8dd21fe4c",
+          "path": "certificates/cert-39115ba8dd21fe4c.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "assertion",
+      "id": "n.ms.pilot",
+      "key": "ms.pilot",
+      "kind": "milestone",
+      "name": "Paid pilot signed",
+      "p": {
+        "date": "2026-09-22",
+        "milestoneId": "ms.pilot"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [],
+      "declaredTrust": "Draft",
+      "fact": true,
+      "fam": "assertion",
+      "id": "n.narrative",
+      "key": "2026-Q3",
+      "kind": "narrative",
+      "name": "Highlights and lowlights prose (helper Draft)",
+      "p": {
+        "period": "2026-Q3",
+        "scan": "numerals.scan"
+      },
+      "predictions": [
+        {
+          "binary": "opgrok-m3@0.1.0",
+          "id": "pred-ebf5b7a9aaf02f0d",
+          "model": "replay-fixture",
+          "path": "predictions/pred-ebf5b7a9aaf02f0d.json",
+          "replay": true,
+          "status": "uncertified"
+        }
+      ],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Draft",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The GP mark is a typed Absence: not_marked",
+          "id": "cert-71c4e3f45de97d5e",
+          "path": "certificates/cert-71c4e3f45de97d5e.json",
+          "provenance": "source",
+          "verdict": "certified"
+        },
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The update room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC/RESTATE_SILENT/ESTIMATE, lineup resolves, spine is edges, no Draft in the lineup",
+          "id": "cert-bcfdc3a94bf836be",
+          "path": "certificates/cert-bcfdc3a94bf836be.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Saved",
+      "fact": true,
+      "fam": "pointer",
+      "id": "n.lp.rollup",
+      "key": "larkspur-seed-fund-i~2026-Q3",
+      "kind": "lp_report",
+      "name": "LP portfolio roll-up row",
+      "p": {
+        "holderId": "larkspur-seed-fund-i",
+        "period": "2026-Q3"
+      },
+      "predictions": [],
+      "share": "pointer",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "binary": "bin-concept-update@0.1.0 (aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty)",
+          "claim": "The owner recorded the customers gap: September CRM export not attached",
+          "id": "cert-605d785756f2ed3b",
+          "path": "certificates/cert-605d785756f2ed3b.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "declaredTrust": "Needs evidence",
+      "fact": true,
+      "fam": "gap",
+      "id": "n.gap.customers",
+      "key": "09_customers~2026-Q3",
+      "kind": "gap",
+      "name": "September customers not evidenced",
+      "p": {
+        "absenceCode": "needs_evidence",
+        "period": "2026-Q3",
+        "reason": "September CRM export not attached",
+        "slot": "09_customers"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Needs evidence",
+      "trustState": "Needs evidence"
+    }
+  ],
+  "rule": "fact is true only for status certified or simulated (a verified, current-graph Mode 1 certificate). generated is never a fact. trustState is the compile's projection (Saved | Draft | Needs evidence | Absence).",
+  "synthetic": "SYNTHETIC - fictional company Ferrow Systems Inc.; every figure is invented for bin-concept-update smoke paths.",
+  "usefulness": {
+    "backed": 119,
+    "backed_vs_generated": 0.952,
+    "certificates_used": 76,
+    "counts": {
+      "certified": 119,
+      "generated": 6,
+      "inconclusive": 6,
+      "none": 0,
+      "refuted": 2,
+      "simulated": 0
+    },
+    "edges": 80,
+    "generated_only": 6,
+    "generated_share": 0.045112781954887216,
+    "ignored_other_app": 0,
+    "nodes": 53,
+    "predictions_used": 1,
+    "rejected": 0,
+    "total_elements": 133,
+    "usefulness": 0.8947368421052632
+  }
+}

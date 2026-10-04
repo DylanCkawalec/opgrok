@@ -1,0 +1,173 @@
+{
+  "allPass": true,
+  "kind": "tracn.update.smoke",
+  "now": "2026-10-03T20:00:00-07:00",
+  "results": [
+    {
+      "acknowledged": 0,
+      "blockers": [],
+      "certificates": {
+        "certified": 71
+      },
+      "contradictions": 0,
+      "deterministic": true,
+      "expect": "sealed, 0 contradictions, no Needs evidence",
+      "files": [
+        {
+          "path": "packet/update-packet.json",
+          "sha256": "sha256:de5b2427cf9ebd7aa2841ad770d102fb1d8968cf312eabad094329d73ed2837a"
+        },
+        {
+          "path": "packet/update-packet.csv",
+          "sha256": "sha256:a69657be25ddb1143b79958b11e20aa8155c9e57ff049975e5e810001c375db2"
+        },
+        {
+          "path": "packet/update-packet.pdf",
+          "sha256": "sha256:22c8b0ae10d7c83a7cd3b84f057f656ce054cf7d6cd897f05daac9fd4df259cb"
+        },
+        {
+          "path": "packet/lp-rollup.json",
+          "sha256": "sha256:5983833cf2daf3dd8de3dbd54b4c5f1f57768ff426d8cb1419f4bbc00ddfed04"
+        },
+        {
+          "path": "packet/lp-rollup.csv",
+          "sha256": "sha256:db1161f8accbdb4851bcda188a6712ffba1123d084e622aaa705b7664bce6dc8"
+        }
+      ],
+      "inputs": "inputs/scenarios/happy",
+      "needsEvidence": [],
+      "packetContentHash": "sha256:0e4f0aadacdabf5cd868c9b9c057f469d9bf615fd63d99897fbf3bf1081575a0",
+      "pass": true,
+      "readiness": {
+        "required": 17,
+        "requiredResolved": 17
+      },
+      "scenario": "happy",
+      "status": "sealed",
+      "store": "out/smoke/happy"
+    },
+    {
+      "acknowledged": 4,
+      "blockers": [],
+      "certificates": {
+        "certified": 74,
+        "inconclusive": 1,
+        "refuted": 1
+      },
+      "contradictions": 4,
+      "deterministic": true,
+      "expect": "sealed, 4 CONTRADICTS kept and acknowledged, customers Needs evidence",
+      "files": [
+        {
+          "path": "packet/update-packet.json",
+          "sha256": "sha256:d8cbb74572b7628b19d31ed9141a762f1a2563cc3d539d106a1e2eb20c1d2d0b"
+        },
+        {
+          "path": "packet/update-packet.csv",
+          "sha256": "sha256:2c62fee78ba14cdd910615bfbcb8e64379e3d0a28d45cbfdfbd6c7abb547d2af"
+        },
+        {
+          "path": "packet/update-packet.pdf",
+          "sha256": "sha256:49d040a4851094773f0764810361ccc5b3824fb6938cc29d9db396a46592a149"
+        },
+        {
+          "path": "packet/lp-rollup.json",
+          "sha256": "sha256:1a562da0060de37d694eedaa7ff090f7687ec91f82629f0e976e106ce1a7b99c"
+        },
+        {
+          "path": "packet/lp-rollup.csv",
+          "sha256": "sha256:8a2d21a398c9a836dc2e7e701951ce8aec0ef7a0a6f45bbca0cd2606a17f2fcf"
+        }
+      ],
+      "inputs": "inputs",
+      "needsEvidence": [
+        "n.kpi.q3.customers",
+        "n.gap.customers"
+      ],
+      "packetContentHash": "sha256:5b374e8110a152cff852b07fddc62d72d29ce0454f683ebd7dcf4b91637da052",
+      "pass": true,
+      "readiness": {
+        "required": 17,
+        "requiredResolved": 17
+      },
+      "scenario": "contradiction",
+      "status": "sealed",
+      "store": "out/smoke/contradiction"
+    },
+    {
+      "acknowledged": 0,
+      "blockers": [
+        "slot.19_conflicts.acknowledged: e.c.q2.cash is not acknowledged by the owner",
+        "slot.19_conflicts.acknowledged: e.c.q2.runway is not acknowledged by the owner",
+        "slot.19_conflicts.acknowledged: e.c.st.runway is not acknowledged by the owner",
+        "slot.19_conflicts.acknowledged: e.c.vdr.arr is not acknowledged by the owner"
+      ],
+      "certificates": {
+        "certified": 70,
+        "inconclusive": 5,
+        "refuted": 1
+      },
+      "contradictions": 4,
+      "deterministic": true,
+      "expect": "STOP: 4 unacknowledged contradictions",
+      "files": [
+        {
+          "path": "packet/STOP.json",
+          "sha256": "sha256:5eaf3d0375d852e049d38ae5db53a8283bad3b38b6119b01e8f667eb77437aaf"
+        }
+      ],
+      "inputs": "inputs/scenarios/unacked",
+      "needsEvidence": [
+        "n.kpi.q3.customers",
+        "n.gap.customers"
+      ],
+      "packetContentHash": "sha256:2be4a34b5074286c186154e206f29edfc70f67fdd652a1bcc41b01762f0deb62",
+      "pass": true,
+      "readiness": {
+        "required": 17,
+        "requiredResolved": 16
+      },
+      "scenario": "unacked",
+      "status": "stopped",
+      "store": "out/smoke/unacked"
+    },
+    {
+      "acknowledged": 0,
+      "blockers": [
+        "slot.10_cash.cash: n.kpi.q3.cash is Needs evidence (inconclusive cert-023f6cf9b6824693)",
+        "slot.12_runway.runway: n.kpi.q3.runway is Needs evidence (inconclusive cert-ea441dbdb186cac1)",
+        "slot.13_rollforward.rollforward: e.rf.q3 is Needs evidence (refuted cert-bd8e6c2601b8de6e)"
+      ],
+      "certificates": {
+        "certified": 66,
+        "inconclusive": 4,
+        "refuted": 2
+      },
+      "contradictions": 0,
+      "deterministic": true,
+      "expect": "STOP: bank cash missing -> cash, runway and roll-forward blocked",
+      "files": [
+        {
+          "path": "packet/STOP.json",
+          "sha256": "sha256:a9a7f9c6c7ad2b66beb87d80ee87dac3903134da699f375f53234b166a192a07"
+        }
+      ],
+      "inputs": "inputs/scenarios/gap",
+      "needsEvidence": [
+        "n.kpi.q3.cash",
+        "n.kpi.q3.runway",
+        "n.gap.cash"
+      ],
+      "packetContentHash": "sha256:4ba9569b063241a0ab60becaaf4800378ed288bbc0dd9ba5f0610d1d401f85b4",
+      "pass": true,
+      "readiness": {
+        "required": 17,
+        "requiredResolved": 14
+      },
+      "scenario": "gap",
+      "status": "stopped",
+      "store": "out/smoke/gap"
+    }
+  ],
+  "synthetic": "SYNTHETIC Ferrow Systems Inc. data"
+}

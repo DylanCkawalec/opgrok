@@ -1,0 +1,143 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-574479bd3b26bc56",
+  "claim": {
+    "claim_id": "update.c70.graph-sound",
+    "text": "The update room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC/RESTATE_SILENT/ESTIMATE, lineup resolves, spine is edges, no Draft in the lineup",
+    "kind": "graph_structure"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/happy/erd.graph.json",
+    "graph_sha256": "sha256:54619ac13174fefba389d8d094f87e19b4310cdf8ad4de5548546e85639e5ff9",
+    "entity_ids": [
+      "n.lp.rollup"
+    ],
+    "relation_ids": [
+      "e.up.revenue",
+      "e.up.arr",
+      "e.up.cash",
+      "e.up.burn",
+      "e.up.runway",
+      "e.up.headcount",
+      "e.lp.to"
+    ]
+  },
+  "intake": {
+    "intake_id": "update-intake-happy-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:8ca862afe7b97114f78e9e1e271cd2d3885645db5a0f545f08edbbe822f3728b"
+  },
+  "source": {
+    "kind": "system",
+    "id": "erd-graph",
+    "uri": "concepts/bin-concept-update/inputs/scenarios/happy/erd.graph.json",
+    "version": "2",
+    "sha256": "sha256:54619ac13174fefba389d8d094f87e19b4310cdf8ad4de5548546e85639e5ff9"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+    "content_hash": "sha256:45c11835a4fd43661a160773f0abe6900eee2189b6c2ded5818fa4b9f69046a8"
+  },
+  "method": {
+    "id": "graph_structure.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "8 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "mode2.call",
+        "detail": "m2.graph.validate 0.1.0 -> Pass sha256:7745518cd3601e5bc604f389945fd29bae5b5498325247098a2957f6af932468",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "constraint.check",
+        "detail": "C-G1: holds",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "constraint.check",
+        "detail": "C-G2: holds",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "constraint.check",
+        "detail": "C-G3: holds",
+        "ok": true
+      },
+      {
+        "seq": 6,
+        "op": "constraint.check",
+        "detail": "C-G4: holds",
+        "ok": true
+      },
+      {
+        "seq": 7,
+        "op": "constraint.check",
+        "detail": "C-G5: holds",
+        "ok": true
+      },
+      {
+        "seq": 8,
+        "op": "constraint.check",
+        "detail": "C-G6: holds",
+        "ok": true
+      }
+    ],
+    "mode2_calls": [
+      {
+        "circuit_id": "m2.graph.validate",
+        "circuit_version": "0.1.0",
+        "envelope_hash": "sha256:7745518cd3601e5bc604f389945fd29bae5b5498325247098a2957f6af932468"
+      }
+    ]
+  },
+  "result": {
+    "constraints": [
+      {
+        "constraint": "C-G1",
+        "holds": true
+      },
+      {
+        "constraint": "C-G2",
+        "holds": true
+      },
+      {
+        "constraint": "C-G3",
+        "holds": true
+      },
+      {
+        "constraint": "C-G4",
+        "holds": true
+      },
+      {
+        "constraint": "C-G5",
+        "holds": true
+      },
+      {
+        "constraint": "C-G6",
+        "holds": true
+      }
+    ],
+    "edge_count": 79,
+    "node_count": 52
+  },
+  "verdict": "certified",
+  "provenance": "core",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": ""
+  },
+  "certificate_sha256": "sha256:e619aceae9b1375a2c0e7e743a76450c1a3582842bccb6d1e9c899370bb41db6"
+}

@@ -1,0 +1,82 @@
+{
+  "max_tokens": 4096,
+  "messages": [
+    {
+      "content": "You are the supergrok-tracn Mode 3 predictor. You produce a PREDICTED response for the given ERD ids only. Your output is labeled `generated` and is never treated as fact. Use only the ERD slice and context frames provided. Reply with JSON matching the schema; no prose outside JSON.",
+      "role": "system"
+    },
+    {
+      "content": "{\"context_frames\":[{\"id\":\"update.ERD.pcvc-rule\",\"text\":\"pcvc may draft narrative prose only. It never writes a number or a Saved value. A sentence with a figure must cite a Saved node whose display text contains that figure byte for byte (numerals.scan + quote.in_bytes).\"},{\"id\":\"update.ERD.saved-nodes\",\"text\":\"Saved displays: n.kpi.q3.mrr $163,400; n.kpi.q3.arr $1,960,800; n.kpi.q3.growth 15.2%; n.kpi.q3.cash $4,802,900; n.kpi.q3.runway 15.8 months; n.kpi.q3.burn $303,033; n.ms.soc2 SOC 2 Type I report issued 2026-08-14; n.ms.pilot Paid pilot signed with a regional cold-chain fleet operator 2026-09-22.\"},{\"id\":\"update.ERD.contradictions\",\"text\":\"Kept contradictions: the draft's runway vs computed runway; the sealed Q2 June cash vs the June bank statement; the VDR contracted ARR vs live-MRR ARR. Prose may name them; it may not resolve or average them.\"}],\"erd_slice\":{\"app\":\"update\",\"edges\":[{\"from\":\"n.narrative\",\"id\":\"e.cite.mrr\",\"to\":\"n.kpi.q3.mrr\",\"trust\":\"Draft\",\"v\":\"CITES\"},{\"from\":\"n.narrative\",\"id\":\"e.cite.arr\",\"to\":\"n.kpi.q3.arr\",\"trust\":\"Draft\",\"v\":\"CITES\"},{\"from\":\"n.narrative\",\"id\":\"e.cite.growth\",\"to\":\"n.kpi.q3.growth\",\"trust\":\"Draft\",\"v\":\"CITES\"},{\"from\":\"n.narrative\",\"id\":\"e.cite.cash\",\"to\":\"n.kpi.q3.cash\",\"trust\":\"Draft\",\"v\":\"CITES\"},{\"from\":\"n.narrative\",\"id\":\"e.cite.runway\",\"to\":\"n.kpi.q3.runway\",\"trust\":\"Draft\",\"v\":\"CITES\"}],\"nodes\":[{\"id\":\"n.kpi.q3.mrr\",\"kind\":\"kpi\",\"p\":{\"kpiRole\":\"mrr\",\"lockId\":\"update.c01.mrr-q3\",\"period\":\"2026-Q3\",\"source\":\"ledger\",\"unit\":\"USD\",\"value\":163400},\"trust\":\"Saved\"},{\"id\":\"n.kpi.q3.arr\",\"kind\":\"kpi\",\"p\":{\"kpiRole\":\"arr\",\"lockId\":\"update.c11.arr-q3\",\"period\":\"2026-Q3\",\"source\":\"ledger\",\"unit\":\"USD\",\"value\":1960800},\"trust\":\"Saved\"},{\"id\":\"n.kpi.q3.growth\",\"kind\":\"kpi\",\"p\":{\"kpiRole\":\"growth\",\"lockId\":\"update.c12.growth-q3\",\"period\":\"2026-Q3\",\"source\":\"ledger\",\"unit\":\"pct\",\"value\":15.2},\"trust\":\"Saved\"},{\"id\":\"n.kpi.q3.cash\",\"kind\":\"kpi\",\"p\":{\"kpiRole\":\"cash\",\"lockId\":\"update.c02.cash-q3\",\"period\":\"2026-Q3\",\"source\":\"ledger\",\"unit\":\"USD\",\"value\":4802900},\"trust\":\"Saved\"},{\"id\":\"n.kpi.q3.runway\",\"kind\":\"kpi\",\"p\":{\"kpiRole\":\"runway\",\"lockId\":\"update.c14.runway-q3\",\"period\":\"2026-Q3\",\"source\":\"ledger\",\"unit\":\"months\",\"value\":15.8},\"trust\":\"Saved\"},{\"id\":\"n.narrative\",\"kind\":\"narrative\",\"p\":{\"period\":\"2026-Q3\",\"scan\":\"numerals.scan\"},\"trust\":\"Draft\"}],\"targets\":[\"e.cite.arr\",\"e.cite.cash\",\"e.cite.growth\",\"e.cite.mrr\",\"e.cite.runway\",\"n.narrative\"]},\"question\":\"Draft the highlights and lowlights prose for the Ferrow Systems (SYNTHETIC) Q3 2026 investor update. Every figure must be quoted from a certified node and cited as [n.id]; do not compute or estimate any number.\"}",
+      "role": "user"
+    }
+  ],
+  "model": "grok-4.6",
+  "response_format": {
+    "json_schema": {
+      "name": "supergrok_prediction",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "confidence": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "predicted": {
+            "additionalProperties": false,
+            "properties": {
+              "highlights": {
+                "description": "highlight sentences (GENERATED prose; each figure cites a Saved node)",
+                "type": "array"
+              },
+              "lowlights": {
+                "description": "lowlight sentences (GENERATED prose; each figure cites a Saved node)",
+                "type": "array"
+              }
+            },
+            "required": [
+              "highlights",
+              "lowlights"
+            ],
+            "type": "object"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "target_ids": {
+            "items": {
+              "enum": [
+                "n.narrative",
+                "e.cite.mrr",
+                "e.cite.arr",
+                "e.cite.growth",
+                "e.cite.cash",
+                "e.cite.runway"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "testable_by": {
+            "enum": [
+              "dataset_equals",
+              "graph_structure",
+              "sim_prediction"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "target_ids",
+          "predicted",
+          "rationale",
+          "confidence"
+        ],
+        "type": "object"
+      },
+      "strict": true
+    },
+    "type": "json_schema"
+  },
+  "temperature": 0
+}

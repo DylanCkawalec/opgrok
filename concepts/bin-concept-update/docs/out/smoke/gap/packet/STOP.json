@@ -1,0 +1,33 @@
+{
+  "contentHash": "sha256:4ba9569b063241a0ab60becaaf4800378ed288bbc0dd9ba5f0610d1d401f85b4",
+  "kind": "tracn.update-stop",
+  "period": "2026-Q3",
+  "readiness": {
+    "blockers": [
+      "slot.10_cash.cash: n.kpi.q3.cash is Needs evidence (inconclusive cert-023f6cf9b6824693)",
+      "slot.12_runway.runway: n.kpi.q3.runway is Needs evidence (inconclusive cert-ea441dbdb186cac1)",
+      "slot.13_rollforward.rollforward: e.rf.q3 is Needs evidence (refuted cert-bd8e6c2601b8de6e)"
+    ],
+    "downgraded": [
+      "n.kpi.q3.cash",
+      "n.kpi.q3.runway",
+      "e.mi.q3.cash",
+      "e.mi.q3.runway",
+      "e.src.q3.cash",
+      "e.der.q3.runway.q3.cash",
+      "e.der.q3.runway.q3.burn",
+      "e.rf.q3",
+      "e.r.st.runway"
+    ],
+    "gate": "blocked",
+    "ratio": 0.824,
+    "required": 17,
+    "requiredResolved": 14,
+    "unverifiableChecks": [
+      "check.stated.cash (2026-Q3)",
+      "check.stated.runway (2026-Q3)"
+    ]
+  },
+  "rule": "No packet is sealed while a required slot is not Saved or Absence, or a contradiction is unacknowledged. Nothing is averaged or guessed to get past the gate.",
+  "status": "stopped"
+}

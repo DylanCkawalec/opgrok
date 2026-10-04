@@ -1,0 +1,98 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-304814d3e542aede",
+  "claim": {
+    "claim_id": "update.c27.stated-headcount",
+    "text": "The draft states Q3 headcount as 22 count",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/gap/erd.graph.json",
+    "graph_sha256": "sha256:97418c9056145d122ce7922d876bb11c63025a7d32472bb7bccba81483f71bc7",
+    "entity_ids": [
+      "n.st.headcount"
+    ],
+    "relation_ids": [
+      "e.st.headcount"
+    ]
+  },
+  "intake": {
+    "intake_id": "update-intake-gap-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:387640c60a98b4dc50e51d881b6fa2b81aa87e2f1c1b29af485d0d4ce2ef928d"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "update-kpi-derived",
+    "uri": "datasets/update-kpi-derived.v1.csv",
+    "version": "1",
+    "sha256": "sha256:826596df2502c8f8076675eea989a305583ae77dab6342496465d9a87435b665"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "aad75768cc25f62f61c557020ea160c0df9fb6ec-dirty",
+    "content_hash": "sha256:45c11835a4fd43661a160773f0abe6900eee2189b6c2ded5818fa4b9f69046a8"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "2 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "update-kpi-derived 9403 bytes, pin sha256:826596df2502c8f8076675eea989a305583ae77dab6342496465d9a87435b665 verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "96 rows typed against update-kpi-derived.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "1 row(s) match {\"attribute\": \"headcount.end\", \"period\": \"2026-Q3\", \"subject\": \"ferrow-systems\"}",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "compare",
+        "detail": "field `value`: expected 22 observed \"22\" (tolerance 0)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "expected": 22,
+    "field": "value",
+    "observed": "22",
+    "row": {
+      "as_of": "2026-09-30",
+      "attribute": "headcount.end",
+      "note": null,
+      "period": "2026-Q3",
+      "source": "update.kpi.growth@7992003eeb64",
+      "subject": "ferrow-systems",
+      "unit": "count",
+      "value": "22"
+    }
+  },
+  "verdict": "certified",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": "2026-10-02"
+  },
+  "certificate_sha256": "sha256:a6f1541463c19bc885042c8e06604b3f79a523337b088778db03554d9fe1f128"
+}

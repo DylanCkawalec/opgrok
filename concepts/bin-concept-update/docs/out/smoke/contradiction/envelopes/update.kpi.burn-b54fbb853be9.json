@@ -1,0 +1,285 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "update.kpi.burn",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "update.kpi.burn.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "subject",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "current",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rows",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "update.kpi.burn.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "rows",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "current": "2026-Q3",
+    "rows": [
+      [
+        "cash.collections",
+        "2026-01",
+        "USD",
+        "121000"
+      ],
+      [
+        "cash.collections",
+        "2026-02",
+        "USD",
+        "109500"
+      ],
+      [
+        "cash.collections",
+        "2026-03",
+        "USD",
+        "131200"
+      ],
+      [
+        "cash.collections",
+        "2026-04",
+        "USD",
+        "126400"
+      ],
+      [
+        "cash.collections",
+        "2026-05",
+        "USD",
+        "140800"
+      ],
+      [
+        "cash.collections",
+        "2026-06",
+        "USD",
+        "138100"
+      ],
+      [
+        "cash.collections",
+        "2026-07",
+        "USD",
+        "151900"
+      ],
+      [
+        "cash.collections",
+        "2026-08",
+        "USD",
+        "149700"
+      ],
+      [
+        "cash.collections",
+        "2026-09",
+        "USD",
+        "166300"
+      ],
+      [
+        "cash.disbursements",
+        "2026-01",
+        "USD",
+        "310000"
+      ],
+      [
+        "cash.disbursements",
+        "2026-02",
+        "USD",
+        "318000"
+      ],
+      [
+        "cash.disbursements",
+        "2026-03",
+        "USD",
+        "342000"
+      ],
+      [
+        "cash.disbursements",
+        "2026-04",
+        "USD",
+        "395000"
+      ],
+      [
+        "cash.disbursements",
+        "2026-05",
+        "USD",
+        "412000"
+      ],
+      [
+        "cash.disbursements",
+        "2026-06",
+        "USD",
+        "428000"
+      ],
+      [
+        "cash.disbursements",
+        "2026-07",
+        "USD",
+        "436000"
+      ],
+      [
+        "cash.disbursements",
+        "2026-08",
+        "USD",
+        "489000"
+      ],
+      [
+        "cash.disbursements",
+        "2026-09",
+        "USD",
+        "452000"
+      ]
+    ],
+    "subject": "ferrow-systems"
+  },
+  "output": {
+    "findings": [],
+    "rows": [
+      [
+        "burn.net",
+        "2026-01",
+        "USD",
+        "189000"
+      ],
+      [
+        "burn.net",
+        "2026-02",
+        "USD",
+        "208500"
+      ],
+      [
+        "burn.net",
+        "2026-03",
+        "USD",
+        "210800"
+      ],
+      [
+        "burn.net",
+        "2026-04",
+        "USD",
+        "268600"
+      ],
+      [
+        "burn.net",
+        "2026-05",
+        "USD",
+        "271200"
+      ],
+      [
+        "burn.net",
+        "2026-06",
+        "USD",
+        "289900"
+      ],
+      [
+        "burn.net",
+        "2026-07",
+        "USD",
+        "284100"
+      ],
+      [
+        "burn.net",
+        "2026-08",
+        "USD",
+        "339300"
+      ],
+      [
+        "burn.net",
+        "2026-09",
+        "USD",
+        "285700"
+      ],
+      [
+        "burn.t3m",
+        "2026-Q1",
+        "USD",
+        "202766.67"
+      ],
+      [
+        "burn.total",
+        "2026-Q1",
+        "USD",
+        "608300"
+      ],
+      [
+        "burn.t3m",
+        "2026-Q2",
+        "USD",
+        "276566.67"
+      ],
+      [
+        "burn.total",
+        "2026-Q2",
+        "USD",
+        "829700"
+      ],
+      [
+        "burn.t3m",
+        "2026-Q3",
+        "USD",
+        "303033.33"
+      ],
+      [
+        "burn.total",
+        "2026-Q3",
+        "USD",
+        "909100"
+      ]
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-UK1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "T3M mean within 2 cents of total/3 (2026-Q1 |3*t3m-total|=1c; 2026-Q2 |3*t3m-total|=1c; 2026-Q3 |3*t3m-total|=1c)"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "Operating net burn = disbursements - collections; financing excluded. T3M = mean of the quarter's three months.",
+    "next_actions": [],
+    "read_first": [
+      "concepts/bin-concept-update/docs/schemas/BINARY.md"
+    ]
+  },
+  "telemetry": {
+    "run_id": "update.kpi.burn-ferrow-systems-2026-Q3",
+    "latency_class": "local-compute",
+    "wall_time_us": 0,
+    "transitions": [],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:b54fbb853be9811cb3d3d1fceda82de1967862363f430d19533e2ed8df438cc7"
+}
