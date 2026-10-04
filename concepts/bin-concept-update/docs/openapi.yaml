@@ -1,6 +1,110 @@
-# SCAFFOLD-STUB: mirrors APPENDIX/desk/docs/openapi.yaml (structure only; the baseline is a read-only reference). Replace with bin-concept-update's own content.
-openapi: 3.1.0
+openapi: 3.0.3
 info:
-  title: bin-concept-update
-  version: 0.0.1
-paths: {}
+  title: bin-concept-update (proposed Update room methods)
+  version: 0.1.0-concept
+  description: >-
+    Discussion contract for Update (app 7). The binaries prove these methods today as CLI
+    commands; a gateway / package would serve them to an API-only Vue app. No server in this
+    folder. Every method is profile-scoped; the browser holds no key and no authority and never
+    computes a KPI or a verdict. Hidden logic (probes, the KPI circuits, numerals.scan, the gate,
+    compile, commit) lives behind the API. A light server assists only with private memory.
+    No method calls an AI provider on Linux; the prose helper is a replay fixture there.
+paths:
+  "/apps/update/face":
+    get:
+      operationId: update.face
+      summary: Face, slots and guide (schemas/slots.catalog.csv, guide.catalog.json, packet-schema.json, kpi.catalog.json).
+      responses: {"200": {description: Face packet (28 questions, 17 required)}}
+  "/apps/update/probes":
+    get:
+      operationId: update.probes
+      summary: Typed questions (question.schema.json) with their routes (probe-routing.json).
+      responses: {"200": {description: Probe list (40)}}
+  "/apps/update/rooms":
+    post:
+      operationId: update.open
+      summary: "Open a room for one period: company, period, cadence, cut-off, audience (update-intake.schema.json room block). Recalls the last sealed update and the VDR packet from memory by hash."
+      responses: {"200": {description: Room id and bound period}, "409": {description: A sealed packet already exists for this period (a new version is a new room)}}
+  "/apps/update/rooms/{id}/intake":
+    post:
+      operationId: update.intake_block
+      summary: "Room intake (update-intake.schema.json): pinned exports by sha256, draft figures, answers, asks, acknowledgements, absences. Rejects forbidden verbs, kinds and origins (bans.json) before any row is written. CLI today: bin-concept-update certify."
+      responses: {"200": {description: Claim certificates}, "422": {description: Refused (ban, unpinned export, schema)}}
+  "/apps/update/rooms/{id}/derive":
+    post:
+      operationId: update.derive
+      summary: "Pure. Re-derive the KPI table from the pinned exports: burn, roll-up and roll-forward, growth, runway, stated / prior / VDR checks (Mode 2 circuits C-UK1..C-UK5). Every row names its envelope. CLI today: bin-concept-update derive."
+      responses: {"200": {description: Derived rows and envelopes}, "409": {description: Derived table drifted from its pin (refused, never patched)}}
+  "/apps/update/rooms/{id}/route/{probeId}":
+    post:
+      operationId: update.route
+      summary: Resolve one probe in order core memory, Mode 1, Mode 2, external (pcvc lookup), owner note, Mode 3 (prose only, last). Returns the first lawful answer or the next step that waits.
+      responses: {"200": {description: Answer record or wait}, "409": {description: Cut-off, hash or ban refused}}
+  "/apps/update/rooms/{id}/answer":
+    post:
+      operationId: update.answer_save
+      summary: An owner-entered answerable note (or an MCP client acting for the owner). Lock or typed Absence; a helper return is not enough.
+      responses: {"200": {description: Saved or Absence}, "409": {description: Refused}}
+  "/apps/update/rooms/{id}/conflicts":
+    get:
+      operationId: update.conflicts
+      summary: Every CONTRADICTS edge with both figures, the signed delta, its kind (stated_vs_computed, restatement_vs_last_sealed_update, update_vs_vdr_packet) and its acknowledgement state.
+      responses: {"200": {description: Conflict list}}
+  "/apps/update/rooms/{id}/conflicts/{edgeId}/acknowledge":
+    post:
+      operationId: update.acknowledge
+      summary: The owner acknowledges a kept contradiction. Both figures still print; nothing is averaged; the sealed figure is not edited (RESTATE_SILENT is forbidden).
+      responses: {"200": {description: Acknowledged}, "409": {description: Not a CONTRADICTS edge, or an attempt to edit a sealed figure}}
+  "/apps/update/rooms/{id}/questions":
+    get:
+      operationId: update.questions
+      summary: In-room investor Questions (investor-question.schema.json), with remembered answers from earlier periods.
+      responses: {"200": {description: Question list}}
+    post:
+      operationId: update.question
+      summary: An investor asks about a node already on the canvas. Inside the room only; never public.
+      responses: {"200": {description: Question opened or already answered (remembered)}, "409": {description: Names a node the asker may not see}}
+  "/apps/update/rooms/{id}/asks":
+    post:
+      operationId: update.ask
+      summary: "A typed ask (ask.schema.json): intro, hire or help. Never a figure."
+      responses: {"200": {description: Ask saved}, "422": {description: Untyped or carries a numeral without a Saved node}}
+  "/apps/update/rooms/{id}/helper":
+    post:
+      operationId: update.helper
+      summary: "pcvc. Lookup (p.12 FX reference, p.27 public milestone pointer, p.38 benchmark): coverage + pointer fields, trust stays Draft. Prose (p.31, p.32): a narrative draft (narrative-draft.schema.json) filtered by numerals.scan. Saved writes 0; never a number."
+      responses: {"200": {description: Coverage or Draft prose}}
+  "/apps/update/rooms/{id}/compile":
+    post:
+      operationId: update.compile
+      summary: "Pure. Gate, then packet JSON / CSV / PDF (update-packet.schema.json) and the LP roll-up, or a STOP record (update-stop.schema.json). FACTS only from certified nodes. CLI today: bin-concept-update build / compile."
+      responses: {"200": {description: Compiled packet}, "409": {description: "Stopped: a required slot is Needs evidence or a contradiction is unacknowledged (STOP record returned)"}, "422": {description: Unbound numeral or forbidden relation}}
+  "/apps/update/rooms/{id}/lp-rollup":
+    get:
+      operationId: update.lp_rollup
+      summary: Investor-side projection of the same certified nodes (lp-rollup.schema.json). Holding fields from the VDR memory; the GP mark and plan assessment are Absence unless the GP types them.
+      responses: {"200": {description: LP roll-up row}, "409": {description: No sealed packet for this period}}
+  "/apps/update/rooms/{id}/commit":
+    post:
+      operationId: update.commit
+      summary: Seal the pack (certificate.schema.json); generatedSavedWrites must be 0. The packet files are bound through sources/source.json.
+      responses: {"200": {description: Pack certificate}, "409": {description: Packet not compiled or gate not passed}}
+  "/apps/update/rooms/{id}/verify":
+    post:
+      operationId: update.verify
+      summary: "Verify a pack; tamper fails closed. CLI today: bin-concept-update verify-pack."
+      responses: {"200": {description: Verified}, "409": {description: Tampered}}
+  "/apps/update/trace/{id}":
+    get:
+      operationId: update.trace
+      summary: "Which binary produced a fact, contradiction or prediction, and how. CLI today: bin-concept-update trace."
+      responses: {"200": {description: Trace}}
+  "/memory/{profile}":
+    get:
+      operationId: memory.read
+      summary: Light server. Read the profile's private memory (shelf), namespaced by app; recall a sealed packet by content hash.
+      responses: {"200": {description: Nodes and relations}}
+    post:
+      operationId: memory.write
+      summary: Light server. Import a verified pack onto the shelf; never the public map. Answered Questions are remembered here.
+      responses: {"200": {description: Imported}, "409": {description: Pack does not verify}}
