@@ -306,7 +306,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            eprintln!("usage: opgrok-mode-gate check | roadmap-md [--check] | concept new <APP> --baseline <APPENDIX> [--like <app>] | concept pin <concept-dir> --baseline <APPENDIX>\n       (run from repo root or set SUPERGROK_REPO)");
+            eprintln!("usage: opgrok-mode-gate check | roadmap-md [--check] | xai-audit | proofs status [--write [--promote]] | concept new <APP> --baseline <APPENDIX> [--like <app>] | concept pin <concept-dir> --baseline <APPENDIX> | concept layout --baseline <APPENDIX> [--write]\n       (run from repo root or set SUPERGROK_REPO)");
             ExitCode::from(1)
         }
     }

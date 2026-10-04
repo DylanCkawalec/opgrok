@@ -99,8 +99,13 @@ macOS). It is never built or run on this Linux box.
 | `bin-concept-desk verify-pack` | pack verifies (4 members, 5 claim certificates), tamper fails closed |
 | `opgrok-m4 verify concepts/bin-concept-desk` | READY: 15 of 15 checks pass; 70 docs listed; nothing copied |
 | `opgrok-sg status` (legacy CLI) | unchanged, works |
-| Toolchain, clippy, fmt, Python tests, Lean | see [`ENVIRONMENT.md`](ENVIRONMENT.md) |
+| Toolchain | rustup 1.29.1, rustc/cargo 1.85.1 (pinned in `rust-toolchain.toml`), clippy 0.1.85, rustfmt 1.8.0; paths and versions in [`ENVIRONMENT.md`](ENVIRONMENT.md) |
+| `cargo clippy --workspace --all-targets --locked -- -D warnings` | pass (0 warnings after fixing 6; one of them pre-dated the branch) |
+| `cargo fmt --all -- --check` | pass (after `cargo fmt --all`, its own commit; the base 95f3e82 already had 6 unformatted hunks) |
+| `tests/test_opgrok.py` (venv, offline) | pass: 61 passed, 0 failed (at base it stopped at the web section: no fastapi) |
+| `tests/test_harness_contract.py` (venv, offline) | fails, as at base: line 450 `abs_path` assert, from stale Mac `/Users/...` paths in box-local `core/binaries/test-harness-for-unit-checks` (gitignored, not modified) |
+| Lean (`ops/ci/lean-receipt.sh`) | `lake build --wfail` exit 0 on Lean 4.12.0; axiom audit with no `sorryAx`; C-G1, C-TB1, C-BO1 are `lean_verified` by `proofs/PROOF_RECEIPT.json` (about the Nat/List models, not the compiled Rust) |
 
-Not done yet: Lean proofs checked; HTTP feeds for Mode 1 (`m1.feed.http`); `m2.graph.collapse`;
+Not done yet: Lean models over u64 (exact saturation) and a Lean-to-Rust status/constants file; HTTP feeds for Mode 1 (`m1.feed.http`); `m2.graph.collapse`;
 concepts for correction, dispute, preprint, prior and vdr; the gateway (`room.*`, `memory.*`)
 as code; splitting the legacy factory binaries into modes.
