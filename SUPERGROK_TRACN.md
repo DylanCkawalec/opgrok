@@ -48,8 +48,8 @@ ops/scripts/supergrok_examples.sh   regenerate the whole example store (no netwo
 ```
 
 The Mode 3 staging ground and human view live in the sibling repo:
-`APPENDIX/opgrok-gateway/` (on the box: `/workspace/opgrok-work/APPENDIX`) (gateway, template, static preview) and one
-initialised prototype, `APPENDIX/m3-desk-not-seen/`.
+`APPENDIX/opgrok-gateway/` (gateway, template, static preview) and one initialised
+prototype, `APPENDIX/m3-desk-not-seen/`. On the review box, APPENDIX is `/workspace/opgrok-work/APPENDIX`.
 
 ## Run it
 
@@ -64,8 +64,20 @@ SUPERGROK_APPENDIX_DIR=../APPENDIX ./target/debug/opgrok-mode-gate check
 Live Mode 3 (not exercised in this tree): `cargo build -p opgrok-mode3-xai --features http`,
 set `XAI_API_KEY`, then `opgrok-m3 predict --request <req.json> --store <store>`.
 
-## Status (box run, 2026-10-03 PT)
+## Status (box run, 2026-10-03 PT, rustc/cargo 1.85.1)
 
-See the final report in the review notes for exact pass/fail counts. Not done yet: Lean
-proofs are stated, not checked; Mode 3 live HTTP never called; HTTP feeds for Mode 1 are
-planned; the legacy factory binaries are not yet split into modes.
+| Check | Result |
+|---|---|
+| `cargo build` (workspace, default features) | pass |
+| `cargo test` | pass: 50 tests (artifact 13, gate 4 + 1 workspace integration, mode1 5 + 3 e2e, mode2 11, mode3 13); legacy crates have 0 tests |
+| `opgrok-mode-gate check` | PASS, with and without `SUPERGROK_APPENDIX_DIR` |
+| `opgrok-mode-gate roadmap-md --check` | in sync |
+| `cargo build -p opgrok-mode3-xai --features http` | pass; live call never made; with no key it exits 1 with `XAI_API_KEY is not set` |
+| `opgrok-sg status` (legacy CLI) | unchanged, works |
+| `tests/test_opgrok.py`, `tests/test_harness_contract.py` | fail at baseline 95f3e82 too (missing `fastapi`; stale Mac paths / `partial_run` assert) |
+| `cargo clippy`, `cargo fmt` | not run: not installed on the box (no rustup) |
+| Lean `lake build` | not run: Lean not installed; statements are `lean_stated` only |
+
+Not done yet: Lean proofs checked; Mode 3 live HTTP call; HTTP feeds for Mode 1
+(`m1.feed.http`); `m2.graph.collapse`; splitting the legacy factory binaries into modes;
+the generated-harness template still passes the xAI key to `curl` in argv.
