@@ -25,6 +25,7 @@ B=target/debug
 C=concepts/bin-concept-update
 O="$C/docs/out"
 python3 "$C/inputs/make_catalogs.py"
+python3 "$C/inputs/make_schemas.py"
 python3 "$C/inputs/make_inputs.py"
 for s in "$C/inputs" "$C/inputs/scenarios/happy" "$C/inputs/scenarios/unacked" "$C/inputs/scenarios/gap"; do
   "$B/bin-concept-update" derive --scenario "$s" --write
@@ -36,6 +37,12 @@ mkdir -p "$O/runs"
 "$B/opgrok-m3" predict --request "$C/inputs/m3-request.json" --store "$O" --dry-run > "$O/runs/m3-dry-run-body.request.json"
 "$B/bin-concept-update" smoke --concept "$C" --now "$NOW"
 "$B/bin-concept-update" verify-pack --concept "$C"
+# JSON Schemas (draft 2020-12): room intake, packet, Questions, Asks, narrative, LP roll-up, STOP, KPI catalog
+PYJS="${PYTHON_JSONSCHEMA:-}"
+for cand in python3 "$ROOT/.venv/bin/python"; do
+  [[ -z "$PYJS" ]] && [[ -x "$(command -v "$cand" 2>/dev/null)" ]] && "$cand" -c "import jsonschema" 2>/dev/null && PYJS="$cand" || true
+done
+if [[ -n "$PYJS" ]]; then "$PYJS" "$C/inputs/validate_schemas.py"; else echo "validate_schemas: skipped (no python with jsonschema; set PYTHON_JSONSCHEMA)"; fi
 # the ten generic S0 Mode 2 circuits on Update's own definition + ERD + letter lines + pinned note bytes (all must PASS)
 (cd "$C" && "$ROOT/$B/opgrok-m2" suite --docs docs --app update --graph inputs/erd.graph.json \
    --letter inputs/letter.lines.json --sources inputs/sources --out-dir docs/out/mode2 > /dev/null)

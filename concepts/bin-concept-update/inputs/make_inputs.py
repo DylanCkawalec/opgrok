@@ -595,6 +595,29 @@ def letter_lines(g):
             "lines": L}
 
 
+def room_intake(scn, shas, feeds):
+    """The founder-side room intake as the API would receive it (docs/schemas/update-intake.schema.json)."""
+    notes = notes_rows(scn, shas["ledger"])
+    get = lambda subj, attr: next((r[4] for r in notes if r[0] == subj and r[1] == attr), None)
+    draft = [{"kpiRole": r[1][7:], "unit": r[3], "statedValue": str(r[4])} for r in draft_rows(scn)]
+    return {
+        "kind": "tracn.update-room-intake", "synthetic": SYN,
+        "room": {"roomId": "update.ferrow.2026-Q3", "issuerId": CO, "period": "2026-Q3", "cadence": "quarterly", "cutoff": "2026-10-02",
+                 "audience": "investors_of_record", "currency": "USD"},
+        "definitions": {"burn": "operating_net_burn", "arr": "12x_live_mrr"},
+        "exports": [{"feed": f["id"], "uri": f["uri"], "sha256": f["sha256"], "origin": "memory" if f["id"] in ("ferrow-sealed-update-q2", "ferrow-vdr-packet") else "owner",
+                     "asOf": f["as_of"]} for f in feeds if f["id"] != "update-kpi-derived"],
+        "memory": {"lastSealedUpdate": shas["q2_art"], "vdrPacket": shas["vdr_art"]},
+        "draft": draft,
+        "answers": [{"questionId": q, "answer": get(q, "answer")} for q in ("q.burn", "q.restate") if get(q, "answer")],
+        "asks": [{"id": "ask." + a, "type": a, "text": get("ask." + a, "text")} for a in ("intro", "hire", "help")],
+        "acknowledgements": sorted(r[1] for r in notes if r[0] == "ack"),
+        "absences": [{"slot": "slot.16_nrr.nrr", "absenceCode": "not_tracked", "reason": "cohort revenue not tracked yet"}]
+                    + ([{"slot": "slot.15_customers.customers", "absenceCode": "needs_evidence", "reason": "September CRM export not attached"}] if scn in ("contradiction", "unacked") else [])
+                    + ([{"slot": "slot.10_cash.cash", "absenceCode": "needs_evidence", "reason": "September bank statement not attached"}] if scn == "gap" else []),
+    }
+
+
 def refusal_fixtures(g):
     """Labeled refusal fixtures: the room graph with one forbidden change each (SYNTHETIC)."""
     import copy
@@ -674,6 +697,7 @@ def scenario(scn, root):
         b = led if fid == "ferrow-ledger" else (open(p, "rb").read() if os.path.exists(p) else b"")
         feeds.append({"id": fid, "kind": "dataset", "uri": uri, "version": "1", "sha256": sha(b) if b else "sha256:pending-derive",
                       "as_of": "2026-10-02", "description": "SYNTHETIC. " + desc, "record_schema": record_schema(fid)})
+    write(os.path.join(root, "update-intake.json"), (json.dumps(room_intake(scn, shas, feeds), indent=2) + "\n").encode())
     write(os.path.join(root, "feeds.json"), (json.dumps({"spec": "supergrok-tracn.feeds.v1", "feeds": feeds}, indent=2) + "\n").encode())
     g = erd(scn, shas)
     write(os.path.join(root, "erd.graph.json"), (json.dumps(g, indent=2) + "\n").encode())

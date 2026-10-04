@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tracn.update.ask.v1",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^ask\\.[a-z0-9_]+$"
+    },
+    "node": {
+      "type": "string",
+      "pattern": "^n\\.[a-z0-9_.]+$"
+    },
+    "type": {
+      "enum": [
+        "intro",
+        "hire",
+        "help"
+      ]
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "open",
+        "fulfilled",
+        "withdrawn"
+      ]
+    },
+    "trustState": {
+      "enum": [
+        "Saved",
+        "Draft",
+        "Needs evidence",
+        "Absence"
+      ]
+    },
+    "target": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "node",
+    "status",
+    "text",
+    "trustState",
+    "type"
+  ],
+  "additionalProperties": true,
+  "title": "Ask (typed node)",
+  "description": "What the founder asks of investors. Typed (intro, hire, help) so a fund can route it; never a figure."
+}

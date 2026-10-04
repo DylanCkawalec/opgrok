@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tracn.update.kpi-catalog.v1",
+  "title": "Update KPI catalog",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "tracn.update.kpi-catalog"
+    },
+    "note": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kpis": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "kpiRole": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "unit": {
+            "enum": [
+              "USD",
+              "count",
+              "pct",
+              "months",
+              "text",
+              "date",
+              "status",
+              "sha256"
+            ]
+          },
+          "slot": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "definition": {
+            "type": "string"
+          },
+          "formula": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "circuit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "constraint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "derivedAttribute": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "precision": {
+            "type": "string"
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "stated_vs_computed",
+                "period_over_period",
+                "update_vs_vdr_packet",
+                "rollforward"
+              ]
+            }
+          },
+          "absenceCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "visibleAnalog": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dealumAnalog": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ilpaAnalog": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lpRollup": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "absenceCodes",
+          "checks",
+          "circuit",
+          "constraint",
+          "dealumAnalog",
+          "definition",
+          "derivedAttribute",
+          "formula",
+          "ilpaAnalog",
+          "inputs",
+          "kpiRole",
+          "label",
+          "lpRollup",
+          "precision",
+          "required",
+          "slot",
+          "unit",
+          "visibleAnalog"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "typedNodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "note",
+          "schema"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "kind",
+    "kpis",
+    "typedNodes"
+  ],
+  "additionalProperties": true
+}
