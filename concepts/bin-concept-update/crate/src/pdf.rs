@@ -69,7 +69,7 @@ pub fn wrap(l: &str, width: usize) -> Vec<String> {
     let mut out = Vec::new();
     let mut cur = " ".repeat(indent);
     for w in l.split_whitespace() {
-        if cur.trim().len() > 0 && cur.len() + 1 + w.len() > width {
+        if !cur.trim().is_empty() && cur.len() + 1 + w.len() > width {
             out.push(cur);
             cur = " ".repeat(indent + 2);
         }
@@ -103,7 +103,7 @@ impl Doc {
         let (top, bottom) = (752i32, 54i32);
         let mut pages: Vec<String> = vec![String::new()];
         let mut y = top;
-        let mut push = |pages: &mut Vec<String>, y: &mut i32, lead: i32, body: String| {
+        let push = |pages: &mut Vec<String>, y: &mut i32, lead: i32, body: String| {
             if *y - lead < bottom {
                 pages.push(String::new());
                 *y = top;
@@ -128,7 +128,10 @@ impl Doc {
                             &mut pages,
                             &mut y,
                             lead as i32,
-                            format!("{rgb} rg\nBT /{f} {size} Tf 50 {{Y}} Td\n({}) Tj\nET\n", esc(&l)),
+                            format!(
+                                "{rgb} rg\nBT /{f} {size} Tf 50 {{Y}} Td\n({}) Tj\nET\n",
+                                esc(&l)
+                            ),
                         );
                     }
                 }
@@ -163,7 +166,9 @@ impl Doc {
             out.extend_from_slice(format!("{} 0 obj\n{o}\nendobj\n", i + 1).as_bytes());
         }
         let xref = out.len();
-        out.extend_from_slice(format!("xref\n0 {}\n0000000000 65535 f \n", objs.len() + 1).as_bytes());
+        out.extend_from_slice(
+            format!("xref\n0 {}\n0000000000 65535 f \n", objs.len() + 1).as_bytes(),
+        );
         for off in offsets {
             out.extend_from_slice(format!("{off:010} 00000 n \n").as_bytes());
         }
@@ -184,12 +189,14 @@ pub fn text_lines(pdf: &[u8]) -> Vec<String> {
     let s = String::from_utf8_lossy(pdf);
     s.lines()
         .filter_map(|l| {
-            l.strip_prefix('(').and_then(|r| r.rfind(") Tj").map(|e| {
-                r[..e]
-                    .replace("\\(", "(")
-                    .replace("\\)", ")")
-                    .replace("\\\\", "\\")
-            }))
+            l.strip_prefix('(').and_then(|r| {
+                r.rfind(") Tj").map(|e| {
+                    r[..e]
+                        .replace("\\(", "(")
+                        .replace("\\)", ")")
+                        .replace("\\\\", "\\")
+                })
+            })
         })
         .collect()
 }

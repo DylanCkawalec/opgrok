@@ -1217,6 +1217,256 @@
       }
     },
     {
+      "claim_id": "update.c71.cutoff-holds",
+      "text": "No locked Update element is dated or sourced after the 2026-10-02 cut-off",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.ev.ledger"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.cutoff.gate",
+        "docs": "../../../docs",
+        "app": "update",
+        "expect": "PASS",
+        "constraints": [
+          "C-CU1",
+          "C-CU2",
+          "C-CU3"
+        ]
+      }
+    },
+    {
+      "claim_id": "update.c72.collapse-holds",
+      "text": "Every Update node carries its collapse key and no two nodes share one (sealed Q2 cash and VDR cash stay two nodes)",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.pv.q2.cash",
+        "n.pv.vdr.cash"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.graph.collapse",
+        "docs": "../../../docs",
+        "app": "update",
+        "expect": "PASS",
+        "constraints": [
+          "C-CO1",
+          "C-CO2",
+          "C-CO3"
+        ]
+      }
+    },
+    {
+      "claim_id": "update.c73.lineup-projects",
+      "text": "The Update lineup projects: no Draft id prints, the spine is edges with Saved endpoints, printed nodes are shared",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.period.q3"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.lineup.project",
+        "docs": "../../../docs",
+        "app": "update",
+        "expect": "PASS",
+        "constraints": []
+      }
+    },
+    {
+      "claim_id": "update.c74.letter-subset",
+      "text": "Every packet letter line names only printed nodes and edges",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.letter.subset",
+        "docs": "../../../docs",
+        "app": "update",
+        "expect": "PASS",
+        "constraints": [
+          "C-LS1",
+          "C-LS2",
+          "C-LS3"
+        ],
+        "letter": "letter.lines.json"
+      }
+    },
+    {
+      "claim_id": "update.c75.letter-numerals-bound",
+      "text": "Every figure in the packet letter lines is the value of a Saved node the line names",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.kpi.q3.mrr"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.numerals.scan",
+        "docs": "../../../docs",
+        "app": "update",
+        "expect": "PASS",
+        "constraints": [
+          "C-NU1",
+          "C-NU2",
+          "C-NU3"
+        ],
+        "letter": "letter.lines.json"
+      }
+    },
+    {
+      "claim_id": "update.c76.answers-quote-notes",
+      "text": "Each remembered investor answer is a verbatim quote of the pinned room-notes bytes",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.q.burn",
+        "n.q.restate"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.quote.in_bytes",
+        "docs": "../../../docs",
+        "app": "update",
+        "expect": "PASS",
+        "constraints": [
+          "C-QB1",
+          "C-QB2"
+        ],
+        "sources": "sources"
+      }
+    },
+    {
+      "claim_id": "update.c77.average-refused",
+      "text": "The Update ban scan refuses an AVERAGE edge that blends the sealed and the ledger Q2 cash",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.pv.q2.cash"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.ban.scan",
+        "docs": "../../../docs",
+        "app": "update",
+        "expect": "FAIL",
+        "constraints": [
+          "C-BN1"
+        ],
+        "graph": "fixtures/average-edge.graph.json"
+      }
+    },
+    {
+      "claim_id": "update.c78.restate-refused",
+      "text": "The Update ban scan refuses a RESTATE_SILENT edge (a sealed figure is never edited)",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.pv.q2.cash"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.ban.scan",
+        "docs": "../../../docs",
+        "app": "update",
+        "expect": "FAIL",
+        "constraints": [
+          "C-BN1"
+        ],
+        "graph": "fixtures/restate-silent.graph.json"
+      }
+    },
+    {
+      "claim_id": "update.c79.forecast-refused",
+      "text": "The Update ban scan refuses a helper-made forecast node and a pcvc-origin figure",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.ban.scan",
+        "docs": "../../../docs",
+        "app": "update",
+        "expect": "FAIL",
+        "constraints": [
+          "C-BN2",
+          "C-BN4",
+          "C-BN5"
+        ],
+        "graph": "fixtures/pcvc-forecast.graph.json"
+      }
+    },
+    {
+      "claim_id": "update.c80.roughly-refused",
+      "text": "A letter line that says runway is roughly 18 months is refused twice: an unbound numeral and a banned hedge token",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.numerals.scan",
+        "docs": "../../../docs",
+        "app": "update",
+        "expect": "FAIL",
+        "constraints": [
+          "C-NU3"
+        ],
+        "letter": "fixtures/roughly.letter.json"
+      }
+    },
+    {
+      "claim_id": "update.c81.hedge-token-refused",
+      "text": "The Update ban scan refuses the hedge token in that letter line",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.ban.scan",
+        "docs": "../../../docs",
+        "app": "update",
+        "expect": "FAIL",
+        "constraints": [
+          "C-BN6"
+        ],
+        "letter": "fixtures/roughly.letter.json"
+      }
+    },
+    {
+      "claim_id": "update.c82.after-cutoff-refused",
+      "text": "The cutoff gate refuses a ledger export observed after the cut-off",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.ev.ledger"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.cutoff.gate",
+        "docs": "../../../docs",
+        "app": "update",
+        "expect": "FAIL",
+        "constraints": [
+          "C-CU2"
+        ],
+        "graph": "fixtures/after-cutoff.graph.json"
+      }
+    },
+    {
+      "claim_id": "update.c83.grammar-full",
+      "kind": "grammar_conforms",
+      "text": "The Update ERD conforms to the full Update grammar (kinds, verbs, endpoints, record shapes, property names, vocabularies)",
+      "entity_ids": [],
+      "relation_ids": [
+        "e.src.q3.mrr"
+      ],
+      "params": {
+        "docs": "../../../docs",
+        "app": "update",
+        "require": []
+      }
+    },
+    {
       "claim_id": "update.c70.graph-sound",
       "kind": "graph_structure",
       "text": "The update room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC/RESTATE_SILENT/ESTIMATE, lineup resolves, spine is edges, no Draft in the lineup",

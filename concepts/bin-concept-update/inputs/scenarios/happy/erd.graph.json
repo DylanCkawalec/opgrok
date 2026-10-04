@@ -20,11 +20,11 @@
       "fam": "fact",
       "trust": "Saved",
       "share": "workspace",
-      "key": "issuerId:ferrow-systems",
-      "collapse": "issuerId:ferrow-systems",
+      "key": "ferrow-systems",
       "name": "Ferrow Systems Inc. (SYNTHETIC)",
       "p": {
-        "issuerId": "ferrow-systems"
+        "issuerId": "ferrow-systems",
+        "legalName": "Ferrow Systems Inc. (SYNTHETIC)"
       }
     },
     {
@@ -33,13 +33,14 @@
       "fam": "classification",
       "trust": "Saved",
       "share": "workspace",
-      "key": "room:update.ferrow.2026-Q3",
-      "collapse": "room:update.ferrow.2026-Q3",
+      "key": "update.ferrow.2026-Q3",
       "name": "Q3 2026 update room",
       "p": {
+        "roomId": "update.ferrow.2026-Q3",
         "cadence": "quarterly",
         "cutoff": "2026-10-02",
-        "audience": "investors_of_record"
+        "audience": "investors_of_record",
+        "period": "2026-Q3"
       }
     },
     {
@@ -47,11 +48,14 @@
       "kind": "investor",
       "fam": "pointer",
       "trust": "Saved",
-      "share": "profile-only",
-      "key": "holder:larkspur-seed-fund-i",
-      "collapse": "holder:larkspur-seed-fund-i",
+      "share": "pointer",
+      "key": "larkspur-seed-fund-i",
       "name": "Larkspur Seed Fund I (SYNTHETIC)",
-      "p": {}
+      "p": {
+        "holderId": "larkspur-seed-fund-i",
+        "fundName": "Larkspur Seed Fund I (SYNTHETIC)",
+        "instrument": "series_seed_preferred"
+      }
     },
     {
       "id": "n.period.q1",
@@ -59,10 +63,14 @@
       "fam": "classification",
       "trust": "Saved",
       "share": "workspace",
-      "key": "period:2026-Q1",
-      "collapse": "period:2026-Q1",
+      "key": "2026-Q1",
       "name": "2026-Q1",
-      "p": {}
+      "p": {
+        "periodId": "2026-Q1",
+        "start": "2026-01-01",
+        "end": "2026-03-31",
+        "kind": "quarter"
+      }
     },
     {
       "id": "n.period.q2",
@@ -70,10 +78,14 @@
       "fam": "classification",
       "trust": "Saved",
       "share": "workspace",
-      "key": "period:2026-Q2",
-      "collapse": "period:2026-Q2",
+      "key": "2026-Q2",
       "name": "2026-Q2",
-      "p": {}
+      "p": {
+        "periodId": "2026-Q2",
+        "start": "2026-04-01",
+        "end": "2026-06-30",
+        "kind": "quarter"
+      }
     },
     {
       "id": "n.period.q3",
@@ -81,10 +93,14 @@
       "fam": "classification",
       "trust": "Saved",
       "share": "workspace",
-      "key": "period:2026-Q3",
-      "collapse": "period:2026-Q3",
+      "key": "2026-Q3",
       "name": "2026-Q3",
-      "p": {}
+      "p": {
+        "periodId": "2026-Q3",
+        "start": "2026-07-01",
+        "end": "2026-09-30",
+        "kind": "quarter"
+      }
     },
     {
       "id": "n.ev.ledger",
@@ -92,10 +108,14 @@
       "fam": "evidence",
       "trust": "Saved",
       "share": "workspace",
-      "key": "file:ferrow-ledger.v1.csv",
-      "collapse": "file:ferrow-ledger.v1.csv",
+      "key": "sha256:56cbaf1575fbf43a92dab6776fe0ceb7d4fe3e7d36d51680532ee3ce54596e7a",
       "name": "Owner ledger export (bank, billing, GL, HRIS, CRM)",
-      "p": {}
+      "p": {
+        "filename": "ferrow-ledger.v1.csv",
+        "sha256": "sha256:56cbaf1575fbf43a92dab6776fe0ceb7d4fe3e7d36d51680532ee3ce54596e7a",
+        "origin": "owner",
+        "asOf": "2026-10-02"
+      }
     },
     {
       "id": "n.ev.notes",
@@ -103,10 +123,14 @@
       "fam": "evidence",
       "trust": "Saved",
       "share": "workspace",
-      "key": "file:ferrow-room-notes.v1.csv",
-      "collapse": "file:ferrow-room-notes.v1.csv",
+      "key": "sha256:280cc9bea04bc3cde834bf8b3d2aad8c89210a1b380cdd41fe8ef023f6d264ff",
       "name": "Owner room notes (answers, asks, locks)",
-      "p": {}
+      "p": {
+        "filename": "ferrow-room-notes.v1.csv",
+        "sha256": "sha256:280cc9bea04bc3cde834bf8b3d2aad8c89210a1b380cdd41fe8ef023f6d264ff",
+        "origin": "owner",
+        "asOf": "2026-10-02"
+      }
     },
     {
       "id": "n.ev.draft",
@@ -114,32 +138,44 @@
       "fam": "evidence",
       "trust": "Draft",
       "share": "workspace",
-      "key": "file:ferrow-update-draft-2026-Q3.v1.csv",
-      "collapse": "file:ferrow-update-draft-2026-Q3.v1.csv",
+      "key": "sha256:031941588ff92f0e193a05e2bf7732407f3173c6432835e14207b4b1eb88f79b",
       "name": "Founder's draft figures",
-      "p": {}
+      "p": {
+        "filename": "ferrow-update-draft-2026-Q3.v1.csv",
+        "sha256": "sha256:031941588ff92f0e193a05e2bf7732407f3173c6432835e14207b4b1eb88f79b",
+        "origin": "owner",
+        "asOf": "2026-10-01"
+      }
     },
     {
       "id": "n.pk.vdr",
       "kind": "packet",
       "fam": "pointer",
       "trust": "Saved",
-      "share": "workspace",
-      "key": "packet:vdr.ferrow-seed-2026",
-      "collapse": "packet:vdr.ferrow-seed-2026",
+      "share": "pointer",
+      "key": "sha256:88e9d9a0f9d01771306fe52ebcb898734e78a02a8cfd19a5365ec7d3627d1a29",
       "name": "Sealed VDR deal artifact (2026-03-31)",
-      "p": {}
+      "p": {
+        "packetKind": "vdr_deal_artifact",
+        "roomId": "vdr.ferrow-seed-2026",
+        "asOf": "2026-03-31",
+        "contentHash": "sha256:88e9d9a0f9d01771306fe52ebcb898734e78a02a8cfd19a5365ec7d3627d1a29"
+      }
     },
     {
       "id": "n.pk.q2",
       "kind": "packet",
       "fam": "pointer",
       "trust": "Saved",
-      "share": "workspace",
-      "key": "packet:update.ferrow.2026-Q2",
-      "collapse": "packet:update.ferrow.2026-Q2",
+      "share": "pointer",
+      "key": "sha256:47d7bb9c6b7f3a80a54d7f91310380d0874baa1b1ffc3174cd2574a777a20e90",
       "name": "Sealed Q2 2026 update packet",
-      "p": {}
+      "p": {
+        "packetKind": "update_packet",
+        "roomId": "update.ferrow.2026-Q2",
+        "asOf": "2026-07-02",
+        "contentHash": "sha256:47d7bb9c6b7f3a80a54d7f91310380d0874baa1b1ffc3174cd2574a777a20e90"
+      }
     },
     {
       "id": "n.kpi.q3.mrr",
@@ -147,12 +183,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:mrr|2026-Q3|ledger",
-      "collapse": "kpi:mrr|2026-Q3|ledger",
+      "key": "mrr~2026-Q3~ledger",
       "name": "MRR at period end",
       "p": {
         "kpiRole": "mrr",
-        "period": "2026-Q3"
+        "period": "2026-Q3",
+        "source": "ledger",
+        "value": 163400,
+        "unit": "USD",
+        "lockId": "update.c01.mrr-q3"
       }
     },
     {
@@ -161,12 +200,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:arr|2026-Q3|ledger",
-      "collapse": "kpi:arr|2026-Q3|ledger",
+      "key": "arr~2026-Q3~ledger",
       "name": "ARR (12 x MRR)",
       "p": {
         "kpiRole": "arr",
-        "period": "2026-Q3"
+        "period": "2026-Q3",
+        "source": "ledger",
+        "value": 1960800,
+        "unit": "USD",
+        "lockId": "update.c11.arr-q3"
       }
     },
     {
@@ -175,12 +217,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:revenue|2026-Q3|ledger",
-      "collapse": "kpi:revenue|2026-Q3|ledger",
+      "key": "revenue~2026-Q3~ledger",
       "name": "Revenue (quarter)",
       "p": {
         "kpiRole": "revenue",
-        "period": "2026-Q3"
+        "period": "2026-Q3",
+        "source": "ledger",
+        "value": 479400,
+        "unit": "USD",
+        "lockId": "update.c10.revenue-q3"
       }
     },
     {
@@ -189,12 +234,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:growth|2026-Q3|ledger",
-      "collapse": "kpi:growth|2026-Q3|ledger",
+      "key": "growth~2026-Q3~ledger",
       "name": "MRR growth QoQ",
       "p": {
         "kpiRole": "growth",
-        "period": "2026-Q3"
+        "period": "2026-Q3",
+        "source": "ledger",
+        "value": 15.2,
+        "unit": "pct",
+        "lockId": "update.c12.growth-q3"
       }
     },
     {
@@ -203,12 +251,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:cash|2026-Q3|ledger",
-      "collapse": "kpi:cash|2026-Q3|ledger",
+      "key": "cash~2026-Q3~ledger",
       "name": "Bank cash at period end",
       "p": {
         "kpiRole": "cash",
-        "period": "2026-Q3"
+        "period": "2026-Q3",
+        "source": "ledger",
+        "value": 4802900,
+        "unit": "USD",
+        "lockId": "update.c02.cash-q3"
       }
     },
     {
@@ -217,12 +268,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:burn|2026-Q3|ledger",
-      "collapse": "kpi:burn|2026-Q3|ledger",
+      "key": "burn~2026-Q3~ledger",
       "name": "Net burn (T3M mean)",
       "p": {
         "kpiRole": "burn",
-        "period": "2026-Q3"
+        "period": "2026-Q3",
+        "source": "ledger",
+        "value": 303033.33,
+        "unit": "USD",
+        "lockId": "update.c13.burn-q3"
       }
     },
     {
@@ -231,12 +285,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:runway|2026-Q3|ledger",
-      "collapse": "kpi:runway|2026-Q3|ledger",
+      "key": "runway~2026-Q3~ledger",
       "name": "Runway (months)",
       "p": {
         "kpiRole": "runway",
-        "period": "2026-Q3"
+        "period": "2026-Q3",
+        "source": "ledger",
+        "value": 15.8,
+        "unit": "months",
+        "lockId": "update.c14.runway-q3"
       }
     },
     {
@@ -245,12 +302,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:headcount|2026-Q3|ledger",
-      "collapse": "kpi:headcount|2026-Q3|ledger",
+      "key": "headcount~2026-Q3~ledger",
       "name": "Headcount",
       "p": {
         "kpiRole": "headcount",
-        "period": "2026-Q3"
+        "period": "2026-Q3",
+        "source": "ledger",
+        "value": 22,
+        "unit": "count",
+        "lockId": "update.c03.headcount-q3"
       }
     },
     {
@@ -259,12 +319,12 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:customers|2026-Q3|ledger",
-      "collapse": "kpi:customers|2026-Q3|ledger",
+      "key": "customers~2026-Q3~ledger",
       "name": "Customers",
       "p": {
         "kpiRole": "customers",
-        "period": "2026-Q3"
+        "period": "2026-Q3",
+        "source": "ledger"
       }
     },
     {
@@ -273,12 +333,13 @@
       "fam": "measurement",
       "trust": "Absence",
       "share": "workspace",
-      "key": "kpi:nrr|2026-Q3|ledger",
-      "collapse": "kpi:nrr|2026-Q3|ledger",
+      "key": "nrr~2026-Q3~ledger",
       "name": "Net revenue retention",
       "p": {
         "kpiRole": "nrr",
-        "period": "2026-Q3"
+        "period": "2026-Q3",
+        "source": "ledger",
+        "absenceCode": "not_tracked"
       }
     },
     {
@@ -287,12 +348,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:mrr|2026-Q2|ledger",
-      "collapse": "kpi:mrr|2026-Q2|ledger",
+      "key": "mrr~2026-Q2~ledger",
       "name": "MRR at 2026-06-30",
       "p": {
         "kpiRole": "mrr",
-        "period": "2026-Q2"
+        "period": "2026-Q2",
+        "source": "ledger",
+        "value": 141900,
+        "unit": "USD",
+        "lockId": "update.c05.mrr-q2"
       }
     },
     {
@@ -301,12 +365,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:cash|2026-Q2|ledger",
-      "collapse": "kpi:cash|2026-Q2|ledger",
+      "key": "cash~2026-Q2~ledger",
       "name": "Bank cash at 2026-06-30",
       "p": {
         "kpiRole": "cash",
-        "period": "2026-Q2"
+        "period": "2026-Q2",
+        "source": "ledger",
+        "value": 5712000,
+        "unit": "USD",
+        "lockId": "update.c06.cash-q2"
       }
     },
     {
@@ -315,12 +382,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:runway|2026-Q2|ledger",
-      "collapse": "kpi:runway|2026-Q2|ledger",
+      "key": "runway~2026-Q2~ledger",
       "name": "Runway at Q2 (restated)",
       "p": {
         "kpiRole": "runway",
-        "period": "2026-Q2"
+        "period": "2026-Q2",
+        "source": "ledger",
+        "value": 20.6,
+        "unit": "months",
+        "lockId": "update.c17.runway-q2"
       }
     },
     {
@@ -329,12 +399,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:arr|2026-Q1|ledger",
-      "collapse": "kpi:arr|2026-Q1|ledger",
+      "key": "arr~2026-Q1~ledger",
       "name": "ARR at 2026-03-31 (live MRR x 12)",
       "p": {
         "kpiRole": "arr",
-        "period": "2026-Q1"
+        "period": "2026-Q1",
+        "source": "ledger",
+        "value": 1488000,
+        "unit": "USD",
+        "lockId": "update.c16.arr-q1"
       }
     },
     {
@@ -343,12 +416,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:cash|2026-Q1|ledger",
-      "collapse": "kpi:cash|2026-Q1|ledger",
+      "key": "cash~2026-Q1~ledger",
       "name": "Bank cash at 2026-03-31",
       "p": {
         "kpiRole": "cash",
-        "period": "2026-Q1"
+        "period": "2026-Q1",
+        "source": "ledger",
+        "value": 6541700,
+        "unit": "USD",
+        "lockId": "update.c07.cash-q1"
       }
     },
     {
@@ -357,12 +433,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:headcount|2026-Q1|ledger",
-      "collapse": "kpi:headcount|2026-Q1|ledger",
+      "key": "headcount~2026-Q1~ledger",
       "name": "Headcount at 2026-03-31",
       "p": {
         "kpiRole": "headcount",
-        "period": "2026-Q1"
+        "period": "2026-Q1",
+        "source": "ledger",
+        "value": 14,
+        "unit": "count",
+        "lockId": "update.c08.headcount-q1"
       }
     },
     {
@@ -371,12 +450,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:mrr|q2|sealed",
-      "collapse": "kpi:mrr|q2|sealed",
+      "key": "mrr~2026-Q2~sealed_q2",
       "name": "Sealed Q2 MRR",
       "p": {
         "kpiRole": "mrr",
-        "origin": "sealed_packet"
+        "period": "2026-Q2",
+        "source": "sealed_q2",
+        "value": 141900,
+        "unit": "USD",
+        "lockId": "update.c46.sealed-q2-mrr"
       }
     },
     {
@@ -385,12 +467,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:cash|q2|sealed",
-      "collapse": "kpi:cash|q2|sealed",
+      "key": "cash~2026-Q2~sealed_q2",
       "name": "Sealed Q2 cash",
       "p": {
         "kpiRole": "cash",
-        "origin": "sealed_packet"
+        "period": "2026-Q2",
+        "source": "sealed_q2",
+        "value": 5712000,
+        "unit": "USD",
+        "lockId": "update.c45.sealed-q2-cash"
       }
     },
     {
@@ -399,12 +484,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:runway|q2|sealed",
-      "collapse": "kpi:runway|q2|sealed",
+      "key": "runway~2026-Q2~sealed_q2",
       "name": "Sealed Q2 runway",
       "p": {
         "kpiRole": "runway",
-        "origin": "sealed_packet"
+        "period": "2026-Q2",
+        "source": "sealed_q2",
+        "value": 20.6,
+        "unit": "months",
+        "lockId": "update.c47.sealed-q2-runway"
       }
     },
     {
@@ -413,12 +501,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:arr|vdr|sealed",
-      "collapse": "kpi:arr|vdr|sealed",
+      "key": "arr~2026-Q1~sealed_vdr",
       "name": "VDR ARR",
       "p": {
         "kpiRole": "arr",
-        "origin": "sealed_packet"
+        "period": "2026-Q1",
+        "source": "sealed_vdr",
+        "value": 1488000,
+        "unit": "USD",
+        "lockId": "update.c40.vdr-arr"
       }
     },
     {
@@ -427,12 +518,15 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:cash|vdr|sealed",
-      "collapse": "kpi:cash|vdr|sealed",
+      "key": "cash~2026-Q1~sealed_vdr",
       "name": "VDR cash",
       "p": {
         "kpiRole": "cash",
-        "origin": "sealed_packet"
+        "period": "2026-Q1",
+        "source": "sealed_vdr",
+        "value": 6541700,
+        "unit": "USD",
+        "lockId": "update.c41.vdr-cash"
       }
     },
     {
@@ -441,168 +535,191 @@
       "fam": "measurement",
       "trust": "Saved",
       "share": "workspace",
-      "key": "kpi:headcount|vdr|sealed",
-      "collapse": "kpi:headcount|vdr|sealed",
+      "key": "headcount~2026-Q1~sealed_vdr",
       "name": "VDR headcount",
       "p": {
         "kpiRole": "headcount",
-        "origin": "sealed_packet"
+        "period": "2026-Q1",
+        "source": "sealed_vdr",
+        "value": 14,
+        "unit": "count",
+        "lockId": "update.c42.vdr-headcount"
       }
     },
     {
       "id": "n.st.mrr",
       "kind": "statement",
-      "fam": "fact",
+      "fam": "assertion",
       "trust": "Draft",
       "share": "workspace",
-      "key": "statement:mrr|2026-Q3|founder",
-      "collapse": "statement:mrr|2026-Q3|founder",
+      "key": "mrr~2026-Q3~founder",
       "name": "Founder states mrr",
       "p": {
-        "kpiRole": "mrr"
+        "kpiRole": "mrr",
+        "period": "2026-Q3",
+        "author": "founder"
       }
     },
     {
       "id": "n.st.arr",
       "kind": "statement",
-      "fam": "fact",
+      "fam": "assertion",
       "trust": "Draft",
       "share": "workspace",
-      "key": "statement:arr|2026-Q3|founder",
-      "collapse": "statement:arr|2026-Q3|founder",
+      "key": "arr~2026-Q3~founder",
       "name": "Founder states arr",
       "p": {
-        "kpiRole": "arr"
+        "kpiRole": "arr",
+        "period": "2026-Q3",
+        "author": "founder"
       }
     },
     {
       "id": "n.st.revenue",
       "kind": "statement",
-      "fam": "fact",
+      "fam": "assertion",
       "trust": "Draft",
       "share": "workspace",
-      "key": "statement:revenue|2026-Q3|founder",
-      "collapse": "statement:revenue|2026-Q3|founder",
+      "key": "revenue~2026-Q3~founder",
       "name": "Founder states revenue",
       "p": {
-        "kpiRole": "revenue"
+        "kpiRole": "revenue",
+        "period": "2026-Q3",
+        "author": "founder"
       }
     },
     {
       "id": "n.st.growth",
       "kind": "statement",
-      "fam": "fact",
+      "fam": "assertion",
       "trust": "Draft",
       "share": "workspace",
-      "key": "statement:growth|2026-Q3|founder",
-      "collapse": "statement:growth|2026-Q3|founder",
+      "key": "growth~2026-Q3~founder",
       "name": "Founder states growth",
       "p": {
-        "kpiRole": "growth"
+        "kpiRole": "growth",
+        "period": "2026-Q3",
+        "author": "founder"
       }
     },
     {
       "id": "n.st.cash",
       "kind": "statement",
-      "fam": "fact",
+      "fam": "assertion",
       "trust": "Draft",
       "share": "workspace",
-      "key": "statement:cash|2026-Q3|founder",
-      "collapse": "statement:cash|2026-Q3|founder",
+      "key": "cash~2026-Q3~founder",
       "name": "Founder states cash",
       "p": {
-        "kpiRole": "cash"
+        "kpiRole": "cash",
+        "period": "2026-Q3",
+        "author": "founder"
       }
     },
     {
       "id": "n.st.burn",
       "kind": "statement",
-      "fam": "fact",
+      "fam": "assertion",
       "trust": "Draft",
       "share": "workspace",
-      "key": "statement:burn|2026-Q3|founder",
-      "collapse": "statement:burn|2026-Q3|founder",
+      "key": "burn~2026-Q3~founder",
       "name": "Founder states burn",
       "p": {
-        "kpiRole": "burn"
+        "kpiRole": "burn",
+        "period": "2026-Q3",
+        "author": "founder"
       }
     },
     {
       "id": "n.st.runway",
       "kind": "statement",
-      "fam": "fact",
+      "fam": "assertion",
       "trust": "Draft",
       "share": "workspace",
-      "key": "statement:runway|2026-Q3|founder",
-      "collapse": "statement:runway|2026-Q3|founder",
+      "key": "runway~2026-Q3~founder",
       "name": "Founder states runway",
       "p": {
-        "kpiRole": "runway"
+        "kpiRole": "runway",
+        "period": "2026-Q3",
+        "author": "founder"
       }
     },
     {
       "id": "n.st.headcount",
       "kind": "statement",
-      "fam": "fact",
+      "fam": "assertion",
       "trust": "Draft",
       "share": "workspace",
-      "key": "statement:headcount|2026-Q3|founder",
-      "collapse": "statement:headcount|2026-Q3|founder",
+      "key": "headcount~2026-Q3~founder",
       "name": "Founder states headcount",
       "p": {
-        "kpiRole": "headcount"
+        "kpiRole": "headcount",
+        "period": "2026-Q3",
+        "author": "founder"
       }
     },
     {
       "id": "n.st.customers",
       "kind": "statement",
-      "fam": "fact",
+      "fam": "assertion",
       "trust": "Draft",
       "share": "workspace",
-      "key": "statement:customers|2026-Q3|founder",
-      "collapse": "statement:customers|2026-Q3|founder",
+      "key": "customers~2026-Q3~founder",
       "name": "Founder states customers",
       "p": {
-        "kpiRole": "customers"
+        "kpiRole": "customers",
+        "period": "2026-Q3",
+        "author": "founder"
       }
     },
     {
       "id": "n.q.burn",
       "kind": "question",
-      "fam": "classification",
+      "fam": "assertion",
       "trust": "Saved",
       "share": "workspace",
-      "key": "question:q.burn",
-      "collapse": "question:q.burn",
+      "key": "q.burn",
       "name": "What drove the August burn step-up?",
       "p": {
-        "status": "answered"
+        "questionId": "q.burn",
+        "status": "answered",
+        "askedBy": "investor",
+        "answer": "Two senior hires started in August and the annual insurance premium was prepaid [n.kpi.q3.burn].",
+        "quote": "Two senior hires started in August and the annual insurance premium was prepaid [n.kpi.q3.burn].",
+        "sourceSha256": "sha256:280cc9bea04bc3cde834bf8b3d2aad8c89210a1b380cdd41fe8ef023f6d264ff",
+        "firstAnswered": "2026-Q3"
       }
     },
     {
       "id": "n.q.restate",
       "kind": "question",
-      "fam": "classification",
+      "fam": "assertion",
       "trust": "Saved",
       "share": "workspace",
-      "key": "question:q.restate",
-      "collapse": "question:q.restate",
+      "key": "q.restate",
       "name": "Is the restated June cash balance final?",
       "p": {
-        "status": "answered"
+        "questionId": "q.restate",
+        "status": "answered",
+        "askedBy": "investor",
+        "answer": "Yes. The June bank statement is the figure of record [n.kpi.q2.cash]; the sealed Q2 figure [n.pv.q2.cash] counted an uncleared deposit. Both stay on the record.",
+        "quote": "Yes. The June bank statement is the figure of record [n.kpi.q2.cash]; the sealed Q2 figure [n.pv.q2.cash] counted an uncleared deposit. Both stay on the record.",
+        "sourceSha256": "sha256:280cc9bea04bc3cde834bf8b3d2aad8c89210a1b380cdd41fe8ef023f6d264ff",
+        "firstAnswered": "2026-Q3"
       }
     },
     {
       "id": "n.q.pipeline",
       "kind": "question",
-      "fam": "classification",
+      "fam": "assertion",
       "trust": "Draft",
       "share": "workspace",
-      "key": "question:q.pipeline",
-      "collapse": "question:q.pipeline",
+      "key": "q.pipeline",
       "name": "When does the fleet pilot convert?",
       "p": {
-        "status": "open"
+        "questionId": "q.pipeline",
+        "status": "open",
+        "askedBy": "investor"
       }
     },
     {
@@ -611,11 +728,12 @@
       "fam": "classification",
       "trust": "Saved",
       "share": "workspace",
-      "key": "ask:intro|larkspur-seed-fund-i",
-      "collapse": "ask:intro|larkspur-seed-fund-i",
+      "key": "intro~heads-of-ops-regional-grocery-fleets",
       "name": "Ask: intro",
       "p": {
-        "askType": "intro"
+        "askType": "intro",
+        "target": "heads-of-ops-regional-grocery-fleets",
+        "status": "open"
       }
     },
     {
@@ -624,11 +742,12 @@
       "fam": "classification",
       "trust": "Saved",
       "share": "workspace",
-      "key": "ask:hire|larkspur-seed-fund-i",
-      "collapse": "ask:hire|larkspur-seed-fund-i",
+      "key": "hire~vp-sales-mid-market-logistics",
       "name": "Ask: hire",
       "p": {
-        "askType": "hire"
+        "askType": "hire",
+        "target": "vp-sales-mid-market-logistics",
+        "status": "open"
       }
     },
     {
@@ -637,46 +756,51 @@
       "fam": "classification",
       "trust": "Saved",
       "share": "workspace",
-      "key": "ask:help|larkspur-seed-fund-i",
-      "collapse": "ask:help|larkspur-seed-fund-i",
+      "key": "help~soc2-type2-auditor-reference",
       "name": "Ask: help",
       "p": {
-        "askType": "help"
+        "askType": "help",
+        "target": "soc2-type2-auditor-reference",
+        "status": "open"
       }
     },
     {
       "id": "n.ms.soc2",
       "kind": "milestone",
-      "fam": "fact",
+      "fam": "assertion",
       "trust": "Saved",
       "share": "workspace",
-      "key": "milestone:soc2-type1",
-      "collapse": "milestone:soc2-type1",
+      "key": "ms.soc2",
       "name": "SOC 2 Type I report issued",
-      "p": {}
+      "p": {
+        "milestoneId": "ms.soc2",
+        "date": "2026-08-14"
+      }
     },
     {
       "id": "n.ms.pilot",
       "kind": "milestone",
-      "fam": "fact",
+      "fam": "assertion",
       "trust": "Saved",
       "share": "workspace",
-      "key": "milestone:pilot-signed",
-      "collapse": "milestone:pilot-signed",
+      "key": "ms.pilot",
       "name": "Paid pilot signed",
-      "p": {}
+      "p": {
+        "milestoneId": "ms.pilot",
+        "date": "2026-09-22"
+      }
     },
     {
       "id": "n.narrative",
       "kind": "narrative",
-      "fam": "fact",
+      "fam": "assertion",
       "trust": "Draft",
       "share": "workspace",
-      "key": "narrative:2026-Q3",
-      "collapse": "narrative:2026-Q3",
+      "key": "2026-Q3",
       "name": "Highlights and lowlights prose (helper Draft)",
       "p": {
-        "provenance": "generated"
+        "period": "2026-Q3",
+        "scan": "numerals.scan"
       }
     },
     {
@@ -684,11 +808,13 @@
       "kind": "lp_report",
       "fam": "pointer",
       "trust": "Saved",
-      "share": "workspace",
-      "key": "lp:larkspur-seed-fund-i|2026-Q3",
-      "collapse": "lp:larkspur-seed-fund-i|2026-Q3",
+      "share": "pointer",
+      "key": "larkspur-seed-fund-i~2026-Q3",
       "name": "LP portfolio roll-up row",
-      "p": {}
+      "p": {
+        "holderId": "larkspur-seed-fund-i",
+        "period": "2026-Q3"
+      }
     }
   ],
   "edges": [
@@ -1093,7 +1219,7 @@
       "v": "RECONCILES",
       "from": "n.st.runway",
       "to": "n.kpi.q3.runway",
-      "fam": "spine",
+      "fam": "support",
       "trust": "Saved",
       "p": {
         "averaged": false
@@ -1439,7 +1565,6 @@
       "e.der.q3.runway.q3.burn",
       "e.der.q2.runway.q2.cash",
       "e.rf.q3",
-      "e.r.st.runway",
       "e.r.q2.cash",
       "e.r.q2.runway",
       "e.r.vdr.arr",
@@ -1463,6 +1588,7 @@
       "e.mi.q3.runway",
       "e.mi.q3.headcount",
       "e.mi.q3.customers",
+      "e.r.st.runway",
       "e.in.q2.mrr",
       "e.in.q2.cash",
       "e.in.q2.runway",

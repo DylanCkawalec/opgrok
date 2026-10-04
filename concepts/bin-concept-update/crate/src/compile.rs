@@ -162,6 +162,7 @@ pub struct Cover {
     pub verdict: CertVerdict,
 }
 
+#[allow(dead_code)] // fields kept for trace and preview callers
 pub struct Compiled {
     pub status: String,
     pub blockers: Vec<String>,
@@ -313,8 +314,14 @@ pub fn compile(
             .map(|c| format!("{} {}", verdict_str(c.verdict), c.cert_id))
             .collect();
         let (t, w) = match declared {
-            "Absence" if all_cert => ("Absence", "typed Absence recorded by the owner (certified)".to_string()),
-            "Absence" => ("Needs evidence", "Absence declared but not recorded".to_string()),
+            "Absence" if all_cert => (
+                "Absence",
+                "typed Absence recorded by the owner (certified)".to_string(),
+            ),
+            "Absence" => (
+                "Needs evidence",
+                "Absence declared but not recorded".to_string(),
+            ),
             "Draft" => (
                 "Draft",
                 if bad.is_empty() {
@@ -323,12 +330,21 @@ pub fn compile(
                     format!("Draft; {}", bad.join(", "))
                 },
             ),
-            "Needs evidence" if bad.is_empty() => ("Needs evidence", "on the gap shelf (owner-recorded gap)".to_string()),
+            "Needs evidence" if bad.is_empty() => (
+                "Needs evidence",
+                "on the gap shelf (owner-recorded gap)".to_string(),
+            ),
             "Needs evidence" => ("Needs evidence", bad.join(", ")),
-            _ if all_cert => ("Saved", "every covering certificate is certified".to_string()),
+            _ if all_cert => (
+                "Saved",
+                "every covering certificate is certified".to_string(),
+            ),
             _ if cv.is_empty() => {
                 downgraded.push(id.clone());
-                ("Needs evidence", "declared Saved with no certificate (downgraded)".to_string())
+                (
+                    "Needs evidence",
+                    "declared Saved with no certificate (downgraded)".to_string(),
+                )
             }
             _ => {
                 downgraded.push(id.clone());
@@ -351,7 +367,12 @@ pub fn compile(
             if !value.contains_key(id) {
                 value.insert(
                     id.to_string(),
-                    (r.unit.clone(), r.value.clone(), feed.to_string(), r.source.clone()),
+                    (
+                        r.unit.clone(),
+                        r.value.clone(),
+                        feed.to_string(),
+                        r.source.clone(),
+                    ),
                 );
             }
         }
@@ -369,7 +390,12 @@ pub fn compile(
         {
             value.insert(
                 n["id"].as_str().unwrap_or("").to_string(),
-                (r.unit.clone(), r.value.clone(), "ferrow-update-draft".into(), r.source.clone()),
+                (
+                    r.unit.clone(),
+                    r.value.clone(),
+                    "ferrow-update-draft".into(),
+                    r.source.clone(),
+                ),
             );
         }
     }
@@ -473,7 +499,12 @@ pub fn compile(
                    "display": display.get(nid), "trustState": trust.get(nid), "origin": value.get(nid).map(|v| v.2.clone())})
         };
         let (from, to) = e
-            .map(|e| (e["from"].as_str().unwrap_or(""), e["to"].as_str().unwrap_or("")))
+            .map(|e| {
+                (
+                    e["from"].as_str().unwrap_or(""),
+                    e["to"].as_str().unwrap_or(""),
+                )
+            })
             .unwrap_or(("", ""));
         conflicts.push(json!({
             "edge": edge_id, "verb": "CONTRADICTS", "kind": kind, "kpiRole": key, "period": r.period,
@@ -514,13 +545,16 @@ pub fn compile(
             !blockers.iter().any(|b| b.starts_with("slot.19"))
         } else if sid.starts_with("slot.17") || sid.starts_with("slot.18") {
             let pre = &sid[..7];
-            states.iter().all(|t| t == "Saved")
-                && !blockers.iter().any(|b| b.starts_with(pre))
+            states.iter().all(|t| t == "Saved") && !blockers.iter().any(|b| b.starts_with(pre))
         } else {
             !els.is_empty() && states.iter().all(|t| t == "Saved" || t == "Absence")
         };
         let state = if sid == "slot.19_conflicts.acknowledged" {
-            if resolved { "Saved".to_string() } else { "Needs evidence".to_string() }
+            if resolved {
+                "Saved".to_string()
+            } else {
+                "Needs evidence".to_string()
+            }
         } else if states.iter().all(|t| t == &states[0]) && !states.is_empty() {
             states[0].clone()
         } else if resolved {
@@ -544,7 +578,9 @@ pub fn compile(
                     .iter()
                     .zip(&states)
                     .filter(|(_, t)| *t != "Saved" && *t != "Absence")
-                    .map(|(e, t)| format!("{e} is {t} ({})", why.get(e).cloned().unwrap_or_default()))
+                    .map(|(e, t)| {
+                        format!("{e} is {t} ({})", why.get(e).cloned().unwrap_or_default())
+                    })
                     .collect();
                 blockers.push(format!("{sid}: {}", detail.join("; ")));
             } else if sid.starts_with("slot.17") || sid.starts_with("slot.18") {
@@ -555,8 +591,10 @@ pub fn compile(
                 }
             }
         }
-        slots_out.push(json!({"id": sid, "n": s["n"], "name": s["name"], "required": required, "elements": els,
-                              "trustState": state, "resolved": resolved}));
+        slots_out.push(
+            json!({"id": sid, "n": s["n"], "name": s["name"], "required": required, "elements": els,
+                              "trustState": state, "resolved": resolved}),
+        );
     }
     let graph_ok = certs
         .iter()
@@ -566,7 +604,11 @@ pub fn compile(
     }
     blockers.sort();
     blockers.dedup();
-    let status = if blockers.is_empty() { "sealed" } else { "stopped" };
+    let status = if blockers.is_empty() {
+        "sealed"
+    } else {
+        "stopped"
+    };
 
     // 7. KPIs.
     let current = feeds
@@ -615,7 +657,10 @@ pub fn compile(
         .flatten()
         .filter(|n| {
             n["kind"] == "kpi"
-                && n["p"]["period"].as_str().map(|p| p != current).unwrap_or(false)
+                && n["p"]["period"]
+                    .as_str()
+                    .map(|p| p != current)
+                    .unwrap_or(false)
         })
         .filter_map(|n| n["id"].as_str())
         .map(kpi_entry)
@@ -674,13 +719,18 @@ pub fn compile(
             "origin": match id { "update-kpi-derived" => "tracn-mode2", "ferrow-sealed-update-q2" | "ferrow-vdr-packet" => "memory", _ => "owner" },
             "lockedBy": if id == "ferrow-ledger" { n_of("lock", "ledger").filter(|v| Some(v.as_str()) == feed["sha256"].as_str()).map(|_| "full_owner") } else { None }}));
     }
-    let mut narrative_out = json!({"status": "Absence", "absenceCode": "no_draft", "sentences": [], "rejected": []});
+    let mut narrative_out =
+        json!({"status": "Absence", "absenceCode": "no_draft", "sentences": [], "rejected": []});
     let mut scan_env: Option<Envelope> = None;
     if let Some(p) = narrative {
         let mut sentences = Vec::new();
         let mut section_of = Vec::new();
         for sec in ["highlights", "lowlights"] {
-            let v = if p.predicted["value"].is_object() { &p.predicted["value"] } else { &p.predicted };
+            let v = if p.predicted["value"].is_object() {
+                &p.predicted["value"]
+            } else {
+                &p.predicted
+            };
             for s in v[sec].as_array().into_iter().flatten() {
                 if let Some(s) = s.as_str() {
                     sentences.push(s.to_string());
@@ -711,8 +761,14 @@ pub fn compile(
             "mode2     {} {:?}: {} kept, {} rejected",
             scan::CIRCUIT_ID,
             env.verdict,
-            narrative_out["sentences"].as_array().map(|a| a.len()).unwrap_or(0),
-            narrative_out["rejected"].as_array().map(|a| a.len()).unwrap_or(0)
+            narrative_out["sentences"]
+                .as_array()
+                .map(|a| a.len())
+                .unwrap_or(0),
+            narrative_out["rejected"]
+                .as_array()
+                .map(|a| a.len())
+                .unwrap_or(0)
         );
         scan_env = Some(env);
     }
@@ -721,13 +777,15 @@ pub fn compile(
         if let Some(a) = q["answer"].as_str() {
             let sc = scan::scan_sentence(a, &saved_display);
             if !sc.numerals.is_empty() && !sc.pass {
-                blockers.push(format!("slot.26_questions.questions: answer to {} carries an uncited figure", q["id"]));
+                blockers.push(format!(
+                    "slot.26_questions.questions: answer to {} carries an uncited figure",
+                    q["id"]
+                ));
             }
         }
     }
 
-    let ledger_sha = feeds
-        .manifest["feeds"]
+    let ledger_sha = feeds.manifest["feeds"]
         .as_array()
         .into_iter()
         .flatten()
@@ -782,18 +840,35 @@ pub fn compile(
         let lj = serde_json::to_string_pretty(&lp).map_err(|e| e.to_string())? + "\n";
         write(&pdir.join("lp-rollup.json"), lj.as_bytes())?;
         write(&pdir.join("lp-rollup.csv"), lp_csv(&lp).as_bytes())?;
-        for f in ["update-packet.json", "update-packet.csv", "update-packet.pdf", "lp-rollup.json", "lp-rollup.csv"] {
+        for f in [
+            "update-packet.json",
+            "update-packet.csv",
+            "update-packet.pdf",
+            "lp-rollup.json",
+            "lp-rollup.csv",
+        ] {
             files.push((format!("packet/{f}"), sha256_tag(&read(&pdir.join(f))?)));
         }
-        let _ = writeln!(log, "packet    SEALED {h}  ({req_ok}/{req} required, {} contradiction(s) kept, {} gap(s))",
-            packet["conflicts"].as_array().map(|a| a.len()).unwrap_or(0), packet["gaps"].as_array().map(|a| a.len()).unwrap_or(0));
+        let _ = writeln!(
+            log,
+            "packet    SEALED {h}  ({req_ok}/{req} required, {} contradiction(s) kept, {} gap(s))",
+            packet["conflicts"].as_array().map(|a| a.len()).unwrap_or(0),
+            packet["gaps"].as_array().map(|a| a.len()).unwrap_or(0)
+        );
     } else {
         let stop = json!({"kind": "tracn.update-stop", "status": "stopped", "period": current, "readiness": packet["readiness"],
             "rule": "No packet is sealed while a required slot is not Saved or Absence, or a contradiction is unacknowledged. Nothing is averaged or guessed to get past the gate.",
             "contentHash": h});
         write_json(&pdir.join("STOP.json"), &stop)?;
-        files.push(("packet/STOP.json".into(), sha256_tag(&read(&pdir.join("STOP.json"))?)));
-        let _ = writeln!(log, "packet    STOPPED ({req_ok}/{req} required) {} blocker(s):", blockers.len());
+        files.push((
+            "packet/STOP.json".into(),
+            sha256_tag(&read(&pdir.join("STOP.json"))?),
+        ));
+        let _ = writeln!(
+            log,
+            "packet    STOPPED ({req_ok}/{req} required) {} blocker(s):",
+            blockers.len()
+        );
         for b in &blockers {
             let _ = writeln!(log, "            - {b}");
         }
@@ -835,39 +910,123 @@ fn s(v: &Value) -> String {
 }
 
 pub fn packet_csv(p: &Value) -> String {
-    let mut out = String::from("section,id,label,period,unit,value,display,trust_state,certificates,note\n");
+    let mut out =
+        String::from("section,id,label,period,unit,value,display,trust_state,certificates,note\n");
     let mut line = |cells: Vec<String>| {
-        out.push_str(&cells.iter().map(|c| csv_cell(c)).collect::<Vec<_>>().join(","));
+        out.push_str(
+            &cells
+                .iter()
+                .map(|c| csv_cell(c))
+                .collect::<Vec<_>>()
+                .join(","),
+        );
         out.push('\n');
     };
     for (sec, key) in [("kpi", "kpis"), ("comparative", "comparatives")] {
         for k in p[key].as_array().into_iter().flatten() {
-            let certs: Vec<String> = k["certificates"].as_array().into_iter().flatten().map(|c| s(&c["id"])).collect();
-            line(vec![sec.into(), s(&k["node"]), s(&k["label"]), s(&k["period"]), s(&k["unit"]), s(&k["value"]), s(&k["display"]),
-                      s(&k["trustState"]), certs.join(" "), s(&k["absenceCode"])]);
+            let certs: Vec<String> = k["certificates"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .map(|c| s(&c["id"]))
+                .collect();
+            line(vec![
+                sec.into(),
+                s(&k["node"]),
+                s(&k["label"]),
+                s(&k["period"]),
+                s(&k["unit"]),
+                s(&k["value"]),
+                s(&k["display"]),
+                s(&k["trustState"]),
+                certs.join(" "),
+                s(&k["absenceCode"]),
+            ]);
         }
     }
     for c in p["conflicts"].as_array().into_iter().flatten() {
-        let certs: Vec<String> = c["certificates"].as_array().into_iter().flatten().map(|c| s(&c["id"])).collect();
-        line(vec!["contradiction".into(), s(&c["edge"]), s(&c["kind"]), s(&c["period"]), s(&c["ledger"]["unit"]),
-                  format!("reported {} | ledger {} | delta {}", s(&c["reported"]["value"]), s(&c["ledger"]["value"]), s(&c["delta"])),
-                  s(&c["deltaDisplay"]), if c["acknowledged"] == true { "acknowledged".into() } else { "unacknowledged".into() },
-                  certs.join(" "), "averaged false".into()]);
+        let certs: Vec<String> = c["certificates"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|c| s(&c["id"]))
+            .collect();
+        line(vec![
+            "contradiction".into(),
+            s(&c["edge"]),
+            s(&c["kind"]),
+            s(&c["period"]),
+            s(&c["ledger"]["unit"]),
+            format!(
+                "reported {} | ledger {} | delta {}",
+                s(&c["reported"]["value"]),
+                s(&c["ledger"]["value"]),
+                s(&c["delta"])
+            ),
+            s(&c["deltaDisplay"]),
+            if c["acknowledged"] == true {
+                "acknowledged".into()
+            } else {
+                "unacknowledged".into()
+            },
+            certs.join(" "),
+            "averaged false".into(),
+        ]);
     }
     for g in p["gaps"].as_array().into_iter().flatten() {
-        line(vec!["gap".into(), s(&g["id"]), s(&g["name"]), String::new(), String::new(), String::new(), String::new(),
-                  s(&g["trustState"]), String::new(), s(&g["absenceCode"])]);
+        line(vec![
+            "gap".into(),
+            s(&g["id"]),
+            s(&g["name"]),
+            String::new(),
+            String::new(),
+            String::new(),
+            String::new(),
+            s(&g["trustState"]),
+            String::new(),
+            s(&g["absenceCode"]),
+        ]);
     }
     for a in p["asks"].as_array().into_iter().flatten() {
-        line(vec!["ask".into(), s(&a["id"]), s(&a["text"]), String::new(), String::new(), s(&a["type"]), String::new(),
-                  s(&a["trustState"]), String::new(), s(&a["status"])]);
+        line(vec![
+            "ask".into(),
+            s(&a["id"]),
+            s(&a["text"]),
+            String::new(),
+            String::new(),
+            s(&a["type"]),
+            String::new(),
+            s(&a["trustState"]),
+            String::new(),
+            s(&a["status"]),
+        ]);
     }
     for q in p["questions"].as_array().into_iter().flatten() {
-        line(vec!["question".into(), s(&q["id"]), s(&q["text"]), String::new(), String::new(), s(&q["status"]), String::new(),
-                  s(&q["trustState"]), String::new(), s(&q["answer"])]);
+        line(vec![
+            "question".into(),
+            s(&q["id"]),
+            s(&q["text"]),
+            String::new(),
+            String::new(),
+            s(&q["status"]),
+            String::new(),
+            s(&q["trustState"]),
+            String::new(),
+            s(&q["answer"]),
+        ]);
     }
-    line(vec!["packet".into(), "contentHash".into(), s(&p["status"]), s(&p["period"]["id"]), String::new(),
-              s(&p["contentHash"]), String::new(), String::new(), String::new(), "same Current Context + same schema hash -> same bytes".into()]);
+    line(vec![
+        "packet".into(),
+        "contentHash".into(),
+        s(&p["status"]),
+        s(&p["period"]["id"]),
+        String::new(),
+        s(&p["contentHash"]),
+        String::new(),
+        String::new(),
+        String::new(),
+        "same Current Context + same schema hash -> same bytes".into(),
+    ]);
     out
 }
 
@@ -882,80 +1041,205 @@ fn pad(s: &str, n: usize) -> String {
 pub fn packet_pdf(p: &Value) -> Vec<u8> {
     let mut d = Doc::new();
     let co = s(&p["company"]["legalName"]);
-    d.line(Style::Title, &format!("{co} - Investor update {}", s(&p["period"]["id"])));
-    d.line(Style::Small, &format!("Period {} to {}   Cadence {}   Cut-off {}   Audience {}",
-        s(&p["period"]["start"]), s(&p["period"]["end"]), s(&p["cadence"]), s(&p["cutoff"]), s(&p["audience"])));
-    d.line(Style::Small, &format!("Status {}   Readiness {}/{} required   Packet {}",
-        s(&p["status"]).to_uppercase(), s(&p["readiness"]["requiredResolved"]), s(&p["readiness"]["required"]), s(&p["contentHash"])));
+    d.line(
+        Style::Title,
+        &format!("{co} - Investor update {}", s(&p["period"]["id"])),
+    );
+    d.line(
+        Style::Small,
+        &format!(
+            "Period {} to {}   Cadence {}   Cut-off {}   Audience {}",
+            s(&p["period"]["start"]),
+            s(&p["period"]["end"]),
+            s(&p["cadence"]),
+            s(&p["cutoff"]),
+            s(&p["audience"])
+        ),
+    );
+    d.line(
+        Style::Small,
+        &format!(
+            "Status {}   Readiness {}/{} required   Packet {}",
+            s(&p["status"]).to_uppercase(),
+            s(&p["readiness"]["requiredResolved"]),
+            s(&p["readiness"]["required"]),
+            s(&p["contentHash"])
+        ),
+    );
     d.line(Style::Warn, "SYNTHETIC DATA - fictional company; every figure is invented (bin-concept-update smoke data).");
     d.rule();
-    d.line(Style::Heading, "FACTS - certified KPIs (Saved; each figure names its certificate)");
+    d.line(
+        Style::Heading,
+        "FACTS - certified KPIs (Saved; each figure names its certificate)",
+    );
     for k in p["kpis"].as_array().into_iter().flatten() {
         if k["trustState"] != "Saved" {
             continue;
         }
-        let cert = k["certificates"].as_array().and_then(|a| a.iter().find(|c| c["verdict"] == "certified")).map(|c| s(&c["id"])).unwrap_or_default();
-        d.line(Style::Mono, &format!("  {} {} Saved  [{}]", pad(&s(&k["label"]), 28), pad(&s(&k["display"]), 16), cert));
+        let cert = k["certificates"]
+            .as_array()
+            .and_then(|a| a.iter().find(|c| c["verdict"] == "certified"))
+            .map(|c| s(&c["id"]))
+            .unwrap_or_default();
+        d.line(
+            Style::Mono,
+            &format!(
+                "  {} {} Saved  [{}]",
+                pad(&s(&k["label"]), 28),
+                pad(&s(&k["display"]), 16),
+                cert
+            ),
+        );
     }
     d.line(Style::Text, "Definitions");
     d.line(Style::Small, &format!("  burn: {} (disbursements minus collections; financing excluded)   ARR: {}   runway: {}",
         s(&p["definitions"]["burn"]), s(&p["definitions"]["arr"]), s(&p["definitions"]["runway"])));
     d.blank();
-    d.line(Style::Heading, "CONTRADICTIONS - kept, never averaged (CONTRADICTS edges)");
+    d.line(
+        Style::Heading,
+        "CONTRADICTIONS - kept, never averaged (CONTRADICTS edges)",
+    );
     let cs = p["conflicts"].as_array().cloned().unwrap_or_default();
     if cs.is_empty() {
-        d.line(Style::Text, "  none: every reported figure reconciles to the ledger");
+        d.line(
+            Style::Text,
+            "  none: every reported figure reconciles to the ledger",
+        );
     }
     for c in &cs {
-        d.line(Style::Mono, &format!("  {} {} {}", pad(&s(&c["edge"]), 16), pad(&s(&c["kind"]), 34), if c["acknowledged"] == true { "acknowledged" } else { "UNACKNOWLEDGED" }));
-        d.line(Style::Mono, &format!("      reported {} ({})  ledger {} ({})  delta {}",
-            s(&c["reported"]["display"]), s(&c["reported"]["node"]), s(&c["ledger"]["display"]), s(&c["ledger"]["node"]), s(&c["deltaDisplay"])));
+        d.line(
+            Style::Mono,
+            &format!(
+                "  {} {} {}",
+                pad(&s(&c["edge"]), 16),
+                pad(&s(&c["kind"]), 34),
+                if c["acknowledged"] == true {
+                    "acknowledged"
+                } else {
+                    "UNACKNOWLEDGED"
+                }
+            ),
+        );
+        d.line(
+            Style::Mono,
+            &format!(
+                "      reported {} ({})  ledger {} ({})  delta {}",
+                s(&c["reported"]["display"]),
+                s(&c["reported"]["node"]),
+                s(&c["ledger"]["display"]),
+                s(&c["ledger"]["node"]),
+                s(&c["deltaDisplay"])
+            ),
+        );
     }
     d.blank();
     d.line(Style::Heading, "NEEDS EVIDENCE AND ABSENCE");
     for g in p["gaps"].as_array().into_iter().flatten() {
-        if g["id"].as_str().map(|x| x.starts_with("e.")).unwrap_or(false) {
+        if g["id"]
+            .as_str()
+            .map(|x| x.starts_with("e."))
+            .unwrap_or(false)
+        {
             continue;
         }
-        d.line(Style::Mono, &format!("  {} {} {}", pad(&s(&g["id"]), 22), pad(&s(&g["trustState"]), 15), s(&g["reason"])));
+        d.line(
+            Style::Mono,
+            &format!(
+                "  {} {} {}",
+                pad(&s(&g["id"]), 22),
+                pad(&s(&g["trustState"]), 15),
+                s(&g["reason"])
+            ),
+        );
     }
     d.blank();
-    d.line(Style::Heading, "COMPARATIVES (prior periods, ledger and sealed memory)");
+    d.line(
+        Style::Heading,
+        "COMPARATIVES (prior periods, ledger and sealed memory)",
+    );
     for k in p["comparatives"].as_array().into_iter().flatten() {
-        let shown = if k["trustState"] == "Saved" { s(&k["display"]) } else { s(&k["trustState"]) };
-        d.line(Style::Mono, &format!("  {} {} {}", pad(&s(&k["label"]), 34), pad(&shown, 16), s(&k["period"])));
+        let shown = if k["trustState"] == "Saved" {
+            s(&k["display"])
+        } else {
+            s(&k["trustState"])
+        };
+        d.line(
+            Style::Mono,
+            &format!(
+                "  {} {} {}",
+                pad(&s(&k["label"]), 34),
+                pad(&shown, 16),
+                s(&k["period"])
+            ),
+        );
     }
     d.blank();
     d.line(Style::Heading, "MILESTONES");
     for m in p["milestones"].as_array().into_iter().flatten() {
-        d.line(Style::Text, &format!("  {}  {}  ({})", s(&m["date"]), s(&m["text"]), s(&m["trustState"])));
+        d.line(
+            Style::Text,
+            &format!(
+                "  {}  {}  ({})",
+                s(&m["date"]),
+                s(&m["text"]),
+                s(&m["trustState"])
+            ),
+        );
     }
     d.line(Style::Heading, "ASKS");
     for a in p["asks"].as_array().into_iter().flatten() {
-        d.line(Style::Text, &format!("  [{}] {}  ({})", s(&a["type"]), s(&a["text"]), s(&a["status"])));
+        d.line(
+            Style::Text,
+            &format!(
+                "  [{}] {}  ({})",
+                s(&a["type"]),
+                s(&a["text"]),
+                s(&a["status"])
+            ),
+        );
     }
-    d.line(Style::Heading, "INVESTOR QUESTIONS (answered once, remembered)");
+    d.line(
+        Style::Heading,
+        "INVESTOR QUESTIONS (answered once, remembered)",
+    );
     for q in p["questions"].as_array().into_iter().flatten() {
-        d.line(Style::Text, &format!("  Q {}  [{}]", s(&q["text"]), s(&q["status"])));
+        d.line(
+            Style::Text,
+            &format!("  Q {}  [{}]", s(&q["text"]), s(&q["status"])),
+        );
         if !q["answer"].is_null() {
             d.line(Style::Small, &format!("    A {}", s(&q["answer"])));
         }
     }
     d.blank();
     let n = &p["narrative"];
-    d.line(Style::Heading, "NARRATIVE - helper Draft (GENERATED prose; prediction, uncertified)");
+    d.line(
+        Style::Heading,
+        "NARRATIVE - helper Draft (GENERATED prose; prediction, uncertified)",
+    );
     if n["status"] == "Draft" {
         d.line(Style::Small, &format!("  from {} (uncertified prediction, {}); every figure below quotes a cited Saved node",
             s(&n["prediction"]), if n["replay"] == true { "replay fixture" } else { "model" }));
         for sec in ["highlights", "lowlights"] {
             d.line(Style::Text, &format!("  {sec}"));
-            for x in n["sentences"].as_array().into_iter().flatten().filter(|x| x["section"] == sec) {
+            for x in n["sentences"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter(|x| x["section"] == sec)
+            {
                 d.line(Style::Text, &format!("    - {}", s(&x["text"])));
             }
         }
         let rej = n["rejected"].as_array().cloned().unwrap_or_default();
         if !rej.is_empty() {
-            d.line(Style::Small, &format!("  rejected by numerals.scan ({}), never printed as prose:", rej.len()));
+            d.line(
+                Style::Small,
+                &format!(
+                    "  rejected by numerals.scan ({}), never printed as prose:",
+                    rej.len()
+                ),
+            );
             for x in rej {
                 d.line(Style::Small, &format!("    x {}", s(&x["reason"])));
             }
@@ -966,16 +1250,41 @@ pub fn packet_pdf(p: &Value) -> Vec<u8> {
     d.blank();
     d.line(Style::Heading, "SOURCE REGISTER");
     for x in p["sourceRegister"].as_array().into_iter().flatten() {
-        d.line(Style::Mono, &format!("  {} {} {}", pad(&s(&x["id"]), 24), pad(&s(&x["origin"]), 12), s(&x["sha256"])));
+        d.line(
+            Style::Mono,
+            &format!(
+                "  {} {} {}",
+                pad(&s(&x["id"]), 24),
+                pad(&s(&x["origin"]), 12),
+                s(&x["sha256"])
+            ),
+        );
     }
     d.blank();
     d.line(Style::Small, "Saved figures print as values. Draft, Needs evidence and Absence print as states. The helper drafted prose only; it wrote no number.");
-    d.line(Style::Small, &format!("Same Current Context + same schema hash -> same bytes. Schema {}", s(&p["currentContext"]["packetSchemaSha256"])));
+    d.line(
+        Style::Small,
+        &format!(
+            "Same Current Context + same schema hash -> same bytes. Schema {}",
+            s(&p["currentContext"]["packetSchemaSha256"])
+        ),
+    );
     d.render(&format!("{co} investor update {}", s(&p["period"]["id"])))
 }
 
-pub fn lp_rollup(p: &Value, feeds: &Feeds, trust: &BTreeMap<String, String>, cover: &BTreeMap<String, Vec<Cover>>) -> Value {
-    let kpi = |role: &str| p["kpis"].as_array().and_then(|a| a.iter().find(|k| k["kpiRole"] == role)).cloned().unwrap_or(Value::Null);
+pub fn lp_rollup(
+    p: &Value,
+    feeds: &Feeds,
+    trust: &BTreeMap<String, String>,
+    cover: &BTreeMap<String, Vec<Cover>>,
+) -> Value {
+    let kpi = |role: &str| {
+        p["kpis"]
+            .as_array()
+            .and_then(|a| a.iter().find(|k| k["kpiRole"] == role))
+            .cloned()
+            .unwrap_or(Value::Null)
+    };
     let field = |name: &str, ilpa: &str, visible: &str, k: &Value| {
         json!({"field": name, "value": k["value"], "unit": k["unit"], "display": k["display"], "trustState": k["trustState"],
                "absenceCode": k["absenceCode"], "node": k["node"],
@@ -983,8 +1292,15 @@ pub fn lp_rollup(p: &Value, feeds: &Feeds, trust: &BTreeMap<String, String>, cov
                "ilpaAnalog": ilpa, "visibleAnalog": visible})
     };
     let vdr = feeds.get("ferrow-vdr-packet");
-    let vrow = |a: &str| vdr.iter().find(|r| r.attribute == a).map(|r| (r.unit.clone(), r.value.clone()));
-    let inv_cert = cover.get("n.investor").and_then(|v| v.iter().find(|c| c.verdict == CertVerdict::Certified)).map(|c| c.cert_id.clone());
+    let vrow = |a: &str| {
+        vdr.iter()
+            .find(|r| r.attribute == a)
+            .map(|r| (r.unit.clone(), r.value.clone()))
+    };
+    let inv_cert = cover
+        .get("n.investor")
+        .and_then(|v| v.iter().find(|c| c.verdict == CertVerdict::Certified))
+        .map(|c| c.cert_id.clone());
     let holding = |name: &str, attr: &str, ilpa: &str| {
         let v = vrow(attr);
         json!({"field": name, "value": v.as_ref().map(|x| x.1.clone()), "unit": v.as_ref().map(|x| x.0.clone()),
@@ -995,16 +1311,51 @@ pub fn lp_rollup(p: &Value, feeds: &Feeds, trust: &BTreeMap<String, String>, cov
     let absent = |name: &str, code: Option<String>, ilpa: &str| json!({"field": name, "value": null, "trustState": "Absence", "absenceCode": code, "ilpaAnalog": ilpa});
     let rows = vec![
         holding("instrument", "vdr.holding.instrument", "security type"),
-        holding("investedCapital", "vdr.holding.invested_capital", "total invested (cost)"),
-        holding("ownershipFd", "vdr.holding.ownership_fd", "fully diluted ownership %"),
-        absent("reportedValue", note("lp", "fair_value"), "reported value (GP mark)"),
-        absent("companyAssessment", note("lp", "assessment"), "on / above / below plan"),
-        absent("revenueTtm", Some("insufficient_history".into()), "TTM revenue"),
-        field("revenueQuarter", "quarterly revenue (current metrics)", "Revenue", &kpi("revenue")),
+        holding(
+            "investedCapital",
+            "vdr.holding.invested_capital",
+            "total invested (cost)",
+        ),
+        holding(
+            "ownershipFd",
+            "vdr.holding.ownership_fd",
+            "fully diluted ownership %",
+        ),
+        absent(
+            "reportedValue",
+            note("lp", "fair_value"),
+            "reported value (GP mark)",
+        ),
+        absent(
+            "companyAssessment",
+            note("lp", "assessment"),
+            "on / above / below plan",
+        ),
+        absent(
+            "revenueTtm",
+            Some("insufficient_history".into()),
+            "TTM revenue",
+        ),
+        field(
+            "revenueQuarter",
+            "quarterly revenue (current metrics)",
+            "Revenue",
+            &kpi("revenue"),
+        ),
         field("arr", "ARR (company-reported metric)", "ARR", &kpi("arr")),
         field("cash", "cash (balance sheet)", "Cash Balance", &kpi("cash")),
-        field("netBurnT3M", "net burn (not an ILPA field; venture practice)", "Cash Burn", &kpi("burn")),
-        field("runwayMonths", "runway (venture practice)", "Runway", &kpi("runway")),
+        field(
+            "netBurnT3M",
+            "net burn (not an ILPA field; venture practice)",
+            "Cash Burn",
+            &kpi("burn"),
+        ),
+        field(
+            "runwayMonths",
+            "runway (venture practice)",
+            "Runway",
+            &kpi("runway"),
+        ),
         field("headcount", "employees", "Headcount", &kpi("headcount")),
     ];
     let open = p["conflicts"].as_array().map(|a| a.len()).unwrap_or(0);
@@ -1022,9 +1373,27 @@ pub fn lp_rollup(p: &Value, feeds: &Feeds, trust: &BTreeMap<String, String>, cov
 pub fn lp_csv(lp: &Value) -> String {
     let mut out = String::from("fund,holder_id,period,company,field,value,unit,display,trust_state,absence_code,certificate,ilpa_analog\n");
     for f in lp["fields"].as_array().into_iter().flatten() {
-        let cells = [s(&lp["fund"]), s(&lp["holderId"]), s(&lp["reportingPeriod"]), s(&lp["company"]["issuerId"]), s(&f["field"]), s(&f["value"]),
-                     s(&f["unit"]), s(&f["display"]), s(&f["trustState"]), s(&f["absenceCode"]), s(&f["certificate"]), s(&f["ilpaAnalog"])];
-        out.push_str(&cells.iter().map(|c| csv_cell(c)).collect::<Vec<_>>().join(","));
+        let cells = [
+            s(&lp["fund"]),
+            s(&lp["holderId"]),
+            s(&lp["reportingPeriod"]),
+            s(&lp["company"]["issuerId"]),
+            s(&f["field"]),
+            s(&f["value"]),
+            s(&f["unit"]),
+            s(&f["display"]),
+            s(&f["trustState"]),
+            s(&f["absenceCode"]),
+            s(&f["certificate"]),
+            s(&f["ilpaAnalog"]),
+        ];
+        out.push_str(
+            &cells
+                .iter()
+                .map(|c| csv_cell(c))
+                .collect::<Vec<_>>()
+                .join(","),
+        );
         out.push('\n');
     }
     out

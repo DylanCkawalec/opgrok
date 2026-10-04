@@ -203,18 +203,18 @@ def main():
     # entities
     ENT = [
         ("company", "issuerId", "issuerId, legalName, workingName", "Class anchor. One per room; carried from the VDR packet (memory)."),
-        ("process", "roomId", "roomId, cadence, cutoff, audience, period", "The update room. Cut-off is the only clock. Class classification."),
+        ("process", "roomId", "roomId, cadence, cutoff, audience, period, fxRate", "The update room. Cut-off is the only clock. Class classification."),
         ("period", "periodId", "periodId, start, end, kind", "Month or quarter. kind is month or quarter. Class classification."),
-        ("kpi", "kpiRole + period + source", "kpiRole, period, unit, value, display, definition, absenceCode, certificateId", "kpiRole is mrr, arr, revenue, growth, cash, burn, runway, headcount, customers, or nrr. source is ledger or sealed. No kpi has an average origin. Class measurement."),
+        ("kpi", "kpiRole + period + source", "kpiRole, period, source, unit, value, lockId, display, definition, absenceCode, certificateId", "kpiRole is mrr, arr, revenue, growth, cash, burn, runway, headcount, customers, or nrr. source is ledger, sealed_q2 or sealed_vdr. lockId names the claim that must certify value. No kpi has an average origin. Class measurement."),
         ("statement", "kpiRole + period + author", "kpiRole, period, unit, statedValue, author", "What the founder's draft says. Draft until a certificate agrees; a mismatch is a CONTRADICTS edge. Class assertion."),
         ("evidence", "sha256", "filename, sha256, origin, asOf, lockId", "Owner export or note file. Pinned by sha256. Class evidence."),
         ("packet", "contentHash", "packetKind, roomId, asOf, contentHash", "A prior sealed packet (VDR deal artifact or update packet). Read-only memory. Class pointer."),
-        ("question", "questionId", "questionId, text, askedBy, status, answer, firstAnswered", "Type A in-room investor question. Answered once and remembered. Class assertion."),
+        ("question", "questionId", "questionId, text, askedBy, status, answer, firstAnswered, quote, sourceSha256", "Type A in-room investor question. Answered once and remembered. Class assertion."),
         ("ask", "askType + target", "askType, text, status, target", "askType is intro, hire, or help. Class classification."),
         ("milestone", "milestoneId", "milestoneId, text, date, pointerUri", "A dated event in the period. Class assertion."),
-        ("narrative", "period", "period, sentences, cites, scan", "Helper-drafted prose (pcvc). GENERATED, Draft, never a number of its own. Class assertion."),
-        ("lp_report", "holderId + period", "holderId, period, fields, absenceCodes", "Investor-side roll-up row projected from certified kpis. Class pointer."),
-        ("investor", "holderId", "holderId, fundName, investedCapital, ownershipFd, instrument", "The holder of record. profile-only share. Class pointer."),
+        ("narrative", "period", "period, prose, sentences, cites, scan", "Helper-drafted prose (pcvc). GENERATED, Draft, never a number of its own. Class assertion."),
+        ("lp_report", "holderId + period", "holderId, period, fields, reportedValue, benchmark, absenceCodes", "Investor-side roll-up row projected from certified kpis. Class pointer."),
+        ("investor", "holderId", "holderId, fundName, investedCapital, ownershipFd, instrument", "The holder of record, carried from the sealed VDR packet as a pointer (holderId); invested capital and ownership stay in that memory and are certified, never re-typed. Class pointer."),
         ("gap", "slot + period", "slot, period, reason, absenceCode", "A Needs-evidence shelf item. Class gap."),
     ]
     wcsv(os.path.join(S, "entities.csv"), ["kind", "collapses_on", "properties", "note"], ENT)
@@ -223,14 +223,14 @@ def main():
         ("GATES", "allowed", "owner note", "Cut-off gates the room.", "cutoff, cadence, audience", "period to process"),
         ("HOLDS", "allowed", "sealed VDR memory", "Carried from the VDR packet; never re-typed.", "investedCapital, ownershipFd, instrument", "investor to company"),
         ("COVERS", "allowed", "sealed packet hash", "A sealed packet covers one period.", "contentHash", "packet to period"),
-        ("CONTAINS", "allowed", "sealed packet hash", "A sealed figure as it was sealed.", "slotId", "packet to kpi (sealed)"),
+        ("CONTAINS", "allowed", "sealed packet hash", "A sealed figure as it was sealed.", "slotId", "packet to kpi"),
         ("MEASURED_IN", "allowed", "certificate", "Both ends must exist.", "period, unit", "kpi to period"),
         ("SOURCED_FROM", "allowed", "certificate over a pinned export", "The export is pinned by sha256.", "sha256, row", "kpi to evidence"),
         ("DERIVED_FROM", "allowed", "Mode 2 envelope + certificate", "The circuit is named on the row.", "circuit, envelopeHash", "kpi to kpi"),
-        ("ROLLS_FORWARD", "allowed", "Mode 2 envelope + certificate", "Zero residual or the residual prints.", "residual", "kpi cash to the prior period's kpi cash"),
+        ("ROLLS_FORWARD", "allowed", "Mode 2 envelope + certificate", "Zero residual or the residual prints.", "residual", "kpi to kpi"),
         ("STATES", "allowed", "founder draft", "Draft until a certificate agrees.", "statedValue", "statement to kpi"),
-        ("RECONCILES", "allowed", "Mode 2 envelope + certificate", "Reported and ledger figures agree.", "delta 0", "sealed kpi or statement to ledger kpi"),
-        ("CONTRADICTS", "allowed", "Mode 2 envelope + certificate; owner acknowledgement", "Both figures print with the delta. averaged false. Never silently edited.", "reported, ledger, delta, averaged", "sealed kpi or statement to ledger kpi"),
+        ("RECONCILES", "allowed", "Mode 2 envelope + certificate", "Reported and ledger figures agree (delta 0).", "reported, ledger, delta, averaged", "kpi or statement to kpi"),
+        ("CONTRADICTS", "allowed", "Mode 2 envelope + certificate; owner acknowledgement", "Both figures print with the delta. averaged false. Never silently edited.", "reported, ledger, delta, averaged, acknowledged", "kpi or statement to kpi"),
         ("ANSWERS", "allowed", "owner note", "Answered once; remembered.", "answer, firstAnswered", "question to kpi"),
         ("RAISED_IN", "allowed", "owner note", "Both ends must exist.", "askedBy", "question to process"),
         ("ASKS", "allowed", "owner note", "Typed ask.", "askType", "ask to investor"),
@@ -245,6 +245,56 @@ def main():
         ("ESTIMATE", "forbidden", "none", "No helper-made figure enters the graph.", "", ""),
     ]
     wcsv(os.path.join(S, "relations.catalog.csv"), ["rel", "status", "lock", "note", "properties", "ends"], REL)
+    # graph.schema.json: the grammar the S0 circuits and Mode 4 read (kinds, properties, collapse, verbs, ends, bans, record)
+    FAM = {"company": "fact", "process": "classification", "period": "classification", "kpi": "measurement", "statement": "assertion",
+           "evidence": "evidence", "packet": "pointer", "question": "assertion", "ask": "classification", "milestone": "assertion",
+           "narrative": "assertion", "lp_report": "pointer", "investor": "pointer", "gap": "gap"}
+    allowed = [r for r in REL if r[1] == "allowed"]
+    banned = [r[0] for r in REL if r[1] == "forbidden"]
+    ep = {r[0]: {"ends": r[5], "properties": r[4]} for r in allowed}
+    ep.update({b: {"ends": "forbidden", "properties": ""} for b in banned})
+    jdump(os.path.join(S, "graph.schema.json"), {
+        "kind": "tracn.update.graph-schema",
+        "note": "The Update room grammar. Same Current Context as the VDR; the packet is a projection of it. Read by bin-concept-update, the S0 Mode 2 circuits and Mode 4 (I5, Q7).",
+        "nodeKinds": [e[0] for e in ENT],
+        "nodeProperties": {e[0]: {"collapse": e[1], "fam": FAM[e[0]], "note": e[3],
+                                  "properties": [x.strip() for x in e[2].split(",")],
+                                  "share": "pointer" if e[0] in ("investor", "packet", "lp_report") else "workspace"} for e in ENT},
+        "edgeVerbs": [r[0] for r in allowed],
+        "edgeProperties": dict(sorted(ep.items())),
+        "forbiddenRelations": banned,
+        "forbiddenKinds": ["estimate", "forecast"],
+        "originAllowed": ["owner", "memory", "tracn"],
+        "originRejected": ["model", "pcvc"],
+        "famNode": ["fact", "measurement", "classification", "assertion", "pointer", "evidence", "gap", "ban"],
+        "famEdge": ["spine", "support", "gate"],
+        "trust": ["Saved", "Draft", "Needs evidence", "Absence"],
+        "shareValues": ["workspace", "profile-only", "pointer"],
+        "coverage": ["proposal", "no-finding", "limitation", "truncation", "failure"],
+        "record": {"node": ["id", "kind", "fam", "trust", "share", "key", "name", "p"],
+                   "edge": ["id", "v", "from", "to", "fam", "trust", "p"],
+                   "events": ["n", "h", "ref"],
+                   "lineup": ["spine", "support", "gaps", "bans", "omit"]},
+        "helperRule": "A helper return is Draft. pcvc may draft narrative prose that quotes Saved nodes; it never writes a number, a Saved value, or an edge.",
+        "letterRule": "The letter is a subset of the graph. An underlined name must be a node. A stated relation must be an edge. Every figure names the Saved node whose value it is.",
+        "contradictionRule": "A mismatch between a reported figure (founder draft, sealed update, sealed VDR packet) and the ledger figure is a CONTRADICTS edge. Both figures print with the delta; averaged is false; the sealed figure is never edited (RESTATE_SILENT is forbidden).",
+        "memory": "lineup ids whose share is workspace or pointer. Draft stays out. Profile-only ids (the investor of record) sit in omit or are carried as pointers.",
+        "project": "project(graph) walks lineup and fails when a printed id is missing from nodes or edges.",
+        "pcvcSavedWrites": 0,
+        "generatedSavedWrites": 0,
+        "sharedSpellings": ["sha256", "cutoff", "absenceCode", "lockId", "share", "fam", "lineup", "contentHash", "period", "kpiRole"],
+    })
+    jdump(os.path.join(S, "bans.json"), {
+        "note": "Machine-readable bans for Update (A-BANS). m2.ban.scan enforces them; the prose source is PRD.md 'Refuses'.",
+        "verbs": banned,
+        "kinds": ["estimate", "forecast"],
+        "properties": ["average", "blended", "estimate", "projection"],
+        "origins": ["model", "pcvc"],
+        "tokens": ["approximately", "roughly", "estimated", "guaranteed", "projected"],
+        "ownerOnly": [],
+        "numberRefs": "numberRefs",
+        "textProperties": ["answer", "wordingNorm"],
+    })
     ROLES = [
         ("full_owner", "every slot, acknowledgements, locks", "edit a sealed figure; a helper-made number", "all"),
         ("finance_steward", "ledger exports and the source register", "the narrative", "ledger lock, source register"),

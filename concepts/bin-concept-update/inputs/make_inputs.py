@@ -273,57 +273,99 @@ def notes_rows(scn, ledger_sha):
 
 
 # ---------------- ERD ----------------
-def erd(scn):
+COLLAPSE = {"company": ["issuerId"], "process": ["roomId"], "period": ["periodId"], "kpi": ["kpiRole", "period", "source"],
+            "statement": ["kpiRole", "period", "author"], "evidence": ["sha256"], "packet": ["contentHash"],
+            "question": ["questionId"], "ask": ["askType", "target"], "milestone": ["milestoneId"], "narrative": ["period"],
+            "lp_report": ["holderId", "period"], "investor": ["holderId"], "gap": ["slot", "period"]}
+
+
+def erd(scn, shas):
     contra = scn in ("contradiction", "unacked")
     N, E = [], []
 
-    def n(id, kind, fam, trust, key, name, share="workspace", collapse=None, **p):
-        N.append({"id": id, "kind": kind, "fam": fam, "trust": trust, "share": share, "key": key,
-                  "collapse": collapse or key, "name": name, "p": p})
+    def n(id, k_, fam, trust, name, share="workspace", **p):
+        key = "~".join(str(p[f]) for f in COLLAPSE[k_])
+        N.append({"id": id, "kind": k_, "fam": fam, "trust": trust, "share": share, "key": key, "name": name, "p": p})
 
     def e(id, v, a, b, fam, trust="Saved", **p):
         E.append({"id": id, "v": v, "from": a, "to": b, "fam": fam, "trust": trust, "p": p})
 
-    n("n.company", "company", "fact", "Saved", "issuerId:" + CO, "Ferrow Systems Inc. (SYNTHETIC)", issuerId=CO)
-    n("n.process", "process", "classification", "Saved", "room:update.ferrow.2026-Q3", "Q3 2026 update room",
-      cadence="quarterly", cutoff="2026-10-02", audience="investors_of_record")
-    n("n.investor", "investor", "pointer", "Saved", "holder:" + FUND, "Larkspur Seed Fund I (SYNTHETIC)", share="profile-only")
+    n("n.company", "company", "fact", "Saved", "Ferrow Systems Inc. (SYNTHETIC)", issuerId=CO, legalName="Ferrow Systems Inc. (SYNTHETIC)")
+    n("n.process", "process", "classification", "Saved", "Q3 2026 update room", roomId="update.ferrow.2026-Q3",
+      cadence="quarterly", cutoff="2026-10-02", audience="investors_of_record", period="2026-Q3")
+    n("n.investor", "investor", "pointer", "Saved", "Larkspur Seed Fund I (SYNTHETIC)", share="pointer", holderId=FUND,
+      fundName="Larkspur Seed Fund I (SYNTHETIC)", instrument="series_seed_preferred")
+    QB = {"q1": ("2026-01-01", "2026-03-31"), "q2": ("2026-04-01", "2026-06-30"), "q3": ("2026-07-01", "2026-09-30")}
     for q in ("q1", "q2", "q3"):
-        n("n.period." + q, "period", "classification", "Saved", "period:2026-" + q.upper(), "2026-" + q.upper())
-    n("n.ev.ledger", "evidence", "evidence", "Saved", "file:ferrow-ledger.v1.csv", "Owner ledger export (bank, billing, GL, HRIS, CRM)")
-    n("n.ev.notes", "evidence", "evidence", "Saved", "file:ferrow-room-notes.v1.csv", "Owner room notes (answers, asks, locks)")
-    n("n.ev.draft", "evidence", "evidence", "Draft", "file:ferrow-update-draft-2026-Q3.v1.csv", "Founder's draft figures")
-    n("n.pk.vdr", "packet", "pointer", "Saved", "packet:vdr.ferrow-seed-2026", "Sealed VDR deal artifact (2026-03-31)")
-    n("n.pk.q2", "packet", "pointer", "Saved", "packet:update.ferrow.2026-Q2", "Sealed Q2 2026 update packet")
+        n("n.period." + q, "period", "classification", "Saved", "2026-" + q.upper(), periodId="2026-" + q.upper(),
+          start=QB[q][0], end=QB[q][1], kind="quarter")
+    n("n.ev.ledger", "evidence", "evidence", "Saved", "Owner ledger export (bank, billing, GL, HRIS, CRM)",
+      filename="ferrow-ledger.v1.csv", sha256=shas["ledger"], origin="owner", asOf="2026-10-02")
+    n("n.ev.notes", "evidence", "evidence", "Saved", "Owner room notes (answers, asks, locks)",
+      filename="ferrow-room-notes.v1.csv", sha256=shas["notes"], origin="owner", asOf="2026-10-02")
+    n("n.ev.draft", "evidence", "evidence", "Draft", "Founder's draft figures",
+      filename="ferrow-update-draft-2026-Q3.v1.csv", sha256=shas["draft"], origin="owner", asOf="2026-10-01")
+    n("n.pk.vdr", "packet", "pointer", "Saved", "Sealed VDR deal artifact (2026-03-31)", share="pointer", packetKind="vdr_deal_artifact",
+      roomId="vdr.ferrow-seed-2026", asOf="2026-03-31", contentHash=shas["vdr_art"])
+    n("n.pk.q2", "packet", "pointer", "Saved", "Sealed Q2 2026 update packet", share="pointer", packetKind="update_packet",
+      roomId="update.ferrow.2026-Q2", asOf="2026-07-02", contentHash=shas["q2_art"])
     kpis3 = [("mrr", "MRR at period end", "Saved"), ("arr", "ARR (12 x MRR)", "Saved"), ("revenue", "Revenue (quarter)", "Saved"),
              ("growth", "MRR growth QoQ", "Saved"), ("cash", "Bank cash at period end", "Saved"), ("burn", "Net burn (T3M mean)", "Saved"),
              ("runway", "Runway (months)", "Saved"), ("headcount", "Headcount", "Saved"),
              ("customers", "Customers", "Needs evidence" if contra else "Saved"), ("nrr", "Net revenue retention", "Absence")]
     for k, name, t in kpis3:
-        n("n.kpi.q3." + k, "kpi", "measurement", t, "kpi:%s|2026-Q3|ledger" % k, name, kpiRole=k, period="2026-Q3")
+        extra = {"absenceCode": "not_tracked"} if k == "nrr" else {}
+        n("n.kpi.q3." + k, "kpi", "measurement", t, name, kpiRole=k, period="2026-Q3", source="ledger", **extra)
     for k, name in [("mrr", "MRR at 2026-06-30"), ("cash", "Bank cash at 2026-06-30"), ("runway", "Runway at Q2 (restated)")]:
-        n("n.kpi.q2." + k, "kpi", "measurement", "Saved", "kpi:%s|2026-Q2|ledger" % k, name, kpiRole=k, period="2026-Q2")
+        n("n.kpi.q2." + k, "kpi", "measurement", "Saved", name, kpiRole=k, period="2026-Q2", source="ledger")
     for k, name in [("arr", "ARR at 2026-03-31 (live MRR x 12)"), ("cash", "Bank cash at 2026-03-31"), ("headcount", "Headcount at 2026-03-31")]:
-        n("n.kpi.q1." + k, "kpi", "measurement", "Saved", "kpi:%s|2026-Q1|ledger" % k, name, kpiRole=k, period="2026-Q1")
+        n("n.kpi.q1." + k, "kpi", "measurement", "Saved", name, kpiRole=k, period="2026-Q1", source="ledger")
     for pid, k, name in [("q2", "mrr", "Sealed Q2 MRR"), ("q2", "cash", "Sealed Q2 cash"), ("q2", "runway", "Sealed Q2 runway"),
                          ("vdr", "arr", "VDR ARR"), ("vdr", "cash", "VDR cash"), ("vdr", "headcount", "VDR headcount")]:
-        n("n.pv.%s.%s" % (pid, k), "kpi", "measurement", "Saved", "kpi:%s|%s|sealed" % (k, pid), name, kpiRole=k, origin="sealed_packet")
+        n("n.pv.%s.%s" % (pid, k), "kpi", "measurement", "Saved", name, kpiRole=k,
+          period="2026-Q2" if pid == "q2" else "2026-Q1", source="sealed_" + pid)
     stated = ["mrr", "arr", "revenue", "growth", "cash", "burn", "runway", "headcount", "customers"]
     for k in stated:
-        n("n.st." + k, "statement", "fact", "Draft", "statement:%s|2026-Q3|founder" % k, "Founder states " + k, kpiRole=k)
-    n("n.q.burn", "question", "classification", "Saved", "question:q.burn", "What drove the August burn step-up?", status="answered")
-    n("n.q.restate", "question", "classification", "Saved", "question:q.restate", "Is the restated June cash balance final?", status="answered")
-    n("n.q.pipeline", "question", "classification", "Draft", "question:q.pipeline", "When does the fleet pilot convert?", status="open")
-    for a, t in [("intro", "intro"), ("hire", "hire"), ("help", "help")]:
-        n("n.ask." + a, "ask", "classification", "Saved", "ask:%s|%s" % (t, FUND), "Ask: " + a, askType=t)
-    n("n.ms.soc2", "milestone", "fact", "Saved", "milestone:soc2-type1", "SOC 2 Type I report issued")
-    n("n.ms.pilot", "milestone", "fact", "Saved", "milestone:pilot-signed", "Paid pilot signed")
-    n("n.narrative", "narrative", "fact", "Draft", "narrative:2026-Q3", "Highlights and lowlights prose (helper Draft)", provenance="generated")
-    n("n.lp.rollup", "lp_report", "pointer", "Saved", "lp:%s|2026-Q3" % FUND, "LP portfolio roll-up row")
+        n("n.st." + k, "statement", "assertion", "Draft", "Founder states " + k, kpiRole=k, period="2026-Q3", author="founder")
+    n("n.q.burn", "question", "assertion", "Saved", "What drove the August burn step-up?", questionId="q.burn", status="answered", askedBy="investor")
+    n("n.q.restate", "question", "assertion", "Saved", "Is the restated June cash balance final?", questionId="q.restate", status="answered", askedBy="investor")
+    n("n.q.pipeline", "question", "assertion", "Draft", "When does the fleet pilot convert?", questionId="q.pipeline", status="open", askedBy="investor")
+    for a, tgt in [("intro", "heads-of-ops-regional-grocery-fleets"), ("hire", "vp-sales-mid-market-logistics"), ("help", "soc2-type2-auditor-reference")]:
+        n("n.ask." + a, "ask", "classification", "Saved", "Ask: " + a, askType=a, target=tgt, status="open")
+    n("n.ms.soc2", "milestone", "assertion", "Saved", "SOC 2 Type I report issued", milestoneId="ms.soc2", date="2026-08-14")
+    n("n.ms.pilot", "milestone", "assertion", "Saved", "Paid pilot signed", milestoneId="ms.pilot", date="2026-09-22")
+    n("n.narrative", "narrative", "assertion", "Draft", "Highlights and lowlights prose (helper Draft)", period="2026-Q3", scan="numerals.scan")
+    n("n.lp.rollup", "lp_report", "pointer", "Saved", "LP portfolio roll-up row", share="pointer", holderId=FUND, period="2026-Q3")
     if contra:
-        n("n.gap.customers", "gap", "gap", "Needs evidence", "gap:customers|2026-Q3", "September customers not evidenced", absenceCode="needs_evidence")
+        n("n.gap.customers", "gap", "gap", "Needs evidence", "September customers not evidenced", slot="09_customers", period="2026-Q3",
+          reason="September CRM export not attached", absenceCode="needs_evidence")
     if scn == "gap":
-        n("n.gap.cash", "gap", "gap", "Needs evidence", "gap:cash|2026-Q3", "September bank statement not attached", absenceCode="needs_evidence")
+        n("n.gap.cash", "gap", "gap", "Needs evidence", "September bank statement not attached", slot="10_cash", period="2026-Q3",
+          reason="September bank statement not attached", absenceCode="needs_evidence")
+
+    # the value each Saved ledger kpi asserts, with the claim that must certify it (lockId)
+    pr_cash = SEALED_Q2_CASH_WRONG if contra else CASH[5]
+    vdr_arr = VDR_ARR_CONTRACTED if contra else REF["q1.arr"]
+    VAL = {"n.kpi.q3.mrr": (MRR[8], "USD", "c01.mrr-q3"), "n.kpi.q3.arr": (REF["q3.arr"], "USD", "c11.arr-q3"),
+           "n.kpi.q3.revenue": (REF["q3.revenue"], "USD", "c10.revenue-q3"), "n.kpi.q3.growth": (REF["q3.growth"], "pct", "c12.growth-q3"),
+           "n.kpi.q3.cash": (CASH[8], "USD", "c02.cash-q3"), "n.kpi.q3.burn": (REF["q3.burn"], "USD", "c13.burn-q3"),
+           "n.kpi.q3.runway": (REF["q3.runway"], "months", "c14.runway-q3"), "n.kpi.q3.headcount": (HEAD[8], "count", "c03.headcount-q3"),
+           "n.kpi.q2.mrr": (MRR[5], "USD", "c05.mrr-q2"), "n.kpi.q2.cash": (CASH[5], "USD", "c06.cash-q2"),
+           "n.kpi.q2.runway": (REF["q2.runway"], "months", "c17.runway-q2"), "n.kpi.q1.arr": (REF["q1.arr"], "USD", "c16.arr-q1"),
+           "n.kpi.q1.cash": (CASH[2], "USD", "c07.cash-q1"), "n.kpi.q1.headcount": (HEAD[2], "count", "c08.headcount-q1"),
+           "n.pv.q2.mrr": (MRR[5], "USD", "c46.sealed-q2-mrr"), "n.pv.q2.cash": (pr_cash, "USD", "c45.sealed-q2-cash"),
+           "n.pv.q2.runway": (runway("2026-Q2", pr_cash), "months", "c47.sealed-q2-runway"), "n.pv.vdr.arr": (vdr_arr, "USD", "c40.vdr-arr"),
+           "n.pv.vdr.cash": (CASH[2], "USD", "c41.vdr-cash"), "n.pv.vdr.headcount": (HEAD[2], "count", "c42.vdr-headcount")}
+    for x in N:
+        if x["id"] in VAL and x["trust"] == "Saved" and not (scn == "gap" and x["id"] in ("n.kpi.q3.cash", "n.kpi.q3.runway")):
+            v, unit, lock = VAL[x["id"]]
+            x["p"].update({"value": num(D(v)), "unit": unit, "lockId": "update." + lock})
+    # Type A questions carry the answer as a quote of the pinned room-notes bytes (m2.quote.in_bytes)
+    ans = {r[0]: r[4] for r in notes_rows(scn, shas["ledger"]) if r[1] == "answer"}
+    for x in N:
+        q = x["id"][2:] if x["kind"] == "question" else None
+        if q in ans:
+            x["p"].update({"answer": ans[q], "quote": ans[q], "sourceSha256": shas["notes"], "firstAnswered": "2026-Q3"})
 
     for q in ("q1", "q2", "q3"):
         e("e.rep." + q, "REPORTS", "n.company", "n.period." + q, "support")
@@ -348,7 +390,8 @@ def erd(scn):
              ("e.c.q2.runway" if contra else "e.r.q2.runway", "n.pv.q2.runway", "n.kpi.q2.runway"),
              ("e.c.vdr.arr" if contra else "e.r.vdr.arr", "n.pv.vdr.arr", "n.kpi.q1.arr")]
     for eid, a, b in pairs:
-        e(eid, "CONTRADICTS" if eid.startswith("e.c.") else "RECONCILES", a, b, "spine", averaged=False)
+        fam = "support" if a.startswith("n.st.") else "spine"
+        e(eid, "CONTRADICTS" if eid.startswith("e.c.") else "RECONCILES", a, b, fam, averaged=False)
     for eid, a, b in [("e.r.q2.mrr", "n.pv.q2.mrr", "n.kpi.q2.mrr"), ("e.r.vdr.cash", "n.pv.vdr.cash", "n.kpi.q1.cash"),
                       ("e.r.vdr.headcount", "n.pv.vdr.headcount", "n.kpi.q1.headcount")]:
         e(eid, "RECONCILES", a, b, "spine")
@@ -490,11 +533,94 @@ def claims(scn, shas):
     de("c64.burn-definition", "Burn is operating net burn (financing excluded)", NT, nm("room", "burn_definition"), "operating_net_burn", ["n.kpi.q3.burn"])
     de("c65.vdr-ownership", "Larkspur Seed Fund I owns 8.5% fully diluted (VDR holding)", VD, m("vdr.holding.ownership_fd", "2026-03-31"), 8.5, ["n.investor"], ["e.holds"])
     de("c66.fair-value-absence", "The GP mark is a typed Absence: not_marked", NT, nm("lp", "fair_value", "2026-Q3"), "not_marked", ["n.lp.rollup"], ["e.lp.to"])
+    # S0 Mode 2 rules over the app definition (docs/schemas), certified by Mode 1 (rule_holds / grammar_conforms)
+    DOCS = "../docs" if scn == "contradiction" else "../../../docs"
+
+    def s0(cid, text, circuit, expect, cons, ents=(), rels=(), **extra):
+        p = {"circuit": circuit, "docs": DOCS, "app": "update", "expect": expect, "constraints": list(cons)}
+        p.update(extra)
+        C.append({"claim_id": "update." + cid, "text": text, "kind": "rule_holds", "entity_ids": list(ents), "relation_ids": list(rels), "params": p})
+    s0("c71.cutoff-holds", "No locked Update element is dated or sourced after the 2026-10-02 cut-off", "m2.cutoff.gate", "PASS", ["C-CU1", "C-CU2", "C-CU3"], ["n.ev.ledger"])
+    s0("c72.collapse-holds", "Every Update node carries its collapse key and no two nodes share one (sealed Q2 cash and VDR cash stay two nodes)", "m2.graph.collapse", "PASS",
+       ["C-CO1", "C-CO2", "C-CO3"], ["n.pv.q2.cash", "n.pv.vdr.cash"])
+    s0("c73.lineup-projects", "The Update lineup projects: no Draft id prints, the spine is edges with Saved endpoints, printed nodes are shared", "m2.lineup.project", "PASS", [], ["n.period.q3"])
+    s0("c74.letter-subset", "Every packet letter line names only printed nodes and edges", "m2.letter.subset", "PASS", ["C-LS1", "C-LS2", "C-LS3"], ["n.process"], [], letter="letter.lines.json")
+    s0("c75.letter-numerals-bound", "Every figure in the packet letter lines is the value of a Saved node the line names", "m2.numerals.scan", "PASS", ["C-NU1", "C-NU2", "C-NU3"], ["n.kpi.q3.mrr"], [], letter="letter.lines.json")
+    s0("c76.answers-quote-notes", "Each remembered investor answer is a verbatim quote of the pinned room-notes bytes", "m2.quote.in_bytes", "PASS", ["C-QB1", "C-QB2"], ["n.q.burn", "n.q.restate"], [], sources="sources")
+    s0("c77.average-refused", "The Update ban scan refuses an AVERAGE edge that blends the sealed and the ledger Q2 cash", "m2.ban.scan", "FAIL", ["C-BN1"], ["n.pv.q2.cash"], [], graph="fixtures/average-edge.graph.json")
+    s0("c78.restate-refused", "The Update ban scan refuses a RESTATE_SILENT edge (a sealed figure is never edited)", "m2.ban.scan", "FAIL", ["C-BN1"], ["n.pv.q2.cash"], [], graph="fixtures/restate-silent.graph.json")
+    s0("c79.forecast-refused", "The Update ban scan refuses a helper-made forecast node and a pcvc-origin figure", "m2.ban.scan", "FAIL", ["C-BN2", "C-BN4", "C-BN5"], ["n.process"], [], graph="fixtures/pcvc-forecast.graph.json")
+    s0("c80.roughly-refused", "A letter line that says runway is roughly 18 months is refused twice: an unbound numeral and a banned hedge token", "m2.numerals.scan", "FAIL", ["C-NU3"], ["n.process"], [],
+       letter="fixtures/roughly.letter.json")
+    s0("c81.hedge-token-refused", "The Update ban scan refuses the hedge token in that letter line", "m2.ban.scan", "FAIL", ["C-BN6"], ["n.process"], [], letter="fixtures/roughly.letter.json")
+    s0("c82.after-cutoff-refused", "The cutoff gate refuses a ledger export observed after the cut-off", "m2.cutoff.gate", "FAIL", ["C-CU2"], ["n.ev.ledger"], [], graph="fixtures/after-cutoff.graph.json")
+    C.append({"claim_id": "update.c83.grammar-full", "kind": "grammar_conforms", "text": "The Update ERD conforms to the full Update grammar (kinds, verbs, endpoints, record shapes, property names, vocabularies)",
+              "entity_ids": [], "relation_ids": ["e.src.q3.mrr"], "params": {"docs": DOCS, "app": "update", "require": []}})
     C.append({"claim_id": "update.c70.graph-sound", "kind": "graph_structure",
               "text": "The update room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC/RESTATE_SILENT/ESTIMATE, lineup resolves, spine is edges, no Draft in the lineup",
               "entity_ids": ["n.lp.rollup"], "relation_ids": ["e.up.revenue", "e.up.arr", "e.up.cash", "e.up.burn", "e.up.runway", "e.up.headcount", "e.lp.to"],
               "params": {"require": []}})
     return C
+
+
+def letter_lines(g):
+    """The packet's pre-render line list (FACTS and CONTRADICTIONS), for m2.letter.subset and m2.numerals.scan."""
+    N = {x["id"]: x for x in g["nodes"]}
+    E = {x["id"]: x for x in g["edges"]}
+
+    def fig(nid):
+        p = N[nid]["p"]
+        v, u = D(str(p["value"])), p["unit"]
+        if u == "USD":
+            q = "{:,.2f}".format(v) if v != v.to_integral_value() else "{:,}".format(int(v))
+            return "$" + q
+        if u == "pct":
+            return "%s%%" % v
+        if u == "months":
+            return "%s months" % v
+        return str(v)
+    LABEL = {"mrr": "MRR at period end", "arr": "ARR (MRR x twelve)", "revenue": "Revenue (quarter)", "growth": "MRR growth QoQ",
+             "cash": "Bank cash at period end", "burn": "Net burn (trailing three-month mean)", "runway": "Runway", "headcount": "Headcount"}
+    L = [{"names": [], "relations": [], "text": "Ferrow Systems Inc. (SYNTHETIC) - investor update 2026-Q3. SYNTHETIC DATA."}]
+    for k in ("mrr", "arr", "revenue", "growth", "cash", "burn", "runway", "headcount"):
+        nid = "n.kpi.q3." + k
+        if N[nid]["trust"] == "Saved" and "value" in N[nid]["p"]:
+            L.append({"names": [nid], "relations": [], "text": "%s: %s [[%s]] (Saved)" % (LABEL[k], fig(nid), nid)})
+    for eid in sorted(E):
+        x = E[eid]
+        if x["v"] == "CONTRADICTS" and x["fam"] == "spine" and "value" in N[x["from"]]["p"] and "value" in N[x["to"]]["p"]:
+            L.append({"names": [x["from"], x["to"]], "relations": [eid],
+                      "text": "Kept, never averaged: reported %s [[%s]] vs ledger %s [[%s]]." % (fig(x["from"]), x["from"], fig(x["to"]), x["to"])})
+    return {"note": "SYNTHETIC. Pre-render letter lines of the Update packet (FACTS, kept CONTRADICTS). Every figure names the Saved node whose value it is.",
+            "lines": L}
+
+
+def refusal_fixtures(g):
+    """Labeled refusal fixtures: the room graph with one forbidden change each (SYNTHETIC)."""
+    import copy
+
+    def variant(note, f):
+        x = copy.deepcopy(g)
+        x["$comment"] = "SYNTHETIC refusal fixture: " + note
+        f(x)
+        return x
+    def avg(x):
+        x["edges"].append({"id": "e.avg.q2.cash", "v": "AVERAGE", "from": "n.pv.q2.cash", "to": "n.kpi.q2.cash", "fam": "support", "trust": "Saved", "p": {}})
+    def restate(x):
+        x["edges"].append({"id": "e.restate.q2.cash", "v": "RESTATE_SILENT", "from": "n.kpi.q2.cash", "to": "n.pv.q2.cash", "fam": "support", "trust": "Saved", "p": {}})
+    def forecast(x):
+        x["nodes"].append({"id": "n.fc.arr", "kind": "forecast", "fam": "measurement", "trust": "Draft", "share": "workspace", "key": "arr~2027-H1",
+                           "name": "Helper ARR forecast", "p": {"kpiRole": "arr", "period": "2027-H1", "origin": "pcvc", "value": 3000000}})
+    def late(x):
+        for n in x["nodes"]:
+            if n["id"] == "n.ev.ledger":
+                n["p"]["asOf"] = "2026-10-15"
+    return {"average-edge.graph.json": variant("an AVERAGE edge blends the sealed and the ledger Q2 cash", avg),
+            "restate-silent.graph.json": variant("a RESTATE_SILENT edge edits the sealed Q2 cash", restate),
+            "pcvc-forecast.graph.json": variant("a helper-made forecast node with origin pcvc", forecast),
+            "after-cutoff.graph.json": variant("the ledger export is observed after the cut-off", late),
+            "roughly.letter.json": {"note": "SYNTHETIC refusal fixture: a hedged, unbound figure in a letter line",
+                                    "lines": [{"names": ["n.kpi.q3.runway"], "relations": [], "text": "Runway is roughly 18 months [[n.kpi.q3.runway]]."}]}}
 
 
 FEED_DOC = {
@@ -532,6 +658,8 @@ def scenario(scn, root):
     write(os.path.join(ds, "ferrow-vdr-deal-artifact.json"), vdr_b)
     write(os.path.join(ds, "ferrow-update-packet-2026-Q2.json"), q2_b)
     shas = {"ledger": sha(led), "vdr_art": sha(vdr_b), "q2_art": sha(q2_b)}
+    shas["draft"] = sha(csv(draft_rows(scn), [SYN, "Founder draft for the Q3 2026 update. Draft until a certificate says otherwise."]))
+    shas["notes"] = sha(csv(notes_rows(scn, shas["ledger"]), [SYN, "Owner answerable notes (typed by a person or an MCP client acting for them)."]))
     files = {
         "ferrow-update-draft": csv(draft_rows(scn), [SYN, "Founder draft for the Q3 2026 update. Draft until a certificate says otherwise."]),
         "ferrow-sealed-update-q2": csv(prior_rows(scn, shas["q2_art"], pcash, prw), [SYN, "KPI table of the sealed Q2 2026 update packet (memory)."]),
@@ -547,7 +675,12 @@ def scenario(scn, root):
         feeds.append({"id": fid, "kind": "dataset", "uri": uri, "version": "1", "sha256": sha(b) if b else "sha256:pending-derive",
                       "as_of": "2026-10-02", "description": "SYNTHETIC. " + desc, "record_schema": record_schema(fid)})
     write(os.path.join(root, "feeds.json"), (json.dumps({"spec": "supergrok-tracn.feeds.v1", "feeds": feeds}, indent=2) + "\n").encode())
-    write(os.path.join(root, "erd.graph.json"), (json.dumps(erd(scn), indent=2) + "\n").encode())
+    g = erd(scn, shas)
+    write(os.path.join(root, "erd.graph.json"), (json.dumps(g, indent=2) + "\n").encode())
+    write(os.path.join(root, "sources", "ferrow-room-notes.v1.csv"), open(os.path.join(root, FEED_DOC["ferrow-room-notes"][0]), "rb").read())
+    write(os.path.join(root, "letter.lines.json"), (json.dumps(letter_lines(g), indent=2) + "\n").encode())
+    for name, fx in refusal_fixtures(g).items():
+        write(os.path.join(root, "fixtures", name), (json.dumps(fx, indent=2) + "\n").encode())
     intake = {"spec": "supergrok-tracn.intake.v1", "intake_id": "update-intake-%s-2026-Q3" % scn, "observed_at": "2026-10-03T03:00:00Z",
               "graph": "erd.graph.json", "claims": claims(scn, shas)}
     write(os.path.join(root, "intake.json"), (json.dumps(intake, indent=2) + "\n").encode())

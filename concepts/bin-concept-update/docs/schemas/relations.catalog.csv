@@ -3,14 +3,14 @@ REPORTS,allowed,owner note,Both ends must exist.,periodId,company to period
 GATES,allowed,owner note,Cut-off gates the room.,"cutoff, cadence, audience",period to process
 HOLDS,allowed,sealed VDR memory,Carried from the VDR packet; never re-typed.,"investedCapital, ownershipFd, instrument",investor to company
 COVERS,allowed,sealed packet hash,A sealed packet covers one period.,contentHash,packet to period
-CONTAINS,allowed,sealed packet hash,A sealed figure as it was sealed.,slotId,packet to kpi (sealed)
+CONTAINS,allowed,sealed packet hash,A sealed figure as it was sealed.,slotId,packet to kpi
 MEASURED_IN,allowed,certificate,Both ends must exist.,"period, unit",kpi to period
 SOURCED_FROM,allowed,certificate over a pinned export,The export is pinned by sha256.,"sha256, row",kpi to evidence
 DERIVED_FROM,allowed,Mode 2 envelope + certificate,The circuit is named on the row.,"circuit, envelopeHash",kpi to kpi
-ROLLS_FORWARD,allowed,Mode 2 envelope + certificate,Zero residual or the residual prints.,residual,kpi cash to the prior period's kpi cash
+ROLLS_FORWARD,allowed,Mode 2 envelope + certificate,Zero residual or the residual prints.,residual,kpi to kpi
 STATES,allowed,founder draft,Draft until a certificate agrees.,statedValue,statement to kpi
-RECONCILES,allowed,Mode 2 envelope + certificate,Reported and ledger figures agree.,delta 0,sealed kpi or statement to ledger kpi
-CONTRADICTS,allowed,Mode 2 envelope + certificate; owner acknowledgement,Both figures print with the delta. averaged false. Never silently edited.,"reported, ledger, delta, averaged",sealed kpi or statement to ledger kpi
+RECONCILES,allowed,Mode 2 envelope + certificate,Reported and ledger figures agree (delta 0).,"reported, ledger, delta, averaged",kpi or statement to kpi
+CONTRADICTS,allowed,Mode 2 envelope + certificate; owner acknowledgement,Both figures print with the delta. averaged false. Never silently edited.,"reported, ledger, delta, averaged, acknowledged",kpi or statement to kpi
 ANSWERS,allowed,owner note,Answered once; remembered.,"answer, firstAnswered",question to kpi
 RAISED_IN,allowed,owner note,Both ends must exist.,askedBy,question to process
 ASKS,allowed,owner note,Typed ask.,askType,ask to investor

@@ -3,7 +3,7 @@
 #   synthetic inputs (python, stdlib) -> Mode 2 derived tables (re-pinned)
 #   -> Mode 3 replay (hand-written fixture; no network, no xAI on Linux)
 #   -> build (Mode 1 certificates, packet, LP roll-up, usefulness, sealed pack, preview)
-#   -> smoke (happy, contradiction, unacked, gap) -> design/frames (headless Chrome, optional)
+#   -> smoke (happy, contradiction, unacked, gap) -> S0 suite (ten generic Mode 2 circuits) -> design/frames (headless Chrome, optional)
 #   -> Mode 4 readiness (only with a read-only baseline; writes only docs/out/mode4/)
 # Never writes to the APPENDIX baseline. Usage (from the repo root):
 #   concepts/bin-concept-update/build.sh [--baseline /path/to/APPENDIX] [--no-frames]
@@ -20,7 +20,7 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 NOW="2026-10-03T20:00:00-07:00"
-cargo build -q -p opgrok-concept-update -p opgrok-mode3-xai -p opgrok-mode4-verify
+cargo build -q -p opgrok-concept-update -p opgrok-mode2-runtime -p opgrok-mode3-xai -p opgrok-mode4-verify
 B=target/debug
 C=concepts/bin-concept-update
 O="$C/docs/out"
@@ -36,6 +36,10 @@ mkdir -p "$O/runs"
 "$B/opgrok-m3" predict --request "$C/inputs/m3-request.json" --store "$O" --dry-run > "$O/runs/m3-dry-run-body.request.json"
 "$B/bin-concept-update" smoke --concept "$C" --now "$NOW"
 "$B/bin-concept-update" verify-pack --concept "$C"
+# the ten generic S0 Mode 2 circuits on Update's own definition + ERD + letter lines + pinned note bytes (all must PASS)
+(cd "$C" && "$ROOT/$B/opgrok-m2" suite --docs docs --app update --graph inputs/erd.graph.json \
+   --letter inputs/letter.lines.json --sources inputs/sources --out-dir docs/out/mode2 > /dev/null)
+echo "S0 suite: $(python3 -c "import json;s=json.load(open('$O/mode2/SUITE.json'));print(s['pass'],'of',s['total'],'circuits PASS')")"
 
 if [[ "$FRAMES" == 1 ]] && command -v google-chrome >/dev/null && python3 -c "import PIL" 2>/dev/null; then
   TMP="$(mktemp -d)"

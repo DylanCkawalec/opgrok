@@ -8,22 +8,51 @@ use serde_json::{json, Value};
 use std::collections::BTreeMap;
 
 fn esc(s: &str) -> String {
-    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
+    s.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
 }
 
 const LAYER: [(&str, usize); 15] = [
-    ("company", 0), ("investor", 0), ("process", 0), ("period", 1), ("packet", 1), ("evidence", 1),
-    ("kpi", 2), ("statement", 3), ("question", 4), ("ask", 4), ("milestone", 4), ("narrative", 4),
-    ("lp_report", 4), ("gap", 4), ("", 4),
+    ("company", 0),
+    ("investor", 0),
+    ("process", 0),
+    ("period", 1),
+    ("packet", 1),
+    ("evidence", 1),
+    ("kpi", 2),
+    ("statement", 3),
+    ("question", 4),
+    ("ask", 4),
+    ("milestone", 4),
+    ("narrative", 4),
+    ("lp_report", 4),
+    ("gap", 4),
+    ("", 4),
 ];
 
-pub fn render(graph: &Value, packet: &Value, useful: &Value, resolution: &Value, smoke: Option<&Value>) -> String {
+pub fn render(
+    graph: &Value,
+    packet: &Value,
+    useful: &Value,
+    resolution: &Value,
+    smoke: Option<&Value>,
+) -> String {
     let nodes = graph["nodes"].as_array().cloned().unwrap_or_default();
     let edges = graph["edges"].as_array().cloned().unwrap_or_default();
-    let layer = |k: &str| LAYER.iter().find(|(x, _)| *x == k).map(|x| x.1).unwrap_or(4);
+    let layer = |k: &str| {
+        LAYER
+            .iter()
+            .find(|(x, _)| *x == k)
+            .map(|x| x.1)
+            .unwrap_or(4)
+    };
     let mut cols: BTreeMap<usize, Vec<&Value>> = BTreeMap::new();
     for n in &nodes {
-        cols.entry(layer(n["kind"].as_str().unwrap_or(""))).or_default().push(n);
+        cols.entry(layer(n["kind"].as_str().unwrap_or("")))
+            .or_default()
+            .push(n);
     }
     let (cw, rh, w0) = (250, 26, 16);
     let mut pos: BTreeMap<String, (i64, i64)> = BTreeMap::new();
@@ -39,13 +68,26 @@ pub fn render(graph: &Value, packet: &Value, useful: &Value, resolution: &Value,
     let width = w0 * 2 + 5 * cw;
     let mut svg = format!("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {width} {h}' width='{width}' height='{h}' class='erd'>");
     for e in &edges {
-        let (Some(a), Some(b)) = (pos.get(e["from"].as_str().unwrap_or("")), pos.get(e["to"].as_str().unwrap_or(""))) else { continue };
+        let (Some(a), Some(b)) = (
+            pos.get(e["from"].as_str().unwrap_or("")),
+            pos.get(e["to"].as_str().unwrap_or("")),
+        ) else {
+            continue;
+        };
         let st = e["status"].as_str().unwrap_or("none");
         let v = e["v"].as_str().unwrap_or("");
-        let cls = if v == "CONTRADICTS" { "contra".to_string() } else { st.to_string() };
+        let cls = if v == "CONTRADICTS" {
+            "contra".to_string()
+        } else {
+            st.to_string()
+        };
         let (x1, y1) = (a.0 + 210, a.1 + 9);
         let (x2, y2) = (b.0, b.1 + 9);
-        let (x1, x2) = if a.0 > b.0 { (a.0, b.0 + 210) } else if a.0 == b.0 { (a.0 + 210, b.0 + 210) } else { (x1, x2) };
+        let (x1, x2) = match a.0.cmp(&b.0) {
+            std::cmp::Ordering::Greater => (a.0, b.0 + 210),
+            std::cmp::Ordering::Equal => (a.0 + 210, b.0 + 210),
+            std::cmp::Ordering::Less => (x1, x2),
+        };
         svg.push_str(&format!(
             "<path class='e {cls}' d='M{x1},{y1} C{},{y1} {},{y2} {x2},{y2}'><title>{} {} ({st}, {})</title></path>",
             (x1 + x2) / 2 + if a.0 == b.0 { 40 } else { 0 }, (x1 + x2) / 2 + if a.0 == b.0 { 40 } else { 0 },
@@ -57,7 +99,14 @@ pub fn render(graph: &Value, packet: &Value, useful: &Value, resolution: &Value,
         let (x, y) = pos[id];
         let st = n["status"].as_str().unwrap_or("none");
         let tr = n["trustState"].as_str().unwrap_or("");
-        let tag = match st { "certified" => "C", "simulated" => "S", "generated" => "G", "refuted" => "R", "inconclusive" => "I", _ => "-" };
+        let tag = match st {
+            "certified" => "C",
+            "simulated" => "S",
+            "generated" => "G",
+            "refuted" => "R",
+            "inconclusive" => "I",
+            _ => "-",
+        };
         svg.push_str(&format!(
             "<g class='n {st}'><rect x='{x}' y='{y}' width='210' height='19' rx='4'/><text x='{}' y='{}'>{tag} {} <tspan class='t'>{}</tspan></text><title>{} - {} - {st} - {tr}</title></g>",
             x + 6, y + 13, esc(id), esc(tr), esc(id), esc(n["name"].as_str().unwrap_or("")),
@@ -67,8 +116,11 @@ pub fn render(graph: &Value, packet: &Value, useful: &Value, resolution: &Value,
     let data = json!({"packet": {"status": packet["status"], "readiness": packet["readiness"], "kpis": packet["kpis"], "conflicts": packet["conflicts"],
                      "gaps": packet["gaps"], "narrative": packet["narrative"], "contentHash": packet["contentHash"], "asks": packet["asks"], "questions": packet["questions"]},
                      "usefulness": useful, "probes": resolution["counts"], "smoke": smoke});
-    let data_s = serde_json::to_string(&data).unwrap_or_default().replace("</", "<\\/");
-    format!(r#"<!doctype html>
+    let data_s = serde_json::to_string(&data)
+        .unwrap_or_default()
+        .replace("</", "<\\/");
+    format!(
+        r#"<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>bin-concept-update preview</title>
 <style>
 body{{font:13px/1.45 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;color:#1d2330;background:#f6f7f9}}
@@ -136,5 +188,6 @@ if (frame >= "05" && D.usefulness) {{
 if (frame === "06") f.append(el(`<div class="warn">Packet ${{P.status.toUpperCase()}} ${{P.contentHash}}. JSON + CSV + PDF in out/packet/, LP roll-up beside it. Same Current Context, same bytes.</div>`));
 </script>
 </body></html>
-"#)
+"#
+    )
 }
