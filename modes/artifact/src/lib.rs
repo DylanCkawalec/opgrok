@@ -18,6 +18,7 @@
 pub mod baseline;
 pub mod cert;
 pub mod pack;
+pub mod pack_v2;
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
