@@ -1,3 +1,229 @@
 {
-  "$comment": "SCAFFOLD-STUB: mirrors APPENDIX/desk/docs/schemas/guide.catalog.json (structure only; the baseline is a read-only reference). Replace with bin-concept-update's own content."
+  "kind": "tracn.update.guide",
+  "cards": [
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "issuerId on company via REPORTS",
+      "prompt": "Company",
+      "slot": "slot.01_company.issuer"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "periodId on period via REPORTS",
+      "prompt": "Period",
+      "slot": "slot.02_period.period"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "cadence on process via GATES (monthly | quarterly)",
+      "prompt": "Cadence",
+      "slot": "slot.03_cadence.cadence"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "cutoff on process via GATES",
+      "prompt": "Cut-off",
+      "slot": "slot.04_cutoff.cutoff"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "audience on process (investors_of_record | lp_rollup)",
+      "prompt": "Audience",
+      "slot": "slot.05_audience.audience"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "kpi mrr Saved via SOURCED_FROM billing export",
+      "prompt": "MRR at period end",
+      "slot": "slot.06_mrr.mrr"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "kpi arr Saved via DERIVED_FROM mrr",
+      "prompt": "ARR (12 x MRR)",
+      "slot": "slot.07_arr.arr"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "kpi revenue Saved via SOURCED_FROM GL close",
+      "prompt": "Revenue for the period",
+      "slot": "slot.08_revenue.revenue"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "kpi growth Saved via DERIVED_FROM mrr (two periods) or absenceCode no_prior_period",
+      "prompt": "MRR growth QoQ",
+      "slot": "slot.09_growth.growth"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "return a public pointer as Draft",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "kpi cash Saved via SOURCED_FROM bank statement",
+      "prompt": "Bank cash at period end",
+      "slot": "slot.10_cash.cash"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "kpi burn Saved via SOURCED_FROM bank flows; definition printed",
+      "prompt": "Net burn (T3M mean)",
+      "slot": "slot.11_burn.burn"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "kpi runway Saved via DERIVED_FROM cash and burn, or absenceCode default_alive",
+      "prompt": "Runway (months)",
+      "slot": "slot.12_runway.runway"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "ROLLS_FORWARD q3 cash -> q2 cash with zero residual",
+      "prompt": "Cash roll-forward ties",
+      "slot": "slot.13_rollforward.rollforward"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "kpi headcount Saved via SOURCED_FROM HRIS export",
+      "prompt": "Headcount",
+      "slot": "slot.14_headcount.headcount"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "kpi customers Saved via SOURCED_FROM CRM export, or Needs evidence on the gap shelf",
+      "prompt": "Customers",
+      "slot": "slot.15_customers.customers"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "kpi nrr Saved or absenceCode not_tracked",
+      "prompt": "Net revenue retention",
+      "slot": "slot.16_nrr.nrr"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "every sealed prior KPI RECONCILES or CONTRADICTS its restated ledger figure",
+      "prompt": "Reconciliation to the last sealed update",
+      "slot": "slot.17_prior.reconcile"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "every VDR KPI RECONCILES or CONTRADICTS the ledger at the VDR as-of",
+      "prompt": "Reconciliation to the VDR packet",
+      "slot": "slot.18_vdr.reconcile"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "every CONTRADICTS edge carries an owner acknowledgement; both figures print",
+      "prompt": "Every contradiction acknowledged",
+      "slot": "slot.19_conflicts.acknowledged"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "return a public pointer as Draft",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "milestone date on milestone via OCCURRED_IN",
+      "prompt": "Key milestones",
+      "slot": "slot.20_milestones.milestones"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "ask type intro via ASKS",
+      "prompt": "Ask: introductions",
+      "slot": "slot.21_asks.intro"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "ask type hire via ASKS",
+      "prompt": "Ask: hires",
+      "slot": "slot.22_asks.hire"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "ask type help via ASKS",
+      "prompt": "Ask: help",
+      "slot": "slot.23_asks.help"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "draft prose that quotes certified nodes",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "sentences pass numerals.scan: every figure quotes a cited Saved node",
+      "prompt": "Highlights (prose)",
+      "slot": "slot.24_narrative.highlights"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "draft prose that quotes certified nodes",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "sentences pass numerals.scan: every figure quotes a cited Saved node",
+      "prompt": "Lowlights (prose)",
+      "slot": "slot.25_narrative.lowlights"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "each question answered once via ANSWERS, or open",
+      "prompt": "Investor questions",
+      "slot": "slot.26_questions.questions"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "return a public pointer as Draft",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "certified KPIs ROLLS_UP into the LP row; fund marks stay Absence until the GP locks them",
+      "prompt": "LP roll-up row",
+      "slot": "slot.27_lp.rollup"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "ownerTypes": "every source pinned by sha256; ledger locked by the owner",
+      "prompt": "Source register",
+      "slot": "slot.28_sources.register"
+    }
+  ]
 }
