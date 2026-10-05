@@ -1,0 +1,102 @@
+{
+  "app": "map",
+  "app_id": "tracn.map",
+  "baseline": {
+    "access": "read-only",
+    "app": "correction",
+    "dirs": 6,
+    "files": 43,
+    "ignored": [
+      "._* (AppleDouble)",
+      ".DS_Store"
+    ],
+    "paths": [
+      "APP-MATRIX.md",
+      "BRIEFING.md",
+      "CERTIFICATE.json",
+      "LOOP.md",
+      "MASTER.md",
+      "PACK.md",
+      "PASS-LOG.md",
+      "PRD.md",
+      "README.md",
+      "SMOKE.md",
+      "api requirement.txt",
+      "design",
+      "design/BEHAVIOR.md",
+      "design/ERD.md",
+      "design/ToolDoc.tla.md",
+      "design/UX-WIRE.md",
+      "design/frames",
+      "design/frames/01-empty.jpg",
+      "design/frames/02-filling.jpg",
+      "design/frames/03-proposal.jpg",
+      "design/frames/04-absence.jpg",
+      "design/frames/05-ready.jpg",
+      "design/frames/06-pack.jpg",
+      "design/frames/README.md",
+      "design/state-machine.md",
+      "design/wireframe.html",
+      "graph.json",
+      "letter.pdf",
+      "openapi.yaml",
+      "out",
+      "out/CERTIFICATE.json",
+      "out/graph-rag.json",
+      "out/graph.json",
+      "out/letter.pdf",
+      "out/sources",
+      "out/sources/owner-note.md",
+      "out/sources/source.json",
+      "out/tamper",
+      "out/tamper/graph.json",
+      "schemas",
+      "schemas/certificate.schema.json",
+      "schemas/entities.csv",
+      "schemas/graph.schema.json",
+      "schemas/guide.catalog.json",
+      "schemas/packet-schema.json",
+      "schemas/probes.catalog.json",
+      "schemas/relations.catalog.csv",
+      "schemas/roles.catalog.csv",
+      "schemas/slots.catalog.csv"
+    ],
+    "source": "APPENDIX/correction/docs",
+    "tree_sha256": "sha256:ef6179f317feaf09bb9ac48e70515df1801b9567b752e9d5c5e7df75e7b08114"
+  },
+  "binary": {
+    "crate": "opgrok-concept-map",
+    "mode": "mode1",
+    "name": "bin-concept-map",
+    "path": "crate"
+  },
+  "concept": "bin-concept-map",
+  "copied_from_baseline": [],
+  "extra_binary_docs": [
+    "schemas/BINARY.md",
+    "schemas/intake.schema.json",
+    "schemas/question.schema.json",
+    "schemas/probe-routing.json",
+    "schemas/claim-certificate.schema.json",
+    "schemas/prediction.schema.json",
+    "schemas/envelope.schema.json"
+  ],
+  "identity": {
+    "baseline": "none (layout from APPENDIX/correction)",
+    "display_name": "Map",
+    "kind": "new-concept",
+    "registry_id": 10,
+    "slug": "map",
+    "source_pack": null
+  },
+  "layout": {
+    "docs": "docs/ mirrors APPENDIX/<app>/docs/ path for path; inputs/ and crate/ are concept-only and never proposed",
+    "root": "concepts/"
+  },
+  "scaffolded_from": {
+    "like": "correction",
+    "template": "concepts/bin-concept-template"
+  },
+  "spec": "supergrok-tracn.concept.v1",
+  "status": "scaffold"
+}

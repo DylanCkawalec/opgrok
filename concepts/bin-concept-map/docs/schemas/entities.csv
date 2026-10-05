@@ -1,0 +1,8 @@
+# SCAFFOLD-STUB: starter app definition written by `opgrok-mode-gate concept new`; replace with this app's own grammar.
+kind,collapses_on,properties,note
+subject,subjectId,"subjectId, name",Class anchor.
+claim,claimRole,"claimRole, wordingNorm, numberRefs","claimRole is thesis, ask, or scope. numberRefs lists measure ids; a numeral in wordingNorm without a ref fails."
+measure,measureRole + period + unit,"measureRole, period, unit, value, lockId, absenceCode","measureRole is metric or base."
+evidence,sha256,"sha256, sourceId, quote, observedOn",A pinned file. Class evidence.
+process,cutoff,"cutoff, audience",The room clock.
+gap,absenceCode,"absenceCode, items",An Absence is a complete answer.

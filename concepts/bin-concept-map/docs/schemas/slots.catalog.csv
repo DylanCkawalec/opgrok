@@ -1,0 +1,6 @@
+# SCAFFOLD-STUB: starter app definition written by `opgrok-mode-gate concept new`; replace with this app's own grammar.
+n,slot_id,module,prompt,input_kind,required_entities,sufficient_relations,default_pcvc,required,complete_when
+1,slot.00_root.cutoff,00_root,Evidence cutoff,date,process,GATES,never,true,cutoff on process via GATES
+2,slot.01_subject.subject,01_subject,Subject,text,subject,STATES,never,true,subjectId on subject via STATES
+3,slot.02_claim.thesis,02_claim,Thesis,text,claim,STATES,draft,true,wordingNorm and numberRefs via STATES; scanNumerals passes
+4,slot.03_evidence.file,03_evidence,Evidence file,file,evidence,SOURCED_FROM,never,false,sha256 on evidence via SOURCED_FROM

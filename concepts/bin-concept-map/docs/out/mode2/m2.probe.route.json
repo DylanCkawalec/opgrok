@@ -1,0 +1,330 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.probe.route",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.probe.route.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app_definition",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.probe.route.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "names_api",
+        "type": "bool",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "probes",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "routing",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rung_counts",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app_definition": {
+      "app": "map",
+      "definition_sha256": "sha256:227f4c4fd76a2f7bcee41dc0d16c1b3d5d938048f8f9414881846a7fe32f7c83",
+      "files": {
+        "api requirement.txt": "sha256:766cc434a14620ed5c2d2f85c45ca9d7c05c123ee6e521118400c53a2a48bf28",
+        "schemas/bans.json": "sha256:9e6d355c2db5848802e858a374d8e548d2bdc77a298b27d509205b8d3056c392",
+        "schemas/entities.csv": "sha256:6cf39c7139517a24ccb580e628c7108ca259329d013983c90207297850928073",
+        "schemas/graph.schema.json": "sha256:5b0155aaec763deeb630693c6b6c40508e556bfde035c9e4a0137a345b7f70c4",
+        "schemas/guide.catalog.json": "sha256:63769b9ecd519dfe402cd4ac6e4e2a79c63f0ac565cf157fcba00ba85b459377",
+        "schemas/packet-schema.json": "sha256:4beaef93ba42e500d74c7d19df2e394b044d84e3cc79250543928cc08b4addcb",
+        "schemas/probes.catalog.json": "sha256:1db629c857b39be1ffd515beeb14681ba75c66f7965ffbbc0c388bee9b5b7405",
+        "schemas/relations.catalog.csv": "sha256:d64a15ff711f8eb7c75ac1242555d0f9e6b2b3a0d66c45dce530909bd9306f2e",
+        "schemas/slots.catalog.csv": "sha256:bd0457c6213bf91c4288237ec759d7b4751301eae5dbf80722065a61e9f50837"
+      },
+      "kinds": 6,
+      "probes": 4,
+      "profile": "canonical",
+      "relations": 4,
+      "slots": 4
+    }
+  },
+  "output": {
+    "app": "map",
+    "findings": [],
+    "names_api": false,
+    "probes": 4,
+    "routing": {
+      "app": "map",
+      "definition_sha256": "sha256:227f4c4fd76a2f7bcee41dc0d16c1b3d5d938048f8f9414881846a7fe32f7c83",
+      "generated_by": "m2.probe.route 0.1.0",
+      "ladder": [
+        "R0 core-memory",
+        "R1 m2-compute",
+        "R2 external-source",
+        "R3 owner-note",
+        "R4 m3-generation (never Saved)"
+      ],
+      "routes": [
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.01.cutoff",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R3"
+          ],
+          "slot_id": "slot.00_root.cutoff",
+          "value_type": "date",
+          "why": [
+            "R0 always first",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "external-source",
+            "owner-note"
+          ],
+          "origin": "public",
+          "owner_only": false,
+          "probe_id": "p.02.subject_id",
+          "r2_pinned_only": true,
+          "rungs": [
+            "R0",
+            "R2",
+            "R3"
+          ],
+          "slot_id": "slot.01_subject.subject",
+          "value_type": "id",
+          "why": [
+            "R0 always first",
+            "public, app names no API: R2 only from a pinned snapshot",
+            "Saved still needs the owner's lock (R3)"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "m2-compute",
+            "owner-note",
+            "external-source"
+          ],
+          "origin": "either",
+          "owner_only": false,
+          "probe_id": "p.03.thesis",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R1",
+            "R3",
+            "R2"
+          ],
+          "slot_id": "slot.02_claim.thesis",
+          "value_type": "string",
+          "why": [
+            "R0 always first",
+            "slot is compiler-owned",
+            "origin `either`: R3 primary",
+            "helperMay is not none: R2 corroboration"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "m2-compute",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.04.file_hash",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R1",
+            "R3"
+          ],
+          "slot_id": "slot.03_evidence.file",
+          "value_type": "sha256",
+          "why": [
+            "R0 always first",
+            "valueType `sha256` is derived",
+            "origin owner: R3 only"
+          ]
+        }
+      ],
+      "spec": "supergrok-tracn.probe-routing.v2"
+    },
+    "rules": [
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-PR1",
+        "items": [],
+        "what": "every probe id is routed exactly once"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-PR2",
+        "items": [],
+        "what": "every probe's slot is in the slot catalog"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-PR3",
+        "items": [],
+        "what": "no owner-origin or owner-only probe reaches R2 or R4"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-PR4",
+        "items": [],
+        "what": "R4 only where default_pcvc=draft, helperMay≠none and no R2"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-PR5",
+        "items": [],
+        "what": "every route can reach Saved (R0, R1 or R3)"
+      },
+      {
+        "enforced": false,
+        "holds": true,
+        "id": "C-PR.D7",
+        "items": [],
+        "what": "probe property is an ERD property (D-7)"
+      },
+      {
+        "enforced": false,
+        "holds": true,
+        "id": "C-PR.D8",
+        "items": [],
+        "what": "every slot has a probe (D-8; resolved by a pure function or an owner lock)"
+      }
+    ],
+    "rung_counts": {
+      "R0": 4,
+      "R1": 2,
+      "R2": 2,
+      "R3": 4,
+      "R4": 0
+    }
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-PR1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every probe id is routed exactly once"
+    },
+    {
+      "constraint_id": "C-PR2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every probe's slot is in the slot catalog"
+    },
+    {
+      "constraint_id": "C-PR3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no owner-origin or owner-only probe reaches R2 or R4"
+    },
+    {
+      "constraint_id": "C-PR4",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "R4 only where default_pcvc=draft, helperMay≠none and no R2"
+    },
+    {
+      "constraint_id": "C-PR5",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every route can reach Saved (R0, R1 or R3)"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "map: 4 probes routed.",
+    "next_actions": [],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2proberoute"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.probe.route-844d89b0c2dd",
+    "latency_class": "local-compute",
+    "wall_time_us": 98,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 97,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 98,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:414213a7fbf20cbee8a2ec2905bdeb2fb418c40d1dc77f73226cec42a988221c"
+}

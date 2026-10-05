@@ -1,0 +1,57 @@
+{
+  "$comment": "SCAFFOLD-STUB: default order by probe origin (owner -> core memory, owner note; public -> + Mode 1, external; either -> full order, Mode 3 last and never saved). Review every probe and name the intake claims that certify it.",
+  "concept": "bin-concept-map",
+  "order": [
+    "core-memory",
+    "m1-certificate",
+    "m2-compute",
+    "external-source",
+    "owner-note",
+    "m3-generation"
+  ],
+  "routes": [
+    {
+      "claims": [],
+      "generated_may_save": false,
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "probe_id": "p.01.cutoff"
+    },
+    {
+      "claims": [],
+      "generated_may_save": false,
+      "order": [
+        "core-memory",
+        "m1-certificate",
+        "external-source",
+        "owner-note"
+      ],
+      "probe_id": "p.02.subject_id"
+    },
+    {
+      "claims": [],
+      "generated_may_save": false,
+      "order": [
+        "core-memory",
+        "m1-certificate",
+        "m2-compute",
+        "external-source",
+        "owner-note",
+        "m3-generation"
+      ],
+      "probe_id": "p.03.thesis"
+    },
+    {
+      "claims": [],
+      "generated_may_save": false,
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "probe_id": "p.04.file_hash"
+    }
+  ],
+  "spec": "supergrok-tracn.probe-routing.v1"
+}

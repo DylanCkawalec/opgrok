@@ -1,0 +1,56 @@
+{
+  "$comment": "SCAFFOLD-STUB: starter app definition written by `opgrok-mode-gate concept new`; replace with this app's own grammar.",
+  "kind": "tracn.map.probes",
+  "probeCount": 4,
+  "probes": [
+    {
+      "absenceCode": "waits",
+      "id": "p.01.cutoff",
+      "memoryClass": "anchor",
+      "memoryShare": "workspace",
+      "origin": "owner",
+      "property": "cutoff",
+      "savedNeeds": "A lock on this check, or an explicit Absence. A helper return is not enough.",
+      "slot_id": "slot.00_root.cutoff",
+      "text": "evidence cutoff",
+      "valueType": "date"
+    },
+    {
+      "absenceCode": "waits",
+      "id": "p.02.subject_id",
+      "memoryClass": "anchor",
+      "memoryShare": "workspace",
+      "origin": "public",
+      "property": "subjectId",
+      "savedNeeds": "A lock on this check, or an explicit Absence. A helper return is not enough.",
+      "slot_id": "slot.01_subject.subject",
+      "text": "subject id",
+      "valueType": "id"
+    },
+    {
+      "absenceCode": "waits",
+      "id": "p.03.thesis",
+      "memoryClass": "anchor",
+      "memoryShare": "workspace",
+      "origin": "either",
+      "property": "wordingNorm",
+      "savedNeeds": "A lock on this check, or an explicit Absence. A helper return is not enough.",
+      "slot_id": "slot.02_claim.thesis",
+      "text": "thesis wording",
+      "valueType": "string"
+    },
+    {
+      "absenceCode": "waits",
+      "id": "p.04.file_hash",
+      "memoryClass": "anchor",
+      "memoryShare": "workspace",
+      "origin": "owner",
+      "property": "sha256",
+      "savedNeeds": "A lock on this check, or an explicit Absence. A helper return is not enough.",
+      "slot_id": "slot.03_evidence.file",
+      "text": "evidence file hash",
+      "valueType": "sha256"
+    }
+  ],
+  "rule": "A helper may return coverage for a public probe. It may not mark the probe Saved. Owner probes are never searched."
+}

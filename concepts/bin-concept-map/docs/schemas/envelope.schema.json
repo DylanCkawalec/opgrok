@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "supergrok-tracn.envelope.v1",
+  "title": "supergrok-tracn circuit envelope",
+  "description": "content_hash = sha256 over canonical JSON of {spec,circuit_id,circuit_version,mode,input_schema,output_schema,input,output,verdict,constraints,staging}. telemetry and guidance are not hashed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec",
+    "circuit_id",
+    "circuit_version",
+    "mode",
+    "input_schema",
+    "output_schema",
+    "input",
+    "output",
+    "verdict",
+    "constraints",
+    "staging",
+    "guidance",
+    "telemetry",
+    "content_hash"
+  ],
+  "properties": {
+    "spec": {
+      "const": "supergrok-tracn.envelope.v1"
+    },
+    "circuit_id": {
+      "type": "string"
+    },
+    "circuit_version": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "mode1",
+        "mode2",
+        "mode3",
+        "mode4"
+      ]
+    },
+    "input_schema": {
+      "$ref": "#/$defs/schema"
+    },
+    "output_schema": {
+      "$ref": "#/$defs/schema"
+    },
+    "input": {},
+    "output": {},
+    "verdict": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "DRY"
+      ]
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "constraint_id",
+          "holds",
+          "proof_status"
+        ],
+        "properties": {
+          "constraint_id": {
+            "type": "string"
+          },
+          "holds": {
+            "type": "boolean"
+          },
+          "proof_status": {
+            "enum": [
+              "runtime_checked",
+              "lean_stated",
+              "lean_verified",
+              "none"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "staging": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "concept",
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "type": "string"
+            },
+            "concept": {
+              "type": "string",
+              "pattern": "^bin-concept-[a-z0-9-]+$",
+              "description": "bin-concept folder under concepts/ where the Mode 3 prototype is staged"
+            }
+          }
+        }
+      ],
+      "description": "required (non-null) for mode3, null otherwise"
+    },
+    "guidance": {
+      "type": "object",
+      "required": [
+        "summary"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "next_actions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "read_first": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "telemetry": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "latency_class",
+        "wall_time_us"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string"
+        },
+        "latency_class": {
+          "enum": [
+            "external-feed-io",
+            "local-compute",
+            "external-xai",
+            "local-verify"
+          ]
+        },
+        "wall_time_us": {
+          "type": "integer"
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "seq",
+              "from",
+              "to",
+              "at_us"
+            ],
+            "properties": {
+              "seq": {
+                "type": "integer"
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "at_us": {
+                "type": "integer"
+              },
+              "detail": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "counters": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  },
+  "$defs": {
+    "schema": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "fields"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer"
+        },
+        "closed": {
+          "type": "boolean"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "type",
+              "required"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "string",
+                  "integer",
+                  "number",
+                  "bool",
+                  "array",
+                  "object",
+                  "any"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "doc": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

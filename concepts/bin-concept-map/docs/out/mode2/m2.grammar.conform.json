@@ -1,0 +1,263 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.grammar.conform",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.grammar.conform.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app_definition",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.grammar.conform.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "declared_kinds",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "declared_relations",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "direction_checkable",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "edge_count",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "node_count",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app_definition": {
+      "app": "map",
+      "definition_sha256": "sha256:227f4c4fd76a2f7bcee41dc0d16c1b3d5d938048f8f9414881846a7fe32f7c83",
+      "files": {
+        "api requirement.txt": "sha256:766cc434a14620ed5c2d2f85c45ca9d7c05c123ee6e521118400c53a2a48bf28",
+        "schemas/bans.json": "sha256:9e6d355c2db5848802e858a374d8e548d2bdc77a298b27d509205b8d3056c392",
+        "schemas/entities.csv": "sha256:6cf39c7139517a24ccb580e628c7108ca259329d013983c90207297850928073",
+        "schemas/graph.schema.json": "sha256:5b0155aaec763deeb630693c6b6c40508e556bfde035c9e4a0137a345b7f70c4",
+        "schemas/guide.catalog.json": "sha256:63769b9ecd519dfe402cd4ac6e4e2a79c63f0ac565cf157fcba00ba85b459377",
+        "schemas/packet-schema.json": "sha256:4beaef93ba42e500d74c7d19df2e394b044d84e3cc79250543928cc08b4addcb",
+        "schemas/probes.catalog.json": "sha256:1db629c857b39be1ffd515beeb14681ba75c66f7965ffbbc0c388bee9b5b7405",
+        "schemas/relations.catalog.csv": "sha256:d64a15ff711f8eb7c75ac1242555d0f9e6b2b3a0d66c45dce530909bd9306f2e",
+        "schemas/slots.catalog.csv": "sha256:bd0457c6213bf91c4288237ec759d7b4751301eae5dbf80722065a61e9f50837"
+      },
+      "kinds": 6,
+      "probes": 4,
+      "profile": "canonical",
+      "relations": 4,
+      "slots": 4
+    },
+    "graph": {
+      "sha256": "sha256:658099528791ae437375400e20f065ae2b6b5a169e209c5e01a862fe76a1e91f",
+      "source": "../inputs/erd.graph.json"
+    }
+  },
+  "output": {
+    "app": "map",
+    "declared_kinds": 6,
+    "declared_relations": 4,
+    "direction_checkable": {
+      "GATES": {
+        "from": [
+          "process"
+        ],
+        "to": [
+          "claim"
+        ]
+      },
+      "SOURCED_FROM": {
+        "from": [
+          "claim",
+          "measure"
+        ],
+        "to": [
+          "evidence"
+        ]
+      },
+      "STATES": {
+        "from": [
+          "subject"
+        ],
+        "to": [
+          "claim"
+        ]
+      }
+    },
+    "edge_count": 3,
+    "findings": [],
+    "node_count": 6,
+    "rules": [
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-GR1",
+        "items": [],
+        "what": "every node kind is declared by the app definition"
+      },
+      {
+        "enforced": false,
+        "holds": true,
+        "id": "C-GR1.D2",
+        "items": [],
+        "what": "kinds declared only in graph.schema.json nodeProperties (D-2)"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-GR2",
+        "items": [],
+        "what": "every edge verb is a declared relation"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-GR3",
+        "items": [],
+        "what": "edge direction obeys the relation's declared ends (D-5)"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-GR4",
+        "items": [],
+        "what": "node and edge property names are declared"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-GR5",
+        "items": [],
+        "what": "record keys follow graph.schema.json record (D-1)"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-GR6",
+        "items": [],
+        "what": "fam / trust / share values are in the declared vocabularies"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-GR1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every node kind is declared by the app definition"
+    },
+    {
+      "constraint_id": "C-GR2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every edge verb is a declared relation"
+    },
+    {
+      "constraint_id": "C-GR3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "edge direction obeys the relation's declared ends (D-5)"
+    },
+    {
+      "constraint_id": "C-GR4",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "node and edge property names are declared"
+    },
+    {
+      "constraint_id": "C-GR5",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "record keys follow graph.schema.json record (D-1)"
+    },
+    {
+      "constraint_id": "C-GR6",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "fam / trust / share values are in the declared vocabularies"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "../inputs/erd.graph.json: grammar of map (6 nodes, 3 edges).",
+    "next_actions": [],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2grammarconform"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.grammar.conform-bc7b49f774dd",
+    "latency_class": "local-compute",
+    "wall_time_us": 86,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 83,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 86,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:7055724bdc5f5708a1811f82edb57a2530cf6cee1e1d1898795a757bcac475b2"
+}

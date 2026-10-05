@@ -1,0 +1,26 @@
+{
+  "appId": "tracn.map",
+  "derived_from": {
+    "docs/schemas/bans.json": "sha256:9e6d355c2db5848802e858a374d8e548d2bdc77a298b27d509205b8d3056c392",
+    "docs/schemas/bans.json verbs": [],
+    "docs/schemas/graph.schema.json forbiddenRelations": [
+      "WRITE_PUBLIC"
+    ]
+  },
+  "entry": "  'tracn.map': ['WRITE_PUBLIC'],",
+  "review": "TODO-fill: docs/schemas/bans.json is still the starter stub (or missing). Write the app's bans, then regenerate with `opgrok-mode-gate concept derive <concept> shelf-bans`.",
+  "spec": "supergrok-tracn.shelf-bans-proposal.v1",
+  "status": "proposal: not applied; the tracn-private-apps owner applies it",
+  "target": {
+    "anchor": "memory.ts:117-124 @3863cca",
+    "default_when_unlisted": [
+      "WRITE_PUBLIC"
+    ],
+    "file": "gateway/src/memory.ts",
+    "repo": "tracn-private-apps",
+    "symbol": "shelfBans"
+  },
+  "verbs": [
+    "WRITE_PUBLIC"
+  ]
+}
