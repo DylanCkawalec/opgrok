@@ -1,0 +1,9 @@
+# DoD G7: bare "Mode 4" is banned; qualify it. "PCVC Mode 4" (reserved production term) is allowed.
+# Vale only lints prose; sweep.py also catches Mode 4 in code spans, fences, JSON, Rust and Python.
+extends: existence
+message: "Bare '%s' is banned (DoD G7): write 'APPENDIX parity READY' / 'parity check', or 'PCVC Mode 4' for the production layer."
+level: error
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<!PCVC )\bMode\s+4\b'

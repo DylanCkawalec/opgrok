@@ -1,0 +1,8 @@
+# NAMING.md: "READY" from the parity verifier must say what it is.
+extends: existence
+message: "Unqualified '%s': write 'APPENDIX parity READY' (not PCVC Mode 4 READY)."
+level: warning
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<!parity |Mode 4 |PCVC Mode 4 )\bREADY 16/16\b'
