@@ -1,6 +1,10 @@
 {
   "appId": "tracn.desk",
-  "conceptId": "bin-concept-desk",
+  "ccv": 1,
+  "cutoff": "2026-09-30",
+  "derived": [],
+  "derivedRule": "items are sources: origin owner (the owner's bytes, no URL) or tracn (fetched by TRACN, URL required). Every Desk item is owner-origin; derived is empty because bin-concept-desk computes no file from the items that the pack ships.",
+  "graphSha256": "sha256:a92eae529f368f87d3518f500c62419483eabfe48519b7a6f5ab69afd880fbc5",
   "items": [
     {
       "filename": "desk-fixture-facts.v1.csv",
@@ -35,8 +39,12 @@
       "url": null
     }
   ],
+  "kind": "tracn.source-pack",
   "originCounts": {
     "owner": 3,
     "tracn": 0
-  }
+  },
+  "profileId": "p-owner",
+  "roomId": "915dfae7-6e7c-53ca-a65d-4dcf0893db8b",
+  "specVersion": 2
 }

@@ -248,13 +248,17 @@
     "evidence": {
       "collapse": "filingUri or sha256",
       "fam": "pointer or evidence",
-      "note": "Filing pointer or owner file.",
+      "note": "Filing pointer or owner file. origin, url, page and sourceId are the room-kernel SourceInput/SourceState fields (_source/room-kernel-src/pack.ts SourceInput: origin owner|tracn, url required when origin is tracn, page; sourceId is the derived source id) carried on the evidence record so a pointer names the source it came from; see docs/pcvc/PROVENANCE-REMAP.md.",
       "properties": [
         "filingUri",
         "filingDate",
         "coverage",
         "fetchedAt",
-        "sha256"
+        "sha256",
+        "origin",
+        "url",
+        "page",
+        "sourceId"
       ],
       "share": "pointer for a filing; workspace for an owner-file hash"
     },

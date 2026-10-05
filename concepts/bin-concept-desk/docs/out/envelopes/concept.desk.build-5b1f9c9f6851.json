@@ -73,12 +73,12 @@
   "output": {
     "certificates": 12,
     "members": {
-      "graph-rag.json": "sha256:3f0b7d4fe08026a1af58e45b255829a21ea28903985c3e42aaec2c7463510ca4",
-      "graph.json": "sha256:51959aa4318a746deca6aa161d794d8530aa10ceac2973ab8065f114a5f9938f",
-      "letter.pdf": "sha256:021b579d7b66c51e83d66b682937edf2fccd01a8382ee63a64cf72d4d3154717",
-      "sources/source.json": "sha256:4fe050c7f43c8c39739ce3aef0009906b35d8e481fdacf11241dfa83d8f10ded"
+      "graph-rag.json": "sha256:6a9651bd2e02a3b942a313145e9b2d3efdc24f2c0381334c6238e7d2455b6f3f",
+      "graph.json": "sha256:a92eae529f368f87d3518f500c62419483eabfe48519b7a6f5ab69afd880fbc5",
+      "letter.pdf": "sha256:c3627fda15912ea5832d44cb15b3220cf9e6fefabd8feb54b6e5455d1c1cee83",
+      "sources/source.json": "sha256:c12b1697f1a504bb8c0ce8450178cd5ba88a801d375803747af5cf6b60170a16"
     },
-    "pack_certificate_sha256": "sha256:d2cbd7e0c659e1598ce4b7bd4603675784ed544686498ecb5826bc4e96cb6645",
+    "pack_certificate_sha256": "sha256:af0ee5bb01d88ce9edf40a226d795e2d4f85e9951949304cd5ce3adc2e789078",
     "predictions": 1,
     "usefulness": 0.8181818181818182
   },
@@ -94,26 +94,26 @@
       "constraint_id": "C-PK2",
       "holds": true,
       "proof_status": "runtime_checked",
-      "detail": "no generated-only element is marked as fact"
+      "detail": "pcvcSavedWrites is 0: no generated-only element is marked as fact"
     }
   ],
   "staging": null,
   "guidance": {
     "summary": "bin-concept-desk: 12 certificates, 1 predictions, usefulness 0.8181818181818182",
     "next_actions": [
-      "Run `opgrok-m4 verify concepts/bin-concept-desk --baseline <APPENDIX>` for the Mode 4 readiness report."
+      "Run `opgrok-m4 verify concepts/bin-concept-desk --baseline <APPENDIX>` for the APPENDIX parity readiness report."
     ],
     "read_first": [
       "concepts/bin-concept-desk/docs/schemas/BINARY.md"
     ]
   },
   "telemetry": {
-    "run_id": "concept-desk-d2cbd7e0c659",
+    "run_id": "concept-desk-af0ee5bb01d8",
     "latency_class": "external-feed-io",
     "wall_time_us": 0,
     "transitions": [],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:ac4e3fb861d1ed33d281da690041064d6a958253ef8dc63ed7e3a3d11fac4953"
+  "content_hash": "sha256:5b1f9c9f6851d9c77e3c9189014991504e5d6adc114c071d6a8d1615da307cc7"
 }

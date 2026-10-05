@@ -936,6 +936,97 @@
       "notes": "generator:hash: hash-named property"
     },
     {
+      "owner": "node:evidence",
+      "name": "origin",
+      "entity_intelligence_definition": "entity-intelligence.universal.024.sources-and-evidence",
+      "definition_version": 1,
+      "definition_body_hash": "934fdf3afd2aee36d6988fc3f04e7bb5469f8b1ed370583a84c585dd24d3c590",
+      "target_fields": [
+        "proposal-batch source records (URI + rights); future app.privacy_app_source origin,url,sha256"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Production contract field (room-kernel SourceState.origin owner|tracn). fail-closed default: private memory never crosses unless a human opens this row."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(evidence key, 'origin')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "generator:contract-field: origin"
+    },
+    {
+      "owner": "node:evidence",
+      "name": "url",
+      "entity_intelligence_definition": "entity-intelligence.universal.024.sources-and-evidence",
+      "definition_version": 1,
+      "definition_body_hash": "934fdf3afd2aee36d6988fc3f04e7bb5469f8b1ed370583a84c585dd24d3c590",
+      "target_fields": [
+        "proposal-batch source records (URI + rights); future app.privacy_app_source origin,url,sha256"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "room-kernel SourceState.url (types.ts:75): the fetch URL of a tracn-origin source, null for owner. Private room memory; never crosses, feeds none."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_app_source",
+        "column": "url",
+        "notes": "future app.privacy_app_source origin,url,sha256 (target_fields)"
+      },
+      "notes": "hand: room-kernel SourceState field on an evidence record (the fetched page's URL); same definition as filingUri."
+    },
+    {
+      "owner": "node:evidence",
+      "name": "page",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "room-kernel SourceState.page (types.ts:77): a location inside a source, not an entity fact; private memory only."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(evidence key, 'page')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: page within the cited source; no production contract field."
+    },
+    {
+      "owner": "node:evidence",
+      "name": "sourceId",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Room-local derived source id (pack.ts: derived so a verifier rebuilds the same id from room, filename and hash), not an API-owned id; never crosses, feeds none."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "not-stored",
+        "notes": "gateway memory.schema.json: internal ids are left out of facts; the source row is app.privacy_app_source"
+      },
+      "notes": "hand: room-local id of the source the evidence came from (as generator:room-id)."
+    },
+    {
       "owner": "node:person",
       "name": "displayName",
       "entity_intelligence_definition": "private-only",

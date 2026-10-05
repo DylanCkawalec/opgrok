@@ -1,10 +1,10 @@
 {
   "spec": "supergrok-tracn.envelope.v1",
-  "circuit_id": "m2.cutoff.gate",
+  "circuit_id": "m2.numerals.scan",
   "circuit_version": "0.1.0",
   "mode": "mode2",
   "input_schema": {
-    "id": "m2.cutoff.gate.input",
+    "id": "m2.numerals.scan.input",
     "version": 1,
     "fields": [
       {
@@ -20,8 +20,8 @@
         "doc": ""
       },
       {
-        "name": "sources",
-        "type": "bool",
+        "name": "letter_lines",
+        "type": "integer",
         "required": true,
         "doc": ""
       }
@@ -29,24 +29,12 @@
     "closed": true
   },
   "output_schema": {
-    "id": "m2.cutoff.gate.output",
+    "id": "m2.numerals.scan.output",
     "version": 1,
     "fields": [
       {
         "name": "app",
         "type": "string",
-        "required": true,
-        "doc": ""
-      },
-      {
-        "name": "cutoff",
-        "type": "string",
-        "required": true,
-        "doc": ""
-      },
-      {
-        "name": "dated_locked_values",
-        "type": "integer",
         "required": true,
         "doc": ""
       },
@@ -57,8 +45,32 @@
         "doc": ""
       },
       {
+        "name": "number_refs",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "numerals",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
         "name": "rules",
         "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "text_properties",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "texts_scanned",
+        "type": "integer",
         "required": true,
         "doc": ""
       }
@@ -68,12 +80,12 @@
   "input": {
     "app_definition": {
       "app": "desk",
-      "definition_sha256": "sha256:94e5a686ffdbac20afd73bd80fc8bb51f39e27f12fa2363fd8e5528496974f49",
+      "definition_sha256": "sha256:b4a8145fdeb04d04de4f280568a6b5d2b141937a4bf355c6d18ebceba8624545",
       "files": {
         "api requirement.txt": "sha256:c4ca7e2732e2243cc222d684478648e726207b6e0eb87bb1cb4107706e29bdf7",
         "schemas/bans.json": "sha256:601ec42ac969564a587b158a8df698d61269045f442d6d8101e8b90b85d2306f",
         "schemas/entities.csv": "sha256:6a8f7c2fba8fc085222bd9b7f20740bc3dd8aed408005270bc00bb77a28d0d78",
-        "schemas/graph.schema.json": "sha256:c6e3c2975158947b4d5845d171517b0e0637430b8d1db792e4191a1129517c8c",
+        "schemas/graph.schema.json": "sha256:5f15774d541b510efd70db6b15a048f5249ddae8b7f1f687591359d2089b33e1",
         "schemas/guide.catalog.json": "sha256:9316bbfafe386eae1a07bd5bb455b4fc08d23f71eba49d709877b2e7aeaf38e9",
         "schemas/packet-schema.json": "sha256:073954e8d6bafacfd86f921737ec02e888ad13b9302d5a84d7fc01a75cecbfa6",
         "schemas/probes.catalog.json": "sha256:d708685b67b11c1719178d70c98643cf53ece07678c027c1afab70d50e074d52",
@@ -87,101 +99,105 @@
       "slots": 24
     },
     "graph": {
-      "sha256": "sha256:2ebd9ce613bca54047c0aa07939ea970bc4e41b277b3bdec735f447cda3bc0ac",
-      "source": "concepts/bin-concept-desk/inputs/fixtures/after-cutoff.graph.json"
+      "sha256": "sha256:25d4738f02955ecb7b372e097fe2cd6b61118a3cf041863430ff90745bf06ec6",
+      "source": "concepts/bin-concept-desk/inputs/fixtures/bare-numeral.graph.json"
     },
-    "sources": true
+    "letter_lines": 0
   },
   "output": {
     "app": "desk",
-    "cutoff": "2026-09-30",
-    "dated_locked_values": 3,
     "findings": [
       {
         "enforced": true,
-        "item": "n.evidence.p.filingDate = 2026-10-15 > cutoff 2026-09-30",
-        "rule": "C-CU2"
+        "item": "n.claim.p.wordingNorm: numeral `12` has no locked ref",
+        "rule": "C-NU1"
       }
     ],
+    "number_refs": "numberRefs",
+    "numerals": 1,
     "rules": [
       {
         "enforced": true,
-        "holds": true,
-        "id": "C-CU1",
-        "items": [],
-        "what": "the graph has an ISO-8601 evidence cutoff"
-      },
-      {
-        "enforced": true,
         "holds": false,
-        "id": "C-CU2",
+        "id": "C-NU1",
         "items": [
-          "n.evidence.p.filingDate = 2026-10-15 > cutoff 2026-09-30"
+          "n.claim.p.wordingNorm: numeral `12` has no locked ref"
         ],
-        "what": "no locked element is dated after the cutoff"
+        "what": "every numeral in a node text property binds to a locked value"
       },
       {
         "enforced": true,
         "holds": true,
-        "id": "C-CU3",
+        "id": "C-NU2",
         "items": [],
-        "what": "no locked node cites a source observed after the cutoff"
+        "what": "every number ref resolves to a node"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-NU3",
+        "items": [],
+        "what": "every numeral in a letter line binds to a locked value it names"
       }
-    ]
+    ],
+    "text_properties": [
+      "wordingNorm"
+    ],
+    "texts_scanned": 1
   },
   "verdict": "FAIL",
   "constraints": [
     {
-      "constraint_id": "C-CU1",
-      "holds": true,
-      "proof_status": "runtime_checked",
-      "detail": "the graph has an ISO-8601 evidence cutoff"
-    },
-    {
-      "constraint_id": "C-CU2",
+      "constraint_id": "C-NU1",
       "holds": false,
       "proof_status": "runtime_checked",
-      "detail": "no locked element is dated after the cutoff: 1 offending"
+      "detail": "every numeral in a node text property binds to a locked value: 1 offending"
     },
     {
-      "constraint_id": "C-CU3",
+      "constraint_id": "C-NU2",
       "holds": true,
       "proof_status": "runtime_checked",
-      "detail": "no locked node cites a source observed after the cutoff"
+      "detail": "every number ref resolves to a node"
+    },
+    {
+      "constraint_id": "C-NU3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every numeral in a letter line binds to a locked value it names"
     }
   ],
   "staging": null,
   "guidance": {
-    "summary": "concepts/bin-concept-desk/inputs/fixtures/after-cutoff.graph.json: cutoff Some(\"2026-09-30\"), 3 dated values on locked elements. FAILED: C-CU2",
+    "summary": "concepts/bin-concept-desk/inputs/fixtures/bare-numeral.graph.json: 1 numerals in 1 texts and 0 letter lines. FAILED: C-NU1",
     "next_actions": [
       "Fix the app definition or the graph at the listed ids; the baseline is never edited."
     ],
     "read_first": [
-      "docs/S0_FOUNDATION.md#m2cutoffgate"
+      "docs/S0_FOUNDATION.md#m2numeralsscan"
     ]
   },
   "telemetry": {
-    "run_id": "m2.cutoff.gate-4830702f5ca6",
+    "run_id": "m2.numerals.scan-d2cf0e0baa8b",
     "latency_class": "local-compute",
-    "wall_time_us": 286,
+    "wall_time_us": 61,
     "transitions": [
       {
         "seq": 0,
         "from": "init",
         "to": "checked",
-        "at_us": 278,
+        "at_us": 57,
         "detail": "rules evaluated"
       },
       {
         "seq": 1,
         "from": "checked",
         "to": "sealed",
-        "at_us": 286,
+        "at_us": 61,
         "detail": "verdict Fail"
       }
     ],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:5439f31a72b3d3b251827b2eb677bc2295f50b4a8a7133d7e2ff67a62cb8f0e6"
+  "content_hash": "sha256:76b07fc1be302bb7f0a008f44cab165d6c3c808a4897eb6507246b3558f13729"
 }

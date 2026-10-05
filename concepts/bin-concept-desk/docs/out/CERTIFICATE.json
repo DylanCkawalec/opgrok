@@ -1,89 +1,44 @@
 {
-  "kind": "supergrok-tracn.pack-certificate.v1",
   "appId": "tracn.desk",
-  "conceptId": "bin-concept-desk",
-  "packedAt": "2026-10-03T20:00:00-07:00",
-  "binary": {
-    "name": "bin-concept-desk",
-    "version": "0.1.0",
-    "mode": "mode1",
-    "git_commit": "3cc7833983224f1339bdd55b175769ba937cd8a7",
-    "content_hash": "sha256:1891634cb10cde6a20aec04d42da49e0c4e358f4f30c24e80022b7217f3b0ccd"
+  "appSlug": "desk",
+  "ccv": 1,
+  "certificateSha256": "sha256:af0ee5bb01d88ce9edf40a226d795e2d4f85e9951949304cd5ce3adc2e789078",
+  "graphSchemaHash": "sha256:685b590a17e327b462afe14cbed2b77ec19f1e55584be66f50acdd9ab233238a",
+  "kind": "tracn.desk.certificate",
+  "links": {
+    "graph_to_letter": true,
+    "rag_to_graph": true,
+    "source_to_graph": true
   },
   "members": {
-    "graph-rag.json": "sha256:3f0b7d4fe08026a1af58e45b255829a21ea28903985c3e42aaec2c7463510ca4",
-    "graph.json": "sha256:51959aa4318a746deca6aa161d794d8530aa10ceac2973ab8065f114a5f9938f",
-    "letter.pdf": "sha256:021b579d7b66c51e83d66b682937edf2fccd01a8382ee63a64cf72d4d3154717",
-    "sources/source.json": "sha256:4fe050c7f43c8c39739ce3aef0009906b35d8e481fdacf11241dfa83d8f10ded"
+    "graph-rag.json": "sha256:6a9651bd2e02a3b942a313145e9b2d3efdc24f2c0381334c6238e7d2455b6f3f",
+    "graph.json": "sha256:a92eae529f368f87d3518f500c62419483eabfe48519b7a6f5ab69afd880fbc5",
+    "letter.pdf": "sha256:c3627fda15912ea5832d44cb15b3220cf9e6fefabd8feb54b6e5455d1c1cee83",
+    "sources/source.json": "sha256:c12b1697f1a504bb8c0ce8450178cd5ba88a801d375803747af5cf6b60170a16"
+  },
+  "packedAt": "2026-10-03T20:00:00-07:00",
+  "packetSchemaHash": "sha256:e75154fb5e4e23a5a0d7c27167bcebfcc0a17c7990aebd89728bc0245bc766a3",
+  "packetSchemaId": "tracn.desk.face",
+  "parentCertificateSha256": null,
+  "pcvcSavedWrites": 0,
+  "profileId": "p-owner",
+  "provenance": {
+    "findings": {
+      "none": 28,
+      "owner": 0,
+      "tracn": 0
+    },
+    "sources": {
+      "owner": 3,
+      "tracn": 0
+    }
   },
   "records": {
-    "edges": "sha256:01e5bdeb2825ce7d0f64891a744a05c96879de88b464d16f29ab626d68f979c6",
+    "edges": "sha256:07eb0fbf4ed792e05a8e4a235913090992f26f34df88d7520bcfb6fadf506a8a",
+    "events": "sha256:4a26a1e2f52b992d7d435341b3ad3bfe7e0d5119f84bd9f53235c1c912ab625b",
     "lineup": "sha256:88a7746788e48c08e1141f2475c39ab5a3fdf5b944534c0c8fcac7a14a95a88b",
-    "nodes": "sha256:7234c8dbd6b6f3bf5317ca1b4a1076a243f34cea8172ccdd0910141aa38c74dd"
+    "nodes": "sha256:454c65f4ad260a47de66d9037a2115ce8e63ca1b88c1dfb76dc52fbbac5577b2"
   },
-  "claimCertificates": [
-    {
-      "id": "cert-0dc5ad18cac75c85",
-      "certificateSha256": "sha256:8cc3d418ab1d3b5951377ce5365e1509f74b750b000699aa0988917ae67ad793",
-      "verdict": "certified"
-    },
-    {
-      "id": "cert-2b125698c102f046",
-      "certificateSha256": "sha256:95d02ece7fea38696ba3a3c9259b4c478b65fe6c805e67d51f747746dc189912",
-      "verdict": "certified"
-    },
-    {
-      "id": "cert-4bf171a91e0a0fd6",
-      "certificateSha256": "sha256:7cd5823fe204205fdcd56367d8366c3e732a603a690f0f0099eeb60b174e6864",
-      "verdict": "refuted"
-    },
-    {
-      "id": "cert-4c478f7a8367b2ce",
-      "certificateSha256": "sha256:0550fb4706143784dd59ee0f806c3f8dd2868759c67d26dc216e2d1fb3af14b8",
-      "verdict": "certified"
-    },
-    {
-      "id": "cert-4d3de0244d489b87",
-      "certificateSha256": "sha256:712742eb11d50b2b6a09460c68925abd6fc7ccb125d8da27f4ebf451deaf00c1",
-      "verdict": "certified"
-    },
-    {
-      "id": "cert-50d9be067026b67c",
-      "certificateSha256": "sha256:4eda088b78cfabf2cd975f8b30c0a1205bb9ee330eb5424187f9916c93a3f244",
-      "verdict": "certified"
-    },
-    {
-      "id": "cert-55f1657f9f5e06bd",
-      "certificateSha256": "sha256:3f311b95acf1bd9a27cb584475fdebcb052ebfe2ea64c330945761ebc8aa2de4",
-      "verdict": "certified"
-    },
-    {
-      "id": "cert-6537f19414ea3a5e",
-      "certificateSha256": "sha256:a90d98a8f3848f351cd90faaa92570bd588b2da6cfe1ca752200020421bc9b06",
-      "verdict": "certified"
-    },
-    {
-      "id": "cert-7a1cf4a1865edf61",
-      "certificateSha256": "sha256:cc80def93b570be6aa01ab32b91c93a5e6fdac21547f96ff864dc8e39ac135f1",
-      "verdict": "refuted"
-    },
-    {
-      "id": "cert-8c4c4d0b0167018b",
-      "certificateSha256": "sha256:ed222e8aafe631d54a6df52b3982ee27085003dd627e793d439d93626444dd91",
-      "verdict": "inconclusive"
-    },
-    {
-      "id": "cert-c9ce3cd18d39fc01",
-      "certificateSha256": "sha256:cfadc413cb4faab340265236554c36e8f0564bcebac3b26cc33961fa51a6ccbf",
-      "verdict": "certified"
-    },
-    {
-      "id": "cert-f53b6b5d1a00e953",
-      "certificateSha256": "sha256:d8c38855e1cabe2dbfdb60128eff66487494182252e1608b08077a6e30785f82",
-      "verdict": "certified"
-    }
-  ],
-  "generatedSavedWrites": 0,
-  "parentCertificateSha256": null,
-  "certificateSha256": "sha256:d2cbd7e0c659e1598ce4b7bd4603675784ed544686498ecb5826bc4e96cb6645"
+  "roomId": "915dfae7-6e7c-53ca-a65d-4dcf0893db8b",
+  "specVersion": 2
 }

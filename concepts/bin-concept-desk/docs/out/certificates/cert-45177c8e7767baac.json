@@ -1,20 +1,18 @@
 {
   "spec": "supergrok-tracn.certificate.v1",
-  "certificate_id": "cert-55f1657f9f5e06bd",
+  "certificate_id": "cert-45177c8e7767baac",
   "claim": {
-    "claim_id": "desk.c7.lineup-projects",
-    "text": "The desk lineup projects: the gap node is an Absence of a declared gap kind, the spine is edges, omitted ids resolve",
+    "claim_id": "desk.c10.average-refused",
+    "text": "The desk ban scan refuses an AVERAGE edge (consensus is a sourced measure or Absence, never a blend)",
     "kind": "rule_holds"
   },
   "erd": {
     "graph": "tracn.desk",
     "graph_source": "concepts/bin-concept-desk/inputs/erd.graph.json",
     "graph_sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
-    "entity_ids": [
-      "n.gap"
-    ],
+    "entity_ids": [],
     "relation_ids": [
-      "e.states"
+      "e.gates"
     ]
   },
   "intake": {
@@ -27,14 +25,14 @@
     "id": "app-definition:desk",
     "uri": "../docs",
     "version": "canonical",
-    "sha256": "sha256:94e5a686ffdbac20afd73bd80fc8bb51f39e27f12fa2363fd8e5528496974f49"
+    "sha256": "sha256:b4a8145fdeb04d04de4f280568a6b5d2b141937a4bf355c6d18ebceba8624545"
   },
   "binary": {
     "name": "bin-concept-desk",
     "version": "0.1.0",
     "mode": "mode1",
-    "git_commit": "3cc7833983224f1339bdd55b175769ba937cd8a7",
-    "content_hash": "sha256:1891634cb10cde6a20aec04d42da49e0c4e358f4f30c24e80022b7217f3b0ccd"
+    "git_commit": "bb55fc9b47b4d0c83a85ce98315c15303e44d7d6-dirty",
+    "content_hash": "sha256:99f9d65a3e6befe7bc07f34610ecbfe6ac4ac27c26f73102bcadb41e062bc816"
   },
   "method": {
     "id": "rule_holds.v1",
@@ -42,36 +40,44 @@
       {
         "seq": 1,
         "op": "erd.resolve",
-        "detail": "2 ERD id(s) resolve in tracn.desk",
+        "detail": "1 ERD id(s) resolve in tracn.desk",
         "ok": true
       },
       {
         "seq": 2,
         "op": "mode2.call",
-        "detail": "m2.lineup.project 0.1.0 -> Pass sha256:59d7438bc1581e9192dd9bf83decdfbda52486f6c25d0f3a5bd5047095f4c7df",
+        "detail": "m2.ban.scan 0.1.0 -> Fail sha256:0294994adba422c725fc05244d4ee34eda681410b11028865787d4bb845c85ca",
         "ok": true
       },
       {
         "seq": 3,
         "op": "verdict.compare",
-        "detail": "m2.lineup.project gave PASS, expected PASS",
+        "detail": "m2.ban.scan gave FAIL, expected FAIL",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "constraint.compare",
+        "detail": "expected failing {\"C-BN1\"}; failing {\"C-BN1\"}",
         "ok": true
       }
     ],
     "mode2_calls": [
       {
-        "circuit_id": "m2.lineup.project",
+        "circuit_id": "m2.ban.scan",
         "circuit_version": "0.1.0",
-        "envelope_hash": "sha256:59d7438bc1581e9192dd9bf83decdfbda52486f6c25d0f3a5bd5047095f4c7df"
+        "envelope_hash": "sha256:0294994adba422c725fc05244d4ee34eda681410b11028865787d4bb845c85ca"
       }
     ]
   },
   "result": {
-    "circuit": "m2.lineup.project",
-    "expect": "PASS",
-    "failing": [],
+    "circuit": "m2.ban.scan",
+    "expect": "FAIL",
+    "failing": [
+      "C-BN1"
+    ],
     "findings": 1,
-    "verdict": "PASS"
+    "verdict": "FAIL"
   },
   "verdict": "certified",
   "provenance": "core",
@@ -80,5 +86,5 @@
     "intake_observed_at": "2026-10-03T20:00:00Z",
     "source_as_of": ""
   },
-  "certificate_sha256": "sha256:3f311b95acf1bd9a27cb584475fdebcb052ebfe2ea64c330945761ebc8aa2de4"
+  "certificate_sha256": "sha256:0c8f1a63754697a2d1902580dd9afc48dc9b854de17300874a83ace7f72f1123"
 }

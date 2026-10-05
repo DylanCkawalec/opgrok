@@ -1,5 +1,6 @@
 {
   "appId": "tracn.desk",
+  "ccv": 1,
   "chunks": [
     {
       "certificateId": "cert-2b125698c102f046",
@@ -13,9 +14,9 @@
       "verdict": "certified"
     },
     {
-      "certificateId": "cert-4c478f7a8367b2ce",
+      "certificateId": "cert-45177c8e7767baac",
       "elementId": "e.gates",
-      "id": "chunk.cert-4c478f7a8367b2ce.e.gates",
+      "id": "chunk.cert-45177c8e7767baac.e.gates",
       "kind": "certificate",
       "origin": "system",
       "provenance": "core",
@@ -24,9 +25,9 @@
       "verdict": "certified"
     },
     {
-      "certificateId": "cert-7a1cf4a1865edf61",
+      "certificateId": "cert-0a1866a0d70ec754",
       "elementId": "e.sourced",
-      "id": "chunk.cert-7a1cf4a1865edf61.e.sourced",
+      "id": "chunk.cert-0a1866a0d70ec754.e.sourced",
       "kind": "certificate",
       "origin": "system",
       "provenance": "core",
@@ -57,9 +58,9 @@
       "verdict": "certified"
     },
     {
-      "certificateId": "cert-55f1657f9f5e06bd",
+      "certificateId": "cert-7bcf883a622a63de",
       "elementId": "e.states",
-      "id": "chunk.cert-55f1657f9f5e06bd.e.states",
+      "id": "chunk.cert-7bcf883a622a63de.e.states",
       "kind": "certificate",
       "origin": "system",
       "provenance": "core",
@@ -90,9 +91,9 @@
       "verdict": "certified"
     },
     {
-      "certificateId": "cert-0dc5ad18cac75c85",
+      "certificateId": "cert-6608ce0250fe6eac",
       "elementId": "n.evidence",
-      "id": "chunk.cert-0dc5ad18cac75c85.n.evidence",
+      "id": "chunk.cert-6608ce0250fe6eac.n.evidence",
       "kind": "certificate",
       "origin": "system",
       "provenance": "core",
@@ -112,9 +113,9 @@
       "verdict": "certified"
     },
     {
-      "certificateId": "cert-55f1657f9f5e06bd",
+      "certificateId": "cert-7bcf883a622a63de",
       "elementId": "n.gap",
-      "id": "chunk.cert-55f1657f9f5e06bd.n.gap",
+      "id": "chunk.cert-7bcf883a622a63de.n.gap",
       "kind": "certificate",
       "origin": "system",
       "provenance": "core",
@@ -124,10 +125,10 @@
     },
     {
       "elementId": "n.gap",
-      "id": "chunk.pred-21e407cecf9d0a64.n.gap",
+      "id": "chunk.pred-65c46e61c81393c3.n.gap",
       "kind": "prediction",
       "origin": "generated",
-      "predictionId": "pred-21e407cecf9d0a64",
+      "predictionId": "pred-65c46e61c81393c3",
       "provenance": "generated",
       "status": "uncertified",
       "text": "GENERATED (not a fact): For the desk fixture room: which items are most likely on the owner's not_seen list, and is the model file likely to lock a price target?"
@@ -144,9 +145,9 @@
       "verdict": "certified"
     },
     {
-      "certificateId": "cert-4d3de0244d489b87",
+      "certificateId": "cert-314f1072cce51a25",
       "elementId": "n.measure",
-      "id": "chunk.cert-4d3de0244d489b87.n.measure",
+      "id": "chunk.cert-314f1072cce51a25.n.measure",
       "kind": "certificate",
       "origin": "system",
       "provenance": "core",
@@ -155,9 +156,9 @@
       "verdict": "certified"
     },
     {
-      "certificateId": "cert-f53b6b5d1a00e953",
+      "certificateId": "cert-676e2bf0099c9b1a",
       "elementId": "n.model",
-      "id": "chunk.cert-f53b6b5d1a00e953.n.model",
+      "id": "chunk.cert-676e2bf0099c9b1a.n.model",
       "kind": "certificate",
       "origin": "system",
       "provenance": "core",
@@ -167,10 +168,10 @@
     },
     {
       "elementId": "n.model",
-      "id": "chunk.pred-21e407cecf9d0a64.n.model",
+      "id": "chunk.pred-65c46e61c81393c3.n.model",
       "kind": "prediction",
       "origin": "generated",
-      "predictionId": "pred-21e407cecf9d0a64",
+      "predictionId": "pred-65c46e61c81393c3",
       "provenance": "generated",
       "status": "uncertified",
       "text": "GENERATED (not a fact): For the desk fixture room: which items are most likely on the owner's not_seen list, and is the model file likely to lock a price target?"
@@ -187,9 +188,9 @@
       "verdict": "inconclusive"
     },
     {
-      "certificateId": "cert-6537f19414ea3a5e",
+      "certificateId": "cert-8bff77525cca4033",
       "elementId": "n.process",
-      "id": "chunk.cert-6537f19414ea3a5e.n.process",
+      "id": "chunk.cert-8bff77525cca4033.n.process",
       "kind": "certificate",
       "origin": "system",
       "provenance": "core",
@@ -199,7 +200,14 @@
     }
   ],
   "conceptId": "bin-concept-desk",
-  "kind": "supergrok-tracn.concept-graph-rag.v1",
+  "graphSchemaHash": "sha256:685b590a17e327b462afe14cbed2b77ec19f1e55584be66f50acdd9ab233238a",
+  "graphSha256": "sha256:a92eae529f368f87d3518f500c62419483eabfe48519b7a6f5ab69afd880fbc5",
+  "kind": "tracn.desk.graph-rag",
+  "packetSchemaHash": "sha256:e75154fb5e4e23a5a0d7c27167bcebfcc0a17c7990aebd89728bc0245bc766a3",
+  "probesCatalogHash": "sha256:f85442e233cc3efebf08eaeafede2cb89b698a5a1b6f67e72763138d7e040b92",
+  "profileId": "p-owner",
+  "roomId": "915dfae7-6e7c-53ca-a65d-4dcf0893db8b",
+  "specVersion": 1,
   "stats": {
     "certificate": 16,
     "prediction": 2

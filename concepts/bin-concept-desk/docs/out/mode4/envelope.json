@@ -69,7 +69,7 @@
     "baseline_app": "desk",
     "baseline_tree_sha256": "sha256:d069bab8c7be4409ddf89794d93a8f17aa6871255ec5edb823fb31317d571d34",
     "concept": "bin-concept-desk",
-    "manifest_sha256": "sha256:175f447134968fa6a43dd0af6f4aadee970a98d111c6653a238474c357ac317f"
+    "manifest_sha256": "sha256:224fc5caff424f9879e728f3982eecb65a788cf7f74a1232e3359433cac78833"
   },
   "output": {
     "checks": [
@@ -138,8 +138,8 @@
         "pass": true
       }
     ],
-    "docs": 8,
-    "final_step": "READY — every Mode 4 check passed. Ready to ask the user. Nothing was copied to APPENDIX; the user decides.",
+    "docs": 10,
+    "final_step": "APPENDIX parity READY — every parity, integrity and quality check passed against the read-only APPENDIX copy. This is not PCVC Mode 4 READY. Nothing was copied to APPENDIX; the user decides.",
     "ready": true
   },
   "verdict": "PASS",
@@ -243,7 +243,7 @@
   ],
   "staging": null,
   "guidance": {
-    "summary": "READY — every Mode 4 check passed. Ready to ask the user. Nothing was copied to APPENDIX; the user decides.",
+    "summary": "APPENDIX parity READY — every parity, integrity and quality check passed against the read-only APPENDIX copy. This is not PCVC Mode 4 READY. Nothing was copied to APPENDIX; the user decides.",
     "next_actions": [
       "Show READINESS.md to the user and ask whether to propose these docs for APPENDIX."
     ],
@@ -252,12 +252,12 @@
     ]
   },
   "telemetry": {
-    "run_id": "m4-bin-concept-desk-175f44713496",
+    "run_id": "m4-bin-concept-desk-224fc5caff42",
     "latency_class": "local-verify",
     "wall_time_us": 0,
     "transitions": [],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:19e620a79f67c56b142d59e96270da2dc5288a51a7f9925ff59d839b9c9c8d23"
+  "content_hash": "sha256:68facc68689687a8df9c9c734dbacbfd1701949eb86998058300a750a5419388"
 }

@@ -1,9 +1,9 @@
 {
   "spec": "supergrok-tracn.certificate.v1",
-  "certificate_id": "cert-4d3de0244d489b87",
+  "certificate_id": "cert-7bcf883a622a63de",
   "claim": {
-    "claim_id": "desk.c9.numeral-law-refuses",
-    "text": "The desk numeral law refuses a bare numeral in claim wording that no locked measure value backs",
+    "claim_id": "desk.c7.lineup-projects",
+    "text": "The desk lineup projects: the gap node is an Absence of a declared gap kind, the spine is edges, omitted ids resolve",
     "kind": "rule_holds"
   },
   "erd": {
@@ -11,9 +11,11 @@
     "graph_source": "concepts/bin-concept-desk/inputs/erd.graph.json",
     "graph_sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
     "entity_ids": [
-      "n.measure"
+      "n.gap"
     ],
-    "relation_ids": []
+    "relation_ids": [
+      "e.states"
+    ]
   },
   "intake": {
     "intake_id": "desk-intake-001",
@@ -25,14 +27,14 @@
     "id": "app-definition:desk",
     "uri": "../docs",
     "version": "canonical",
-    "sha256": "sha256:94e5a686ffdbac20afd73bd80fc8bb51f39e27f12fa2363fd8e5528496974f49"
+    "sha256": "sha256:b4a8145fdeb04d04de4f280568a6b5d2b141937a4bf355c6d18ebceba8624545"
   },
   "binary": {
     "name": "bin-concept-desk",
     "version": "0.1.0",
     "mode": "mode1",
-    "git_commit": "3cc7833983224f1339bdd55b175769ba937cd8a7",
-    "content_hash": "sha256:1891634cb10cde6a20aec04d42da49e0c4e358f4f30c24e80022b7217f3b0ccd"
+    "git_commit": "bb55fc9b47b4d0c83a85ce98315c15303e44d7d6-dirty",
+    "content_hash": "sha256:99f9d65a3e6befe7bc07f34610ecbfe6ac4ac27c26f73102bcadb41e062bc816"
   },
   "method": {
     "id": "rule_holds.v1",
@@ -40,44 +42,36 @@
       {
         "seq": 1,
         "op": "erd.resolve",
-        "detail": "1 ERD id(s) resolve in tracn.desk",
+        "detail": "2 ERD id(s) resolve in tracn.desk",
         "ok": true
       },
       {
         "seq": 2,
         "op": "mode2.call",
-        "detail": "m2.numerals.scan 0.1.0 -> Fail sha256:38d1e7cc99cabbe0b9adb89026c0823d57320befb0a824013c8f386261da16dc",
+        "detail": "m2.lineup.project 0.1.0 -> Pass sha256:c5d06f7a21874bddfd2b08b0e53f369df919ad26f2e842ca688db6b77b57221e",
         "ok": true
       },
       {
         "seq": 3,
         "op": "verdict.compare",
-        "detail": "m2.numerals.scan gave FAIL, expected FAIL",
-        "ok": true
-      },
-      {
-        "seq": 4,
-        "op": "constraint.compare",
-        "detail": "expected failing {\"C-NU1\"}; failing {\"C-NU1\"}",
+        "detail": "m2.lineup.project gave PASS, expected PASS",
         "ok": true
       }
     ],
     "mode2_calls": [
       {
-        "circuit_id": "m2.numerals.scan",
+        "circuit_id": "m2.lineup.project",
         "circuit_version": "0.1.0",
-        "envelope_hash": "sha256:38d1e7cc99cabbe0b9adb89026c0823d57320befb0a824013c8f386261da16dc"
+        "envelope_hash": "sha256:c5d06f7a21874bddfd2b08b0e53f369df919ad26f2e842ca688db6b77b57221e"
       }
     ]
   },
   "result": {
-    "circuit": "m2.numerals.scan",
-    "expect": "FAIL",
-    "failing": [
-      "C-NU1"
-    ],
+    "circuit": "m2.lineup.project",
+    "expect": "PASS",
+    "failing": [],
     "findings": 1,
-    "verdict": "FAIL"
+    "verdict": "PASS"
   },
   "verdict": "certified",
   "provenance": "core",
@@ -86,5 +80,5 @@
     "intake_observed_at": "2026-10-03T20:00:00Z",
     "source_as_of": ""
   },
-  "certificate_sha256": "sha256:712742eb11d50b2b6a09460c68925abd6fc7ccb125d8da27f4ebf451deaf00c1"
+  "certificate_sha256": "sha256:3e43133c37f78279d946a404f9c954e334b891f23d0c98dd9c48036138f5f834"
 }

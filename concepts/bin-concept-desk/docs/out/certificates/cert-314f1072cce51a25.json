@@ -1,9 +1,9 @@
 {
   "spec": "supergrok-tracn.certificate.v1",
-  "certificate_id": "cert-f53b6b5d1a00e953",
+  "certificate_id": "cert-314f1072cce51a25",
   "claim": {
-    "claim_id": "desk.c8.model-collapses",
-    "text": "Every desk node, including the price model, carries its collapse key (model collapses by sha256)",
+    "claim_id": "desk.c9.numeral-law-refuses",
+    "text": "The desk numeral law refuses a bare numeral in claim wording that no locked measure value backs",
     "kind": "rule_holds"
   },
   "erd": {
@@ -11,7 +11,7 @@
     "graph_source": "concepts/bin-concept-desk/inputs/erd.graph.json",
     "graph_sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
     "entity_ids": [
-      "n.model"
+      "n.measure"
     ],
     "relation_ids": []
   },
@@ -25,14 +25,14 @@
     "id": "app-definition:desk",
     "uri": "../docs",
     "version": "canonical",
-    "sha256": "sha256:94e5a686ffdbac20afd73bd80fc8bb51f39e27f12fa2363fd8e5528496974f49"
+    "sha256": "sha256:b4a8145fdeb04d04de4f280568a6b5d2b141937a4bf355c6d18ebceba8624545"
   },
   "binary": {
     "name": "bin-concept-desk",
     "version": "0.1.0",
     "mode": "mode1",
-    "git_commit": "3cc7833983224f1339bdd55b175769ba937cd8a7",
-    "content_hash": "sha256:1891634cb10cde6a20aec04d42da49e0c4e358f4f30c24e80022b7217f3b0ccd"
+    "git_commit": "bb55fc9b47b4d0c83a85ce98315c15303e44d7d6-dirty",
+    "content_hash": "sha256:99f9d65a3e6befe7bc07f34610ecbfe6ac4ac27c26f73102bcadb41e062bc816"
   },
   "method": {
     "id": "rule_holds.v1",
@@ -46,36 +46,38 @@
       {
         "seq": 2,
         "op": "mode2.call",
-        "detail": "m2.graph.collapse 0.1.0 -> Pass sha256:f7e50acb576bff6c8a02ddbc72c34f5d58482f953de04e0fa28cd15cfbcfa629",
+        "detail": "m2.numerals.scan 0.1.0 -> Fail sha256:76b07fc1be302bb7f0a008f44cab165d6c3c808a4897eb6507246b3558f13729",
         "ok": true
       },
       {
         "seq": 3,
         "op": "verdict.compare",
-        "detail": "m2.graph.collapse gave PASS, expected PASS",
+        "detail": "m2.numerals.scan gave FAIL, expected FAIL",
         "ok": true
       },
       {
         "seq": 4,
         "op": "constraint.compare",
-        "detail": "expected holding {\"C-CO1\"}; failing {}",
+        "detail": "expected failing {\"C-NU1\"}; failing {\"C-NU1\"}",
         "ok": true
       }
     ],
     "mode2_calls": [
       {
-        "circuit_id": "m2.graph.collapse",
+        "circuit_id": "m2.numerals.scan",
         "circuit_version": "0.1.0",
-        "envelope_hash": "sha256:f7e50acb576bff6c8a02ddbc72c34f5d58482f953de04e0fa28cd15cfbcfa629"
+        "envelope_hash": "sha256:76b07fc1be302bb7f0a008f44cab165d6c3c808a4897eb6507246b3558f13729"
       }
     ]
   },
   "result": {
-    "circuit": "m2.graph.collapse",
-    "expect": "PASS",
-    "failing": [],
+    "circuit": "m2.numerals.scan",
+    "expect": "FAIL",
+    "failing": [
+      "C-NU1"
+    ],
     "findings": 1,
-    "verdict": "PASS"
+    "verdict": "FAIL"
   },
   "verdict": "certified",
   "provenance": "core",
@@ -84,5 +86,5 @@
     "intake_observed_at": "2026-10-03T20:00:00Z",
     "source_as_of": ""
   },
-  "certificate_sha256": "sha256:d8c38855e1cabe2dbfdb60128eff66487494182252e1608b08077a6e30785f82"
+  "certificate_sha256": "sha256:62e94f6d3e5bb9a60dcdfa34850ee6f5685e9887fef3ce97f45e57ffc49e95dd"
 }

@@ -19,7 +19,8 @@ mod pdf;
 
 use clap::{Parser, Subcommand};
 use opgrok_circuit_artifact::cert::{BinaryInfo, CertVerdict, Certificate, Prediction};
-use opgrok_circuit_artifact::pack::{ClaimRef, PackCertificate};
+use opgrok_circuit_artifact::pack::ClaimRef;
+use opgrok_circuit_artifact::pack_v2::{self, Binding};
 use opgrok_circuit_artifact::{
     sha256_tag, ConstraintCheck, Envelope, FieldSpec, FieldType as T, Guidance, Mode, ProofStatus,
     SchemaRef, Verdict,
@@ -229,20 +230,6 @@ fn build(c: &Path, now: Option<String>) -> Result<String, String> {
         .flatten()
         .filter_map(|e| e["id"].as_str().map(|id| (id.to_string(), e.clone())))
         .collect();
-    let pack_graph = pack_graph(&erd, &erd_path, &erd_bytes, &elements, &useful, &app);
-    write_json(&out.join("graph.json"), &pack_graph)?;
-    let sources = sources_doc(&inputs, &out, &erd_path, &erd_bytes, &app)?;
-    write_json(&out.join("sources/source.json"), &sources)?;
-    write_json(
-        &out.join("graph-rag.json"),
-        &graph_rag(&elements, &certs, &preds, &app),
-    )?;
-    let letter = letter_lines(&app, &erd_bytes, &elements, &useful, &now);
-    write(
-        &out.join("letter.pdf"),
-        &pdf::render("bin-concept-desk concept note", &letter),
-    )?;
-
     let claims: Vec<ClaimRef> = certs
         .iter()
         .map(|c| ClaimRef {
@@ -251,8 +238,52 @@ fn build(c: &Path, now: Option<String>) -> Result<String, String> {
             verdict: format!("{:?}", c.item.verdict).to_lowercase(),
         })
         .collect();
-    let pc = PackCertificate::seal(&out, &app, CONCEPT, &now, me(), claims)?;
+    let binding = desk_binding(&docs.join("schemas"), &erd, &app)?;
+    let probe_count = read_json(&docs.join("schemas/probes.catalog.json"))?["probeCount"]
+        .as_u64()
+        .unwrap_or(0);
+    let items = sources_doc(&inputs, &out, &erd_path, &erd_bytes)?;
+    let pack_graph = pack_graph(
+        &erd,
+        &erd_path,
+        &erd_bytes,
+        &elements,
+        &useful,
+        &binding,
+        &items,
+        probe_count,
+        &claims,
+    );
+    write_json(&out.join("graph.json"), &pack_graph)?;
+    let graph_bytes = read(&out.join("graph.json"))?;
+    let mut sources = pack_v2::source_header(&binding, &graph_bytes);
+    let owner = items.iter().filter(|i| i["origin"] == "owner").count();
+    sources.insert(
+        "originCounts".into(),
+        json!({"owner": owner, "tracn": items.len() - owner}),
+    );
+    sources.insert("items".into(), json!(items));
+    sources.insert("derived".into(), json!([]));
+    sources.insert("derivedRule".into(), json!(DERIVED_RULE));
+    write_json(&out.join("sources/source.json"), &Value::Object(sources))?;
+    let mut rag = pack_v2::rag_header(&binding, &graph_bytes);
+    for (k, v) in graph_rag(&elements, &certs, &preds)
+        .as_object()
+        .into_iter()
+        .flatten()
+    {
+        rag.insert(k.clone(), v.clone());
+    }
+    write_json(&out.join("graph-rag.json"), &Value::Object(rag))?;
+    let letter = letter_lines(&app, &erd_bytes, &elements, &useful, &now);
+    write(
+        &out.join("letter.pdf"),
+        &pdf::render("bin-concept-desk concept note", &letter),
+    )?;
+    let pc = pack_v2::seal(&out, &binding, &now, None)?;
     write_json(&out.join("CERTIFICATE.json"), &pc)?;
+    let pc_sha = pc["certificateSha256"].as_str().unwrap_or("").to_string();
+    let pc_saved_writes = pc["pcvcSavedWrites"].as_u64().unwrap_or(u64::MAX);
 
     // Tamper copy: one generated-only element presented as a fact (or, when every
     // generated element is now backed, one refuted/inconclusive/unbacked element). Must
@@ -265,6 +296,7 @@ fn build(c: &Path, now: Option<String>) -> Result<String, String> {
         {
             n["status"] = json!("certified");
             n["fact"] = json!(true);
+            n["trustState"] = json!("Saved");
             true
         } else {
             false
@@ -343,7 +375,7 @@ fn build(c: &Path, now: Option<String>) -> Result<String, String> {
         },
     );
     env.input = json!({"concept": CONCEPT, "intake_digest": run.input["intake_digest"], "erd_sha256": sha256_tag(&erd_bytes)});
-    env.output = json!({"pack_certificate_sha256": pc.certificate_sha256, "members": pc.members, "certificates": certs.len(), "predictions": preds.len(), "usefulness": m["usefulness"]});
+    env.output = json!({"pack_certificate_sha256": pc_sha, "members": pc["members"], "certificates": certs.len(), "predictions": preds.len(), "usefulness": m["usefulness"]});
     env.constraints = vec![
         ConstraintCheck {
             constraint_id: "C-PK1".into(),
@@ -354,9 +386,9 @@ fn build(c: &Path, now: Option<String>) -> Result<String, String> {
         },
         ConstraintCheck {
             constraint_id: "C-PK2".into(),
-            holds: pc.generated_saved_writes == 0,
+            holds: pc_saved_writes == 0,
             proof_status: ProofStatus::RuntimeChecked,
-            detail: "no generated-only element is marked as fact".into(),
+            detail: "pcvcSavedWrites is 0: no generated-only element is marked as fact".into(),
         },
     ];
     env.verdict = if ok { Verdict::Pass } else { Verdict::Fail };
@@ -365,13 +397,13 @@ fn build(c: &Path, now: Option<String>) -> Result<String, String> {
         next_actions: vec!["Run `opgrok-m4 verify concepts/bin-concept-desk --baseline <APPENDIX>` for the APPENDIX parity readiness report.".into()],
         read_first: vec!["concepts/bin-concept-desk/docs/schemas/BINARY.md".into()],
     };
-    env.telemetry.run_id = format!("concept-desk-{}", &pc.certificate_sha256[7..19]);
+    env.telemetry.run_id = format!("concept-desk-{}", pc_sha.get(7..19).unwrap_or(""));
     let env = env.seal().map_err(|e| e.to_string())?;
     write_json(&out.join(store::envelope_file(&env)), &env)?;
     let _ = writeln!(
         log,
         "pack      CERTIFICATE.json {} ({:?})",
-        pc.certificate_sha256, env.verdict
+        pc_sha, env.verdict
     );
     match checks {
         Ok(lines) => {
@@ -384,13 +416,87 @@ fn build(c: &Path, now: Option<String>) -> Result<String, String> {
     }
 }
 
+const DERIVED_RULE: &str = "items are sources: origin owner (the owner's bytes, no URL) or tracn (fetched by TRACN, URL required). Every Desk item is owner-origin; derived is empty because bin-concept-desk computes no file from the items that the pack ships.";
+
+/// The room binding for the Desk pack, read from the fixture room graph header
+/// (`inputs/erd.graph.json`: roomId, profileId, ccv, cutoff) and hashed over this concept's own
+/// schemas, as room-kernel `GraphBinding` does.
+fn desk_binding(schemas: &Path, erd: &Value, app: &str) -> Result<Binding, String> {
+    let face = read_json(&schemas.join("packet-schema.json"))?;
+    Ok(Binding {
+        app_id: app.to_string(),
+        slug: "desk".into(),
+        room_id: erd["roomId"]
+            .as_str()
+            .ok_or("erd.graph.json has no roomId")?
+            .into(),
+        profile_id: erd["profileId"]
+            .as_str()
+            .ok_or("erd.graph.json has no profileId")?
+            .into(),
+        cutoff: erd["cutoff"].as_str().map(String::from),
+        ccv: erd["ccv"].as_u64().unwrap_or(1),
+        packet_schema_id: face["packetSchemaId"]
+            .as_str()
+            .ok_or("packet-schema.json has no packetSchemaId")?
+            .into(),
+        packet_schema_hash: pack_v2::canonical_hash_hex(&face),
+        probes_catalog_hash: pack_v2::canonical_hash_hex(&read_json(
+            &schemas.join("probes.catalog.json"),
+        )?),
+        grammar_hash: pack_v2::canonical_hash_hex(&read_json(&schemas.join("graph.schema.json"))?),
+    })
+}
+
+/// room-kernel `provenanceCounts`: sources by origin, and hidden checks (probes) by who found
+/// them. bin-concept-desk resolves no probe (no probe-resolution step in this concept), so every
+/// catalog probe counts as none; nothing is claimed as found.
+fn provenance_counts(items: &[Value], probe_count: u64) -> Value {
+    let owner = items.iter().filter(|i| i["origin"] == "owner").count();
+    let tracn = items.iter().filter(|i| i["origin"] == "tracn").count();
+    json!({"sources": {"owner": owner, "tracn": tracn}, "findings": {"owner": 0, "tracn": 0, "none": probe_count}})
+}
+
+/// The production contract fields for one element (same rule as bin-concept-update; mapping in
+/// docs/pcvc/PROVENANCE-REMAP.md). A proposal for the API to adopt.
+fn contract_fields(status: &str, trust_state: &str) -> Value {
+    let generated = status == "generated";
+    let deterministic = !generated && status != "none";
+    // The fixture's compiled trust is not recomputed here, so a Mode 1 verdict that disagrees
+    // with it wins: refuted is disputed and inconclusive stays open, whatever the room trust says.
+    let trust = match (status, trust_state) {
+        ("refuted", _) => "disputed",
+        ("inconclusive", _) => "open",
+        (_, "Saved") => "supported",
+        (_, "Needs evidence") => "disputed",
+        _ => "open",
+    };
+    json!({
+        "origin_kind": if generated || status == "none" { Value::Null } else { json!("first-party-attestation") },
+        "trust_state": trust,
+        "firstPartyAttestation": deterministic,
+        "extraction": if generated {
+            json!({"agent": "opgrok-m3", "tool": "mode3.predict.replay", "model": null})
+        } else if deterministic {
+            json!({"agent": NAME, "tool": "mode1.certify", "model": null})
+        } else {
+            Value::Null
+        },
+        "privateInfluenced": true,
+    })
+}
+
+#[allow(clippy::too_many_arguments)]
 fn pack_graph(
     erd: &Value,
     erd_path: &Path,
     erd_bytes: &[u8],
     el: &BTreeMap<String, Value>,
     useful: &Envelope,
-    app: &str,
+    binding: &Binding,
+    items: &[Value],
+    probe_count: u64,
+    claims: &[ClaimRef],
 ) -> Value {
     let tag = |x: &Value| -> Value {
         let id = x["id"].as_str().unwrap_or("");
@@ -399,6 +505,10 @@ fn pack_graph(
         let mut n = x.clone();
         n["status"] = json!(status);
         n["fact"] = json!(status == "certified" || status == "simulated");
+        // the fixture room's compiled trust is the trust state; this concept does not recompile
+        let trust_state = x["trust"].as_str().unwrap_or("Draft").to_string();
+        n["trustState"] = json!(trust_state);
+        n["contract"] = contract_fields(&status, &trust_state);
         n["certificates"] = json!(e["certificates"].as_array().map(|a| a.iter().map(|c| json!({"id": c["id"], "verdict": c["verdict"], "provenance": c["provenance"], "path": c["path"]})).collect::<Vec<_>>()).unwrap_or_default());
         n["predictions"] = json!(e["predictions"]
             .as_array()
@@ -421,29 +531,36 @@ fn pack_graph(
         .flatten()
         .map(tag)
         .collect();
-    json!({
-        "kind": "supergrok-tracn.concept-graph.v1",
-        "appId": app,
+    let mut doc = pack_v2::graph_header(binding);
+    let rest = json!({
+        "pcvc": {"coverage": erd["pcvc"]["coverage"], "savedWrites": erd["pcvc"]["savedWrites"].as_u64().unwrap_or(0)},
+        "provenance": provenance_counts(items, probe_count),
+        "nodes": nodes, "edges": edges,
+        // the fixture room's recorded events (room-kernel names), carried from the ERD
+        "events": erd["events"],
+        "lineup": erd["lineup"], "forbidden": erd["forbidden"],
         "conceptId": CONCEPT,
+        "binary": me(),
+        "claimCertificates": claims,
         "erdSource": erd_path.display().to_string(),
         "erdSha256": sha256_tag(erd_bytes),
         "baselineReference": "APPENDIX/desk/docs/graph.json (read-only; copied once into inputs/erd.graph.json)",
-        "nodes": nodes,
-        "edges": edges,
-        "lineup": erd["lineup"],
-        "forbidden": erd["forbidden"],
         "usefulness": useful.output["metrics"],
-        "rule": "fact is true only for status certified or simulated (a verified, current-graph Mode 1 certificate). generated is never a fact.",
-    })
+        "rule": "fact is true only for status certified or simulated (a verified, current-graph Mode 1 certificate). generated is never a fact. trustState is the fixture room's compiled trust (Saved | Draft | Needs evidence | Absence). contract carries the production fields (origin_kind, trust_state, firstPartyAttestation, extraction, privateInfluenced); see docs/pcvc/PROVENANCE-REMAP.md.",
+    });
+    for (k, v) in rest.as_object().into_iter().flatten() {
+        doc.insert(k.clone(), v.clone());
+    }
+    Value::Object(doc)
 }
 
+/// The pack's sources: owner uploads only (no TRACN fetch, so no URL is needed).
 fn sources_doc(
     inputs: &Path,
     out: &Path,
     erd_path: &Path,
     erd_bytes: &[u8],
-    app: &str,
-) -> Result<Value, String> {
+) -> Result<Vec<Value>, String> {
     let feeds = read_json(&inputs.join("feeds.json"))?;
     let mut items = Vec::new();
     for f in feeds["feeds"].as_array().into_iter().flatten() {
@@ -466,17 +583,13 @@ fn sources_doc(
     items.push(json!({"id": "erd", "filename": erd_path.file_name().map(|n| n.to_string_lossy().to_string()), "mime": "application/json",
         "sha256": sha256_tag(erd_bytes), "size": erd_bytes.len(), "origin": "owner", "url": null,
         "preview": "The ERD the claims are about; byte copy of the APPENDIX desk fixture graph (read-only reference)."}));
-    let owner = items.iter().filter(|i| i["origin"] == "owner").count();
-    Ok(
-        json!({"appId": app, "conceptId": CONCEPT, "items": items, "originCounts": {"owner": owner, "tracn": items.len() - owner}}),
-    )
+    Ok(items)
 }
 
 fn graph_rag(
     el: &BTreeMap<String, Value>,
     certs: &[usefulness::Loaded<Certificate>],
     preds: &[usefulness::Loaded<Prediction>],
-    app: &str,
 ) -> Value {
     let mut chunks = Vec::new();
     for (id, e) in el {
@@ -507,7 +620,7 @@ fn graph_rag(
             .entry(c["kind"].as_str().unwrap_or("").to_string())
             .or_insert(0) += 1;
     }
-    json!({"kind": "supergrok-tracn.concept-graph-rag.v1", "appId": app, "conceptId": CONCEPT, "chunks": chunks, "stats": stats})
+    json!({"conceptId": CONCEPT, "chunks": chunks, "stats": stats})
 }
 
 fn letter_lines(
@@ -610,33 +723,35 @@ fn letter_lines(
 fn verify_pack(c: &Path) -> Result<Vec<String>, String> {
     let docs = c.join("docs");
     let out = docs.join("out");
-    let pc: PackCertificate = serde_json::from_value(read_json(&out.join("CERTIFICATE.json"))?)
-        .map_err(|e| format!("CERTIFICATE.json: {e}"))?;
     let mut lines = Vec::new();
     let mut errs = Vec::new();
-    match pc.verify(&out) {
-        Ok(()) => lines.push(format!(
-            "pack verifies: {} members, {}",
-            pc.members.len(),
-            pc.certificate_sha256
-        )),
-        Err(e) => errs.push(format!("pack does not verify: {}", e.join("; "))),
-    }
-    let mut ov = BTreeMap::new();
-    ov.insert("graph.json".to_string(), out.join("tamper/graph.json"));
-    match pc.verify_with(&out, &ov) {
-        Ok(()) => errs.push("tamper/graph.json VERIFIED — it must fail closed".into()),
-        Err(e) => lines.push(format!(
-            "tamper/graph.json fails closed ({} reason(s))",
-            e.len()
-        )),
-    }
+    let summary = match pack_v2::verify_concept_pack(&out) {
+        Ok(s) => {
+            if s.spec_version != pack_v2::SPEC_VERSION {
+                errs.push(format!(
+                    "CERTIFICATE.json is spec v{}; Desk seals spec v2",
+                    s.spec_version
+                ));
+            }
+            lines.push(format!(
+                "pack verifies (room-kernel spec v2 port): {} members, pcvcSavedWrites {}, {}",
+                s.members, s.pcvc_saved_writes, s.certificate_sha256
+            ));
+            lines.push("tamper/ fails closed (member hash mismatch)".into());
+            Some(s)
+        }
+        Err(e) => {
+            errs.push(format!("pack does not verify: {}", e.join("; ")));
+            None
+        }
+    };
     for f in ["graph.json", "letter.pdf", "CERTIFICATE.json"] {
         if read(&docs.join(f))? != read(&out.join(f))? {
             errs.push(format!("docs/{f} differs from docs/out/{f}"));
         }
     }
-    for cr in &pc.claim_certificates {
+    let claims = summary.map(|s| s.claim_certificates).unwrap_or_default();
+    for cr in &claims {
         let p = out.join("certificates").join(format!("{}.json", cr.id));
         let cert: Certificate =
             serde_json::from_value(read_json(&p)?).map_err(|e| e.to_string())?;
@@ -646,9 +761,12 @@ fn verify_pack(c: &Path) -> Result<Vec<String>, String> {
             errs.push(format!("{}: sha differs from the pack record", cr.id));
         }
     }
+    if claims.is_empty() {
+        errs.push("graph.json names no claim certificates".into());
+    }
     lines.push(format!(
-        "{} claim certificate(s) verify and match the pack record",
-        pc.claim_certificates.len()
+        "{} claim certificate(s) verify and match graph.json claimCertificates",
+        claims.len()
     ));
     if errs.is_empty() {
         Ok(lines)

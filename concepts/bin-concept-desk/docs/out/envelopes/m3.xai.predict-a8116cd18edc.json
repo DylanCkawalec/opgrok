@@ -135,7 +135,7 @@
       ],
       "model_locks_price": false
     },
-    "prediction_id": "pred-21e407cecf9d0a64",
+    "prediction_id": "pred-65c46e61c81393c3",
     "provenance": "generated",
     "rationale": "The ERD slice shows a price rule that defaults to Absence and a gap node with one placeholder item; nothing in the slice indicates a price lock.",
     "status": "uncertified",
@@ -152,7 +152,7 @@
     "status": "staged"
   },
   "guidance": {
-    "summary": "GENERATED prediction pred-21e407cecf9d0a64 for [\"n.gap\", \"n.model\"] — uncertified until a Mode 1 certificate covers these ids.",
+    "summary": "GENERATED prediction pred-65c46e61c81393c3 for [\"n.gap\", \"n.model\"] — uncertified until a Mode 1 certificate covers these ids.",
     "next_actions": [
       "Write a `dataset_equals` intake claim for [\"n.gap\", \"n.model\"] and run `opgrok-m1 certify`."
     ],
@@ -163,25 +163,25 @@
   "telemetry": {
     "run_id": "m3-desk-not-seen-001",
     "latency_class": "external-xai",
-    "wall_time_us": 810025,
+    "wall_time_us": 5781,
     "transitions": [
       {
         "seq": 0,
         "from": "idle",
         "to": "request_validated",
-        "at_us": 742,
+        "at_us": 428,
         "detail": "2 target(s)"
       },
       {
         "seq": 1,
         "from": "replied",
         "to": "contract_ok",
-        "at_us": 1039,
+        "at_us": 579,
         "detail": "model replay-fixture"
       }
     ],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:9bf59eebcad12443474df031cf619416feb735b2d38c62e23bb8d26a7e6e599d"
+  "content_hash": "sha256:a8116cd18edc24d73c3bc725ed1119f877c50129cc0645d84c62f181fad1f1f3"
 }
