@@ -1,0 +1,191 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.graph.collapse",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.graph.collapse.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app_definition",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.graph.collapse.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "distinct_keys",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "keys",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "merges",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app_definition": {
+      "app": "cap",
+      "definition_sha256": "sha256:8b214e6abb9dd729ea500847283650eb054dde151ee83ceffa71fe0fce877325",
+      "files": {
+        "api requirement.txt": "sha256:a0c4c1d9dd21d96e5414a8c3819769daf3fd29e6bfd721b96fda239266feab7d",
+        "schemas/bans.json": "sha256:9e6d355c2db5848802e858a374d8e548d2bdc77a298b27d509205b8d3056c392",
+        "schemas/entities.csv": "sha256:6cf39c7139517a24ccb580e628c7108ca259329d013983c90207297850928073",
+        "schemas/graph.schema.json": "sha256:6604f05b8b4dbdaeadc764fdb35e8a12895c8a983c61b15dbcfa012f19e52450",
+        "schemas/guide.catalog.json": "sha256:63769b9ecd519dfe402cd4ac6e4e2a79c63f0ac565cf157fcba00ba85b459377",
+        "schemas/packet-schema.json": "sha256:8763f69ca6b678dc16c7ec324451c8aeb22a6f8e1aed055680563d2911f97261",
+        "schemas/probes.catalog.json": "sha256:2a7f2b950b8b433c677c5d05a9da146cadd1972830327188add6d562ad771964",
+        "schemas/relations.catalog.csv": "sha256:d64a15ff711f8eb7c75ac1242555d0f9e6b2b3a0d66c45dce530909bd9306f2e",
+        "schemas/slots.catalog.csv": "sha256:bd0457c6213bf91c4288237ec759d7b4751301eae5dbf80722065a61e9f50837"
+      },
+      "kinds": 6,
+      "probes": 4,
+      "profile": "canonical",
+      "relations": 4,
+      "slots": 4
+    },
+    "graph": {
+      "sha256": "sha256:02fa3a1cda5fda6a83230525f3e380a4f36391cc04be7ccaefd363681c99acc3",
+      "source": "../inputs/erd.graph.json"
+    }
+  },
+  "output": {
+    "app": "cap",
+    "distinct_keys": 6,
+    "findings": [],
+    "keys": {
+      "n.claim": "[\"cap\",\"claim\",[[\"claimRole\",\"thesis\"]]]",
+      "n.evidence": "[\"cap\",\"evidence\",[[\"sha256\",\"2fab2802da2103131c59b2a4e05cb6021559949727558b31bbc639168c329f2d\"]]]",
+      "n.gap": "[\"cap\",\"gap\",[[\"absenceCode\",\"not_seen\"]]]",
+      "n.measure": "[\"cap\",\"measure\",[[\"measureRole\",\"metric\"],[\"period\",\"FY2026\"],[\"unit\",\"percent\"]]]",
+      "n.process": "[\"cap\",\"process\",[[\"cutoff\",\"2026-09-30\"]]]",
+      "n.subject": "[\"cap\",\"subject\",[[\"subjectId\",\"subject-1\"]]]"
+    },
+    "merges": [],
+    "rules": [
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-CO1",
+        "items": [],
+        "what": "every node carries its declared collapse fields"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-CO2",
+        "items": [],
+        "what": "no two nodes share a collapse key (they would be one node)"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-CO3",
+        "items": [],
+        "what": "collapse keys are namespaced by app"
+      },
+      {
+        "enforced": false,
+        "holds": true,
+        "id": "C-CO.KEY",
+        "items": [],
+        "what": "recorded `key` equals the collapse values joined by `~`"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-CO1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every node carries its declared collapse fields"
+    },
+    {
+      "constraint_id": "C-CO2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no two nodes share a collapse key (they would be one node)"
+    },
+    {
+      "constraint_id": "C-CO3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "collapse keys are namespaced by app"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "../inputs/erd.graph.json: 6 nodes, 6 distinct collapse keys.",
+    "next_actions": [],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2graphcollapse"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.graph.collapse-a6be2426b260",
+    "latency_class": "local-compute",
+    "wall_time_us": 51,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 51,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 51,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:039eb7c89ff2da59ceb40b32f95398da1484db2c6fbe080deba8b555c9b3f0fc"
+}

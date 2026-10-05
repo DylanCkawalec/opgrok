@@ -1,0 +1,137 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.pack.verify",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.pack.verify.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "packs",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.pack.verify.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "legacy",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "packs",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app": "cap",
+    "packs": []
+  },
+  "output": {
+    "app": "cap",
+    "findings": [
+      {
+        "enforced": false,
+        "item": "no pack certificate found: nothing sealed yet",
+        "rule": "C-PV.NONE"
+      }
+    ],
+    "legacy": [],
+    "packs": [],
+    "rules": [
+      {
+        "enforced": false,
+        "holds": false,
+        "id": "C-PV.NONE",
+        "items": [
+          "no pack certificate found: nothing sealed yet"
+        ],
+        "what": "a sealed pack exists (a new app has none until its first build)"
+      },
+      {
+        "enforced": false,
+        "holds": true,
+        "id": "C-PV.ID",
+        "items": [],
+        "what": "every certificate names this app"
+      },
+      {
+        "enforced": false,
+        "holds": true,
+        "id": "C-PV.LEGACY",
+        "items": [],
+        "what": "legacy (v1) certificates still match their members"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [],
+  "staging": null,
+  "guidance": {
+    "summary": "cap: 0 pack(s), 0 legacy certificate(s) read.",
+    "next_actions": [],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2packverify"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.pack.verify-4118d9b12955",
+    "latency_class": "local-compute",
+    "wall_time_us": 8,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 7,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 8,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:ffdece3c4b1cb8fb00f15262eb7bc7d01e4edca53f1eea0d8e0dcc1dcbd6420d"
+}

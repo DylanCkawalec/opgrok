@@ -1,0 +1,186 @@
+{
+  "$comment": "SCAFFOLD-STUB: starter app definition written by `opgrok-mode-gate concept new`; replace with this app's own grammar.",
+  "edgeProperties": {
+    "GATES": {
+      "ends": "process to claim",
+      "properties": "cutoff"
+    },
+    "SOURCED_FROM": {
+      "ends": "measure or claim to evidence",
+      "properties": "sha256"
+    },
+    "STATES": {
+      "ends": "subject to claim",
+      "properties": "numberRefs"
+    },
+    "WRITE_PUBLIC": {
+      "ends": "forbidden",
+      "properties": ""
+    }
+  },
+  "edgeVerbs": [
+    "STATES",
+    "SOURCED_FROM",
+    "GATES"
+  ],
+  "famEdge": [
+    "spine",
+    "support",
+    "gate"
+  ],
+  "famNode": [
+    "fact",
+    "measurement",
+    "classification",
+    "pointer",
+    "evidence",
+    "gap",
+    "ban"
+  ],
+  "forbiddenKinds": [],
+  "forbiddenRelations": [
+    "WRITE_PUBLIC"
+  ],
+  "helperRule": "A helper return is Draft. It is not an edge until the owner locks it.",
+  "kind": "tracn.cap.graph-schema",
+  "letterRule": "The letter is a subset of the graph. An underlined name must be a node. A stated relation must be an edge.",
+  "memory": "lineup ids whose share is workspace or pointer. Draft stays out. Profile-only ids sit in omit.",
+  "nodeKinds": [
+    "subject",
+    "claim",
+    "measure",
+    "evidence",
+    "process",
+    "gap"
+  ],
+  "nodeProperties": {
+    "claim": {
+      "collapse": "claimRole",
+      "fam": "fact",
+      "note": "",
+      "properties": [
+        "claimRole",
+        "wordingNorm",
+        "numberRefs"
+      ],
+      "share": "workspace"
+    },
+    "evidence": {
+      "collapse": "sha256",
+      "fam": "evidence",
+      "note": "",
+      "properties": [
+        "sha256",
+        "sourceId",
+        "quote",
+        "observedOn"
+      ],
+      "share": "workspace"
+    },
+    "gap": {
+      "collapse": "absenceCode",
+      "fam": "gap",
+      "note": "",
+      "properties": [
+        "absenceCode",
+        "items"
+      ],
+      "share": "workspace"
+    },
+    "measure": {
+      "collapse": "measureRole + period + unit",
+      "fam": "measurement",
+      "note": "",
+      "properties": [
+        "measureRole",
+        "period",
+        "unit",
+        "value",
+        "lockId",
+        "absenceCode"
+      ],
+      "share": "workspace"
+    },
+    "process": {
+      "collapse": "cutoff",
+      "fam": "fact",
+      "note": "",
+      "properties": [
+        "cutoff",
+        "audience"
+      ],
+      "share": "workspace"
+    },
+    "subject": {
+      "collapse": "subjectId",
+      "fam": "pointer",
+      "note": "",
+      "properties": [
+        "subjectId",
+        "name"
+      ],
+      "share": "workspace"
+    }
+  },
+  "originAllowed": null,
+  "originRejected": null,
+  "pcvcSavedWrites": 0,
+  "project": "project(graph) walks lineup and fails when a printed id is missing from nodes or edges.",
+  "record": {
+    "edge": [
+      "id",
+      "v",
+      "from",
+      "to",
+      "fam",
+      "p"
+    ],
+    "events": [
+      "n",
+      "h",
+      "ref"
+    ],
+    "lineup": [
+      "spine",
+      "support",
+      "gaps",
+      "bans",
+      "omit"
+    ],
+    "node": [
+      "id",
+      "k",
+      "fam",
+      "trust",
+      "share",
+      "key",
+      "p"
+    ]
+  },
+  "shareValues": [
+    "workspace",
+    "profile-only",
+    "pointer"
+  ],
+  "sharedSpellings": [
+    "sha256",
+    "fetchedAt",
+    "coverage",
+    "cutoff",
+    "absenceCode",
+    "wordingNorm",
+    "share",
+    "lockId",
+    "publicId",
+    "fam",
+    "lineup",
+    "memory.class",
+    "memory.share"
+  ],
+  "trust": [
+    "Saved",
+    "Draft",
+    "Needs evidence",
+    "Absence"
+  ]
+}

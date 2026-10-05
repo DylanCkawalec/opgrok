@@ -155,7 +155,8 @@ fn run_mapping(
     if use_types != types {
         let mut m: Value = serde_json::from_slice(&std::fs::read(out).map_err(|e| e.to_string())?)
             .map_err(|e| e.to_string())?;
-        m["concept"]["typeSource"] = json!(types.display().to_string());
+        let abs = types.canonicalize().unwrap_or_else(|_| types.to_path_buf());
+        m["concept"]["typeSource"] = json!(abs.display().to_string());
         let mut t = serde_json::to_string_pretty(&m).unwrap();
         t.push('\n');
         std::fs::write(out, t).map_err(|e| e.to_string())?;

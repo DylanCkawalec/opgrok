@@ -1,0 +1,193 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.numerals.scan",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.numerals.scan.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app_definition",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "letter_lines",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.numerals.scan.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "number_refs",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "numerals",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "text_properties",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "texts_scanned",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app_definition": {
+      "app": "cap",
+      "definition_sha256": "sha256:8b214e6abb9dd729ea500847283650eb054dde151ee83ceffa71fe0fce877325",
+      "files": {
+        "api requirement.txt": "sha256:a0c4c1d9dd21d96e5414a8c3819769daf3fd29e6bfd721b96fda239266feab7d",
+        "schemas/bans.json": "sha256:9e6d355c2db5848802e858a374d8e548d2bdc77a298b27d509205b8d3056c392",
+        "schemas/entities.csv": "sha256:6cf39c7139517a24ccb580e628c7108ca259329d013983c90207297850928073",
+        "schemas/graph.schema.json": "sha256:6604f05b8b4dbdaeadc764fdb35e8a12895c8a983c61b15dbcfa012f19e52450",
+        "schemas/guide.catalog.json": "sha256:63769b9ecd519dfe402cd4ac6e4e2a79c63f0ac565cf157fcba00ba85b459377",
+        "schemas/packet-schema.json": "sha256:8763f69ca6b678dc16c7ec324451c8aeb22a6f8e1aed055680563d2911f97261",
+        "schemas/probes.catalog.json": "sha256:2a7f2b950b8b433c677c5d05a9da146cadd1972830327188add6d562ad771964",
+        "schemas/relations.catalog.csv": "sha256:d64a15ff711f8eb7c75ac1242555d0f9e6b2b3a0d66c45dce530909bd9306f2e",
+        "schemas/slots.catalog.csv": "sha256:bd0457c6213bf91c4288237ec759d7b4751301eae5dbf80722065a61e9f50837"
+      },
+      "kinds": 6,
+      "probes": 4,
+      "profile": "canonical",
+      "relations": 4,
+      "slots": 4
+    },
+    "graph": {
+      "sha256": "sha256:02fa3a1cda5fda6a83230525f3e380a4f36391cc04be7ccaefd363681c99acc3",
+      "source": "../inputs/erd.graph.json"
+    },
+    "letter_lines": 2
+  },
+  "output": {
+    "app": "cap",
+    "findings": [],
+    "number_refs": "numberRefs",
+    "numerals": 2,
+    "rules": [
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-NU1",
+        "items": [],
+        "what": "every numeral in a node text property binds to a locked value"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-NU2",
+        "items": [],
+        "what": "every number ref resolves to a node"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-NU3",
+        "items": [],
+        "what": "every numeral in a letter line binds to a locked value it names"
+      }
+    ],
+    "text_properties": [
+      "wordingNorm"
+    ],
+    "texts_scanned": 1
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-NU1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every numeral in a node text property binds to a locked value"
+    },
+    {
+      "constraint_id": "C-NU2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every number ref resolves to a node"
+    },
+    {
+      "constraint_id": "C-NU3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every numeral in a letter line binds to a locked value it names"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "../inputs/erd.graph.json: 2 numerals in 1 texts and 2 letter lines.",
+    "next_actions": [],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2numeralsscan"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.numerals.scan-49040b487f45",
+    "latency_class": "local-compute",
+    "wall_time_us": 33,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 32,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 33,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:910352fe803c9bcbfd79a7130602579ffca35daed6fed1c98bef4c294275801e"
+}

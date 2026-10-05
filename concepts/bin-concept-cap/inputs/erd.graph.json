@@ -1,0 +1,136 @@
+{
+  "$comment": "SCAFFOLD-STUB: starter app definition written by `opgrok-mode-gate concept new`; replace with this app's own grammar.",
+  "appId": "tracn.cap",
+  "cutoff": "2026-09-30",
+  "edges": [
+    {
+      "fam": "spine",
+      "from": "n.subject",
+      "id": "e.states",
+      "p": {
+        "numberRefs": [
+          "n.measure"
+        ]
+      },
+      "to": "n.claim",
+      "v": "STATES"
+    },
+    {
+      "fam": "support",
+      "from": "n.measure",
+      "id": "e.sourced",
+      "p": {
+        "sha256": "2fab2802da2103131c59b2a4e05cb6021559949727558b31bbc639168c329f2d"
+      },
+      "to": "n.evidence",
+      "v": "SOURCED_FROM"
+    },
+    {
+      "fam": "gate",
+      "from": "n.process",
+      "id": "e.gates",
+      "p": {
+        "cutoff": "2026-09-30"
+      },
+      "to": "n.claim",
+      "v": "GATES"
+    }
+  ],
+  "forbidden": "WRITE_PUBLIC",
+  "lineup": {
+    "bans": [],
+    "gaps": [
+      "n.gap"
+    ],
+    "omit": [],
+    "spine": [
+      "e.states"
+    ],
+    "support": [
+      "n.measure",
+      "n.evidence"
+    ]
+  },
+  "nodes": [
+    {
+      "fam": "pointer",
+      "id": "n.subject",
+      "k": "subject",
+      "key": "subject-1",
+      "p": {
+        "name": "Starter subject",
+        "subjectId": "subject-1"
+      },
+      "share": "workspace",
+      "trust": "Saved"
+    },
+    {
+      "fam": "fact",
+      "id": "n.claim",
+      "k": "claim",
+      "key": "thesis",
+      "p": {
+        "claimRole": "thesis",
+        "numberRefs": [
+          "n.measure"
+        ],
+        "wordingNorm": "revenue grew 12% in the period"
+      },
+      "share": "workspace",
+      "trust": "Saved"
+    },
+    {
+      "fam": "measurement",
+      "id": "n.measure",
+      "k": "measure",
+      "key": "metric~FY2026~percent",
+      "p": {
+        "lockId": "lock-1",
+        "measureRole": "metric",
+        "period": "FY2026",
+        "unit": "percent",
+        "value": 12
+      },
+      "share": "workspace",
+      "trust": "Saved"
+    },
+    {
+      "fam": "evidence",
+      "id": "n.evidence",
+      "k": "evidence",
+      "key": "2fab2802da2103131c59b2a4e05cb6021559949727558b31bbc639168c329f2d",
+      "p": {
+        "observedOn": "2026-09-29",
+        "quote": "revenue grew 12% against the prior period",
+        "sha256": "2fab2802da2103131c59b2a4e05cb6021559949727558b31bbc639168c329f2d"
+      },
+      "share": "pointer",
+      "trust": "Saved"
+    },
+    {
+      "fam": "fact",
+      "id": "n.process",
+      "k": "process",
+      "key": "2026-09-30",
+      "p": {
+        "audience": "the owner",
+        "cutoff": "2026-09-30"
+      },
+      "share": "workspace",
+      "trust": "Saved"
+    },
+    {
+      "fam": "gap",
+      "id": "n.gap",
+      "k": "gap",
+      "key": "not_seen",
+      "p": {
+        "absenceCode": "not_seen",
+        "items": []
+      },
+      "share": "workspace",
+      "trust": "Absence"
+    }
+  ],
+  "specVersion": 2
+}

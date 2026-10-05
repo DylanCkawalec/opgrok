@@ -1,0 +1,262 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.lineup.project",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.lineup.project.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app_definition",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.lineup.project.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "omit",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "printed",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "printed_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "spine",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "support",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app_definition": {
+      "app": "cap",
+      "definition_sha256": "sha256:8b214e6abb9dd729ea500847283650eb054dde151ee83ceffa71fe0fce877325",
+      "files": {
+        "api requirement.txt": "sha256:a0c4c1d9dd21d96e5414a8c3819769daf3fd29e6bfd721b96fda239266feab7d",
+        "schemas/bans.json": "sha256:9e6d355c2db5848802e858a374d8e548d2bdc77a298b27d509205b8d3056c392",
+        "schemas/entities.csv": "sha256:6cf39c7139517a24ccb580e628c7108ca259329d013983c90207297850928073",
+        "schemas/graph.schema.json": "sha256:6604f05b8b4dbdaeadc764fdb35e8a12895c8a983c61b15dbcfa012f19e52450",
+        "schemas/guide.catalog.json": "sha256:63769b9ecd519dfe402cd4ac6e4e2a79c63f0ac565cf157fcba00ba85b459377",
+        "schemas/packet-schema.json": "sha256:8763f69ca6b678dc16c7ec324451c8aeb22a6f8e1aed055680563d2911f97261",
+        "schemas/probes.catalog.json": "sha256:2a7f2b950b8b433c677c5d05a9da146cadd1972830327188add6d562ad771964",
+        "schemas/relations.catalog.csv": "sha256:d64a15ff711f8eb7c75ac1242555d0f9e6b2b3a0d66c45dce530909bd9306f2e",
+        "schemas/slots.catalog.csv": "sha256:bd0457c6213bf91c4288237ec759d7b4751301eae5dbf80722065a61e9f50837"
+      },
+      "kinds": 6,
+      "probes": 4,
+      "profile": "canonical",
+      "relations": 4,
+      "slots": 4
+    },
+    "graph": {
+      "sha256": "sha256:02fa3a1cda5fda6a83230525f3e380a4f36391cc04be7ccaefd363681c99acc3",
+      "source": "../inputs/erd.graph.json"
+    }
+  },
+  "output": {
+    "app": "cap",
+    "findings": [],
+    "omit": [],
+    "printed": [
+      "e.states",
+      "n.claim",
+      "n.evidence",
+      "n.gap",
+      "n.measure",
+      "n.subject"
+    ],
+    "printed_sha256": "sha256:4eef9a0eb5f8c0904605963c08630e01749a15a37c0c2e9f2ffa6ba11b1bc691",
+    "rules": [
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-LP1",
+        "items": [],
+        "what": "every lineup id resolves to a node or edge"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-LP2",
+        "items": [],
+        "what": "no Draft id is in the lineup"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-LP3",
+        "items": [],
+        "what": "spine ids are edge ids"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-LP4",
+        "items": [],
+        "what": "omit is disjoint from spine and support"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-LP5",
+        "items": [],
+        "what": "spine endpoints resolve, are not Draft and not omitted"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-LP6",
+        "items": [],
+        "what": "printed nodes are shared workspace or pointer"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-LP7",
+        "items": [],
+        "what": "printed edge hash pointers name an evidence node"
+      },
+      {
+        "enforced": false,
+        "holds": true,
+        "id": "C-LP.D6",
+        "items": [],
+        "what": "support holds edge ids (D-6: the matrices list node ids)"
+      }
+    ],
+    "spine": [
+      "e.states"
+    ],
+    "support": [
+      "n.measure",
+      "n.evidence"
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-LP1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every lineup id resolves to a node or edge"
+    },
+    {
+      "constraint_id": "C-LP2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no Draft id is in the lineup"
+    },
+    {
+      "constraint_id": "C-LP3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "spine ids are edge ids"
+    },
+    {
+      "constraint_id": "C-LP4",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "omit is disjoint from spine and support"
+    },
+    {
+      "constraint_id": "C-LP5",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "spine endpoints resolve, are not Draft and not omitted"
+    },
+    {
+      "constraint_id": "C-LP6",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "printed nodes are shared workspace or pointer"
+    },
+    {
+      "constraint_id": "C-LP7",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "printed edge hash pointers name an evidence node"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "../inputs/erd.graph.json: 6 printed ids.",
+    "next_actions": [],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2lineupproject"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.lineup.project-a6be2426b260",
+    "latency_class": "local-compute",
+    "wall_time_us": 35,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 34,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 35,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:83251dcd8add8e9fb58a264f04da0432fd9f647f246a135c506714d6f8e166a7"
+}
