@@ -53,7 +53,7 @@ references: [UPD-000, UPD-010, UPD-100, UPD-102, UPD-403]
 | Law | MASTER.md invariants 4.1–4.12 | production auth for 4.7, RLS for 4.9 |
 | Contracts | `schemas/*` (catalogs, 9 product schemas) | DB tables generated from the grammar |
 | Runtime | `crate/` + `kpi/` libraries, 178 tests | gateway wrapping (IMPLEMENTATION ML-1…6) |
-| Evidence | `out/` (83 certificates, smoke, Mode 4) | signer identity on certificates |
+| Evidence | `out/` (83 certificates, smoke, APPENDIX parity report) | signer identity on certificates |
 | Design | `design/` (ERD generated; BEHAVIOR, UX-WIRE, state machine) | the Vue app |
 
 ## 3. Slot matrix
@@ -204,6 +204,7 @@ None of these is solved by a fixture or by prose. Each is a step on the road to 
 | a slot's completion rule | PRD §Questions or `slots.catalog.csv` `complete_when` |
 | a function's purity | APP-MATRIX §Functions, MODULES (UPD-206) |
 | an operation's statuses | IMPLEMENTATION (UPD-205) |
+| the request path into production, PCVC impact, open deltas | PIPE-FIT (UPD-208) §2, §7, §8 |
 | an error's screen copy | BEHAVIOR §H |
 | what a reader sees | §6 above, UX-WIRE §Reader views |
 

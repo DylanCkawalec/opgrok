@@ -35,6 +35,7 @@ How to use: §A to find a file, §B to know what else to read, §C to see what t
 | UPD-205 | [IMPLEMENTATION.md](IMPLEMENTATION.md) | runtime · proposal | API plan |
 | UPD-206 | [MODULES.md](MODULES.md) | runtime · canonical | library API |
 | UPD-207 | [api requirement.txt](api%20requirement.txt) | runtime · supporting | keys |
+| UPD-208 | [PIPE-FIT.md](PIPE-FIT.md) | runtime · proposal | request path hop by hop, contracts, write and failure maps, PCVC impact, open deltas |
 | UPD-210 | [schemas/BINARY.md](schemas/BINARY.md) | runtime · canonical | binary behavior |
 | UPD-211 | [schemas/PROBES-AND-PCVC.md](schemas/PROBES-AND-PCVC.md) | runtime · canonical | probes, pcvc |
 | UPD-300 | [openapi.yaml](openapi.yaml) | api · proposal | operations |
