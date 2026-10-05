@@ -24,7 +24,7 @@ pub mod s0q;
 
 use opgrok_circuit_artifact::baseline::{self, TreeEntry};
 use opgrok_circuit_artifact::cert::{Certificate, Prediction, Provenance};
-use opgrok_circuit_artifact::pack::{generated_saved_writes, PackCertificate};
+use opgrok_circuit_artifact::pack::generated_saved_writes;
 use opgrok_circuit_artifact::{
     sha256_tag, ConstraintCheck, Envelope, FieldSpec, FieldType as T, Guidance, Mode, ProofStatus,
     SchemaRef, Verdict, ENVELOPE_SPEC,
@@ -407,20 +407,9 @@ pub fn verify(o: &Options) -> Result<Report, String> {
         "integrity",
         "concept pack verifies, tamper/ fails closed, root copies equal out/",
     );
-    match rj(&out.join("CERTIFICATE.json"))
-        .and_then(|v| serde_json::from_value::<PackCertificate>(v).map_err(|e| e.to_string()))
-    {
+    // v1 (legacy) or room-kernel spec v2, dispatched on specVersion
+    match opgrok_circuit_artifact::pack_v2::verify_concept_pack(&out) {
         Ok(pc) => {
-            if let Err(e) = pc.verify(&out) {
-                for x in e {
-                    i4.fail(x);
-                }
-            }
-            let mut ov = BTreeMap::new();
-            ov.insert("graph.json".to_string(), out.join("tamper/graph.json"));
-            if pc.verify_with(&out, &ov).is_ok() {
-                i4.fail("out/tamper/graph.json verifies; a tampered member must fail closed");
-            }
             for f in ["graph.json", "letter.pdf", "CERTIFICATE.json"] {
                 if std::fs::read(docs.join(f)).ok() != std::fs::read(out.join(f)).ok() {
                     i4.fail(format!("docs/{f} differs from docs/out/{f}"));
@@ -438,13 +427,18 @@ pub fn verify(o: &Options) -> Result<Report, String> {
                 }
             }
             i4.detail = format!(
-                "{} members, {} claim certificates, {}",
-                pc.members.len(),
+                "spec v{}, {} members, {} claim certificates, {}",
+                pc.spec_version,
+                pc.members,
                 pc.claim_certificates.len(),
                 pc.certificate_sha256
             );
         }
-        Err(e) => i4.fail(format!("out/CERTIFICATE.json: {e}")),
+        Err(e) => {
+            for x in e {
+                i4.fail(x);
+            }
+        }
     }
     checks.push(i4);
 

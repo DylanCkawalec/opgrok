@@ -15,6 +15,10 @@
 //!
 //! Quote carriers (node or edge `p`): `quote`, `quoteText`, `passage`; the pointer is
 //! `sourceId` (a pack item id) or `sourceSha256`/`sha256` (a pinned file hash).
+//!
+//! The envelope input records `source_pack_items_sha256`, the hash of the pack `items` only:
+//! the circuit reads nothing else, and a spec v2 pack also names its graph's sha256, which
+//! would otherwise feed the graph's own claim certificates back into this hash.
 
 use super::kit::{seal, Rule, Spec};
 use super::{appdef::AppDef, GraphIn};
@@ -162,7 +166,7 @@ pub fn run(
             read_first: &["docs/S0_FOUNDATION.md#m2quoteinbytes"],
         },
         &clock,
-        json!({"app_definition": def.summary(), "graph": g.input(), "source_pack_sha256": pack.map(|p| sha256_tag(opgrok_circuit_artifact::canonical_json(p).as_bytes())), "local_bytes": pinned}),
+        json!({"app_definition": def.summary(), "graph": g.input(), "source_pack_items_sha256": pack.map(|p| sha256_tag(opgrok_circuit_artifact::canonical_json(&p["items"]).as_bytes())), "local_bytes": pinned}),
         json!({"app": def.app, "quotes": quotes, "local_sources": bytes.len()}),
         vec![q1, q2, q3, qp],
         format!(
