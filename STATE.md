@@ -1,0 +1,59 @@
+# STATE: supergrok-tracn, the one current source of truth
+
+Refreshed Sun Oct 4, 2026, 6:20 PM PT from committed evidence at HEAD `214e7b7` (PASS-LOGs, git log,
+`check_mapping.py`, `verify_pack_port.py`, `READINESS.json`, `tools/drive_lag.py`). If any other file disagrees
+with this page, this page and the rules below win. Unknown means "unverified", never a guess.
+
+## Rules (current; they override anything older)
+1. **Never write to Dylan's Mac**, `bot:opgrok`, `developer/opgrok` or `tracn-private-apps/APPENDIX`, even with
+   approval (Dylan, via TRACN SUPERVISOR, Oct 4 3:49 PM PT). No push cards, no promotion. APPENDIX is a sealed,
+   read-only reference; the box copy is `/workspace/bot/APPENDIX-baseline/APPENDIX`.
+2. **Google Drive is as far as work goes.** Master: `tracn-tools-concepts` (dylan@tracn.com, id
+   `1fy_nsqVQucLbSbEEpQYxbXa9dyEvLHu0`), one `bin-concept-<app>` folder per concept. Sync at least once per shift
+   and after each gate passes. A sync counts only when the `CHECKSUMS.sha256` downloaded from Drive equals the
+   local one byte for byte (`tools/drive_sync_plan.py` plan/upload/record/verify; `tools/DRIVE-SYNC.md`; layout
+   example `concepts/bin-concept-update/docs/DRIVE-INDEX.md`). Every shift summary states the Drive sync time (PT).
+3. `privacy-apps-concepts` (id `1R5u2nCAn0rtmK4ePtwUg3of4s9Bu8ScL`, dylankawalec@gmail.com) is personal scratch
+   for ideas and notes. Never a TRACN sync target; never the master.
+4. **No xAI on Linux.** Mode 1 = known feeds and certificates of truth; Mode 2 = pure deterministic Rust;
+   Mode 3 = xAI generation, not used on the box. The docs gate is "APPENDIX parity READY"; "PCVC Mode 4 READY"
+   is reserved for real PCVC readiness. No bare "Mode 4" in prose. Lowercase `pcvc` only as a machine identifier
+   (`docs/pcvc/`, `pcvc_impact`, JSON keys, tags, route blocks); in prose write "PCVC".
+5. **Done** = `/workspace/bot/supervision/standards/DEFINITION-OF-DONE.md` gates G1-G8, evidence in the concept's
+   `PASS-LOG.md`. Production reality: `/workspace/bot/supervision/ARCHITECTURE-FOR-SUPERGROK.md`. Private memory =
+   Postgres + contract fields; Neo4j holds only PCVC public feeds; tracn-api owns contract shapes (changes are
+   proposals only); `pcvcSavedWrites` stays 0.
+6. **Program:** 25 apps in 30 days, quality first. Shifts hourly at :37; check-ins 9:12 AM and 6:12 PM PT;
+   2530.html refresh 8:47 PM PT. Four judges per concept; every question has its own callback spec. Cut rule:
+   fewer than 16 done by Oct 25 moves apps 24-25 to the next wave.
+
+## Where things live
+Repo `/workspace/bot/opgrok`, branch `opgrok-modes`. Concepts `concepts/bin-concept-<app>/`. Standards
+`/workspace/bot/supervision/standards/`. Plans `/workspace/bot/plans` (plan 04, registry, 2530.html, SHIFT-LOG are
+also in the repo under `plans/`; the repo copy is the one committed). Research `/workspace/bot/plans/research/<app>/`.
+Shift log: `plans/SHIFT-LOG.md`. Drive folders: Update `1MngDXj5xGT61-5e-zRp6jFi-lkd24YZK`, Desk
+`1r5tjBXws4Q1m0G6kEK6pmE6qUGw0LE6-`, Cap none yet.
+
+## Gate status (G1-G8), from evidence at `214e7b7`
+| Gate | Update (`tracn.update`, id 7) | Desk (`bin-concept-desk`) | Cap (id 8) |
+|---|---|---|---|
+| G1 parity | PASS: READY 16/16, `appendixParityReady` true | PASS: READY 16/16 | not run (no READINESS.json) |
+| G2 MAPPING | PASS 14/14, 21/21, 117/117 | PASS 8/8, 6/6, 50/50 | PASS 16/16, 17/17, 122/122 (`f8eec0d`) |
+| G3 verify (box port) | PASS: ok / tamper fails closed; real room-kernel verifier not run | PASS: ok / tamper fails closed | FAIL: no CERTIFICATE.json |
+| G4 PCVC schema | PASS (vacuous: 0 of 152 feeds), PASS-LOG row `9f10185` | unverified (0 of 64 feeds; not recorded) | unverified |
+| G5 PIPE-FIT | PASS, recorded `9f10185` | FAIL: no PIPE-FIT.md | unverified (filled `4019c7b`, not recorded) |
+| G6 Reuse | PASS, recorded `9f10185` | FAIL: no IMPLEMENTATION.md Reuse table | unverified (`cb78987`, not recorded) |
+| G7 naming | OPEN: 0 bare "Mode 4" (the one match is the grep command quoted in PASS-LOG); prose sweep `e058ba0` left 1 prose `pcvc` (`docs/design/Visible-and-Dealum-to-TRACN.md:196`); pass not recorded | FAIL: 6 bare "Mode 4" hits | unverified |
+| G8 impact | PASS, recorded `9f10185` | FAIL: MAPPING impact present, no PIPE-FIT §7 | unverified |
+| Judges 4/4 | not run (no JUDGES.md) | not run | JUDGES.md stub only |
+| Drive | LAG: verified 5:48 PM PT, tree changed since | OK: verified 5:45 PM PT | never synced |
+| **Counts?** | **No** (G7 open) | **No** | **No** (registry: planned; research brief at `plans/research/cap/`, scaffold `0791b90`) |
+
+## Open items and next steps (ranked; from `plans/SHIFT-LOG.md` "Next shift" plus the evidence above)
+1. Update: close G7 (the one prose `pcvc` line), record G7 in PASS-LOG, then a verified Drive re-sync (LAG now).
+2. Shared verifier renames (coordinate with Desk): `opgrok-parity` binary with `opgrok-m4` alias, `docs/out/appendix-parity/`,
+   `appendix-parity-readiness.v2`, check id `AP-RO`, mode token `appendix-parity`. Then Desk's bare "Mode 4" hits.
+3. Desk: PIPE-FIT (G5, G8 §7), IMPLEMENTATION Reuse table (G6), G4 record, G7; then Drive re-sync.
+4. `concept new` scaffolds the gates (landed `b2afdc2`; confirm on Cap), then `m2.question.conform`.
+5. Update finish: questions catalog under the contract, the four judges, JUDGES.md.
+6. Cap (then Mark, Map): seal (G3), parity (G1), PASS-LOG evidence, judges, first Drive sync.
