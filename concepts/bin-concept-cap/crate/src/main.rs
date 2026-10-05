@@ -121,6 +121,14 @@ enum Cmd {
         #[arg(long)]
         concept: Option<PathBuf>,
     },
+    /// Write inputs/fixtures/questions.tokens.json: each question's callback token over the room
+    /// graph (axiom 4 fixture; m2.question.conform recomputes it byte for byte)
+    QuestionTokens {
+        #[arg(long)]
+        concept: Option<PathBuf>,
+        #[arg(long, default_value_t = 1)]
+        attempt: u64,
+    },
     /// Verify docs/out/CERTIFICATE.json, that tamper/ fails closed, and the root copies
     VerifyPack {
         #[arg(long)]
@@ -161,6 +169,9 @@ fn main() -> ExitCode {
             &concept.unwrap_or_else(default_concept).join("docs/out"),
             &id,
         ),
+        Cmd::QuestionTokens { concept, attempt } => {
+            question_tokens(&concept.unwrap_or_else(default_concept), attempt)
+        }
         Cmd::VerifyPack { concept } => verify_pack(&concept.unwrap_or_else(default_concept))
             .map(|lines| lines.join("\n") + "\n"),
     };
@@ -213,6 +224,34 @@ fn derive_cmd(c: &Path, w: bool) -> Result<String, String> {
         Ok(_) => Err(format!("derived table drift: {} differs from the circuits; run `bin-concept-cap derive --write` and re-pin", p.display())),
         Err(e) => Err(format!("derived table missing ({e}); run `bin-concept-cap derive --write`")),
     }
+}
+
+/// The axiom 4 token fixture, computed with the same functions the conformance circuit uses
+/// (`opgrok_mode2_runtime::question`, room-kernel canonical JSON), over the room graph header's
+/// roomId and ccv.
+fn question_tokens(c: &Path, attempt: u64) -> Result<String, String> {
+    use opgrok_mode2_runtime::question::{context_values, token};
+    let cat = read_json(&c.join("docs/schemas/questions.catalog.json"))?;
+    let erd_bytes = read(&c.join("inputs/erd.graph.json"))?;
+    let erd: Value = serde_json::from_slice(&erd_bytes).map_err(|e| e.to_string())?;
+    let app = cat["app"].as_str().unwrap_or("").to_string();
+    let mut fx = json!({
+        "note": "SYNTHETIC. Axiom 4 fixture: token = <app>:<qid>:<ctx16>:<nonce8> over inputs/erd.graph.json (written by `bin-concept-cap question-tokens`; m2.question.conform recomputes it).",
+        "graph_sha256": opgrok_circuit_artifact::sha256_hex(&erd_bytes),
+        "room_id": erd["roomId"], "ccv": erd["ccv"], "attempt": attempt,
+        "questions": {},
+    });
+    let mut n = 0;
+    for q in cat["questions"].as_array().into_iter().flatten() {
+        let id = q["id"].as_str().unwrap_or("");
+        let vals = context_values(q, &erd);
+        let (tok, ctx16, nonce8) = token(&app, id, &vals, &fx);
+        fx["questions"][id] = json!({"token": tok, "ctx16": ctx16, "nonce8": nonce8, "context_in_values": vals});
+        n += 1;
+    }
+    let p = c.join("inputs/fixtures/questions.tokens.json");
+    write_json(&p, &fx)?;
+    Ok(format!("question-tokens  {n} question(s) -> {}\n", p.display()))
 }
 
 fn circuits_json(fx: &Fixture, run: &str, reports: &[circuits::Report]) -> Value {

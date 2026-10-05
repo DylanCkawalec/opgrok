@@ -1,0 +1,566 @@
+{
+  "attempt": 1,
+  "ccv": 1,
+  "graph_sha256": "401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242",
+  "note": "SYNTHETIC. Axiom 4 fixture: token = <app>:<qid>:<ctx16>:<nonce8> over inputs/erd.graph.json (written by `bin-concept-cap question-tokens`; m2.question.conform recomputes it).",
+  "questions": {
+    "cap.q.board_approval": {
+      "context_in_values": {
+        "n.approval.approvalHash": [
+          [
+            "n.bc.2026-02-01",
+            "sha256:SYNTHETIC-bc-2026-02-01"
+          ],
+          [
+            "n.bc.2026-05-12",
+            "sha256:SYNTHETIC-bc-2026-05-12"
+          ],
+          [
+            "n.bc.2026-07-20",
+            "sha256:SYNTHETIC-bc-2026-07-20"
+          ]
+        ],
+        "n.grant.grantDate": [
+          [
+            "n.g.1",
+            "2026-02-01"
+          ],
+          [
+            "n.g.2",
+            "2026-02-01"
+          ],
+          [
+            "n.g.3",
+            "2026-05-12"
+          ],
+          [
+            "n.g.4",
+            "2026-07-20"
+          ],
+          [
+            "n.g.5",
+            "2026-08-15"
+          ]
+        ],
+        "n.grant.shares": [
+          [
+            "n.g.1",
+            300000
+          ],
+          [
+            "n.g.2",
+            240000
+          ],
+          [
+            "n.g.3",
+            250000
+          ],
+          [
+            "n.g.4",
+            150000
+          ],
+          [
+            "n.g.5",
+            100000
+          ]
+        ]
+      },
+      "ctx16": "6747ac7181455357",
+      "nonce8": "4d902a54",
+      "token": "cap:cap.q.board_approval:6747ac7181455357:4d902a54"
+    },
+    "cap.q.contradiction_ack": {
+      "context_in_values": {
+        "n.evidence.sha256": [
+          [
+            "n.ev.409a",
+            "f5e161cc90e25c1b2caae56143ec93772fe0d76be5cc80b13dab0d931ee3d659"
+          ],
+          [
+            "n.ev.cap-table-v7",
+            "bb564bc1020131870e0d645886e7db6c44c151f51af41211a93bb6c3be45c631"
+          ],
+          [
+            "n.ev.charter",
+            "c0e2beda1b1e1c4daba79c6462509eba71f8c09e71866679e151a061acd1494a"
+          ],
+          [
+            "n.ev.consents",
+            "6302713242603e91acef1eafaea65e55b2a46f93c7aecdaf0836e21ce0ca6a09"
+          ],
+          [
+            "n.ev.exercise-notice-g2",
+            "543da31ca54d075970f244203b3ad72271ff792d154b2d95fd8757264783735d"
+          ],
+          [
+            "n.ev.instruments",
+            "f08ed5441bf41c351e1f0ca1f79e59243169720833bcb32ae52dd93147cd8e49"
+          ],
+          [
+            "n.ev.ledger-export",
+            "b0dab69f17971748468e843f7f25ab8f52b4d47f6a3506ee76d423412d93f061"
+          ],
+          [
+            "n.ev.owner-note",
+            "3378034673b7fa3738ebf4b8bee6bbba5b48cb255df8338da6c67fae26907739"
+          ],
+          [
+            "n.ev.plan",
+            "ae42ce8ca5a490b566b359ee6ddd791925a1c8aa0262879bdb3f8a31ba9d8538"
+          ],
+          [
+            "n.ev.seed-closing",
+            "d4a57c02bf0a527fc9f923ec7f34320617d647e9c7c4813abb8d8771e366772d"
+          ],
+          [
+            "n.ev.vdr-artifact",
+            "4783841767efebc8e005e4a75c5bb1119c32664db945ad8f9b9e6f7ddb1254d8"
+          ]
+        ],
+        "n.statement.delta": [
+          [
+            "n.st.cap-table-v7",
+            608812
+          ],
+          [
+            "n.st.ledger-row-emp2",
+            10000
+          ]
+        ],
+        "n.statement.ledger": [
+          [
+            "n.st.cap-table-v7",
+            17655555
+          ],
+          [
+            "n.st.ledger-row-emp2",
+            60000
+          ]
+        ],
+        "n.statement.reported": [
+          [
+            "n.st.cap-table-v7",
+            18264367
+          ],
+          [
+            "n.st.ledger-row-emp2",
+            50000
+          ]
+        ]
+      },
+      "ctx16": "f2cc3775e528e782",
+      "nonce8": "fa6aee7c",
+      "token": "cap:cap.q.contradiction_ack:f2cc3775e528e782:fa6aee7c"
+    },
+    "cap.q.conversion_scenario": {
+      "context_in_values": {
+        "n.holding.shares": [
+          [
+            "n.hd.calder-micro.seed1",
+            395833
+          ],
+          [
+            "n.hd.cobalt-ridge-ii.seed",
+            3000000
+          ],
+          [
+            "n.hd.emp-2.common",
+            60000
+          ],
+          [
+            "n.hd.founder-a.common",
+            5000000
+          ],
+          [
+            "n.hd.founder-b.common",
+            3000000
+          ],
+          [
+            "n.hd.harbor-angels-2026.seed",
+            400000
+          ],
+          [
+            "n.hd.juniper-lane.seed1",
+            659722
+          ],
+          [
+            "n.hd.larkspur-seed-i.seed",
+            1500000
+          ],
+          [
+            "n.hd.oriel-strategic.seed",
+            1100000
+          ]
+        ],
+        "n.instrument.capBasis": [
+          [
+            "n.i.bridge-safe-cobalt",
+            "post-money"
+          ],
+          [
+            "n.i.safe-calder",
+            "post-money"
+          ],
+          [
+            "n.i.safe-juniper",
+            "post-money"
+          ]
+        ],
+        "n.instrument.discount": [
+          [
+            "n.i.note-harbor",
+            "0.20"
+          ]
+        ],
+        "n.instrument.interestRate": [
+          [
+            "n.i.note-harbor",
+            "0.06"
+          ]
+        ],
+        "n.instrument.valuationCap": [
+          [
+            "n.i.bridge-safe-cobalt",
+            30000000
+          ],
+          [
+            "n.i.note-harbor",
+            25000000
+          ],
+          [
+            "n.i.safe-calder",
+            8000000
+          ],
+          [
+            "n.i.safe-juniper",
+            8000000
+          ]
+        ]
+      },
+      "ctx16": "7b536089cb4ac438",
+      "nonce8": "560fd850",
+      "token": "cap:cap.q.conversion_scenario:7b536089cb4ac438:560fd850"
+    },
+    "cap.q.instrument_terms": {
+      "context_in_values": {
+        "n.evidence.page": [],
+        "n.evidence.sha256": [
+          [
+            "n.ev.409a",
+            "f5e161cc90e25c1b2caae56143ec93772fe0d76be5cc80b13dab0d931ee3d659"
+          ],
+          [
+            "n.ev.cap-table-v7",
+            "bb564bc1020131870e0d645886e7db6c44c151f51af41211a93bb6c3be45c631"
+          ],
+          [
+            "n.ev.charter",
+            "c0e2beda1b1e1c4daba79c6462509eba71f8c09e71866679e151a061acd1494a"
+          ],
+          [
+            "n.ev.consents",
+            "6302713242603e91acef1eafaea65e55b2a46f93c7aecdaf0836e21ce0ca6a09"
+          ],
+          [
+            "n.ev.exercise-notice-g2",
+            "543da31ca54d075970f244203b3ad72271ff792d154b2d95fd8757264783735d"
+          ],
+          [
+            "n.ev.instruments",
+            "f08ed5441bf41c351e1f0ca1f79e59243169720833bcb32ae52dd93147cd8e49"
+          ],
+          [
+            "n.ev.ledger-export",
+            "b0dab69f17971748468e843f7f25ab8f52b4d47f6a3506ee76d423412d93f061"
+          ],
+          [
+            "n.ev.owner-note",
+            "3378034673b7fa3738ebf4b8bee6bbba5b48cb255df8338da6c67fae26907739"
+          ],
+          [
+            "n.ev.plan",
+            "ae42ce8ca5a490b566b359ee6ddd791925a1c8aa0262879bdb3f8a31ba9d8538"
+          ],
+          [
+            "n.ev.seed-closing",
+            "d4a57c02bf0a527fc9f923ec7f34320617d647e9c7c4813abb8d8771e366772d"
+          ],
+          [
+            "n.ev.vdr-artifact",
+            "4783841767efebc8e005e4a75c5bb1119c32664db945ad8f9b9e6f7ddb1254d8"
+          ]
+        ],
+        "n.instrument.kind": [
+          [
+            "n.i.bridge-safe-cobalt",
+            "post-money SAFE"
+          ],
+          [
+            "n.i.note-harbor",
+            "convertible note"
+          ],
+          [
+            "n.i.safe-calder",
+            "post-money SAFE"
+          ],
+          [
+            "n.i.safe-juniper",
+            "post-money SAFE"
+          ]
+        ],
+        "n.instrument.purchaseAmount": [
+          [
+            "n.i.bridge-safe-cobalt",
+            1000000
+          ],
+          [
+            "n.i.note-harbor",
+            250000
+          ],
+          [
+            "n.i.safe-calder",
+            300000
+          ],
+          [
+            "n.i.safe-juniper",
+            500000
+          ]
+        ]
+      },
+      "ctx16": "09d54a87d082d473",
+      "nonce8": "af143ba5",
+      "token": "cap:cap.q.instrument_terms:09d54a87d082d473:af143ba5"
+    },
+    "cap.q.issuer": {
+      "context_in_values": {},
+      "ctx16": "243e31358f3d5fdc",
+      "nonce8": "2b955293",
+      "token": "cap:cap.q.issuer:243e31358f3d5fdc:2b955293"
+    },
+    "cap.q.ledger_lock": {
+      "context_in_values": {
+        "n.company.asOf": [
+          [
+            "n.company",
+            "2026-09-30"
+          ]
+        ],
+        "n.company.entityId": [],
+        "n.evidence.filename": [
+          [
+            "n.ev.409a",
+            "ferrow-409a-extract.csv"
+          ],
+          [
+            "n.ev.cap-table-v7",
+            "ferrow-cap-table-v7.csv"
+          ],
+          [
+            "n.ev.charter",
+            "ferrow-charter-extract.csv"
+          ],
+          [
+            "n.ev.consents",
+            "ferrow-board-consents.csv"
+          ],
+          [
+            "n.ev.exercise-notice-g2",
+            "ferrow-exercise-notice-g2.csv"
+          ],
+          [
+            "n.ev.instruments",
+            "ferrow-instrument-extracts.csv"
+          ],
+          [
+            "n.ev.ledger-export",
+            "ferrow-ledger-export-2026-09-30.csv"
+          ],
+          [
+            "n.ev.owner-note",
+            "owner-note.md"
+          ],
+          [
+            "n.ev.plan",
+            "ferrow-equity-plan-extract.csv"
+          ],
+          [
+            "n.ev.seed-closing",
+            "ferrow-seed-closing-schedule.csv"
+          ],
+          [
+            "n.ev.vdr-artifact",
+            "ferrow-vdr-deal-artifact-2026-03-31.csv"
+          ]
+        ],
+        "n.evidence.sha256": [
+          [
+            "n.ev.409a",
+            "f5e161cc90e25c1b2caae56143ec93772fe0d76be5cc80b13dab0d931ee3d659"
+          ],
+          [
+            "n.ev.cap-table-v7",
+            "bb564bc1020131870e0d645886e7db6c44c151f51af41211a93bb6c3be45c631"
+          ],
+          [
+            "n.ev.charter",
+            "c0e2beda1b1e1c4daba79c6462509eba71f8c09e71866679e151a061acd1494a"
+          ],
+          [
+            "n.ev.consents",
+            "6302713242603e91acef1eafaea65e55b2a46f93c7aecdaf0836e21ce0ca6a09"
+          ],
+          [
+            "n.ev.exercise-notice-g2",
+            "543da31ca54d075970f244203b3ad72271ff792d154b2d95fd8757264783735d"
+          ],
+          [
+            "n.ev.instruments",
+            "f08ed5441bf41c351e1f0ca1f79e59243169720833bcb32ae52dd93147cd8e49"
+          ],
+          [
+            "n.ev.ledger-export",
+            "b0dab69f17971748468e843f7f25ab8f52b4d47f6a3506ee76d423412d93f061"
+          ],
+          [
+            "n.ev.owner-note",
+            "3378034673b7fa3738ebf4b8bee6bbba5b48cb255df8338da6c67fae26907739"
+          ],
+          [
+            "n.ev.plan",
+            "ae42ce8ca5a490b566b359ee6ddd791925a1c8aa0262879bdb3f8a31ba9d8538"
+          ],
+          [
+            "n.ev.seed-closing",
+            "d4a57c02bf0a527fc9f923ec7f34320617d647e9c7c4813abb8d8771e366772d"
+          ],
+          [
+            "n.ev.vdr-artifact",
+            "4783841767efebc8e005e4a75c5bb1119c32664db945ad8f9b9e6f7ddb1254d8"
+          ]
+        ]
+      },
+      "ctx16": "41f2cf20ca6b8211",
+      "nonce8": "2b1ff136",
+      "token": "cap:cap.q.ledger_lock:41f2cf20ca6b8211:2b1ff136"
+    },
+    "cap.q.pool": {
+      "context_in_values": {
+        "n.grant.exercised": [
+          [
+            "n.g.2",
+            60000
+          ]
+        ],
+        "n.grant.forfeited": [
+          [
+            "n.g.1",
+            300000
+          ]
+        ],
+        "n.grant.shares": [
+          [
+            "n.g.1",
+            300000
+          ],
+          [
+            "n.g.2",
+            240000
+          ],
+          [
+            "n.g.3",
+            250000
+          ],
+          [
+            "n.g.4",
+            150000
+          ],
+          [
+            "n.g.5",
+            100000
+          ]
+        ],
+        "n.pool.reserved": [
+          [
+            "n.pool",
+            2600000
+          ]
+        ]
+      },
+      "ctx16": "0dda008d1502119c",
+      "nonce8": "ec2d5f8c",
+      "token": "cap:cap.q.pool:0dda008d1502119c:ec2d5f8c"
+    },
+    "cap.q.valuation_409a": {
+      "context_in_values": {
+        "n.grant.grantDate": [
+          [
+            "n.g.1",
+            "2026-02-01"
+          ],
+          [
+            "n.g.2",
+            "2026-02-01"
+          ],
+          [
+            "n.g.3",
+            "2026-05-12"
+          ],
+          [
+            "n.g.4",
+            "2026-07-20"
+          ],
+          [
+            "n.g.5",
+            "2026-08-15"
+          ]
+        ],
+        "n.grant.strike": [
+          [
+            "n.g.1",
+            "0.12"
+          ],
+          [
+            "n.g.2",
+            "0.12"
+          ],
+          [
+            "n.g.3",
+            "0.12"
+          ],
+          [
+            "n.g.4",
+            "0.28"
+          ],
+          [
+            "n.g.5",
+            "0.31"
+          ]
+        ],
+        "n.valuation.fmvPerCommon": [
+          [
+            "n.v.409a-1",
+            "0.12"
+          ],
+          [
+            "n.v.409a-2",
+            "0.31"
+          ]
+        ],
+        "n.valuation.valuationDate": [
+          [
+            "n.v.409a-1",
+            "2026-01-15"
+          ],
+          [
+            "n.v.409a-2",
+            "2026-06-30"
+          ]
+        ]
+      },
+      "ctx16": "d6865d692342855a",
+      "nonce8": "0fceaca9",
+      "token": "cap:cap.q.valuation_409a:d6865d692342855a:0fceaca9"
+    }
+  },
+  "room_id": "cap.ferrow.2026-09-30"
+}

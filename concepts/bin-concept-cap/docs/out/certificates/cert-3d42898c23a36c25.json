@@ -1,9 +1,9 @@
 {
   "spec": "supergrok-tracn.certificate.v1",
-  "certificate_id": "cert-8680e5b7957c5347",
+  "certificate_id": "cert-3d42898c23a36c25",
   "claim": {
-    "claim_id": "cap.c92.cutoff",
-    "text": "No locked Cap element is dated after the 2026-10-02 evidence cutoff",
+    "claim_id": "cap.c90.numerals",
+    "text": "Every figure in Cap's letter lines binds to a locked node value",
     "kind": "rule_holds"
   },
   "erd": {
@@ -25,14 +25,14 @@
     "id": "app-definition:cap",
     "uri": "../docs",
     "version": "canonical",
-    "sha256": "sha256:4d781cd3ece8c9bbe2d8f0ec9ff76293990d89136ad459a2076546fc6c10acdf"
+    "sha256": "sha256:c5184c2a4f104725474700d94bd39751d8c3d10a662ec7c1ae1212d6e16bac63"
   },
   "binary": {
     "name": "bin-concept-cap",
     "version": "0.0.1",
     "mode": "mode1",
-    "git_commit": "c006fe5633bd800ea130c9c31522e7426e39c2c2-dirty",
-    "content_hash": "sha256:83ae6730ac70520147f89deebffcf21ef3c2d776ab3ffc61a0b0ebc3c0ce0401"
+    "git_commit": "878921e76c9ada47307f378835c79b77c69f6d0b-dirty",
+    "content_hash": "sha256:d3d987d0bdbe6b4fc5657f82ed2405fac65696a96dfb856bbaef5fb496b4321a"
   },
   "method": {
     "id": "rule_holds.v1",
@@ -46,43 +46,45 @@
       {
         "seq": 2,
         "op": "mode2.call",
-        "detail": "m2.cutoff.gate 0.1.0 -> Pass sha256:64dce569109485450cccc09c9a15134f5ddef780f043dcf4c7835b385e7ac670",
+        "detail": "m2.numerals.scan 0.1.0 -> Fail sha256:1bd7bee1a38bccf3d08e197d116de875db759ae1a336e428285a145f1fa87a41",
         "ok": true
       },
       {
         "seq": 3,
         "op": "verdict.compare",
-        "detail": "m2.cutoff.gate gave PASS, expected PASS",
-        "ok": true
+        "detail": "m2.numerals.scan gave FAIL, expected PASS",
+        "ok": false
       },
       {
         "seq": 4,
         "op": "constraint.compare",
-        "detail": "expected holding {\"C-CU1\", \"C-CU2\", \"C-CU3\"}; failing {}",
-        "ok": true
+        "detail": "expected holding {\"C-NU1\", \"C-NU2\", \"C-NU3\"}; failing {\"C-NU3\"}",
+        "ok": false
       }
     ],
     "mode2_calls": [
       {
-        "circuit_id": "m2.cutoff.gate",
+        "circuit_id": "m2.numerals.scan",
         "circuit_version": "0.1.0",
-        "envelope_hash": "sha256:64dce569109485450cccc09c9a15134f5ddef780f043dcf4c7835b385e7ac670"
+        "envelope_hash": "sha256:1bd7bee1a38bccf3d08e197d116de875db759ae1a336e428285a145f1fa87a41"
       }
     ]
   },
   "result": {
-    "circuit": "m2.cutoff.gate",
+    "circuit": "m2.numerals.scan",
     "expect": "PASS",
-    "failing": [],
-    "findings": 0,
-    "verdict": "PASS"
+    "failing": [
+      "C-NU3"
+    ],
+    "findings": 1,
+    "verdict": "FAIL"
   },
-  "verdict": "certified",
+  "verdict": "refuted",
   "provenance": "core",
   "timestamps": {
     "issued_at": "2026-10-03T20:00:00-07:00",
     "intake_observed_at": "2026-10-03T20:00:00Z",
     "source_as_of": ""
   },
-  "certificate_sha256": "sha256:ebae5edca59de07eed933bc369416f1bb8bbfd49d01fd433d3883fc242dc588c"
+  "certificate_sha256": "sha256:7c42b993f61d4c3079bb914dee4efcd9db7b9452621662798140d79f5cf8666b"
 }

@@ -6,7 +6,7 @@ TRACE cert-00aa8184b799b699
   verdict        Certified   provenance Source
   erd            tracn.cap  entities ["n.hd.founder-a.common"]  relations []
                  graph concepts/bin-concept-cap/inputs/erd.graph.json  sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242
-  produced by    bin-concept-cap 0.0.1 (mode1)  commit c006fe5633bd800ea130c9c31522e7426e39c2c2-dirty  binary sha256:83ae6730ac70520147f89deebffcf21ef3c2d776ab3ffc61a0b0ebc3c0ce0401
+  produced by    bin-concept-cap 0.0.1 (mode1)  commit 878921e76c9ada47307f378835c79b77c69f6d0b-dirty  binary sha256:d3d987d0bdbe6b4fc5657f82ed2405fac65696a96dfb856bbaef5fb496b4321a
                  identical to the binary running this trace
   intake         cap-intake-ferrow-2026-09-30  digest sha256:bc8a56c43349f7bbe6741477d4c60cc25eb55446c750abd5bd1062dc1fbfca98  observed 2026-10-03T20:00:00Z
   source         dataset cap-ferrow-derived v1  datasets/cap-ferrow-derived.v1.csv  sha256:4ff399f097e570e559c115f79f3da8f89862a48fb2f2cdfecf2f33e2f4e2cffe  as-of 2026-09-30
@@ -18,8 +18,8 @@ TRACE cert-00aa8184b799b699
      5. compare           ok    field `value`: expected "100000000/3531111" observed "100000000/3531111" (tolerance 0)
   result         {"expected":"100000000/3531111","field":"value","observed":"100000000/3531111","row":{"attribute":"ownershipFd","circuit":"cap.fd.compute","code":"ownershipFd","run":"after-q7","subject":"h.founder-a","value":"100000000/3531111","verdict":"pass"}}
   issued         2026-10-03T20:00:00-07:00
-  sha256         sha256:22bf02471060c5dfc32d587a4c325cd54de1a669f96fd50f00ff1a305ffb54f8
-  run envelope   envelopes/m1.intake.certify-ba2e97c46998.json  sha256:ba2e97c469984ae3e9d5557021e4977eb23b746f332f20b56a14cbd084381212
+  sha256         sha256:d2fec103495b3a4b3696627d5d6c6dd055cbab7527243571e0f19f7a1cb7ac37
+  run envelope   envelopes/m1.intake.certify-d0913dfa9234.json  sha256:d0913dfa92345467c6fcfd4143f652b8c8ac99bcc74e5881f057a488c6228742
   reproduce      bin-concept-cap certify --intake concepts/bin-concept-cap/inputs/intake.json --manifest concepts/bin-concept-cap/inputs/feeds.json --store concepts/bin-concept-cap/docs/out
 
 $ bin-concept-cap trace cert-17cd3d5e2ab4007d
@@ -30,7 +30,7 @@ TRACE cert-17cd3d5e2ab4007d
   verdict        Refuted   provenance Source
   erd            tracn.cap  entities ["n.st.ledger-row-emp2", "n.hd.emp-2.common"]  relations ["e.contradicts.emp2"]
                  graph concepts/bin-concept-cap/inputs/erd.graph.json  sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242
-  produced by    bin-concept-cap 0.0.1 (mode1)  commit c006fe5633bd800ea130c9c31522e7426e39c2c2-dirty  binary sha256:83ae6730ac70520147f89deebffcf21ef3c2d776ab3ffc61a0b0ebc3c0ce0401
+  produced by    bin-concept-cap 0.0.1 (mode1)  commit 878921e76c9ada47307f378835c79b77c69f6d0b-dirty  binary sha256:d3d987d0bdbe6b4fc5657f82ed2405fac65696a96dfb856bbaef5fb496b4321a
                  identical to the binary running this trace
   intake         cap-intake-ferrow-2026-09-30  digest sha256:bc8a56c43349f7bbe6741477d4c60cc25eb55446c750abd5bd1062dc1fbfca98  observed 2026-10-03T20:00:00Z
   source         dataset ferrow-ledger-export v1  sources/ferrow-ledger-export-2026-09-30.csv  sha256:b0dab69f17971748468e843f7f25ab8f52b4d47f6a3506ee76d423412d93f061  as-of 2026-09-30
@@ -42,8 +42,8 @@ TRACE cert-17cd3d5e2ab4007d
      5. compare           FAIL  field `shares`: expected "60000" observed "50000" (tolerance 0)
   result         {"expected":"60000","field":"shares","observed":"50000","row":{"classId":"common","evidence":"ev.exercise-notice-g2","holderId":"h.emp-2","holdingId":"hd.emp-2.common","shares":"50000"}}
   issued         2026-10-03T20:00:00-07:00
-  sha256         sha256:f37ad3d526bc376f15f7d666dcf186dc410823a8a3b21f405ae8dffc2382b54f
-  run envelope   envelopes/m1.intake.certify-ba2e97c46998.json  sha256:ba2e97c469984ae3e9d5557021e4977eb23b746f332f20b56a14cbd084381212
+  sha256         sha256:07868b303e6878d4ade9c88d7ddc838d51595171a689d34c02ca50f8f9cfef15
+  run envelope   envelopes/m1.intake.certify-d0913dfa9234.json  sha256:d0913dfa92345467c6fcfd4143f652b8c8ac99bcc74e5881f057a488c6228742
   reproduce      bin-concept-cap certify --intake concepts/bin-concept-cap/inputs/intake.json --manifest concepts/bin-concept-cap/inputs/feeds.json --store concepts/bin-concept-cap/docs/out
 
 $ bin-concept-cap trace cert-0914a54b7763671d
@@ -54,7 +54,7 @@ TRACE cert-0914a54b7763671d
   verdict        Inconclusive   provenance Source
   erd            tracn.cap  entities ["n.class.seed1", "n.gap.seed1-pref"]  relations []
                  graph concepts/bin-concept-cap/inputs/erd.graph.json  sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242
-  produced by    bin-concept-cap 0.0.1 (mode1)  commit c006fe5633bd800ea130c9c31522e7426e39c2c2-dirty  binary sha256:83ae6730ac70520147f89deebffcf21ef3c2d776ab3ffc61a0b0ebc3c0ce0401
+  produced by    bin-concept-cap 0.0.1 (mode1)  commit 878921e76c9ada47307f378835c79b77c69f6d0b-dirty  binary sha256:d3d987d0bdbe6b4fc5657f82ed2405fac65696a96dfb856bbaef5fb496b4321a
                  identical to the binary running this trace
   intake         cap-intake-ferrow-2026-09-30  digest sha256:bc8a56c43349f7bbe6741477d4c60cc25eb55446c750abd5bd1062dc1fbfca98  observed 2026-10-03T20:00:00Z
   source         dataset ferrow-charter-extract v1  sources/ferrow-charter-extract.csv  sha256:c0e2beda1b1e1c4daba79c6462509eba71f8c09e71866679e151a061acd1494a  as-of 2026-03-20
@@ -65,41 +65,41 @@ TRACE cert-0914a54b7763671d
      4. dataset.match     FAIL  0 row(s) match {"classId": "seed1", "term": "liqPrefMultiple"}
   result         {"matches":0,"reason":"no matching row"}
   issued         2026-10-03T20:00:00-07:00
-  sha256         sha256:1acef8d114bcf55d985aea0d910807fcf4012db843d85a5519c6fa108d6c3c28
-  run envelope   envelopes/m1.intake.certify-ba2e97c46998.json  sha256:ba2e97c469984ae3e9d5557021e4977eb23b746f332f20b56a14cbd084381212
+  sha256         sha256:b71c786c5ee126894318568e6ea723af8ae11daa4a20359cce2d0e12e3b0bcb6
+  run envelope   envelopes/m1.intake.certify-d0913dfa9234.json  sha256:d0913dfa92345467c6fcfd4143f652b8c8ac99bcc74e5881f057a488c6228742
   reproduce      bin-concept-cap certify --intake concepts/bin-concept-cap/inputs/intake.json --manifest concepts/bin-concept-cap/inputs/feeds.json --store concepts/bin-concept-cap/docs/out
 
 $ bin-concept-cap trace n.company
 TRACE ERD element n.company
-  certificate    cert-636dddfb7c774238  Certified/Source  by bin-concept-cap@0.0.1 (c006fe5633bd800ea130c9c31522e7426e39c2c2-dirty)  certificates/cert-636dddfb7c774238.json
+  certificate    cert-636dddfb7c774238  Certified/Source  by bin-concept-cap@0.0.1 (878921e76c9ada47307f378835c79b77c69f6d0b-dirty)  certificates/cert-636dddfb7c774238.json
                  "Fully diluted shares at 2026-09-30 are 17,655,555 (issued + outstanding options + unissued pool; SAFEs and the note unconverted)"
-  certificate    cert-acdbfeb4ed2b216a  Certified/Source  by bin-concept-cap@0.0.1 (c006fe5633bd800ea130c9c31522e7426e39c2c2-dirty)  certificates/cert-acdbfeb4ed2b216a.json
+  certificate    cert-acdbfeb4ed2b216a  Certified/Source  by bin-concept-cap@0.0.1 (878921e76c9ada47307f378835c79b77c69f6d0b-dirty)  certificates/cert-acdbfeb4ed2b216a.json
                  "Authorized common (25,000,000) covers issued common, the unissued pool and as-converted preferred with 7,344,445 shares of headroom"
-  certificate    cert-b50815f9f63c7837  Refuted/Source  by bin-concept-cap@0.0.1 (c006fe5633bd800ea130c9c31522e7426e39c2c2-dirty)  certificates/cert-b50815f9f63c7837.json
+  certificate    cert-b50815f9f63c7837  Refuted/Source  by bin-concept-cap@0.0.1 (878921e76c9ada47307f378835c79b77c69f6d0b-dirty)  certificates/cert-b50815f9f63c7837.json
                  "The spreadsheet's FD equals Cap's fully diluted count (17,655,555)"
-  certificate    cert-ef6921653ab42ab7  Certified/Source  by bin-concept-cap@0.0.1 (c006fe5633bd800ea130c9c31522e7426e39c2c2-dirty)  certificates/cert-ef6921653ab42ab7.json
+  certificate    cert-ef6921653ab42ab7  Certified/Source  by bin-concept-cap@0.0.1 (878921e76c9ada47307f378835c79b77c69f6d0b-dirty)  certificates/cert-ef6921653ab42ab7.json
                  "Issued capital stock at 2026-09-30 is 15,115,555 shares"
   fact?          yes — backed by a verified certified certificate
   explain more   opgrok-m1 trace <certificate-id> --store concepts/bin-concept-cap/docs/out
 
 $ bin-concept-cap trace n.hd.emp-2.common
 TRACE ERD element n.hd.emp-2.common
-  certificate    cert-17cd3d5e2ab4007d  Refuted/Source  by bin-concept-cap@0.0.1 (c006fe5633bd800ea130c9c31522e7426e39c2c2-dirty)  certificates/cert-17cd3d5e2ab4007d.json
+  certificate    cert-17cd3d5e2ab4007d  Refuted/Source  by bin-concept-cap@0.0.1 (878921e76c9ada47307f378835c79b77c69f6d0b-dirty)  certificates/cert-17cd3d5e2ab4007d.json
                  "The uploaded ledger row hd.emp-2.common equals the signed exercise notice (60,000 shares)"
-  certificate    cert-18731d6f00a5ee57  Certified/Source  by bin-concept-cap@0.0.1 (c006fe5633bd800ea130c9c31522e7426e39c2c2-dirty)  certificates/cert-18731d6f00a5ee57.json
+  certificate    cert-18731d6f00a5ee57  Certified/Source  by bin-concept-cap@0.0.1 (878921e76c9ada47307f378835c79b77c69f6d0b-dirty)  certificates/cert-18731d6f00a5ee57.json
                  "Employee 2's exact FD fraction is 400000/1177037"
-  certificate    cert-3fbc39e480b0a08d  Certified/Source  by bin-concept-cap@0.0.1 (c006fe5633bd800ea130c9c31522e7426e39c2c2-dirty)  certificates/cert-3fbc39e480b0a08d.json
+  certificate    cert-3fbc39e480b0a08d  Certified/Source  by bin-concept-cap@0.0.1 (878921e76c9ada47307f378835c79b77c69f6d0b-dirty)  certificates/cert-3fbc39e480b0a08d.json
                  "Employee 2 owns 0.34% of Ferrow fully diluted at 2026-09-30 (exact 400000/1177037 percent)"
-  certificate    cert-867aa2719c5ee644  Certified/Source  by bin-concept-cap@0.0.1 (c006fe5633bd800ea130c9c31522e7426e39c2c2-dirty)  certificates/cert-867aa2719c5ee644.json
+  certificate    cert-867aa2719c5ee644  Certified/Source  by bin-concept-cap@0.0.1 (878921e76c9ada47307f378835c79b77c69f6d0b-dirty)  certificates/cert-867aa2719c5ee644.json
                  "Employee 2 holds 60,000 Common shares at 2026-09-30"
-  certificate    cert-b9d7ef52df374103  Certified/Source  by bin-concept-cap@0.0.1 (c006fe5633bd800ea130c9c31522e7426e39c2c2-dirty)  certificates/cert-b9d7ef52df374103.json
+  certificate    cert-b9d7ef52df374103  Certified/Source  by bin-concept-cap@0.0.1 (878921e76c9ada47307f378835c79b77c69f6d0b-dirty)  certificates/cert-b9d7ef52df374103.json
                  "The signed exercise notice for g.2 is for 60,000 shares"
   fact?          yes — backed by a verified certified certificate
   explain more   opgrok-m1 trace <certificate-id> --store concepts/bin-concept-cap/docs/out
 
 $ bin-concept-cap trace n.gap.g5-approval
 TRACE ERD element n.gap.g5-approval
-  certificate    cert-a5fe3afcb6ee4beb  Inconclusive/Source  by bin-concept-cap@0.0.1 (c006fe5633bd800ea130c9c31522e7426e39c2c2-dirty)  certificates/cert-a5fe3afcb6ee4beb.json
+  certificate    cert-a5fe3afcb6ee4beb  Inconclusive/Source  by bin-concept-cap@0.0.1 (878921e76c9ada47307f378835c79b77c69f6d0b-dirty)  certificates/cert-a5fe3afcb6ee4beb.json
                  "A board consent names grant g.5"
   fact?          no — no verified certified certificate covers it
   explain more   opgrok-m1 trace <certificate-id> --store concepts/bin-concept-cap/docs/out

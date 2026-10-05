@@ -22,6 +22,7 @@
     {
       "probe_id": "p.01.as_of",
       "slot_id": "slot.00_root.as_of",
+      "question": null,
       "origin": "owner",
       "order": [
         "core-memory",
@@ -52,6 +53,7 @@
     {
       "probe_id": "p.02.cutoff",
       "slot_id": "slot.00_root.cutoff",
+      "question": null,
       "origin": "owner",
       "order": [
         "core-memory",
@@ -82,6 +84,7 @@
     {
       "probe_id": "p.03.holdings",
       "slot_id": "slot.01_ledger.holdings",
+      "question": null,
       "origin": "owner",
       "order": [
         "core-memory",
@@ -113,6 +116,7 @@
     {
       "probe_id": "p.04.exercise_row",
       "slot_id": "slot.01_ledger.exercise",
+      "question": null,
       "origin": "owner",
       "order": [
         "core-memory",
@@ -146,6 +150,7 @@
     {
       "probe_id": "p.05.pool",
       "slot_id": "slot.02_plan.pool",
+      "question": null,
       "origin": "owner",
       "order": [
         "core-memory",
@@ -178,6 +183,7 @@
     {
       "probe_id": "p.06.grant_approval",
       "slot_id": "slot.02_plan.grants",
+      "question": null,
       "origin": "owner",
       "order": [
         "core-memory",
@@ -209,6 +215,7 @@
     {
       "probe_id": "p.07.grant_outstanding",
       "slot_id": "slot.02_plan.grants",
+      "question": null,
       "origin": "owner",
       "order": [
         "core-memory",
@@ -240,6 +247,7 @@
     {
       "probe_id": "p.08.fmv",
       "slot_id": "slot.02_plan.valuation",
+      "question": null,
       "origin": "owner",
       "order": [
         "core-memory",
@@ -273,6 +281,7 @@
     {
       "probe_id": "p.09.instruments",
       "slot_id": "slot.03_instruments.safes_notes",
+      "question": null,
       "origin": "owner",
       "order": [
         "core-memory",
@@ -306,6 +315,7 @@
     {
       "probe_id": "p.10.preference",
       "slot_id": "slot.03_instruments.preferences",
+      "question": null,
       "origin": "owner",
       "order": [
         "core-memory",
@@ -339,6 +349,7 @@
     {
       "probe_id": "p.11.fully_diluted",
       "slot_id": "slot.04_fd.fully_diluted",
+      "question": null,
       "origin": "owner",
       "order": [
         "core-memory",
@@ -370,6 +381,7 @@
     {
       "probe_id": "p.12.ownership",
       "slot_id": "slot.04_fd.fully_diluted",
+      "question": null,
       "origin": "owner",
       "order": [
         "core-memory",
@@ -401,6 +413,7 @@
     {
       "probe_id": "p.13.sheet_fd",
       "slot_id": "slot.04_fd.statements",
+      "question": null,
       "origin": "owner",
       "order": [
         "core-memory",
@@ -433,9 +446,9 @@
     {
       "probe_id": "p.14.scenario",
       "slot_id": "slot.05_scenario.conversion",
+      "question": "cap.q.conversion_scenario",
       "origin": "owner",
       "order": [
-        "core-memory",
         "owner-note"
       ],
       "claims": [],
@@ -457,8 +470,90 @@
       }
     },
     {
+      "probe_id": "p.16.ledger_supersede",
+      "slot_id": "slot.01_ledger.exercise",
+      "question": "cap.q.ledger_lock",
+      "origin": "owner",
+      "order": [
+        "owner-note"
+      ],
+      "claims": [],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.hd.emp-2.common",
+          "n.ev.exercise-notice-g2"
+        ],
+        "property": "shares",
+        "valueType": "measure",
+        "relations": [
+          "SUPERSEDES"
+        ],
+        "memoryClass": "measurement",
+        "memoryShare": "workspace",
+        "absenceCode": "notice_missing"
+      }
+    },
+    {
+      "probe_id": "p.17.board_consent",
+      "slot_id": "slot.02_plan.grants",
+      "question": "cap.q.board_approval",
+      "origin": "owner",
+      "order": [
+        "owner-note"
+      ],
+      "claims": [],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.g.5",
+          "n.gap.g5-approval"
+        ],
+        "property": "approvalHash",
+        "valueType": "sha256",
+        "relations": [
+          "APPROVED_BY"
+        ],
+        "memoryClass": "evidence",
+        "memoryShare": "workspace",
+        "absenceCode": "board_approval_absent"
+      }
+    },
+    {
+      "probe_id": "p.18.contradiction_ack",
+      "slot_id": "slot.04_fd.statements",
+      "question": "cap.q.contradiction_ack",
+      "origin": "owner",
+      "order": [
+        "owner-note"
+      ],
+      "claims": [],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.st.cap-table-v7",
+          "n.st.ledger-row-emp2"
+        ],
+        "property": "acknowledged",
+        "valueType": "bool",
+        "relations": [
+          "CONTRADICTS"
+        ],
+        "memoryClass": "assertion",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
       "probe_id": "p.15.vdr",
       "slot_id": "slot.04_fd.statements",
+      "question": null,
       "origin": "owner",
       "order": [
         "core-memory",

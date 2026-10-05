@@ -54,10 +54,27 @@ PROBES = [
     ("p.12.ownership", "slot.04_fd.fully_diluted", "ownership % per holder", "ownershipFd", "measure", "owner", "measurement", "workspace", "waits", ["cap.c04.fd-calder-micro", "cap.c13.fd-founder-a"], "cap.fd.compute", ["n.h.founder-a"]),
     ("p.13.sheet_fd", "slot.04_fd.statements", "FD on the uploaded cap table", "reported", "measure", "owner", "assertion", "workspace", "no_statement", ["cap.c74.sheet-fd", "cap.c75.sheet-convert-silent", "cap.c81.sheet-fd-equals"], "cap.statement.compare", ["n.st.cap-table-v7"]),
     ("p.14.scenario", "slot.05_scenario.conversion", "conversion scenario lock", "scenarioId", "id", "owner", "assertion", "profile-only", "scenario_unlocked", [], None, ["n.sc.series-a"]),
+    ("p.16.ledger_supersede", "slot.01_ledger.exercise", "owner's supersede of a ledger row by its signed notice", "shares", "measure", "owner", "measurement", "workspace", "notice_missing", [], None, ["n.hd.emp-2.common", "n.ev.exercise-notice-g2"]),
+    ("p.17.board_consent", "slot.02_plan.grants", "the board consent that approves a grant", "approvalHash", "sha256", "owner", "evidence", "workspace", "board_approval_absent", [], None, ["n.g.5", "n.gap.g5-approval"]),
+    ("p.18.contradiction_ack", "slot.04_fd.statements", "owner acknowledges an uploaded figure that disagrees", "acknowledged", "bool", "owner", "assertion", "workspace", "waits", [], None, ["n.st.cap-table-v7", "n.st.ledger-row-emp2"]),
     ("p.15.vdr", "slot.04_fd.statements", "sealed VDR deal artifact holdings", "shares", "measure", "owner", "pointer", "pointer", "no_artifact", ["cap.c71.vdr-larkspur-seed-i", "cap.c72.vdr-cobalt-ridge-ii"], "cap.vdr.reconcile", ["n.pk.vdr"]),
 ]
 
+# user-visible questions (questions.catalog.json) -> the probe whose route names them; the owner
+# alone answers them (m2.question.conform axiom 5: order is exactly ["owner-note"])
+QUESTION = {"p.16.ledger_supersede": "cap.q.ledger_lock", "p.17.board_consent": "cap.q.board_approval",
+            "p.18.contradiction_ack": "cap.q.contradiction_ack", "p.14.scenario": "cap.q.conversion_scenario"}
+
 SAVED = "A lock on this check, or an explicit Absence. A helper return is not enough."
+
+
+COUNT = {"type": "integer", "minimum": 0}
+DATE = {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+SHA = {"type": "string", "pattern": "^(sha256:)?[0-9a-f]{64}$"}
+DEC = {"type": "string", "pattern": "^[0-9]+(\\.[0-9]+)?$"}
+PTYPE = {"shares": COUNT, "outstanding": COUNT, "available": COUNT, "asOf": DATE, "approvedOn": DATE, "lockedAt": {"type": "string", "format": "date-time"},
+         "sha256": SHA, "approvalHash": SHA, "fmvPerCommon": DEC, "valuationCap": DEC, "discount": DEC, "interestRate": DEC, "liqPrefMultiple": DEC,
+         "acknowledged": {"type": "boolean"}, "capBasis": {"enum": ["post-money", "pre-money"]}}
 
 
 def csv_text(rows):
@@ -82,7 +99,9 @@ def main():
         probes.append({"absenceCode": absence, "id": pid, "memoryClass": mc, "memoryShare": share, "origin": origin, "property": prop,
                        "savedNeeds": SAVED, "slot_id": slot, "text": text, "valueType": vt})
         order = ["core-memory"] + (["m1-certificate"] if claims else []) + (["m2-compute"] if rule else []) + ["owner-note"]
-        routes.append({"probe_id": pid, "slot_id": slot, "origin": origin, "order": order, "claims": claims, "m2_rule": rule,
+        if pid in QUESTION:
+            order = ["owner-note"]
+        routes.append({"probe_id": pid, "slot_id": slot, "question": QUESTION.get(pid), "origin": origin, "order": order, "claims": claims, "m2_rule": rule,
                        "generated_may_save": False, "pcvc": None,
                        "erd": {"nodes": nodes, "property": prop, "valueType": vt, "relations": [next(s[4] for s in SLOTS if s[0] == slot)],
                                "memoryClass": mc, "memoryShare": share, "absenceCode": absence}})
@@ -112,6 +131,22 @@ def main():
             "slots": [{"completeWhen": cw, "entities": e, "id": s, "module": s.split(".")[1], "n": i + 1, "name": p, "property": cw, "relation": r, "required": req}
                       for i, (s, p, k, e, r, req, cw) in enumerate(SLOTS)]}
     (S / "packet-schema.json").write_text(json.dumps(face, indent=2, sort_keys=True) + "\n")
+    # one answer schema per question (response.schema): each written property, or a typed Absence
+    cat = json.loads((S / "questions.catalog.json").read_text())
+    vis = {q["id"] for q in cat["questions"] if q.get("user_visible")}
+    assert vis == set(QUESTION.values()), (vis, QUESTION)
+    (S / "answers").mkdir(exist_ok=True)
+    for q in cat["questions"]:
+        props = {w.split(".")[-1]: PTYPE.get(w.split(".")[-1], {"type": "string", "minLength": 1}) for w in q["response"]["writes"]["properties"]}
+        sch = {"$schema": "https://json-schema.org/draft/2020-12/schema", "$id": f"tracn.cap.answer.{q['id']}",
+               "title": f"Cap answer for {q['id']} (a value for each written property, or a typed Absence; never a default)",
+               "description": f"Writes {', '.join(q['response']['writes']['properties'])} on {q['response']['entity']}. SYNTHETIC room.",
+               "oneOf": [{"type": "object", "additionalProperties": False, "required": ["token", "values"],
+                          "properties": {"token": {"type": "string", "pattern": "^cap:cap\\.q\\.[a-z0-9_]+:[0-9a-f]{16}:[0-9a-f]{8}$"},
+                                         "values": {"type": "object", "additionalProperties": False, "required": sorted(props), "properties": props}}},
+                         {"type": "object", "additionalProperties": False, "required": ["token", "absenceCode"],
+                          "properties": {"token": {"type": "string"}, "absenceCode": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}}}]}
+        (S / q["response"]["schema"].removeprefix("schemas/")).write_text(json.dumps(sch, indent=2) + "\n")
     print(f"make_catalogs: {len(ROLES)} roles, {len(SLOTS)} slots, {len(probes)} probes")
 
 
