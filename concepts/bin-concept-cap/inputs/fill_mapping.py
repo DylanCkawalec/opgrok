@@ -3,7 +3,7 @@
 
 1. tools/mapping_skeleton.py writes the v2 skeleton (rules + --carry from Update's MAPPING),
    merging any rows already decided in docs/pcvc/MAPPING.json.
-2. This script fills every remaining TODO-judgment row from the HAND table below (sources:
+2. This script fills every remaining undecided row from the HAND table below (sources:
    /workspace/bot/plans/research/cap/GRAPH-SKETCH.md §1-§5 and QUESTIONS.md), overrides two
    generator rows whose rule does not fit Cap (noted), sets the concept-level pcvc_impact,
    and writes docs/pcvc/MAPPING.json.

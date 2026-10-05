@@ -1,14 +1,27 @@
 {
   "appId": "tracn.cap",
   "derived_from": {
-    "docs/schemas/bans.json": "sha256:9e6d355c2db5848802e858a374d8e548d2bdc77a298b27d509205b8d3056c392",
-    "docs/schemas/bans.json verbs": [],
+    "docs/schemas/bans.json": "sha256:e7cb4d3da55fbffe7961a43b5bc3b02abf8f43f1aea436076da57af189c3aa51",
+    "docs/schemas/bans.json verbs": [
+      "AVERAGE",
+      "WRITE_PUBLIC",
+      "RESTATE_SILENT",
+      "ESTIMATE",
+      "CONVERT_SILENT",
+      "TYPE_FD",
+      "VALUE_OPINION"
+    ],
     "docs/schemas/graph.schema.json forbiddenRelations": [
-      "WRITE_PUBLIC"
+      "AVERAGE",
+      "WRITE_PUBLIC",
+      "RESTATE_SILENT",
+      "ESTIMATE",
+      "CONVERT_SILENT",
+      "TYPE_FD",
+      "VALUE_OPINION"
     ]
   },
-  "entry": "  'tracn.cap': ['WRITE_PUBLIC'],",
-  "review": "TODO-fill: docs/schemas/bans.json is still the starter stub (or missing). Write the app's bans, then regenerate with `opgrok-mode-gate concept derive <concept> shelf-bans`.",
+  "entry": "  'tracn.cap': ['WRITE_PUBLIC', 'AVERAGE', 'RESTATE_SILENT', 'ESTIMATE', 'CONVERT_SILENT', 'TYPE_FD', 'VALUE_OPINION'],",
   "spec": "supergrok-tracn.shelf-bans-proposal.v1",
   "status": "proposal: not applied; the tracn-private-apps owner applies it",
   "target": {
@@ -21,6 +34,12 @@
     "symbol": "shelfBans"
   },
   "verbs": [
-    "WRITE_PUBLIC"
+    "WRITE_PUBLIC",
+    "AVERAGE",
+    "RESTATE_SILENT",
+    "ESTIMATE",
+    "CONVERT_SILENT",
+    "TYPE_FD",
+    "VALUE_OPINION"
   ]
 }
