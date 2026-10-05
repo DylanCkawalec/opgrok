@@ -6,6 +6,7 @@
 //! opgrok-m2 usefulness --graph G --store concepts/bin-concept-desk/docs/out [--out env.json]
 //! opgrok-m2 suite --docs <app docs/> --app <slug> [--graph G] [--letter L] [--sources DIR] [--out-dir DIR]
 //! opgrok-m2 verify env.json
+//! opgrok-m2 question-conform --concept concepts/bin-concept-<app> [--smoke a,b] [--out report.json]
 //! ```
 //! `suite` runs the ten S0 circuits (m2.grammar.conform … m2.probe.route) against an app
 //! definition; it exits 0 when every circuit passes, 2 otherwise.
@@ -15,7 +16,7 @@ use clap::{Parser, Subcommand};
 use opgrok_circuit_artifact::cert::{Certificate, Prediction};
 use opgrok_circuit_artifact::{Envelope, Verdict};
 use opgrok_mode2_runtime::usefulness;
-use opgrok_mode2_runtime::{graph, sim};
+use opgrok_mode2_runtime::{graph, question, sim};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -97,6 +98,19 @@ enum Cmd {
     },
     /// Re-check rules and content hash of any envelope file
     Verify { envelope: PathBuf },
+    /// m2.question.conform — questions catalog vs the question callback contract (axioms 1-5,
+    /// ids, routes in openapi.yaml, entities in graph.schema.json, files); read-only
+    QuestionConform {
+        /// Concept folder (holds docs/schemas/questions.catalog.json)
+        #[arg(long)]
+        concept: PathBuf,
+        /// Allowed smoke-path names (else inputs/fixtures/smoke.paths.json, else unchecked)
+        #[arg(long, value_delimiter = ',')]
+        smoke: Vec<String>,
+        /// Write the canonical-JSON report here (outside the concept folder)
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
 }
 
 fn emit(env: &Envelope, out: Option<PathBuf>) -> ExitCode {
@@ -259,6 +273,64 @@ fn main() -> ExitCode {
             }
             println!("{}", serde_json::to_string_pretty(&run.report).unwrap());
             if run.report["pass"] == run.report["total"] {
+                ExitCode::SUCCESS
+            } else {
+                ExitCode::from(2)
+            }
+        }
+        Cmd::QuestionConform {
+            concept,
+            smoke,
+            out,
+        } => {
+            let smoke = (!smoke.is_empty()).then(|| smoke.into_iter().collect());
+            let inp = match question::load(&concept, smoke) {
+                Ok(i) => i,
+                Err(e) => {
+                    eprintln!("error: {e}");
+                    return ExitCode::from(1);
+                }
+            };
+            let r = question::conform(&inp);
+            for x in &r.failures {
+                println!("FAIL {} {}: {}", x.check, x.subject, x.detail);
+            }
+            for w in &r.warnings {
+                println!("WARN {w}");
+            }
+            let failed = r.failed_checks();
+            let line: Vec<String> = question::CHECKS
+                .iter()
+                .map(|c| format!("{c} {}", if failed.contains(c) { "FAIL" } else { "PASS" }))
+                .collect();
+            println!(
+                "{} {}: {} {} questions, {} user-visible, {} deliverable fields; {}",
+                question::CIRCUIT_ID,
+                r.app,
+                if r.pass() { "PASS" } else { "FAIL" },
+                r.questions,
+                r.user_visible,
+                r.deliverable_fields,
+                line.join(", ")
+            );
+            if let Some(p) = out {
+                let inside = match (p.parent().map(|d| d.canonicalize()), concept.canonicalize()) {
+                    (Some(Ok(d)), Ok(c)) => d.starts_with(&c),
+                    _ => false,
+                };
+                if inside {
+                    eprintln!(
+                        "error: --out must be outside the concept folder (read-only circuit)"
+                    );
+                    return ExitCode::from(1);
+                }
+                let body = opgrok_circuit_artifact::canonical_json(&r.to_json()) + "\n";
+                if let Err(e) = std::fs::write(&p, body) {
+                    eprintln!("error: write {}: {e}", p.display());
+                    return ExitCode::from(1);
+                }
+            }
+            if r.pass() {
                 ExitCode::SUCCESS
             } else {
                 ExitCode::from(2)

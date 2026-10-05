@@ -17,6 +17,7 @@
 //!   `m2.quote.in_bytes`, `m2.probe.route`) and the suite that runs them all.
 
 pub mod graph;
+pub mod question;
 pub mod s0;
 pub mod sim;
 pub mod usefulness;

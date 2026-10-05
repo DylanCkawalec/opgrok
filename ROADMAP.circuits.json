@@ -747,6 +747,57 @@
       "provenance": [],
       "proof": [],
       "next": "generated harnesses are Mode 3 in shape; stage them as bin-concepts before promotion"
+    },
+    {
+      "id": "m2.question.conform",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 question-conform",
+      "inputs": [
+        "docs/schemas/questions.catalog.json (question-callback v1 or v1.1)",
+        "docs/openapi.yaml",
+        "docs/schemas/graph.schema.json",
+        "docs/schemas/probe-routing.json",
+        "inputs/erd.graph.json + inputs/fixtures/questions.tokens.json",
+        "smoke registry (--smoke or inputs/fixtures/smoke.paths.json)"
+      ],
+      "outputs": [
+        "per-check PASS/FAIL (ID, A1-A5, R, E, S), findings, recomputed callback tokens; canonical-JSON report (--out)"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-QC1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-QC2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-QC3",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-QC4",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-QC5",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-QC6",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-QC7",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "wrap the report in a Mode 2 envelope and add it to `opgrok-m2 suite`; gate-board column; Cap token fixture, routing links and answer schemas"
     }
   ]
 }

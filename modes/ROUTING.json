@@ -202,6 +202,13 @@
       "command": "opgrok-m2 suite --docs <app docs> --app <app> [--graph <graph.json>] [--letter <lines.json>] [--sources <dir>] [--overlay <bans.json>] [--out-dir <dir>]"
     },
     {
+      "id": "m2.question.conform",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 question-conform --concept <concept dir> [--smoke a,b] [--out <report.json>]"
+    },
+    {
       "id": "m3.xai.predict",
       "mode": "mode3",
       "crate": "opgrok-mode3-xai",

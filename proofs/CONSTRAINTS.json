@@ -827,6 +827,99 @@
       "tests": [
         "s0_claims::feed_record_equals_is_inconclusive_without_a_fetch"
       ]
+    },
+    {
+      "circuit": "m2.question.conform",
+      "id": "C-QC1",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::question::conform",
+      "statement": "Every question id carries the app prefix and is unique; root, deliverable from, parent and spawns name existing questions.",
+      "status": "runtime_checked",
+      "tests": [
+        "question_conform::id_wrong_prefix",
+        "question_conform::id_unknown_spawn"
+      ]
+    },
+    {
+      "circuit": "m2.question.conform",
+      "id": "C-QC2",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::question::conform",
+      "statement": "Axiom 1: every deliverable field names existing questions and every question fills a field.",
+      "status": "runtime_checked",
+      "tests": [
+        "question_conform::a1_orphan_question",
+        "question_conform::a1_unknown_question_in_field"
+      ]
+    },
+    {
+      "circuit": "m2.question.conform",
+      "id": "C-QC3",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::question::conform",
+      "statement": "Axiom 2: every question is reachable from root; a parent spawns its children; a parentless question is a root.",
+      "status": "runtime_checked",
+      "tests": [
+        "question_conform::a2_parent_does_not_spawn",
+        "question_conform::a2_parentless_non_root"
+      ]
+    },
+    {
+      "circuit": "m2.question.conform",
+      "id": "C-QC4",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::question::conform",
+      "statement": "Axiom 3: nothing reaches Saved except on evidence certified or owner confirmed (owner lock only for a non-generated user question); Saved moves only to Saved on supersedes.",
+      "status": "runtime_checked",
+      "tests": [
+        "question_conform::a3_generated_saved_on_owner_lock",
+        "question_conform::a3_saved_moves_back"
+      ]
+    },
+    {
+      "circuit": "m2.question.conform",
+      "id": "C-QC5",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::question::conform",
+      "statement": "Axiom 4: every callback token and its context values recompute byte for byte from the token fixture and the graph, with room-kernel canonical JSON.",
+      "status": "runtime_checked",
+      "tests": [
+        "question_conform::tokens_match_golden",
+        "question_conform::a4_context_in_edited",
+        "question_conform::a4_graph_changed_after_fixture",
+        "question_conform::a4_missing_fixture",
+        "question_conform::a4_moved_ccv_changes_tokens"
+      ]
+    },
+    {
+      "circuit": "m2.question.conform",
+      "id": "C-QC6",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::question::conform",
+      "statement": "Axiom 5: a user-visible question states a reason and every routing order linked to it is the owner alone; an owner-only question is never hidden.",
+      "status": "runtime_checked",
+      "tests": [
+        "question_conform::a5_owner_only_question_hidden",
+        "question_conform::a5_visible_with_non_user_source",
+        "question_conform::a5_visible_without_routing_link"
+      ]
+    },
+    {
+      "circuit": "m2.question.conform",
+      "id": "C-QC7",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::question::conform",
+      "statement": "Every route is in the concept's openapi.yaml; every response entity, written node and context node is a nodeKind and every written relation an allowed edgeVerb; answer schemas, fixtures and smoke names exist.",
+      "status": "runtime_checked",
+      "tests": [
+        "question_conform::r_unknown_operation",
+        "question_conform::kernel_and_openapi_path_params_are_equal",
+        "question_conform::e_unknown_entity",
+        "question_conform::e_forbidden_relation",
+        "question_conform::e_write_to_unknown_kind",
+        "question_conform::s_missing_answer_schema",
+        "question_conform::s_unknown_smoke_path"
+      ]
     }
   ],
   "description": "Every bound a circuit claims. `lean_stated` means a Lean theorem is written in proofs/SupergrokTracn/*.lean about a Nat/List model of the Rust function and has NOT been machine-checked. `lean_verified` is computed, never typed: gate rule R9 accepts it only if proofs/PROOF_RECEIPT.json (written by ops/ci/lean-receipt.sh) records `lake build --wfail` exit 0, an axiom audit with exit 0 that lists the theorem as kernel-checked with no sorryAx and only permitted axioms, and sha256 hashes of the proof file (plus lean.imports) and the build inputs that equal the files on disk. Any edit demotes it (`opgrok-mode-gate proofs status --write`).",
