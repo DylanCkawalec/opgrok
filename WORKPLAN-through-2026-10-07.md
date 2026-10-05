@@ -37,3 +37,4 @@ Canonical state is `STATE.md`; the plan of record is `/workspace/bot/plans/04-tr
 
 ## Progress log (append below, newest last)
 - 2026-10-04 19:25 PT: note saved; 2/25 count.
+- 2026-10-04 19:32 PT: Dylan paused all routines (mine and TRACN SUPERVISOR's) until Oct 7. Status: 2/25 count (Update, Desk). Cap passed all four judges at 19:17 PT and needs its Drive re-sync to count. Map (#4) build is in progress. Lineup revision committed (8bea0611); 2530.html verified on Drive at 19:29:43 PT. Rule: finish the Cap and Map work already in flight and log it here; start nothing new on a timer.
