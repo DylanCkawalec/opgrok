@@ -1,10 +1,10 @@
 {
   "spec": "supergrok-tracn.envelope.v1",
-  "circuit_id": "m2.cutoff.gate",
+  "circuit_id": "m2.numerals.scan",
   "circuit_version": "0.1.0",
   "mode": "mode2",
   "input_schema": {
-    "id": "m2.cutoff.gate.input",
+    "id": "m2.numerals.scan.input",
     "version": 1,
     "fields": [
       {
@@ -20,8 +20,8 @@
         "doc": ""
       },
       {
-        "name": "sources",
-        "type": "bool",
+        "name": "letter_lines",
+        "type": "integer",
         "required": true,
         "doc": ""
       }
@@ -29,24 +29,12 @@
     "closed": true
   },
   "output_schema": {
-    "id": "m2.cutoff.gate.output",
+    "id": "m2.numerals.scan.output",
     "version": 1,
     "fields": [
       {
         "name": "app",
         "type": "string",
-        "required": true,
-        "doc": ""
-      },
-      {
-        "name": "cutoff",
-        "type": "string",
-        "required": true,
-        "doc": ""
-      },
-      {
-        "name": "dated_locked_values",
-        "type": "integer",
         "required": true,
         "doc": ""
       },
@@ -57,8 +45,32 @@
         "doc": ""
       },
       {
+        "name": "number_refs",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "numerals",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
         "name": "rules",
         "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "text_properties",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "texts_scanned",
+        "type": "integer",
         "required": true,
         "doc": ""
       }
@@ -68,9 +80,9 @@
   "input": {
     "app_definition": {
       "app": "cap",
-      "definition_sha256": "sha256:c5184c2a4f104725474700d94bd39751d8c3d10a662ec7c1ae1212d6e16bac63",
+      "definition_sha256": "sha256:d8f4d527e04a9d8e172d7ffb10f5ef5fbdaa4e140f3c275942a3d461479788c8",
       "files": {
-        "api requirement.txt": "sha256:a0c4c1d9dd21d96e5414a8c3819769daf3fd29e6bfd721b96fda239266feab7d",
+        "api requirement.txt": "sha256:f9416f4457072ecf68e05cbeeeebede09f42515ff796bfd5d6a05a660126738c",
         "schemas/bans.json": "sha256:e7cb4d3da55fbffe7961a43b5bc3b02abf8f43f1aea436076da57af189c3aa51",
         "schemas/entities.csv": "sha256:90f9a4d72faddc7bbfbef05d82e54e8cbb7eaacf8d738a654b47ab524beb9786",
         "schemas/graph.schema.json": "sha256:8bb4a1752c8a7409f2285130f27e563e33b27b65696fad220b68c5cad818a93c",
@@ -90,88 +102,93 @@
       "sha256": "sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242",
       "source": "concepts/bin-concept-cap/inputs/erd.graph.json"
     },
-    "sources": false
+    "letter_lines": 31
   },
   "output": {
     "app": "cap",
-    "cutoff": "2026-10-02",
-    "dated_locked_values": 39,
     "findings": [],
+    "number_refs": "numberRefs",
+    "numerals": 38,
     "rules": [
       {
         "enforced": true,
         "holds": true,
-        "id": "C-CU1",
+        "id": "C-NU1",
         "items": [],
-        "what": "the graph has an ISO-8601 evidence cutoff"
+        "what": "every numeral in a node text property binds to a locked value"
       },
       {
         "enforced": true,
         "holds": true,
-        "id": "C-CU2",
+        "id": "C-NU2",
         "items": [],
-        "what": "no locked element is dated after the cutoff"
+        "what": "every number ref resolves to a node"
       },
       {
         "enforced": true,
         "holds": true,
-        "id": "C-CU3",
+        "id": "C-NU3",
         "items": [],
-        "what": "no locked node cites a source observed after the cutoff"
+        "what": "every numeral in a letter line binds to a locked value it names"
       }
-    ]
+    ],
+    "text_properties": [
+      "answer",
+      "assumptions"
+    ],
+    "texts_scanned": 9
   },
   "verdict": "PASS",
   "constraints": [
     {
-      "constraint_id": "C-CU1",
+      "constraint_id": "C-NU1",
       "holds": true,
       "proof_status": "runtime_checked",
-      "detail": "the graph has an ISO-8601 evidence cutoff"
+      "detail": "every numeral in a node text property binds to a locked value"
     },
     {
-      "constraint_id": "C-CU2",
+      "constraint_id": "C-NU2",
       "holds": true,
       "proof_status": "runtime_checked",
-      "detail": "no locked element is dated after the cutoff"
+      "detail": "every number ref resolves to a node"
     },
     {
-      "constraint_id": "C-CU3",
+      "constraint_id": "C-NU3",
       "holds": true,
       "proof_status": "runtime_checked",
-      "detail": "no locked node cites a source observed after the cutoff"
+      "detail": "every numeral in a letter line binds to a locked value it names"
     }
   ],
   "staging": null,
   "guidance": {
-    "summary": "concepts/bin-concept-cap/inputs/erd.graph.json: cutoff Some(\"2026-10-02\"), 39 dated values on locked elements.",
+    "summary": "concepts/bin-concept-cap/inputs/erd.graph.json: 38 numerals in 9 texts and 31 letter lines.",
     "next_actions": [],
     "read_first": [
-      "docs/S0_FOUNDATION.md#m2cutoffgate"
+      "docs/S0_FOUNDATION.md#m2numeralsscan"
     ]
   },
   "telemetry": {
-    "run_id": "m2.cutoff.gate-22f3701fc8ba",
+    "run_id": "m2.numerals.scan-97dff8c5c2d0",
     "latency_class": "local-compute",
-    "wall_time_us": 51,
+    "wall_time_us": 159,
     "transitions": [
       {
         "seq": 0,
         "from": "init",
         "to": "checked",
-        "at_us": 50,
+        "at_us": 157,
         "detail": "rules evaluated"
       },
       {
         "seq": 1,
         "from": "checked",
         "to": "sealed",
-        "at_us": 51,
+        "at_us": 159,
         "detail": "verdict Pass"
       }
     ],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:da3d2be181ba381048902e78e24ca54dfc104874e6dcea5d3627047b17b4e196"
+  "content_hash": "sha256:bbba6f53b3b017fcbed547aa669d681a005d6036843411fc6bc26ef18e7bb04a"
 }

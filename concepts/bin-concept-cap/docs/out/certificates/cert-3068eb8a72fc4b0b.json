@@ -1,9 +1,9 @@
 {
   "spec": "supergrok-tracn.certificate.v1",
-  "certificate_id": "cert-997933e75ab4f417",
+  "certificate_id": "cert-3068eb8a72fc4b0b",
   "claim": {
-    "claim_id": "cap.c92.cutoff",
-    "text": "No locked Cap element is dated after the 2026-10-02 evidence cutoff",
+    "claim_id": "cap.c90.numerals",
+    "text": "Every figure in Cap's letter lines binds to a locked node value",
     "kind": "rule_holds"
   },
   "erd": {
@@ -25,14 +25,14 @@
     "id": "app-definition:cap",
     "uri": "../docs",
     "version": "canonical",
-    "sha256": "sha256:c5184c2a4f104725474700d94bd39751d8c3d10a662ec7c1ae1212d6e16bac63"
+    "sha256": "sha256:d8f4d527e04a9d8e172d7ffb10f5ef5fbdaa4e140f3c275942a3d461479788c8"
   },
   "binary": {
     "name": "bin-concept-cap",
     "version": "0.0.1",
     "mode": "mode1",
-    "git_commit": "878921e76c9ada47307f378835c79b77c69f6d0b-dirty",
-    "content_hash": "sha256:d3d987d0bdbe6b4fc5657f82ed2405fac65696a96dfb856bbaef5fb496b4321a"
+    "git_commit": "ceec7908ef6763686de54517ec8c121d5cb1963a-dirty",
+    "content_hash": "sha256:e3d49bf4803c5ad556fd2756b910c8b6d22c47e8731ee659864e354dda1c3d25"
   },
   "method": {
     "id": "rule_holds.v1",
@@ -46,32 +46,32 @@
       {
         "seq": 2,
         "op": "mode2.call",
-        "detail": "m2.cutoff.gate 0.1.0 -> Pass sha256:da3d2be181ba381048902e78e24ca54dfc104874e6dcea5d3627047b17b4e196",
+        "detail": "m2.numerals.scan 0.1.0 -> Pass sha256:bbba6f53b3b017fcbed547aa669d681a005d6036843411fc6bc26ef18e7bb04a",
         "ok": true
       },
       {
         "seq": 3,
         "op": "verdict.compare",
-        "detail": "m2.cutoff.gate gave PASS, expected PASS",
+        "detail": "m2.numerals.scan gave PASS, expected PASS",
         "ok": true
       },
       {
         "seq": 4,
         "op": "constraint.compare",
-        "detail": "expected holding {\"C-CU1\", \"C-CU2\", \"C-CU3\"}; failing {}",
+        "detail": "expected holding {\"C-NU1\", \"C-NU2\", \"C-NU3\"}; failing {}",
         "ok": true
       }
     ],
     "mode2_calls": [
       {
-        "circuit_id": "m2.cutoff.gate",
+        "circuit_id": "m2.numerals.scan",
         "circuit_version": "0.1.0",
-        "envelope_hash": "sha256:da3d2be181ba381048902e78e24ca54dfc104874e6dcea5d3627047b17b4e196"
+        "envelope_hash": "sha256:bbba6f53b3b017fcbed547aa669d681a005d6036843411fc6bc26ef18e7bb04a"
       }
     ]
   },
   "result": {
-    "circuit": "m2.cutoff.gate",
+    "circuit": "m2.numerals.scan",
     "expect": "PASS",
     "failing": [],
     "findings": 0,
@@ -84,5 +84,5 @@
     "intake_observed_at": "2026-10-03T20:00:00Z",
     "source_as_of": ""
   },
-  "certificate_sha256": "sha256:ee50ab58613bde99705713f8e06b1c383f86230e1480bdb30ffe0cc3628bdbf8"
+  "certificate_sha256": "sha256:61f8fef44b989b1bf5168c13b694198f5fe6023eb7419d11661a07aa62f83ad0"
 }

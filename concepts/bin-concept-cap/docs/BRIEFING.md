@@ -1,26 +1,23 @@
-<!-- SCAFFOLD-STUB: mirrors APPENDIX/desk/docs/BRIEFING.md (structure only; the baseline is a read-only reference). Replace with bin-concept-cap's own content. -->
+# BRIEFING: Cap
 
-# Desk Note
-
-_SCAFFOLD-STUB_
+The fixture company, Ferrow Systems Inc., is **SYNTHETIC**.
 
 ## Problem
 
-_SCAFFOLD-STUB_
+Every reader retypes the cap table, and each copy drifts from the signed documents. "Fully diluted" changes with its denominator.
 
-## What this room does
+## What this concept does
 
-_SCAFFOLD-STUB_
+`bin-concept-cap` computes the fully diluted count and every holder's share from the owner's uploads with deterministic circuits, certifies each printed figure against a pinned table, shows contradictions and absences, and seals the result.
 
 ## Who it is for
 
-_SCAFFOLD-STUB_
+The founder (owner), the investor of record and the fund analyst (readers), and company counsel (evidence steward).
 
 ## How it is used
 
-_SCAFFOLD-STUB_
+Run `concepts/bin-concept-cap/build.sh`. Read `docs/letter.pdf`; check `docs/CERTIFICATE.json` with `bin-concept-cap verify-pack`.
 
-## Beside VDR
+## Beside the APPENDIX room
 
-_SCAFFOLD-STUB_
-
+Cap is a new app (no APPENDIX room). Its layout follows `APPENDIX/desk/docs` (read-only); the parity check is `opgrok-m4 verify`.

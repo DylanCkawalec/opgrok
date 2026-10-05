@@ -80,9 +80,9 @@
   "input": {
     "app_definition": {
       "app": "cap",
-      "definition_sha256": "sha256:c5184c2a4f104725474700d94bd39751d8c3d10a662ec7c1ae1212d6e16bac63",
+      "definition_sha256": "sha256:d8f4d527e04a9d8e172d7ffb10f5ef5fbdaa4e140f3c275942a3d461479788c8",
       "files": {
-        "api requirement.txt": "sha256:a0c4c1d9dd21d96e5414a8c3819769daf3fd29e6bfd721b96fda239266feab7d",
+        "api requirement.txt": "sha256:f9416f4457072ecf68e05cbeeeebede09f42515ff796bfd5d6a05a660126738c",
         "schemas/bans.json": "sha256:e7cb4d3da55fbffe7961a43b5bc3b02abf8f43f1aea436076da57af189c3aa51",
         "schemas/entities.csv": "sha256:90f9a4d72faddc7bbfbef05d82e54e8cbb7eaacf8d738a654b47ab524beb9786",
         "schemas/graph.schema.json": "sha256:8bb4a1752c8a7409f2285130f27e563e33b27b65696fad220b68c5cad818a93c",
@@ -260,27 +260,27 @@
     ]
   },
   "telemetry": {
-    "run_id": "m2.ban.scan-33088509d8b3",
+    "run_id": "m2.ban.scan-97dff8c5c2d0",
     "latency_class": "local-compute",
-    "wall_time_us": 116,
+    "wall_time_us": 173,
     "transitions": [
       {
         "seq": 0,
         "from": "init",
         "to": "checked",
-        "at_us": 114,
+        "at_us": 171,
         "detail": "rules evaluated"
       },
       {
         "seq": 1,
         "from": "checked",
         "to": "sealed",
-        "at_us": 116,
+        "at_us": 173,
         "detail": "verdict Pass"
       }
     ],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:252a706ad97401f41c3b1f88a744aa7c0c62ea584f173e2088f4f1793f22c488"
+  "content_hash": "sha256:b30d0171cc9921504c03c7c0d1ff5bde8eda83e9207afcd83a009c26c1e8d9f6"
 }

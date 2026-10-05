@@ -65,13 +65,45 @@
     "tree_sha256": "sha256:6228f144176ba2a5d633a0a4589350a5546f93332622087dc140f69c333c815e"
   },
   "binary": {
+    "commands": [
+      "derive",
+      "build",
+      "certify",
+      "circuits",
+      "trace",
+      "question-tokens",
+      "verify-pack"
+    ],
     "crate": "opgrok-concept-cap",
     "mode": "mode1",
     "name": "bin-concept-cap",
     "path": "crate"
   },
+  "build": {
+    "command": "bin-concept-cap build --concept concepts/bin-concept-cap --now 2026-10-03T20:00:00-07:00",
+    "s0": "opgrok-m2 suite --docs docs --app cap --graph inputs/erd.graph.json --letter inputs/letter.lines.json --sources inputs/sources --out-dir docs/out/mode2",
+    "script": "concepts/bin-concept-cap/build.sh"
+  },
   "concept": "bin-concept-cap",
   "copied_from_baseline": [],
+  "deviations": [
+    {
+      "what": "no file is copied from APPENDIX",
+      "why": "Cap is a new app with no APPENDIX room; desk supplies only the layout (read-only). The grammar, ERD, catalogs and fixture are authored by inputs/*.py."
+    },
+    {
+      "what": "docs/out/circuits/ and sources/derived/",
+      "why": "Cap's Mode 2 circuit reports and the derived table they flatten into; bound into the pack through sources/source.json derived."
+    },
+    {
+      "what": "graph.schema sharedSpellings adds value and lockId",
+      "why": "print binding: value copies one declared property, lockId names its certifying claim; not a new datum."
+    },
+    {
+      "what": "no predictions",
+      "why": "Cap has no Mode 3 step and no PCVC helper; out/predictions/ stays empty."
+    }
+  ],
   "extra_binary_docs": [
     "schemas/BINARY.md",
     "schemas/intake.schema.json",
@@ -90,5 +122,5 @@
     "template": "concepts/bin-concept-template"
   },
   "spec": "supergrok-tracn.concept.v1",
-  "status": "scaffold"
+  "status": "built"
 }

@@ -1,30 +1,27 @@
-<!-- SCAFFOLD-STUB: mirrors APPENDIX/desk/docs/MASTER.md (structure only; the baseline is a read-only reference). Replace with bin-concept-cap's own content. -->
+# MASTER: Cap
 
-# MASTER — Desk note
-
-_SCAFFOLD-STUB_
+The fixture company, Ferrow Systems Inc., is **SYNTHETIC**.
 
 ## What this room is for
 
-_SCAFFOLD-STUB_
+Answering "who owns what, fully diluted, as of the cutoff, and which uploaded figures disagree?" with figures a reader can trace to a certificate.
 
 ## Who types, and who looks
 
-_SCAFFOLD-STUB_
+The owner uploads and answers the four visible questions (cap.q.ledger_lock, cap.q.board_approval, cap.q.contradiction_ack, cap.q.conversion_scenario). Readers look; nobody else writes.
 
 ## Private context
 
-_SCAFFOLD-STUB_
+Holders, grants, approvals and the scenario are private (profile-only or workspace). Nothing is written public (ban WRITE_PUBLIC).
 
 ## The face
 
-_SCAFFOLD-STUB_
+`schemas/packet-schema.json` (`tracn.cap.face`): 12 slots, 10 required.
 
 ## Invariant
 
-_SCAFFOLD-STUB_
+FD = issued + outstanding options + unissued pool, computed only by `cap.fd.compute`. SAFEs and the note stay unconverted unless the owner locks a scenario.
 
 ## What is not here
 
-_SCAFFOLD-STUB_
-
+Payout waterfalls (app #32), legal or valuation opinions, and a stock ledger of record.
