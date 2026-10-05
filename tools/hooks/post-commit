@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# post-commit (versioned; install with tools/install_hooks.sh).
+# For every concept whose docs/ (incl. docs/out) or Drive-synced root files changed in
+# the commit just made, run `drive_sync_plan.py plan --check` and print
+# "DRIVE SYNC PENDING: <concept>" when Drive lags. A hook cannot upload: uploads need
+# the Drive connector, so an agent runs tools/DRIVE-SYNC.md steps 2-5. Never blocks the commit.
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+cd "$ROOT" || exit 0
+[[ -f tools/drive_sync_plan.py ]] || exit 0
+changed="$(git diff-tree --no-commit-id --name-only -r HEAD 2>/dev/null)"
+for c in $(printf '%s\n' "$changed" | sed -n 's#^concepts/\([^/]*\)/.*#\1#p' | sort -u); do
+  [[ "$c" == *-template || "$c" == ._* || ! -d "concepts/$c/docs" ]] && continue
+  # only docs/** and the concept's top-level files reach Drive (plus the src tarball of the rest)
+  printf '%s\n' "$changed" | grep -q "^concepts/$c/" || continue
+  tmp="$(mktemp -d)"
+  if python3 tools/drive_sync_plan.py --stage-dir "$tmp" plan "$c" --check >"$tmp/plan.txt" 2>&1; then
+    :
+  else
+    counts="$(grep '^# counts' "$tmp/plan.txt" | head -1)"
+    echo "DRIVE SYNC PENDING: $c ${counts#\# }  (run tools/DRIVE-SYNC.md: plan -> upload -> record -> verify)"
+  fi
+  rm -rf "$tmp"
+done
+exit 0

@@ -37,6 +37,54 @@ fn shipped_files(repo: &Path) -> Result<Vec<PathBuf>, String> {
         .collect())
 }
 
+/// R16 drive lag: `tools/drive_lag.py` stages every concept's Drive layout in a temp dir
+/// and compares its CHECKSUMS.sha256 with the one recorded as verified in
+/// `concepts/<c>/.drive-sync.json`. Any `LAG` line is a violation (fix: a Drive sync per
+/// tools/DRIVE-SYNC.md). A missing script or python3 is a violation too, so lag cannot hide.
+fn check_drive_lag(repo: &Path) -> Vec<Violation> {
+    let script = repo.join("tools/drive_lag.py");
+    let out = Command::new("python3")
+        .arg(&script)
+        .arg("--repo")
+        .arg(repo)
+        .current_dir(repo)
+        .output();
+    match out {
+        Err(e) => vec![Violation {
+            rule: "R16-drive-lag",
+            subject: "tools/drive_lag.py".into(),
+            detail: format!("could not run python3: {e}"),
+        }],
+        Ok(o) => {
+            let text = String::from_utf8_lossy(&o.stdout);
+            let mut v: Vec<Violation> = text
+                .lines()
+                .filter_map(|l| l.strip_prefix("LAG "))
+                .map(|rest| {
+                    let (c, why) = rest.split_once(' ').unwrap_or((rest, ""));
+                    Violation {
+                        rule: "R16-drive-lag",
+                        subject: format!("concepts/{c}"),
+                        detail: format!("DRIVE SYNC PENDING: {why}"),
+                    }
+                })
+                .collect();
+            if v.is_empty() && !o.status.success() {
+                v.push(Violation {
+                    rule: "R16-drive-lag",
+                    subject: "tools/drive_lag.py".into(),
+                    detail: format!(
+                        "exit {:?}: {}",
+                        o.status.code(),
+                        String::from_utf8_lossy(&o.stderr).trim()
+                    ),
+                });
+            }
+            v
+        }
+    }
+}
+
 fn read_json(p: &Path) -> Result<Value, String> {
     let raw = std::fs::read_to_string(p).map_err(|e| format!("read {}: {e}", p.display()))?;
     serde_json::from_str(&raw).map_err(|e| format!("parse {}: {e}", p.display()))
@@ -146,6 +194,7 @@ pub fn run_check(repo: &Path) -> Result<Vec<Violation>, String> {
     out.extend(check_concepts(repo, &modes, baseline.as_deref()));
     out.extend(check_mode3_http_mac_only(&meta));
     out.extend(check_xai_mac_only(repo, &shipped_files(repo)?));
+    out.extend(check_drive_lag(repo));
     let md = render_roadmap_md(&roadmap, &usefulness_rows(repo));
     if std::fs::read_to_string(repo.join("ROADMAP.circuits.md"))
         .ok()
@@ -168,7 +217,7 @@ fn main() -> ExitCode {
         Some("check") => match run_check(&repo) {
             Ok(v) if v.is_empty() => {
                 let base = std::env::var("SUPERGROK_BASELINE_DIR").map(|a| format!("; R14 baseline drift checked read-only against {a}")).unwrap_or_else(|_| "; R14 baseline drift NOT checked (set SUPERGROK_BASELINE_DIR to a read-only APPENDIX)".into());
-                println!("MODE GATE: PASS — R1–R4 dependencies, R5 source scan, R6 board sync, R7 one mode, R8 Mode 3 staged in concepts/, R9 proof receipt, R10 Mode 4 local, R11 APPENDIX read-only, R12–R13 concept shape + schema sync, R15 xAI macOS-only{base}");
+                println!("MODE GATE: PASS — R1–R4 dependencies, R5 source scan, R6 board sync, R7 one mode, R8 Mode 3 staged in concepts/, R9 proof receipt, R10 Mode 4 local, R11 APPENDIX read-only, R12–R13 concept shape + schema sync, R15 xAI macOS-only, R16 Drive copy matches the verified sync{base}");
                 ExitCode::SUCCESS
             }
             Ok(v) => {

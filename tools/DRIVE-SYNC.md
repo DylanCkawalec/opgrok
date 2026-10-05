@@ -57,3 +57,18 @@ Seeding a concept that was synced before this tool existed:
 `bootstrap <c> --root-folder <id> --listing drive-listing.tsv --checksums old-CHECKSUMS.sha256 --checksums-self <sha>`.
 Tarballs are deterministic (sorted members, uid/gid 0, fixed mtime, gzip mtime 0), so an
 unchanged tree is never re-uploaded.
+
+## Drive lag cannot hide
+- **Gate rule R16-drive-lag.** `opgrok-mode-gate check` runs `python3 tools/drive_lag.py`,
+  which stages every concept (not the template) into a throwaway temp dir and compares the
+  fresh `CHECKSUMS.sha256` sha256 with `last_sync.checksums_sha256` in
+  `concepts/<c>/.drive-sync.json`. The gate FAILS (`DRIVE SYNC PENDING: ...`) when a concept
+  has no record, its last sync is not `verified`/`complete`, or its tree changed since the
+  verified sync. Run it alone with `python3 tools/drive_lag.py [concept ...]` (exit 1 on lag).
+- **post-commit hook.** `tools/hooks/post-commit` (versioned) runs
+  `drive_sync_plan.py --stage-dir <tmp> plan <c> --check` for every concept the commit
+  touched and prints `DRIVE SYNC PENDING: <c> <counts>` when anything needs uploading.
+  It never blocks a commit and cannot upload (uploads need the Drive connector); an agent
+  then runs steps 1-5 above. Install it once per clone: `tools/install_hooks.sh`.
+- Expect R16 to fail between the commit that changes a concept and the commit of its
+  verified `.drive-sync.json`; commit the record right after verify.
