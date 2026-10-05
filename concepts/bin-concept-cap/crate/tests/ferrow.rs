@@ -24,6 +24,7 @@ fn as_uploaded_p1_p2_p3_p4_p5_caught_and_downstream_blocked() {
     assert_eq!(get("cap.strike.vs_409a"), Verdict::Contradiction); // P2
     assert_eq!(get("cap.409a.freshness"), Verdict::Flag); // P3
     assert_eq!(get("cap.approval.cover"), Verdict::Gap); // P4
+    assert_eq!(get("cap.authorized.cover"), Verdict::Blocked); // waits for q7, like FD
     assert_eq!(get("cap.safe.convert"), Verdict::Pass); // seed close floor rule
     assert_eq!(get("cap.scenario.convert"), Verdict::Blocked); // CONVERT_SILENT without q8
     assert_eq!(get("cap.pref.stack"), Verdict::NeedsEvidence); // P5
@@ -41,6 +42,7 @@ fn after_q7_supersede_p6_caught_and_c1_passes() {
     assert_eq!(get("cap.fd.compute"), Verdict::Pass);
     assert_eq!(get("cap.statement.diff"), Verdict::Contradiction); // P6
     assert_eq!(get("cap.vdr.reconcile"), Verdict::Pass); // C1
+    assert_eq!(get("cap.authorized.cover"), Verdict::Pass); // charter covers issued + pool + as-converted
 }
 
 #[test]

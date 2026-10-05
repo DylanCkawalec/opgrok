@@ -3,5 +3,6 @@
 
 pub mod circuits;
 pub mod civil;
+pub mod derive;
 pub mod fixture;
 pub mod q;

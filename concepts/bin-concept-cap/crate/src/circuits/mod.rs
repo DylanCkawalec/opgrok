@@ -6,6 +6,7 @@
 //! decides (QUESTIONS.md q6/q7).
 
 pub mod approval;
+pub mod authorized;
 pub mod convert;
 pub mod fd;
 pub mod ledger;
@@ -103,7 +104,7 @@ impl Report {
     }
 }
 
-/// Every implemented circuit on one fixture, in priority order. Deterministic.
+/// Every implemented circuit on one fixture, in priority order (12 reports). Deterministic.
 pub fn run_all(fx: &crate::fixture::Fixture) -> Vec<Report> {
     let mut out = vec![ledger::reconcile(fx)];
     let fd = fd::compute(fx);
@@ -112,6 +113,7 @@ pub fn run_all(fx: &crate::fixture::Fixture) -> Vec<Report> {
     out.push(valuation::strike_vs_409a(fx));
     out.push(valuation::freshness(fx));
     out.push(approval::cover(fx));
+    out.push(authorized::cover(fx, false));
     out.push(convert::safe_at_close(fx));
     out.push(convert::scenario_report(fx, false));
     out.push(pref::stack(fx));
