@@ -1,6 +1,6 @@
 # STATE: supergrok-tracn, the one current source of truth
 
-Refreshed Sun Oct 4, 2026, 6:20 PM PT from committed evidence at HEAD `214e7b7` (PASS-LOGs, git log,
+Refreshed Sun Oct 4, 2026, 6:20 PM PT from committed evidence at HEAD `6ee6f90` (PASS-LOGs, git log,
 `check_mapping.py`, `verify_pack_port.py`, `READINESS.json`, `tools/drive_lag.py`). If any other file disagrees
 with this page, this page and the rules below win. Unknown means "unverified", never a guess.
 
@@ -34,7 +34,7 @@ also in the repo under `plans/`; the repo copy is the one committed). Research `
 Shift log: `plans/SHIFT-LOG.md`. Drive folders: Update `1MngDXj5xGT61-5e-zRp6jFi-lkd24YZK`, Desk
 `1r5tjBXws4Q1m0G6kEK6pmE6qUGw0LE6-`, Cap none yet.
 
-## Gate status (G1-G8), from evidence at `214e7b7`
+## Gate status (G1-G8), from evidence at `6ee6f90`
 | Gate | Update (`tracn.update`, id 7) | Desk (`bin-concept-desk`) | Cap (id 8) |
 |---|---|---|---|
 | G1 parity | PASS: READY 16/16, `appendixParityReady` true | PASS: READY 16/16 | not run (no READINESS.json) |
@@ -43,14 +43,15 @@ Shift log: `plans/SHIFT-LOG.md`. Drive folders: Update `1MngDXj5xGT61-5e-zRp6jFi
 | G4 PCVC schema | PASS (vacuous: 0 of 152 feeds), PASS-LOG row `9f10185` | unverified (0 of 64 feeds; not recorded) | unverified |
 | G5 PIPE-FIT | PASS, recorded `9f10185` | FAIL: no PIPE-FIT.md | unverified (filled `4019c7b`, not recorded) |
 | G6 Reuse | PASS, recorded `9f10185` | FAIL: no IMPLEMENTATION.md Reuse table | unverified (`cb78987`, not recorded) |
-| G7 naming | OPEN: 0 bare "Mode 4" (the one match is the grep command quoted in PASS-LOG); prose sweep `e058ba0` left 1 prose `pcvc` (`docs/design/Visible-and-Dealum-to-TRACN.md:196`); pass not recorded | FAIL: 6 bare "Mode 4" hits | unverified |
+| G7 naming | Recorded PASS in PASS-LOG (`6ee6f90`), **not confirmed**: 0 bare "Mode 4", but `docs/design/Visible-and-Dealum-to-TRACN.md:196` still opens "**pcvc.**" in prose, and the sweep wording "helper (pcvc-tagged)" is lowercase in prose (6:10 PM PT ruling: prose says PCVC); supervisor to rule | FAIL: 6 bare "Mode 4" hits | unverified |
 | G8 impact | PASS, recorded `9f10185` | FAIL: MAPPING impact present, no PIPE-FIT §7 | unverified |
 | Judges 4/4 | not run (no JUDGES.md) | not run | JUDGES.md stub only |
 | Drive | LAG: verified 5:48 PM PT, tree changed since | OK: verified 5:45 PM PT | never synced |
-| **Counts?** | **No** (G7 open) | **No** | **No** (registry: planned; research brief at `plans/research/cap/`, scaffold `0791b90`) |
+| **Counts?** | **No** (G7 unconfirmed; judges not run) | **No** | **No** (registry: planned; research brief at `plans/research/cap/`, scaffold `0791b90`) |
 
 ## Open items and next steps (ranked; from `plans/SHIFT-LOG.md` "Next shift" plus the evidence above)
-1. Update: close G7 (the one prose `pcvc` line), record G7 in PASS-LOG, then a verified Drive re-sync (LAG now).
+1. Update: settle G7 (line 196 "**pcvc.**" and the "helper (pcvc-tagged)" wording vs the PCVC-in-prose ruling), then a
+   verified Drive re-sync (LAG now: last verify 5:48 PM PT).
 2. Shared verifier renames (coordinate with Desk): `opgrok-parity` binary with `opgrok-m4` alias, `docs/out/appendix-parity/`,
    `appendix-parity-readiness.v2`, check id `AP-RO`, mode token `appendix-parity`. Then Desk's bare "Mode 4" hits.
 3. Desk: PIPE-FIT (G5, G8 §7), IMPLEMENTATION Reuse table (G6), G4 record, G7; then Drive re-sync.
