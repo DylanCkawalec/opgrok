@@ -68,12 +68,12 @@
   "input": {
     "app_definition": {
       "app": "update",
-      "definition_sha256": "sha256:0b716c6580d4ff3cd87083f9cc3083249d60d54ec8fceb6d1da54d05230e82da",
+      "definition_sha256": "sha256:c8b7e1ff3ad16126e29b0b7d5beaeed1ffd21d11d946cae1fb52fde13ed455c6",
       "files": {
         "api requirement.txt": "sha256:bb758b5c7997350c53cbb896c923bff5c71f1eb8ac25f91d981f9430b35e2fb4",
         "schemas/bans.json": "sha256:b5986c13f24ff750295584efba9864c5ddad475acb5b2333672d0b2af27dad3c",
         "schemas/entities.csv": "sha256:4227a3b3e8eb5b9176e226cb107d2e222efd756ecfb3687607e07cf7e83b57e9",
-        "schemas/graph.schema.json": "sha256:14c46c8e7f326c023bc09776fda7a52c5a726a507b58ae20f5776744cff0efe0",
+        "schemas/graph.schema.json": "sha256:4609f10c65068ebfa499df8ebb378bf04990dd3c8647f0fc9b70366907078cf9",
         "schemas/guide.catalog.json": "sha256:e0fdada455cdde057af916e7a56a11077e854fe448d918920ecef13ba8126745",
         "schemas/packet-schema.json": "sha256:62f9e863b349939bd5f490e7077e66f0c73db0ffe821f64fdb3790cfd3f36b93",
         "schemas/probes.catalog.json": "sha256:ad1c4d5ee986b82afaa679a99419b5181d71abb5f92250553fdcfdb3abe76ec2",
@@ -94,7 +94,7 @@
     "probes": 41,
     "routing": {
       "app": "update",
-      "definition_sha256": "sha256:0b716c6580d4ff3cd87083f9cc3083249d60d54ec8fceb6d1da54d05230e82da",
+      "definition_sha256": "sha256:c8b7e1ff3ad16126e29b0b7d5beaeed1ffd21d11d946cae1fb52fde13ed455c6",
       "generated_by": "m2.probe.route 0.1.0",
       "ladder": [
         "R0 core-memory",
@@ -1102,27 +1102,27 @@
     ]
   },
   "telemetry": {
-    "run_id": "m2.probe.route-bbbb9a39ae41",
+    "run_id": "m2.probe.route-0493179f09e2",
     "latency_class": "local-compute",
-    "wall_time_us": 1423,
+    "wall_time_us": 2345,
     "transitions": [
       {
         "seq": 0,
         "from": "init",
         "to": "checked",
-        "at_us": 1419,
+        "at_us": 2338,
         "detail": "rules evaluated"
       },
       {
         "seq": 1,
         "from": "checked",
         "to": "sealed",
-        "at_us": 1424,
+        "at_us": 2345,
         "detail": "verdict Pass"
       }
     ],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:23e0d5b704bcc50e59b03ddde9d53034d9ea546a778843fec9a0c7bb4073acc1"
+  "content_hash": "sha256:a10c5d405157f764fbe6663cd4c46fc4fd75df03fced51805cd88f29469060ce"
 }
