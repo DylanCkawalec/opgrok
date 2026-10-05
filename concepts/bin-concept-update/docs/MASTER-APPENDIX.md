@@ -37,7 +37,7 @@ How to use: §A to find a file, §B to know what else to read, §C to see what t
 | UPD-207 | [api requirement.txt](api%20requirement.txt) | runtime · supporting | keys |
 | UPD-208 | [PIPE-FIT.md](PIPE-FIT.md) | runtime · proposal | request path hop by hop, contracts, write and failure maps, PCVC impact, open deltas |
 | UPD-210 | [schemas/BINARY.md](schemas/BINARY.md) | runtime · canonical | binary behavior |
-| UPD-211 | [schemas/PROBES-AND-PCVC.md](schemas/PROBES-AND-PCVC.md) | runtime · canonical | probes, helper (pcvc-tagged) |
+| UPD-211 | [schemas/PROBES-AND-PCVC.md](schemas/PROBES-AND-PCVC.md) | runtime · canonical | probes, helper (PCVC-tagged) |
 | UPD-300 | [openapi.yaml](openapi.yaml) | api · proposal | operations |
 | UPD-400 | [design/Visible-and-Dealum-to-TRACN.md](design/Visible-and-Dealum-to-TRACN.md) | design · memo | incumbents → TRACN |
 | UPD-401 | [design/ERD.md](design/ERD.md) | design · generated | ERD |
@@ -145,7 +145,7 @@ Do not alter a historical artifact to make a check pass: a failing check is fixe
 | Slot (Type B) | a face question the founder fills |
 | Probe | a hidden check with one route |
 | Route | the ordered rungs a probe tries |
-| helper (pcvc-tagged) | a non-core source; Draft coverage or Draft prose only |
+| helper (PCVC-tagged) | a non-core source; Draft coverage or Draft prose only |
 | numerals.scan | the rule that keeps a sentence only if each figure equals a cited Saved display |
 | Mode 1 / 2 / 3 / 4 | certify / pure compute / generate (replay here) / readiness against a baseline |
 | Pack | the 4 sealed members + CERTIFICATE.json |

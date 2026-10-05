@@ -27,7 +27,7 @@ The founder (`full_owner`) types the scarce part: the binding (period, cadence, 
 
 Readers read **views**, never the room: an investor of record sees their own holding and their own open questions; an LP sees their fund's roll-up row; an observer sees the certified KPIs. The view rules are a catalog (`schemas/visibility.catalog.csv`), not a toggle.
 
-The helper looks. A helper (pcvc-tagged) lookup may return an FX reference, a public milestone pointer, or a peer benchmark as Draft coverage; a helper (pcvc-tagged) generative draft may draft highlights and lowlights prose that numerals.scan filters. On Linux neither is called live.
+The helper looks. A helper (PCVC-tagged) lookup may return an FX reference, a public milestone pointer, or a peer benchmark as Draft coverage; a helper (PCVC-tagged) generative draft may draft highlights and lowlights prose that numerals.scan filters. On Linux neither is called live.
 
 ## 3. Private context, and the two legal starts
 The ledger export, the room notes and the founder's draft stay on the founder's profile. The last sealed update and the sealed VDR deal artifact are recalled from memory by content hash; they are read, never edited. A room has exactly **two legal starts**: (a) `onboard` from a sealed VDR artifact (Draft prefill of issuer, first period, holders) or (b) the next period of a sealed Update room (the prior packet recalled as `ferrow-sealed-update-<token>`). A correction is not a start: it is a superseding version of the same period.
@@ -41,7 +41,7 @@ Each invariant names the outcome it serves (*So that*), what holds it here, and 
 
 **4.3 No blend, no silent edit.** *So that:* a disagreement is visible and explained, never hidden inside a blended or edited figure. AVERAGE and RESTATE_SILENT are forbidden verbs; two figures that disagree print both with the delta. Held by: `bans.json`, `m2.ban.scan`, c77/c78. *Still outside:* a database CHECK.
 
-**4.4 No helper-made figure.** *So that:* the helper can save the founder time on prose without ever supplying a number. The helper (pcvc-tagged) and Mode 3 never write a number or a Saved node (`pcvcSavedWrites` = 0, `generatedSavedWrites` = 0). Held by: numerals.scan, ESTIMATE ban, c79–c81. *Still outside:* a live helper behind the routing.
+**4.4 No helper-made figure.** *So that:* the helper can save the founder time on prose without ever supplying a number. The helper (PCVC-tagged) and Mode 3 never write a number or a Saved node (`pcvcSavedWrites` = 0, `generatedSavedWrites` = 0). Held by: numerals.scan, ESTIMATE ban, c79–c81. *Still outside:* a live helper behind the routing.
 
 **4.5 The cut-off is the clock.** *So that:* every reader knows the exact moment the figures describe, and a late file cannot change a period after the fact. No locked element is dated or sourced after the cut-off. Held by: `m2.cutoff.gate`, c71, c82. *Still outside:* a trusted time source.
 

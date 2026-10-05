@@ -116,7 +116,7 @@ The proposed server methods ([openapi.yaml](openapi.yaml), [IMPLEMENTATION.md](I
 | Pack | `certificateSha256` over 4 members | `verify-pack` fails; tamper copy fails closed | tampering is detected, never silently accepted |
 
 ## AI in the loop
-| helper (pcvc-tagged) point | kind | probes | could be served instead by | saved writes |
+| helper (PCVC-tagged) point | kind | probes | could be served instead by | saved writes |
 |---|---|---|---|---|
 | lookupFxReference | lookup | p.12 | a sha256-pinned reference-rate file as a Mode 1 feed; the owner still locks the rate | 0 |
 | lookupPublicPointer | lookup | p.27 | a sha256-pinned snapshot of the public page as a Mode 1 feed | 0 |
