@@ -10,7 +10,7 @@ or the full `bin-concept-<app>`.
 
 | Command | What it does | Use it when |
 |---|---|---|
-| `just gates [app] [--json]` | Prints the G1–G8 table (DEFINITION-OF-DONE.md) for every concept or one, from real evidence only: READINESS.json, `check_mapping.py`, `verify_pack_port.py`, PASS-LOG records, the naming sweep, MAPPING `pcvc_impact`, plus `drive_lag.py` and mode-gate columns. Unknown is `unverified`. | Before you claim a concept counts, before a review, at shift start. |
+| `just gates [app] [--json]` | Prints the G1–G8 table (DEFINITION-OF-DONE.md) for every concept or one, from real evidence only: READINESS.json, `check_mapping.py`, `verify_pack_port.py`, PASS-LOG records, the naming sweep, MAPPING `pcvc_impact`. Unknown is `unverified`. Adds Judges and Drive sync columns and "Counts toward the 25": YES only when G1–G8 all PASS, `docs/JUDGES.md` has a pass from all four judges with no open blocking finding, and Drive is in sync (`drive_lag.py` OK and the last verified CHECKSUMS equals the local one); on NO it says which failed. | Before you claim a concept counts, before a review, at shift start. |
 | `just sweep <app> [--fix]` | G7 naming sweep. Dry run lists `file:line` for the mode-four term without its "PCVC" qualifier (anywhere; "PCVC Mode 4" is the only allowed form) and lowercase "pcvc" in Markdown prose (must be "PCVC" or "PCVC-tagged"; code spans, fences, paths and keys are exempt). `--fix` rewrites prose in `.md`/`.txt` only and prints a diff; JSON, Rust and Python are never auto-fixed. | After any doc edit, and before a ship. |
 | `just vale <app>` | The same naming rules as a Vale style (`tools/agentkit/vale/`). | For editor integration; `sweep` is the authoritative check. |
 | `just ship <app> --dry-run` | Shows every step of a ship without building or uploading: commit-check, release build, rebuild to a fixed point, Drive plan (staged into a temp dir), record, verify, suggested PASS-LOG row. | First, every time, to see what a ship would do. |
@@ -33,12 +33,13 @@ or the full `bin-concept-<app>`.
   (`verify_pack_port.py`); the real `verifyPackDir` is not run on the box. G4 passes only vacuously
   (no row feeds `goal_research`/`enrichment_gap` and no sample dispatch); otherwise `unverified`
   (the tracn-api check runs on the Mac, which this toolkit never touches).
+- The count rule lives in `countrule.py` so `gates.py` and `ship.py` share it.
 - `just gates` never runs `opgrok-m4 verify` (it writes into the concept); it reads the READINESS.json
   that the last parity run left.
 - `just ship` cannot upload: a script cannot call the Drive connector. The agent does the upload per
   `tools/DRIVE-SYNC.md` step 2, then resumes `ship`. It prints the PASS-LOG row; it never edits PASS-LOG.
 - Sweep vs Vale: both skip code spans and fences; `sweep` also flags the unqualified mode-four term inside code, JSON, Rust
   and Python (the DoD says "anywhere"), and Vale's Markdown parser can differ on edge cases.
-- Files: `install.sh`, `versions.sh`/`VERSIONS.md`, `akcommon.py`, `gates.py`, `sweep.py`, `vale/`,
+- Files: `install.sh`, `versions.sh`/`VERSIONS.md`, `akcommon.py`, `gates.py`, `countrule.py`, `sweep.py`, `vale/`,
   `ship.py`, `recall.py`, `mapq.py`, `docs.py` (+ `mermaid.json`, `puppeteer.json`), `lint.sh`
   (+ `markdownlint.jsonc`, `ruff.toml`), `bench.sh`. Generated: `index.db`, `out/` (gitignored).

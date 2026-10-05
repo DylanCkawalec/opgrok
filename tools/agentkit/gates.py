@@ -26,8 +26,12 @@ Evidence per gate (all read-only):
   G7 Naming                 tools/agentkit/sweep.py (bare "Mode 4" anywhere; lowercase pcvc in prose)
   G8 PCVC impact declared   MAPPING pcvc_impact at concept level and on every node and relation
                             (4 fields), non-none memory changes carry dev_branch; PIPE-FIT §7 filled
-Extra columns (not gates): drive_lag.py (Drive copy vs tree) and opgrok-mode-gate check
-violations that name the concept.
+Counts toward the 25 (countrule.py, shared with ship.py): YES only when (1) G1-G8 all PASS,
+(2) docs/JUDGES.md gives "pass" from all four judges (Thesis, Investor, Focus and clarity,
+Logic and contract) in its last run with no open blocking finding, and (3) Drive is in sync
+(drive_lag.py OK and the last verified CHECKSUMS sha256 equals a freshly staged local one).
+On NO it prints which of the three failed. Extra column: opgrok-mode-gate check violations
+that name the concept.
 
 Usage: gates.py [app ...] [--json] [--no-mode-gate]
 """
@@ -40,6 +44,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import countrule  # noqa: E402
 import sweep as sweepmod  # noqa: E402
 from akcommon import REPO, STANDARDS, concepts, now_pt, resolve, run, slug  # noqa: E402
 
@@ -317,9 +322,12 @@ def evaluate(names: list[str], with_mode_gate: bool = True) -> dict:
         for k in GATES:
             gates[k]["passlog"] = log[k][-1] if log[k] else None
         viol = [x for x in mg if x.startswith("[") and name in x]
+        judge = countrule.judges(name)
+        drv = countrule.drive(name, lag.get(name))
+        ok, why = countrule.counts(gates, judge, drv)
         rows.append({
             "concept": name, "app": slug(name), "gates": gates,
-            "counts": all(gates[k]["status"] == "PASS" for k in GATES),
+            "judges": judge, "driveSync": drv, "counts": ok, "countsFailed": why,
             "drive": lag.get(name, "unknown"),
             "modeGate": {"violations": len(viol), "rules": sorted({v.split("]")[0][1:] for v in viol})},
         })
@@ -333,22 +341,31 @@ def short(s: str) -> str:
 
 def render(rep: dict) -> str:
     L = [f"# Gates G1–G8 ({rep['standard']}), {rep['generatedAt']}", ""]
-    L.append("| Concept | " + " | ".join(f"{k} {NAMES[k]}" for k in GATES) + " | Counts? | Drive | mode-gate |")
-    L.append("|---" * (len(GATES) + 4) + "|")
+    L.append("| Concept | " + " | ".join(f"{k} {NAMES[k]}" for k in GATES)
+             + " | Judges | Drive sync | Counts toward the 25 | mode-gate |")
+    L.append("|---" * (len(GATES) + 5) + "|")
     for r in rep["concepts"]:
-        drive = r["drive"].split(":")[0]
         mgv = r["modeGate"]["violations"] if rep["modeGate"] != "not run" else "not run:"
         L.append(f"| {r['app']} | " + " | ".join(short(r["gates"][k]["status"]) for k in GATES)
-                 + f" | {'**yes**' if r['counts'] else 'no'} | {drive} | {str(mgv).replace(':', '')}"
+                 + f" | {short(r['judges']['status'])} | {short(r['driveSync']['status'])}"
+                 + f" | {'**YES**' if r['counts'] else 'NO'} | {str(mgv).replace(':', '')}"
                  + (" violation(s) |" if rep["modeGate"] != "not run" else " |"))
     L.append("")
     L.append(f"Repo-wide `opgrok-mode-gate check`: {rep['modeGate']}")
+    no = [r for r in rep["concepts"] if not r["counts"]]
+    if no:
+        L += ["", "Why NO (the three conditions: G1–G8 all PASS, four judges pass, Drive in sync):"]
+        for r in no:
+            L.append(f"- {r['app']}: failed " + "; ".join(r["countsFailed"]))
     for r in rep["concepts"]:
         L += ["", f"## {r['concept']}", "", "| Gate | Status | Evidence | PASS-LOG |", "|---|---|---|---|"]
         for k in GATES:
             x = r["gates"][k]
             L.append(f"| {k} {NAMES[k]} | {short(x['status'])} | {x['evidence'].replace('|', '/')} | {x['passlog'] or '-'} |")
-        L.append(f"| Drive (drive_lag.py) | {r['drive'].split(':')[0]} | {r['drive'].split(':', 1)[-1].strip()} | |")
+        L.append(f"| Judges (JUDGES.md) | {short(r['judges']['status'])} | {r['judges']['evidence'].replace('|', '/')} | |")
+        L.append(f"| Drive sync | {short(r['driveSync']['status'])} | {r['driveSync']['evidence'].replace('|', '/')} | |")
+        L.append(f"| **Counts toward the 25** | {'**YES**' if r['counts'] else 'NO'} | "
+                 f"{'all three hold' if r['counts'] else 'failed: ' + '; '.join(r['countsFailed']).replace('|', '/')} | |")
         rules = ", ".join(r["modeGate"]["rules"]) or "-"
         L.append(f"| mode gate | {r['modeGate']['violations']} | rules: {rules} | |")
     return "\n".join(L) + "\n"

@@ -30,7 +30,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import json
 import os
 import shlex
 import subprocess
@@ -104,7 +103,8 @@ def report(concept: str, notes: list[str]) -> None:
     cells, rep = gate_summary(concept)
     head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO, capture_output=True, text=True).stdout.strip()
     say("\n== 7 report")
-    say(f"  gates: {cells}; counts toward the 25: {'yes' if rep['counts'] else 'no'}; drive: {rep['drive']}")
+    say(f"  gates: {cells}; judges {rep['judges']['status']}; Drive sync {rep['driveSync']['status']}")
+    say(f"  counts toward the 25: {'YES' if rep['counts'] else 'NO, failed: ' + '; '.join(rep['countsFailed'])}")
     say("  suggested PASS-LOG row (review it, then add it to concepts/%s/docs/PASS-LOG.md yourself):" % concept)
     say(f"  | {now_pt().replace(' PT', '')} (PT) | Ship via `just ship {slug(concept)}`: {'; '.join(notes)}. "
         f"Gates (tools/agentkit/gates.py): {cells}. | committed `{head}` |")
@@ -137,7 +137,7 @@ def main(argv=None) -> int:
             say("\n== 6 verify")
             cmd = ["python3", DSP, "verify", c, "--drive-checksums", a.drive_checksums] + (
                 ["--drive-listing", a.drive_listing] if a.drive_listing else [])
-            _, out = sh(cmd, dry)
+            sh(cmd, dry)
             notes.append(f"Drive VERIFY PASS {now_pt()} (CHECKSUMS sha256 {checksums_sha(c)[:12]})")
         report(c, notes)
         return 0
