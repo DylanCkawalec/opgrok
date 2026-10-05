@@ -32,8 +32,8 @@
     "name": "bin-concept-update",
     "version": "0.1.0",
     "mode": "mode1",
-    "git_commit": "3cc7833983224f1339bdd55b175769ba937cd8a7",
-    "content_hash": "sha256:3a8392d15bfb9c79eead795b8d0038016898e04642ffbd512bd8bd8dd22ddea6"
+    "git_commit": "80b28d450fa995c61256de21261640bac9041ae7-dirty",
+    "content_hash": "sha256:a0d1044b60496d3f1fd84c4ec292f9b0c4f2457b0a51a8a493424eb3c4f17a46"
   },
   "method": {
     "id": "rule_holds.v1",
@@ -47,7 +47,7 @@
       {
         "seq": 2,
         "op": "mode2.call",
-        "detail": "m2.quote.in_bytes 0.1.0 -> Pass sha256:5b228e764fcd674ce1a3d16b2b2d2486da8047908e228a2502b33e2a8a700fdd",
+        "detail": "m2.quote.in_bytes 0.1.0 -> Pass sha256:eb9a6095d068fc113bdd16bccfe5a1bae04ba30d2670a28ec9ff3148698fa169",
         "ok": true
       },
       {
@@ -67,7 +67,7 @@
       {
         "circuit_id": "m2.quote.in_bytes",
         "circuit_version": "0.1.0",
-        "envelope_hash": "sha256:5b228e764fcd674ce1a3d16b2b2d2486da8047908e228a2502b33e2a8a700fdd"
+        "envelope_hash": "sha256:eb9a6095d068fc113bdd16bccfe5a1bae04ba30d2670a28ec9ff3148698fa169"
       }
     ]
   },
@@ -75,7 +75,7 @@
     "circuit": "m2.quote.in_bytes",
     "expect": "PASS",
     "failing": [],
-    "findings": 21,
+    "findings": 8,
     "verdict": "PASS"
   },
   "verdict": "certified",
@@ -85,5 +85,5 @@
     "intake_observed_at": "2026-10-03T03:00:00Z",
     "source_as_of": ""
   },
-  "certificate_sha256": "sha256:672bb61a1946dc9709e83a768d49e17ee47dd70899794968d1509570375be009"
+  "certificate_sha256": "sha256:c9380817ddf63063e2ebb7b5e73df1c828b47036048b9a1f2ec987c57ef33faf"
 }

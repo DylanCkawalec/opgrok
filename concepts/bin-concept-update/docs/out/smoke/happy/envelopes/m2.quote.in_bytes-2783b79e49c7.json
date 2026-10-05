@@ -26,7 +26,7 @@
         "doc": ""
       },
       {
-        "name": "source_pack_sha256",
+        "name": "source_pack_items_sha256",
         "type": "string",
         "required": true,
         "doc": ""
@@ -93,13 +93,13 @@
       "slots": 28
     },
     "graph": {
-      "sha256": "sha256:ec1693d90295147b315890f4da712f492733672e9743e6b5ead6e49bfd76b4dc",
-      "source": "concepts/bin-concept-update/inputs/scenarios/gap/erd.graph.json"
+      "sha256": "sha256:b6ee0b9493eca5279e63bd10aa3a73e47a085404cd0e8566f85a312a6bcd0f39",
+      "source": "concepts/bin-concept-update/inputs/scenarios/happy/erd.graph.json"
     },
     "local_bytes": [
-      "sha256:08984e436c3a8bd14c1ec4d3e01d06970c61a86520aa9a7fb3815bc28e3a16a8"
+      "sha256:6c64e89fffffe26c5c58b1ee29488d09245382abe74240a1dbf26673d4e0b7ae"
     ],
-    "source_pack_sha256": "sha256:f3d1f2d09244d498a5b6b1d84b7c5d7d8933bb2ddfdb2dc7c67c4b6894b642ee"
+    "source_pack_items_sha256": "sha256:221473662d0ee82f24b26d4509fbe7ae6ed4e719a3e93b7d021f12d025589a00"
   },
   "output": {
     "app": "update",
@@ -131,11 +131,6 @@
       },
       {
         "enforced": false,
-        "item": "update-kpi-derived (update-kpi-derived.v1.csv): preview is not the file bytes (120 vs 9799 bytes recorded)",
-        "rule": "C-QB.PACK"
-      },
-      {
-        "enforced": false,
         "item": "ferrow-vdr-deal-artifact (ferrow-vdr-deal-artifact.json): preview is not the file bytes (86 vs 1689 bytes recorded)",
         "rule": "C-QB.PACK"
       },
@@ -147,66 +142,6 @@
       {
         "enforced": false,
         "item": "owner-note (owner-note.md): preview is not the file bytes (58 vs 1072 bytes recorded)",
-        "rule": "C-QB.PACK"
-      },
-      {
-        "enforced": false,
-        "item": "packet/update-packet.json (packet/update-packet.json): preview is not the file bytes (93 vs null bytes recorded)",
-        "rule": "C-QB.PACK"
-      },
-      {
-        "enforced": false,
-        "item": "packet/update-packet.csv (packet/update-packet.csv): preview is not the file bytes (93 vs null bytes recorded)",
-        "rule": "C-QB.PACK"
-      },
-      {
-        "enforced": false,
-        "item": "packet/update-packet.pdf (packet/update-packet.pdf): preview is not the file bytes (93 vs null bytes recorded)",
-        "rule": "C-QB.PACK"
-      },
-      {
-        "enforced": false,
-        "item": "packet/lp-rollup.json (packet/lp-rollup.json): preview is not the file bytes (93 vs null bytes recorded)",
-        "rule": "C-QB.PACK"
-      },
-      {
-        "enforced": false,
-        "item": "packet/lp-rollup.csv (packet/lp-rollup.csv): preview is not the file bytes (93 vs null bytes recorded)",
-        "rule": "C-QB.PACK"
-      },
-      {
-        "enforced": false,
-        "item": "packet/views/founder.json (packet/views/founder.json): preview is not the file bytes (93 vs null bytes recorded)",
-        "rule": "C-QB.PACK"
-      },
-      {
-        "enforced": false,
-        "item": "packet/views/observer.json (packet/views/observer.json): preview is not the file bytes (93 vs null bytes recorded)",
-        "rule": "C-QB.PACK"
-      },
-      {
-        "enforced": false,
-        "item": "packet/views/investor.cobalt-ridge-ventures-ii.json (packet/views/investor.cobalt-ridge-ventures-ii.json): preview is not the file bytes (93 vs null bytes recorded)",
-        "rule": "C-QB.PACK"
-      },
-      {
-        "enforced": false,
-        "item": "packet/views/lp.cobalt-ridge-ventures-ii.json (packet/views/lp.cobalt-ridge-ventures-ii.json): preview is not the file bytes (93 vs null bytes recorded)",
-        "rule": "C-QB.PACK"
-      },
-      {
-        "enforced": false,
-        "item": "packet/views/investor.harbor-angels-2026.json (packet/views/investor.harbor-angels-2026.json): preview is not the file bytes (93 vs null bytes recorded)",
-        "rule": "C-QB.PACK"
-      },
-      {
-        "enforced": false,
-        "item": "packet/views/investor.larkspur-seed-fund-i.json (packet/views/investor.larkspur-seed-fund-i.json): preview is not the file bytes (93 vs null bytes recorded)",
-        "rule": "C-QB.PACK"
-      },
-      {
-        "enforced": false,
-        "item": "packet/views/lp.larkspur-seed-fund-i.json (packet/views/lp.larkspur-seed-fund-i.json): preview is not the file bytes (93 vs null bytes recorded)",
         "rule": "C-QB.PACK"
       },
       {
@@ -249,22 +184,9 @@
           "ferrow-sealed-update-q2 (ferrow-sealed-update-2026-Q2.v1.csv): preview is not the file bytes (90 vs 997 bytes recorded)",
           "ferrow-vdr-packet (ferrow-vdr-packet-2026-03-31.v1.csv): preview is not the file bytes (129 vs 2673 bytes recorded)",
           "ferrow-room-notes (ferrow-room-notes.v1.csv): preview is not the file bytes (178 vs 4261 bytes recorded)",
-          "update-kpi-derived (update-kpi-derived.v1.csv): preview is not the file bytes (120 vs 9799 bytes recorded)",
           "ferrow-vdr-deal-artifact (ferrow-vdr-deal-artifact.json): preview is not the file bytes (86 vs 1689 bytes recorded)",
           "ferrow-update-packet-2026-Q2 (ferrow-update-packet-2026-Q2.json): preview is not the file bytes (53 vs 694 bytes recorded)",
           "owner-note (owner-note.md): preview is not the file bytes (58 vs 1072 bytes recorded)",
-          "packet/update-packet.json (packet/update-packet.json): preview is not the file bytes (93 vs null bytes recorded)",
-          "packet/update-packet.csv (packet/update-packet.csv): preview is not the file bytes (93 vs null bytes recorded)",
-          "packet/update-packet.pdf (packet/update-packet.pdf): preview is not the file bytes (93 vs null bytes recorded)",
-          "packet/lp-rollup.json (packet/lp-rollup.json): preview is not the file bytes (93 vs null bytes recorded)",
-          "packet/lp-rollup.csv (packet/lp-rollup.csv): preview is not the file bytes (93 vs null bytes recorded)",
-          "packet/views/founder.json (packet/views/founder.json): preview is not the file bytes (93 vs null bytes recorded)",
-          "packet/views/observer.json (packet/views/observer.json): preview is not the file bytes (93 vs null bytes recorded)",
-          "packet/views/investor.cobalt-ridge-ventures-ii.json (packet/views/investor.cobalt-ridge-ventures-ii.json): preview is not the file bytes (93 vs null bytes recorded)",
-          "packet/views/lp.cobalt-ridge-ventures-ii.json (packet/views/lp.cobalt-ridge-ventures-ii.json): preview is not the file bytes (93 vs null bytes recorded)",
-          "packet/views/investor.harbor-angels-2026.json (packet/views/investor.harbor-angels-2026.json): preview is not the file bytes (93 vs null bytes recorded)",
-          "packet/views/investor.larkspur-seed-fund-i.json (packet/views/investor.larkspur-seed-fund-i.json): preview is not the file bytes (93 vs null bytes recorded)",
-          "packet/views/lp.larkspur-seed-fund-i.json (packet/views/lp.larkspur-seed-fund-i.json): preview is not the file bytes (93 vs null bytes recorded)",
           "erd (erd.graph.json): preview is not the file bytes (68 vs 40292 bytes recorded)"
         ],
         "what": "source-pack items reproducible from local bytes"
@@ -294,34 +216,34 @@
   ],
   "staging": null,
   "guidance": {
-    "summary": "concepts/bin-concept-update/inputs/scenarios/gap/erd.graph.json: 2 quotes against 1 local byte sources.",
+    "summary": "concepts/bin-concept-update/inputs/scenarios/happy/erd.graph.json: 2 quotes against 1 local byte sources.",
     "next_actions": [],
     "read_first": [
       "docs/S0_FOUNDATION.md#m2quoteinbytes"
     ]
   },
   "telemetry": {
-    "run_id": "m2.quote.in_bytes-d9459e2e5917",
+    "run_id": "m2.quote.in_bytes-97f219d67cc9",
     "latency_class": "local-compute",
-    "wall_time_us": 1448,
+    "wall_time_us": 942,
     "transitions": [
       {
         "seq": 0,
         "from": "init",
         "to": "checked",
-        "at_us": 1442,
+        "at_us": 937,
         "detail": "rules evaluated"
       },
       {
         "seq": 1,
         "from": "checked",
         "to": "sealed",
-        "at_us": 1448,
+        "at_us": 943,
         "detail": "verdict Pass"
       }
     ],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:9a9e2e5775efa03e06a389c3c756fcc065a8a0f6b3f19bd3aed94e9487b5fe63"
+  "content_hash": "sha256:2783b79e49c7b77e752daeb39061f4bdfcba2f324e8a0d4ce2ce7ae96b3fc9d5"
 }
