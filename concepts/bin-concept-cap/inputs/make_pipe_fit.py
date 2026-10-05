@@ -55,7 +55,7 @@ Per-row list (generated from MAPPING by `opgrok-mode-gate concept derive concept
 
 FILL = [
     ("- Call types this concept would create: (export | sync read | async research via gap | research search | PCVC callback)",
-     "- Call types this concept would create: **export** (private-memory import of the sealed Cap pack) [FUTURE]. No sync read, no async research via gap, no research search and no PCVC callback: the MAPPING has 0 rows feeding `enrichment_gap`, `goal_research` or `research_search`. Cap has no room helper (pcvc-tagged) lookups in v1."),
+     "- Call types this concept would create: **export** (private-memory import of the sealed Cap pack) [FUTURE]. No sync read, no async research via gap, no research search and no PCVC callback: the MAPPING has 0 rows feeding `enrichment_gap`, `goal_research` or `research_search`. Cap has no room helper (PCVC-tagged) lookups in v1."),
     ("- room-kernel verify result (VALIDATORS.md §1): TODO-fill",
      "- room-kernel verify result (VALIDATORS.md §1): **NOT RUN**. Cap has no `build` command yet, so there is no pack to verify (G3 open; PASS-LOG.md)."),
     ("- Hop count: Complete _ · Partial _ · Unknown _", "- Hop count: Complete 2 (H1, H2) · Partial 2 (H3, H4) · Unknown 0 · Not used 2 (H5, H6)"),
