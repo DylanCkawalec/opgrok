@@ -80,12 +80,12 @@
   "input": {
     "app_definition": {
       "app": "desk",
-      "definition_sha256": "sha256:b4a8145fdeb04d04de4f280568a6b5d2b141937a4bf355c6d18ebceba8624545",
+      "definition_sha256": "sha256:8e033b449ce7cf6e9c9418caeed2ba35b20dc7a9d387c1b705f213b415358bff",
       "files": {
         "api requirement.txt": "sha256:c4ca7e2732e2243cc222d684478648e726207b6e0eb87bb1cb4107706e29bdf7",
         "schemas/bans.json": "sha256:601ec42ac969564a587b158a8df698d61269045f442d6d8101e8b90b85d2306f",
         "schemas/entities.csv": "sha256:6a8f7c2fba8fc085222bd9b7f20740bc3dd8aed408005270bc00bb77a28d0d78",
-        "schemas/graph.schema.json": "sha256:5f15774d541b510efd70db6b15a048f5249ddae8b7f1f687591359d2089b33e1",
+        "schemas/graph.schema.json": "sha256:980e13c14e9eb7d00f48652f8e9060fcdab0546e779d679f90edd7779079417a",
         "schemas/guide.catalog.json": "sha256:9316bbfafe386eae1a07bd5bb455b4fc08d23f71eba49d709877b2e7aeaf38e9",
         "schemas/packet-schema.json": "sha256:073954e8d6bafacfd86f921737ec02e888ad13b9302d5a84d7fc01a75cecbfa6",
         "schemas/probes.catalog.json": "sha256:d708685b67b11c1719178d70c98643cf53ece07678c027c1afab70d50e074d52",
@@ -241,27 +241,27 @@
     ]
   },
   "telemetry": {
-    "run_id": "m2.ban.scan-5ae83aaa743f",
+    "run_id": "m2.ban.scan-c48a313f336d",
     "latency_class": "local-compute",
-    "wall_time_us": 56,
+    "wall_time_us": 42,
     "transitions": [
       {
         "seq": 0,
         "from": "init",
         "to": "checked",
-        "at_us": 53,
+        "at_us": 40,
         "detail": "rules evaluated"
       },
       {
         "seq": 1,
         "from": "checked",
         "to": "sealed",
-        "at_us": 56,
+        "at_us": 42,
         "detail": "verdict Fail"
       }
     ],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:0294994adba422c725fc05244d4ee34eda681410b11028865787d4bb845c85ca"
+  "content_hash": "sha256:6c2d4641cea36afe3d751a2e77acc20c41fc1a93ab4217de89b4a77dceb30d9f"
 }

@@ -1,10 +1,10 @@
 {
   "spec": "supergrok-tracn.envelope.v1",
-  "circuit_id": "m2.cutoff.gate",
+  "circuit_id": "m2.graph.collapse",
   "circuit_version": "0.1.0",
   "mode": "mode2",
   "input_schema": {
-    "id": "m2.cutoff.gate.input",
+    "id": "m2.graph.collapse.input",
     "version": 1,
     "fields": [
       {
@@ -18,18 +18,12 @@
         "type": "object",
         "required": true,
         "doc": ""
-      },
-      {
-        "name": "sources",
-        "type": "bool",
-        "required": true,
-        "doc": ""
       }
     ],
     "closed": true
   },
   "output_schema": {
-    "id": "m2.cutoff.gate.output",
+    "id": "m2.graph.collapse.output",
     "version": 1,
     "fields": [
       {
@@ -39,19 +33,25 @@
         "doc": ""
       },
       {
-        "name": "cutoff",
-        "type": "string",
-        "required": true,
-        "doc": ""
-      },
-      {
-        "name": "dated_locked_values",
+        "name": "distinct_keys",
         "type": "integer",
         "required": true,
         "doc": ""
       },
       {
         "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "keys",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "merges",
         "type": "array",
         "required": true,
         "doc": ""
@@ -68,12 +68,12 @@
   "input": {
     "app_definition": {
       "app": "desk",
-      "definition_sha256": "sha256:b4a8145fdeb04d04de4f280568a6b5d2b141937a4bf355c6d18ebceba8624545",
+      "definition_sha256": "sha256:8e033b449ce7cf6e9c9418caeed2ba35b20dc7a9d387c1b705f213b415358bff",
       "files": {
         "api requirement.txt": "sha256:c4ca7e2732e2243cc222d684478648e726207b6e0eb87bb1cb4107706e29bdf7",
         "schemas/bans.json": "sha256:601ec42ac969564a587b158a8df698d61269045f442d6d8101e8b90b85d2306f",
         "schemas/entities.csv": "sha256:6a8f7c2fba8fc085222bd9b7f20740bc3dd8aed408005270bc00bb77a28d0d78",
-        "schemas/graph.schema.json": "sha256:5f15774d541b510efd70db6b15a048f5249ddae8b7f1f687591359d2089b33e1",
+        "schemas/graph.schema.json": "sha256:980e13c14e9eb7d00f48652f8e9060fcdab0546e779d679f90edd7779079417a",
         "schemas/guide.catalog.json": "sha256:9316bbfafe386eae1a07bd5bb455b4fc08d23f71eba49d709877b2e7aeaf38e9",
         "schemas/packet-schema.json": "sha256:073954e8d6bafacfd86f921737ec02e888ad13b9302d5a84d7fc01a75cecbfa6",
         "schemas/probes.catalog.json": "sha256:d708685b67b11c1719178d70c98643cf53ece07678c027c1afab70d50e074d52",
@@ -89,89 +89,113 @@
     "graph": {
       "sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
       "source": "concepts/bin-concept-desk/inputs/erd.graph.json"
-    },
-    "sources": true
+    }
   },
   "output": {
     "app": "desk",
-    "cutoff": "2026-09-30",
-    "dated_locked_values": 3,
-    "findings": [],
+    "distinct_keys": 8,
+    "findings": [
+      {
+        "enforced": false,
+        "item": "n.evidence: key `filingUri:desk-evidence` vs collapse [\"filingUri\", \"sha256\"] = `filingUri:desk-evidence~afc8ad872494ea277c1945496b307b9669de78ee7d8a88ae2bf030844e5a4dbf`",
+        "rule": "C-CO.KEY"
+      }
+    ],
+    "keys": {
+      "n.claim": "[\"desk\",\"claim\",[[\"claimRole\",\"claim claimRole desk-claim\"]]]",
+      "n.company": "[\"desk\",\"company\",[[\"issuerId\",\"company issuerId desk-company\"]]]",
+      "n.evidence": "[\"desk\",\"evidence\",[[\"filingUri\",\"filingUri:desk-evidence\"],[\"sha256\",\"afc8ad872494ea277c1945496b307b9669de78ee7d8a88ae2bf030844e5a4dbf\"]]]",
+      "n.gap": "[\"desk\",\"gap\",[[\"absenceCode\",\"not_seen\"]]]",
+      "n.measure": "[\"desk\",\"measure\",[[\"measureRole\",\"measure measureRole desk-measure\"],[\"name\",\"desk-measure measure\"],[\"period\",\"year ended 2026-09-30\"],[\"unit\",\"USD\"]]]",
+      "n.model": "[\"desk\",\"model\",[[\"sha256\",\"3a9a33dfacb6bd7702015dcd0ead12a7ece8ebf5a36f1bb0a810ee11fc6b0f20\"]]]",
+      "n.person": "[\"desk\",\"person\",[[\"displayName\",\"desk-person person\"]]]",
+      "n.process": "[\"desk\",\"process\",[[\"id\",\"n.process\"]]]"
+    },
+    "merges": [],
     "rules": [
       {
         "enforced": true,
         "holds": true,
-        "id": "C-CU1",
+        "id": "C-CO1",
         "items": [],
-        "what": "the graph has an ISO-8601 evidence cutoff"
+        "what": "every node carries its declared collapse fields"
       },
       {
         "enforced": true,
         "holds": true,
-        "id": "C-CU2",
+        "id": "C-CO2",
         "items": [],
-        "what": "no locked element is dated after the cutoff"
+        "what": "no two nodes share a collapse key (they would be one node)"
       },
       {
         "enforced": true,
         "holds": true,
-        "id": "C-CU3",
+        "id": "C-CO3",
         "items": [],
-        "what": "no locked node cites a source observed after the cutoff"
+        "what": "collapse keys are namespaced by app"
+      },
+      {
+        "enforced": false,
+        "holds": false,
+        "id": "C-CO.KEY",
+        "items": [
+          "n.evidence: key `filingUri:desk-evidence` vs collapse [\"filingUri\", \"sha256\"] = `filingUri:desk-evidence~afc8ad872494ea277c1945496b307b9669de78ee7d8a88ae2bf030844e5a4dbf`"
+        ],
+        "what": "recorded `key` equals the collapse values joined by `~`"
       }
     ]
   },
   "verdict": "PASS",
   "constraints": [
     {
-      "constraint_id": "C-CU1",
+      "constraint_id": "C-CO1",
       "holds": true,
       "proof_status": "runtime_checked",
-      "detail": "the graph has an ISO-8601 evidence cutoff"
+      "detail": "every node carries its declared collapse fields"
     },
     {
-      "constraint_id": "C-CU2",
+      "constraint_id": "C-CO2",
       "holds": true,
       "proof_status": "runtime_checked",
-      "detail": "no locked element is dated after the cutoff"
+      "detail": "no two nodes share a collapse key (they would be one node)"
     },
     {
-      "constraint_id": "C-CU3",
+      "constraint_id": "C-CO3",
       "holds": true,
       "proof_status": "runtime_checked",
-      "detail": "no locked node cites a source observed after the cutoff"
+      "detail": "collapse keys are namespaced by app"
     }
   ],
   "staging": null,
   "guidance": {
-    "summary": "concepts/bin-concept-desk/inputs/erd.graph.json: cutoff Some(\"2026-09-30\"), 3 dated values on locked elements.",
+    "summary": "concepts/bin-concept-desk/inputs/erd.graph.json: 8 nodes, 8 distinct collapse keys.",
     "next_actions": [],
     "read_first": [
-      "docs/S0_FOUNDATION.md#m2cutoffgate"
+      "docs/S0_FOUNDATION.md#m2graphcollapse"
     ]
   },
   "telemetry": {
-    "run_id": "m2.cutoff.gate-69ff22fb7ce0",
+    "run_id": "m2.graph.collapse-58c871ecc44e",
     "latency_class": "local-compute",
-    "wall_time_us": 73,
+    "wall_time_us": 65,
     "transitions": [
       {
         "seq": 0,
         "from": "init",
         "to": "checked",
-        "at_us": 70,
+        "at_us": 64,
         "detail": "rules evaluated"
       },
       {
         "seq": 1,
         "from": "checked",
         "to": "sealed",
-        "at_us": 73,
+        "at_us": 66,
         "detail": "verdict Pass"
       }
     ],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:7a0719464ab8531602f31589d907dc62066204444d9a15b4ce1f6b3570d05f79"
+  "content_hash": "sha256:f563939b70038311e120ee086dc84bd60bbe507b11341ab0148eae4dfcfe1589"
 }

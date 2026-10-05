@@ -1,6 +1,6 @@
 {
   "spec": "supergrok-tracn.certificate.v1",
-  "certificate_id": "cert-8bff77525cca4033",
+  "certificate_id": "cert-7b80b56839c4f188",
   "claim": {
     "claim_id": "desk.c6.cutoff-holds",
     "text": "The desk process cutoff (2026-09-30) is ISO-8601 and no locked element is dated or sourced after it",
@@ -25,14 +25,14 @@
     "id": "app-definition:desk",
     "uri": "../docs",
     "version": "canonical",
-    "sha256": "sha256:b4a8145fdeb04d04de4f280568a6b5d2b141937a4bf355c6d18ebceba8624545"
+    "sha256": "sha256:8e033b449ce7cf6e9c9418caeed2ba35b20dc7a9d387c1b705f213b415358bff"
   },
   "binary": {
     "name": "bin-concept-desk",
     "version": "0.1.0",
     "mode": "mode1",
-    "git_commit": "bb55fc9b47b4d0c83a85ce98315c15303e44d7d6-dirty",
-    "content_hash": "sha256:99f9d65a3e6befe7bc07f34610ecbfe6ac4ac27c26f73102bcadb41e062bc816"
+    "git_commit": "a100e78262f3d66f908e8f66eba32de6db362c27-dirty",
+    "content_hash": "sha256:aad7a0f4900bcdf90053610d350b0d89629123b2f317c4fdd54c479cc94fcde8"
   },
   "method": {
     "id": "rule_holds.v1",
@@ -46,7 +46,7 @@
       {
         "seq": 2,
         "op": "mode2.call",
-        "detail": "m2.cutoff.gate 0.1.0 -> Pass sha256:7a0719464ab8531602f31589d907dc62066204444d9a15b4ce1f6b3570d05f79",
+        "detail": "m2.cutoff.gate 0.1.0 -> Pass sha256:8d34f6458ffe0436c54f21cc83094aeeda9f7dbce380c54edaad381f1ce035a0",
         "ok": true
       },
       {
@@ -66,7 +66,7 @@
       {
         "circuit_id": "m2.cutoff.gate",
         "circuit_version": "0.1.0",
-        "envelope_hash": "sha256:7a0719464ab8531602f31589d907dc62066204444d9a15b4ce1f6b3570d05f79"
+        "envelope_hash": "sha256:8d34f6458ffe0436c54f21cc83094aeeda9f7dbce380c54edaad381f1ce035a0"
       }
     ]
   },
@@ -84,5 +84,5 @@
     "intake_observed_at": "2026-10-03T20:00:00Z",
     "source_as_of": ""
   },
-  "certificate_sha256": "sha256:df93b20feecca047b53964dc11e9f3fba4f1dd2073cc3cad76e541093d135602"
+  "certificate_sha256": "sha256:26f1f7f60a18712b095de9378b3dd7328663f3f0ad186f3d3a2ecd136181b260"
 }

@@ -5,27 +5,27 @@
     "ranking": [
       {
         "app": "correction",
-        "overlap": 0.49
+        "overlap": 0.45794392523364486
       },
       {
         "app": "desk",
-        "overlap": 0.49
+        "overlap": 0.45794392523364486
       },
       {
         "app": "dispute",
-        "overlap": 0.49
+        "overlap": 0.45794392523364486
       },
       {
         "app": "preprint",
-        "overlap": 0.49
+        "overlap": 0.45794392523364486
       },
       {
         "app": "prior",
-        "overlap": 0.49
+        "overlap": 0.45794392523364486
       },
       {
         "app": "vdr",
-        "overlap": 0.006097560975609756
+        "overlap": 0.005847953216374269
       }
     ],
     "target_app": "desk",
@@ -39,7 +39,7 @@
   },
   "checks": [
     {
-      "detail": "declared `desk`; nearest by path overlap: correction 0.49, desk 0.49, dispute 0.49",
+      "detail": "declared `desk`; nearest by path overlap: correction 0.46, desk 0.46, dispute 0.46",
       "group": "parity",
       "id": "P1",
       "items": [],
@@ -63,7 +63,7 @@
       "pass": true
     },
     {
-      "detail": "100 files, manifest sha256:224fc5caff424f9879e728f3982eecb65a788cf7f74a1232e3359433cac78833",
+      "detail": "110 files, manifest sha256:b0ccb0fe5551341c7a0a09cd0ee18b609873211c9a7a94a55977bfc72b209e5f",
       "group": "integrity",
       "id": "I1",
       "items": [],
@@ -87,7 +87,7 @@
       "pass": true
     },
     {
-      "detail": "spec v2, 4 members, 12 claim certificates, sha256:af0ee5bb01d88ce9edf40a226d795e2d4f85e9951949304cd5ce3adc2e789078",
+      "detail": "spec v2, 4 members, 12 claim certificates, sha256:54fa71eb08fcb0fed0a331aac9356a54355fc05c5d809ae9b0cac53ee170a4d4",
       "group": "integrity",
       "id": "I4",
       "items": [],
@@ -95,7 +95,7 @@
       "pass": true
     },
     {
-      "detail": "28 probes routed; 54 JSON/CSV docs parsed, 57 instances validated",
+      "detail": "28 probes routed; 58 JSON/CSV docs parsed, 57 instances validated",
       "group": "integrity",
       "id": "I5",
       "items": [],
@@ -103,7 +103,7 @@
       "pass": true
     },
     {
-      "detail": "7 of 7 required binary docs; 44 files beyond the baseline app",
+      "detail": "7 of 7 required binary docs; 50 files beyond the baseline app",
       "group": "quality",
       "id": "Q1",
       "items": [],
@@ -143,7 +143,7 @@
       "pass": true
     },
     {
-      "detail": "87 proposed files scanned for SCAFFOLD-STUB",
+      "detail": "93 proposed files scanned for SCAFFOLD-STUB and TODO-fill, TODO-justify, TODO-judgment",
       "group": "quality",
       "id": "Q6",
       "items": [],
@@ -171,6 +171,28 @@
   "docs_for_appendix": [
     {
       "action": "promote",
+      "appendix_path": "APPENDIX/desk/docs/IMPLEMENTATION.md",
+      "at_target_today": "absent",
+      "bytes": 13232,
+      "concept_path": "docs/IMPLEMENTATION.md",
+      "folder": ".",
+      "kind": "extra",
+      "sha256": "sha256:715c34a7267e8c851c3b7a85ac345d6de447398ed70454a8e2343acb08eaaa28",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/desk/docs/PIPE-FIT.md",
+      "at_target_today": "absent",
+      "bytes": 27254,
+      "concept_path": "docs/PIPE-FIT.md",
+      "folder": ".",
+      "kind": "extra",
+      "sha256": "sha256:bfd90be6b400a867b26c2ab5beef280fb8af7c0dc737cf3d3c9b5cb224700432",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
       "appendix_path": "APPENDIX/desk/docs/pcvc/MAPPING.json",
       "at_target_today": "absent",
       "bytes": 63776,
@@ -195,11 +217,44 @@
       "action": "promote",
       "appendix_path": "APPENDIX/desk/docs/schemas/BINARY.md",
       "at_target_today": "absent",
-      "bytes": 7659,
+      "bytes": 7706,
       "concept_path": "docs/schemas/BINARY.md",
       "folder": "schemas",
       "kind": "extra",
-      "sha256": "sha256:227201b8d00d9650a7deff37732dbf7f2de082ce8fc3dddfbb0dedf1c1239668",
+      "sha256": "sha256:425190ba137ffd6bf938c854e2d30c4c12fe7f782f635bc5bead987b4133aa18",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/desk/docs/schemas/answers/date.schema.json",
+      "at_target_today": "absent",
+      "bytes": 718,
+      "concept_path": "docs/schemas/answers/date.schema.json",
+      "folder": "schemas",
+      "kind": "extra",
+      "sha256": "sha256:e8ed1962a62dbf2f7f3a1a1cb1da2bb8f4fefda0f94c3554d47f58cf5da09761",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/desk/docs/schemas/answers/file.schema.json",
+      "at_target_today": "absent",
+      "bytes": 945,
+      "concept_path": "docs/schemas/answers/file.schema.json",
+      "folder": "schemas",
+      "kind": "extra",
+      "sha256": "sha256:3a85adbceea5c6dcd8a2027880084fe8cb7e357b265fb95fe1c88b9bc2bcf95f",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/desk/docs/schemas/answers/text.schema.json",
+      "at_target_today": "absent",
+      "bytes": 691,
+      "concept_path": "docs/schemas/answers/text.schema.json",
+      "folder": "schemas",
+      "kind": "extra",
+      "sha256": "sha256:6ab7ba8e59023ad680b16ead28e911a2a666be37f7e67e6c598d0dff1771990f",
       "why": "absent at target (new, additive)"
     },
     {
@@ -261,11 +316,11 @@
       "action": "promote",
       "appendix_path": "APPENDIX/desk/docs/schemas/probe-routing.json",
       "at_target_today": "absent",
-      "bytes": 22195,
+      "bytes": 22225,
       "concept_path": "docs/schemas/probe-routing.json",
       "folder": "schemas",
       "kind": "extra",
-      "sha256": "sha256:998dd2a9ca7ef04ecb89f3c29dd91283a0d6b8d7628a5f620ca004add17a3374",
+      "sha256": "sha256:a1f43ebd6208ab6e7d5a58f1fec22e74855e596458521d51725c6b4c1f17b5cd",
       "why": "absent at target (new, additive)"
     },
     {
@@ -278,6 +333,17 @@
       "kind": "extra",
       "sha256": "sha256:f3cadb594f0f4c3c81d133f1c226a97422bde109715cb497dfdbdcd2bb05fc3f",
       "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/desk/docs/schemas/questions.catalog.json",
+      "at_target_today": "absent",
+      "bytes": 103230,
+      "concept_path": "docs/schemas/questions.catalog.json",
+      "folder": "schemas",
+      "kind": "extra",
+      "sha256": "sha256:4f4fd2ed73b4e9a4d384d9f9b3f69d9ecc3fa03d923b368172e62d2d16bd36e7",
+      "why": "absent at target (new, additive)"
     }
   ],
   "final_step": "APPENDIX parity READY — every parity, integrity and quality check passed against the read-only APPENDIX copy. This is not PCVC Mode 4 READY. Nothing was copied to APPENDIX; the user decides.",
@@ -285,9 +351,9 @@
   "manifest": {
     "files": [
       {
-        "bytes": 5497,
+        "bytes": 6830,
         "path": "CONCEPT.json",
-        "sha256": "sha256:f2b28252d2d04824a59f4267669988e42cfcb4221b5b0a246a2aef5f1218069b"
+        "sha256": "sha256:029a79f2972493a56e5f197005d7e807591102a56b3689a2d08ad496995526d1"
       },
       {
         "bytes": 921,
@@ -300,14 +366,14 @@
         "sha256": "sha256:701433a58bdddbc3f77a7e0f21217246b7418f20859b0acd6d2093a7e54a65c6"
       },
       {
-        "bytes": 4823,
+        "bytes": 4842,
         "path": "crate/src/pdf.rs",
-        "sha256": "sha256:1b87f0e272afbba187e9fc0b47b0f34197d3157c50416cc8de47295fc2b48030"
+        "sha256": "sha256:cb31f50fbcaa306576830a2d28021d1e26261b3ed3882f57f9b9e2234a40fdd0"
       },
       {
-        "bytes": 4309,
+        "bytes": 4330,
         "path": "docs/APP-MATRIX.md",
-        "sha256": "sha256:2321bafae5924a752c07b25ce8ba5f05e0118c85e8dd2a4ab28feab297f971a7"
+        "sha256": "sha256:cb6dcf5a581560c56a115a3b1f5354a2d906b4bf9c1277da197d4c65fcec135f"
       },
       {
         "bytes": 1027,
@@ -317,17 +383,22 @@
       {
         "bytes": 1664,
         "path": "docs/CERTIFICATE.json",
-        "sha256": "sha256:230a150db94bd72fb0bf1799db1d910e678efc245e4df175239358ad106e57cc"
+        "sha256": "sha256:f709e468ce37f380182d828329196c7565ad3e07eaeff179ac9d332d184184ab"
       },
       {
-        "bytes": 1406,
+        "bytes": 13232,
+        "path": "docs/IMPLEMENTATION.md",
+        "sha256": "sha256:715c34a7267e8c851c3b7a85ac345d6de447398ed70454a8e2343acb08eaaa28"
+      },
+      {
+        "bytes": 1413,
         "path": "docs/LOOP.md",
-        "sha256": "sha256:2eca68427925f33e6f880da20cf81f5b15c44a25a0c3dabf7cc325e80c6b9a07"
+        "sha256": "sha256:2310513ea4b9a33d61da56e22f197761b068acdc410764a4430c2b9759058c99"
       },
       {
-        "bytes": 1642,
+        "bytes": 1649,
         "path": "docs/MASTER.md",
-        "sha256": "sha256:5a3c38ec1f85e8b013ce471ced147bc173a8ae52b3d635f8600d881cbf6323af"
+        "sha256": "sha256:e40d02b363cf310b1d4c47d5de2bb776e251b33e9a24f81d52dac82a3192dbd3"
       },
       {
         "bytes": 1988,
@@ -335,19 +406,24 @@
         "sha256": "sha256:ce4e624c02f8377dc1ed6d608f82a06d507bfa180c06d6c7997fa8c59ccd8f07"
       },
       {
-        "bytes": 1373,
+        "bytes": 4506,
         "path": "docs/PASS-LOG.md",
-        "sha256": "sha256:f75635ddd9fbfff29efe155eb4548e2ec50a47d08e4622b502ff29a2d5e6c51c"
+        "sha256": "sha256:a84894fa4c6c4a11ab0fa4e8062c1dff3ccc286cb1f206ce18af88e640834292"
       },
       {
-        "bytes": 3200,
+        "bytes": 27254,
+        "path": "docs/PIPE-FIT.md",
+        "sha256": "sha256:bfd90be6b400a867b26c2ab5beef280fb8af7c0dc737cf3d3c9b5cb224700432"
+      },
+      {
+        "bytes": 3221,
         "path": "docs/PRD.md",
-        "sha256": "sha256:c9404e6ea90761c77828f7dd792ca74f5fc4aad9338b620189567f55ab886590"
+        "sha256": "sha256:3c4617ccec5a8efce163ddcf42030f7add636c6ecb6a0e77f1c2037e4b93247f"
       },
       {
-        "bytes": 3729,
+        "bytes": 4540,
         "path": "docs/README.md",
-        "sha256": "sha256:c003b9c595e10aa6582d9d72e439b937cb99c757adf1dfbe0caf29b376d96a34"
+        "sha256": "sha256:8717a3800b8fe54f36bd2e1e81051018312d997bd53425ff6ffe9e54d24c8656"
       },
       {
         "bytes": 1478,
@@ -360,24 +436,24 @@
         "sha256": "sha256:c4ca7e2732e2243cc222d684478648e726207b6e0eb87bb1cb4107706e29bdf7"
       },
       {
-        "bytes": 734,
+        "bytes": 741,
         "path": "docs/design/BEHAVIOR.md",
-        "sha256": "sha256:5d5ac877316416d2949cf9ad07f123badc96e32ddcc9460d5b6ea41cfe644877"
+        "sha256": "sha256:7d4ddaf401ab4d8a4c1d4cd607571dc866585a75cf8bd7b472a49bd1bb8bfa9a"
       },
       {
         "bytes": 1824,
         "path": "docs/design/ERD.md",
-        "sha256": "sha256:cc27cbf1cbcf101fce2e869bbd02706e42df57886adf06dd8e33e1882c82b422"
+        "sha256": "sha256:7218945bfb65f3cbbbe998c02d5c18b2ba1270a69f965c44d862757e39cda0d2"
       },
       {
-        "bytes": 1139,
+        "bytes": 1146,
         "path": "docs/design/ToolDoc.tla.md",
-        "sha256": "sha256:09a306d5aa6577f5bcd2fb28c4278466d681f287ab7e0b13f59a2be14cccb8d4"
+        "sha256": "sha256:231d92c4c213b1b090cdc47ceffa989733fd3c91629c3743741e21ee9abf0a6d"
       },
       {
-        "bytes": 1160,
+        "bytes": 1174,
         "path": "docs/design/UX-WIRE.md",
-        "sha256": "sha256:58d52548f17a388ed84ee4282a354300282573ce61c803bc3627fa2d5ebb8d1e"
+        "sha256": "sha256:43f21cc806710941ab4965c51b3a52abd1d42eb1a90400cdf9cb34fd4b777b03"
       },
       {
         "bytes": 53138,
@@ -410,14 +486,14 @@
         "sha256": "sha256:b8205c320bfa7d0433617ab054bb656ef0cd30f597da420cd96f956a71744ace"
       },
       {
-        "bytes": 1083,
+        "bytes": 1090,
         "path": "docs/design/frames/README.md",
-        "sha256": "sha256:3f0fae68ec1925186b2d23547f13ccc9386646bd8660bcc1952ae6197e34363d"
+        "sha256": "sha256:7ff6bb989c3ceabe474411aa9030f8bb1360c4686ce65ccb7ad2f2a1b8b19bcb"
       },
       {
-        "bytes": 1077,
+        "bytes": 1084,
         "path": "docs/design/state-machine.md",
-        "sha256": "sha256:1179f8179b875a42bc25002a37d2d48ec1a1e21cc1a77bc8ea05b27ba482ebe3"
+        "sha256": "sha256:bfcee3ef724d61d678b7c2fe13540a2c238ea2792e263843cc9faafb40fad136"
       },
       {
         "bytes": 1290,
@@ -427,172 +503,172 @@
       {
         "bytes": 17497,
         "path": "docs/graph.json",
-        "sha256": "sha256:a92eae529f368f87d3518f500c62419483eabfe48519b7a6f5ab69afd880fbc5"
+        "sha256": "sha256:902ef55fecaecf5a8eaa804453b63d76ffaff352a480cc3832dcb2c76c436f54"
       },
       {
         "bytes": 4009,
         "path": "docs/letter.pdf",
-        "sha256": "sha256:c3627fda15912ea5832d44cb15b3220cf9e6fefabd8feb54b6e5455d1c1cee83"
+        "sha256": "sha256:3f53252b7aeb3e028206d97cb77d77acea9a1ddf94edcae9fa0fc39489e77a22"
       },
       {
-        "bytes": 3474,
+        "bytes": 5602,
         "path": "docs/openapi.yaml",
-        "sha256": "sha256:52328f70a1376a4f4b55ebb1d5ff090a138cf22e73f4836a06dac84f84fc1a03"
+        "sha256": "sha256:40bdddc34c3afb05dfc73cda45ac869a02b7631e026231a9a47c928da24da9b9"
       },
       {
         "bytes": 1664,
         "path": "docs/out/CERTIFICATE.json",
-        "sha256": "sha256:230a150db94bd72fb0bf1799db1d910e678efc245e4df175239358ad106e57cc"
+        "sha256": "sha256:f709e468ce37f380182d828329196c7565ad3e07eaeff179ac9d332d184184ab"
       },
       {
         "bytes": 11645,
         "path": "docs/out/INDEX.json",
-        "sha256": "sha256:82df2f7fcd2367ba4b2ac8bd272ecc9e43178843cecd78a6ad995e6dc7cf1f81"
+        "sha256": "sha256:0de1a32acb6e83dc843a84085fdc2d61ffd3edee82a49d835a8dface2de4d457"
       },
       {
-        "bytes": 10025,
+        "bytes": 9800,
         "path": "docs/out/TRACE.txt",
-        "sha256": "sha256:44188750de4803aad44c5aa79cd658ced16f924ebb970f6e33e2f2d9f3e307a4"
+        "sha256": "sha256:7b5fe1ba3c356a32e3a01adde5e7252677a8949f6078fe1939d4e48e05a17b55"
+      },
+      {
+        "bytes": 2592,
+        "path": "docs/out/certificates/cert-0372c0460ff0744a.json",
+        "sha256": "sha256:646a3f2905d564bdc1379625ecc81f54622c00911906d654c90431ba5ae6c4ad"
+      },
+      {
+        "bytes": 2601,
+        "path": "docs/out/certificates/cert-10b0135a8a9155fa.json",
+        "sha256": "sha256:fa53f1c2308b04d12a39f6163715a57429feb20f07168d2f91df95221bc768c5"
       },
       {
         "bytes": 3412,
-        "path": "docs/out/certificates/cert-0a1866a0d70ec754.json",
-        "sha256": "sha256:c09e63e8d8b3fe1ed334b9e2b255a1d04b807a7978c9a49760680c3f6a8bd3c2"
+        "path": "docs/out/certificates/cert-14dd15437f032d66.json",
+        "sha256": "sha256:5cbd2f175890011d0ebe75fd8543331909bbae6cd4dcfca56cb8640060fafd13"
       },
       {
         "bytes": 2942,
         "path": "docs/out/certificates/cert-2b125698c102f046.json",
-        "sha256": "sha256:052b67d0f49bfacec9d83e2d3216c30b2a94ef3a94a1c757e7be11074c0eacf6"
-      },
-      {
-        "bytes": 2621,
-        "path": "docs/out/certificates/cert-314f1072cce51a25.json",
-        "sha256": "sha256:2cba8185dd96d38e60f35dcb561067842397a7d8aee4e41e8f7aa30a0508afcd"
-      },
-      {
-        "bytes": 2601,
-        "path": "docs/out/certificates/cert-45177c8e7767baac.json",
-        "sha256": "sha256:3043c8edc1df6ac244e61af5ac98e3a9a5e169f915c85604e3df8709daf855eb"
+        "sha256": "sha256:f9b133d550e43cb6b52bd80e8660b9abfa43bece773e38bfaa9c14456ffc815d"
       },
       {
         "bytes": 2889,
         "path": "docs/out/certificates/cert-4bf171a91e0a0fd6.json",
-        "sha256": "sha256:11b65dcf2dfcec5e44b20eb8827db413486ea3c362dbf24489671b70363de53a"
+        "sha256": "sha256:de2e139a6b383fb22b098b6ac8b4a1c687f6ed0cc7afaa95abbccf6d091d59f5"
       },
       {
         "bytes": 3461,
         "path": "docs/out/certificates/cert-50d9be067026b67c.json",
-        "sha256": "sha256:e613084481bc7d97bd12542accfada64c6148b4983d27aafb9e7127b3f556064"
-      },
-      {
-        "bytes": 2584,
-        "path": "docs/out/certificates/cert-6608ce0250fe6eac.json",
-        "sha256": "sha256:66a8ffd0d7c65c537ad8190d9639af0f0f4a0fd0deb94c1b149811068ff1f05e"
-      },
-      {
-        "bytes": 2592,
-        "path": "docs/out/certificates/cert-676e2bf0099c9b1a.json",
-        "sha256": "sha256:d653c9cf6f5b7f087d4b50fae4570c42330524323699b795c4cf66cd7ac73b07"
+        "sha256": "sha256:0b2bac5e621df4b89a8e865818744e1187c7a5e9c2e90c60652616b4be3d74a3"
       },
       {
         "bytes": 2480,
-        "path": "docs/out/certificates/cert-7bcf883a622a63de.json",
-        "sha256": "sha256:99bc7478a7dbe7e9662eaea4b285d221d64404e0337e51bd29d5bff8daf93960"
+        "path": "docs/out/certificates/cert-52ab4c156f54d8e4.json",
+        "sha256": "sha256:d1b98a94f7a14f3a6478ec725a865878feb1480a6ff2146bab76c264b236f06f"
+      },
+      {
+        "bytes": 2621,
+        "path": "docs/out/certificates/cert-5c93bf81f0f9edc6.json",
+        "sha256": "sha256:4ce8667247dc8d9a398dd0a5207459504e8b86a4f444f97eb547a821315d8d1b"
+      },
+      {
+        "bytes": 2584,
+        "path": "docs/out/certificates/cert-69e562edae1137aa.json",
+        "sha256": "sha256:43c52ceae89985339aa4329654ca02fd46ffd7d4c53c9ffa80c638821cbb8906"
       },
       {
         "bytes": 2604,
-        "path": "docs/out/certificates/cert-8bff77525cca4033.json",
-        "sha256": "sha256:bb790c520a613c9824a22b6942675d074bfcf808c85e69c3632eb4275d8a0c33"
+        "path": "docs/out/certificates/cert-7b80b56839c4f188.json",
+        "sha256": "sha256:295edfa1846226aafbe2a92c593c3f4d719d24ddc7ea3b7bb3a1929a5f7355ab"
       },
       {
         "bytes": 2366,
         "path": "docs/out/certificates/cert-8c4c4d0b0167018b.json",
-        "sha256": "sha256:953d585f4318150454985661dcee54b63188e490f169f6390a64a8add0474dc6"
+        "sha256": "sha256:110fc99eaa166addce6c84d0520542d336710ab44986fad1b10169a9769d9e5d"
       },
       {
         "bytes": 2821,
         "path": "docs/out/certificates/cert-c9ce3cd18d39fc01.json",
-        "sha256": "sha256:3c14ca5ec719d751cfc459163179f88741b69a2800495eef3648720035363955"
+        "sha256": "sha256:4ce6672a61a17a08164e1739c52923e3cce5b9716bf29fbdfbe85ceaf1f5b543"
       },
       {
         "bytes": 3267,
-        "path": "docs/out/envelopes/concept.desk.build-5b1f9c9f6851.json",
-        "sha256": "sha256:39cf8d62308c1e16ccea444bba8b2519390e27d3c08362c5ce6ff68c74f81ecd"
+        "path": "docs/out/envelopes/concept.desk.build-09e973815622.json",
+        "sha256": "sha256:1f0254f27eba1f4bcf316c9d3bcf65b16437fd2804f2a713feb92d572d7062a4"
       },
       {
-        "bytes": 11400,
-        "path": "docs/out/envelopes/m1.intake.certify-730b336e6a07.json",
-        "sha256": "sha256:be110f6084894c8f2b88be86120000b7c1bba84dd7bfb3d30bc6daf2e5d5a3e1"
+        "bytes": 11390,
+        "path": "docs/out/envelopes/m1.intake.certify-7e5c735e7b6b.json",
+        "sha256": "sha256:6ebe21c98617618511412a598ed691cdb08c6d35d1ffea4fbace83358d4f2473"
       },
       {
         "bytes": 7474,
-        "path": "docs/out/envelopes/m2.ban.scan-0294994adba4.json",
-        "sha256": "sha256:1c9971dd8f18fecd2e3ae5c29107808e89cad411f222fa38175593cfc3fd071a"
-      },
-      {
-        "bytes": 5227,
-        "path": "docs/out/envelopes/m2.cutoff.gate-62a61ae4b04c.json",
-        "sha256": "sha256:4a1116e28c40cd9216cd29931e7edb12283b0166fb808e8b27ede098409048ff"
+        "path": "docs/out/envelopes/m2.ban.scan-6c2d4641cea3.json",
+        "sha256": "sha256:d816ae6a233d80fe0ea1d749f78701efded5a9b379a2e531725b751710bf24a9"
       },
       {
         "bytes": 4839,
-        "path": "docs/out/envelopes/m2.cutoff.gate-7a0719464ab8.json",
-        "sha256": "sha256:04789d041a7d4c2fc539ff5e7d7566095db7fcbb269e9c594467e2ae8311701c"
+        "path": "docs/out/envelopes/m2.cutoff.gate-8d34f6458ffe.json",
+        "sha256": "sha256:1e410e7876f9bf579b14d970877d01d289a00e642bf7f31c31a8623deedc6442"
       },
       {
-        "bytes": 12438,
-        "path": "docs/out/envelopes/m2.grammar.conform-859b7e9eaf25.json",
-        "sha256": "sha256:a1109cb93101e7180ce262519d8879464b76197677f282ad9dee4dc7932f4fe4"
+        "bytes": 5227,
+        "path": "docs/out/envelopes/m2.cutoff.gate-f9a73a702e42.json",
+        "sha256": "sha256:e35c6728c9098920cacfcece9df38f40ee1ce7ce4d82e57e01c17041ae3442e6"
+      },
+      {
+        "bytes": 12435,
+        "path": "docs/out/envelopes/m2.grammar.conform-e1d4816d492f.json",
+        "sha256": "sha256:3c8cfe55bd08d32c22eabf947a4c7726f5c9d5c64ae0ee5306e8e86b51998382"
       },
       {
         "bytes": 6364,
-        "path": "docs/out/envelopes/m2.graph.collapse-903be4b3b2c1.json",
-        "sha256": "sha256:33b7d8260cf12efb65a360588418f0e63fa6c7ac1e616382c8b4536ebb1f1866"
+        "path": "docs/out/envelopes/m2.graph.collapse-f563939b7003.json",
+        "sha256": "sha256:268999c0de2b5fe545379437fcc94a31202699ce3ec5ca1210a87dc0f10806b2"
       },
       {
         "bytes": 6893,
         "path": "docs/out/envelopes/m2.graph.validate-b5819e0e0516.json",
-        "sha256": "sha256:338beae79ae592bdb72db9b35163a8e176ccade684db0749a68e308ff60e7738"
+        "sha256": "sha256:0d1758b8b011a337518b469192bc9977ab06e95f1b540545a7bd7a25343de2d8"
       },
       {
         "bytes": 6971,
-        "path": "docs/out/envelopes/m2.lineup.project-c5d06f7a2187.json",
-        "sha256": "sha256:9c00ca269ff8640e4ff458b5bb44d67f01e9ee63dcd94d5221660ee6df68e034"
+        "path": "docs/out/envelopes/m2.lineup.project-5423f334d9f9.json",
+        "sha256": "sha256:7de403fc015094835cfab3825ece6972f8e4ab46aa592c28aebe5f9b8b2ff4b3"
       },
       {
         "bytes": 5565,
-        "path": "docs/out/envelopes/m2.numerals.scan-76b07fc1be30.json",
-        "sha256": "sha256:dc7f18441e53de511f795df1ca68a5702c0b3b87102df949fb6b84af7481ec1a"
+        "path": "docs/out/envelopes/m2.numerals.scan-ac86bc0099c9.json",
+        "sha256": "sha256:8b041c8dda4c264a8f6fc002eb51a547296232ef7dbe2842d0ad955c0eabccf0"
+      },
+      {
+        "bytes": 4744,
+        "path": "docs/out/envelopes/m3.xai.predict-1d122c4e2d0e.json",
+        "sha256": "sha256:0df31d70ae96829b61e95b2c89f8569c95cbc26cad0dbb4c7137d67a843291c4"
       },
       {
         "bytes": 3980,
         "path": "docs/out/envelopes/m3.xai.predict-937ddb5f270c.json",
-        "sha256": "sha256:34d16a7d3c58787a8b4bcf028cd247446c930c7c75b30b4ad8fc31862c96d24b"
-      },
-      {
-        "bytes": 4744,
-        "path": "docs/out/envelopes/m3.xai.predict-a8116cd18edc.json",
-        "sha256": "sha256:762d4dbef6adc0ab4ffe68af93a04ef1d0311f8358333411f4fa0363b2ad6bb6"
+        "sha256": "sha256:9715a4665a5276e87d0f4a3c383e21d7a0f65596e0ad76372c204b0f9cb99c79"
       },
       {
         "bytes": 7971,
         "path": "docs/out/graph-rag.json",
-        "sha256": "sha256:6a9651bd2e02a3b942a313145e9b2d3efdc24f2c0381334c6238e7d2455b6f3f"
+        "sha256": "sha256:e28fdf17723aff706f5799d24c8f1103b94e67de6d79953249639c7458f39875"
       },
       {
         "bytes": 17497,
         "path": "docs/out/graph.json",
-        "sha256": "sha256:a92eae529f368f87d3518f500c62419483eabfe48519b7a6f5ab69afd880fbc5"
+        "sha256": "sha256:902ef55fecaecf5a8eaa804453b63d76ffaff352a480cc3832dcb2c76c436f54"
       },
       {
         "bytes": 4009,
         "path": "docs/out/letter.pdf",
-        "sha256": "sha256:c3627fda15912ea5832d44cb15b3220cf9e6fefabd8feb54b6e5455d1c1cee83"
+        "sha256": "sha256:3f53252b7aeb3e028206d97cb77d77acea9a1ddf94edcae9fa0fc39489e77a22"
       },
       {
-        "bytes": 1910,
-        "path": "docs/out/predictions/pred-65c46e61c81393c3.json",
-        "sha256": "sha256:6aa6104b83c7a651177d4e98fce23a605f92fc5f6058ff50ebdf695e4a16bdd1"
+        "bytes": 1916,
+        "path": "docs/out/predictions/pred-831b5d20f875bd7e.json",
+        "sha256": "sha256:ac3b64f2c141baf354c73c10c74f78fb9b7a1b8526317d8a6c2873bb794a30a4"
       },
       {
         "bytes": 3836,
@@ -610,9 +686,9 @@
         "sha256": "sha256:5d7116963636a169043b4161a979a41ccb4eb8b10de517db428f79dffd43f9ec"
       },
       {
-        "bytes": 6892,
+        "bytes": 6890,
         "path": "docs/out/runs/m2.graph.validate.erd.json",
-        "sha256": "sha256:89a468074a3be7b8c579e3e8184da23e8d73f41afc555acbb6032b22f6850d26"
+        "sha256": "sha256:35591b5fd81de1b71b7923369979ee0ce70abad0076a6ae3969efedbe2d7e720"
       },
       {
         "bytes": 2975,
@@ -632,17 +708,17 @@
       {
         "bytes": 1823,
         "path": "docs/out/sources/source.json",
-        "sha256": "sha256:c12b1697f1a504bb8c0ce8450178cd5ba88a801d375803747af5cf6b60170a16"
+        "sha256": "sha256:61ce53bb9bde5a7cb678121ef5dfd23944f9937079d480dedeee77839f7127a6"
       },
       {
         "bytes": 17498,
         "path": "docs/out/tamper/graph.json",
-        "sha256": "sha256:43c2430dea87c3dd7ee18ef7613c5a638c9ae3a9e2af2ba140c43a803ae01326"
+        "sha256": "sha256:b5e2033e466858b3a65d3cce5a9e809520cdea837b0d6f5c1d6c96172ea5c04b"
       },
       {
         "bytes": 17567,
         "path": "docs/out/usefulness/tracn.desk.json",
-        "sha256": "sha256:0ac29aadbb97672b3d3140bfd6403ecaa302a0fe094117e365454d19660ad26f"
+        "sha256": "sha256:a5ff6b4210d488336f33144a366994e29e838e7f8e7eee5356e6e2e30f365526"
       },
       {
         "bytes": 63776,
@@ -655,9 +731,24 @@
         "sha256": "sha256:fcb88f44b176879bf840127998d4605c1dd15e5ba3ff8e20616b40c9debf81db"
       },
       {
-        "bytes": 7659,
+        "bytes": 7706,
         "path": "docs/schemas/BINARY.md",
-        "sha256": "sha256:227201b8d00d9650a7deff37732dbf7f2de082ce8fc3dddfbb0dedf1c1239668"
+        "sha256": "sha256:425190ba137ffd6bf938c854e2d30c4c12fe7f782f635bc5bead987b4133aa18"
+      },
+      {
+        "bytes": 718,
+        "path": "docs/schemas/answers/date.schema.json",
+        "sha256": "sha256:e8ed1962a62dbf2f7f3a1a1cb1da2bb8f4fefda0f94c3554d47f58cf5da09761"
+      },
+      {
+        "bytes": 945,
+        "path": "docs/schemas/answers/file.schema.json",
+        "sha256": "sha256:3a85adbceea5c6dcd8a2027880084fe8cb7e357b265fb95fe1c88b9bc2bcf95f"
+      },
+      {
+        "bytes": 691,
+        "path": "docs/schemas/answers/text.schema.json",
+        "sha256": "sha256:6ab7ba8e59023ad680b16ead28e911a2a666be37f7e67e6c598d0dff1771990f"
       },
       {
         "bytes": 829,
@@ -685,9 +776,9 @@
         "sha256": "sha256:65c1a119591a2b4149fa5ce0da128e4ed3c0e1d61763d1611b0448a7fa89465c"
       },
       {
-        "bytes": 9610,
+        "bytes": 9621,
         "path": "docs/schemas/graph.schema.json",
-        "sha256": "sha256:5f15774d541b510efd70db6b15a048f5249ddae8b7f1f687591359d2089b33e1"
+        "sha256": "sha256:980e13c14e9eb7d00f48652f8e9060fcdab0546e779d679f90edd7779079417a"
       },
       {
         "bytes": 9225,
@@ -710,9 +801,9 @@
         "sha256": "sha256:a867ab17167e06e801549f7c6e21cb4507e5409e202ee43bd29c8bff1a3ec18a"
       },
       {
-        "bytes": 22195,
+        "bytes": 22225,
         "path": "docs/schemas/probe-routing.json",
-        "sha256": "sha256:998dd2a9ca7ef04ecb89f3c29dd91283a0d6b8d7628a5f620ca004add17a3374"
+        "sha256": "sha256:a1f43ebd6208ab6e7d5a58f1fec22e74855e596458521d51725c6b4c1f17b5cd"
       },
       {
         "bytes": 11666,
@@ -723,6 +814,11 @@
         "bytes": 2236,
         "path": "docs/schemas/question.schema.json",
         "sha256": "sha256:f3cadb594f0f4c3c81d133f1c226a97422bde109715cb497dfdbdcd2bb05fc3f"
+      },
+      {
+        "bytes": 103230,
+        "path": "docs/schemas/questions.catalog.json",
+        "sha256": "sha256:4f4fd2ed73b4e9a4d384d9f9b3f69d9ecc3fa03d923b368172e62d2d16bd36e7"
       },
       {
         "bytes": 1355,
@@ -770,6 +866,21 @@
         "sha256": "sha256:25d4738f02955ecb7b372e097fe2cd6b61118a3cf041863430ff90745bf06ec6"
       },
       {
+        "bytes": 12988,
+        "path": "inputs/fixtures/questions.tokens.json",
+        "sha256": "sha256:dbf3e4de1af12b22b22ea846a6b44352a1f2ae1a69f485de599e2afaa1494b8e"
+      },
+      {
+        "bytes": 68,
+        "path": "inputs/fixtures/smoke.paths.json",
+        "sha256": "sha256:eb58a8e90e52c9fa4a45717c81363f292656d10e0e8ccf11176f056d76342e07"
+      },
+      {
+        "bytes": 463,
+        "path": "inputs/fixtures/smoke.paths.md",
+        "sha256": "sha256:a9a482ff92f266e021edda542f807a8661df21268a7d6dcc57215e954bbbd95f"
+      },
+      {
         "bytes": 6019,
         "path": "inputs/intake.json",
         "sha256": "sha256:708d2d1770820ddbdb5eaf9f3a306b854b52791e774cb5c89e817e47e869d205"
@@ -783,9 +894,14 @@
         "bytes": 1147,
         "path": "inputs/m3-request.json",
         "sha256": "sha256:191bca536d27704bd15817eb1858471189c12191791a935628d196f3422541ea"
+      },
+      {
+        "bytes": 18590,
+        "path": "inputs/make_questions.py",
+        "sha256": "sha256:a38d2bebf6179b59780d238eef2474edc838d6c181c5f99a40886d95d694cd54"
       }
     ],
-    "sha256": "sha256:224fc5caff424f9879e728f3982eecb65a788cf7f74a1232e3359433cac78833"
+    "sha256": "sha256:b0ccb0fe5551341c7a0a09cd0ee18b609873211c9a7a94a55977bfc72b209e5f"
   },
   "not_promoted": {
     "counts": {
@@ -798,11 +914,11 @@
         "action": "kept from baseline (concept variant not promoted)",
         "appendix_path": "APPENDIX/desk/docs/APP-MATRIX.md",
         "at_target_today": "differs",
-        "bytes": 4309,
+        "bytes": 4330,
         "concept_path": "docs/APP-MATRIX.md",
         "folder": ".",
         "kind": "parity",
-        "sha256": "sha256:2321bafae5924a752c07b25ce8ba5f05e0118c85e8dd2a4ab28feab297f971a7",
+        "sha256": "sha256:cb6dcf5a581560c56a115a3b1f5354a2d906b4bf9c1277da197d4c65fcec135f",
         "why": "a different file exists at the target; the baseline copy stays"
       },
       {
@@ -824,29 +940,29 @@
         "concept_path": "docs/CERTIFICATE.json",
         "folder": ".",
         "kind": "parity",
-        "sha256": "sha256:230a150db94bd72fb0bf1799db1d910e678efc245e4df175239358ad106e57cc",
+        "sha256": "sha256:f709e468ce37f380182d828329196c7565ad3e07eaeff179ac9d332d184184ab",
         "why": "frozen root bytes (graph.json, letter.pdf, CERTIFICATE.json); five-rooms-execution-plan.md:101, :141, :912"
       },
       {
         "action": "kept from baseline (concept variant not promoted)",
         "appendix_path": "APPENDIX/desk/docs/LOOP.md",
         "at_target_today": "differs",
-        "bytes": 1406,
+        "bytes": 1413,
         "concept_path": "docs/LOOP.md",
         "folder": ".",
         "kind": "parity",
-        "sha256": "sha256:2eca68427925f33e6f880da20cf81f5b15c44a25a0c3dabf7cc325e80c6b9a07",
+        "sha256": "sha256:2310513ea4b9a33d61da56e22f197761b068acdc410764a4430c2b9759058c99",
         "why": "a different file exists at the target; the baseline copy stays"
       },
       {
         "action": "kept from baseline (concept variant not promoted)",
         "appendix_path": "APPENDIX/desk/docs/MASTER.md",
         "at_target_today": "differs",
-        "bytes": 1642,
+        "bytes": 1649,
         "concept_path": "docs/MASTER.md",
         "folder": ".",
         "kind": "parity",
-        "sha256": "sha256:5a3c38ec1f85e8b013ce471ced147bc173a8ae52b3d635f8600d881cbf6323af",
+        "sha256": "sha256:e40d02b363cf310b1d4c47d5de2bb776e251b33e9a24f81d52dac82a3192dbd3",
         "why": "a different file exists at the target; the baseline copy stays"
       },
       {
@@ -864,33 +980,33 @@
         "action": "kept from baseline (concept variant not promoted)",
         "appendix_path": "APPENDIX/desk/docs/PASS-LOG.md",
         "at_target_today": "differs",
-        "bytes": 1373,
+        "bytes": 4506,
         "concept_path": "docs/PASS-LOG.md",
         "folder": ".",
         "kind": "parity",
-        "sha256": "sha256:f75635ddd9fbfff29efe155eb4548e2ec50a47d08e4622b502ff29a2d5e6c51c",
+        "sha256": "sha256:a84894fa4c6c4a11ab0fa4e8062c1dff3ccc286cb1f206ce18af88e640834292",
         "why": "a different file exists at the target; the baseline copy stays"
       },
       {
         "action": "kept from baseline (concept variant not promoted)",
         "appendix_path": "APPENDIX/desk/docs/PRD.md",
         "at_target_today": "differs",
-        "bytes": 3200,
+        "bytes": 3221,
         "concept_path": "docs/PRD.md",
         "folder": ".",
         "kind": "parity",
-        "sha256": "sha256:c9404e6ea90761c77828f7dd792ca74f5fc4aad9338b620189567f55ab886590",
+        "sha256": "sha256:3c4617ccec5a8efce163ddcf42030f7add636c6ecb6a0e77f1c2037e4b93247f",
         "why": "a different file exists at the target; the baseline copy stays"
       },
       {
         "action": "kept from baseline (concept variant not promoted)",
         "appendix_path": "APPENDIX/desk/docs/README.md",
         "at_target_today": "differs",
-        "bytes": 3729,
+        "bytes": 4540,
         "concept_path": "docs/README.md",
         "folder": ".",
         "kind": "parity",
-        "sha256": "sha256:c003b9c595e10aa6582d9d72e439b937cb99c757adf1dfbe0caf29b376d96a34",
+        "sha256": "sha256:8717a3800b8fe54f36bd2e1e81051018312d997bd53425ff6ffe9e54d24c8656",
         "why": "a different file exists at the target; the baseline copy stays"
       },
       {
@@ -919,11 +1035,11 @@
         "action": "kept from baseline (concept variant not promoted)",
         "appendix_path": "APPENDIX/desk/docs/design/BEHAVIOR.md",
         "at_target_today": "differs",
-        "bytes": 734,
+        "bytes": 741,
         "concept_path": "docs/design/BEHAVIOR.md",
         "folder": "design",
         "kind": "parity",
-        "sha256": "sha256:5d5ac877316416d2949cf9ad07f123badc96e32ddcc9460d5b6ea41cfe644877",
+        "sha256": "sha256:7d4ddaf401ab4d8a4c1d4cd607571dc866585a75cf8bd7b472a49bd1bb8bfa9a",
         "why": "a different file exists at the target; the baseline copy stays"
       },
       {
@@ -934,29 +1050,29 @@
         "concept_path": "docs/design/ERD.md",
         "folder": "design",
         "kind": "parity",
-        "sha256": "sha256:cc27cbf1cbcf101fce2e869bbd02706e42df57886adf06dd8e33e1882c82b422",
+        "sha256": "sha256:7218945bfb65f3cbbbe998c02d5c18b2ba1270a69f965c44d862757e39cda0d2",
         "why": "a different file exists at the target; the baseline copy stays"
       },
       {
         "action": "kept from baseline (concept variant not promoted)",
         "appendix_path": "APPENDIX/desk/docs/design/ToolDoc.tla.md",
         "at_target_today": "differs",
-        "bytes": 1139,
+        "bytes": 1146,
         "concept_path": "docs/design/ToolDoc.tla.md",
         "folder": "design",
         "kind": "parity",
-        "sha256": "sha256:09a306d5aa6577f5bcd2fb28c4278466d681f287ab7e0b13f59a2be14cccb8d4",
+        "sha256": "sha256:231d92c4c213b1b090cdc47ceffa989733fd3c91629c3743741e21ee9abf0a6d",
         "why": "a different file exists at the target; the baseline copy stays"
       },
       {
         "action": "kept from baseline (concept variant not promoted)",
         "appendix_path": "APPENDIX/desk/docs/design/UX-WIRE.md",
         "at_target_today": "differs",
-        "bytes": 1160,
+        "bytes": 1174,
         "concept_path": "docs/design/UX-WIRE.md",
         "folder": "design",
         "kind": "parity",
-        "sha256": "sha256:58d52548f17a388ed84ee4282a354300282573ce61c803bc3627fa2d5ebb8d1e",
+        "sha256": "sha256:43f21cc806710941ab4965c51b3a52abd1d42eb1a90400cdf9cb34fd4b777b03",
         "why": "a different file exists at the target; the baseline copy stays"
       },
       {
@@ -1029,22 +1145,22 @@
         "action": "kept from baseline (concept variant not promoted)",
         "appendix_path": "APPENDIX/desk/docs/design/frames/README.md",
         "at_target_today": "differs",
-        "bytes": 1083,
+        "bytes": 1090,
         "concept_path": "docs/design/frames/README.md",
         "folder": "design",
         "kind": "parity",
-        "sha256": "sha256:3f0fae68ec1925186b2d23547f13ccc9386646bd8660bcc1952ae6197e34363d",
+        "sha256": "sha256:7ff6bb989c3ceabe474411aa9030f8bb1360c4686ce65ccb7ad2f2a1b8b19bcb",
         "why": "a different file exists at the target; the baseline copy stays"
       },
       {
         "action": "kept from baseline (concept variant not promoted)",
         "appendix_path": "APPENDIX/desk/docs/design/state-machine.md",
         "at_target_today": "differs",
-        "bytes": 1077,
+        "bytes": 1084,
         "concept_path": "docs/design/state-machine.md",
         "folder": "design",
         "kind": "parity",
-        "sha256": "sha256:1179f8179b875a42bc25002a37d2d48ec1a1e21cc1a77bc8ea05b27ba482ebe3",
+        "sha256": "sha256:bfcee3ef724d61d678b7c2fe13540a2c238ea2792e263843cc9faafb40fad136",
         "why": "a different file exists at the target; the baseline copy stays"
       },
       {
@@ -1066,7 +1182,7 @@
         "concept_path": "docs/graph.json",
         "folder": ".",
         "kind": "parity",
-        "sha256": "sha256:a92eae529f368f87d3518f500c62419483eabfe48519b7a6f5ab69afd880fbc5",
+        "sha256": "sha256:902ef55fecaecf5a8eaa804453b63d76ffaff352a480cc3832dcb2c76c436f54",
         "why": "frozen root bytes (graph.json, letter.pdf, CERTIFICATE.json); five-rooms-execution-plan.md:101, :141, :912"
       },
       {
@@ -1077,18 +1193,18 @@
         "concept_path": "docs/letter.pdf",
         "folder": ".",
         "kind": "parity",
-        "sha256": "sha256:c3627fda15912ea5832d44cb15b3220cf9e6fefabd8feb54b6e5455d1c1cee83",
+        "sha256": "sha256:3f53252b7aeb3e028206d97cb77d77acea9a1ddf94edcae9fa0fc39489e77a22",
         "why": "frozen root bytes (graph.json, letter.pdf, CERTIFICATE.json); five-rooms-execution-plan.md:101, :141, :912"
       },
       {
         "action": "kept from baseline (concept variant not promoted)",
         "appendix_path": "APPENDIX/desk/docs/openapi.yaml",
         "at_target_today": "differs",
-        "bytes": 3474,
+        "bytes": 5602,
         "concept_path": "docs/openapi.yaml",
         "folder": ".",
         "kind": "parity",
-        "sha256": "sha256:52328f70a1376a4f4b55ebb1d5ff090a138cf22e73f4836a06dac84f84fc1a03",
+        "sha256": "sha256:40bdddc34c3afb05dfc73cda45ac869a02b7631e026231a9a47c928da24da9b9",
         "why": "a different file exists at the target; the baseline copy stays"
       },
       {
@@ -1099,7 +1215,7 @@
         "concept_path": "docs/out/CERTIFICATE.json",
         "folder": "out",
         "kind": "parity",
-        "sha256": "sha256:230a150db94bd72fb0bf1799db1d910e678efc245e4df175239358ad106e57cc",
+        "sha256": "sha256:f709e468ce37f380182d828329196c7565ad3e07eaeff179ac9d332d184184ab",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
@@ -1110,29 +1226,51 @@
         "concept_path": "docs/out/INDEX.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:82df2f7fcd2367ba4b2ac8bd272ecc9e43178843cecd78a6ad995e6dc7cf1f81",
+        "sha256": "sha256:0de1a32acb6e83dc843a84085fdc2d61ffd3edee82a49d835a8dface2de4d457",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
         "action": "kept from baseline (sealed)",
         "appendix_path": "APPENDIX/desk/docs/out/TRACE.txt",
         "at_target_today": "absent",
-        "bytes": 10025,
+        "bytes": 9800,
         "concept_path": "docs/out/TRACE.txt",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:44188750de4803aad44c5aa79cd658ced16f924ebb970f6e33e2f2d9f3e307a4",
+        "sha256": "sha256:7b5fe1ba3c356a32e3a01adde5e7252677a8949f6078fe1939d4e48e05a17b55",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
         "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/certificates/cert-0a1866a0d70ec754.json",
+        "appendix_path": "APPENDIX/desk/docs/out/certificates/cert-0372c0460ff0744a.json",
         "at_target_today": "absent",
-        "bytes": 3412,
-        "concept_path": "docs/out/certificates/cert-0a1866a0d70ec754.json",
+        "bytes": 2592,
+        "concept_path": "docs/out/certificates/cert-0372c0460ff0744a.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:c09e63e8d8b3fe1ed334b9e2b255a1d04b807a7978c9a49760680c3f6a8bd3c2",
+        "sha256": "sha256:646a3f2905d564bdc1379625ecc81f54622c00911906d654c90431ba5ae6c4ad",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/desk/docs/out/certificates/cert-10b0135a8a9155fa.json",
+        "at_target_today": "absent",
+        "bytes": 2601,
+        "concept_path": "docs/out/certificates/cert-10b0135a8a9155fa.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:fa53f1c2308b04d12a39f6163715a57429feb20f07168d2f91df95221bc768c5",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/desk/docs/out/certificates/cert-14dd15437f032d66.json",
+        "at_target_today": "absent",
+        "bytes": 3412,
+        "concept_path": "docs/out/certificates/cert-14dd15437f032d66.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:5cbd2f175890011d0ebe75fd8543331909bbae6cd4dcfca56cb8640060fafd13",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
@@ -1143,29 +1281,7 @@
         "concept_path": "docs/out/certificates/cert-2b125698c102f046.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:052b67d0f49bfacec9d83e2d3216c30b2a94ef3a94a1c757e7be11074c0eacf6",
-        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
-      },
-      {
-        "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/certificates/cert-314f1072cce51a25.json",
-        "at_target_today": "absent",
-        "bytes": 2621,
-        "concept_path": "docs/out/certificates/cert-314f1072cce51a25.json",
-        "folder": "out",
-        "kind": "extra",
-        "sha256": "sha256:2cba8185dd96d38e60f35dcb561067842397a7d8aee4e41e8f7aa30a0508afcd",
-        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
-      },
-      {
-        "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/certificates/cert-45177c8e7767baac.json",
-        "at_target_today": "absent",
-        "bytes": 2601,
-        "concept_path": "docs/out/certificates/cert-45177c8e7767baac.json",
-        "folder": "out",
-        "kind": "extra",
-        "sha256": "sha256:3043c8edc1df6ac244e61af5ac98e3a9a5e169f915c85604e3df8709daf855eb",
+        "sha256": "sha256:f9b133d550e43cb6b52bd80e8660b9abfa43bece773e38bfaa9c14456ffc815d",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
@@ -1176,7 +1292,7 @@
         "concept_path": "docs/out/certificates/cert-4bf171a91e0a0fd6.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:11b65dcf2dfcec5e44b20eb8827db413486ea3c362dbf24489671b70363de53a",
+        "sha256": "sha256:de2e139a6b383fb22b098b6ac8b4a1c687f6ed0cc7afaa95abbccf6d091d59f5",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
@@ -1187,51 +1303,51 @@
         "concept_path": "docs/out/certificates/cert-50d9be067026b67c.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:e613084481bc7d97bd12542accfada64c6148b4983d27aafb9e7127b3f556064",
+        "sha256": "sha256:0b2bac5e621df4b89a8e865818744e1187c7a5e9c2e90c60652616b4be3d74a3",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
         "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/certificates/cert-6608ce0250fe6eac.json",
-        "at_target_today": "absent",
-        "bytes": 2584,
-        "concept_path": "docs/out/certificates/cert-6608ce0250fe6eac.json",
-        "folder": "out",
-        "kind": "extra",
-        "sha256": "sha256:66a8ffd0d7c65c537ad8190d9639af0f0f4a0fd0deb94c1b149811068ff1f05e",
-        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
-      },
-      {
-        "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/certificates/cert-676e2bf0099c9b1a.json",
-        "at_target_today": "absent",
-        "bytes": 2592,
-        "concept_path": "docs/out/certificates/cert-676e2bf0099c9b1a.json",
-        "folder": "out",
-        "kind": "extra",
-        "sha256": "sha256:d653c9cf6f5b7f087d4b50fae4570c42330524323699b795c4cf66cd7ac73b07",
-        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
-      },
-      {
-        "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/certificates/cert-7bcf883a622a63de.json",
+        "appendix_path": "APPENDIX/desk/docs/out/certificates/cert-52ab4c156f54d8e4.json",
         "at_target_today": "absent",
         "bytes": 2480,
-        "concept_path": "docs/out/certificates/cert-7bcf883a622a63de.json",
+        "concept_path": "docs/out/certificates/cert-52ab4c156f54d8e4.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:99bc7478a7dbe7e9662eaea4b285d221d64404e0337e51bd29d5bff8daf93960",
+        "sha256": "sha256:d1b98a94f7a14f3a6478ec725a865878feb1480a6ff2146bab76c264b236f06f",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
         "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/certificates/cert-8bff77525cca4033.json",
+        "appendix_path": "APPENDIX/desk/docs/out/certificates/cert-5c93bf81f0f9edc6.json",
         "at_target_today": "absent",
-        "bytes": 2604,
-        "concept_path": "docs/out/certificates/cert-8bff77525cca4033.json",
+        "bytes": 2621,
+        "concept_path": "docs/out/certificates/cert-5c93bf81f0f9edc6.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:bb790c520a613c9824a22b6942675d074bfcf808c85e69c3632eb4275d8a0c33",
+        "sha256": "sha256:4ce8667247dc8d9a398dd0a5207459504e8b86a4f444f97eb547a821315d8d1b",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/desk/docs/out/certificates/cert-69e562edae1137aa.json",
+        "at_target_today": "absent",
+        "bytes": 2584,
+        "concept_path": "docs/out/certificates/cert-69e562edae1137aa.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:43c52ceae89985339aa4329654ca02fd46ffd7d4c53c9ffa80c638821cbb8906",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/desk/docs/out/certificates/cert-7b80b56839c4f188.json",
+        "at_target_today": "absent",
+        "bytes": 2604,
+        "concept_path": "docs/out/certificates/cert-7b80b56839c4f188.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:295edfa1846226aafbe2a92c593c3f4d719d24ddc7ea3b7bb3a1929a5f7355ab",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
@@ -1242,7 +1358,7 @@
         "concept_path": "docs/out/certificates/cert-8c4c4d0b0167018b.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:953d585f4318150454985661dcee54b63188e490f169f6390a64a8add0474dc6",
+        "sha256": "sha256:110fc99eaa166addce6c84d0520542d336710ab44986fad1b10169a9769d9e5d",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
@@ -1253,84 +1369,84 @@
         "concept_path": "docs/out/certificates/cert-c9ce3cd18d39fc01.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:3c14ca5ec719d751cfc459163179f88741b69a2800495eef3648720035363955",
+        "sha256": "sha256:4ce6672a61a17a08164e1739c52923e3cce5b9716bf29fbdfbe85ceaf1f5b543",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
         "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/envelopes/concept.desk.build-5b1f9c9f6851.json",
+        "appendix_path": "APPENDIX/desk/docs/out/envelopes/concept.desk.build-09e973815622.json",
         "at_target_today": "absent",
         "bytes": 3267,
-        "concept_path": "docs/out/envelopes/concept.desk.build-5b1f9c9f6851.json",
+        "concept_path": "docs/out/envelopes/concept.desk.build-09e973815622.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:39cf8d62308c1e16ccea444bba8b2519390e27d3c08362c5ce6ff68c74f81ecd",
+        "sha256": "sha256:1f0254f27eba1f4bcf316c9d3bcf65b16437fd2804f2a713feb92d572d7062a4",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
         "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m1.intake.certify-730b336e6a07.json",
+        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m1.intake.certify-7e5c735e7b6b.json",
         "at_target_today": "absent",
-        "bytes": 11400,
-        "concept_path": "docs/out/envelopes/m1.intake.certify-730b336e6a07.json",
+        "bytes": 11390,
+        "concept_path": "docs/out/envelopes/m1.intake.certify-7e5c735e7b6b.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:be110f6084894c8f2b88be86120000b7c1bba84dd7bfb3d30bc6daf2e5d5a3e1",
+        "sha256": "sha256:6ebe21c98617618511412a598ed691cdb08c6d35d1ffea4fbace83358d4f2473",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
         "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m2.ban.scan-0294994adba4.json",
+        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m2.ban.scan-6c2d4641cea3.json",
         "at_target_today": "absent",
         "bytes": 7474,
-        "concept_path": "docs/out/envelopes/m2.ban.scan-0294994adba4.json",
+        "concept_path": "docs/out/envelopes/m2.ban.scan-6c2d4641cea3.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:1c9971dd8f18fecd2e3ae5c29107808e89cad411f222fa38175593cfc3fd071a",
+        "sha256": "sha256:d816ae6a233d80fe0ea1d749f78701efded5a9b379a2e531725b751710bf24a9",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
         "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m2.cutoff.gate-62a61ae4b04c.json",
-        "at_target_today": "absent",
-        "bytes": 5227,
-        "concept_path": "docs/out/envelopes/m2.cutoff.gate-62a61ae4b04c.json",
-        "folder": "out",
-        "kind": "extra",
-        "sha256": "sha256:4a1116e28c40cd9216cd29931e7edb12283b0166fb808e8b27ede098409048ff",
-        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
-      },
-      {
-        "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m2.cutoff.gate-7a0719464ab8.json",
+        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m2.cutoff.gate-8d34f6458ffe.json",
         "at_target_today": "absent",
         "bytes": 4839,
-        "concept_path": "docs/out/envelopes/m2.cutoff.gate-7a0719464ab8.json",
+        "concept_path": "docs/out/envelopes/m2.cutoff.gate-8d34f6458ffe.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:04789d041a7d4c2fc539ff5e7d7566095db7fcbb269e9c594467e2ae8311701c",
+        "sha256": "sha256:1e410e7876f9bf579b14d970877d01d289a00e642bf7f31c31a8623deedc6442",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
         "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m2.grammar.conform-859b7e9eaf25.json",
+        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m2.cutoff.gate-f9a73a702e42.json",
         "at_target_today": "absent",
-        "bytes": 12438,
-        "concept_path": "docs/out/envelopes/m2.grammar.conform-859b7e9eaf25.json",
+        "bytes": 5227,
+        "concept_path": "docs/out/envelopes/m2.cutoff.gate-f9a73a702e42.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:a1109cb93101e7180ce262519d8879464b76197677f282ad9dee4dc7932f4fe4",
+        "sha256": "sha256:e35c6728c9098920cacfcece9df38f40ee1ce7ce4d82e57e01c17041ae3442e6",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
         "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m2.graph.collapse-903be4b3b2c1.json",
+        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m2.grammar.conform-e1d4816d492f.json",
+        "at_target_today": "absent",
+        "bytes": 12435,
+        "concept_path": "docs/out/envelopes/m2.grammar.conform-e1d4816d492f.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:3c8cfe55bd08d32c22eabf947a4c7726f5c9d5c64ae0ee5306e8e86b51998382",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m2.graph.collapse-f563939b7003.json",
         "at_target_today": "absent",
         "bytes": 6364,
-        "concept_path": "docs/out/envelopes/m2.graph.collapse-903be4b3b2c1.json",
+        "concept_path": "docs/out/envelopes/m2.graph.collapse-f563939b7003.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:33b7d8260cf12efb65a360588418f0e63fa6c7ac1e616382c8b4536ebb1f1866",
+        "sha256": "sha256:268999c0de2b5fe545379437fcc94a31202699ce3ec5ca1210a87dc0f10806b2",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
@@ -1341,29 +1457,40 @@
         "concept_path": "docs/out/envelopes/m2.graph.validate-b5819e0e0516.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:338beae79ae592bdb72db9b35163a8e176ccade684db0749a68e308ff60e7738",
+        "sha256": "sha256:0d1758b8b011a337518b469192bc9977ab06e95f1b540545a7bd7a25343de2d8",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
         "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m2.lineup.project-c5d06f7a2187.json",
+        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m2.lineup.project-5423f334d9f9.json",
         "at_target_today": "absent",
         "bytes": 6971,
-        "concept_path": "docs/out/envelopes/m2.lineup.project-c5d06f7a2187.json",
+        "concept_path": "docs/out/envelopes/m2.lineup.project-5423f334d9f9.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:9c00ca269ff8640e4ff458b5bb44d67f01e9ee63dcd94d5221660ee6df68e034",
+        "sha256": "sha256:7de403fc015094835cfab3825ece6972f8e4ab46aa592c28aebe5f9b8b2ff4b3",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
         "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m2.numerals.scan-76b07fc1be30.json",
+        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m2.numerals.scan-ac86bc0099c9.json",
         "at_target_today": "absent",
         "bytes": 5565,
-        "concept_path": "docs/out/envelopes/m2.numerals.scan-76b07fc1be30.json",
+        "concept_path": "docs/out/envelopes/m2.numerals.scan-ac86bc0099c9.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:dc7f18441e53de511f795df1ca68a5702c0b3b87102df949fb6b84af7481ec1a",
+        "sha256": "sha256:8b041c8dda4c264a8f6fc002eb51a547296232ef7dbe2842d0ad955c0eabccf0",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m3.xai.predict-1d122c4e2d0e.json",
+        "at_target_today": "absent",
+        "bytes": 4744,
+        "concept_path": "docs/out/envelopes/m3.xai.predict-1d122c4e2d0e.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:0df31d70ae96829b61e95b2c89f8569c95cbc26cad0dbb4c7137d67a843291c4",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
@@ -1374,18 +1501,7 @@
         "concept_path": "docs/out/envelopes/m3.xai.predict-937ddb5f270c.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:34d16a7d3c58787a8b4bcf028cd247446c930c7c75b30b4ad8fc31862c96d24b",
-        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
-      },
-      {
-        "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/envelopes/m3.xai.predict-a8116cd18edc.json",
-        "at_target_today": "absent",
-        "bytes": 4744,
-        "concept_path": "docs/out/envelopes/m3.xai.predict-a8116cd18edc.json",
-        "folder": "out",
-        "kind": "extra",
-        "sha256": "sha256:762d4dbef6adc0ab4ffe68af93a04ef1d0311f8358333411f4fa0363b2ad6bb6",
+        "sha256": "sha256:9715a4665a5276e87d0f4a3c383e21d7a0f65596e0ad76372c204b0f9cb99c79",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
@@ -1396,7 +1512,7 @@
         "concept_path": "docs/out/graph-rag.json",
         "folder": "out",
         "kind": "parity",
-        "sha256": "sha256:6a9651bd2e02a3b942a313145e9b2d3efdc24f2c0381334c6238e7d2455b6f3f",
+        "sha256": "sha256:e28fdf17723aff706f5799d24c8f1103b94e67de6d79953249639c7458f39875",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
@@ -1407,7 +1523,7 @@
         "concept_path": "docs/out/graph.json",
         "folder": "out",
         "kind": "parity",
-        "sha256": "sha256:a92eae529f368f87d3518f500c62419483eabfe48519b7a6f5ab69afd880fbc5",
+        "sha256": "sha256:902ef55fecaecf5a8eaa804453b63d76ffaff352a480cc3832dcb2c76c436f54",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
@@ -1418,18 +1534,18 @@
         "concept_path": "docs/out/letter.pdf",
         "folder": "out",
         "kind": "parity",
-        "sha256": "sha256:c3627fda15912ea5832d44cb15b3220cf9e6fefabd8feb54b6e5455d1c1cee83",
+        "sha256": "sha256:3f53252b7aeb3e028206d97cb77d77acea9a1ddf94edcae9fa0fc39489e77a22",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
         "action": "kept from baseline (sealed)",
-        "appendix_path": "APPENDIX/desk/docs/out/predictions/pred-65c46e61c81393c3.json",
+        "appendix_path": "APPENDIX/desk/docs/out/predictions/pred-831b5d20f875bd7e.json",
         "at_target_today": "absent",
-        "bytes": 1910,
-        "concept_path": "docs/out/predictions/pred-65c46e61c81393c3.json",
+        "bytes": 1916,
+        "concept_path": "docs/out/predictions/pred-831b5d20f875bd7e.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:6aa6104b83c7a651177d4e98fce23a605f92fc5f6058ff50ebdf695e4a16bdd1",
+        "sha256": "sha256:ac3b64f2c141baf354c73c10c74f78fb9b7a1b8526317d8a6c2873bb794a30a4",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
@@ -1469,11 +1585,11 @@
         "action": "kept from baseline (sealed)",
         "appendix_path": "APPENDIX/desk/docs/out/runs/m2.graph.validate.erd.json",
         "at_target_today": "absent",
-        "bytes": 6892,
+        "bytes": 6890,
         "concept_path": "docs/out/runs/m2.graph.validate.erd.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:89a468074a3be7b8c579e3e8184da23e8d73f41afc555acbb6032b22f6850d26",
+        "sha256": "sha256:35591b5fd81de1b71b7923369979ee0ce70abad0076a6ae3969efedbe2d7e720",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
@@ -1517,7 +1633,7 @@
         "concept_path": "docs/out/sources/source.json",
         "folder": "out",
         "kind": "parity",
-        "sha256": "sha256:c12b1697f1a504bb8c0ce8450178cd5ba88a801d375803747af5cf6b60170a16",
+        "sha256": "sha256:61ce53bb9bde5a7cb678121ef5dfd23944f9937079d480dedeee77839f7127a6",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
@@ -1528,7 +1644,7 @@
         "concept_path": "docs/out/tamper/graph.json",
         "folder": "out",
         "kind": "parity",
-        "sha256": "sha256:43c2430dea87c3dd7ee18ef7613c5a638c9ae3a9e2af2ba140c43a803ae01326",
+        "sha256": "sha256:b5e2033e466858b3a65d3cce5a9e809520cdea837b0d6f5c1d6c96172ea5c04b",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
@@ -1539,7 +1655,7 @@
         "concept_path": "docs/out/usefulness/tracn.desk.json",
         "folder": "out",
         "kind": "extra",
-        "sha256": "sha256:0ac29aadbb97672b3d3140bfd6403ecaa302a0fe094117e365454d19660ad26f",
+        "sha256": "sha256:a5ff6b4210d488336f33144a366994e29e838e7f8e7eee5356e6e2e30f365526",
         "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
       },
       {
@@ -1568,11 +1684,11 @@
         "action": "kept from baseline (concept variant not promoted)",
         "appendix_path": "APPENDIX/desk/docs/schemas/graph.schema.json",
         "at_target_today": "differs",
-        "bytes": 9610,
+        "bytes": 9621,
         "concept_path": "docs/schemas/graph.schema.json",
         "folder": "schemas",
         "kind": "parity",
-        "sha256": "sha256:5f15774d541b510efd70db6b15a048f5249ddae8b7f1f687591359d2089b33e1",
+        "sha256": "sha256:980e13c14e9eb7d00f48652f8e9060fcdab0546e779d679f90edd7779079417a",
         "why": "a different file exists at the target; the baseline copy stays"
       },
       {
@@ -1864,7 +1980,7 @@
       "circuits": [
         {
           "circuit": "m2.grammar.conform",
-          "content_hash": "sha256:feb79b8556e2533392677c7782f4fd6b6f27cb8d6f972f1dc6d0165218e412c7",
+          "content_hash": "sha256:81f388b74cae42db5a39a5d2a65da09aec7133df0991b1c3dd6f65c300a23718",
           "failed": [
             "C-GR3",
             "C-GR5"
@@ -1874,49 +1990,49 @@
         },
         {
           "circuit": "m2.graph.collapse",
-          "content_hash": "sha256:4ca016fec9da3704f07e063d1197263f0581b05185caca9332fdcb2b3adb8765",
+          "content_hash": "sha256:9e04efdbf6313d021004eab67a39540ac6e1eeedeae6e6fd50710819a9748d00",
           "failed": [],
           "findings": 1,
           "verdict": "PASS"
         },
         {
           "circuit": "m2.ban.scan",
-          "content_hash": "sha256:04df552ea74961150ac7156c356bb59f99523180833c1dba9a88815f9e499d18",
+          "content_hash": "sha256:6d2553dde106b702cb06b665807016103d9b74cf4b9e784fd437ae4b801b8013",
           "failed": [],
           "findings": 0,
           "verdict": "PASS"
         },
         {
           "circuit": "m2.cutoff.gate",
-          "content_hash": "sha256:0694959dc473ee714224177340a392c29f83999044a5b06467f55b2882924262",
+          "content_hash": "sha256:55abeada9664b6f0c45147b07c4bae02f55d70687f714b35d8f19d41e184f335",
           "failed": [],
           "findings": 0,
           "verdict": "PASS"
         },
         {
           "circuit": "m2.lineup.project",
-          "content_hash": "sha256:c3a9adf57a6f513a35dfcd0278300c2877b09cbbe8326f35c695e68f775f04b9",
+          "content_hash": "sha256:0e5057f78cd66dd9b57973e139a3e7a2ec030fddcf68becce713d94100737fec",
           "failed": [],
           "findings": 1,
           "verdict": "PASS"
         },
         {
           "circuit": "m2.letter.subset",
-          "content_hash": "sha256:4b11e92d314947c7bae6c9cfa41ab14f650b96f15b0845a37f700ec1a3f455ad",
+          "content_hash": "sha256:09715a6b50545553407d9c72ad66cd70a535f12abca983bde18f7e083254d580",
           "failed": [],
           "findings": 1,
           "verdict": "PASS"
         },
         {
           "circuit": "m2.pack.verify",
-          "content_hash": "sha256:9f0932930312a4029c37be4877c12c9f7facd069d9898aa307d181d22b44e3e0",
+          "content_hash": "sha256:c119344466f9c42e4b0aa63296eb66f0c3633160e68dd9f679c7fb2ef61eef94",
           "failed": [],
           "findings": 2,
           "verdict": "PASS"
         },
         {
           "circuit": "m2.numerals.scan",
-          "content_hash": "sha256:cda499ad87e1ef6748c70873a1985ee521da6f054e3160ad0168e0de9287409d",
+          "content_hash": "sha256:14c63fef924e1e0b2e33a3a6eacdbac244418c6def30847667604c0e7d069d72",
           "failed": [
             "C-NU2"
           ],
@@ -1925,20 +2041,20 @@
         },
         {
           "circuit": "m2.quote.in_bytes",
-          "content_hash": "sha256:cdc5b09b52040eabb9232ac4f50a6e5e7cd9a41fddfc4234ce5a73d65f45b8bb",
+          "content_hash": "sha256:9c95556c7fd2d58d99de5423beddf48a8649112ea5e5158ea688d9ac3c875570",
           "failed": [],
           "findings": 3,
           "verdict": "PASS"
         },
         {
           "circuit": "m2.probe.route",
-          "content_hash": "sha256:95ea0f3f892c71d080183d3b4978b421f317c25dc2cd094bd7a3b69e02d52d19",
+          "content_hash": "sha256:4f40f23ef72cf40e096ca59f7eb5d116da33dd31857bf0f9dab7026fb88105e9",
           "failed": [],
           "findings": 5,
           "verdict": "PASS"
         }
       ],
-      "definition_sha256": "sha256:b4a8145fdeb04d04de4f280568a6b5d2b141937a4bf355c6d18ebceba8624545",
+      "definition_sha256": "sha256:8e033b449ce7cf6e9c9418caeed2ba35b20dc7a9d387c1b705f213b415358bff",
       "graph": {
         "sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
         "source": "../inputs/erd.graph.json"
