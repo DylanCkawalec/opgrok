@@ -271,6 +271,12 @@ fn new_app_gets_mapping_pipefit_reuse_shelfbans_judges_and_catalog() {
     assert!(!im.contains("| K30 |"));
     assert!(im.contains("| K14 | POST | `/api/ledger/rooms/:id/answer` | `answerSave` | yes (expectedCcv) | no | TODO-justify"));
     assert!(im.contains("Matched 0 of 29"));
+    // G6 wording: 29 routes in total, /health and /mcp included (never "29 plus ...").
+    assert!(im.contains("has 29 routes in total, including `GET /health` and `POST /mcp` (27 under `/api/ledger`)"), "{im}");
+    assert!(!im.contains("plus `GET /health`"));
+    // Idempotency-Key / 428 are a proposed gap, never claimed as reused from room-kernel.
+    assert!(im.contains("| G1 | Idempotency-Key replay"));
+    assert!(im.contains("no: **proposed gap**"));
     // (d) shelfBans proposal from bans.json (+ forbiddenRelations), flagged while bans.json is a stub.
     let sb = read_json(&root.join("docs/pcvc/SHELF-BANS.proposal.json"));
     assert_eq!(sb["appId"], "tracn.ledger");

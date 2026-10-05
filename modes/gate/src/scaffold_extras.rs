@@ -549,6 +549,10 @@ pub const REUSE: &[Anchor] = &[
     Anchor { item: "room-kernel `market-maps.ts` `requires`", anchor: "`packages/room-kernel/src/market-maps.ts:24` `requires: MapNeed[]`; app helpers exist only for vdr, correction, desk, dispute, preprint, prior" },
 ];
 
+/// The proposed-gap row every Reuse table carries: room-kernel does not implement
+/// Idempotency-Key replay or 428-on-missing-ccv, so no concept may claim them as reused.
+pub const GAP_IDEMPOTENCY_ROW: &str = "| G1 | Idempotency-Key replay (200 stored / 409 `token_replayed`) and 428 on a missing `expectedCcv` | `packages/room-kernel/src/app.ts` @3863cca: no `Idempotency-Key` handling and no 428 (`tools/_source/room-kernel/PROVENANCE.md`; `modes/schemas/VALIDATION-v1.1.md`); the kernel enforces only `expectedCcv` 409 (`app.ts:623`) | no: **proposed gap** (not reused; the kernel does not have it) | The question-callback contract requires both; room-kernel does not implement them. Issue to raise in tracn-private-apps: add Idempotency-Key replay and 428-on-missing-ccv to the `createRoomApp` routes that move the room. |\n";
+
 /// IMPLEMENTATION.md: Reuse table + interface diff.
 pub fn implementation_md(
     concept: &str,
@@ -568,6 +572,9 @@ pub fn implementation_md(
             a.anchor
         ));
     }
+    // Never claimed as reused: room-kernel has no Idempotency-Key handling and no 428
+    // (tools/_source/room-kernel/PROVENANCE.md, modes/schemas/VALIDATION-v1.1.md).
+    s.push_str(GAP_IDEMPOTENCY_ROW);
     s.push_str("\nThe shelfBans proposal is `docs/pcvc/SHELF-BANS.proposal.json` (built from `docs/schemas/bans.json`).\n\n## Interface (`interfaceTable(slug)` vs `docs/openapi.yaml`)\n\n");
     let Some(k) = kernel else {
         s.push_str(&format!("TODO-fill: `{KERNEL_PIN}` (the pinned room-kernel interfaces.ts) was not found, so the route diff could not be generated.\n"));
@@ -589,7 +596,7 @@ pub fn implementation_md(
         .iter()
         .filter(|o| !kkeys.contains(&route_key(&o.0, &o.1, app)))
         .collect();
-    s.push_str(&format!("`interfaceTable('{app}')` has {} rows ({} under `/api/{app}`, plus `GET /health` and `POST /mcp`). `docs/openapi.yaml` has {} operations. Matched {} of {}; {} kernel routes missing from the OpenAPI; {} OpenAPI operations not in the table. Paths compare with `/apps/{app}` = `/api/{app}` and every path parameter equal.\n\n",
+    s.push_str(&format!("`interfaceTable('{app}')` has {} routes in total, including `GET /health` and `POST /mcp` ({} under `/api/{app}`). `docs/openapi.yaml` has {} operations. Matched {} of {}; {} kernel routes missing from the OpenAPI; {} OpenAPI operations not in the table. Paths compare with `/apps/{app}` = `/api/{app}` and every path parameter equal.\n\n",
         k.len(), k.iter().filter(|r| r.path.starts_with("/api/")).count(), ops.len(), matched, k.len(), k.len() - matched, extra.len()));
     s.push_str("| # | Method | Kernel route | operationId | Moves the room | In docs/openapi.yaml | Status |\n|---|---|---|---|---|---|---|\n");
     for (i, r) in k.iter().enumerate() {
