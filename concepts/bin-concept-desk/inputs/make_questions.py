@@ -88,9 +88,8 @@ TREE = {
                                     ("slot.05_absence.subsection_what_would_falsify", "the view needs what would falsify it")],
     "slot.03_measures.public_filing_via_pcvc": [("slot.04_view.contradiction_with_filing", "the filing extract may differ from the view's figure")],
 }
-# context overrides: the children of the source register read the pinned sources themselves. The
-# baseline routing puts p.25 sourceRegister on n.evidence, but the graph and the MAPPING carry it on
-# n.process (PASS-LOG: routing/graph mismatch, recorded, baseline routing not edited).
+# context overrides: the children of the source register read the pinned sources themselves
+# (the evidence pointers and hashes) and the register on the process node.
 PINNED = [{"node": "n.evidence", "properties": ["filingUri", "sha256"]}, {"node": "n.process", "properties": ["sourceRegister"]}]
 CONTEXT = {c: PINNED for c, _ in TREE["slot.00_root.source_register"]}
 EXTRA = {"slot.04_view.recommendation": [("slot.04_view.contradiction_with_filing", "the view states a figure the filing may contradict")]}

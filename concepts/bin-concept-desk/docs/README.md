@@ -2,6 +2,12 @@
 
 What is the view, and which figures are locked?
 
+**What it does.** An analyst writes a desk note: a question, a view, and the figures behind it. Desk Note only lets a figure into the note when it is locked to a source (a pinned file, a filing, or the owner's model file), prints every missing figure as a typed gap instead of a guess, and refuses a price target unless a model file locks it. The result is a sealed note (PDF plus a signed data pack) that a reviewer can verify without trusting the app.
+
+**What the analyst sees.** The note's face: 24 slots, 10 required. The analyst is asked only when nothing else can answer: each slot first tries the analyst's earlier locked work (core memory), then the deterministic checks, then the one public lookup (an EDGAR filing pointer, always Draft), and only then the analyst's own note.
+
+Terms used below: *Mode 1* = the binary that certifies a claim against a pinned source; *Mode 2* = pure rule checks; *ERD* = the note's entity graph; *PCVC* = the research service a room may call for a public lookup (it never writes a Saved value here); *Absence* = a typed "not known" that is a complete answer.
+
 ## Identity
 
 | Field | Value |
