@@ -1,0 +1,177 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.cutoff.gate",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.cutoff.gate.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app_definition",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "sources",
+        "type": "bool",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.cutoff.gate.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "cutoff",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "dated_locked_values",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app_definition": {
+      "app": "cap",
+      "definition_sha256": "sha256:4d781cd3ece8c9bbe2d8f0ec9ff76293990d89136ad459a2076546fc6c10acdf",
+      "files": {
+        "api requirement.txt": "sha256:a0c4c1d9dd21d96e5414a8c3819769daf3fd29e6bfd721b96fda239266feab7d",
+        "schemas/bans.json": "sha256:e7cb4d3da55fbffe7961a43b5bc3b02abf8f43f1aea436076da57af189c3aa51",
+        "schemas/entities.csv": "sha256:90f9a4d72faddc7bbfbef05d82e54e8cbb7eaacf8d738a654b47ab524beb9786",
+        "schemas/graph.schema.json": "sha256:8bb4a1752c8a7409f2285130f27e563e33b27b65696fad220b68c5cad818a93c",
+        "schemas/guide.catalog.json": "sha256:d56f6e29b26d8005a267436b45ea8546cff9f91514884e56e2b2aec550f9f1e5",
+        "schemas/packet-schema.json": "sha256:3f86b6663b487239291264f325f540dd44d67b218c0a5b8c6d642b79fc1d5faf",
+        "schemas/probes.catalog.json": "sha256:48afb8c88a7d73c632aec1504a6f6de314cf1102251fc094f79496cd6b17b287",
+        "schemas/relations.catalog.csv": "sha256:3053330a70435c23f4c4c39b6fd8123d71f2db124d0cb516399f08c0294e6407",
+        "schemas/slots.catalog.csv": "sha256:f77e8cf71ba5f286e6deb3445523814392be790648c9634fa8832f33765df3ad"
+      },
+      "kinds": 16,
+      "probes": 15,
+      "profile": "canonical",
+      "relations": 24,
+      "slots": 12
+    },
+    "graph": {
+      "sha256": "sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242",
+      "source": "concepts/bin-concept-cap/inputs/erd.graph.json"
+    },
+    "sources": false
+  },
+  "output": {
+    "app": "cap",
+    "cutoff": "2026-10-02",
+    "dated_locked_values": 39,
+    "findings": [],
+    "rules": [
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-CU1",
+        "items": [],
+        "what": "the graph has an ISO-8601 evidence cutoff"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-CU2",
+        "items": [],
+        "what": "no locked element is dated after the cutoff"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-CU3",
+        "items": [],
+        "what": "no locked node cites a source observed after the cutoff"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-CU1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "the graph has an ISO-8601 evidence cutoff"
+    },
+    {
+      "constraint_id": "C-CU2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no locked element is dated after the cutoff"
+    },
+    {
+      "constraint_id": "C-CU3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no locked node cites a source observed after the cutoff"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "concepts/bin-concept-cap/inputs/erd.graph.json: cutoff Some(\"2026-10-02\"), 39 dated values on locked elements.",
+    "next_actions": [],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2cutoffgate"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.cutoff.gate-54cc70cf8e7b",
+    "latency_class": "local-compute",
+    "wall_time_us": 51,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 50,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 51,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:64dce569109485450cccc09c9a15134f5ddef780f043dcf4c7835b385e7ac670"
+}

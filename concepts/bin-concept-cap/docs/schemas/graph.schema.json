@@ -65,7 +65,9 @@
     "lineup",
     "asOf",
     "fdBasis",
-    "ownershipFd"
+    "ownershipFd",
+    "value",
+    "lockId"
   ],
   "nodeKinds": [
     "company",
@@ -453,6 +455,7 @@
     "pcvc"
   ],
   "letterRule": "The packet is a subset of the graph. Every printed numeral traces to a computed or extracted value (m2.numerals.scan).",
+  "printRule": "value is a node's one printed figure: a copy of one of its declared properties (holding shares, holder FD %, pool available, grant options outstanding, instrument amount, class preference, 409A FMV, statement reported), never a new datum. lockId names the intake claim whose Mode 1 certificate certifies it; the letter prints that certificate on the same line. value and lockId are shared spellings, so MAPPING covers the property they copy.",
   "project": "project(graph) walks lineup and fails when a printed id is missing from nodes or edges.",
   "memory": "lineup ids whose share is workspace or pointer. Draft stays out. Scenario (profile-only) ids sit in omit.",
   "helperRule": "A helper return is Draft. It is not an edge until the owner locks it.",

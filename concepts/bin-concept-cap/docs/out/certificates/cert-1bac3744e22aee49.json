@@ -1,0 +1,94 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-1bac3744e22aee49",
+  "claim": {
+    "claim_id": "cap.c46.grant-4",
+    "text": "Grant g.4 has 150,000 options granted (plan extract); 150,000 remain outstanding",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "tracn.cap",
+    "graph_source": "concepts/bin-concept-cap/inputs/erd.graph.json",
+    "graph_sha256": "sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242",
+    "entity_ids": [
+      "n.g.4"
+    ],
+    "relation_ids": [
+      "e.src.g.4"
+    ]
+  },
+  "intake": {
+    "intake_id": "cap-intake-ferrow-2026-09-30",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:bc8a56c43349f7bbe6741477d4c60cc25eb55446c750abd5bd1062dc1fbfca98"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "ferrow-equity-plan",
+    "uri": "sources/ferrow-equity-plan-extract.csv",
+    "version": "1",
+    "sha256": "sha256:ae42ce8ca5a490b566b359ee6ddd791925a1c8aa0262879bdb3f8a31ba9d8538"
+  },
+  "binary": {
+    "name": "bin-concept-cap",
+    "version": "0.0.1",
+    "mode": "mode1",
+    "git_commit": "c006fe5633bd800ea130c9c31522e7426e39c2c2-dirty",
+    "content_hash": "sha256:83ae6730ac70520147f89deebffcf21ef3c2d776ab3ffc61a0b0ebc3c0ce0401"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "2 ERD id(s) resolve in tracn.cap",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "ferrow-equity-plan 1108 bytes, pin sha256:ae42ce8ca5a490b566b359ee6ddd791925a1c8aa0262879bdb3f8a31ba9d8538 verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "40 rows typed against ferrow-equity-plan.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "1 row(s) match {\"id\": \"g.4\", \"record\": \"grant\", \"term\": \"shares\"}",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "compare",
+        "detail": "field `value`: expected 150000 observed \"150000\" (tolerance 0)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "expected": 150000,
+    "field": "value",
+    "observed": "150000",
+    "row": {
+      "id": "g.4",
+      "record": "grant",
+      "term": "shares",
+      "value": "150000"
+    }
+  },
+  "verdict": "certified",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T20:00:00Z",
+    "source_as_of": "2026-08-15"
+  },
+  "certificate_sha256": "sha256:b8bc5882b92f841741c43090e98cfe4df399161bbb4af870a90091cd80a8a38a"
+}

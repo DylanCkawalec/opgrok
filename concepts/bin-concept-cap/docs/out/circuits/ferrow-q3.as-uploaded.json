@@ -250,6 +250,20 @@
       "verdict": "gap"
     },
     {
+      "circuit": "cap.authorized.cover",
+      "findings": [
+        {
+          "code": "fd_inputs_unreconciled",
+          "detail": {
+            "ledger": "cap.ledger.reconcile has open findings (q7)"
+          },
+          "subject": "company:ferrow-systems",
+          "verdict": "blocked"
+        }
+      ],
+      "verdict": "blocked"
+    },
+    {
       "circuit": "cap.safe.convert",
       "findings": [
         {
@@ -378,6 +392,7 @@
       "verdict": "blocked"
     }
   ],
+  "run": "as-uploaded",
   "spec": "tracn.cap.circuits.v1",
   "supersedeP1": false,
   "synthetic": true

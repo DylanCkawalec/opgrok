@@ -340,6 +340,49 @@
       "verdict": "gap"
     },
     {
+      "circuit": "cap.authorized.cover",
+      "findings": [
+        {
+          "code": "authorized_covers",
+          "detail": {
+            "asConvertedPreferred": "7055555",
+            "authorized": "25000000",
+            "conversionBasis": "none: no owner-locked scenario (q8); SAFEs and notes are not counted",
+            "headroom": "7344445",
+            "instrumentConversions": "0",
+            "issued": "8060000",
+            "poolUnissued": "2540000",
+            "required": "17655555"
+          },
+          "subject": "class:common",
+          "verdict": "pass"
+        },
+        {
+          "code": "authorized_covers",
+          "detail": {
+            "authorized": "6000000",
+            "headroom": "0",
+            "issued": "6000000",
+            "required": "6000000"
+          },
+          "subject": "class:seed",
+          "verdict": "pass"
+        },
+        {
+          "code": "authorized_covers",
+          "detail": {
+            "authorized": "1055555",
+            "headroom": "0",
+            "issued": "1055555",
+            "required": "1055555"
+          },
+          "subject": "class:seed1",
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
       "circuit": "cap.safe.convert",
       "findings": [
         {
@@ -513,6 +556,7 @@
       "verdict": "contradiction"
     }
   ],
+  "run": "after-q7",
   "spec": "tracn.cap.circuits.v1",
   "supersedeP1": true,
   "synthetic": true

@@ -1,0 +1,132 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "concept.cap.build",
+  "circuit_version": "0.0.1",
+  "mode": "mode1",
+  "input_schema": {
+    "id": "concept.build.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "concept",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "intake_digest",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "erd_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "derived_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "concept.build.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "pack_certificate_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "members",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "certificates",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "predictions",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "usefulness",
+        "type": "number",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "concept": "bin-concept-cap",
+    "derived_sha256": "sha256:4ff399f097e570e559c115f79f3da8f89862a48fb2f2cdfecf2f33e2f4e2cffe",
+    "erd_sha256": "sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242",
+    "intake_digest": "sha256:bc8a56c43349f7bbe6741477d4c60cc25eb55446c750abd5bd1062dc1fbfca98"
+  },
+  "output": {
+    "certificates": 70,
+    "members": {
+      "graph-rag.json": "sha256:40d6337003b823518d3c092dbb17a94caa0ce3f688b5484d36776f02616fbbdc",
+      "graph.json": "sha256:63695b368ef4d38e2bea0f05b14c5df8f0502a27bc87898478fac9b56815569f",
+      "letter.pdf": "sha256:19f37e842a77778f2d6fceb9df477f33c09272a43c8a5adc378e69187b054f61",
+      "sources/source.json": "sha256:2e57069bb71ac6d3544044629a92c57a76566560bcac092324d51bfff207dc32"
+    },
+    "pack_certificate_sha256": "sha256:ba3bbc87ae63079c6df131a6259944a142d1a689d52fb4bbe5abca77f09701f7",
+    "predictions": 0,
+    "usefulness": 0.3617021276595745
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-PK1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "pack certificate verifies, tamper/ fails closed, root copies equal out/"
+    },
+    {
+      "constraint_id": "C-PK2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "pcvcSavedWrites is 0: no element without a certified certificate is marked as fact"
+    },
+    {
+      "constraint_id": "C-PK3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every FACTS figure in letter.pdf names its node's certified certificate (the build refuses otherwise)"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "bin-concept-cap: 70 certificates, 0 predictions, usefulness 0.3617021276595745",
+    "next_actions": [
+      "Run `opgrok-m4 verify concepts/bin-concept-cap --baseline <APPENDIX>` for the APPENDIX parity readiness report."
+    ],
+    "read_first": [
+      "concepts/bin-concept-cap/docs/schemas/BINARY.md"
+    ]
+  },
+  "telemetry": {
+    "run_id": "concept-cap-ba3bbc87ae63",
+    "latency_class": "external-feed-io",
+    "wall_time_us": 0,
+    "transitions": [],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:5ecdc7880dda6bcc9af4efe4d146d931df63741b956ca2c90ab60aa30daf3f5f"
+}
