@@ -9,17 +9,17 @@ Baseline (read-only): `/workspace/bot/APPENDIX-baseline/APPENDIX`, app `desk`, t
 | P1 | parity | baseline app resolved (declared vs nearest) | PASS | declared `desk`; nearest by path overlap: correction 0.05, desk 0.05, dispute 0.05 |
 | P2 | parity | every baseline doc/folder present at the same path | PASS | 49 of 49 baseline paths present (43 files, 6 folders in APPENDIX/desk/docs) |
 | P3 | parity | baseline pin in CONCEPT.json matches the baseline on disk | PASS | APPENDIX/desk/docs tree sha256:6228f144176ba2a5d633a0a4589350a5546f93332622087dc140f69c333c815e |
-| I1 | integrity | sha256 manifest of every doc, output, input and crate file | PASS | 1039 files, manifest sha256:70ce0ca8dcd488db912a73c9ef13ecdd9fed9e3f99490e60afd654c0a9f68550 |
+| I1 | integrity | sha256 manifest of every doc, output, input and crate file | PASS | 1039 files, manifest sha256:2d775cb8f2f7f12b1867c1421364dfbc05941c4521e3ded600608a6ba7cf9481 |
 | I2 | integrity | every claim certificate and prediction verifies; certificates name the concept binary | PASS | 83 certificates, 1 predictions |
 | I3 | integrity | every envelope in out/ verifies (content hash + seal rules) | PASS | 176 envelopes |
-| I4 | integrity | concept pack verifies, tamper/ fails closed, root copies equal out/ | PASS | spec v2, 4 members, 83 claim certificates, sha256:a402af531b7ed123cf2a5fc95d2981be8c8c2e3158747e9b3425748421614d26 |
+| I4 | integrity | concept pack verifies, tamper/ fails closed, root copies equal out/ | PASS | spec v2, 4 members, 83 claim certificates, sha256:79040e13bb0227baa00585624ae58bd59600c94af5644b3674aabca980c82842 |
 | I5 | integrity | schema docs validate: JSON/CSV parse, instances match schemas, grammar, probe routing | PASS | 41 probes routed; 855 JSON/CSV docs parsed, 155 instances validated |
 | Q1 | quality | binary/schema docs beyond parity are present | PASS | 7 of 7 required binary docs; 859 files beyond the baseline app |
 | Q2 | quality | usefulness score recorded, current, and reproducible (Mode 2 recompute) | PASS | tracn.update: usefulness 0.898 (123 of 137 backed), backed vs generated 0.953 |
 | Q3 | quality | no generated-only claim is presented as a fact | PASS | 1 predictions checked, letter and prose scanned |
 | Q4 | quality | links resolve inside the proposed doc set | PASS | 115 local links checked, 0 external links listed but not fetched (no network in the parity check) |
 | Q5 | quality | traces recorded and every certificate indexed | PASS | 7 trace blocks, 83 certificates indexed |
-| Q6 | quality | no scaffold stubs left (the concept's own content, not template text) | PASS | 902 proposed files scanned for SCAFFOLD-STUB |
+| Q6 | quality | no scaffold stubs left (the concept's own content, not template text) | PASS | 902 proposed files scanned for SCAFFOLD-STUB and TODO-fill, TODO-justify, TODO-judgment |
 | Q7 | quality | S0 Mode 2 circuits on the concept's own definition + ERD: no defect beyond the baseline app's (D-1..D-12) | PASS | 10/10 circuits PASS on the concept; 0 inherited, 0 new, 0 fixed vs no baseline app (new app: must fail none); D-items: D-6 present; D-12 clear (no ownerOnly list declared; C-PR3 covers origin=owner only) |
 | M4-RO | read-only | baseline untouched by this run (tree hash before == after) | PASS | 324 entries, sha256:d069bab8c7be4409ddf89794d93a8f17aa6871255ec5edb823fb31317d571d34 |
 
@@ -107,6 +107,6 @@ Baseline (read-only): `/workspace/bot/APPENDIX-baseline/APPENDIX`, app `desk`, t
 | D-11 | member-count drift between plans (document) |  | not machine-checked (document drift) |
 | D-12 | owner-only declarations routed to search or generation | C-PR3 | clear (no ownerOnly list declared; C-PR3 covers origin=owner only) |
 
-Manifest of 1039 files (docs, inputs, crate, CONCEPT.json): `sha256:70ce0ca8dcd488db912a73c9ef13ecdd9fed9e3f99490e60afd654c0a9f68550`. Full list in READINESS.json.
+Manifest of 1039 files (docs, inputs, crate, CONCEPT.json): `sha256:2d775cb8f2f7f12b1867c1421364dfbc05941c4521e3ded600608a6ba7cf9481`. Full list in READINESS.json.
 
 The parity check wrote only this report. It never writes to the baseline.
