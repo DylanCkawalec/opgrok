@@ -6,7 +6,7 @@ TRACE cert-62b4f6300f588b46
   verdict        Certified   provenance Source
   erd            update  entities ["n.kpi.q3.runway"]  relations ["e.mi.q3.runway", "e.der.q3.runway.q3.cash", "e.der.q3.runway.q3.burn"]
                  graph concepts/bin-concept-update/inputs/erd.graph.json  sha256:1d66330c3b4d4150f5039b376e164448fc4521312d3779a70320c06c0abf8e88
-  produced by    bin-concept-update 0.1.0 (mode1)  commit 32cf4e19d50abd3a14f1ed75aba51de1a282a7f1  binary sha256:a29f3322d978182353edd134215f3ddb54efcad6d2ecce49b3d68a632a766e89
+  produced by    bin-concept-update 0.1.0 (mode1)  commit 47a29f0f3333ad4729ea7b24b03696c594b5fe92-dirty  binary sha256:1a4d010a643ca49c41938b27dcd2f88ddcc9ed0cf2a98bf8b509aa317c457b18
                  identical to the binary running this trace
   intake         update-intake-contradiction-2026-Q3  digest sha256:40b4d6f02050f0af8fcdc45d798ba878424c504e5eb7a9c0d813dd166e167f7c  observed 2026-10-03T03:00:00Z
   source         dataset update-kpi-derived v1  datasets/update-kpi-derived.v1.csv  sha256:dbe94410fc696dcb073cb7dffa77cf302efbf1ad48b86f9153c73f0810a526da  as-of 2026-10-02
@@ -18,7 +18,7 @@ TRACE cert-62b4f6300f588b46
      5. compare           ok    field `value`: expected 15.8 observed "15.8" (tolerance 0)
   result         {"expected":15.8,"field":"value","observed":"15.8","row":{"as_of":"2026-09-30","attribute":"runway.months","note":null,"period":"2026-Q3","source":"update.kpi.runway@ae80e1a703f1","subject":"ferrow-systems","unit":"months","value":"15.8"}}
   issued         2026-10-03T20:00:00-07:00
-  sha256         sha256:cbbc080c7e78ffe92905c501f0af096a4430e517d92bb3e50342220dfb7d4735
+  sha256         sha256:555821990b204861162310310ed94f97f8746e9660dfe4813495374e875e92e9
   run envelope   envelopes/m1.intake.certify-61f8961d1cb7.json  sha256:61f8961d1cb72afc32705d2544e02d55f214e2e56bb53d5e16aac7457f382b0c
   reproduce      bin-concept-update certify --intake concepts/bin-concept-update/inputs/intake.json --manifest concepts/bin-concept-update/inputs/feeds.json --store concepts/bin-concept-update/docs/out
 
@@ -30,7 +30,7 @@ TRACE cert-250b9336cd032f8a
   verdict        Refuted   provenance Source
   erd            update  entities ["n.st.runway"]  relations ["e.st.runway"]
                  graph concepts/bin-concept-update/inputs/erd.graph.json  sha256:1d66330c3b4d4150f5039b376e164448fc4521312d3779a70320c06c0abf8e88
-  produced by    bin-concept-update 0.1.0 (mode1)  commit 32cf4e19d50abd3a14f1ed75aba51de1a282a7f1  binary sha256:a29f3322d978182353edd134215f3ddb54efcad6d2ecce49b3d68a632a766e89
+  produced by    bin-concept-update 0.1.0 (mode1)  commit 47a29f0f3333ad4729ea7b24b03696c594b5fe92-dirty  binary sha256:1a4d010a643ca49c41938b27dcd2f88ddcc9ed0cf2a98bf8b509aa317c457b18
                  identical to the binary running this trace
   intake         update-intake-contradiction-2026-Q3  digest sha256:40b4d6f02050f0af8fcdc45d798ba878424c504e5eb7a9c0d813dd166e167f7c  observed 2026-10-03T03:00:00Z
   source         dataset update-kpi-derived v1  datasets/update-kpi-derived.v1.csv  sha256:dbe94410fc696dcb073cb7dffa77cf302efbf1ad48b86f9153c73f0810a526da  as-of 2026-10-02
@@ -42,7 +42,7 @@ TRACE cert-250b9336cd032f8a
      5. compare           FAIL  field `value`: expected 18.0 observed "15.8" (tolerance 0)
   result         {"expected":18.0,"field":"value","observed":"15.8","row":{"as_of":"2026-09-30","attribute":"runway.months","note":null,"period":"2026-Q3","source":"update.kpi.runway@ae80e1a703f1","subject":"ferrow-systems","unit":"months","value":"15.8"}}
   issued         2026-10-03T20:00:00-07:00
-  sha256         sha256:e7c774569bfad9c8ea58bb7eda8c628547cbb65be15a7288e25ddf67b7c33ece
+  sha256         sha256:d35dc8ed737dd605adc585a37d7a72745a261157b420f9be5a451877416edef1
   run envelope   envelopes/m1.intake.certify-61f8961d1cb7.json  sha256:61f8961d1cb72afc32705d2544e02d55f214e2e56bb53d5e16aac7457f382b0c
   reproduce      bin-concept-update certify --intake concepts/bin-concept-update/inputs/intake.json --manifest concepts/bin-concept-update/inputs/feeds.json --store concepts/bin-concept-update/docs/out
 
@@ -54,7 +54,7 @@ TRACE cert-477effd84eaece45
   verdict        Inconclusive   provenance Source
   erd            update  entities ["n.kpi.q3.customers", "n.st.customers"]  relations ["e.mi.q3.customers", "e.src.q3.customers", "e.st.customers", "e.blk.customers"]
                  graph concepts/bin-concept-update/inputs/erd.graph.json  sha256:1d66330c3b4d4150f5039b376e164448fc4521312d3779a70320c06c0abf8e88
-  produced by    bin-concept-update 0.1.0 (mode1)  commit 32cf4e19d50abd3a14f1ed75aba51de1a282a7f1  binary sha256:a29f3322d978182353edd134215f3ddb54efcad6d2ecce49b3d68a632a766e89
+  produced by    bin-concept-update 0.1.0 (mode1)  commit 47a29f0f3333ad4729ea7b24b03696c594b5fe92-dirty  binary sha256:1a4d010a643ca49c41938b27dcd2f88ddcc9ed0cf2a98bf8b509aa317c457b18
                  identical to the binary running this trace
   intake         update-intake-contradiction-2026-Q3  digest sha256:40b4d6f02050f0af8fcdc45d798ba878424c504e5eb7a9c0d813dd166e167f7c  observed 2026-10-03T03:00:00Z
   source         dataset ferrow-ledger v1  datasets/ferrow-ledger.v1.csv  sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691  as-of 2026-10-02
@@ -65,40 +65,40 @@ TRACE cert-477effd84eaece45
      4. dataset.match     FAIL  0 row(s) match {"attribute": "customers", "period": "2026-09", "subject": "ferrow-systems"}
   result         {"matches":0,"reason":"no matching row"}
   issued         2026-10-03T20:00:00-07:00
-  sha256         sha256:351b932f192a6133459d927f8f03850724f0af7a5fa7bb4fa9c0f8c7b76f4a07
+  sha256         sha256:4f24fae907468163a6af65e3a45d73e07fb3c48cf5b4cf6ea621ace10fdd4e09
   run envelope   envelopes/m1.intake.certify-61f8961d1cb7.json  sha256:61f8961d1cb72afc32705d2544e02d55f214e2e56bb53d5e16aac7457f382b0c
   reproduce      bin-concept-update certify --intake concepts/bin-concept-update/inputs/intake.json --manifest concepts/bin-concept-update/inputs/feeds.json --store concepts/bin-concept-update/docs/out
 
 $ bin-concept-update trace n.kpi.q3.runway
 TRACE ERD element n.kpi.q3.runway
-  certificate    cert-62b4f6300f588b46  Certified/Source  by bin-concept-update@0.1.0 (32cf4e19d50abd3a14f1ed75aba51de1a282a7f1)  certificates/cert-62b4f6300f588b46.json
+  certificate    cert-62b4f6300f588b46  Certified/Source  by bin-concept-update@0.1.0 (47a29f0f3333ad4729ea7b24b03696c594b5fe92-dirty)  certificates/cert-62b4f6300f588b46.json
                  "Runway at Q3 2026 is 15.8 months (bank cash / T3M burn, floored)"
   fact?          yes — backed by a verified certified certificate
   explain more   opgrok-m1 trace <certificate-id> --store concepts/bin-concept-update/docs/out
 
 $ bin-concept-update trace e.c.q2.cash
 TRACE ERD element e.c.q2.cash
-  certificate    cert-b3d6a5f4e0c02d50  Certified/Source  by bin-concept-update@0.1.0 (32cf4e19d50abd3a14f1ed75aba51de1a282a7f1)  certificates/cert-b3d6a5f4e0c02d50.json
+  certificate    cert-b3d6a5f4e0c02d50  Certified/Source  by bin-concept-update@0.1.0 (47a29f0f3333ad4729ea7b24b03696c594b5fe92-dirty)  certificates/cert-b3d6a5f4e0c02d50.json
                  "Sealed Q2 2026 cash vs the June bank statement: mismatch"
-  certificate    cert-d17a99f1f7243bfb  Certified/Source  by bin-concept-update@0.1.0 (32cf4e19d50abd3a14f1ed75aba51de1a282a7f1)  certificates/cert-d17a99f1f7243bfb.json
+  certificate    cert-d17a99f1f7243bfb  Certified/Source  by bin-concept-update@0.1.0 (47a29f0f3333ad4729ea7b24b03696c594b5fe92-dirty)  certificates/cert-d17a99f1f7243bfb.json
                  "The owner acknowledged contradiction e.c.q2.cash (both figures print)"
   fact?          yes — backed by a verified certified certificate
   explain more   opgrok-m1 trace <certificate-id> --store concepts/bin-concept-update/docs/out
 
 $ bin-concept-update trace n.gap.customers
 TRACE ERD element n.gap.customers
-  certificate    cert-98bc8cf84975024b  Certified/Source  by bin-concept-update@0.1.0 (32cf4e19d50abd3a14f1ed75aba51de1a282a7f1)  certificates/cert-98bc8cf84975024b.json
+  certificate    cert-98bc8cf84975024b  Certified/Source  by bin-concept-update@0.1.0 (47a29f0f3333ad4729ea7b24b03696c594b5fe92-dirty)  certificates/cert-98bc8cf84975024b.json
                  "The owner recorded the customers gap: September CRM export not attached"
   fact?          yes — backed by a verified certified certificate
   explain more   opgrok-m1 trace <certificate-id> --store concepts/bin-concept-update/docs/out
 
-$ bin-concept-update trace pred-ebb8e0066d082a7b   # a GENERATED prediction (uncertified prose draft), never a fact
-TRACE pred-ebb8e0066d082a7b  (GENERATED — not a fact)
-  file           predictions/pred-ebb8e0066d082a7b.json
+$ bin-concept-update trace pred-7c0afed1aa7cb2fa   # a GENERATED prediction (uncertified prose draft), never a fact
+TRACE pred-7c0afed1aa7cb2fa  (GENERATED — not a fact)
+  file           predictions/pred-7c0afed1aa7cb2fa.json
   integrity      OK
   question       Draft the highlights and lowlights prose for the Ferrow Systems (SYNTHETIC) Q3 2026 investor update. Every figure must be quoted from a certified node and cited as [n.id]; do not compute or estimate any number.
   erd            update  entities ["n.narrative"]  relations ["e.cite.mrr", "e.cite.arr", "e.cite.growth", "e.cite.cash", "e.cite.runway"]  graph sha256:1d66330c3b4d4150f5039b376e164448fc4521312d3779a70320c06c0abf8e88
-  produced by    opgrok-m3 0.1.0 (mode3)  commit 32cf4e19d50abd3a14f1ed75aba51de1a282a7f1  binary sha256:948ae64e563504e3130da8558328928cea84884150bcce84eba24c22d81f432b
+  produced by    opgrok-m3 0.1.0 (mode3)  commit 47a29f0f3333ad4729ea7b24b03696c594b5fe92-dirty  binary sha256:ad5bbf29c7fcca91c1a9e80132660b42c141893904e40a8a6cbcd30ac6bf9ef7
   model          replay-fixture  replay=true  request sha256:abb1f05a528bcd2d6c845f22f4794f499718c6b8a673f7316415e74f9a6d95a8  response sha256:906410c9e98f375d42a40f29e2b9aa10c533a79ebc977e88a10d5c0b32d0a08c
   staged in      concepts/bin-concept-update
   status         uncertified (provenance Generated)

@@ -9,10 +9,10 @@ Baseline (read-only): `/workspace/bot/APPENDIX-baseline/APPENDIX`, app `desk`, t
 | P1 | parity | baseline app resolved (declared vs nearest) | PASS | declared `desk`; nearest by path overlap: correction 0.05, desk 0.05, dispute 0.05 |
 | P2 | parity | every baseline doc/folder present at the same path | PASS | 49 of 49 baseline paths present (43 files, 6 folders in APPENDIX/desk/docs) |
 | P3 | parity | baseline pin in CONCEPT.json matches the baseline on disk | PASS | APPENDIX/desk/docs tree sha256:6228f144176ba2a5d633a0a4589350a5546f93332622087dc140f69c333c815e |
-| I1 | integrity | sha256 manifest of every doc, output, input and crate file | PASS | 1039 files, manifest sha256:def6ec1d93bbdabab89f07f84befcb5694e9449dbf4d1ccca9903a4184ff108a |
+| I1 | integrity | sha256 manifest of every doc, output, input and crate file | PASS | 1039 files, manifest sha256:a5b7d674825f9708577e6b0fccb9afec1d368da56fb519751542944712c78ada |
 | I2 | integrity | every claim certificate and prediction verifies; certificates name the concept binary | PASS | 83 certificates, 1 predictions |
 | I3 | integrity | every envelope in out/ verifies (content hash + seal rules) | PASS | 176 envelopes |
-| I4 | integrity | concept pack verifies, tamper/ fails closed, root copies equal out/ | PASS | spec v2, 4 members, 83 claim certificates, sha256:53b4e80e9fadf257e5f02fc271a6194c7f5efbb4826768e8229a6d51d732a241 |
+| I4 | integrity | concept pack verifies, tamper/ fails closed, root copies equal out/ | PASS | spec v2, 4 members, 83 claim certificates, sha256:9a9686ff82275050f5d9ca0a8dc0b8454ad73011aee07ecc1fae881667394302 |
 | I5 | integrity | schema docs validate: JSON/CSV parse, instances match schemas, grammar, probe routing | PASS | 41 probes routed; 855 JSON/CSV docs parsed, 155 instances validated |
 | Q1 | quality | binary/schema docs beyond parity are present | PASS | 7 of 7 required binary docs; 859 files beyond the baseline app |
 | Q2 | quality | usefulness score recorded, current, and reproducible (Mode 2 recompute) | PASS | tracn.update: usefulness 0.898 (123 of 137 backed), backed vs generated 0.953 |
@@ -37,8 +37,8 @@ Baseline (read-only): `/workspace/bot/APPENDIX-baseline/APPENDIX`, app `desk`, t
 | `APPENDIX/update/docs/MASTER.md` | parity | absent | `sha256:ba84e0270ad5b75a6744426844e0235f7e5f2d2cd0ec6b01a41d4ab662d46347` | 10209 |
 | `APPENDIX/update/docs/MODULES.md` | extra | absent | `sha256:7c77893e8fedf49904e52b21d0a03da50ca8d7d40b43a5d37650d228df215d89` | 4855 |
 | `APPENDIX/update/docs/PACK.md` | parity | absent | `sha256:1836324db10c86d4ec912e7e954fce6c18d8cb763a755373c4f15ff6866dc250` | 4366 |
-| `APPENDIX/update/docs/PASS-LOG.md` | parity | absent | `sha256:b943b8a27b50070aecb5147b302b5b4b95d4001f6c7a97e86da2292532431692` | 9949 |
-| `APPENDIX/update/docs/PIPE-FIT.md` | extra | absent | `sha256:3dd3a46dbf8cf609c0560c800c6e5e12792bf961005b57321919c241af2cacf1` | 46550 |
+| `APPENDIX/update/docs/PASS-LOG.md` | parity | absent | `sha256:a075aea3427967647e25ff4a13b5d2b1380cfa241b050ffc85966f7b1c04e90b` | 9911 |
+| `APPENDIX/update/docs/PIPE-FIT.md` | extra | absent | `sha256:72b48f340cea9df657fd73fef7fdeda4d11ab47239dbf8471447d03ac8b13c74` | 46548 |
 | `APPENDIX/update/docs/PRD.md` | parity | absent | `sha256:12dedf93967205778cf9214e81c706f3120ec955e3fcff0b866dbf750bcabb44` | 24672 |
 | `APPENDIX/update/docs/QUALITY-REVIEW.md` | extra | absent | `sha256:7ed880f633caa35bec1fa3af935ca47b1a218870d10a8fc73fd57d49536468e0` | 46386 |
 | `APPENDIX/update/docs/README.md` | parity | absent | `sha256:8f631a4526a8f14a351500b6beefd87e55620cb68ff18eba46976996d6669022` | 16131 |
@@ -107,6 +107,6 @@ Baseline (read-only): `/workspace/bot/APPENDIX-baseline/APPENDIX`, app `desk`, t
 | D-11 | member-count drift between plans (document) |  | not machine-checked (document drift) |
 | D-12 | owner-only declarations routed to search or generation | C-PR3 | clear (no ownerOnly list declared; C-PR3 covers origin=owner only) |
 
-Manifest of 1039 files (docs, inputs, crate, CONCEPT.json): `sha256:def6ec1d93bbdabab89f07f84befcb5694e9449dbf4d1ccca9903a4184ff108a`. Full list in READINESS.json.
+Manifest of 1039 files (docs, inputs, crate, CONCEPT.json): `sha256:a5b7d674825f9708577e6b0fccb9afec1d368da56fb519751542944712c78ada`. Full list in READINESS.json.
 
 The parity check wrote only this report. It never writes to the baseline.
