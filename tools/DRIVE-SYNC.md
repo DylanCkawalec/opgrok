@@ -6,6 +6,12 @@ APPENDIX baseline, no xAI API is called. The tool is `tools/drive_sync_plan.py`
 the local half (stage, plan, record, verify) and the agent with Drive access does the
 uploads, downloads and trashing.
 
+**Target.** The master folder is `tracn-tools-concepts` (id `1fy_nsqVQucLbSbEEpQYxbXa9dyEvLHu0`), with one
+`bin-concept-<app>` folder per concept. It is the only sync target. The personal scratch folder
+`privacy-apps-concepts` is for ideas and notes only and is never a sync target. A sync counts only after
+`verify` PASS: the `CHECKSUMS.sha256` downloaded from Drive is byte-equal to the local one. Every shift
+summary states the last verify time in PT.
+
 ## Layout on Drive (one folder per concept under `tracn-tools-concepts`)
 | Drive path | Comes from |
 |---|---|
@@ -22,7 +28,7 @@ Skipped: `target/`, `.git/`, macOS `._*` AppleDouble files, `.DS_Store`, `__pyca
 The last synced state is `concepts/<c>/.drive-sync.json` (root folder id, folder ids,
 and per path: sha256, size, Drive file id; plus `last_sync`). Commit it after every sync.
 
-## The sequence: run it at the end of every reseal and at the end of every gate
+## The sequence: run it at least once per shift, at the end of every reseal and after every gate passes
 Run from the repo root (`/workspace/bot/opgrok`).
 
 1. **plan**: `python3 tools/drive_sync_plan.py plan <c>`

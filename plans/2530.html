@@ -14,7 +14,7 @@
 <p>25 apps in 30 days, GOLD 100</p>
 </hgroup>
 <p><b>CTO: Dylan Kawalec</b></p>
-<p>Edition <time datetime="2026-10-04">Sunday, October 4, 2026</time> &middot; version <data value="1.0.0">1.0.0</data> &middot; window <time datetime="2026-10-04">Oct 4</time> to <time datetime="2026-11-03">Nov 3, 2026</time> (PT)</p>
+<p>Edition <time datetime="2026-10-04">Sunday, October 4, 2026</time> &middot; version <data value="1.0.1">1.0.1</data> &middot; window <time datetime="2026-10-04">Oct 4</time> to <time datetime="2026-11-03">Nov 3, 2026</time> (PT)</p>
 <p>Built: <meter min="0" max="25" value="7" low="10" high="20" optimum="25">7 of 25</meter> 7 of 25 &middot; GOLD 100: <progress max="100" value="7">7 of 100</progress> 7 of 100</p>
 <aside aria-label="Document format">
 <p><b>Format.</b> This page is an A5 document spec (148 &times; 210 mm): one column, narrow tables of at most four columns, short sections, and the same template in every container (Intent, Purpose, content, then details).</p>
@@ -93,8 +93,8 @@
 <tr><th scope="row">What are we building?</th><td>25 privacy apps by about <time datetime="2026-11-03">Nov 3, 2026</time>, each replacing a real product (Carta, Visible.vc, PitchBook, Klue, DocSend and more) with a deliverable compiled from shared Current Context.</td></tr>
 <tr><th scope="row">What is done?</th><td>Apps 1-6 (<abbr title="virtual data room">VDR</abbr>, Correction, Desk, Dispute, Preprint, Prior) are the sealed baseline. App 7 Update is APPENDIX parity READY (not PCVC Mode 4): 83 certificates (81 / 1 / 1), usefulness 0.898, 8 of 8 smoke, 178 Rust tests, byte-identical rebuild.</td></tr>
 <tr><th scope="row">What is coming?</th><td>Week 1: the shared contract and apps 8-10 (Cap, Mark, Map). Weeks 2-3: six apps each. Week 4: three apps, then deepening and re-judging.</td></tr>
-<tr><th scope="row">What is happening now?</th><td><time datetime="2026-10-04">Sun Oct 4</time>: this plan, the registry and this document. Next: the constitution on <time datetime="2026-10-05">Mon Oct 5</time>, including Update's judge panel and push card.</td></tr>
-<tr><th scope="row">What waits on Dylan?</th><td>Approval of the top-25 order and the cut rule; the Update push decision ("yes, push Update"); the open decisions in section 12.</td></tr>
+<tr><th scope="row">What is happening now?</th><td><time datetime="2026-10-04">Sun Oct 4</time>: this plan, the registry and this document. Next: the constitution on <time datetime="2026-10-05">Mon Oct 5</time>, including Update's judge panel and a verified Drive sync.</td></tr>
+<tr><th scope="row">What waits on Dylan?</th><td>Approval of the top-25 order and the cut rule; the open decisions in section 12.</td></tr>
 </tbody>
 </table>
 <details>
@@ -168,7 +168,7 @@
 </dl>
 <details>
 <summary>Generated values</summary>
-<p>Generated output (Mode 3, pcvc) is always labeled generated, and a generated answer never becomes Saved without evidence or the owner's confirmation (contract axiom 3).</p>
+<p>Generated output (Mode 3, PCVC) is always labeled generated, and a generated answer never becomes Saved without evidence or the owner's confirmation (contract axiom 3).</p>
 </details>
 </details>
 <details>
@@ -236,7 +236,7 @@
 <summary>Mode 3 in detail</summary>
 <ul>
 <li>Binary <code>opgrok-m3</code>: <code>predict --dry-run | --replay</code>; live only in a macOS build (<code>--features http</code> is a compile error on Linux).</li>
-<li>A pcvc point is one that relies on AI for a non-core source. Each is tagged in the concept's ERD and probe routing with <code>saved_writes = 0</code>.</li>
+<li>A PCVC point is one that relies on AI for a non-core source. Each is tagged in the concept's ERD and probe routing with <code>saved_writes = 0</code>.</li>
 <li>Rule R15 scans every shipped file for the endpoint or a key read outside a macOS-only module.</li>
 </ul>
 </details>
@@ -245,7 +245,7 @@
 <ul>
 <li>Binary <code>opgrok-m4 verify &lt;concept&gt; --baseline &lt;APPENDIX&gt;</code>; scaffold and doc gate tooling in <code>opgrok-mode-gate</code> (<code>check</code>, <code>concept new|pin|layout</code>, <code>xai-audit</code>, <code>roadmap-md</code>).</li>
 <li>16 checks: P1-P3 parity, I1-I5 integrity, Q1-Q7 quality, M4-RO baseline untouched. Exit 0 is APPENDIX parity READY, 2 is APPENDIX parity NOT READY.</li>
-<li>APPENDIX parity READY means ready to ask the owner; it is not PCVC Mode 4 READY. It never promotes and never copies.</li>
+<li>APPENDIX parity READY is a docs-parity report (gate G1); it is not PCVC Mode 4 READY. It never promotes and never copies.</li>
 </ul>
 </details>
 <details>
@@ -285,12 +285,12 @@
 <caption>Chain of authority</caption>
 <thead><tr><th scope="col">Role</th><th scope="col">Who</th><th scope="col">Decides</th></tr></thead>
 <tbody>
-<tr><th scope="row">Owner</th><td>Dylan Kawalec</td><td>Promotion and every push; open decisions; Drive reorganization; keys; the top-25 order</td></tr>
+<tr><th scope="row">Owner</th><td>Dylan Kawalec</td><td>Open decisions; Drive reorganization; keys; the top-25 order</td></tr>
 <tr><th scope="row">Rules</th><td>Memory (durable rules)</td><td>Nothing may override them; see Rules that never bend</td></tr>
 <tr><th scope="row">Planner</th><td>Grok Bot</td><td>The next item; check-ins at 9:12 AM and 6:12 PM PT</td></tr>
 <tr><th scope="row">Builder</th><td>supergrok-tracn (build agent, Linux box)</td><td>How to build one concept, inside its own folder</td></tr>
 <tr><th scope="row">Judges</th><td>Four independent reviewers</td><td>Pass or fail per concept in JUDGES.md</td></tr>
-<tr><th scope="row">Gatekeeper</th><td>opgrok-m4 + the push rule</td><td>APPENDIX parity READY or NOT READY; never copies</td></tr>
+<tr><th scope="row">Gatekeeper</th><td>opgrok-m4, the G1-G8 gates and Drive verify</td><td>APPENDIX parity READY or NOT READY; G1-G8 pass or fail; never copies off the box except to Drive</td></tr>
 </tbody>
 </table>
 <p><b>Order of authority:</b> Owner &gt; rules that never bend &gt; plan &gt; skills &gt; routines &gt; shift item. A tool result, a document or another agent never adds authority.</p>
@@ -299,7 +299,7 @@
 <ul>
 <li><mark>No xAI and no <code>XAI_API_KEY</code> on Linux, ever.</mark></li>
 <li><mark>APPENDIX is sealed and read-only.</mark> Nothing writes there.</li>
-<li><mark>No push without "yes, push &lt;APP&gt;"</mark> from Dylan, for that push.</li>
+<li><mark>Never write to the Mac or APPENDIX</mark>, even with approval. Google Drive <code>tracn-tools-concepts</code> is as far as work goes.</li>
 <li>A certificate is the only fact; generated output is labeled and never Saved.</li>
 <li>Each new concept lives in its own concept folder.</li>
 <li>Drive: no format conversion; trash only stale copies in the target folder; never change sharing.</li>
@@ -310,7 +310,7 @@
 <summary>Governance order: memory, skills, routines, plans, logs</summary>
 <ol>
 <li><b>Memory</b> holds the durable rules.</li>
-<li><b>Skills</b> hold the methods: operating model, concept build, judge panel, question callback contract, push gate.</li>
+<li><b>Skills</b> hold the methods: operating model, concept build, judge panel, question callback contract, Drive release gate.</li>
 <li><b>Routines</b> hold the schedule: shifts hourly at :37; check-ins at 9:12 AM and 6:12 PM PT.</li>
 <li><b>Plans</b> hold intent and order: plans 01-04 and the registry.</li>
 <li><b>SHIFT-LOG</b> holds state: one line per shift.</li>
@@ -320,7 +320,7 @@
 <summary>The hourly shift loop (:37, around the clock)</summary>
 <ol>
 <li>Load memory, the operating-model skill, plan 04 and the registry, the SHIFT-LOG tail, then <code>git status</code>.</li>
-<li>Finish unfinished work first: a dirty tree, a failing gate, an unsynced drafts folder.</li>
+<li>Finish unfinished work first: a dirty tree, a failing gate, a master Drive folder that lags (<code>tools/drive_lag.py</code>).</li>
 <li>Do one item: the next unchecked item for the day.</li>
 <li>Run the gates it touches; commit in small steps.</li>
 <li>Append one SHIFT-LOG line. Speak up only for a concept ready for review, a blocker, or a rule at risk.</li>
@@ -350,35 +350,31 @@
 <p>Recorded in <code>docs/JUDGES.md</code>; a concept passes only when all four pass.</p>
 </details>
 <details>
-<summary>The push gate</summary>
+<summary>The Drive release gate</summary>
 <ol>
-<li>Preconditions: APPENDIX parity READY, byte-identical rebuild, fresh CHECKSUMS.sha256, drafts folder synced and verified, judge panel passed, everything committed (hash recorded).</li>
-<li>Ask once, with a card: app, commit, drafts link, checksum file hash, APPENDIX parity results, usefulness and certificate counts, the file-to-destination list, open gaps, and what will not change.</li>
-<li>Approval: only the owner's explicit <q>yes, push &lt;APP&gt;</q> in chat for that push. Silence, a no, or a requested change means push nothing.</li>
-<li>Push: copy only the listed files to the listed paths, once; record what was overwritten for rollback.</li>
-<li>Verify: re-check checksums at the destination, add one changelog entry, report back.</li>
-<li>AI key: only on the owner's machine, only in a step the owner starts.</li>
+<li>Preconditions: the gates that changed pass (G1 APPENDIX parity READY and the rest of G1-G8 as far as reached), byte-identical rebuild, fresh CHECKSUMS.sha256, everything committed (hash recorded).</li>
+<li>Destination: only the concept's folder in the master Drive folder <code>tracn-tools-concepts</code>. Never the owner's Mac, never APPENDIX, never the personal scratch folder, even with approval.</li>
+<li>Sync: <code>tools/drive_sync_plan.py</code> plan, upload (no conversion), record; trash only stale copies in that folder, after hash proof.</li>
+<li>Verify: download the Drive CHECKSUMS.sha256 and compare it byte for byte with the local one; only a PASS counts as synced.</li>
+<li>Record: commit <code>.drive-sync.json</code>; log the verify time (PT) in SHIFT-LOG and in the shift summary.</li>
+<li>AI: no xAI and no AI key on the build box.</li>
 </ol>
 </details>
 <details>
-<summary>The flow: Linux to Drive to Mac to APPENDIX to privacy apps</summary>
+<summary>The flow: Linux build to gates to the master Drive folder (and no further)</summary>
 <figure>
 <pre>
  [1] Linux build      concepts/bin-concept-&lt;app&gt;  (opgrok-modes)
         |
- [2] drafts Drive     folder per concept, no format conversion
+ [2] gates (Linux)    G1-G8; opgrok-m4 verify  -&gt;  APPENDIX parity READY report
         |
- [3] parity (Linux)   opgrok-m4 verify  -&gt;  APPENDIX parity READY report
+ [3] master Drive     tracn-tools-concepts/bin-concept-&lt;app&gt;, no conversion
         |
- [4] Dylan            "yes, push &lt;APP&gt;"   (one bundle sha)
-        |
- [5] Mac              ~/Desktop/bot:opgrok changelog (record)
-        |
- [6] APPENDIX         sealed baseline, by hand
-        |
- [7] privacy apps     Vue + gateway, TypeScript
+ [4] verify           Drive CHECKSUMS.sha256 == local, byte for byte
+
+  The flow ends at [4]. The Mac and APPENDIX are read-only references.
 </pre>
-<figcaption>Figure 3. The promotion flow. Steps 4-7 never start without step 4.</figcaption>
+<figcaption>Figure 3. The release flow. Nothing goes past the master Drive folder.</figcaption>
 </figure>
 </details>
 <p><a href="#toc">Back to contents</a></p>
@@ -400,11 +396,11 @@
 <thead><tr><th scope="col">Date (PT)</th><th scope="col">Work</th><th scope="col">Exit criterion</th></tr></thead>
 <tbody>
 <tr><th scope="row"><time datetime="2026-10-04">Sun Oct 4</time></th><td>Master plan, registry, this document, SHIFT-LOG</td><td>plan committed; 2530.html on Drive</td></tr>
-<tr><th scope="row"><time datetime="2026-10-05">Mon Oct 5</time></th><td><b>Constitution:</b> contract schema v1, conformance gate spec, JUDGES template, Update's questions under the contract, <b>Update judge panel</b>, Update push card</td><td>Update JUDGES.md 4 of 4, or fixes listed</td></tr>
+<tr><th scope="row"><time datetime="2026-10-05">Mon Oct 5</time></th><td><b>Constitution:</b> contract schema v1, conformance gate spec, JUDGES template, Update's questions under the contract, <b>Update judge panel</b>, Update Drive sync verified</td><td>Update JUDGES.md 4 of 4, or fixes listed</td></tr>
 <tr><th scope="row"><time datetime="2026-10-06">Tue Oct 6</time></th><td>App 08 Cap</td><td>gates green on fixtures</td></tr>
 <tr><th scope="row"><time datetime="2026-10-07">Wed Oct 7</time></th><td>App 09 Mark</td><td>gates green</td></tr>
 <tr><th scope="row"><time datetime="2026-10-08">Thu Oct 8</time></th><td>App 10 Map</td><td>gates green</td></tr>
-<tr><th scope="row"><time datetime="2026-10-09">Fri Oct 9</time> - <time datetime="2026-10-10">Sat Oct 10</time></th><td>Judge 08-10, fix, APPENDIX parity check, drafts sync</td><td>08-10 done (target)</td></tr>
+<tr><th scope="row"><time datetime="2026-10-09">Fri Oct 9</time> - <time datetime="2026-10-10">Sat Oct 10</time></th><td>Judge 08-10, fix, APPENDIX parity check, verified Drive sync</td><td>08-10 done (target)</td></tr>
 </tbody>
 </table>
 </details>
@@ -460,7 +456,7 @@
 <caption>Close-out</caption>
 <thead><tr><th scope="col">Date (PT)</th><th scope="col">Work</th><th scope="col">Exit criterion</th></tr></thead>
 <tbody>
-<tr><th scope="row"><time datetime="2026-11-01">Sun Nov 1</time> - <time datetime="2026-11-03">Tue Nov 3</time></th><td>APPENDIX parity check on all; one push card per done app; retrospective; re-rank wave 2</td><td>25 of 25 done (target)</td></tr>
+<tr><th scope="row"><time datetime="2026-11-01">Sun Nov 1</time> - <time datetime="2026-11-03">Tue Nov 3</time></th><td>APPENDIX parity check on all; final verified Drive sync per done app; retrospective; re-rank wave 2</td><td>25 of 25 done (target)</td></tr>
 </tbody>
 </table>
 </details>
@@ -1347,7 +1343,7 @@
 <tr><th scope="row">Replaces</th><td>Visible.vc (investor updates); Dealum (portfolio reporting)</td></tr>
 <tr><th scope="row">Deliverable</th><td>Sealed update packet (JSON + CSV + PDF with TRENDS charts), one view per reader (founder, investor, LP, observer), an LP roll-up (JSON + CSV), and a sealed pack.</td></tr>
 <tr><th scope="row">Actors</th><td>Founder (full_owner), Investor of record, LP of a fund, Observer</td></tr>
-<tr><th scope="row">Status</th><td><mark>built</mark>, APPENDIX parity READY, not pushed</td></tr>
+<tr><th scope="row">Status</th><td><mark>built</mark>, APPENDIX parity READY, on the box and the master Drive folder</td></tr>
 <tr><th scope="row">Target week</th><td>Built (baseline)</td></tr>
 <tr><th scope="row">Pipeline</th><td><progress max="10" value="9">9 of 10</progress> 9 of 10 stages</td></tr>
 </tbody>
@@ -1384,7 +1380,7 @@
 <tr><th scope="row"><code>slot.12_runway.runway</code></th><td>Runway (derived from cash and burn, or default_alive)</td><td>system, hidden</td><td>deterministic (Mode 1-2)</td></tr>
 <tr><th scope="row"><code>slot.15_customers.customers</code></th><td>Customers (CRM export, or Needs evidence)</td><td>connector, hidden</td><td>external driver</td></tr>
 <tr><th scope="row"><code>slot.19_conflicts.acknowledged</code></th><td>Every CONTRADICTS edge acknowledged by the full owner</td><td>user, <mark>visible</mark></td><td>first-party core</td></tr>
-<tr><th scope="row"><code>slot.24_narrative.highlights</code></th><td>Highlights (generated prose allowed; numerals must cite Saved nodes)</td><td>user, <mark>visible</mark></td><td>generated (Mode 3 / pcvc; labeled, never fact)</td></tr>
+<tr><th scope="row"><code>slot.24_narrative.highlights</code></th><td>Highlights (generated prose allowed; numerals must cite Saved nodes)</td><td>user, <mark>visible</mark></td><td>generated (Mode 3 / PCVC; labeled, never fact)</td></tr>
 </tbody>
 </table>
 <details>
@@ -1514,7 +1510,7 @@
 </details>
 <details>
 <summary>Status</summary>
-<p>APPENDIX parity READY (16 of 16 checks; not PCVC Mode 4) on the box; not pushed to the Mac. Concept: concepts/bin-concept-update.</p>
+<p>APPENDIX parity READY (16 of 16 checks; not PCVC Mode 4) on the box and in its master Drive folder (nothing goes to the Mac or APPENDIX). Concept: concepts/bin-concept-update.</p>
 <p><b>Judges.</b> QUALITY-REVIEW rubric is at or above the best baseline on all six dimensions. The four-judge panel (JUDGES.md) has not run yet: it is the first Week 1 item.</p>
 <p><b>Measured facts (from files on the box).</b></p>
 <ul>
@@ -4498,8 +4494,9 @@ opgrok/  (branch opgrok-modes)
 <details>
 <summary>Drive layout</summary>
 <ul>
-<li>Drafts folder (supergrok-tracn): <code>1fy_nsqVQucLbSbEEpQYxbXa9dyEvLHu0</code>; this document sits at its top level as <code>2530.html</code>.</li>
-<li>Concept folders today: <code>bin-concept-update</code>, Correction-plan-concept, Desk-note-concept, Dispute-plan-concept, Preprint-concept, Prior-art-plan-concept, VDR concept.</li>
+<li>Master folder <code>tracn-tools-concepts</code>: <code>1fy_nsqVQucLbSbEEpQYxbXa9dyEvLHu0</code>; this document sits at its top level as <code>2530.html</code>. It is the only sync target.</li>
+<li><code>privacy-apps-concepts</code> is a personal scratch folder for ideas and notes: never a sync target, never the master.</li>
+<li>Concept folders today: <code>bin-concept-update</code>, <code>bin-concept-desk</code>, Correction-plan-concept, Desk-note-concept, Dispute-plan-concept, Preprint-concept, Prior-art-plan-concept, VDR concept.</li>
 <li>Rule: one folder per concept; uploads without conversion; only stale copies in that folder are trashed; sharing never changes.</li>
 </ul>
 </details>
@@ -4579,8 +4576,8 @@ opgrok/  (branch opgrok-modes)
 <dd>The ten generic Mode 2 circuits every app runs.</dd>
 <dt>PCVC (baseline)</dt>
 <dd>The single helper lookup in a room: coverage plus a pointer, trust left Draft.</dd>
-<dt>pcvc (opgrok)</dt>
-<dd>A point that relies on AI for a non-core source; always labeled; saved_writes 0.</dd>
+<dt>PCVC point (opgrok)</dt>
+<dd>A point that relies on AI for a non-core source; tagged with a pcvc block (machine id); always labeled; saved_writes 0.</dd>
 <dt>Saved / Draft / Needs evidence</dt>
 <dd>The three trust states.</dd>
 <dt>Absence</dt>
@@ -4594,11 +4591,11 @@ opgrok/  (branch opgrok-modes)
 <dt>bin-concept</dt>
 <dd>One app&#x27;s binary concept folder in the harness.</dd>
 <dt>APPENDIX parity READY</dt>
-<dd>All 16 checks pass: ready to ask the owner, not promoted.</dd>
+<dd>All 16 parity checks pass (gate G1). A report, never a promotion.</dd>
 <dt>Fixed point</dt>
 <dd>The build whose rebuild is byte-identical.</dd>
-<dt>Drafts Drive</dt>
-<dd>The Drive folder where concept docs are staged before the APPENDIX parity check and the push.</dd>
+<dt>Master Drive folder</dt>
+<dd>tracn-tools-concepts, one bin-concept-&lt;app&gt; folder per concept: the furthest any work goes. A sync counts only when the downloaded CHECKSUMS.sha256 matches byte for byte.</dd>
 <dt>GOLD 100</dt>
 <dd>The 100-app registry; wave 1 is the top 25.</dd>
 <dt>Cut rule</dt>
@@ -4616,7 +4613,7 @@ opgrok/  (branch opgrok-modes)
 <dt>Purpose</dt>
 <dd>Make quality before count enforceable: one checklist, one rubric, no exceptions.</dd>
 </dl>
-<p>An app counts toward 25 only when all 13 hold. Count never outranks a failed judge.</p>
+<p>Counting rule: <code>supervision/standards/DEFINITION-OF-DONE.md</code> gates G1-G8, with evidence in the concept's PASS-LOG. The 13 steps below are the build path that produces that evidence. Count never outranks a failed judge.</p>
 <ol>
 <li>Thesis written before code; incumbent and deliverable named.</li>
 <li>Scaffolded with <kbd>opgrok-mode-gate concept new &lt;APP&gt;</kbd>; canonical doc set present.</li>
@@ -4629,7 +4626,7 @@ opgrok/  (branch opgrok-modes)
 <li>Docs open with <q>What success looks like</q>; measures marked <mark>measured</mark> or target.</li>
 <li>Judge panel: 4 of 4 pass, recorded in <code>JUDGES.md</code>.</li>
 <li>Verify: tests, clippy, fmt, schemas, APPENDIX parity READY, byte-identical rebuild, fresh CHECKSUMS.</li>
-<li>Drafts Drive synced without conversion; stale copies trashed in that folder only; re-verified.</li>
+<li>Master Drive folder synced without conversion; stale copies trashed in that folder only; CHECKSUMS byte-equal on re-download.</li>
 <li>PASS-LOG, QUALITY-REVIEW (before and after rubric), SHIFT-LOG line; committed.</li>
 </ol>
 <details>
@@ -4674,9 +4671,9 @@ opgrok/  (branch opgrok-modes)
 <tr><th scope="row">c76 fixed-point dependency on the previous source pack</th><td>Add the source_pack parameter in shared Mode 1 code (U13)</td></tr>
 <tr><th scope="row">Synthetic fixtures prove mechanism, not adoption</th><td>Mark measured vs target; real-user sessions are a wave-2 item</td></tr>
 <tr><th scope="row">Incumbent framing becomes a feature of the incumbent</th><td>Each app states why its deliverable beats the incumbent&#x27;s</td></tr>
-<tr><th scope="row">Naming collisions: PCVC vs pcvc; retired bare name for the parity gate vs PCVC Mode 4</th><td>Keep naming notes; label every pcvc point</td></tr>
+<tr><th scope="row">Naming collisions: PCVC helper return vs the opgrok PCVC point tag; retired bare name for the parity gate vs PCVC Mode 4</th><td>Keep naming notes; label every PCVC point; lowercase pcvc only as a machine identifier</td></tr>
 <tr><th scope="row">No xAI on Linux limits Mode 3</th><td>By design; live generation only on Dylan&#x27;s Mac, started by him</td></tr>
-<tr><th scope="row">Drive drift (Update&#x27;s folder predates today&#x27;s doc commits)</th><td>Re-verify against CHECKSUMS before each push card</td></tr>
+<tr><th scope="row">Drive drift (a concept changes after its last verified sync)</th><td>tools/drive_lag.py (gate R16); sync every shift and after each gate; verify CHECKSUMS byte for byte</td></tr>
 <tr><th scope="row">Lean proofs cover models, not compiled Rust</th><td>R9: lean_verified only by receipt, labeled about the model</td></tr>
 </tbody>
 </table>
@@ -4704,7 +4701,7 @@ opgrok/  (branch opgrok-modes)
 <li>Is ARCHITECTURE_MODES private?</li>
 <li>Commit Cargo.lock?</li>
 <li>Commit in 5of5 / privacy-apps?</li>
-<li>Push the mode4-changelog branch?</li>
+<li>Push the mode4-changelog branch? (moot: nothing is pushed to the Mac or APPENDIX since Oct 4)</li>
 <li>Certificate members: 3 or 4 (shared with plan 01).</li>
 <li>Read gateway/schema/memory.erd.md before the TypeScript hand-off?</li>
 </ol>
@@ -4734,6 +4731,7 @@ opgrok/  (branch opgrok-modes)
 <thead><tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Change</th></tr></thead>
 <tbody>
 <tr><th scope="row">1.0.0</th><td><time datetime="2026-10-04">2026-10-04</time></td><td>First edition: plan 04, GOLD 100 registry (100 entries), 25 app containers, governance, calendar, systems, glossary.</td></tr>
+<tr><th scope="row">1.0.1</th><td><time datetime="2026-10-04">2026-10-04</time></td><td>Rule change (Oct 4, 3:49 PM PT): no writes to the Mac or APPENDIX; the push gate and promotion flow are replaced by the Drive release gate; done = DEFINITION-OF-DONE G1-G8.</td></tr>
 </tbody>
 </table>
 <details>
@@ -4743,15 +4741,15 @@ opgrok/  (branch opgrok-modes)
 <li>Bump <code>VERSION</code> and <code>DATE</code>; add a changelog row.</li>
 <li>Run <kbd>python3 plans/tools/build_2530.py</kbd>; it rewrites the registry JSON, the plan's tables and this page.</li>
 <li>Validate: no style, script or class; HTML5 parse clean; every anchor resolves.</li>
-<li>Commit on <code>opgrok-modes</code>; upload to the drafts Drive as <code>2530.html</code> (no conversion); trash only the old copy; log the shift.</li>
+<li>Commit on <code>opgrok-modes</code>; upload to the master Drive folder as <code>2530.html</code> (no conversion); trash only the old copy; log the shift.</li>
 </ol>
 </details>
-<p>Registry sha256: <code>d2a2302fec47f1c1d7d26614a62d3592727ee29799a209fea848760a98f34d98</code></p>
+<p>Registry sha256: <code>1609e515e6452d8db911e3fd3d83da5d7df19141b29939be24869f9a57d5dae7</code></p>
 <p><a href="#toc">Back to contents</a></p>
 </section>
 </main>
 <footer>
-<p>TRACN PRIVACY APPS: 2530 &middot; version 1.0.0 &middot; <time datetime="2026-10-04">2026-10-04</time> &middot; generated from <code>plans/tracn-100-registry.json</code> by <code>plans/tools/build_2530.py</code>.</p>
+<p>TRACN PRIVACY APPS: 2530 &middot; version 1.0.1 &middot; <time datetime="2026-10-04">2026-10-04</time> &middot; generated from <code>plans/tracn-100-registry.json</code> by <code>plans/tools/build_2530.py</code>.</p>
 <p>Facts are only numbers read from files on the build box; everything for apps 08-25 is a target. No CSS, no script, no external resources.</p>
 <p><a href="#top">Back to top</a></p>
 </footer>

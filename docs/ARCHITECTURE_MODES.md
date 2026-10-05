@@ -98,14 +98,15 @@ Checks: **P1** baseline app resolved (declared vs nearest by path overlap), **P2
 file and folder present at the same path, **P3** CONCEPT.json pin equals the baseline tree hash;
 **I1** sha256 manifest, **I2** certificates and predictions verify, **I3** envelopes verify, **I4**
 pack verifies, tamper fails closed, root copies equal `out/`, **I5** JSON/CSV parse, instances
-validate, probe routing is complete, ordered, lawful and pcvc-tagged; **Q1** binary docs present,
+validate, probe routing is complete, ordered, lawful and PCVC-tagged; **Q1** binary docs present,
 **Q2** usefulness recorded and reproducible, **Q3** no generated-only claim presented as fact,
 **Q4** local links resolve, **Q5** traces plus certificate index, **Q6** no scaffold stubs,
 **Q7** the S0 suite on the concept's own definition and ERD shows no failing constraint beyond the
 baseline app's (D-1..D-12 reported);
-**M4-RO** baseline tree hash before == after. Exit code 0 means READY, 2 means NOT READY. READY means
-"ready to ask the user"; it is not PCVC Mode 4 READY. The parity check never copies anything into APPENDIX. The report's promotion list
-(`docs_for_appendix`) holds only files absent at the target. Sealed bytes (five-rooms plan
+**M4-RO** baseline tree hash before == after. Exit code 0 means READY, 2 means NOT READY. READY is a
+docs-parity report (Definition of Done gate G1), not a release step; it is not PCVC Mode 4 READY. The parity check never copies
+anything into APPENDIX, and nothing on this box ever writes there (rule of Oct 4, 2026). The report's promotion list
+(`docs_for_appendix`) is informational and holds only files absent at the target. Sealed bytes (five-rooms plan
 :101/:141/:912), identical files and concept variants of existing docs are listed under
 `not_promoted` as "kept from baseline". The layout profile (canonical or vdr) picks the
 catalog folder and the sealed patterns.

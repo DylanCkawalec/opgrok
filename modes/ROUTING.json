@@ -80,7 +80,7 @@
         "READINESS.json + READINESS.md + envelope(mode4) in concepts/<concept>/docs/out/mode4/"
       ],
       "writes": "never the baseline; the final step is a report that says ready to ask the user",
-      "naming_note": "Mode 4 here is the Linux verification gate. The user's future Mac-local binary that may call xAI with the owner key is a separate, macOS-only build (see docs/ARCHITECTURE_MODES.md)."
+      "naming_note": "The fourth mode here is the APPENDIX parity check, a Linux docs verifier (not PCVC Mode 4). The user's future Mac-local binary that may call xAI is Mode 3's separate, macOS-only build; it never runs on the Linux box (see docs/ARCHITECTURE_MODES.md)."
     },
     "shared": {
       "crate": "opgrok-circuit-artifact",

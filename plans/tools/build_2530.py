@@ -52,7 +52,7 @@ def registry():
                     in_progress=sum(e["status"] == "in progress" for e in entries),
                     planned=sum(e["status"] == "planned" for e in entries)),
         field_notes=dict(
-            status="built | in progress | planned. Apps 1-6 are the sealed APPENDIX baseline; app 7 is APPENDIX parity READY on the box and not pushed.",
+            status="built | in progress | planned. Apps 1-6 are the sealed APPENDIX baseline; app 7 is APPENDIX parity READY on the box; work goes no further than the master Drive folder.",
             replaces="Real, named products. 'Planner's assignment' in incumbent_note means the baseline names the job, not a product.",
             measured_facts="Only numbers read from files on the box. Planned apps have none.",
             key_questions="(id, text, who, user_visible, source_class) under the question callback contract; planned apps list targets.",
@@ -143,14 +143,14 @@ def section(num, ident, title, intent, purpose, body):
 STAGES = ["thesis", "scaffold", "graph", "questions", "fixtures", "Mode 2", "Mode 1", "smoke + docs", "judges", "APPENDIX parity"]
 SRC_LABEL = {"first-party-core": "first-party core", "external-driver": "external driver",
              "deterministic": "deterministic (Mode 1-2)", "existing-memory": "existing memory",
-             "generated": "generated (Mode 3 / pcvc; labeled, never fact)"}
+             "generated": "generated (Mode 3 / PCVC; labeled, never fact)"}
 
 
 def status_html(a):
     if a["status"] == "built" and a["stage"] is None:
         return "<mark>built</mark> (sealed baseline)"
     if a["status"] == "built":
-        return "<mark>built</mark>, APPENDIX parity READY, not pushed"
+        return "<mark>built</mark>, APPENDIX parity READY, on the box and the master Drive folder"
     return "planned (target)"
 
 
@@ -269,8 +269,8 @@ def s2(reg):
             ("What are we building?", "25 privacy apps by about <time datetime=\"2026-11-03\">Nov 3, 2026</time>, each replacing a real product (Carta, Visible.vc, PitchBook, Klue, DocSend and more) with a deliverable compiled from shared Current Context."),
             ("What is done?", "Apps 1-6 (" + A("VDR") + ", Correction, Desk, Dispute, Preprint, Prior) are the sealed baseline. App 7 Update is APPENDIX parity READY (not PCVC Mode 4): 83 certificates (81 / 1 / 1), usefulness 0.898, 8 of 8 smoke, 178 Rust tests, byte-identical rebuild."),
             ("What is coming?", "Week 1: the shared contract and apps 8-10 (Cap, Mark, Map). Weeks 2-3: six apps each. Week 4: three apps, then deepening and re-judging."),
-            ("What is happening now?", "<time datetime=\"2026-10-04\">Sun Oct 4</time>: this plan, the registry and this document. Next: the constitution on <time datetime=\"2026-10-05\">Mon Oct 5</time>, including Update's judge panel and push card."),
-            ("What waits on Dylan?", "Approval of the top-25 order and the cut rule; the Update push decision (\"yes, push Update\"); the open decisions in section 12."),
+            ("What is happening now?", "<time datetime=\"2026-10-04\">Sun Oct 4</time>: this plan, the registry and this document. Next: the constitution on <time datetime=\"2026-10-05\">Mon Oct 5</time>, including Update's judge panel and a verified Drive sync."),
+            ("What waits on Dylan?", "Approval of the top-25 order and the cut rule; the open decisions in section 12."),
         ])
         + det("Counts by week (targets)", table("Apps by target week", ["Week", "Apps", "Count"], [
             ("Built", "01-07", "7"), ("Week 1", "08-10", "3"), ("Week 2", "11-16", "6"), ("Week 3", "17-22", "6"), ("Week 4", "23-25", "3")]))
@@ -320,7 +320,7 @@ def s3():
             ("Draft", "A proposal: a connector return, a helper's coverage, or generated text. Prints as a proposal, never as a fact."),
             ("Needs evidence", "Required, but nothing backs it yet. Blocks the seal or prints on the gap shelf."),
             ("Absence", "Not a trust state: a typed absenceCode (for example <code>default_alive</code>, <code>not_tracked</code>). A missing fact is an absenceCode, or the step waits. It is never a default."),
-        ]) + det("Generated values", "<p>Generated output (Mode 3, pcvc) is always labeled generated, and a generated answer never becomes Saved without evidence or the owner's confirmation (contract axiom 3).</p>\n"))
+        ]) + det("Generated values", "<p>Generated output (Mode 3, PCVC) is always labeled generated, and a generated answer never becomes Saved without evidence or the owner's confirmation (contract axiom 3).</p>\n"))
         + det("A callback, step by step", ol([
             "The room reads <code>context_in</code> and derives the token <code>&lt;app&gt;:&lt;qid&gt;:&lt;ctx16&gt;:&lt;nonce8&gt;</code>.",
             "The router tries non-user sources in order: existing memory, Mode 1 certificate, Mode 2 compute, external driver (Draft), generated (labeled).",
@@ -354,12 +354,12 @@ def s4():
             "Gate rule R2: no network, HTTP, TLS, async-runtime or AI crate anywhere in the dependency graph."]))
          + det("Mode 3 in detail", ul([
             "Binary <code>opgrok-m3</code>: <code>predict --dry-run | --replay</code>; live only in a macOS build (<code>--features http</code> is a compile error on Linux).",
-            "A pcvc point is one that relies on AI for a non-core source. Each is tagged in the concept's ERD and probe routing with <code>saved_writes = 0</code>.",
+            "A PCVC point is one that relies on AI for a non-core source. Each is tagged in the concept's ERD and probe routing with <code>saved_writes = 0</code>.",
             "Rule R15 scans every shipped file for the endpoint or a key read outside a macOS-only module."]))
          + det("The APPENDIX parity check in detail", ul([
             "Binary <code>opgrok-m4 verify &lt;concept&gt; --baseline &lt;APPENDIX&gt;</code>; scaffold and doc gate tooling in <code>opgrok-mode-gate</code> (<code>check</code>, <code>concept new|pin|layout</code>, <code>xai-audit</code>, <code>roadmap-md</code>).",
             "16 checks: P1-P3 parity, I1-I5 integrity, Q1-Q7 quality, M4-RO baseline untouched. Exit 0 is APPENDIX parity READY, 2 is APPENDIX parity NOT READY.",
-            "APPENDIX parity READY means ready to ask the owner; it is not PCVC Mode 4 READY. It never promotes and never copies."])))
+            "APPENDIX parity READY is a docs-parity report (gate G1); it is not PCVC Mode 4 READY. It never promotes and never copies."])))
     lean = dl([
         ("What is proved", "Three statements over Nat/List models of Rust functions: <code>refill_le_cap</code> (C-TB1, token bucket), <code>backoff_le_cap</code> (C-BO1), <code>edgesClosed_sound</code> (C-G1, dangling-edge check)."),
         ("How it is proved", "<code>ops/ci/lean-receipt.sh</code> ran <code>lake build --wfail</code> (exit 0) on Lean 4.12.0 with an axiom audit (no <code>sorryAx</code>), recorded in <code>proofs/PROOF_RECEIPT.json</code> with every proof file's sha256."),
@@ -381,54 +381,50 @@ def s4():
 
 def s5():
     chain = table("Chain of authority", ["Role", "Who", "Decides"], [
-        ("Owner", "Dylan Kawalec", "Promotion and every push; open decisions; Drive reorganization; keys; the top-25 order"),
+        ("Owner", "Dylan Kawalec", "Open decisions; Drive reorganization; keys; the top-25 order"),
         ("Rules", "Memory (durable rules)", "Nothing may override them; see Rules that never bend"),
         ("Planner", "Grok Bot", "The next item; check-ins at 9:12 AM and 6:12 PM PT"),
         ("Builder", "supergrok-tracn (build agent, Linux box)", "How to build one concept, inside its own folder"),
         ("Judges", "Four independent reviewers", "Pass or fail per concept in JUDGES.md"),
-        ("Gatekeeper", "opgrok-m4 + the push rule", "APPENDIX parity READY or NOT READY; never copies"),
+        ("Gatekeeper", "opgrok-m4, the G1-G8 gates and Drive verify", "APPENDIX parity READY or NOT READY; G1-G8 pass or fail; never copies off the box except to Drive"),
     ])
     order = ol([
         "<b>Memory</b> holds the durable rules.",
-        "<b>Skills</b> hold the methods: operating model, concept build, judge panel, question callback contract, push gate.",
+        "<b>Skills</b> hold the methods: operating model, concept build, judge panel, question callback contract, Drive release gate.",
         "<b>Routines</b> hold the schedule: shifts hourly at :37; check-ins at 9:12 AM and 6:12 PM PT.",
         "<b>Plans</b> hold intent and order: plans 01-04 and the registry.",
         "<b>SHIFT-LOG</b> holds state: one line per shift.",
     ])
     loop = ol([
         "Load memory, the operating-model skill, plan 04 and the registry, the SHIFT-LOG tail, then <code>git status</code>.",
-        "Finish unfinished work first: a dirty tree, a failing gate, an unsynced drafts folder.",
+        "Finish unfinished work first: a dirty tree, a failing gate, a master Drive folder that lags (<code>tools/drive_lag.py</code>).",
         "Do one item: the next unchecked item for the day.",
         "Run the gates it touches; commit in small steps.",
         "Append one SHIFT-LOG line. Speak up only for a concept ready for review, a blocker, or a rule at risk.",
     ])
     gate = ol([
-        "Preconditions: APPENDIX parity READY, byte-identical rebuild, fresh CHECKSUMS.sha256, drafts folder synced and verified, judge panel passed, everything committed (hash recorded).",
-        "Ask once, with a card: app, commit, drafts link, checksum file hash, APPENDIX parity results, usefulness and certificate counts, the file-to-destination list, open gaps, and what will not change.",
-        "Approval: only the owner's explicit <q>yes, push &lt;APP&gt;</q> in chat for that push. Silence, a no, or a requested change means push nothing.",
-        "Push: copy only the listed files to the listed paths, once; record what was overwritten for rollback.",
-        "Verify: re-check checksums at the destination, add one changelog entry, report back.",
-        "AI key: only on the owner's machine, only in a step the owner starts.",
+        "Preconditions: the gates that changed pass (G1 APPENDIX parity READY and the rest of G1-G8 as far as reached), byte-identical rebuild, fresh CHECKSUMS.sha256, everything committed (hash recorded).",
+        "Destination: only the concept's folder in the master Drive folder <code>tracn-tools-concepts</code>. Never the owner's Mac, never APPENDIX, never the personal scratch folder, even with approval.",
+        "Sync: <code>tools/drive_sync_plan.py</code> plan, upload (no conversion), record; trash only stale copies in that folder, after hash proof.",
+        "Verify: download the Drive CHECKSUMS.sha256 and compare it byte for byte with the local one; only a PASS counts as synced.",
+        "Record: commit <code>.drive-sync.json</code>; log the verify time (PT) in SHIFT-LOG and in the shift summary.",
+        "AI: no xAI and no AI key on the build box.",
     ])
     flow = ("<figure>\n<pre>\n"
             " [1] Linux build      concepts/bin-concept-&lt;app&gt;  (opgrok-modes)\n"
             "        |\n"
-            " [2] drafts Drive     folder per concept, no format conversion\n"
+            " [2] gates (Linux)    G1-G8; opgrok-m4 verify  -&gt;  APPENDIX parity READY report\n"
             "        |\n"
-            " [3] parity (Linux)   opgrok-m4 verify  -&gt;  APPENDIX parity READY report\n"
+            " [3] master Drive     tracn-tools-concepts/bin-concept-&lt;app&gt;, no conversion\n"
             "        |\n"
-            " [4] Dylan            \"yes, push &lt;APP&gt;\"   (one bundle sha)\n"
-            "        |\n"
-            " [5] Mac              ~/Desktop/bot:opgrok changelog (record)\n"
-            "        |\n"
-            " [6] APPENDIX         sealed baseline, by hand\n"
-            "        |\n"
-            " [7] privacy apps     Vue + gateway, TypeScript\n"
-            "</pre>\n<figcaption>Figure 3. The promotion flow. Steps 4-7 never start without step 4.</figcaption>\n</figure>\n")
+            " [4] verify           Drive CHECKSUMS.sha256 == local, byte for byte\n"
+            "\n"
+            "  The flow ends at [4]. The Mac and APPENDIX are read-only references.\n"
+            "</pre>\n<figcaption>Figure 3. The release flow. Nothing goes past the master Drive folder.</figcaption>\n</figure>\n")
     rules = ul([
         "<mark>No xAI and no <code>XAI_API_KEY</code> on Linux, ever.</mark>",
         "<mark>APPENDIX is sealed and read-only.</mark> Nothing writes there.",
-        "<mark>No push without \"yes, push &lt;APP&gt;\"</mark> from Dylan, for that push.",
+        "<mark>Never write to the Mac or APPENDIX</mark>, even with approval. Google Drive <code>tracn-tools-concepts</code> is as far as work goes.",
         "A certificate is the only fact; generated output is labeled and never Saved.",
         "Each new concept lives in its own concept folder.",
         "Drive: no format conversion; trash only stale copies in the target folder; never change sharing.",
@@ -447,8 +443,8 @@ def s5():
             + det("The hourly shift loop (:37, around the clock)", loop + det("Check-ins (9:12 AM and 6:12 PM PT)", ul([
                 "On course or not, in one line.", "The next step and who it waits on.", "Dylan's open decisions.", "Nothing else."])))
             + det("The judge panel", judges + "<p>Recorded in <code>docs/JUDGES.md</code>; a concept passes only when all four pass.</p>\n")
-            + det("The push gate", gate)
-            + det("The flow: Linux to Drive to Mac to APPENDIX to privacy apps", flow))
+            + det("The Drive release gate", gate)
+            + det("The flow: Linux build to gates to the master Drive folder (and no further)", flow))
     return section(5, "s5", "Governance and ordering",
                    "Say who decides what, in what order, and which rules never bend.",
                    "Let Grok Bot and the supergrok-tracn harness agent work around the clock without ever acting beyond their authority.", body)
@@ -464,11 +460,11 @@ def s6():
         "<p>Calendar progress: day 1 of 31 <progress max=\"31\" value=\"1\">1 of 31</progress></p>\n"
         + wk("Week 1: the constitution, then apps 8-10", [
             (t("2026-10-04", "Sun Oct 4"), "Master plan, registry, this document, SHIFT-LOG", "plan committed; 2530.html on Drive"),
-            (t("2026-10-05", "Mon Oct 5"), "<b>Constitution:</b> contract schema v1, conformance gate spec, JUDGES template, Update's questions under the contract, <b>Update judge panel</b>, Update push card", "Update JUDGES.md 4 of 4, or fixes listed"),
+            (t("2026-10-05", "Mon Oct 5"), "<b>Constitution:</b> contract schema v1, conformance gate spec, JUDGES template, Update's questions under the contract, <b>Update judge panel</b>, Update Drive sync verified", "Update JUDGES.md 4 of 4, or fixes listed"),
             (t("2026-10-06", "Tue Oct 6"), "App 08 Cap", "gates green on fixtures"),
             (t("2026-10-07", "Wed Oct 7"), "App 09 Mark", "gates green"),
             (t("2026-10-08", "Thu Oct 8"), "App 10 Map", "gates green"),
-            (t("2026-10-09", "Fri Oct 9") + " - " + t("2026-10-10", "Sat Oct 10"), "Judge 08-10, fix, APPENDIX parity check, drafts sync", "08-10 done (target)"),
+            (t("2026-10-09", "Fri Oct 9") + " - " + t("2026-10-10", "Sat Oct 10"), "Judge 08-10, fix, APPENDIX parity check, verified Drive sync", "08-10 done (target)"),
         ], "wk1")
         + wk("Week 2: six apps", [
             (t("2026-10-11", "Sun Oct 11"), "Shared entity pass (company, person, source collapse keys across apps)", "cross-app collapse test"),
@@ -489,7 +485,7 @@ def s6():
             (t("2026-10-29", "Thu Oct 29") + " - " + t("2026-10-31", "Sat Oct 31"), "Deepening; cross-app compounding gate; full re-judge of 08-25", "every done app still passes"),
         ], "wk4")
         + wk("Close-out", [
-            (t("2026-11-01", "Sun Nov 1") + " - " + t("2026-11-03", "Tue Nov 3"), "APPENDIX parity check on all; one push card per done app; retrospective; re-rank wave 2", "25 of 25 done (target)"),
+            (t("2026-11-01", "Sun Nov 1") + " - " + t("2026-11-03", "Tue Nov 3"), "APPENDIX parity check on all; final verified Drive sync per done app; retrospective; re-rank wave 2", "25 of 25 done (target)"),
         ], "wk5")
     )
     return section(6, "s6", "The 30-day calendar",
@@ -567,8 +563,9 @@ def s9():
             "/workspace/bot/APPENDIX-baseline/APPENDIX   sealed, read-only (outside the repo)\n"
             "/workspace/bot/plans                         working copy of plans 01-04\n"
             "</pre>\n<figcaption>Figure 4. Repository and box layout.</figcaption>\n</figure>\n")
-    drive = ul(["Drafts folder (supergrok-tracn): <code>1fy_nsqVQucLbSbEEpQYxbXa9dyEvLHu0</code>; this document sits at its top level as <code>2530.html</code>.",
-                "Concept folders today: <code>bin-concept-update</code>, Correction-plan-concept, Desk-note-concept, Dispute-plan-concept, Preprint-concept, Prior-art-plan-concept, VDR concept.",
+    drive = ul(["Master folder <code>tracn-tools-concepts</code>: <code>1fy_nsqVQucLbSbEEpQYxbXa9dyEvLHu0</code>; this document sits at its top level as <code>2530.html</code>. It is the only sync target.",
+                "<code>privacy-apps-concepts</code> is a personal scratch folder for ideas and notes: never a sync target, never the master.",
+                "Concept folders today: <code>bin-concept-update</code>, <code>bin-concept-desk</code>, Correction-plan-concept, Desk-note-concept, Dispute-plan-concept, Preprint-concept, Prior-art-plan-concept, VDR concept.",
                 "Rule: one folder per concept; uploads without conversion; only stale copies in that folder are trashed; sharing never changes."])
     gw = table("Future TypeScript gateway namespaces (plan 03 §C)", ["Namespace", "Does"], [
         ("<code>session.*</code>", "identity and the MCP handshake"), ("<code>room.*</code>", "the per-app room kernel: face, probes, answer_save, compile, commit, verify, trace"),
@@ -601,15 +598,15 @@ TERMS = [("Current Context", "The private entity graph for one profile, versione
          ("Usefulness", "Share of ERD elements backed by a verified certificate."),
          ("S0", "The ten generic Mode 2 circuits every app runs."),
          ("PCVC (baseline)", "The single helper lookup in a room: coverage plus a pointer, trust left Draft."),
-         ("pcvc (opgrok)", "A point that relies on AI for a non-core source; always labeled; saved_writes 0."),
+         ("PCVC point (opgrok)", "A point that relies on AI for a non-core source; tagged with a pcvc block (machine id); always labeled; saved_writes 0."),
          ("Saved / Draft / Needs evidence", "The three trust states."), ("Absence", "A typed absenceCode; never a default."),
          ("Supersession", "Change by a new version plus a SUPERSEDES edge; never an edit."),
          ("Collapse key", "The fields that make two records one node."),
          ("Shelf", "One user's private memory, namespaced by app."),
          ("bin-concept", "One app's binary concept folder in the harness."),
-         ("APPENDIX parity READY", "All 16 checks pass: ready to ask the owner, not promoted."),
+         ("APPENDIX parity READY", "All 16 parity checks pass (gate G1). A report, never a promotion."),
          ("Fixed point", "The build whose rebuild is byte-identical."),
-         ("Drafts Drive", "The Drive folder where concept docs are staged before the APPENDIX parity check and the push."),
+         ("Master Drive folder", "tracn-tools-concepts, one bin-concept-<app> folder per concept: the furthest any work goes. A sync counts only when the downloaded CHECKSUMS.sha256 matches byte for byte."),
          ("GOLD 100", "The 100-app registry; wave 1 is the top 25."), ("Cut rule", "The Oct 25 decision that protects quality over count.")]
 
 
@@ -634,7 +631,7 @@ DOD = [
     "Docs open with <q>What success looks like</q>; measures marked <mark>measured</mark> or target.",
     "Judge panel: 4 of 4 pass, recorded in <code>JUDGES.md</code>.",
     "Verify: tests, clippy, fmt, schemas, APPENDIX parity READY, byte-identical rebuild, fresh CHECKSUMS.",
-    "Drafts Drive synced without conversion; stale copies trashed in that folder only; re-verified.",
+    "Master Drive folder synced without conversion; stale copies trashed in that folder only; CHECKSUMS byte-equal on re-download.",
     "PASS-LOG, QUALITY-REVIEW (before and after rubric), SHIFT-LOG line; committed.",
 ]
 
@@ -643,7 +640,7 @@ def s11():
     rub = table("Quality rubric (1-5); each dimension at or above the best baseline", ["Dimension", "Best baseline", "Update (after)"], [
         ("Product clarity", "5", "5"), ("Spec precision", "5", "5"), ("Modularity", "4", "5"),
         ("Framework consistency", "5", "5"), ("Testability", "5", "5"), ("Readability", "4", "4")])
-    body = ("<p>An app counts toward 25 only when all 13 hold. Count never outranks a failed judge.</p>\n" + ol(DOD)
+    body = ("<p>Counting rule: <code>supervision/standards/DEFINITION-OF-DONE.md</code> gates G1-G8, with evidence in the concept's PASS-LOG. The 13 steps below are the build path that produces that evidence. Count never outranks a failed judge.</p>\n" + ol(DOD)
             + det("Quality rubric (measured for Update; source: QUALITY-REVIEW.md Part 2)", rub)
             + det("Usefulness and certificate bars",
                   ul(["Usefulness: share of ERD elements backed by a verified certificate. Update measured <meter min=\"0\" max=\"1\" value=\"0.898\">0.898</meter> 0.898 (123/137).",
@@ -659,7 +656,7 @@ P01 = ["Public-map export: allowed, or private only?", "Certificate members: 3 o
        "Concept location: in the repo or beside it?", "Drive reorganization (plan 01 §7.4).", "Repo vs Drive: which copy wins?",
        "The 7 tools-12-v2 tools: in scope?", "Staging Drive copies: keep or trash?"]
 P03 = ["Mac binary name and Keychain item string.", "Desk fixture privacy.", "Is ARCHITECTURE_MODES private?", "Commit Cargo.lock?",
-       "Commit in 5of5 / privacy-apps?", "Push the mode4-changelog branch?", "Certificate members: 3 or 4 (shared with plan 01).",
+       "Commit in 5of5 / privacy-apps?", "Push the mode4-changelog branch? (moot: nothing is pushed to the Mac or APPENDIX since Oct 4)", "Certificate members: 3 or 4 (shared with plan 01).",
        "Read gateway/schema/memory.erd.md before the TypeScript hand-off?"]
 P04 = ["Approve the top-25 order and the cut rule (Sun Oct 25).", "Approve planner's-assignment incumbents for Correction, Desk, Dispute, Preprint, Prior.",
        "Confirm the Week 1 constitution scope (contract schema, conformance gate, JUDGES template).",
@@ -670,9 +667,9 @@ RISKS = [
     ("c76 fixed-point dependency on the previous source pack", "Add the source_pack parameter in shared Mode 1 code (U13)"),
     ("Synthetic fixtures prove mechanism, not adoption", "Mark measured vs target; real-user sessions are a wave-2 item"),
     ("Incumbent framing becomes a feature of the incumbent", "Each app states why its deliverable beats the incumbent's"),
-    ("Naming collisions: PCVC vs pcvc; retired bare name for the parity gate vs PCVC Mode 4", "Keep naming notes; label every pcvc point"),
+    ("Naming collisions: PCVC helper return vs the opgrok PCVC point tag; retired bare name for the parity gate vs PCVC Mode 4", "Keep naming notes; label every PCVC point; lowercase pcvc only as a machine identifier"),
     ("No xAI on Linux limits Mode 3", "By design; live generation only on Dylan's Mac, started by him"),
-    ("Drive drift (Update's folder predates today's doc commits)", "Re-verify against CHECKSUMS before each push card"),
+    ("Drive drift (a concept changes after its last verified sync)", "tools/drive_lag.py (gate R16); sync every shift and after each gate; verify CHECKSUMS byte for byte"),
     ("Lean proofs cover models, not compiled Rust", "R9: lean_verified only by receipt, labeled about the model"),
 ]
 
@@ -691,12 +688,14 @@ def s12():
 def s13(sha):
     log = table("Changelog", ["Version", "Date", "Change"], [
         ("1.0.0", '<time datetime="2026-10-04">2026-10-04</time>',
-         "First edition: plan 04, GOLD 100 registry (100 entries), 25 app containers, governance, calendar, systems, glossary.")])
+         "First edition: plan 04, GOLD 100 registry (100 entries), 25 app containers, governance, calendar, systems, glossary."),
+        ("1.0.1", '<time datetime="2026-10-04">2026-10-04</time>',
+         "Rule change (Oct 4, 3:49 PM PT): no writes to the Mac or APPENDIX; the push gate and promotion flow are replaced by the Drive release gate; done = DEFINITION-OF-DONE G1-G8.")])
     how = ol(["Edit the data in <code>plans/tools/tracn100_data.py</code> (apps, weeks, callbacks) or the prose in <code>build_2530.py</code>.",
               "Bump <code>VERSION</code> and <code>DATE</code>; add a changelog row.",
               "Run <kbd>python3 plans/tools/build_2530.py</kbd>; it rewrites the registry JSON, the plan's tables and this page.",
               "Validate: no style, script or class; HTML5 parse clean; every anchor resolves.",
-              "Commit on <code>opgrok-modes</code>; upload to the drafts Drive as <code>2530.html</code> (no conversion); trash only the old copy; log the shift."])
+              "Commit on <code>opgrok-modes</code>; upload to the master Drive folder as <code>2530.html</code> (no conversion); trash only the old copy; log the shift."])
     body = log + det("How to update this document", how) + "<p>Registry sha256: <code>%s</code></p>\n" % sha
     return section(13, "s13", "Changelog and how to update",
                    "Record every version of this document and the one way to regenerate it.",

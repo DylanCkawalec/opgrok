@@ -4,7 +4,8 @@ This tree is **supergrok-tracn**: Dylan's research copy of
 [opgrok](https://github.com/DylanCkawalec/opgrok) used as a sandbox and test harness for
 TRACN as a whole. It questions context, maps question matrices, verifies graph models,
 stress-tests radical ideas, and crafts specialised context-window frames that collapse
-into a private memory network — all **before** anything is promoted into a TRACN app.
+into a private memory network. All of it stays on this box; the furthest any of it goes is the
+master Google Drive folder (see [`STATE.md`](STATE.md) and [`tools/DRIVE-SYNC.md`](tools/DRIVE-SYNC.md)).
 
 The v1.0.0 opgrok factory (`./opgrok`, `opgrok-sg`, `opgrok-sg-mcp`, `opgrok-sg-harness`,
 `core/tools/*.py`) is unchanged and still works. Crate and binary names are unchanged.
@@ -41,9 +42,11 @@ agents, held in a measurable view container (the envelope). *The binary is the f
    labelled as fixtures). The live client lives in macOS-only modules
    (`#![cfg(target_os = "macos")]`, `sys.platform` guard), and `--features http` is a compile
    error off macOS. Gate rule R15 enforces this on every shipped file.
-2. **All new code lives on Linux** (this tree, `/workspace/bot/opgrok`). The Mac copy
-   (`Desktop/bot:opgrok`) will be only a **changelog of parity-checked, owner-approved docs**. A concept's docs go
-   there, or into APPENDIX, after an "APPENDIX parity READY" report and the user's decision, and only by hand.
+2. **All new code lives on Linux** (this tree, `/workspace/bot/opgrok`), and nothing leaves it except to
+   Google Drive. Never write to the owner's Mac (including `bot:opgrok` and `developer/opgrok`) or to APPENDIX
+   (`tracn-private-apps/APPENDIX` and its sealed box copy), even with approval. The furthest a concept goes is its
+   `bin-concept-<app>` folder in the master Drive folder `tracn-tools-concepts`, verified byte for byte against
+   `CHECKSUMS.sha256` (`tools/DRIVE-SYNC.md`). "APPENDIX parity READY" is a report, never a promotion.
 
 Rules, diagrams, schemas, the Lean plan: [`docs/ARCHITECTURE_MODES.md`](docs/ARCHITECTURE_MODES.md).
 Board: [`ROADMAP.circuits.md`](ROADMAP.circuits.md) (generated from `ROADMAP.circuits.json`).

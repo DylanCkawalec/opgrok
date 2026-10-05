@@ -6,7 +6,7 @@ Edit here, then run: python3 plans/tools/build_2530.py
 Rules: incumbents are real, named products. Planned apps carry targets, never results.
 """
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 DATE = "2026-10-04"
 
 CATEGORIES = [
@@ -191,7 +191,7 @@ TOP25 = [
         submits=["Mark (certified KPIs)", "LP Report (lp-rollup.json)", "Board (KPI section)", "Next period's Update (sealed packet by hash)"],
         thesis="After a round closes, every figure an investor reads traces to its evidence, every change prints as a change, and the same certified figures reach each LP report without retyping.",
         problem="Investor updates are emails with KPI tables nobody can check, retyped by the founder and again by each fund.",
-        status="built", status_detail="APPENDIX parity READY (16 of 16 checks; not PCVC Mode 4) on the box; not pushed to the Mac. Concept: concepts/bin-concept-update.",
+        status="built", status_detail="APPENDIX parity READY (16 of 16 checks; not PCVC Mode 4) on the box and in its master Drive folder (nothing goes to the Mac or APPENDIX). Concept: concepts/bin-concept-update.",
         facts=["83 certificates: 81 certified, 1 refuted (intended: c26, the draft's stated runway), 1 inconclusive (c04, customers with no CRM export)", "Usefulness 0.898 (123 of 137 ERD elements backed); backed vs generated 0.953", "8 of 8 smoke paths; 178 Rust tests; byte-identical rebuild at the fixed point", "28 face questions, 17 required, 41 hidden probes; 20 of 20 canvas values equal their certificates"],
         week=0, compounds=[1],
         questions=[

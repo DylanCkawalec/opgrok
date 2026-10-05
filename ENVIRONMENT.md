@@ -1,7 +1,8 @@
 # ENVIRONMENT: the Linux home of supergrok-tracn (opgrok)
 
-This is where all new code lives. The Mac copy (`Desktop/bot:opgrok`) is only a changelog of
-Mode 4-approved docs (see `SUPERGROK_TRACN.md`).
+This is where all new code lives. Nothing leaves the box except to the master Google Drive folder
+`tracn-tools-concepts` (`tools/DRIVE-SYNC.md`); the owner's Mac (`bot:opgrok`, `developer/opgrok`) and APPENDIX
+are never written, even with approval. Current rules and state: [`STATE.md`](STATE.md).
 
 ## 1. Paths (box)
 
@@ -16,7 +17,9 @@ Mode 4-approved docs (see `SUPERGROK_TRACN.md`).
 | Rust toolchains | `~/.rustup`, `~/.cargo/bin` | rustup-managed; distro `/usr/bin/rustc` 1.85.1 is still there underneath |
 | Lean | `~/.elan` | elan-managed |
 | Lean build dir | `proofs/.lake/` | gitignored; the receipt `proofs/PROOF_RECEIPT.json` is committed |
-| Plans | `/workspace/bot/plans/` | reference only |
+| Plans | `/workspace/bot/plans/` | working copy of plans 01-04; plan 04, registry, 2530.html and SHIFT-LOG are also in the repo under `plans/` |
+| Research briefs | `/workspace/bot/plans/research/<app>/` | pre-scaffold briefs (Cap today) |
+| Done standard | `/workspace/bot/supervision/standards/DEFINITION-OF-DONE.md` | gates G1-G8; evidence in each concept's `PASS-LOG.md` |
 
 `~/.bashrc` and `~/.profile` source `~/.cargo/env` and add `~/.elan/bin` to `PATH`.
 In a non-login shell, run `export PATH="$HOME/.elan/bin:$HOME/.cargo/bin:$PATH"`.
@@ -54,7 +57,7 @@ export PATH="$HOME/.elan/bin:$HOME/.cargo/bin:$PATH"
 B=/workspace/bot/APPENDIX-baseline/APPENDIX
 
 cargo build --workspace --locked
-ops/scripts/supergrok_concepts.sh --baseline $B   # concepts + oscillator example from pinned inputs, frames, board, gate, Mode 4
+ops/scripts/supergrok_concepts.sh --baseline $B   # concepts + oscillator example from pinned inputs, frames, board, gate, APPENDIX parity check
 ops/ci/lean-receipt.sh                            # lake build --wfail + axiom audit -> proofs/PROOF_RECEIPT.json
 ./target/debug/opgrok-mode-gate proofs status     # effective Lean status per constraint (add --write [--promote])
 ```
@@ -86,7 +89,7 @@ All of these run from the repo root and are Linux-safe. None of them calls xAI.
 | 1 (concept) | `bin-concept-desk` | `bin-concept-desk build --concept concepts/bin-concept-desk --now 2026-10-03T20:00:00-07:00` · `verify-pack --concept …` · `trace n.measure --concept …` |
 | 2 (local compute) | `opgrok-m2` | `opgrok-m2 graph-check --graph concepts/bin-concept-desk/inputs/erd.graph.json` · `simulate --k 4 --c 0.4 --dt 0.001 --steps 10000` · `usefulness --graph … --store …` · `verify <envelope.json>` |
 | 3 (xAI gateway) | `opgrok-m3` | Linux: `opgrok-m3 predict --request concepts/bin-concept-desk/inputs/m3-request.json --store concepts/bin-concept-desk/docs/out --dry-run` or `--replay concepts/bin-concept-desk/inputs/m3-reply.replay.json`. There is no live mode on Linux. |
-| 4 (local verification) | `opgrok-m4` | `opgrok-m4 verify concepts/bin-concept-desk --baseline $B` (exit 0 APPENDIX parity READY, 2 APPENDIX parity NOT READY; `--no-write` prints only) |
+| APPENDIX parity check (local verification) | `opgrok-m4` | `opgrok-m4 verify concepts/bin-concept-desk --baseline $B` (exit 0 APPENDIX parity READY, 2 APPENDIX parity NOT READY; `--no-write` prints only) |
 | gate | `opgrok-mode-gate` | `check` · `roadmap-md [--check]` · `xai-audit` · `proofs status [--write [--promote]]` · `concept new\|pin\|layout` |
 | legacy v1 | `opgrok-sg`, `opgrok-sg-harness`, `opgrok-sg-mcp` | unchanged (`opgrok-sg status`) |
 
@@ -104,5 +107,7 @@ All of these run from the repo root and are Linux-safe. None of them calls xAI.
   `os.environ.setdefault("XAI_API_KEY", <placeholder literal>)` in its own process. That is a
   20-character test placeholder, not a real key, and with no network nothing can reach xAI.
 - Live Mode 3 exists only in a macOS build on Dylan's Mac (`cargo build -p opgrok-mode3-xai --features http` there).
-- Mode 4 here is the Linux verification gate. The future Mac xAI binary that the user also calls
-  "Mode 4" is Mode 3's macOS-only live module (`modes/ROUTING.json` `naming_note`).
+- The fourth binary, `opgrok-m4`, is the APPENDIX parity check: a Linux docs verifier whose verdict is
+  "APPENDIX parity READY". It is not "PCVC Mode 4 READY", which is reserved for real PCVC readiness
+  (supervision `NAMING.md`). The future Mac xAI binary is Mode 3's macOS-only live module
+  (`modes/ROUTING.json` `naming_note`); it never runs on this box.

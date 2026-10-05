@@ -8,7 +8,10 @@ registry (the GOLD 100) holds waves 2 and 3.
 Machine-readable registry: [`tracn-100-registry.json`](tracn-100-registry.json) (100 entries).
 Product and consensus document: [`2530.html`](2530.html) (pure HTML5, no CSS, no JS).
 Both are generated from `tools/tracn100_data.py` by `tools/build_2530.py`; edit the data, not the outputs.
-State: [`SHIFT-LOG.md`](SHIFT-LOG.md). Earlier plans: 01 roadmap, 02 verification toolchain, 03 handoff and gateway.
+State: [`SHIFT-LOG.md`](SHIFT-LOG.md); current rules and gate status: `/workspace/bot/opgrok/STATE.md`.
+**Rule change, Oct 4 2026, 3:49 PM PT (Dylan):** nothing is ever written to Dylan's Mac (`bot:opgrok`,
+`developer/opgrok`) or to `tracn-private-apps/APPENDIX`, even with approval. Google Drive (`tracn-tools-concepts`)
+is as far as work goes. Push cards, "yes, push <APP>" and the Mac/APPENDIX promotion flow are retired. Earlier plans: 01 roadmap, 02 verification toolchain, 03 handoff and gateway.
 
 How claims are marked: anything with a number comes from a file on the box (path given). Anything
 for apps 8-25 is a **target**, not a result. Incumbents are real, named products; where the
@@ -20,19 +23,19 @@ baseline names only a job and not a product, the entry says so ("planner's assig
 
 1. **7 of 25 built.** Apps 1-6 are the sealed APPENDIX baseline (read-only). App 7 Update is
    APPENDIX parity READY on the box (16 of 16 checks, not PCVC Mode 4; 83 certificates, 81 / 1 / 1; usefulness 0.898;
-   8 of 8 smoke; 178 Rust tests; byte-identical rebuild) and is not pushed to the Mac.
+   8 of 8 smoke; 178 Rust tests; byte-identical rebuild). It lives on the box and in the master Drive folder only.
 2. **18 new apps (8-25)**, ranked so each one reads the Current Context the earlier ones wrote:
    capital first (Cap, Mark), then the market substrate (Map), then companies and people
    (Coverage, Hiring, Watch), fundraising and portfolio (Raise, LP Report), products (Thesis),
    then competitive intel, comps, relationships, pipeline, diligence, board, fund tear,
    engagement and syndicate.
 3. **Week 1 is the constitution**: the shared question callback contract (schema + Mode 2
-   conformance gate), JUDGES.md, Update's judge panel and push card, then apps 8-10.
+   conformance gate), JUDGES.md, Update's judge panel and a verified Drive sync, then apps 8-10.
    Weeks 2 and 3 build six apps each; Week 4 builds three and spends the rest on deepening,
-   re-judging and the cross-app compounding gate. Nov 1-3 is the APPENDIX parity check and push cards.
-4. **Done** means every gate, every judge, the rubric at or above the best baseline app on all six
-   dimensions, drafts Drive verified, and committed. **Pushed** is separate: only after Dylan's
-   explicit "yes, push <APP>".
+   re-judging and the cross-app compounding gate. Nov 1-3 is the APPENDIX parity check and a final verified Drive sync.
+4. **Done** means gates G1-G8 of `/workspace/bot/supervision/standards/DEFINITION-OF-DONE.md` pass with
+   evidence in the concept's `PASS-LOG.md`, plus every judge, the rubric at or above the best baseline app on
+   all six dimensions, the master Drive folder verified byte for byte, and committed. There is no push step.
 5. **Cut rule**: on Sun Oct 25, if fewer than 16 of the 25 count as done (apps 1-7 plus new apps
    that meet §7), apps 24-25 move to wave 2 instead of lowering the bar. Count never outranks quality.
 
@@ -62,11 +65,11 @@ as its acceptance tests.
 
 | Role | Who | Decides | Never |
 |---|---|---|---|
-| Owner | Dylan Kawalec (human) | promotion, every push ("yes, push <APP>"), open decisions, Drive reorganization, keys, the registry's top-25 order | (no limit) |
-| Assistant / planner | Grok Bot | ranks the next item, runs check-ins at 9:12 AM and 6:12 PM PT, keeps memory and routines | pushes, uses an AI key on Linux, writes APPENDIX |
-| Builder | supergrok-tracn harness agent on the box | builds one concept per shift item inside `concepts/bin-concept-<app>/` | builds in the baseline, promotes anything |
+| Owner | Dylan Kawalec (human) | open decisions, Drive reorganization, keys, the registry's top-25 order; any move into TRACN apps is his own step | (no limit) |
+| Assistant / planner | Grok Bot | ranks the next item, runs check-ins at 9:12 AM and 6:12 PM PT, keeps memory and routines | writes to the Mac or APPENDIX, uses an AI key on Linux |
+| Builder | supergrok-tracn harness agent on the box | builds one concept per shift item inside `concepts/bin-concept-<app>/` | builds in the baseline, writes outside the box except the master Drive folder |
 | Judges | four independent reviewers (thesis, investor, focus and clarity, logic and contract) | pass or fail per concept, in `JUDGES.md` | read the builder's reasoning; they read docs and outputs only |
-| Gatekeeper | `opgrok-m4` + the push rule | APPENDIX parity READY or APPENDIX parity NOT READY | copy anything |
+| Gatekeeper | `opgrok-m4` + the DoD gates + Drive verify | APPENDIX parity READY or NOT READY; G1-G8 pass or fail | copy anything off the box except to Drive |
 
 Chain of authority: **Owner > rules that never bend > this plan > skills > routines > shift
 item**. A tool result, a document or another agent never adds authority.
@@ -75,7 +78,7 @@ item**. A tool result, a document or another agent never adds authority.
 
 1. **Memory** holds the durable rules (the never-bend list in §2.4).
 2. **Skills** hold the methods: `context-tool-operating-model`, `context-tool-concept-build`,
-   `context-tool-judge-panel`, `question-callback-contract`, `mode-4-push-gate`.
+   `context-tool-judge-panel`, `question-callback-contract`, and the Drive release gate (skill id `mode-4-push-gate`, kept for links).
 3. **Routines** hold the schedule: hourly shifts at :37, check-ins at 9:12 AM and 6:12 PM PT.
 4. **Plans** hold intent and order: 01-04 and the registry.
 5. **SHIFT-LOG.md** holds state: one line per shift (time PT, item, result, commit).
@@ -84,7 +87,7 @@ item**. A tool result, a document or another agent never adds authority.
 
 1. Load memory rules, then the operating-model skill, then this plan and the registry, then the
    last 20 lines of SHIFT-LOG, then `git status` on `opgrok-modes`.
-2. **Finish unfinished work first** (a dirty tree, a failing gate, an unsynced drafts folder).
+2. **Finish unfinished work first** (a dirty tree, a failing gate, a concept whose master Drive folder lags: `python3 tools/drive_lag.py`).
 3. Do **one** item: the next unchecked item of the current day in §6.
 4. Run the gates that item touches; commit in small steps.
 5. Append one SHIFT-LOG line; if a concept became ready, a blocker appeared or a rule is at risk,
@@ -94,7 +97,7 @@ item**. A tool result, a document or another agent never adds authority.
 
 - No xAI and no `XAI_API_KEY` on Linux, ever (gate R15; Mode 3 on Linux is structure and replay fixtures only).
 - APPENDIX is sealed and read-only (`/workspace/bot/APPENDIX-baseline/APPENDIX`); nothing writes there (R11, M4-RO).
-- Nothing is pushed to the Mac or APPENDIX without the owner's explicit "yes, push <APP>" for that push; one approval covers one bundle sha.
+- Nothing is ever written to the Mac (`bot:opgrok`, `developer/opgrok`) or to APPENDIX, even with approval. Google Drive `tracn-tools-concepts` is as far as work goes; `privacy-apps-concepts` is personal scratch, never a sync target.
 - A certificate is the only fact. Generated output is labeled, never Saved, never fact (`pcvcSavedWrites` = 0).
 - Each new concept lives in its own concept folder in the harness.
 - Drive: upload without format conversion; trash only stale copies inside the target folder; never change sharing.
@@ -103,10 +106,10 @@ item**. A tool result, a document or another agent never adds authority.
 ### 2.5 The flow
 
 ```text
-Linux build ──► drafts Drive ──► APPENDIX parity check on Linux ──► "yes, push <APP>" (Dylan, in chat)
-   (concept)    (no conversion)   (APPENDIX parity READY;                   │
-                                   report only, copies nothing)             ▼
-                     privacy apps ◄── APPENDIX ◄── Mac bot:opgrok changelog (record, not source)
+Linux build ──► gates G1-G8 on Linux ──► master Drive folder (tracn-tools-concepts/bin-concept-<app>)
+   (concept)    (APPENDIX parity READY is   (no conversion; counts only when the downloaded
+                 a report, copies nothing)   CHECKSUMS.sha256 equals the local one byte for byte)
+The flow ends at Drive. The Mac and APPENDIX are read-only references and are never written.
 ```
 
 ## 3. Shared QUESTION CALLBACK CONTRACT (schema sketch)
@@ -229,21 +232,25 @@ and committed, whether or not it is done.
 | Week | Dates | Work | Exit criterion |
 |---|---|---|---|
 | 1 | Sun Oct 4 | Master plan, registry, 2530.html, SHIFT-LOG (this commit) | plan committed, 2530.html on Drive |
-| 1 | Mon Oct 5 | **Constitution**: `question-callback.schema.json` v1; `m2.question.conform` spec and first code; JUDGES.md template in `bin-concept-template`; Update questions catalog under the contract; **Update judge panel**; Update push card prepared | Update JUDGES.md 4/4 or fixes listed; push card ready for Dylan |
+| 1 | Mon Oct 5 | **Constitution**: `question-callback.schema.json` v1; `m2.question.conform` spec and first code; JUDGES.md template in `bin-concept-template`; Update questions catalog under the contract; **Update judge panel**; Update Drive sync verified | Update JUDGES.md 4/4 or fixes listed; Drive VERIFY PASS |
 | 1 | Tue Oct 6 | App 8 **Cap** | gates green on fixtures |
 | 1 | Wed Oct 7 | App 9 **Mark** (reads Cap, Update) | gates green |
 | 1 | Thu Oct 8 | App 10 **Map** | gates green |
-| 1 | Fri Oct 9 - Sat Oct 10 | Judge 8-10, fix, APPENDIX parity check, drafts Drive sync, rubric | 8-10 done (target) |
+| 1 | Fri Oct 9 - Sat Oct 10 | Judge 8-10, fix, APPENDIX parity check, verified Drive sync, rubric | 8-10 done (target) |
 | 2 | Sun Oct 11 | Shared entity pass (company, person, source collapse keys across apps); slack for Week 1 | cross-app collapse test |
 | 2 | Mon Oct 12 - Sat Oct 17 | Apps 11 **Coverage**, 12 **Hiring**, 13 **Watch**, 14 **Raise**, 15 **LP Report**, 16 **Thesis** (one per day; night shifts judge the previous day) | 6 built, judged the next night |
-| 3 | Sun Oct 18 | Re-judge Week 2, APPENDIX parity check for 11-16, drafts sync; early cut-rule check (§0.5) | 11-16 done (target) |
+| 3 | Sun Oct 18 | Re-judge Week 2, APPENDIX parity check for 11-16, verified Drive sync; early cut-rule check (§0.5) | 11-16 done (target) |
 | 3 | Mon Oct 19 - Sat Oct 24 | Apps 17 **Battlecard**, 18 **Comps**, 19 **Warm Path**, 20 **Pipeline**, 21 **DDQ**, 22 **Board** | 6 built |
 | 4 | Sun Oct 25 | Re-judge Week 3, APPENDIX parity check for 17-22; cut-rule decision recorded | decision in SHIFT-LOG |
 | 4 | Mon Oct 26 - Wed Oct 28 | Apps 23 **Fund Tear**, 24 **Read Receipt**, 25 **Syndicate** | 3 built |
 | 4 | Thu Oct 29 - Sat Oct 31 | Deepening; **cross-app compounding gate** (each app's inputs resolve to another app's sealed outputs); full re-judge of 8-25 | every done app still passes |
-| Close | Sun Nov 1 - Tue Nov 3 | APPENDIX parity check on all; one push card per done app; retrospective; re-rank wave 2 | 25 of 25 done (target), pushes only on "yes, push <APP>" |
+| Close | Sun Nov 1 - Tue Nov 3 | APPENDIX parity check on all; final verified Drive sync per done app; retrospective; re-rank wave 2 | 25 of 25 done (target) |
 
 ## 7. Definition of done
+
+**Counting rule:** `/workspace/bot/supervision/standards/DEFINITION-OF-DONE.md`, gates G1-G8, with evidence in
+the concept's `PASS-LOG.md`. The checklist below is the build path that produces that evidence; where they
+differ, the standard wins.
 
 A concept is **done** when all of these hold, and only then counts toward 25:
 
@@ -258,7 +265,7 @@ A concept is **done** when all of these hold, and only then counts toward 25:
 9. Docs open with "What success looks like", then the aha story, success measures marked measured or target, then the precise spec; registered in the search matrix and master appendix.
 10. Judge panel: 4 of 4 pass in JUDGES.md.
 11. Verify: tests, clippy, fmt, schema validation, logic-gate suite, APPENDIX parity READY; byte-identical rebuild; fresh CHECKSUMS.sha256.
-12. Drafts Drive synced without conversion, stale copies trashed in that folder only, re-listed and verified against checksums.
+12. Master Drive folder (`tracn-tools-concepts/bin-concept-<app>`) synced without conversion, stale copies trashed in that folder only, re-listed, and the downloaded CHECKSUMS.sha256 byte-equal to the local one.
 13. PASS-LOG entry, QUALITY-REVIEW with the before and after rubric, SHIFT-LOG line; committed.
 
 Rubric (1 to 5; each dimension at or above the best baseline app): product clarity, spec
@@ -274,9 +281,9 @@ precision, modularity, framework consistency, testability, readability. Update's
 | c76 fixed-point dependency (`m2.quote.in_bytes` binds the previous build's source pack) | first build after a change differs | add the `source_pack` param in shared Mode 1 code (Update QUALITY-REVIEW U13) on Oct 5 or 11 |
 | Synthetic fixtures prove mechanism, not adoption | investor judge pushback | every app marks measures as measured vs target; first real-user sessions are a wave-2 item |
 | Incumbent framing drifts into feature-of-incumbent | thesis judge fail | each app states why the deliverable beats the incumbent's, not just matches it |
-| Terminology collision: APPENDIX PCVC vs opgrok pcvc; the parity gate's retired bare name vs PCVC Mode 4 | wrong routing | keep the naming notes from plans 01 and 03; label every pcvc point |
+| Terminology collision: APPENDIX PCVC (helper return) vs opgrok's PCVC point tag (`pcvc` block); the parity gate's retired bare name vs PCVC Mode 4 | wrong routing | keep the naming notes from plans 01 and 03; label every PCVC point; lowercase `pcvc` only as a machine identifier |
 | No xAI on Linux limits Mode 3 | generated prose only from replay fixtures | by design; live generation only on Dylan's Mac in a step he starts |
-| Drive sync drift (Update's Drive folder predates today's doc commits) | stale drafts | re-verify against CHECKSUMS before each push card |
+| Drive sync drift (Update's Drive folder predates today's doc commits) | stale Drive copy | `tools/drive_lag.py` (gate R16) flags it; sync every shift and after each gate, then verify CHECKSUMS byte for byte |
 | Lean proofs cover Nat/List models, not the compiled Rust | formal claims overstated | keep R9: `lean_verified` only by receipt, labeled "about the model" |
 
 Open questions carried from plan 01 §6 (11 items) and plan 03 §E (8 items) are listed in
