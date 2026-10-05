@@ -70,7 +70,7 @@ Evidence: `out/smoke/SMOKE-RESULTS.json`, and per scenario `out/smoke/<scenario>
 | numerals scan (C-UN1) | 7 kept, 3 rejected (canonical) | packet `narrative` |
 | ERD grammar (C-G1..C-G6) + ERD doc | pass; `ERD.md matches the grammar` | `out/runs/m2.graph.validate.erd.json`, build log |
 | S0 circuits on Update's own definition | 10 of 10 PASS | `out/mode2/SUITE.json` |
-| refusal fixtures | AVERAGE, RESTATE_SILENT, forecast/pcvc origin, hedge token, unbound numeral, late export each refused | claims c77–c82 certified |
+| refusal fixtures | AVERAGE, RESTATE_SILENT, forecast/`pcvc` origin, hedge token, unbound numeral, late export each refused | claims c77–c82 certified |
 | product schemas + openapi | 101 instances against 10 schemas; 26 operations, 0 problems | `inputs/validate_schemas.py` |
 | usefulness (C-U1) | recorded and reproducible | `out/usefulness/tracn.update.json` (0.898) |
 | pack verifies, tamper fails (C-PK1) | pass / fail closed | `verify-pack` |
