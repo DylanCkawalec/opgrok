@@ -69,7 +69,7 @@ This memo has not seen the draft template itself.
 
 ## 2. What TRACN is (do not collapse it into Visible or Dealum)
 
-TRACN is a profile with private rooms over a public map. A room has a face (the typed questions), a cut-off, an owner, and memory on the profile shelf. Mode 1 certifies a claim against pinned bytes. Mode 2 is pure local compute. Mode 3 is generation, which is always labeled GENERATED and is never a fact. Mode 4 checks that a room is ready. Update is the seventh room. It reads two earlier artifacts by hash:
+TRACN is a profile with private rooms over a public map. A room has a face (the typed questions), a cut-off, an owner, and memory on the profile shelf. Mode 1 certifies a claim against pinned bytes. Mode 2 is pure local compute. Mode 3 is generation, which is always labeled GENERATED and is never a fact. The APPENDIX parity check compares a room with the baseline apps (it is not PCVC Mode 4). Update is the seventh room. It reads two earlier artifacts by hash:
 
 - the last sealed update packet (Q2)
 - the VDR deal artifact, the investor's sealed diligence packet

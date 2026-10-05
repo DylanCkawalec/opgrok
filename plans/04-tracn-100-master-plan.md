@@ -8,7 +8,7 @@ registry (the GOLD 100) holds waves 2 and 3.
 Machine-readable registry: [`tracn-100-registry.json`](tracn-100-registry.json) (100 entries).
 Product and consensus document: [`2530.html`](2530.html) (pure HTML5, no CSS, no JS).
 Both are generated from `tools/tracn100_data.py` by `tools/build_2530.py`; edit the data, not the outputs.
-State: [`SHIFT-LOG.md`](SHIFT-LOG.md). Earlier plans: 01 roadmap, 02 verification toolchain, 03 Mode 4 handoff.
+State: [`SHIFT-LOG.md`](SHIFT-LOG.md). Earlier plans: 01 roadmap, 02 verification toolchain, 03 handoff and gateway.
 
 How claims are marked: anything with a number comes from a file on the box (path given). Anything
 for apps 8-25 is a **target**, not a result. Incumbents are real, named products; where the
@@ -29,7 +29,7 @@ baseline names only a job and not a product, the entry says so ("planner's assig
 3. **Week 1 is the constitution**: the shared question callback contract (schema + Mode 2
    conformance gate), JUDGES.md, Update's judge panel and push card, then apps 8-10.
    Weeks 2 and 3 build six apps each; Week 4 builds three and spends the rest on deepening,
-   re-judging and the cross-app compounding gate. Nov 1-3 is Mode 4 and push cards.
+   re-judging and the cross-app compounding gate. Nov 1-3 is the APPENDIX parity check and push cards.
 4. **Done** means every gate, every judge, the rubric at or above the best baseline app on all six
    dimensions, drafts Drive verified, and committed. **Pushed** is separate: only after Dylan's
    explicit "yes, push <APP>".
@@ -233,15 +233,15 @@ and committed, whether or not it is done.
 | 1 | Tue Oct 6 | App 8 **Cap** | gates green on fixtures |
 | 1 | Wed Oct 7 | App 9 **Mark** (reads Cap, Update) | gates green |
 | 1 | Thu Oct 8 | App 10 **Map** | gates green |
-| 1 | Fri Oct 9 - Sat Oct 10 | Judge 8-10, fix, Mode 4, drafts Drive sync, rubric | 8-10 done (target) |
+| 1 | Fri Oct 9 - Sat Oct 10 | Judge 8-10, fix, APPENDIX parity check, drafts Drive sync, rubric | 8-10 done (target) |
 | 2 | Sun Oct 11 | Shared entity pass (company, person, source collapse keys across apps); slack for Week 1 | cross-app collapse test |
 | 2 | Mon Oct 12 - Sat Oct 17 | Apps 11 **Coverage**, 12 **Hiring**, 13 **Watch**, 14 **Raise**, 15 **LP Report**, 16 **Thesis** (one per day; night shifts judge the previous day) | 6 built, judged the next night |
-| 3 | Sun Oct 18 | Re-judge Week 2, Mode 4 for 11-16, drafts sync; early cut-rule check (§0.5) | 11-16 done (target) |
+| 3 | Sun Oct 18 | Re-judge Week 2, APPENDIX parity check for 11-16, drafts sync; early cut-rule check (§0.5) | 11-16 done (target) |
 | 3 | Mon Oct 19 - Sat Oct 24 | Apps 17 **Battlecard**, 18 **Comps**, 19 **Warm Path**, 20 **Pipeline**, 21 **DDQ**, 22 **Board** | 6 built |
-| 4 | Sun Oct 25 | Re-judge Week 3, Mode 4 for 17-22; cut-rule decision recorded | decision in SHIFT-LOG |
+| 4 | Sun Oct 25 | Re-judge Week 3, APPENDIX parity check for 17-22; cut-rule decision recorded | decision in SHIFT-LOG |
 | 4 | Mon Oct 26 - Wed Oct 28 | Apps 23 **Fund Tear**, 24 **Read Receipt**, 25 **Syndicate** | 3 built |
 | 4 | Thu Oct 29 - Sat Oct 31 | Deepening; **cross-app compounding gate** (each app's inputs resolve to another app's sealed outputs); full re-judge of 8-25 | every done app still passes |
-| Close | Sun Nov 1 - Tue Nov 3 | Mode 4 on all; one push card per done app; retrospective; re-rank wave 2 | 25 of 25 done (target), pushes only on "yes, push <APP>" |
+| Close | Sun Nov 1 - Tue Nov 3 | APPENDIX parity check on all; one push card per done app; retrospective; re-rank wave 2 | 25 of 25 done (target), pushes only on "yes, push <APP>" |
 
 ## 7. Definition of done
 
@@ -270,11 +270,11 @@ precision, modularity, framework consistency, testability, readability. Update's
 | Risk | Impact | Mitigation |
 |---|---|---|
 | Pace: 18 apps in ~24 build days is about one per day | quality slips | the cut rule (§0.5); judging shifts are fixed in the calendar; count never outranks a failed judge |
-| Shared-code changes (S0, certificate format) ripple across concepts | rebuild churn | change shared code only on constitution or deepening days; re-run every concept's Mode 4 after |
+| Shared-code changes (S0, certificate format) ripple across concepts | rebuild churn | change shared code only on constitution or deepening days; re-run every concept's APPENDIX parity check after |
 | c76 fixed-point dependency (`m2.quote.in_bytes` binds the previous build's source pack) | first build after a change differs | add the `source_pack` param in shared Mode 1 code (Update QUALITY-REVIEW U13) on Oct 5 or 11 |
 | Synthetic fixtures prove mechanism, not adoption | investor judge pushback | every app marks measures as measured vs target; first real-user sessions are a wave-2 item |
 | Incumbent framing drifts into feature-of-incumbent | thesis judge fail | each app states why the deliverable beats the incumbent's, not just matches it |
-| Terminology collision: APPENDIX PCVC vs opgrok pcvc; Mode 4 (gate) vs the Mac binary | wrong routing | keep the naming notes from plans 01 and 03; label every pcvc point |
+| Terminology collision: APPENDIX PCVC vs opgrok pcvc; the parity gate's retired bare name vs PCVC Mode 4 | wrong routing | keep the naming notes from plans 01 and 03; label every pcvc point |
 | No xAI on Linux limits Mode 3 | generated prose only from replay fixtures | by design; live generation only on Dylan's Mac in a step he starts |
 | Drive sync drift (Update's Drive folder predates today's doc commits) | stale drafts | re-verify against CHECKSUMS before each push card |
 | Lean proofs cover Nat/List models, not the compiled Rust | formal claims overstated | keep R9: `lean_verified` only by receipt, labeled "about the model" |

@@ -140,7 +140,7 @@ def section(num, ident, title, intent, purpose, body):
             % (ident, ident, ident, num, title, ip(intent, purpose), body))
 
 
-STAGES = ["thesis", "scaffold", "graph", "questions", "fixtures", "Mode 2", "Mode 1", "smoke + docs", "judges", "Mode 4"]
+STAGES = ["thesis", "scaffold", "graph", "questions", "fixtures", "Mode 2", "Mode 1", "smoke + docs", "judges", "APPENDIX parity"]
 SRC_LABEL = {"first-party-core": "first-party core", "external-driver": "external driver",
              "deterministic": "deterministic (Mode 1-2)", "existing-memory": "existing memory",
              "generated": "generated (Mode 3 / pcvc; labeled, never fact)"}
@@ -356,7 +356,7 @@ def s4():
             "Binary <code>opgrok-m3</code>: <code>predict --dry-run | --replay</code>; live only in a macOS build (<code>--features http</code> is a compile error on Linux).",
             "A pcvc point is one that relies on AI for a non-core source. Each is tagged in the concept's ERD and probe routing with <code>saved_writes = 0</code>.",
             "Rule R15 scans every shipped file for the endpoint or a key read outside a macOS-only module."]))
-         + det("Mode 4 in detail", ul([
+         + det("The APPENDIX parity check in detail", ul([
             "Binary <code>opgrok-m4 verify &lt;concept&gt; --baseline &lt;APPENDIX&gt;</code>; scaffold and doc gate tooling in <code>opgrok-mode-gate</code> (<code>check</code>, <code>concept new|pin|layout</code>, <code>xai-audit</code>, <code>roadmap-md</code>).",
             "16 checks: P1-P3 parity, I1-I5 integrity, Q1-Q7 quality, M4-RO baseline untouched. Exit 0 is APPENDIX parity READY, 2 is APPENDIX parity NOT READY.",
             "APPENDIX parity READY means ready to ask the owner; it is not PCVC Mode 4 READY. It never promotes and never copies."])))
@@ -390,7 +390,7 @@ def s5():
     ])
     order = ol([
         "<b>Memory</b> holds the durable rules.",
-        "<b>Skills</b> hold the methods: operating model, concept build, judge panel, question callback contract, Mode 4 push gate.",
+        "<b>Skills</b> hold the methods: operating model, concept build, judge panel, question callback contract, push gate.",
         "<b>Routines</b> hold the schedule: shifts hourly at :37; check-ins at 9:12 AM and 6:12 PM PT.",
         "<b>Plans</b> hold intent and order: plans 01-04 and the registry.",
         "<b>SHIFT-LOG</b> holds state: one line per shift.",
@@ -404,7 +404,7 @@ def s5():
     ])
     gate = ol([
         "Preconditions: APPENDIX parity READY, byte-identical rebuild, fresh CHECKSUMS.sha256, drafts folder synced and verified, judge panel passed, everything committed (hash recorded).",
-        "Ask once, with a card: app, commit, drafts link, checksum file hash, Mode 4 results, usefulness and certificate counts, the file-to-destination list, open gaps, and what will not change.",
+        "Ask once, with a card: app, commit, drafts link, checksum file hash, APPENDIX parity results, usefulness and certificate counts, the file-to-destination list, open gaps, and what will not change.",
         "Approval: only the owner's explicit <q>yes, push &lt;APP&gt;</q> in chat for that push. Silence, a no, or a requested change means push nothing.",
         "Push: copy only the listed files to the listed paths, once; record what was overwritten for rollback.",
         "Verify: re-check checksums at the destination, add one changelog entry, report back.",
@@ -447,7 +447,7 @@ def s5():
             + det("The hourly shift loop (:37, around the clock)", loop + det("Check-ins (9:12 AM and 6:12 PM PT)", ul([
                 "On course or not, in one line.", "The next step and who it waits on.", "Dylan's open decisions.", "Nothing else."])))
             + det("The judge panel", judges + "<p>Recorded in <code>docs/JUDGES.md</code>; a concept passes only when all four pass.</p>\n")
-            + det("The Mode 4 push gate", gate)
+            + det("The push gate", gate)
             + det("The flow: Linux to Drive to Mac to APPENDIX to privacy apps", flow))
     return section(5, "s5", "Governance and ordering",
                    "Say who decides what, in what order, and which rules never bend.",
@@ -468,7 +468,7 @@ def s6():
             (t("2026-10-06", "Tue Oct 6"), "App 08 Cap", "gates green on fixtures"),
             (t("2026-10-07", "Wed Oct 7"), "App 09 Mark", "gates green"),
             (t("2026-10-08", "Thu Oct 8"), "App 10 Map", "gates green"),
-            (t("2026-10-09", "Fri Oct 9") + " - " + t("2026-10-10", "Sat Oct 10"), "Judge 08-10, fix, Mode 4, drafts sync", "08-10 done (target)"),
+            (t("2026-10-09", "Fri Oct 9") + " - " + t("2026-10-10", "Sat Oct 10"), "Judge 08-10, fix, APPENDIX parity check, drafts sync", "08-10 done (target)"),
         ], "wk1")
         + wk("Week 2: six apps", [
             (t("2026-10-11", "Sun Oct 11"), "Shared entity pass (company, person, source collapse keys across apps)", "cross-app collapse test"),
@@ -477,19 +477,19 @@ def s6():
             (t("2026-10-16", "Fri Oct 16"), "App 15 LP Report", "built"), (t("2026-10-17", "Sat Oct 17"), "App 16 Thesis", "built"),
         ], "wk2")
         + wk("Week 3: six apps", [
-            (t("2026-10-18", "Sun Oct 18"), "Re-judge Week 2; Mode 4 for 11-16; early cut-rule check", "11-16 done (target)"),
+            (t("2026-10-18", "Sun Oct 18"), "Re-judge Week 2; APPENDIX parity check for 11-16; early cut-rule check", "11-16 done (target)"),
             (t("2026-10-19", "Mon Oct 19"), "App 17 Battlecard", "built"), (t("2026-10-20", "Tue Oct 20"), "App 18 Comps", "built"),
             (t("2026-10-21", "Wed Oct 21"), "App 19 Warm Path", "built"), (t("2026-10-22", "Thu Oct 22"), "App 20 Pipeline", "built"),
             (t("2026-10-23", "Fri Oct 23"), "App 21 DDQ", "built"), (t("2026-10-24", "Sat Oct 24"), "App 22 Board", "built"),
         ], "wk3")
         + wk("Week 4: three apps, then deepening", [
-            (t("2026-10-25", "Sun Oct 25"), "Re-judge Week 3; Mode 4 for 17-22; <b>cut-rule decision</b>", "decision in SHIFT-LOG"),
+            (t("2026-10-25", "Sun Oct 25"), "Re-judge Week 3; APPENDIX parity check for 17-22; <b>cut-rule decision</b>", "decision in SHIFT-LOG"),
             (t("2026-10-26", "Mon Oct 26"), "App 23 Fund Tear", "built"), (t("2026-10-27", "Tue Oct 27"), "App 24 Read Receipt", "built"),
             (t("2026-10-28", "Wed Oct 28"), "App 25 Syndicate", "built"),
             (t("2026-10-29", "Thu Oct 29") + " - " + t("2026-10-31", "Sat Oct 31"), "Deepening; cross-app compounding gate; full re-judge of 08-25", "every done app still passes"),
         ], "wk4")
         + wk("Close-out", [
-            (t("2026-11-01", "Sun Nov 1") + " - " + t("2026-11-03", "Tue Nov 3"), "Mode 4 on all; one push card per done app; retrospective; re-rank wave 2", "25 of 25 done (target)"),
+            (t("2026-11-01", "Sun Nov 1") + " - " + t("2026-11-03", "Tue Nov 3"), "APPENDIX parity check on all; one push card per done app; retrospective; re-rank wave 2", "25 of 25 done (target)"),
         ], "wk5")
     )
     return section(6, "s6", "The 30-day calendar",
@@ -550,7 +550,7 @@ def s9():
         ("R3", "Mode 1: no AI clients; never links Mode 3"), ("R4", "Mode 3 links only shared"),
         ("R5", "source scan for sockets, processes, the endpoint and the key"), ("R6", "routing and roadmap in sync"),
         ("R7", "one mode per circuit"), ("R8", "Mode 3 stages inside a concept"), ("R9", "lean_verified only by receipt"),
-        ("R10", "Mode 4 links only shared and Mode 2"), ("R11", "APPENDIX is read-only"), ("R12", "concept shape"),
+        ("R10", "The parity check links only shared and Mode 2"), ("R11", "APPENDIX is read-only"), ("R12", "concept shape"),
         ("R13", "schema copies are byte copies"), ("R14", "baseline pin equals the baseline on disk"),
         ("R15", "xAI endpoint and key only in macOS-only modules"),
     ])
@@ -666,11 +666,11 @@ P04 = ["Approve the top-25 order and the cut rule (Sun Oct 25).", "Approve plann
        "Fixture policy: one SYNTHETIC company (Ferrow Systems) across capital apps so compounding is testable."]
 RISKS = [
     ("Pace: 18 apps in about 24 build days", "Cut rule; fixed judging shifts; count never outranks a failed judge"),
-    ("Shared-code changes ripple across concepts", "Change shared code only on constitution or deepening days; re-run every Mode 4"),
+    ("Shared-code changes ripple across concepts", "Change shared code only on constitution or deepening days; re-run every APPENDIX parity check"),
     ("c76 fixed-point dependency on the previous source pack", "Add the source_pack parameter in shared Mode 1 code (U13)"),
     ("Synthetic fixtures prove mechanism, not adoption", "Mark measured vs target; real-user sessions are a wave-2 item"),
     ("Incumbent framing becomes a feature of the incumbent", "Each app states why its deliverable beats the incumbent's"),
-    ("Naming collisions: PCVC vs pcvc; Mode 4 gate vs Mac binary", "Keep naming notes; label every pcvc point"),
+    ("Naming collisions: PCVC vs pcvc; retired bare name for the parity gate vs PCVC Mode 4", "Keep naming notes; label every pcvc point"),
     ("No xAI on Linux limits Mode 3", "By design; live generation only on Dylan's Mac, started by him"),
     ("Drive drift (Update's folder predates today's doc commits)", "Re-verify against CHECKSUMS before each push card"),
     ("Lean proofs cover models, not compiled Rust", "R9: lean_verified only by receipt, labeled about the model"),

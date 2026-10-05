@@ -24,11 +24,12 @@ agents, held in a measurable view container (the envelope). *The binary is the f
 - **Mode 3 — Dynamic xAI Context & Research Gateway** (`opgrok-m3`): the only AI. Produces
   *predicted responses* for named ERD ids, always `generated` and always `uncertified`. Every Mode 3
   prototype is staged inside a bin-concept (`concepts/<bin-concept>/`), never in APPENDIX.
-- **Mode 4 — Local Verification** (`opgrok-m4`): checks a bin-concept against the read-only
+- **APPENDIX parity check — Local Verification** (the fourth mode; binary `opgrok-m4` until the `opgrok-parity` rename): checks a bin-concept against the read-only
   APPENDIX baseline (parity, integrity, quality, baseline untouched). It writes only its own report.
   Its verdict is "APPENDIX parity READY", meaning "ready to ask the user", and nothing is copied; it is
-  not "PCVC Mode 4 READY" (reserved for real PCVC readiness, see the supervision `NAMING.md`). *Naming collision:* the user's
-  future Mac xAI binary is also called "Mode 4". Here that is Mode 3's macOS-only live module.
+  not "PCVC Mode 4 READY" (reserved for real PCVC readiness, see the supervision `NAMING.md`). The bare name
+  for this mode is retired because PCVC uses it for its production execution layer; the user's future Mac xAI
+  binary is Mode 3's macOS-only live module.
 - **bin-concepts** (`concepts/bin-concept-<app>/`): one Mode 1 binary per TRACN app. Its `docs/`
   mirrors `APPENDIX/<app>/docs` path for path, built from pinned inputs. First concept:
   `bin-concept-desk`. App model: [`docs/CANONICAL_APP_MODEL.md`](docs/CANONICAL_APP_MODEL.md).
@@ -41,7 +42,7 @@ agents, held in a measurable view container (the envelope). *The binary is the f
    (`#![cfg(target_os = "macos")]`, `sys.platform` guard), and `--features http` is a compile
    error off macOS. Gate rule R15 enforces this on every shipped file.
 2. **All new code lives on Linux** (this tree, `/workspace/bot/opgrok`). The Mac copy
-   (`Desktop/bot:opgrok`) will be only a **changelog of Mode 4-approved docs**. A concept's docs go
+   (`Desktop/bot:opgrok`) will be only a **changelog of parity-checked, owner-approved docs**. A concept's docs go
    there, or into APPENDIX, after an "APPENDIX parity READY" report and the user's decision, and only by hand.
 
 Rules, diagrams, schemas, the Lean plan: [`docs/ARCHITECTURE_MODES.md`](docs/ARCHITECTURE_MODES.md).

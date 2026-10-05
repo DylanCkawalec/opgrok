@@ -1,7 +1,7 @@
 //! Minimal deterministic PDF writer for the update packet and letter. Base-14 fonts
 //! (Helvetica, Helvetica-Bold, Courier), uncompressed content, no clock and no ids,
 //! so the same lines always give the same bytes. Every text run is one `(...) Tj`
-//! line, so a verifier (Mode 4 Q3) can read the FACTS section back. Bar charts are
+//! line, so a verifier (parity check Q3) can read the FACTS section back. Bar charts are
 //! vector rectangles (`re f`) with their labels as ordinary text runs, so a chart's
 //! figures can be read back and checked like any other line.
 
@@ -254,7 +254,7 @@ fn bars_ops(b: &Bars, y: i32) -> String {
     o
 }
 
-/// Read back the `(...) Tj` strings (tests; Mode 4 reads the same way).
+/// Read back the `(...) Tj` strings (tests; the parity check reads the same way).
 #[cfg_attr(not(test), allow(dead_code))]
 pub fn text_lines(pdf: &[u8]) -> Vec<String> {
     let s = String::from_utf8_lossy(pdf);

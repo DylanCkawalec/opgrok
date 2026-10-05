@@ -35,7 +35,7 @@ make_catalogs -> make_schemas -> make_inputs -> make_erd_md --check -> derive --
   -> opgrok-m3 predict --replay (hand-written fixture; no network, no xAI)
   -> build (Mode 1 certificates, cross-check, packet, views, LP roll-up, onboarding seeds, usefulness, sealed pack, preview)
   -> smoke (8 paths) -> verify-pack -> validate_schemas -> S0 suite (10 generic circuits)
-  -> frames (headless Chrome) -> Mode 4 verify (read-only baseline)
+  -> frames (headless Chrome) -> APPENDIX parity verify (read-only baseline)
 ```
 
 ## 2. Constraints

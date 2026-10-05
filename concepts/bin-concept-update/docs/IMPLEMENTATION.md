@@ -20,7 +20,7 @@ references: [UPD-100, UPD-102, UPD-206, UPD-300]
 | Spec-Targets | `openapi.yaml`, `schemas/*.schema.json`, `schemas/*.catalog.*` |
 | Implementation-Targets | `crate/` (lib), `kpi/` (lib) wrapped by the gateway |
 | Risk-Tier | medium: investor-facing figures; no money movement |
-| Validation-Lanes | `cargo test`, `build.sh` smoke (8 paths), `validate_schemas.py` (+ openapi check), Mode 4 |
+| Validation-Lanes | `cargo test`, `build.sh` smoke (8 paths), `validate_schemas.py` (+ openapi check), APPENDIX parity check |
 | Done-Evidence | `out/smoke/SMOKE-RESULTS.json`, `out/mode4/READINESS.json`, `PASS-LOG.md` |
 
 ## Decisions Product must make first

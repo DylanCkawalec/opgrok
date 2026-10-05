@@ -241,7 +241,7 @@
 </ul>
 </details>
 <details>
-<summary>Mode 4 in detail</summary>
+<summary>The APPENDIX parity check in detail</summary>
 <ul>
 <li>Binary <code>opgrok-m4 verify &lt;concept&gt; --baseline &lt;APPENDIX&gt;</code>; scaffold and doc gate tooling in <code>opgrok-mode-gate</code> (<code>check</code>, <code>concept new|pin|layout</code>, <code>xai-audit</code>, <code>roadmap-md</code>).</li>
 <li>16 checks: P1-P3 parity, I1-I5 integrity, Q1-Q7 quality, M4-RO baseline untouched. Exit 0 is APPENDIX parity READY, 2 is APPENDIX parity NOT READY.</li>
@@ -310,7 +310,7 @@
 <summary>Governance order: memory, skills, routines, plans, logs</summary>
 <ol>
 <li><b>Memory</b> holds the durable rules.</li>
-<li><b>Skills</b> hold the methods: operating model, concept build, judge panel, question callback contract, Mode 4 push gate.</li>
+<li><b>Skills</b> hold the methods: operating model, concept build, judge panel, question callback contract, push gate.</li>
 <li><b>Routines</b> hold the schedule: shifts hourly at :37; check-ins at 9:12 AM and 6:12 PM PT.</li>
 <li><b>Plans</b> hold intent and order: plans 01-04 and the registry.</li>
 <li><b>SHIFT-LOG</b> holds state: one line per shift.</li>
@@ -350,10 +350,10 @@
 <p>Recorded in <code>docs/JUDGES.md</code>; a concept passes only when all four pass.</p>
 </details>
 <details>
-<summary>The Mode 4 push gate</summary>
+<summary>The push gate</summary>
 <ol>
 <li>Preconditions: APPENDIX parity READY, byte-identical rebuild, fresh CHECKSUMS.sha256, drafts folder synced and verified, judge panel passed, everything committed (hash recorded).</li>
-<li>Ask once, with a card: app, commit, drafts link, checksum file hash, Mode 4 results, usefulness and certificate counts, the file-to-destination list, open gaps, and what will not change.</li>
+<li>Ask once, with a card: app, commit, drafts link, checksum file hash, APPENDIX parity results, usefulness and certificate counts, the file-to-destination list, open gaps, and what will not change.</li>
 <li>Approval: only the owner's explicit <q>yes, push &lt;APP&gt;</q> in chat for that push. Silence, a no, or a requested change means push nothing.</li>
 <li>Push: copy only the listed files to the listed paths, once; record what was overwritten for rollback.</li>
 <li>Verify: re-check checksums at the destination, add one changelog entry, report back.</li>
@@ -404,7 +404,7 @@
 <tr><th scope="row"><time datetime="2026-10-06">Tue Oct 6</time></th><td>App 08 Cap</td><td>gates green on fixtures</td></tr>
 <tr><th scope="row"><time datetime="2026-10-07">Wed Oct 7</time></th><td>App 09 Mark</td><td>gates green</td></tr>
 <tr><th scope="row"><time datetime="2026-10-08">Thu Oct 8</time></th><td>App 10 Map</td><td>gates green</td></tr>
-<tr><th scope="row"><time datetime="2026-10-09">Fri Oct 9</time> - <time datetime="2026-10-10">Sat Oct 10</time></th><td>Judge 08-10, fix, Mode 4, drafts sync</td><td>08-10 done (target)</td></tr>
+<tr><th scope="row"><time datetime="2026-10-09">Fri Oct 9</time> - <time datetime="2026-10-10">Sat Oct 10</time></th><td>Judge 08-10, fix, APPENDIX parity check, drafts sync</td><td>08-10 done (target)</td></tr>
 </tbody>
 </table>
 </details>
@@ -430,7 +430,7 @@
 <caption>Week 3: six apps</caption>
 <thead><tr><th scope="col">Date (PT)</th><th scope="col">Work</th><th scope="col">Exit criterion</th></tr></thead>
 <tbody>
-<tr><th scope="row"><time datetime="2026-10-18">Sun Oct 18</time></th><td>Re-judge Week 2; Mode 4 for 11-16; early cut-rule check</td><td>11-16 done (target)</td></tr>
+<tr><th scope="row"><time datetime="2026-10-18">Sun Oct 18</time></th><td>Re-judge Week 2; APPENDIX parity check for 11-16; early cut-rule check</td><td>11-16 done (target)</td></tr>
 <tr><th scope="row"><time datetime="2026-10-19">Mon Oct 19</time></th><td>App 17 Battlecard</td><td>built</td></tr>
 <tr><th scope="row"><time datetime="2026-10-20">Tue Oct 20</time></th><td>App 18 Comps</td><td>built</td></tr>
 <tr><th scope="row"><time datetime="2026-10-21">Wed Oct 21</time></th><td>App 19 Warm Path</td><td>built</td></tr>
@@ -446,7 +446,7 @@
 <caption>Week 4: three apps, then deepening</caption>
 <thead><tr><th scope="col">Date (PT)</th><th scope="col">Work</th><th scope="col">Exit criterion</th></tr></thead>
 <tbody>
-<tr><th scope="row"><time datetime="2026-10-25">Sun Oct 25</time></th><td>Re-judge Week 3; Mode 4 for 17-22; <b>cut-rule decision</b></td><td>decision in SHIFT-LOG</td></tr>
+<tr><th scope="row"><time datetime="2026-10-25">Sun Oct 25</time></th><td>Re-judge Week 3; APPENDIX parity check for 17-22; <b>cut-rule decision</b></td><td>decision in SHIFT-LOG</td></tr>
 <tr><th scope="row"><time datetime="2026-10-26">Mon Oct 26</time></th><td>App 23 Fund Tear</td><td>built</td></tr>
 <tr><th scope="row"><time datetime="2026-10-27">Tue Oct 27</time></th><td>App 24 Read Receipt</td><td>built</td></tr>
 <tr><th scope="row"><time datetime="2026-10-28">Wed Oct 28</time></th><td>App 25 Syndicate</td><td>built</td></tr>
@@ -460,7 +460,7 @@
 <caption>Close-out</caption>
 <thead><tr><th scope="col">Date (PT)</th><th scope="col">Work</th><th scope="col">Exit criterion</th></tr></thead>
 <tbody>
-<tr><th scope="row"><time datetime="2026-11-01">Sun Nov 1</time> - <time datetime="2026-11-03">Tue Nov 3</time></th><td>Mode 4 on all; one push card per done app; retrospective; re-rank wave 2</td><td>25 of 25 done (target)</td></tr>
+<tr><th scope="row"><time datetime="2026-11-01">Sun Nov 1</time> - <time datetime="2026-11-03">Tue Nov 3</time></th><td>APPENDIX parity check on all; one push card per done app; retrospective; re-rank wave 2</td><td>25 of 25 done (target)</td></tr>
 </tbody>
 </table>
 </details>
@@ -913,7 +913,7 @@
 <details>
 <summary>Status</summary>
 <p>Sealed baseline specification; also the first harness concept (bin-concept-desk: APPENDIX parity READY 15 of 15, usefulness 9 of 11 = 81.8%).</p>
-<p><b>Judges.</b> Pre-dates the four-judge panel. Sealed baseline; bin-concept-desk passed Mode 4.</p>
+<p><b>Judges.</b> Pre-dates the four-judge panel. Sealed baseline; bin-concept-desk passed the APPENDIX parity check.</p>
 <p><b>Measured facts (from files on the box).</b></p>
 <ul>
 <li>24 face questions, 10 required, 28 probes</li>
@@ -4462,7 +4462,7 @@
 <tr><th scope="row">R7</th><td>one mode per circuit</td></tr>
 <tr><th scope="row">R8</th><td>Mode 3 stages inside a concept</td></tr>
 <tr><th scope="row">R9</th><td>lean_verified only by receipt</td></tr>
-<tr><th scope="row">R10</th><td>Mode 4 links only shared and Mode 2</td></tr>
+<tr><th scope="row">R10</th><td>The parity check links only shared and Mode 2</td></tr>
 <tr><th scope="row">R11</th><td>APPENDIX is read-only</td></tr>
 <tr><th scope="row">R12</th><td>concept shape</td></tr>
 <tr><th scope="row">R13</th><td>schema copies are byte copies</td></tr>
@@ -4670,11 +4670,11 @@ opgrok/  (branch opgrok-modes)
 <thead><tr><th scope="col">Risk</th><th scope="col">Mitigation</th></tr></thead>
 <tbody>
 <tr><th scope="row">Pace: 18 apps in about 24 build days</th><td>Cut rule; fixed judging shifts; count never outranks a failed judge</td></tr>
-<tr><th scope="row">Shared-code changes ripple across concepts</th><td>Change shared code only on constitution or deepening days; re-run every Mode 4</td></tr>
+<tr><th scope="row">Shared-code changes ripple across concepts</th><td>Change shared code only on constitution or deepening days; re-run every APPENDIX parity check</td></tr>
 <tr><th scope="row">c76 fixed-point dependency on the previous source pack</th><td>Add the source_pack parameter in shared Mode 1 code (U13)</td></tr>
 <tr><th scope="row">Synthetic fixtures prove mechanism, not adoption</th><td>Mark measured vs target; real-user sessions are a wave-2 item</td></tr>
 <tr><th scope="row">Incumbent framing becomes a feature of the incumbent</th><td>Each app states why its deliverable beats the incumbent&#x27;s</td></tr>
-<tr><th scope="row">Naming collisions: PCVC vs pcvc; Mode 4 gate vs Mac binary</th><td>Keep naming notes; label every pcvc point</td></tr>
+<tr><th scope="row">Naming collisions: PCVC vs pcvc; retired bare name for the parity gate vs PCVC Mode 4</th><td>Keep naming notes; label every pcvc point</td></tr>
 <tr><th scope="row">No xAI on Linux limits Mode 3</th><td>By design; live generation only on Dylan&#x27;s Mac, started by him</td></tr>
 <tr><th scope="row">Drive drift (Update&#x27;s folder predates today&#x27;s doc commits)</th><td>Re-verify against CHECKSUMS before each push card</td></tr>
 <tr><th scope="row">Lean proofs cover models, not compiled Rust</th><td>R9: lean_verified only by receipt, labeled about the model</td></tr>
@@ -4746,7 +4746,7 @@ opgrok/  (branch opgrok-modes)
 <li>Commit on <code>opgrok-modes</code>; upload to the drafts Drive as <code>2530.html</code> (no conversion); trash only the old copy; log the shift.</li>
 </ol>
 </details>
-<p>Registry sha256: <code>daf46c854791428207e3a8fc238fcd6b373a04c74e6aa498310d994c47c89724</code></p>
+<p>Registry sha256: <code>d2a2302fec47f1c1d7d26614a62d3592727ee29799a209fea848760a98f34d98</code></p>
 <p><a href="#toc">Back to contents</a></p>
 </section>
 </main>

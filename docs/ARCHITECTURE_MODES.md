@@ -84,9 +84,9 @@ flowchart LR
   P -. "never backs an element" .-x C
 ```
 
-### 3.1 Mode 4: local verification gate (Linux)
+### 3.1 APPENDIX parity check: local verification gate (Linux)
 
-| | Mode 4 (Local Verification) |
+| | APPENDIX parity check (Local Verification) |
 |---|---|
 | Job | check a bin-concept against the read-only APPENDIX baseline and write a readiness report |
 | Crate / binary | `modes/mode4-verify` → `opgrok-m4 verify <concept> --baseline <APPENDIX>` |
@@ -104,14 +104,15 @@ validate, probe routing is complete, ordered, lawful and pcvc-tagged; **Q1** bin
 **Q7** the S0 suite on the concept's own definition and ERD shows no failing constraint beyond the
 baseline app's (D-1..D-12 reported);
 **M4-RO** baseline tree hash before == after. Exit code 0 means READY, 2 means NOT READY. READY means
-"ready to ask the user". Mode 4 never copies anything into APPENDIX. The report's promotion list
+"ready to ask the user"; it is not PCVC Mode 4 READY. The parity check never copies anything into APPENDIX. The report's promotion list
 (`docs_for_appendix`) holds only files absent at the target. Sealed bytes (five-rooms plan
 :101/:141/:912), identical files and concept variants of existing docs are listed under
 `not_promoted` as "kept from baseline". The layout profile (canonical or vdr) picks the
 catalog folder and the sealed patterns.
 
-> **Naming collision.** The user also calls the future **Mac xAI binary** "Mode 4". In this
-> repo, Mode 4 is the Linux verification gate above. The Mac xAI path is Mode 3's macOS-only live
+> **Naming.** The fourth mode's bare name is retired (supervision `NAMING.md`): PCVC uses it for its
+> production execution layer, and "PCVC Mode 4 READY" is reserved for real PCVC readiness. In this
+> repo the fourth mode is the APPENDIX parity check above. The Mac xAI path is Mode 3's macOS-only live
 > module. `modes/ROUTING.json` carries a `naming_note` on the mode4 entry.
 
 ### 3.2 xAI is never called on Linux
@@ -140,7 +141,7 @@ inside `cargo test` (`modes/gate/tests/workspace_gate.rs`), so a violating chang
 | R7 | Each circuit has exactly one mode (mode1-4 or legacy control-plane), and its crate's tag matches | routing ↔ metadata |
 | R8 | Every Mode 3 circuit and prototype names a `concept` that has `concepts/<concept>/CONCEPT.json` (Mode 3 stages inside a bin-concept, never in APPENDIX) | routing ↔ filesystem |
 | R9 | No constraint is `lean_verified` unless `proofs/PROOF_RECEIPT.json` records `lake build --wfail` exit 0, an axiom audit without `sorryAx` (only permitted axioms), and proof-file and build-input sha256 values equal to the files on disk; a changed file demotes. Every constraint the board names exists in `proofs/CONSTRAINTS.json` | proof receipt + manifest |
-| R10 | **Mode 4**: links only shared + Mode 2; no network/AI crates; source scan as Mode 2 | resolved dep graph + token scan |
+| R10 | **APPENDIX parity check**: links only shared + Mode 2; no network/AI crates; source scan as Mode 2 | resolved dep graph + token scan |
 | R11 | APPENDIX is read-only: no `appendix_folder` in ROUTING/ROADMAP; no script that targets APPENDIX or writes into `$BASELINE` | manifests + script scan |
 | R12 | Concept shape: CONCEPT.json spec/name, `baseline.access = read-only`, binary crate is a mode1 member, every pinned baseline path exists under `docs/` | filesystem |
 | R13 | Concept schema copies are byte copies of `modes/schemas/*` | bytes |
@@ -218,7 +219,7 @@ probes, bans, cutoff):
 
 `opgrok-mode-gate concept new <APP>` scaffolds a new app with the generic starter definition and
 runs the suite against it. Mode 1 certifies rules as claims (`rule_holds`, `grammar_conforms`,
-`pack_verifies`; `feed_record_equals` is a type only until S1). Mode 4 adds Q7 (no defect
+`pack_verifies`; `feed_record_equals` is a type only until S1). The parity check adds Q7 (no defect
 beyond the baseline app's), the layout profile, the sealed-file rule, and an additive-only
 promotion list. The six APPENDIX apps are read-only conformance fixtures, not port targets.
 Details, rule sources and fixture results: [`S0_FOUNDATION.md`](S0_FOUNDATION.md).
@@ -252,4 +253,4 @@ probe finding (the probe's `found` / `sourceId` / `quote` from SCHEMA-ERD-FRONTI
 `generated` maps to the room's **Draft / proposal coverage** and can never paint `Saved` (pack
 `generatedSavedWrites` = 0, the concept form of `pcvcSavedWrites` = 0). `m2.graph.validate` turns
 several of the plan's named defects (spine-as-node, dangling lineup) into deterministic checks.
-A concept's docs reach APPENDIX only when the user takes a Mode 4-READY report and copies them by hand.
+A concept's docs reach APPENDIX only when the user takes an "APPENDIX parity READY" report and copies them by hand.

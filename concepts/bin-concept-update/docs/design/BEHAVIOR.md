@@ -105,4 +105,4 @@ Each line is keyed to the binary's blocker prefix (SEARCH-MATRIX §7), so the sc
 | late export (cut-off) | "This file is dated after the cut-off {date}, so it belongs to the next period. Attach it in the next period's room; this period stays as of its cut-off." |
 
 ## Lineup
-`out/graph.json` carries `lineup`; every entry is an id: spine 23 (the FACTS and CONTRADICTS lines of the letter), support 39, gaps 1, omit 27, bans 0. Draft stays out of the spine. Mode 4 notes that `lineup.support` holds edge ids as well as node ids (D-6, informational only), as desk does.
+`out/graph.json` carries `lineup`; every entry is an id: spine 23 (the FACTS and CONTRADICTS lines of the letter), support 39, gaps 1, omit 27, bans 0. Draft stays out of the spine. The parity check notes that `lineup.support` holds edge ids as well as node ids (D-6, informational only), as desk does.

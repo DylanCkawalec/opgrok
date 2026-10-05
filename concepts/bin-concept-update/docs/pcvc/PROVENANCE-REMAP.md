@@ -22,7 +22,7 @@ Why each column maps the way it does:
 - **`extraction`** follows the wire shape `{agent, tool, model}`. `model` is `null` for deterministic Mode 1. It is also `null` for the Linux Mode 3 replay, because no model is called on Linux.
 - **`privateInfluenced`** is true everywhere: this is a private room. Nothing here may project to `PCVCEligibleMemory`, which requires `privateInfluenced=false`.
 
-Counts in the sealed pack: 123 certified (103 Saved), 6 generated, 6 inconclusive, 2 refuted. Mode 4 Q3 holds: no generated element is a fact, and the pack's `pcvcSavedWrites` is 0.
+Counts in the sealed pack: 123 certified (103 Saved), 6 generated, 6 inconclusive, 2 refuted. Parity check Q3 holds: no generated element is a fact, and the pack's `pcvcSavedWrites` is 0.
 
 ## 2. Sources: owner, tracn, or derived
 

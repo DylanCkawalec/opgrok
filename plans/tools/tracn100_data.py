@@ -105,7 +105,7 @@ TOP25 = [
         ],
         m1=["bin-concept-desk: claim certificates over a pinned dataset; the pack verifies with 4 members and 5 claim certificates; tamper fails closed"],
         m2=["S0 suite (10 circuits) on the concept's definition", "numerals.scan: no number without a lock id"],
-        judges="Pre-dates the four-judge panel. Sealed baseline; bin-concept-desk passed Mode 4.",
+        judges="Pre-dates the four-judge panel. Sealed baseline; bin-concept-desk passed the APPENDIX parity check.",
         stage=None,
     ),
     dict(

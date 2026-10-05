@@ -46,7 +46,7 @@ opgrok-m2 suite --docs docs --app <APP> --graph inputs/erd.graph.json \
 ```
 
 The suite exits 0 when every circuit passes and 2 otherwise. Mode 1 can certify any rule as a
-claim (`rule_holds`, `grammar_conforms`, `pack_verifies`; see below). Mode 4 Q7 reruns the suite
+claim (`rule_holds`, `grammar_conforms`, `pack_verifies`; see below). Parity check Q7 reruns the suite
 before readiness.
 
 ## The circuits
@@ -144,7 +144,7 @@ All constraint ids, with their tests, are in `proofs/CONSTRAINTS.json`.
 
 An unreadable definition, graph or pack makes the claim inconclusive, never certified.
 
-## Mode 4 additions
+## APPENDIX parity check additions
 
 - **Layout profile**: canonical or vdr, detected from the baseline app's path set. It picks the catalog folder.
 - **Q7**: the S0 suite runs on the concept's own definition + ERD and is compared with the

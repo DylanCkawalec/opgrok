@@ -34,7 +34,7 @@ Follow these steps in order. Each step reads only what the steps before it produ
 - **(b) Schemas.** Byte-copy the baseline catalogs (`entities.csv`, `relations.catalog.csv`, `roles.catalog.csv`, `slots.catalog.csv`, `probes.catalog.json`, `guide.catalog.json`, `packet-schema.json`, `graph.schema.json`). Add the binary schemas (claim certificate, prediction, envelope, intake, pack certificate, question). Gate rules R12/R13 keep the copies in sync.
 - **(c) ERD.** Use the app's `graph.json` as the concept's `inputs/erd.graph.json`. Every node and edge id comes from the baseline catalogs.
 - **(d) Answers as ERD data.** Route every probe in `schemas/probe-routing.json` to an ordered set of answer kinds: `core-memory`, `m1-certificate`, `m2-compute`, `external-source`, `owner-note`, `m3-generation`. An answer is always a record on an ERD id. It is either a Mode 1 certificate (fact), a Mode 2 envelope (computation), a pointer (external, pcvc, Draft) or a Mode 3 prediction (generated, never a fact). An answer is never free text detached from the graph.
-- **(e) Pack and readiness.** The concept binary seals the pack (graph, letter, sources) plus claim certificates. Mode 2 recomputes usefulness. Mode 4 checks parity, integrity and quality against the baseline and writes only its own report. Promotion into APPENDIX is the user's decision and is never automatic.
+- **(e) Pack and readiness.** The concept binary seals the pack (graph, letter, sources) plus claim certificates. Mode 2 recomputes usefulness. The APPENDIX parity check checks parity, integrity and quality against the baseline and writes only its own report. Promotion into APPENDIX is the user's decision and is never automatic.
 
 ## 3. Modular gateway methods (proposed)
 
@@ -65,7 +65,7 @@ assistance for private memory only**:
 **Gap against the evidence.** Today each room plans its own Fastify write server and Postgres
 schema (`five-rooms-execution-plan.md:51-53`, `:914`). The target replaces the per-room servers
 with one gateway plus per-app catalogs. That is a proposal. It is not in the baseline, and the
-Mode 4 report doesn't claim it is.
+APPENDIX parity report doesn't claim it is.
 
 ## 5. pcvc (non-core / generative helpers)
 
@@ -78,7 +78,7 @@ its ERD (`design/ERD.md`) and in `schemas/probe-routing.json` with a `pcvc` bloc
 - `linux_proves`: what the Linux binaries prove about it. The keys are `data`, `schema`, `io`, `smoke`, `matrix`, `independent_graph`.
 - `saved_writes`: always 0.
 
-Mode 4 check I5 fails any external or m3 route that has no pcvc block, and any pcvc block on another route.
+Parity check I5 fails any external or m3 route that has no pcvc block, and any pcvc block on another route.
 Desk has two pcvc lookups (p.09 and p.10, `lookupFiling`) and **no** Mode 3 route, because the baseline
 says "No model call sits between the view and the note" (`desk/docs/APP-MATRIX.md:129`).
 

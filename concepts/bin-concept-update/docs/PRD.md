@@ -150,7 +150,7 @@ Each measure maps an output the build already writes to the outcome it stands fo
 
 | ID | Outcome (north star) | Metric | Today | Where it is written | Status |
 |---|---|---|---|---|---|
-| S1 | Every number defensible (N2) | Usefulness: share of ERD elements (55 nodes + 82 edges) backed by a certified certificate | 0.898 (123 of 137); backed vs generated 0.953 | `out/usefulness/tracn.update.json`; Mode 4 Q2 | Measured |
+| S1 | Every number defensible (N2) | Usefulness: share of ERD elements (55 nodes + 82 edges) backed by a certified certificate | 0.898 (123 of 137); backed vs generated 0.953 | `out/usefulness/tracn.update.json`; parity check Q2 | Measured |
 | S2 | Every number defensible (N2, N3) | Claims certified / refuted / inconclusive | 81 / 1 / 1 of 83. Both exceptions are intended and printed: c26 (the draft's 18.0-month runway) is refuted, c04 (September customers, no CRM export) is inconclusive | `out/INDEX.json`, `out/certificates/` | Measured |
 | S3 | The canvas cannot drift (N2) | Canvas values equal to their certified value | 20 of 20; `smoke drift` stops on a $1,000 edit | packet `readiness.crossCheck`; `out/smoke/SMOKE-RESULTS.json` | Measured |
 | S4 | No surprise restatements (N4) | Seeded mismatches caught and printed with both figures and the delta | 4 of 4 in Q3; 2 of 2 restatements printed and acknowledged in v2 (`restated`) | packet `conflicts[]`, `restatements[]` | Measured |

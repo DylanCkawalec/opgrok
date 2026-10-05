@@ -62,7 +62,7 @@ def pcvc_block(kind, helper, instead, data):
                 "schema": "probe record vs schemas/question.schema.json; slot shape per schemas/packet-schema.json",
                 "io": "Draft pointer or Draft prose only; no certificate; never a Saved write (pcvcSavedWrites 0)",
                 "smoke": "bin-concept-update smoke; out/smoke/SMOKE-RESULTS.json",
-                "matrix": "this probe x route row, validated by Mode 4 I5 (order, owner rule, pcvc fields)",
+                "matrix": "this probe x route row, validated by parity check I5 (order, owner rule, pcvc fields)",
                 "independent_graph": "inputs/erd.graph.json checked by m2.graph.validate (out/runs/m2.graph.validate.erd.json) independent of the pack graph"}}
 
 
@@ -297,7 +297,7 @@ def main():
         ("ESTIMATE", "forbidden", "none", "No helper-made figure enters the graph.", "", ""),
     ]
     wcsv(os.path.join(S, "relations.catalog.csv"), ["rel", "status", "lock", "note", "properties", "ends"], REL)
-    # graph.schema.json: the grammar the S0 circuits and Mode 4 read (kinds, properties, collapse, verbs, ends, bans, record)
+    # graph.schema.json: the grammar the S0 circuits and the APPENDIX parity check read (kinds, properties, collapse, verbs, ends, bans, record)
     FAM = {"company": "fact", "process": "classification", "period": "classification", "kpi": "measurement", "statement": "assertion",
            "evidence": "evidence", "packet": "pointer", "question": "assertion", "ask": "classification", "milestone": "assertion",
            "narrative": "assertion", "lp_report": "pointer", "investor": "pointer", "gap": "gap"}
@@ -307,7 +307,7 @@ def main():
     ep.update({b: {"ends": "forbidden", "properties": ""} for b in banned})
     jdump(os.path.join(S, "graph.schema.json"), {
         "kind": "tracn.update.graph-schema",
-        "note": "The Update room grammar. Same Current Context as the VDR; the packet is a projection of it. Read by bin-concept-update, the S0 Mode 2 circuits and Mode 4 (I5, Q7).",
+        "note": "The Update room grammar. Same Current Context as the VDR; the packet is a projection of it. Read by bin-concept-update, the S0 Mode 2 circuits and the APPENDIX parity check (I5, Q7).",
         "nodeKinds": [e[0] for e in ENT],
         "nodeProperties": {e[0]: {"collapse": e[1], "fam": FAM[e[0]], "note": e[3],
                                   "properties": [x.strip() for x in e[2].split(",")],

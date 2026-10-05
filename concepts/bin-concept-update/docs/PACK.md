@@ -37,7 +37,7 @@ The reader views (`packet/views/*.json`) are not pack members: each is derived f
 7. **Root copies:** `docs/graph.json`, `docs/letter.pdf`, `docs/CERTIFICATE.json` equal `out/`.
 8. **Tamper:** `out/tamper/graph.json` (one generated element flipped to fact) fails closed with 2 reasons.
 
-The S0 circuit `m2.pack.verify` checks the root pack independently; Mode 4 I4 checks it again.
+The S0 circuit `m2.pack.verify` checks the root pack independently; the APPENDIX parity check (I4) checks it again.
 
 ## History: how a version chains
 A superseding packet (`version` n+1) carries `supersedes = {period, version, contentHash, reason, verified}` where `contentHash` is the sha256 of the old packet's bytes, and `history[]` lists `previous_period` and `superseded_by_this` entries. The compile verifies the hash against the pinned bytes before anything else. Nothing in the old pack changes; the old packet stays readable and verifiable.
