@@ -337,9 +337,10 @@ def render(rep: dict) -> str:
     L.append("|---" * (len(GATES) + 4) + "|")
     for r in rep["concepts"]:
         drive = r["drive"].split(":")[0]
-        mgv = r["modeGate"]["violations"]
+        mgv = r["modeGate"]["violations"] if rep["modeGate"] != "not run" else "not run:"
         L.append(f"| {r['app']} | " + " | ".join(short(r["gates"][k]["status"]) for k in GATES)
-                 + f" | {'**yes**' if r['counts'] else 'no'} | {drive} | {mgv} violation(s) |")
+                 + f" | {'**yes**' if r['counts'] else 'no'} | {drive} | {str(mgv).replace(':', '')}"
+                 + (" violation(s) |" if rep["modeGate"] != "not run" else " |"))
     L.append("")
     L.append(f"Repo-wide `opgrok-mode-gate check`: {rep['modeGate']}")
     for r in rep["concepts"]:
