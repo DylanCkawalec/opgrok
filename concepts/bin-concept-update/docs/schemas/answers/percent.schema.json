@@ -11,8 +11,9 @@
       ],
       "properties": {
         "value": {
-          "type": "number",
-          "description": "percent, one decimal (for example 15.2)"
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+          "description": "percent, exact decimal as a string (for example 15.2)"
         }
       }
     },

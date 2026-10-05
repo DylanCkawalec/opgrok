@@ -193,6 +193,7 @@ paths:
         "403": {$ref: "#/components/responses/Forbidden"}
         "409": {$ref: "#/components/responses/StaleCcv"}
         "422": {$ref: "#/components/responses/Refused"}
+        "428": {$ref: "#/components/responses/PreconditionRequired"}
   "/apps/update/rooms/{id}/helper":
     post:
       tags: [room]
@@ -307,7 +308,7 @@ components:
       description: A profile session. The role (roles.catalog.csv) and, for readers, the holder id come from the session, never from the request body.
   parameters:
     RoomId: {name: id, in: path, required: true, schema: {type: string, example: update.ferrow.2026-Q3}}
-    IdempotencyKey: {name: Idempotency-Key, in: header, required: true, schema: {type: string, minLength: 16}, description: "Replaying a key with the same body returns the first result; a different body is 422."}
+    IdempotencyKey: {name: Idempotency-Key, in: header, required: true, schema: {type: string, pattern: "^[A-Za-z0-9._~-]{8,128}$"}, description: "Question-callback contract (schemas/questions.catalog.json): the same key with the same body returns 200 with the stored result and writes nothing again; the same key with another body is 409 token_replayed. Missing is 428. Proposed: room-kernel has no Idempotency-Key handling today (IMPLEMENTATION.md Reuse G1)."}
     ExpectedCcv: {name: If-Match, in: header, required: true, schema: {type: string}, description: "The room's expected Current Context version (expectedCcv). Missing is 428; stale is 409."}
   responses:
     Forbidden: {description: "The session's role may not do this (roles.catalog.csv); no write happened", content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}}

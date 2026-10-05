@@ -11,8 +11,9 @@
       ],
       "properties": {
         "value": {
-          "type": "number",
-          "description": "USD as the pinned export states it (for example 4802900 or 303033.33)"
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+          "description": "USD, exact decimal as a string, as the packet prints it (for example 303033.33)"
         }
       }
     },

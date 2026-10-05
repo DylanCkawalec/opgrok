@@ -49,6 +49,10 @@ for p in sorted(glob.glob(os.path.join(O, "packet", "views", "*.json")) + glob.g
 for p in sorted(glob.glob(os.path.join(O, "smoke", "*", "packet", "STOP.json"))):
     pairs.append(("update-stop.schema.json", p, None))
 pairs.append(("kpi-catalog.schema.json", os.path.join(S, "kpi.catalog.json"), None))
+pairs.append(("guide-catalog.schema.json", os.path.join(S, "guide.catalog.json"), None))
+pairs.append(("question.schema.json", os.path.join(S, "probes.catalog.json"), "probes"))
+for a in sorted(glob.glob(os.path.join(S, "answers", "*.schema.json"))):
+    Draft202012Validator.check_schema(load(a))
 pairs.append(("certificate.schema.json", os.path.join(O, "CERTIFICATE.json"), None))
 pairs.append(("certificate.schema.json", os.path.join(C, "docs", "CERTIFICATE.json"), None))
 

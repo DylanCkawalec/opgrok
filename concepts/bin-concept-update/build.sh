@@ -28,6 +28,8 @@ python3 "$C/inputs/make_catalogs.py"
 python3 "$C/inputs/make_schemas.py"
 python3 "$C/inputs/make_inputs.py"
 python3 "$C/inputs/make_erd_md.py" --check   # design/ERD.md is generated from the grammar; drift fails the build
+python3 "$C/inputs/make_questions.py"        # question-callback catalog + answer schemas + token fixture, from the face
+python3 "$C/inputs/check_questions.py"       # axioms 1-5, routes in openapi.yaml, entities in the grammar (stand-in for m2.question.conform)
 for s in "$C/inputs" "$C/inputs/scenarios/happy" "$C/inputs/scenarios/unacked" "$C/inputs/scenarios/gap" "$C/inputs/scenarios/monthly" "$C/inputs/scenarios/restated"; do
   "$B/bin-concept-update" derive --scenario "$s" --write
 done
@@ -43,7 +45,7 @@ PYJS="${PYTHON_JSONSCHEMA:-}"
 for cand in python3 "$ROOT/.venv/bin/python"; do
   [[ -z "$PYJS" ]] && [[ -x "$(command -v "$cand" 2>/dev/null)" ]] && "$cand" -c "import jsonschema" 2>/dev/null && PYJS="$cand" || true
 done
-if [[ -n "$PYJS" ]]; then "$PYJS" "$C/inputs/validate_schemas.py"; else echo "validate_schemas: skipped (no python with jsonschema; set PYTHON_JSONSCHEMA)"; fi
+if [[ -n "$PYJS" ]]; then "$PYJS" "$C/inputs/validate_schemas.py"; "$PYJS" modes/schemas/tools/validate_question_callback.py "$C/docs/schemas/questions.catalog.json"; else echo "validate_schemas: skipped (no python with jsonschema; set PYTHON_JSONSCHEMA)"; fi
 # the ten generic S0 Mode 2 circuits on Update's own definition + ERD + letter lines + pinned note bytes (all must PASS)
 (cd "$C" && "$ROOT/$B/opgrok-m2" suite --docs docs --app update --graph inputs/erd.graph.json \
    --letter inputs/letter.lines.json --sources inputs/sources --out-dir docs/out/mode2 > /dev/null)

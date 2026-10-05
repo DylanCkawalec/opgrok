@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tracn.update.guide.v1",
+  "title": "Update guide catalog (one help card per face slot)",
+  "description": "Not a question catalog: each card is the help text the room shows beside one slot (what to answer, an example, the rules, the pitfalls, who moves it, when it is done). The questions themselves, with their callback contract, are schemas/questions.catalog.json (supergrok-tracn.question-callback.v1.1); the hidden checks are schemas/probes.catalog.json (supergrok-tracn.question.v1). A card adds no route, no trust state and no write.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "tracn.update.guide"
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 28,
+      "maxItems": 28,
+      "items": {
+        "type": "object",
+        "properties": {
+          "slot": {
+            "type": "string",
+            "pattern": "^slot\\.[0-9]{2}_[a-z]+\\.[a-z]+$"
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "oneLine": {
+            "type": "string",
+            "minLength": 1
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          },
+          "answerShape": {
+            "type": "string",
+            "minLength": 1
+          },
+          "example": {
+            "type": "string",
+            "minLength": 1
+          },
+          "absence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "helperMay": {
+            "type": "string",
+            "minLength": 1
+          },
+          "helperMayNot": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ownerTypes": {
+            "type": "string",
+            "minLength": 1
+          },
+          "whoMoves": {
+            "type": "string",
+            "minLength": 1
+          },
+          "doneWhen": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "pitfalls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "absence",
+          "answerShape",
+          "doneWhen",
+          "example",
+          "helperMay",
+          "helperMayNot",
+          "oneLine",
+          "ownerTypes",
+          "pitfalls",
+          "prompt",
+          "required",
+          "rules",
+          "slot",
+          "whoMoves",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "cards",
+    "kind"
+  ],
+  "additionalProperties": false
+}

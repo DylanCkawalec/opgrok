@@ -268,6 +268,16 @@ def main():
             {"kind": "narrative", "schema": "narrative-draft.schema.json", "note": "pcvc prose; Draft; every figure quotes a cited Saved node."},
             {"kind": "lp_report", "schema": "lp-rollup.schema.json", "note": "Investor-side projection of the same certified nodes."}],
     })
+    STR = {"type": "string", "minLength": 1}
+    dump("guide-catalog.schema.json", {
+        "$schema": D, "$id": "tracn.update.guide.v1", "title": "Update guide catalog (one help card per face slot)",
+        "description": "Not a question catalog: each card is the help text the room shows beside one slot (what to answer, an example, the rules, the pitfalls, who moves it, when it is done). The questions themselves, with their callback contract, are schemas/questions.catalog.json (supergrok-tracn.question-callback.v1.1); the hidden checks are schemas/probes.catalog.json (supergrok-tracn.question.v1). A card adds no route, no trust state and no write.",
+        **obj({"kind": {"const": "tracn.update.guide"},
+               "cards": {"type": "array", "minItems": 28, "maxItems": 28, "items": obj({
+                   "slot": {"type": "string", "pattern": "^slot\\.[0-9]{2}_[a-z]+\\.[a-z]+$"}, "prompt": STR, "oneLine": STR, "why": STR,
+                   "answerShape": STR, "example": STR, "absence": STR, "helperMay": STR, "helperMayNot": STR, "ownerTypes": STR,
+                   "whoMoves": STR, "doneWhen": STR, "required": {"type": "boolean"},
+                   "rules": {"type": "array", "items": STR}, "pitfalls": {"type": "array", "items": STR}})}})})
     print("schemas written")
 
 
