@@ -17,7 +17,7 @@ stateDiagram-v2
 |---|---|---|
 | Unbound | `frames/01-empty.jpg` | no certificates |
 | Filling | `frames/02-filling.jpg` | intake digest read |
-| Proposal | `frames/03-proposal.jpg` | pcvc lookup fields as Draft |
+| Proposal | `frames/03-proposal.jpg` | PCVC-tagged lookup fields as Draft |
 | Absence | `frames/04-absence.jpg` | `price_unlocked`, `no_model` |
 | Ready | `frames/05-ready.jpg` | certificates sealed, usefulness recorded |
 | Sealed | `frames/06-pack.jpg` | `CERTIFICATE.json` verifies; tamper fails |

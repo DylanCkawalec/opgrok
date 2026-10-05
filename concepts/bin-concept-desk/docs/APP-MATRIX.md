@@ -16,7 +16,7 @@ Bind issuer and cut-off; lock the metric (certified by `desk.c1`); write the vie
 Not on the fixture: no model file is locked, so the price row is Absence.
 
 ## Functions
-Proposed generalized server-side methods (see `openapi.yaml`): `face`, `probes`, `route`, `intake_block`, `answer_save`, `pure` (scanNumerals, price gate, period gate, clock), `helper` (pcvc lookup), `compile`, `commit`, `verify`, `memory_read`, `memory_write`, `trace`.
+Proposed generalized server-side methods (see `openapi.yaml`): `face`, `probes`, `route`, `intake_block`, `answer_save`, `pure` (scanNumerals, price gate, period gate, clock), `helper` (PCVC-tagged lookup), `compile`, `commit`, `verify`, `memory_read`, `memory_write`, `trace`.
 
 ## Types
 `measureRole`, `claimRole`, absence codes and bans are as in `schemas/entities.csv` and `schemas/graph.schema.json`. A probe is a typed question (`schemas/question.schema.json`).
@@ -25,9 +25,9 @@ Proposed generalized server-side methods (see `openapi.yaml`): `face`, `probes`,
 Each event of the room maps to a sealed artifact: claim certificate (`certificate_sha256`), envelope (`content_hash`), pack (`certificateSha256`).
 
 ## AI in the loop
-pcvc points (non-core, helper or generative sources) are tagged in `schemas/probe-routing.json`:
+PCVC-tagged points (non-core, helper or generative sources) are listed in `schemas/probe-routing.json`:
 
-| pcvc point | kind | probes | could be served instead by | saved writes |
+| PCVC-tagged point | kind | probes | could be served instead by | saved writes |
 |---|---|---|---|---|
 | lookupFiling (EDGAR) | lookup | p.09, p.10 | deterministic: a sha256-pinned EDGAR snapshot as a Mode 1 feed | 0 |
 | Mode 3 not-seen hint | generative | none (targets `n.gap`, `n.model`) | none: the not-seen list is the owner's | 0 |
@@ -39,7 +39,7 @@ No default price, no default "we saw everything", no assumed period.
 
 ## Guide — the 24 questions
 
-| # | Question | Required | Entities | Relation | default pcvc |
+| # | Question | Required | Entities | Relation | default PCVC |
 |---|---|---|---|---|---|
 | 1 | Issuer | yes | company | STATES | never |
 | 2 | As-of | yes | process | GATES | never |

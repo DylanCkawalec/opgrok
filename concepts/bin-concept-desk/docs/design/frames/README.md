@@ -6,7 +6,7 @@ Six states, captured with headless Chrome from the concept preview [../../out/pr
 |---|---|---|
 | `01-empty.jpg` | Unbound | The question; the rail at 24 / 10; no certificates. |
 | `02-filling.jpg` | The scarce input | The intake claims; scanNumerals refuses the unlocked number. |
-| `03-proposal.jpg` | Helper Draft | pcvc lookup fields (filing pointer) shown as Draft; no price. |
+| `03-proposal.jpg` | Helper Draft | PCVC-tagged lookup fields (filing pointer) shown as Draft; no price. |
 | `04-absence.jpg` | Typed Absence | price_unlocked and no_model are real answers. |
 | `05-ready.jpg` | Rail complete | certificates and usefulness from the binary. |
 | `06-pack.jpg` | Sealed | the pack certificate verifies; the tamper copy fails. |

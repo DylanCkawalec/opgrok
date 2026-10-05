@@ -4,7 +4,7 @@ The room's tools (from the baseline `openapi.yaml`) and the binary command that 
 
 | Room tool | Binary today | Mode | Proof in `out/` |
 |---|---|---|---|
-| `desk.observe_issuer` (lookupFiling) | pinned fixture row, claim `desk.c2.filing-date` | Mode 1 (pcvc lookup stands in) | certificate + trace |
+| `desk.observe_issuer` (lookupFiling) | pinned fixture row, claim `desk.c2.filing-date` | Mode 1 (PCVC-tagged lookup stands in) | certificate + trace |
 | `desk.lock_model` | owner note: no model file locked -> `no_model` | owner note | `sources/owner-note.md` |
 | `desk.mark_target_absence` | price gate rule -> `price_unlocked` | Mode 2 | pack graph `n.measure` |
 | `desk.answer` | intake claims `desk.c1`..`desk.c5` | Mode 1 | `certificates/` |

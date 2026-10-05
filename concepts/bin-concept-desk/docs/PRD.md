@@ -24,12 +24,12 @@ STATES, GATES, SOURCED_FROM, CORRELATES_TO_PUBLIC, CONTRADICTS, LABELS_AS. Forbi
 | core memory, Mode 2, owner note | 7 |
 | core memory, Mode 1, Mode 2, owner note | 3 |
 | core memory, Mode 1, owner note | 1 |
-| core memory, external (pcvc lookup), owner note | 1 |
-| core memory, Mode 1, external (pcvc lookup), owner note | 1 |
+| core memory, external (PCVC-tagged lookup), owner note | 1 |
+| core memory, Mode 1, external (PCVC-tagged lookup), owner note | 1 |
 | any route through Mode 3 | 0 |
 
 ## PCVC in the loop
-pcvc is the point where an app reaches for a non-core source: an external helper (lookup) or AI generation (generative). It returns coverage, never Saved. Desk has two pcvc points: lookupFiling for p.09 / p.10 (lookup), and the Mode 3 not-seen hint (generative), which answers no probe. Each is tagged with what could serve it instead and what the Linux binary proves about it.
+PCVC is the point where an app reaches for a non-core source: an external helper (lookup) or AI generation (generative). It returns coverage, never Saved. Desk has two PCVC-tagged points: lookupFiling for p.09 / p.10 (lookup), and the Mode 3 not-seen hint (generative), which answers no probe. Each is tagged with what could serve it instead and what the Linux binary proves about it.
 
 ## Readiness
 G3 opens when every required slot is Saved with a lock or Absence and the cut-off is set. The binary's equivalent is the build envelope `concept.desk.build` passing.

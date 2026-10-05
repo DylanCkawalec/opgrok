@@ -284,7 +284,7 @@
           "schema": "probe record vs schemas/question.schema.json; filingUri uri / filingDate date per schemas/packet-schema.json",
           "io": "pointer field only; no certificate yet (Draft until the owner locks)",
           "smoke": "bin-concept-desk build; out/TRACE.txt has the certificate trace",
-          "matrix": "this probe x route row, validated by Mode 4 I5 (order, owner rule, pcvc fields)",
+          "matrix": "this probe x route row, validated by APPENDIX parity check I5 (order, owner rule, PCVC fields)",
           "independent_graph": "inputs/erd.graph.json checked by m2.graph.validate (out/runs/m2.graph.validate.erd.json) independent of the pack graph"
         }
       },
@@ -330,7 +330,7 @@
           "schema": "probe record vs schemas/question.schema.json; filingUri uri / filingDate date per schemas/packet-schema.json",
           "io": "intake claim desk.c2.filing-date -> claim certificate (dataset_equals) in out/certificates/",
           "smoke": "bin-concept-desk build; out/TRACE.txt has the certificate trace",
-          "matrix": "this probe x route row, validated by Mode 4 I5 (order, owner rule, pcvc fields)",
+          "matrix": "this probe x route row, validated by APPENDIX parity check I5 (order, owner rule, PCVC fields)",
           "independent_graph": "inputs/erd.graph.json checked by m2.graph.validate (out/runs/m2.graph.validate.erd.json) independent of the pack graph"
         }
       },

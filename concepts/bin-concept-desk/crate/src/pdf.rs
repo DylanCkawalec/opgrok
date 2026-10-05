@@ -110,7 +110,7 @@ pub fn render(title: &str, lines: &[String]) -> Vec<u8> {
     out
 }
 
-/// Read back the `(...) Tj` strings (used by tests and by Mode 4's fact check).
+/// Read back the `(...) Tj` strings (used by tests and by the APPENDIX parity check's fact check).
 #[cfg_attr(not(test), allow(dead_code))]
 pub fn text_lines(pdf: &[u8]) -> Vec<String> {
     let s = String::from_utf8_lossy(pdf);

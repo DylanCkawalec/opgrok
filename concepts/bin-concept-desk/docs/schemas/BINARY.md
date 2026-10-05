@@ -16,7 +16,7 @@ A Mode 1 binary: it issues claim certificates (it is the named producer in each 
 
 ## 3. ERD
 
-Input `inputs/erd.graph.json` (byte copy of the baseline room graph). Node kinds: company, claim, measure, model, evidence, person, process (+ gap). Edge verbs: STATES, GATES, SOURCED_FROM, CORRELATES_TO_PUBLIC, CONTRADICTS, LABELS_AS. Diagram and pcvc tags: [../design/ERD.md](../design/ERD.md).
+Input `inputs/erd.graph.json` (byte copy of the baseline room graph). Node kinds: company, claim, measure, model, evidence, person, process (+ gap). Edge verbs: STATES, GATES, SOURCED_FROM, CORRELATES_TO_PUBLIC, CONTRADICTS, LABELS_AS. Diagram and PCVC-tagged tags: [../design/ERD.md](../design/ERD.md).
 
 Every answer becomes ERD data: node (kind + collapse key), relation (verb, fam), property (name, valueType), trust, share. The route's `erd` block names them.
 
@@ -26,13 +26,13 @@ Every answer becomes ERD data: node (kind + collapse key), relation (verb, fam),
 
 ## 5. Typed questions
 
-[question.schema.json](question.schema.json). All 28 probes in [probes.catalog.json](probes.catalog.json) validate against it (Mode 4 I5).
+[question.schema.json](question.schema.json). All 28 probes in [probes.catalog.json](probes.catalog.json) validate against it (parity check I5).
 
 ## 6. Probe routing
 
-Order: (a) core memory, (b) Mode 1 certificate, (b) Mode 2 rule, (c) external source (pcvc lookup), (d) owner note (user or MCP), (e) Mode 3 generation (pcvc generative; last; never saved; never on Linux). Desk uses no Mode 3 route (baseline APP-MATRIX "AI in the loop").
+Order: (a) core memory, (b) Mode 1 certificate, (b) Mode 2 rule, (c) external source (PCVC-tagged lookup), (d) owner note (user or MCP), (e) Mode 3 generation (PCVC-tagged generative; last; never saved; never on Linux). Desk uses no Mode 3 route (baseline APP-MATRIX "AI in the loop").
 
-| probe | origin | order | certified by | Mode 2 rule | pcvc | ERD write |
+| probe | origin | order | certified by | Mode 2 rule | PCVC | ERD write |
 |---|---|---|---|---|---|---|
 | `p.01.issuer_name` | either | core-memory > owner-note | — | — | — | `n.company`.legalName (string) |
 | `p.02.issuer_id` | either | core-memory > m1-certificate > m2-compute > owner-note | `desk.c4.graph-sound` | m2.graph.validate over the ERD (C-G1..C-G6) | — | `n.company`.issuerId (id) |
@@ -69,9 +69,9 @@ The Mode 3 prototype (request `inputs/m3-request.json`, replay fixture `inputs/m
 
 `out/certificates/`, `out/envelopes/`, `out/runs/`, `out/usefulness/`, `out/INDEX.json`, `out/TRACE.txt`, and the pack (`graph.json`, `graph-rag.json`, `letter.pdf`, `sources/source.json`, `CERTIFICATE.json`, `tamper/graph.json`) with root copies in `docs/`. Schemas: [claim-certificate.schema.json](claim-certificate.schema.json), [prediction.schema.json](prediction.schema.json), [envelope.schema.json](envelope.schema.json), [certificate.schema.json](certificate.schema.json).
 
-## 8. What the binary proves, per pcvc point
+## 8. What the binary proves, per PCVC-tagged point
 
-| pcvc point | data | schema | inputs / outputs | smoke | matrix | independent graph |
+| PCVC-tagged point | data | schema | inputs / outputs | smoke | matrix | independent graph |
 |---|---|---|---|---|---|---|
-| lookupFiling (p.09, p.10) | pinned fixture row (sha256 in `inputs/feeds.json`) | question + packet schema | `desk.c2.filing-date` -> certificate | `build`, `TRACE.txt` | route row checked by Mode 4 I5 | `m2.graph.validate` over the input ERD |
+| lookupFiling (p.09, p.10) | pinned fixture row (sha256 in `inputs/feeds.json`) | question + packet schema | `desk.c2.filing-date` -> certificate | `build`, `TRACE.txt` | route row checked by parity check I5 | `m2.graph.validate` over the input ERD |
 | Mode 3 not-seen hint | replay fixture only | prediction schema | request -> prediction (GENERATED, uncertified) | replay parse | answers no probe | usefulness counts it generated-only |

@@ -10,7 +10,7 @@ What is the view, and which figures are locked? A view the owner will stand behi
 
 The owner types the scarce part: the view, the model file, and the list of what was not seen. In the binary concept those arrive as an intake digest (`inputs/intake.json`) and as answerable notes (`out/sources/owner-note.md`).
 
-The helper looks. lookupFiling returns a filing pointer as Draft (pcvc lookup). On Linux it is never called live; its fields are proven against the pinned fixture. There is no propose-target tool and no model call between the view and the note.
+The helper looks. lookupFiling returns a filing pointer as Draft (PCVC-tagged lookup). On Linux it is never called live; its fields are proven against the pinned fixture. There is no propose-target tool and no model call between the view and the note.
 
 ## Private context
 

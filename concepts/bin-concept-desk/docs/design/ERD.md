@@ -14,7 +14,7 @@ erDiagram
   GAP ||--o{ PROCESS : "not_seen items[] (owner)"
 ```
 
-| Kind | Node | Collapses when | Share | pcvc |
+| Kind | Node | Collapses when | Share | PCVC |
 |---|---|---|---|---|
 | `company` | `n.company` | issuerId | workspace | — |
 | `claim` | `n.claim` | claimRole | workspace | — |
