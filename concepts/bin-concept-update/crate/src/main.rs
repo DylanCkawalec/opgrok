@@ -890,7 +890,8 @@ fn provenance_counts(items: &[Value], resolution: &Value) -> Value {
 /// the mapping table is in docs/pcvc/PROVENANCE-REMAP.md.
 fn contract_fields(status: &str, trust_state: &str) -> Value {
     let generated = status == "generated";
-    let deterministic = status == "certified" || status == "simulated";
+    // certified, simulated, refuted and inconclusive all come from a Mode 1 certificate run
+    let deterministic = !generated && status != "none";
     let trust = match trust_state {
         "Saved" => "supported",
         "Needs evidence" => "disputed",
