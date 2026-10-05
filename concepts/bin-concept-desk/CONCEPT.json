@@ -140,6 +140,14 @@
     {
       "path": "docs/design/frames/*.jpg",
       "why": "screenshots of the concept preview (docs/out/preview), not redraws of the room shell"
+    },
+    {
+      "path": "docs/schemas/graph.schema.json",
+      "why": "nodeKinds gains `gap`: the baseline declares nodeProperties.gap and famNode gap and the room graph has n.gap, but its nodeKinds list omits it; the question contract (E) and the MAPPING (node gap) need the kind declared"
+    },
+    {
+      "path": "docs/openapi.yaml",
+      "why": "paths use /apps/desk/ (the contract's apps_route form needs a literal app) instead of /apps/{app}/; Idempotency-Key and expectedCcv (409/428) declared on the five room-moving operations"
     }
   ],
   "extra_binary_docs": [

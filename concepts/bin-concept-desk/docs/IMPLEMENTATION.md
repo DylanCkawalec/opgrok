@@ -22,7 +22,7 @@ The runtime reuses each baseline item, or this table says what is missing, why, 
 | R3 | gateway `catalog.ts` registration | `gateway/src/catalog.ts:49` `apps: PrivacyApp[]` (vdr + `roomApp(correction|desk|dispute|preprint|prior)`) | **Reused.** `roomApp(desk)` at `gateway/src/catalog.ts:63`; `tracn.desk` is in `privateApps` (`gateway/src/memory.ts:36`) | Nothing missing. No issue to raise. |
 | R4 | gateway `memory.ts` `shelfBans` | `gateway/src/memory.ts:117-124` `shelfBans`; unlisted apps default to `['WRITE_PUBLIC']` (`assertShelf`, `:127`) | **Reused, and it matches.** `'tracn.desk': ['WRITE_PUBLIC', 'AVERAGE']` (`gateway/src/memory.ts:120`) equals Desk's `graph.schema.json` `forbiddenRelations` `[AVERAGE, WRITE_PUBLIC]` | Nothing missing: the shelf already refuses both forbidden verbs. The extra bans in `schemas/bans.json` (origin `average`; properties `blend`, `midpoint`, `mean`; tokens `midpoint`, `blend`) are room-side checks (`m2.ban.scan`), not shelf verbs, so no shelfBans change is proposed. No issue to raise. |
 | R5 | room-kernel `market-maps.ts` `requires` | `packages/room-kernel/src/market-maps.ts:24` `requires: MapNeed[]`; app helpers exist only for vdr, correction, desk, dispute, preprint, prior | **Reused.** `const desk = (kind, label) => ({ kind, label, appId: 'tracn.desk', appName: 'Desk note' })` (`market-maps.ts:29`); `funding-momentum` requires `desk('measure', 'A locked figure')` (`:49`) | Nothing missing: Desk's `measure` kind is in that map's `focusKinds`. No issue to raise. |
-| G1 | Idempotency-Key replay (200 stored / 409 `token_replayed`) and 428 on a missing `expectedCcv` | `packages/room-kernel/src/app.ts` @3863cca: no `Idempotency-Key` handling and no 428 (`tools/_source/room-kernel/PROVENANCE.md`; `modes/schemas/VALIDATION-v1.1.md`); the kernel enforces only `expectedCcv` 409 (`app.ts:623`) | no: **proposed gap** (not reused; the kernel does not have it) | Desk's question catalog (`docs/schemas/questions.catalog.json`, question-callback v1.1) requires both on every route; room-kernel at 3863cca has no Idempotency-Key handling and no 428 (box copy `app.ts`: `expectedCcv` → 409 only, `:305`, `:412`, `:623`), so Desk does not claim them as reused. Issue to raise in tracn-private-apps: add Idempotency-Key replay and 428-on-missing-ccv to the `createRoomApp` routes that move the room. |
+| G1 | Idempotency-Key replay (200 stored / 409 `token_replayed`) and 428 on a missing `expectedCcv` | `packages/room-kernel/src/app.ts` @3863cca: no `Idempotency-Key` handling and no 428 (`tools/_source/room-kernel/PROVENANCE.md`; `modes/schemas/VALIDATION-v1.1.md`); the kernel enforces only `expectedCcv` 409 (`app.ts:623`) | no: **proposed gap** (not reused; the kernel does not have it) | Desk's question catalog (`docs/schemas/questions.catalog.json`, question-callback v1.1) requires both on every route; room-kernel at 3863cca has no Idempotency-Key handling and no 428 (box copy `app.ts`: `expectedCcv` → 409 only, `:305`, `:412`, `:623`), so Desk does not claim them as reused. Desk's `docs/openapi.yaml` declares both on the five room-moving operations (`components.parameters.IdempotencyKey`, `ExpectedCcv`; 409 `token_replayed` / `stale_ccv`, 428 `ccv_missing`), as a contract, not as served behavior. Issue to raise in tracn-private-apps: add Idempotency-Key replay and 428-on-missing-ccv to the `createRoomApp` routes that move the room. |
 
 No shelfBans proposal is needed for Desk: `tracn.desk` is already listed (R4). The room-side bans live in `docs/schemas/bans.json`.
 
@@ -44,10 +44,10 @@ No shelfBans proposal is needed for Desk: `tracn.desk` is already listed (R4). T
 | K10 | POST | `/api/desk/rooms` | `roomCreate` | no | no | missing: room creation is `createRoomApp`'s; the binary opens a room from `inputs/` per run |
 | K11 | GET | `/api/desk/rooms/:id` | `roomGet` | no | no | missing: room state is printed by the CLI (`bin-concept-desk build`), not served |
 | K12 | DELETE | `/api/desk/rooms/:id` | `roomDelete` | no | no | missing: deletion is a server concern; a concept pack is rebuilt, never deleted in place |
-| K13 | POST | `/api/desk/rooms/:id/intake-block` | `intakeBlock` | yes (expectedCcv) | no | served under another path: `room.intake_block` `POST /apps/{app}/rooms/{id}/intake` (X4) = kernel `intake-block` |
-| K14 | POST | `/api/desk/rooms/:id/answer` | `answerSave` | yes (expectedCcv) | no | served under another path and id: `room.answer_save` `POST /apps/{app}/rooms/{id}/answer` (X5) = kernel `answerSave` |
+| K13 | POST | `/api/desk/rooms/:id/intake-block` | `intakeBlock` | yes (expectedCcv) | no | served under another path: `room.intake_block` `POST /apps/desk/rooms/{id}/intake` (X4) = kernel `intake-block` |
+| K14 | POST | `/api/desk/rooms/:id/answer` | `answerSave` | yes (expectedCcv) | no | served under another path and id: `room.answer_save` `POST /apps/desk/rooms/{id}/answer` (X5) = kernel `answerSave` |
 | K15 | POST | `/api/desk/rooms/:id/probes/:probeId/search` | `probeSearch` | yes (expectedCcv) | no | missing: probe search is the kernel route for the helper's search; Desk's only search is `lookupFiling` through K16 |
-| K16 | POST | `/api/desk/rooms/:id/helper` | `<helper>` | yes (expectedCcv) | no | served under another path: `room.helper` `POST /apps/{app}/rooms/{id}/helper` (X6); Desk's helper name is `lookupFiling` (EDGAR, Draft only, saved writes 0) |
+| K16 | POST | `/api/desk/rooms/:id/helper` | `<helper>` | yes (expectedCcv) | no | served under another path: `room.helper` `POST /apps/desk/rooms/{id}/helper` (X6); Desk's helper name is `lookupFiling` (EDGAR, Draft only, saved writes 0) |
 | K17 | POST | `/api/desk/rooms/:id/enrich` | `questionEnrich` | yes (expectedCcv) | no | missing: enrichment is a kernel route; in the binary the owner enriches through `room.answer_save` (X5) |
 | K18 | POST | `/api/desk/rooms/:id/tools/:name` | `toolRun` | yes (expectedCcv) | no | missing as a route; Desk declares no room tools beyond the helper. `room.route` (X3) and `room.trace` (X10) would become tools here if lifted |
 | K19 | POST | `/api/desk/rooms/:id/acknowledge` | `acknowledge` | yes (expectedCcv) | no | missing: Desk keeps contradictions (`relations.catalog.csv` CONTRADICTS: kept, both ends remain, off the spine until locked); the owner locks through X5; a dedicated acknowledge route is the kernel's |
@@ -66,16 +66,16 @@ OpenAPI operations the kernel does not declare (drift):
 
 | # | Method | Path | operationId | Status |
 |---|---|---|---|---|
-| X1 | GET | `/apps/{app}/face` | `room.face` | concept-only: the face (slots + guide) in one read; maps to K4/K5. Justified: a read the binary needs to print the face; desk-app serves the kernel routes instead |
-| X2 | GET | `/apps/{app}/probes` | `room.probes` | concept-only: probes list; maps to K6. Justified as X1 |
-| X3 | POST | `/apps/{app}/rooms/{id}/route/{probeId}` | `room.route` | concept-only: resolve one probe in the `probe-routing.json` order (core-memory, m1-certificate, m2-compute, external-source, owner-note; no Desk probe routes to m3-generation). Justified: the binary's proof of that routing; lifted, it is a room tool under `toolRun` (K18) |
-| X4 | POST | `/apps/{app}/rooms/{id}/intake` | `room.intake_block` | concept form of K13 (`intake-block`) |
-| X5 | POST | `/apps/{app}/rooms/{id}/answer` | `room.answer_save` | concept form of K14 (`answerSave`) |
-| X6 | POST | `/apps/{app}/rooms/{id}/helper` | `room.helper` | concept form of K16 (helper `lookupFiling`) |
-| X7 | POST | `/apps/{app}/rooms/{id}/compile` | `room.compile` | concept form of K20 (`compile`) |
-| X8 | POST | `/apps/{app}/rooms/{id}/commit` | `room.commit` | concept form of K22 (`commit`) |
-| X9 | POST | `/apps/{app}/rooms/{id}/verify` | `room.verify` | concept form of K25 (`outputVerify`), partial |
-| X10 | GET | `/apps/{app}/trace/{id}` | `room.trace` | concept-only: claim/certificate trace (`bin-concept-desk trace`). Justified: evidence lookup for review; lifted, a room tool under `toolRun` (K18) |
+| X1 | GET | `/apps/desk/face` | `room.face` | concept-only: the face (slots + guide) in one read; maps to K4/K5. Justified: a read the binary needs to print the face; desk-app serves the kernel routes instead |
+| X2 | GET | `/apps/desk/probes` | `room.probes` | concept-only: probes list; maps to K6. Justified as X1 |
+| X3 | POST | `/apps/desk/rooms/{id}/route/{probeId}` | `room.route` | concept-only: resolve one probe in the `probe-routing.json` order (core-memory, m1-certificate, m2-compute, external-source, owner-note; no Desk probe routes to m3-generation). Justified: the binary's proof of that routing; lifted, it is a room tool under `toolRun` (K18) |
+| X4 | POST | `/apps/desk/rooms/{id}/intake` | `room.intake_block` | concept form of K13 (`intake-block`) |
+| X5 | POST | `/apps/desk/rooms/{id}/answer` | `room.answer_save` | concept form of K14 (`answerSave`) |
+| X6 | POST | `/apps/desk/rooms/{id}/helper` | `room.helper` | concept form of K16 (helper `lookupFiling`) |
+| X7 | POST | `/apps/desk/rooms/{id}/compile` | `room.compile` | concept form of K20 (`compile`) |
+| X8 | POST | `/apps/desk/rooms/{id}/commit` | `room.commit` | concept form of K22 (`commit`) |
+| X9 | POST | `/apps/desk/rooms/{id}/verify` | `room.verify` | concept form of K25 (`outputVerify`), partial |
+| X10 | GET | `/apps/desk/trace/{id}` | `room.trace` | concept-only: claim/certificate trace (`bin-concept-desk trace`). Justified: evidence lookup for review; lifted, a room tool under `toolRun` (K18) |
 | X11 | GET | `/memory/{profile}` | `memory.read` | not a room route: gateway profile memory (`gateway/src/memory.ts`), listed for completeness |
 | X12 | POST | `/memory/{profile}` | `memory.write` | not a room route: gateway profile memory write, same as X11 |
 
