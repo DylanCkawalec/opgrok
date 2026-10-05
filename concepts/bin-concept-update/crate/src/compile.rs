@@ -1000,7 +1000,7 @@ pub fn compile(
             .map(|(s, sec)| json!({"section": sec, "text": s.sentence, "reason": s.reason}))
             .collect();
         narrative_out = json!({"status": "Draft", "provenance": "generated", "prediction": p.prediction_id,
-            "label": "GENERATED prose (pcvc, uncertified prediction). It cites certified nodes; it is not itself a fact.",
+            "label": "GENERATED prose (helper, pcvc-tagged; uncertified prediction). It cites certified nodes; it is not itself a fact.",
             "model": p.model, "replay": p.replay, "scanEnvelope": env.content_hash,
             "sentences": keep, "rejected": rej});
         write_json(&store.join(store::envelope_file(&env)), &env)?;

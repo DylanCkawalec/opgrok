@@ -47,7 +47,7 @@ RECONCILES and CONTRADICTS also join a kpi to a kpi (a sealed prior figure, or t
 
 `collapses on` is the key that merges two rows into one node; the node's `key` is those values joined with `~`. `share` is derived from the kind and the role views (`schemas/visibility.catalog.csv`); there is no share toggle. `pcvc` says what a helper may do with the kind.
 
-| Kind | Collapses on | Fam | Share | Properties | pcvc | Count (canonical) |
+| Kind | Collapses on | Fam | Share | Properties | helper (pcvc-tagged) | Count (canonical) |
 |---|---|---|---|---|---|---|
 | company | issuerId | fact | workspace | issuerId, legalName, workingName | nothing | 1 |
 | process | roomId | classification | workspace | roomId, cadence, cutoff, audience, period, fxRate | p.12 FX reference as a Draft pointer (fxRate stays owner-locked) | 1 |

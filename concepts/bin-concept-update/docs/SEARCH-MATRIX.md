@@ -11,7 +11,7 @@ references: [UPD-000, UPD-010, UPD-100, UPD-102, UPD-403]
 
 # SEARCH-MATRIX — Update
 
-> **Read before porting.** A local *room* is not a TRACN Workspace. A local *ccv* is not the API's ccv. *Saved* here means "every covering Mode 1 certificate is certified", not TRACN Trust. *pcvc* here is a routing tag with a replay fixture, not a live helper. A *view* here is a file, not an authorized response. The *source* column of a room note is trusted input, not authentication.
+> **Read before porting.** A local *room* is not a TRACN Workspace. A local *ccv* is not the API's ccv. *Saved* here means "every covering Mode 1 certificate is certified", not TRACN Trust. `pcvc` here is a routing tag with a replay fixture, not a live helper. A *view* here is a file, not an authorized response. The *source* column of a room note is trusted input, not authentication.
 
 ## 0. Query → owner
 | Query | Canonical owner | Observed boundary |

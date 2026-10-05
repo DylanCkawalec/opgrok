@@ -100,7 +100,7 @@ Its output is a sealed packet that the next period's room will read as memory.
 | Mode 2 KPI circuits (`opgrok-concept-update-kpi`) | derivation at either cadence; the stated, prior and VDR checks | any verdict (Mode 1 certifies) |
 | Mode 1 (`bin-concept-update`) | certificates, trust projection, cross-check, gate, packet, views, supersession | figures (it never invents one) |
 | Owner notes | acknowledgements, restatement acks, supersession, locks, asks, answers, milestones, Absences | KPI values |
-| Helper (pcvc) | public pointers and prose drafts, Draft only | numbers, Saved, any owner-only write |
+| Helper (pcvc-tagged) | public pointers and prose drafts, Draft only | numbers, Saved, any owner-only write |
 | Reader views and LP roll-up | the projection of the sealed packet for one reader | any value not in the packet |
 
 They merge in the room graph (`out/graph.json`: 55 nodes, 82 edges). None of them can write into another.
@@ -147,7 +147,7 @@ Nothing exits to the public map.
 
 **Overlay.** A Type B slot can be *promoted* into a Type A question when an investor asks about it: slot → promote → Type A question (names the node and the asker) → owner answer (quoted verbatim, c76) → remembered for later periods. A promoted question never changes the slot's trust; it only adds an answer.
 
-| Module (slot family) | Slots | Count | FAQ class | Default pcvc |
+| Module (slot family) | Slots | Count | FAQ class | Default helper (pcvc-tagged) |
 |---|---|---|---|---|
 | 01_company | 01_company | 1 (1 required) | identity (who) | never |
 | 02_period | 02_period | 1 (1 required) | binding (when) | never |
@@ -226,7 +226,7 @@ This shape is illustrative. The normative schema is `../schemas/update-packet.sc
 
 1. Live Mode 1 feeds for bank, billing and accounting exports. Each one is a pin, not a new trust path.
 2. Replace the prose helper with a Mode 2 template (one sentence per Saved KPI and per CONTRADICTS edge), which also makes monthly prose cite the right period (SEARCH-MATRIX U05).
-3. Pin the FX reference and benchmark tables as datasets, so the three lookup pcvc points become deterministic.
+3. Pin the FX reference and benchmark tables as datasets, so the three lookup helper (pcvc-tagged) points become deterministic.
 4. Serve the reader views per authenticated session (U01, U02) and notify readers when a version is superseded (U07).
 5. Map the final ILPA Portfolio Company Template (due January 2027) into `kpi.catalog.json` once it is published.
 

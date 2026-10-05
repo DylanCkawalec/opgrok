@@ -86,7 +86,7 @@ def render():
     w("`collapses on` is the key that merges two rows into one node; the node's `key` is those values joined with `~`. `share` is derived from the kind "
       "and the role views (`schemas/visibility.catalog.csv`); there is no share toggle. `pcvc` says what a helper may do with the kind.")
     w("")
-    w("| Kind | Collapses on | Fam | Share | Properties | pcvc | Count (canonical) |")
+    w("| Kind | Collapses on | Fam | Share | Properties | helper (pcvc-tagged) | Count (canonical) |")
     w("|---|---|---|---|---|---|---|")
     for k in g["nodeKinds"]:
         p = g["nodeProperties"][k]

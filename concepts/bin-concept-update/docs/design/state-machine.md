@@ -19,7 +19,7 @@ Actions: Onboard, Open, Pin, Lock, Derive, Certify, Answer, Ask, Lookup, Draft, 
 (none)     --Onboard (sealed VDR artifact) / Open next period-----------> unbound
 unbound    --Open (company, period, cadence, cut-off, audience)----------> filling
 filling    --Pin / Lock (full owner) / Derive / Certify / Answer / Ask---> filling
-filling    --Lookup or Draft (pcvc)---------------------------------------> proposal   (Draft only; Saved writes 0)
+filling    --Lookup or Draft (helper, pcvc-tagged)---------------------------------------> proposal   (Draft only; Saved writes 0)
 proposal   --Keep as Draft / Dismiss-----------------------------------------> filling
 filling    --Certify finds a mismatch (stated, prior, VDR)-------------------> conflict   (CONTRADICTS edge, both figures)
 conflict   --Acknowledge (full owner)-----------------------------------------> filling

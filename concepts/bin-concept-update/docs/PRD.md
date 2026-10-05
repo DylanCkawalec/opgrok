@@ -57,7 +57,7 @@ Fourteen kinds from `schemas/entities.csv`: company, process (the update room), 
 ## Questions (the face)
 28 questions, 17 required ([schemas/slots.catalog.csv](schemas/slots.catalog.csv)). R = required for the seal. `complete when` is the exact rule the gate applies.
 
-| # | Slot | R | Entities | Sufficient relation | Complete when | Default pcvc |
+| # | Slot | R | Entities | Sufficient relation | Complete when | Default helper (pcvc-tagged) |
 |---|---|---|---|---|---|---|
 | 1 | `slot.01_company.issuer` | R | company | REPORTS | issuerId on company via REPORTS | never |
 | 2 | `slot.02_period.period` | R | period | REPORTS | periodId on period via REPORTS | never |
@@ -98,9 +98,9 @@ Fourteen kinds from `schemas/entities.csv`: company, process (the update room), 
 | Mode 1, Mode 2, owner note | 4 |
 | core memory, Mode 2, owner note | 3 |
 | Mode 2, owner note | 3 |
-| core memory, external (pcvc lookup), owner note | 3 |
+| core memory, external (helper lookup, pcvc-tagged), owner note | 3 |
 | core memory, Mode 1, owner note | 2 |
-| owner note, Mode 3 (pcvc generative, prose only) | 2 |
+| owner note, Mode 3 (helper generative, pcvc-tagged, prose only) | 2 |
 
 Where each probe resolved on the canonical fixture (`out/probe-resolution.json`): owner note 18, core memory 7, Mode 2 7, Mode 1 3, draft external 3 (coverage only), draft generated 2 (prose only), Needs evidence 1 (p.19 customers). Investor **Questions** (Type A, in-room, asked by a named holder) are different objects from the face's slots (Type B): see [design/Visible-and-Dealum-to-TRACN.md](design/Visible-and-Dealum-to-TRACN.md) section 7.
 
@@ -114,7 +114,7 @@ A sealed packet is never edited. A correction is a **new version of the same per
 `bin-concept-update onboard --vdr <sealed deal artifact> --cadence quarterly|monthly` reads a **sealed** VDR artifact (gate passed), and writes a room seed: the issuer, the first period after the VDR as-of date at that cadence, the holders of record with their holdings as Draft prefill, and the list of what the founder still owes (the ledger export, the cut-off). An unsealed artifact is refused. Nothing is copied from the VDR room as Saved: every prefill is Draft until a claim certifies it against the pinned VDR bytes.
 
 ## PCVC in the loop
-pcvc is the point where the app reaches for a non-core source. It returns coverage or Draft prose, never Saved, and never a number. Five pcvc points: three lookups (FX reference rate p.12, public milestone pointer p.27, peer benchmark p.38) and two generative (highlights p.31, lowlights p.32). numerals.scan keeps a generative sentence only when every figure in it equals the display of a cited Saved node; quote.in_bytes keeps answers verbatim. See [schemas/PROBES-AND-PCVC.md](schemas/PROBES-AND-PCVC.md).
+The helper (pcvc-tagged) is the point where the app reaches for a non-core source. It returns coverage or Draft prose, never Saved, and never a number. Five helper (pcvc-tagged) points: three lookups (FX reference rate p.12, public milestone pointer p.27, peer benchmark p.38) and two generative (highlights p.31, lowlights p.32). numerals.scan keeps a generative sentence only when every figure in it equals the display of a cited Saved node; quote.in_bytes keeps answers verbatim. See [schemas/PROBES-AND-PCVC.md](schemas/PROBES-AND-PCVC.md).
 
 ## Readiness
 The packet seals when **all** of these hold, and otherwise the binary writes `STOP.json` with every blocker:
@@ -160,7 +160,7 @@ Each measure maps an output the build already writes to the outcome it stands fo
 | S8 | The update takes minutes (N1) | Proxy for time-to-seal: owner-only decisions per sealed period, and KPI figures the founder must type | 5 decisions (1 ledger lock, 4 acknowledgements); 0 KPI figures (the draft is optional) | `inputs/sources/ferrow-room-notes.v1.csv` (`source = full_owner`) | Measured proxy. **Target:** about ten minutes to seal in a timed session with a real founder (Acceptance gate 1) |
 | S9 | No retyping for LPs (N5) | LP roll-up fields filled from certified nodes, against fields typed by hand | 9 Saved fields, each naming its certificate, plus 3 typed Absences (GP mark, assessment, TTM revenue); 0 typed | `out/packet/lp-rollup.json` | Measured |
 | S10 | Each reader sees only their part (N5) | Reader views proven to be subsets of the sealed packet | 7 of 7 (founder, 3 investors, 2 LPs, observer) | `views::is_subset` at build; `out/packet/views/` | Measured |
-| S11 | No helper-made number (N3) | Saved writes by pcvc or Mode 3; helper sentences kept by numerals.scan | 0 Saved writes; 7 of 10 replay sentences kept (the 3 dropped include "Runway is roughly 18 months") | packet `pcvcSavedWrites`, `narrative.rejected` | Measured |
+| S11 | No helper-made number (N3) | Saved writes by the helper (pcvc-tagged) or Mode 3; helper sentences kept by numerals.scan | 0 Saved writes; 7 of 10 replay sentences kept (the 3 dropped include "Runway is roughly 18 months") | packet `pcvcSavedWrites`, `narrative.rejected` | Measured |
 | S12 | Same context, same bytes (all) | Consecutive rebuilds at the fixed point are byte-identical | yes (see PASS-LOG, UPD-204) | PASS-LOG; QUALITY-REVIEW (UPD-030) | Measured |
 | S13 | Comparable across companies (N6) | Roll-ups from two or more companies with the same definitions and field names | one company in the fixtures | — | **Target** |
 | S14 | Memory compounds (N7) | Periods that reconcile against the prior sealed packet by hash; Questions answered once and remembered | Q3 reconciles to sealed Q2 (c48); 2 of 3 Questions answered and remembered, 1 open | packet `history[]`, `questions[]` | Measured on two periods. **Target:** a multi-period, multi-company shelf |
@@ -181,7 +181,7 @@ The open gaps are listed here as the steps between this concept and the end stat
 | SQL, FX, accessibility, real frames | U08, U11, U12, U10 | A database generated from the grammar, multi-currency KPIs (N6), an accessible PDF, frames from the real app |
 
 ## Refuses
-A figure that no certificate backs; a canvas value that differs from its certificate; an AVERAGE of two figures; editing a sealed figure (RESTATE_SILENT); a helper-made figure (ESTIMATE, a forecast node, origin pcvc or model); a narrative sentence whose figure is not the display of a cited Saved node; a hedge token in a letter line; a source dated after the cut-off; an owner-only note written by anyone else; a view that shows a reader something the catalog hides; a supersession whose pinned hash does not match.
+A figure that no certificate backs; a canvas value that differs from its certificate; an AVERAGE of two figures; editing a sealed figure (RESTATE_SILENT); a helper-made figure (ESTIMATE, a forecast node, origin `pcvc` or `model`); a narrative sentence whose figure is not the display of a cited Saved node; a hedge token in a letter line; a source dated after the cut-off; an owner-only note written by anyone else; a view that shows a reader something the catalog hides; a supersession whose pinned hash does not match.
 
 ## Documentary state machine
 Unbound → Filling → Proposal (helper Draft) → Conflict (CONTRADICTS kept) → Absence → Ready → Sealed, or Stopped; Sealed → Superseded when a later version of the same period seals. See [design/state-machine.md](design/state-machine.md).

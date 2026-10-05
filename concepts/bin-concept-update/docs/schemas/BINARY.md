@@ -5,7 +5,7 @@ status: canonical
 authority: the binary's behavior under its constraints; the code wins
 layer: runtime
 tags: [binary, mode1, mode2, constraints, outputs, pcvc]
-summary: "What the binary does, its constraints, the ERD record shape, intake and probes, outputs, modules, target app shape and pcvc dependencies."
+summary: "What the binary does, its constraints, the ERD record shape, intake and probes, outputs, modules, target app shape and helper (pcvc-tagged) dependencies."
 references: [UPD-206, UPD-211, UPD-401]
 ---
 
@@ -43,7 +43,7 @@ make_catalogs -> make_schemas -> make_inputs -> make_erd_md --check -> derive --
 - It is a Mode 1 binary. It issues claim certificates and seals the concept pack. It links only `opgrok-circuit-artifact`, `opgrok-mode1-feeds`, `opgrok-mode2-runtime` and its own Mode 2 crate (gate R3). It never links Mode 3.
 - It never calls an AI API. The narrative is a Mode 3 prediction replayed from `inputs/m3-reply.replay.json`. It is shown as GENERATED, a prediction, never a fact, and the pack certificate has `generatedSavedWrites` 0.
 - KPI math is integer: money in cents, runway and growth in tenths. A missing month is a typed `missing` and is never interpolated.
-- Two figures are never averaged, a sealed figure is never edited, and no helper-made figure enters the graph. `schemas/bans.json` lists every ban. The refusal fixtures cover AVERAGE, RESTATE_SILENT, a forecast node with pcvc origin, a hedge token, an unbound numeral and a late export, and each one fails closed.
+- Two figures are never averaged, a sealed figure is never edited, and no helper-made figure enters the graph. `schemas/bans.json` lists every ban. The refusal fixtures cover AVERAGE, RESTATE_SILENT, a forecast node with `pcvc` origin, a hedge token, an unbound numeral and a late export, and each one fails closed.
 - The cut-off is the only clock. The packet carries no wall-clock time, so the same inputs give the same bytes.
 - Owner-origin probes are never searched or generated.
 - Owner-only notes (ack, restate, supersede, lock) must carry source `full_owner`, or the room stops (`permissions:`).
@@ -51,7 +51,7 @@ make_catalogs -> make_schemas -> make_inputs -> make_erd_md --check -> derive --
 
 ## 3. ERD
 
-There are 14 node kinds, 21 allowed verbs (SUPERSEDES added) and 4 forbidden verbs. `design/ERD.md` is generated from these files by `inputs/make_erd_md.py` (drift fails the build) and has the diagram and the table of kinds with their collapse keys, share and pcvc. The instance graph is `out/graph.json`: 55 nodes and 82 edges. `schemas/graph.schema.json` declares the node kinds, the properties, the edge verbs, the record shape `[id, kind, fam, trust, share, key, name, p]`, the allowed origins (owner, memory, tracn) and the rejected origins (model, pcvc).
+There are 14 node kinds, 21 allowed verbs (SUPERSEDES added) and 4 forbidden verbs. `design/ERD.md` is generated from these files by `inputs/make_erd_md.py` (drift fails the build) and has the diagram and the table of kinds with their collapse keys, share and helper (pcvc-tagged). The instance graph is `out/graph.json`: 55 nodes and 82 edges. `schemas/graph.schema.json` declares the node kinds, the properties, the edge verbs, the record shape `[id, kind, fam, trust, share, key, name, p]`, the allowed origins (owner, memory, tracn) and the rejected origins (`model`, `pcvc`).
 
 ## 4. Typed intake
 
@@ -69,7 +69,7 @@ The instance is `inputs/update-intake.json`. `inputs/validate_schemas.py` valida
 
 ## 6. Probe routing
 
-`probe-routing.json` sets the order: core memory, then a Mode 1 certificate, then Mode 2 compute, then an external source (pcvc lookup), then an owner note entered by the user or an MCP client, then Mode 3 generation. Mode 3 is last and never saved. `PROBES-AND-PCVC.md` has the full table and the resolution counts for this build:
+`probe-routing.json` sets the order: core memory, then a Mode 1 certificate, then Mode 2 compute, then an external source (helper (pcvc-tagged) lookup), then an owner note entered by the user or an MCP client, then Mode 3 generation. Mode 3 is last and never saved. `PROBES-AND-PCVC.md` has the full table and the resolution counts for this build:
 
 | Resolved at | Probes |
 |---|---|
@@ -116,11 +116,11 @@ Every write takes `Idempotency-Key` and `If-Match` (expectedCcv); statuses are l
 
 The binary backs onboard, derive, certify (intake), compile (with views and supersession), verify and trace today as CLI commands, over the library modules in `MODULES.md`. The baseline rooms each run a per-room Fastify server. Update has no baseline room and no server in this folder.
 
-## 9. pcvc dependencies
+## 9. Helper (pcvc-tagged) dependencies
 
 Each of these is a lookup or generative helper with `saved_writes` 0. Trust stays Draft, and none has a number field.
 
-| pcvc | Probes | Kind | Could serve instead | Linux proves |
+| helper (pcvc-tagged) | Probes | Kind | Could serve instead | Linux proves |
 |---|---|---|---|---|
 | lookupFxReference (a public central-bank reference rate; planned) | `p.12.fx_reference` | lookup | deterministic: a sha256-pinned reference-rate file as a Mode 1 dataset feed; the owner still locks which rate converts the balance | data, schema, io, smoke, matrix, independent_graph |
 | lookupPublicPointer (press release or registry page; planned) | `p.27.milestone_public` | lookup | deterministic: a sha256-pinned snapshot of the public page as a Mode 1 dataset; the owner still locks the milestone | data, schema, io, smoke, matrix, independent_graph |

@@ -81,7 +81,7 @@ SavedIsCertified == \A s \in Slots : trust[s] = "Saved" => s \in certified
 
 - `Certify` is `bin-concept-update certify`. Each claim certificate is in `out/certificates/`.
 - `Contradict` is the C-UK5 circuits `reconcile`, `stated_check` and `vdr_check`. They write CONTRADICTS edges with `averaged: false`.
-- `Helper` is the pcvc lookup (p.12, p.27, p.38) and the prose draft (p.31, p.32). On Linux the prose draft is a Mode 3 replay fixture.
+- `Helper` is the helper (pcvc-tagged) lookup (p.12, p.27, p.38) and the prose draft (p.31, p.32). On Linux the prose draft is a Mode 3 replay fixture.
 - `Compile` is `bin-concept-update compile`. A failed gate writes `packet/STOP.json` (update-stop.schema.json).
 - `Commit` is the pack certificate (`out/CERTIFICATE.json`). `verify-pack` checks it, and a tampered pack fails closed (`out/tamper/`).
 - Not yet in the TLA text (held by the binary and smoke only): `CrossCheck` (canvas = certificate; `smoke drift`), `Supersede` / `AcknowledgeRestatement` (`smoke restated`), the permissions rule (`smoke forged`), reader views (`views::is_subset`). Adding them is part of the TLC follow-up (SEARCH-MATRIX U09).
