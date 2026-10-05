@@ -102,6 +102,10 @@
     {
       "what": "no predictions",
       "why": "Cap has no Mode 3 step and no PCVC helper; out/predictions/ stays empty."
+    },
+    {
+      "what": "envelope telemetry wall_time_us and at_us are written as 0 in docs/out (inputs/zero_telemetry.py, last build step)",
+      "why": "they are the run's stopwatch and are not part of any content_hash, certificate or pack member; with them two identical builds differ in every envelope and `just ship cap` has no fixed point"
     }
   ],
   "extra_binary_docs": [

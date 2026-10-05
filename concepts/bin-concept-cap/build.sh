@@ -47,8 +47,10 @@ if [[ "$FRAMES" == 1 ]] && command -v google-chrome >/dev/null && python3 -c "im
   done
   rm -rf "$TMP"
 fi
+python3 "$C/inputs/zero_telemetry.py" "$O"   # wall-clock telemetry is not hashed; zero it so rebuilds are byte-identical
 if [[ -n "$BASE" ]]; then
   "$B/opgrok-m4" verify "$C" --baseline "$BASE" || true
+  python3 "$C/inputs/zero_telemetry.py" "$O/mode4"
 else
   echo "APPENDIX parity check skipped: pass --baseline <APPENDIX> (read-only) or set SUPERGROK_BASELINE_DIR"
 fi
