@@ -692,1168 +692,1168 @@
   "telemetry": {
     "run_id": "m1-update-intake-restated-2026-Q3-af42632d",
     "latency_class": "external-feed-io",
-    "wall_time_us": 443663,
+    "wall_time_us": 415612,
     "transitions": [
       {
         "seq": 0,
         "from": "idle",
         "to": "intake_validated",
-        "at_us": 4115,
+        "at_us": 4194,
         "detail": "81 claims, digest sha256:af42632d0848d0b45ea2d120b74ed08b554f927ea534559090fe5e343279ce69"
       },
       {
         "seq": 1,
         "from": "intake_validated",
         "to": "manifest_loaded",
-        "at_us": 4343,
+        "at_us": 4424,
         "detail": "6 verified feed(s)"
       },
       {
         "seq": 2,
         "from": "manifest_loaded",
         "to": "erd_loaded",
-        "at_us": 5525,
+        "at_us": 5562,
         "detail": "update sha256:613677f74f5116b942601d1f4016c084f3e94e1b6632c1c82339510d59d535c5"
       },
       {
         "seq": 3,
         "from": "erd_loaded",
         "to": "verifying:update.c01.mrr-q3",
-        "at_us": 6626,
+        "at_us": 6662,
         "detail": "DatasetEquals"
       },
       {
         "seq": 4,
         "from": "verifying:update.c01.mrr-q3",
         "to": "certified",
-        "at_us": 9373,
+        "at_us": 9370,
         "detail": "cert-5d0916e9a1be7186"
       },
       {
         "seq": 5,
         "from": "erd_loaded",
         "to": "verifying:update.c02.cash-q3",
-        "at_us": 9382,
+        "at_us": 9379,
         "detail": "DatasetEquals"
       },
       {
         "seq": 6,
         "from": "verifying:update.c02.cash-q3",
         "to": "certified",
-        "at_us": 13070,
+        "at_us": 11959,
         "detail": "cert-005ca715cebbb8df"
       },
       {
         "seq": 7,
         "from": "erd_loaded",
         "to": "verifying:update.c03.headcount-q3",
-        "at_us": 13083,
+        "at_us": 11964,
         "detail": "DatasetEquals"
       },
       {
         "seq": 8,
         "from": "verifying:update.c03.headcount-q3",
         "to": "certified",
-        "at_us": 16516,
+        "at_us": 14541,
         "detail": "cert-add80c3b773bf93f"
       },
       {
         "seq": 9,
         "from": "erd_loaded",
         "to": "verifying:update.c04.customers-q3",
-        "at_us": 16524,
+        "at_us": 14546,
         "detail": "DatasetEquals"
       },
       {
         "seq": 10,
         "from": "verifying:update.c04.customers-q3",
         "to": "certified",
-        "at_us": 19197,
+        "at_us": 17074,
         "detail": "cert-4a2418010cfa7d6c"
       },
       {
         "seq": 11,
         "from": "erd_loaded",
         "to": "verifying:update.c05.mrr-q2",
-        "at_us": 19202,
+        "at_us": 17078,
         "detail": "DatasetEquals"
       },
       {
         "seq": 12,
         "from": "verifying:update.c05.mrr-q2",
         "to": "certified",
-        "at_us": 21752,
+        "at_us": 19581,
         "detail": "cert-ab3bb3be5897c986"
       },
       {
         "seq": 13,
         "from": "erd_loaded",
         "to": "verifying:update.c06.cash-q2",
-        "at_us": 21757,
+        "at_us": 19588,
         "detail": "DatasetEquals"
       },
       {
         "seq": 14,
         "from": "verifying:update.c06.cash-q2",
         "to": "certified",
-        "at_us": 24270,
+        "at_us": 22076,
         "detail": "cert-ba8fbc93c6adfc45"
       },
       {
         "seq": 15,
         "from": "erd_loaded",
         "to": "verifying:update.c07.cash-q1",
-        "at_us": 24274,
+        "at_us": 22081,
         "detail": "DatasetEquals"
       },
       {
         "seq": 16,
         "from": "verifying:update.c07.cash-q1",
         "to": "certified",
-        "at_us": 26854,
+        "at_us": 24597,
         "detail": "cert-8206061fc0ae26c1"
       },
       {
         "seq": 17,
         "from": "erd_loaded",
         "to": "verifying:update.c08.headcount-q1",
-        "at_us": 26860,
+        "at_us": 24603,
         "detail": "DatasetEquals"
       },
       {
         "seq": 18,
         "from": "verifying:update.c08.headcount-q1",
         "to": "certified",
-        "at_us": 29586,
+        "at_us": 27119,
         "detail": "cert-8ee08267b2cd0fcf"
       },
       {
         "seq": 19,
         "from": "erd_loaded",
         "to": "verifying:update.c10.revenue-q3",
-        "at_us": 29592,
+        "at_us": 27124,
         "detail": "DatasetEquals"
       },
       {
         "seq": 20,
         "from": "verifying:update.c10.revenue-q3",
         "to": "certified",
-        "at_us": 32460,
+        "at_us": 30000,
         "detail": "cert-d6d9d53693013937"
       },
       {
         "seq": 21,
         "from": "erd_loaded",
         "to": "verifying:update.c11.arr-q3",
-        "at_us": 32468,
+        "at_us": 30007,
         "detail": "DatasetEquals"
       },
       {
         "seq": 22,
         "from": "verifying:update.c11.arr-q3",
         "to": "certified",
-        "at_us": 35368,
+        "at_us": 32841,
         "detail": "cert-4b62796e2bf8597d"
       },
       {
         "seq": 23,
         "from": "erd_loaded",
         "to": "verifying:update.c12.growth-q3",
-        "at_us": 35373,
+        "at_us": 32846,
         "detail": "DatasetEquals"
       },
       {
         "seq": 24,
         "from": "verifying:update.c12.growth-q3",
         "to": "certified",
-        "at_us": 38633,
+        "at_us": 35760,
         "detail": "cert-8d968298f45e2259"
       },
       {
         "seq": 25,
         "from": "erd_loaded",
         "to": "verifying:update.c13.burn-q3",
-        "at_us": 38639,
+        "at_us": 35764,
         "detail": "DatasetEquals"
       },
       {
         "seq": 26,
         "from": "verifying:update.c13.burn-q3",
         "to": "certified",
-        "at_us": 41605,
+        "at_us": 38602,
         "detail": "cert-e0fc9dfe008217ed"
       },
       {
         "seq": 27,
         "from": "erd_loaded",
         "to": "verifying:update.c14.runway-q3",
-        "at_us": 41610,
+        "at_us": 38606,
         "detail": "DatasetEquals"
       },
       {
         "seq": 28,
         "from": "verifying:update.c14.runway-q3",
         "to": "certified",
-        "at_us": 44879,
+        "at_us": 41461,
         "detail": "cert-79362586468008ab"
       },
       {
         "seq": 29,
         "from": "erd_loaded",
         "to": "verifying:update.c15.rollforward-q3",
-        "at_us": 44891,
+        "at_us": 41465,
         "detail": "DatasetEquals"
       },
       {
         "seq": 30,
         "from": "verifying:update.c15.rollforward-q3",
         "to": "certified",
-        "at_us": 48023,
+        "at_us": 44321,
         "detail": "cert-2c5baea0cdd106bb"
       },
       {
         "seq": 31,
         "from": "erd_loaded",
         "to": "verifying:update.c16.arr-q1",
-        "at_us": 48029,
+        "at_us": 44325,
         "detail": "DatasetEquals"
       },
       {
         "seq": 32,
         "from": "verifying:update.c16.arr-q1",
         "to": "certified",
-        "at_us": 51154,
+        "at_us": 47670,
         "detail": "cert-26c1f3ee26d4bfb7"
       },
       {
         "seq": 33,
         "from": "erd_loaded",
         "to": "verifying:update.c17.runway-q2",
-        "at_us": 51161,
+        "at_us": 47687,
         "detail": "DatasetEquals"
       },
       {
         "seq": 34,
         "from": "verifying:update.c17.runway-q2",
         "to": "certified",
-        "at_us": 54031,
+        "at_us": 50617,
         "detail": "cert-bcd1ff3aad8dd7a3"
       },
       {
         "seq": 35,
         "from": "erd_loaded",
         "to": "verifying:update.c20.stated-mrr",
-        "at_us": 54035,
+        "at_us": 50622,
         "detail": "DatasetEquals"
       },
       {
         "seq": 36,
         "from": "verifying:update.c20.stated-mrr",
         "to": "certified",
-        "at_us": 56881,
+        "at_us": 53519,
         "detail": "cert-d0e2301d672f68bc"
       },
       {
         "seq": 37,
         "from": "erd_loaded",
         "to": "verifying:update.c21.stated-arr",
-        "at_us": 56892,
+        "at_us": 53528,
         "detail": "DatasetEquals"
       },
       {
         "seq": 38,
         "from": "verifying:update.c21.stated-arr",
         "to": "certified",
-        "at_us": 59766,
+        "at_us": 56385,
         "detail": "cert-2866e739bff4c89d"
       },
       {
         "seq": 39,
         "from": "erd_loaded",
         "to": "verifying:update.c22.stated-revenue",
-        "at_us": 59771,
+        "at_us": 56389,
         "detail": "DatasetEquals"
       },
       {
         "seq": 40,
         "from": "verifying:update.c22.stated-revenue",
         "to": "certified",
-        "at_us": 62718,
+        "at_us": 59264,
         "detail": "cert-643dec56e667f65f"
       },
       {
         "seq": 41,
         "from": "erd_loaded",
         "to": "verifying:update.c23.stated-growth",
-        "at_us": 62723,
+        "at_us": 59268,
         "detail": "DatasetEquals"
       },
       {
         "seq": 42,
         "from": "verifying:update.c23.stated-growth",
         "to": "certified",
-        "at_us": 65679,
+        "at_us": 62141,
         "detail": "cert-a2bbb1e397c6c594"
       },
       {
         "seq": 43,
         "from": "erd_loaded",
         "to": "verifying:update.c24.stated-cash",
-        "at_us": 65685,
+        "at_us": 62145,
         "detail": "DatasetEquals"
       },
       {
         "seq": 44,
         "from": "verifying:update.c24.stated-cash",
         "to": "certified",
-        "at_us": 68528,
+        "at_us": 65074,
         "detail": "cert-38a4604e71281a93"
       },
       {
         "seq": 45,
         "from": "erd_loaded",
         "to": "verifying:update.c25.stated-burn",
-        "at_us": 68531,
+        "at_us": 65078,
         "detail": "DatasetEquals"
       },
       {
         "seq": 46,
         "from": "verifying:update.c25.stated-burn",
         "to": "certified",
-        "at_us": 71429,
+        "at_us": 67954,
         "detail": "cert-2c2e0e6cbb8d11ad"
       },
       {
         "seq": 47,
         "from": "erd_loaded",
         "to": "verifying:update.c26.stated-runway",
-        "at_us": 71433,
+        "at_us": 67958,
         "detail": "DatasetEquals"
       },
       {
         "seq": 48,
         "from": "verifying:update.c26.stated-runway",
         "to": "certified",
-        "at_us": 74618,
+        "at_us": 70789,
         "detail": "cert-bf1207163fb025a8"
       },
       {
         "seq": 49,
         "from": "erd_loaded",
         "to": "verifying:update.c27.stated-headcount",
-        "at_us": 74626,
+        "at_us": 70792,
         "detail": "DatasetEquals"
       },
       {
         "seq": 50,
         "from": "verifying:update.c27.stated-headcount",
         "to": "certified",
-        "at_us": 77861,
+        "at_us": 73666,
         "detail": "cert-32dd81f814b8c2c5"
       },
       {
         "seq": 51,
         "from": "erd_loaded",
         "to": "verifying:update.c30.check-stated-runway",
-        "at_us": 77869,
+        "at_us": 73671,
         "detail": "DatasetEquals"
       },
       {
         "seq": 52,
         "from": "verifying:update.c30.check-stated-runway",
         "to": "certified",
-        "at_us": 81702,
+        "at_us": 76604,
         "detail": "cert-dbc984135196f233"
       },
       {
         "seq": 53,
         "from": "erd_loaded",
         "to": "verifying:update.c31.check-prior-cash",
-        "at_us": 81713,
+        "at_us": 76609,
         "detail": "DatasetEquals"
       },
       {
         "seq": 54,
         "from": "verifying:update.c31.check-prior-cash",
         "to": "certified",
-        "at_us": 84670,
+        "at_us": 79488,
         "detail": "cert-4990ad2eba532a53"
       },
       {
         "seq": 55,
         "from": "erd_loaded",
         "to": "verifying:update.c32.check-prior-runway",
-        "at_us": 84676,
+        "at_us": 79493,
         "detail": "DatasetEquals"
       },
       {
         "seq": 56,
         "from": "verifying:update.c32.check-prior-runway",
         "to": "certified",
-        "at_us": 87585,
+        "at_us": 82335,
         "detail": "cert-8b5082071993f639"
       },
       {
         "seq": 57,
         "from": "erd_loaded",
         "to": "verifying:update.c33.check-vdr-arr",
-        "at_us": 87589,
+        "at_us": 82339,
         "detail": "DatasetEquals"
       },
       {
         "seq": 58,
         "from": "verifying:update.c33.check-vdr-arr",
         "to": "certified",
-        "at_us": 90562,
+        "at_us": 85227,
         "detail": "cert-c5df21e2d54cc3c9"
       },
       {
         "seq": 59,
         "from": "erd_loaded",
         "to": "verifying:update.c34.check-prior-mrr",
-        "at_us": 90567,
+        "at_us": 85231,
         "detail": "DatasetEquals"
       },
       {
         "seq": 60,
         "from": "verifying:update.c34.check-prior-mrr",
         "to": "certified",
-        "at_us": 93447,
+        "at_us": 88151,
         "detail": "cert-5c371da8c6d09648"
       },
       {
         "seq": 61,
         "from": "erd_loaded",
         "to": "verifying:update.c35.check-vdr-cash",
-        "at_us": 93452,
+        "at_us": 88155,
         "detail": "DatasetEquals"
       },
       {
         "seq": 62,
         "from": "verifying:update.c35.check-vdr-cash",
         "to": "certified",
-        "at_us": 96476,
+        "at_us": 91046,
         "detail": "cert-c71a534c28a74598"
       },
       {
         "seq": 63,
         "from": "erd_loaded",
         "to": "verifying:update.c36.check-vdr-headcount",
-        "at_us": 96481,
+        "at_us": 91050,
         "detail": "DatasetEquals"
       },
       {
         "seq": 64,
         "from": "verifying:update.c36.check-vdr-headcount",
         "to": "certified",
-        "at_us": 99467,
+        "at_us": 93899,
         "detail": "cert-6202e66e99501b49"
       },
       {
         "seq": 65,
         "from": "erd_loaded",
         "to": "verifying:update.c40.vdr-arr",
-        "at_us": 99475,
+        "at_us": 93906,
         "detail": "DatasetEquals"
       },
       {
         "seq": 66,
         "from": "verifying:update.c40.vdr-arr",
         "to": "certified",
-        "at_us": 101410,
+        "at_us": 95804,
         "detail": "cert-69ead512bd88aff5"
       },
       {
         "seq": 67,
         "from": "erd_loaded",
         "to": "verifying:update.c41.vdr-cash",
-        "at_us": 101414,
+        "at_us": 95808,
         "detail": "DatasetEquals"
       },
       {
         "seq": 68,
         "from": "verifying:update.c41.vdr-cash",
         "to": "certified",
-        "at_us": 103392,
+        "at_us": 97670,
         "detail": "cert-fdde1a22a7531e77"
       },
       {
         "seq": 69,
         "from": "erd_loaded",
         "to": "verifying:update.c42.vdr-headcount",
-        "at_us": 103402,
+        "at_us": 97678,
         "detail": "DatasetEquals"
       },
       {
         "seq": 70,
         "from": "verifying:update.c42.vdr-headcount",
         "to": "certified",
-        "at_us": 105326,
+        "at_us": 99563,
         "detail": "cert-23ad9ddfdc3bd8c1"
       },
       {
         "seq": 71,
         "from": "erd_loaded",
         "to": "verifying:update.c43.vdr-hash",
-        "at_us": 105331,
+        "at_us": 99567,
         "detail": "DatasetEquals"
       },
       {
         "seq": 72,
         "from": "verifying:update.c43.vdr-hash",
         "to": "certified",
-        "at_us": 107234,
+        "at_us": 101447,
         "detail": "cert-1f816069171bc1ad"
       },
       {
         "seq": 73,
         "from": "erd_loaded",
         "to": "verifying:update.c44.holding-larkspur-seed-fund-i",
-        "at_us": 107237,
+        "at_us": 101450,
         "detail": "DatasetEquals"
       },
       {
         "seq": 74,
         "from": "verifying:update.c44.holding-larkspur-seed-fund-i",
         "to": "certified",
-        "at_us": 109143,
+        "at_us": 103334,
         "detail": "cert-58eb10c829a2d27c"
       },
       {
         "seq": 75,
         "from": "erd_loaded",
         "to": "verifying:update.c65.ownership-larkspur-seed-fund-i",
-        "at_us": 109147,
+        "at_us": 103339,
         "detail": "DatasetEquals"
       },
       {
         "seq": 76,
         "from": "verifying:update.c65.ownership-larkspur-seed-fund-i",
         "to": "certified",
-        "at_us": 111215,
+        "at_us": 105233,
         "detail": "cert-67d239288f0d8562"
       },
       {
         "seq": 77,
         "from": "erd_loaded",
         "to": "verifying:update.c44b.holding-cobalt-ridge-ventures-ii",
-        "at_us": 111226,
+        "at_us": 105237,
         "detail": "DatasetEquals"
       },
       {
         "seq": 78,
         "from": "verifying:update.c44b.holding-cobalt-ridge-ventures-ii",
         "to": "certified",
-        "at_us": 113280,
+        "at_us": 107126,
         "detail": "cert-6c5f32fc8eecf33e"
       },
       {
         "seq": 79,
         "from": "erd_loaded",
         "to": "verifying:update.c65b.ownership-cobalt-ridge-ventures-ii",
-        "at_us": 113287,
+        "at_us": 107131,
         "detail": "DatasetEquals"
       },
       {
         "seq": 80,
         "from": "verifying:update.c65b.ownership-cobalt-ridge-ventures-ii",
         "to": "certified",
-        "at_us": 115206,
+        "at_us": 109014,
         "detail": "cert-a100cc8bb123fe4c"
       },
       {
         "seq": 81,
         "from": "erd_loaded",
         "to": "verifying:update.c44c.holding-harbor-angels-2026",
-        "at_us": 115210,
+        "at_us": 109017,
         "detail": "DatasetEquals"
       },
       {
         "seq": 82,
         "from": "verifying:update.c44c.holding-harbor-angels-2026",
         "to": "certified",
-        "at_us": 117108,
+        "at_us": 110952,
         "detail": "cert-802a6a72b7958f10"
       },
       {
         "seq": 83,
         "from": "erd_loaded",
         "to": "verifying:update.c65c.ownership-harbor-angels-2026",
-        "at_us": 117112,
+        "at_us": 110957,
         "detail": "DatasetEquals"
       },
       {
         "seq": 84,
         "from": "verifying:update.c65c.ownership-harbor-angels-2026",
         "to": "certified",
-        "at_us": 119005,
+        "at_us": 112877,
         "detail": "cert-62f2c93f30110d43"
       },
       {
         "seq": 85,
         "from": "erd_loaded",
         "to": "verifying:update.c45.sealed-q2-cash",
-        "at_us": 119009,
+        "at_us": 112882,
         "detail": "DatasetEquals"
       },
       {
         "seq": 86,
         "from": "verifying:update.c45.sealed-q2-cash",
         "to": "certified",
-        "at_us": 120758,
+        "at_us": 114631,
         "detail": "cert-5d80bb1843ab4b9a"
       },
       {
         "seq": 87,
         "from": "erd_loaded",
         "to": "verifying:update.c46.sealed-q2-mrr",
-        "at_us": 120763,
+        "at_us": 114635,
         "detail": "DatasetEquals"
       },
       {
         "seq": 88,
         "from": "verifying:update.c46.sealed-q2-mrr",
         "to": "certified",
-        "at_us": 122507,
+        "at_us": 116379,
         "detail": "cert-7908d248d50f2fda"
       },
       {
         "seq": 89,
         "from": "erd_loaded",
         "to": "verifying:update.c47.sealed-q2-runway",
-        "at_us": 122511,
+        "at_us": 116383,
         "detail": "DatasetEquals"
       },
       {
         "seq": 90,
         "from": "verifying:update.c47.sealed-q2-runway",
         "to": "certified",
-        "at_us": 124280,
+        "at_us": 118109,
         "detail": "cert-90cdfce332a8ed82"
       },
       {
         "seq": 91,
         "from": "erd_loaded",
         "to": "verifying:update.c48.sealed-q2-hash",
-        "at_us": 124284,
+        "at_us": 118113,
         "detail": "DatasetEquals"
       },
       {
         "seq": 92,
         "from": "verifying:update.c48.sealed-q2-hash",
         "to": "certified",
-        "at_us": 126088,
+        "at_us": 119881,
         "detail": "cert-3beafa05732b6fd0"
       },
       {
         "seq": 93,
         "from": "erd_loaded",
         "to": "verifying:update.c49.superseded-q3v1",
-        "at_us": 126093,
+        "at_us": 119885,
         "detail": "DatasetEquals"
       },
       {
         "seq": 94,
         "from": "verifying:update.c49.superseded-q3v1",
         "to": "certified",
-        "at_us": 128413,
+        "at_us": 122088,
         "detail": "cert-06a2c2d22ef0af66"
       },
       {
         "seq": 95,
         "from": "erd_loaded",
         "to": "verifying:update.c49.restate-cash",
-        "at_us": 128418,
+        "at_us": 122092,
         "detail": "DatasetEquals"
       },
       {
         "seq": 96,
         "from": "verifying:update.c49.restate-cash",
         "to": "certified",
-        "at_us": 130671,
+        "at_us": 124322,
         "detail": "cert-6ee093121f97c6eb"
       },
       {
         "seq": 97,
         "from": "erd_loaded",
         "to": "verifying:update.c49.restate-runway",
-        "at_us": 130675,
+        "at_us": 124327,
         "detail": "DatasetEquals"
       },
       {
         "seq": 98,
         "from": "verifying:update.c49.restate-runway",
         "to": "certified",
-        "at_us": 132858,
+        "at_us": 126539,
         "detail": "cert-b08bbec0b26efa83"
       },
       {
         "seq": 99,
         "from": "erd_loaded",
         "to": "verifying:update.c50.cutoff",
-        "at_us": 132862,
+        "at_us": 126543,
         "detail": "DatasetEquals"
       },
       {
         "seq": 100,
         "from": "verifying:update.c50.cutoff",
         "to": "certified",
-        "at_us": 135198,
+        "at_us": 128788,
         "detail": "cert-a871a45911d6650f"
       },
       {
         "seq": 101,
         "from": "erd_loaded",
         "to": "verifying:update.c51.issuer",
-        "at_us": 135206,
+        "at_us": 128792,
         "detail": "DatasetEquals"
       },
       {
         "seq": 102,
         "from": "verifying:update.c51.issuer",
         "to": "certified",
-        "at_us": 138333,
+        "at_us": 130988,
         "detail": "cert-1fcf160146a8aaf2"
       },
       {
         "seq": 103,
         "from": "erd_loaded",
         "to": "verifying:update.c52.ledger-lock",
-        "at_us": 138340,
+        "at_us": 130993,
         "detail": "DatasetEquals"
       },
       {
         "seq": 104,
         "from": "verifying:update.c52.ledger-lock",
         "to": "certified",
-        "at_us": 140697,
+        "at_us": 133195,
         "detail": "cert-3d6fe264b7f2209e"
       },
       {
         "seq": 105,
         "from": "erd_loaded",
         "to": "verifying:update.c53.q-burn",
-        "at_us": 140703,
+        "at_us": 133198,
         "detail": "DatasetEquals"
       },
       {
         "seq": 106,
         "from": "verifying:update.c53.q-burn",
         "to": "certified",
-        "at_us": 142918,
+        "at_us": 135515,
         "detail": "cert-77b86ffd6ce21a56"
       },
       {
         "seq": 107,
         "from": "erd_loaded",
         "to": "verifying:update.c54.q-restate",
-        "at_us": 142922,
+        "at_us": 135520,
         "detail": "DatasetEquals"
       },
       {
         "seq": 108,
         "from": "verifying:update.c54.q-restate",
         "to": "certified",
-        "at_us": 145858,
+        "at_us": 137745,
         "detail": "cert-c2a4be32a534659a"
       },
       {
         "seq": 109,
         "from": "erd_loaded",
         "to": "verifying:update.c55.q-pipeline",
-        "at_us": 145867,
+        "at_us": 137750,
         "detail": "DatasetEquals"
       },
       {
         "seq": 110,
         "from": "verifying:update.c55.q-pipeline",
         "to": "certified",
-        "at_us": 148723,
+        "at_us": 139938,
         "detail": "cert-ff5041a256b5cbca"
       },
       {
         "seq": 111,
         "from": "erd_loaded",
         "to": "verifying:update.c56.ask-intro",
-        "at_us": 148730,
+        "at_us": 139942,
         "detail": "DatasetEquals"
       },
       {
         "seq": 112,
         "from": "verifying:update.c56.ask-intro",
         "to": "certified",
-        "at_us": 151327,
+        "at_us": 142094,
         "detail": "cert-97f8ee5d593b31c3"
       },
       {
         "seq": 113,
         "from": "erd_loaded",
         "to": "verifying:update.c57.ask-intro-status",
-        "at_us": 151340,
+        "at_us": 142098,
         "detail": "DatasetEquals"
       },
       {
         "seq": 114,
         "from": "verifying:update.c57.ask-intro-status",
         "to": "certified",
-        "at_us": 153791,
+        "at_us": 144295,
         "detail": "cert-acf7745408bc1474"
       },
       {
         "seq": 115,
         "from": "erd_loaded",
         "to": "verifying:update.c56.ask-hire",
-        "at_us": 153797,
+        "at_us": 144299,
         "detail": "DatasetEquals"
       },
       {
         "seq": 116,
         "from": "verifying:update.c56.ask-hire",
         "to": "certified",
-        "at_us": 156017,
+        "at_us": 146900,
         "detail": "cert-c243a199160b465e"
       },
       {
         "seq": 117,
         "from": "erd_loaded",
         "to": "verifying:update.c57.ask-hire-status",
-        "at_us": 156022,
+        "at_us": 146927,
         "detail": "DatasetEquals"
       },
       {
         "seq": 118,
         "from": "verifying:update.c57.ask-hire-status",
         "to": "certified",
-        "at_us": 158272,
+        "at_us": 149208,
         "detail": "cert-69919ff34f260f4b"
       },
       {
         "seq": 119,
         "from": "erd_loaded",
         "to": "verifying:update.c56.ask-help",
-        "at_us": 158280,
+        "at_us": 149212,
         "detail": "DatasetEquals"
       },
       {
         "seq": 120,
         "from": "verifying:update.c56.ask-help",
         "to": "certified",
-        "at_us": 160600,
+        "at_us": 151423,
         "detail": "cert-37fdff5078bfe647"
       },
       {
         "seq": 121,
         "from": "erd_loaded",
         "to": "verifying:update.c57.ask-help-status",
-        "at_us": 160606,
+        "at_us": 151428,
         "detail": "DatasetEquals"
       },
       {
         "seq": 122,
         "from": "verifying:update.c57.ask-help-status",
         "to": "certified",
-        "at_us": 162856,
+        "at_us": 153627,
         "detail": "cert-bfa2712b6bd2bbdb"
       },
       {
         "seq": 123,
         "from": "erd_loaded",
         "to": "verifying:update.c57.ms-soc2",
-        "at_us": 162860,
+        "at_us": 153632,
         "detail": "DatasetEquals"
       },
       {
         "seq": 124,
         "from": "verifying:update.c57.ms-soc2",
         "to": "certified",
-        "at_us": 165120,
+        "at_us": 155822,
         "detail": "cert-6e5eb30874da66fd"
       },
       {
         "seq": 125,
         "from": "erd_loaded",
         "to": "verifying:update.c58.ms-pilot",
-        "at_us": 165125,
+        "at_us": 155826,
         "detail": "DatasetEquals"
       },
       {
         "seq": 126,
         "from": "verifying:update.c58.ms-pilot",
         "to": "certified",
-        "at_us": 167352,
+        "at_us": 158015,
         "detail": "cert-aedc53ad7c7f19df"
       },
       {
         "seq": 127,
         "from": "erd_loaded",
         "to": "verifying:update.c59.nrr-absence",
-        "at_us": 167357,
+        "at_us": 158019,
         "detail": "DatasetEquals"
       },
       {
         "seq": 128,
         "from": "verifying:update.c59.nrr-absence",
         "to": "certified",
-        "at_us": 170508,
+        "at_us": 160213,
         "detail": "cert-799ebeb2006ae7ec"
       },
       {
         "seq": 129,
         "from": "erd_loaded",
         "to": "verifying:update.c62.cadence",
-        "at_us": 170522,
+        "at_us": 160220,
         "detail": "DatasetEquals"
       },
       {
         "seq": 130,
         "from": "verifying:update.c62.cadence",
         "to": "certified",
-        "at_us": 173658,
+        "at_us": 162379,
         "detail": "cert-175be06e21800678"
       },
       {
         "seq": 131,
         "from": "erd_loaded",
         "to": "verifying:update.c63.audience",
-        "at_us": 173668,
+        "at_us": 162383,
         "detail": "DatasetEquals"
       },
       {
         "seq": 132,
         "from": "verifying:update.c63.audience",
         "to": "certified",
-        "at_us": 175929,
+        "at_us": 164608,
         "detail": "cert-3c0f9ac5b652f2e1"
       },
       {
         "seq": 133,
         "from": "erd_loaded",
         "to": "verifying:update.c64.burn-definition",
-        "at_us": 175941,
+        "at_us": 164628,
         "detail": "DatasetEquals"
       },
       {
         "seq": 134,
         "from": "verifying:update.c64.burn-definition",
         "to": "certified",
-        "at_us": 178389,
+        "at_us": 166800,
         "detail": "cert-dfbad1698d270828"
       },
       {
         "seq": 135,
         "from": "erd_loaded",
         "to": "verifying:update.c66.fair-value-absence",
-        "at_us": 178395,
+        "at_us": 166804,
         "detail": "DatasetEquals"
       },
       {
         "seq": 136,
         "from": "verifying:update.c66.fair-value-absence",
         "to": "certified",
-        "at_us": 180962,
+        "at_us": 168992,
         "detail": "cert-cf163e293abf5934"
       },
       {
         "seq": 137,
         "from": "erd_loaded",
         "to": "verifying:update.c71.cutoff-holds",
-        "at_us": 180969,
+        "at_us": 168996,
         "detail": "RuleHolds"
       },
       {
         "seq": 138,
         "from": "verifying:update.c71.cutoff-holds",
         "to": "certified",
-        "at_us": 198664,
+        "at_us": 185990,
         "detail": "cert-554a4865e324d28f"
       },
       {
         "seq": 139,
         "from": "erd_loaded",
         "to": "verifying:update.c72.collapse-holds",
-        "at_us": 198681,
+        "at_us": 186005,
         "detail": "RuleHolds"
       },
       {
         "seq": 140,
         "from": "verifying:update.c72.collapse-holds",
         "to": "certified",
-        "at_us": 217348,
+        "at_us": 204093,
         "detail": "cert-260dec6728165499"
       },
       {
         "seq": 141,
         "from": "erd_loaded",
         "to": "verifying:update.c73.lineup-projects",
-        "at_us": 217371,
+        "at_us": 204114,
         "detail": "RuleHolds"
       },
       {
         "seq": 142,
         "from": "verifying:update.c73.lineup-projects",
         "to": "certified",
-        "at_us": 236346,
+        "at_us": 222873,
         "detail": "cert-df2009096936c3c1"
       },
       {
         "seq": 143,
         "from": "erd_loaded",
         "to": "verifying:update.c74.letter-subset",
-        "at_us": 236380,
+        "at_us": 222922,
         "detail": "RuleHolds"
       },
       {
         "seq": 144,
         "from": "verifying:update.c74.letter-subset",
         "to": "certified",
-        "at_us": 255870,
+        "at_us": 240043,
         "detail": "cert-8f19c246e136246b"
       },
       {
         "seq": 145,
         "from": "erd_loaded",
         "to": "verifying:update.c75.letter-numerals-bound",
-        "at_us": 255885,
+        "at_us": 240058,
         "detail": "RuleHolds"
       },
       {
         "seq": 146,
         "from": "verifying:update.c75.letter-numerals-bound",
         "to": "certified",
-        "at_us": 273068,
+        "at_us": 257446,
         "detail": "cert-62f80d497fd13765"
       },
       {
         "seq": 147,
         "from": "erd_loaded",
         "to": "verifying:update.c76.answers-quote-notes",
-        "at_us": 273083,
+        "at_us": 257460,
         "detail": "RuleHolds"
       },
       {
         "seq": 148,
         "from": "verifying:update.c76.answers-quote-notes",
         "to": "certified",
-        "at_us": 293443,
+        "at_us": 274923,
         "detail": "cert-93ade4c6256eac71"
       },
       {
         "seq": 149,
         "from": "erd_loaded",
         "to": "verifying:update.c77.average-refused",
-        "at_us": 293463,
+        "at_us": 274943,
         "detail": "RuleHolds"
       },
       {
         "seq": 150,
         "from": "verifying:update.c77.average-refused",
         "to": "certified",
-        "at_us": 314428,
+        "at_us": 294654,
         "detail": "cert-8342ec6890cc9475"
       },
       {
         "seq": 151,
         "from": "erd_loaded",
         "to": "verifying:update.c78.restate-refused",
-        "at_us": 314449,
+        "at_us": 294674,
         "detail": "RuleHolds"
       },
       {
         "seq": 152,
         "from": "verifying:update.c78.restate-refused",
         "to": "certified",
-        "at_us": 334671,
+        "at_us": 314245,
         "detail": "cert-03d99459c59fdcab"
       },
       {
         "seq": 153,
         "from": "erd_loaded",
         "to": "verifying:update.c79.forecast-refused",
-        "at_us": 334691,
+        "at_us": 314265,
         "detail": "RuleHolds"
       },
       {
         "seq": 154,
         "from": "verifying:update.c79.forecast-refused",
         "to": "certified",
-        "at_us": 356365,
+        "at_us": 334298,
         "detail": "cert-c38431e486bdfe65"
       },
       {
         "seq": 155,
         "from": "erd_loaded",
         "to": "verifying:update.c80.roughly-refused",
-        "at_us": 356386,
+        "at_us": 334319,
         "detail": "RuleHolds"
       },
       {
         "seq": 156,
         "from": "verifying:update.c80.roughly-refused",
         "to": "certified",
-        "at_us": 373740,
+        "at_us": 351679,
         "detail": "cert-32072bb33d1c8827"
       },
       {
         "seq": 157,
         "from": "erd_loaded",
         "to": "verifying:update.c81.hedge-token-refused",
-        "at_us": 373761,
+        "at_us": 351694,
         "detail": "RuleHolds"
       },
       {
         "seq": 158,
         "from": "verifying:update.c81.hedge-token-refused",
         "to": "certified",
-        "at_us": 394309,
+        "at_us": 369005,
         "detail": "cert-e4c3b3e442cbff1a"
       },
       {
         "seq": 159,
         "from": "erd_loaded",
         "to": "verifying:update.c82.after-cutoff-refused",
-        "at_us": 394330,
+        "at_us": 369025,
         "detail": "RuleHolds"
       },
       {
         "seq": 160,
         "from": "verifying:update.c82.after-cutoff-refused",
         "to": "certified",
-        "at_us": 416167,
+        "at_us": 388718,
         "detail": "cert-faf68ab3ccb0a317"
       },
       {
         "seq": 161,
         "from": "erd_loaded",
         "to": "verifying:update.c83.grammar-full",
-        "at_us": 416184,
+        "at_us": 388734,
         "detail": "GrammarConforms"
       },
       {
         "seq": 162,
         "from": "verifying:update.c83.grammar-full",
         "to": "certified",
-        "at_us": 434351,
+        "at_us": 406321,
         "detail": "cert-d919301965937f41"
       },
       {
         "seq": 163,
         "from": "erd_loaded",
         "to": "verifying:update.c70.graph-sound",
-        "at_us": 434378,
+        "at_us": 406347,
         "detail": "GraphStructure"
       },
       {
         "seq": 164,
         "from": "verifying:update.c70.graph-sound",
         "to": "certified",
-        "at_us": 441966,
+        "at_us": 413876,
         "detail": "cert-6ae17a458cd055bc"
       },
       {
         "seq": 165,
         "from": "certifying",
         "to": "sealed",
-        "at_us": 443663,
+        "at_us": 415612,
         "detail": "verdict Pass"
       }
     ],

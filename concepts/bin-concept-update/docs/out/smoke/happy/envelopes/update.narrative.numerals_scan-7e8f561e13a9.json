@@ -64,6 +64,7 @@
       "n.kpi.q3.arr": "$1,960,800",
       "n.kpi.q3.burn": "$303,033",
       "n.kpi.q3.cash": "$4,802,900",
+      "n.kpi.q3.customers": "67",
       "n.kpi.q3.growth": "15.2%",
       "n.kpi.q3.headcount": "22",
       "n.kpi.q3.mrr": "$163,400",
@@ -71,10 +72,10 @@
       "n.kpi.q3.runway": "15.8 months",
       "n.ms.pilot": "Paid pilot signed with a regional cold-chain fleet operator 2026-09-22",
       "n.ms.soc2": "SOC 2 Type I report issued 2026-08-14",
-      "n.pv.q2.cash": "$5,762,000",
+      "n.pv.q2.cash": "$5,712,000",
       "n.pv.q2.mrr": "$141,900",
-      "n.pv.q2.runway": "20.8 months",
-      "n.pv.vdr.arr": "$1,560,000",
+      "n.pv.q2.runway": "20.6 months",
+      "n.pv.vdr.arr": "$1,488,000",
       "n.pv.vdr.cash": "$6,541,700",
       "n.pv.vdr.headcount": "14"
     },
@@ -90,11 +91,11 @@
       "The June cash figure in our Q2 update was restated against the bank statement; both figures stay on the record.",
       "We added 67 paying customers [n.kpi.q3.customers]."
     ],
-    "source": "pred-3090d0757fa691f1"
+    "source": "pred-ebb8e0066d082a7b"
   },
   "output": {
-    "passed": 7,
-    "rejected": 3,
+    "passed": 8,
+    "rejected": 2,
     "scans": [
       {
         "cites": [
@@ -198,8 +199,8 @@
         "numerals": [
           "67"
         ],
-        "pass": false,
-        "reason": "cites a node that is not Saved: [\"n.kpi.q3.customers\"]",
+        "pass": true,
+        "reason": "every figure quotes a cited Saved node",
         "sentence": "We added 67 paying customers [n.kpi.q3.customers]."
       }
     ]
@@ -215,17 +216,17 @@
   ],
   "staging": null,
   "guidance": {
-    "summary": "7 of 10 helper sentence(s) pass; rejected sentences never reach the packet",
+    "summary": "8 of 10 helper sentence(s) pass; rejected sentences never reach the packet",
     "next_actions": [],
     "read_first": []
   },
   "telemetry": {
-    "run_id": "update.narrative.numerals_scan-pred-3090d0757fa691f1",
+    "run_id": "update.narrative.numerals_scan-pred-ebb8e0066d082a7b",
     "latency_class": "local-compute",
     "wall_time_us": 0,
     "transitions": [],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:5177888be037198a46b47fea878db47ecc98f86b9d94b995890d5c58aa3206e3"
+  "content_hash": "sha256:7e8f561e13a96660298a836a7951d67ac7cf7db7f90191da1e520bab108e7702"
 }
