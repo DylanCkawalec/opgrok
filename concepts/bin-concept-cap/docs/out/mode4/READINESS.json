@@ -1,0 +1,1567 @@
+{
+  "baseline": {
+    "app": "desk",
+    "path": "/workspace/bot/APPENDIX-baseline/APPENDIX",
+    "ranking": [
+      {
+        "app": "correction",
+        "overlap": 0.41975308641975306
+      },
+      {
+        "app": "desk",
+        "overlap": 0.41975308641975306
+      },
+      {
+        "app": "dispute",
+        "overlap": 0.41975308641975306
+      },
+      {
+        "app": "preprint",
+        "overlap": 0.41975308641975306
+      },
+      {
+        "app": "prior",
+        "overlap": 0.41975308641975306
+      },
+      {
+        "app": "vdr",
+        "overlap": 0.007692307692307693
+      }
+    ],
+    "target_app": "cap",
+    "tree_sha256_after": "sha256:d069bab8c7be4409ddf89794d93a8f17aa6871255ec5edb823fb31317d571d34",
+    "tree_sha256_before": "sha256:d069bab8c7be4409ddf89794d93a8f17aa6871255ec5edb823fb31317d571d34"
+  },
+  "binary": {
+    "mode": "mode4",
+    "name": "opgrok-m4",
+    "version": "0.1.0"
+  },
+  "checks": [
+    {
+      "detail": "declared `desk`; nearest by path overlap: correction 0.42, desk 0.42, dispute 0.42",
+      "group": "parity",
+      "id": "P1",
+      "items": [],
+      "name": "baseline app resolved (declared vs nearest)",
+      "pass": true
+    },
+    {
+      "detail": "34 of 49 baseline paths present (43 files, 6 folders in APPENDIX/desk/docs)",
+      "group": "parity",
+      "id": "P2",
+      "items": [
+        "missing CERTIFICATE.json",
+        "missing design/frames/01-empty.jpg",
+        "missing design/frames/02-filling.jpg",
+        "missing design/frames/03-proposal.jpg",
+        "missing design/frames/04-absence.jpg",
+        "missing design/frames/05-ready.jpg",
+        "missing design/frames/06-pack.jpg",
+        "missing graph.json",
+        "missing letter.pdf",
+        "missing out/CERTIFICATE.json",
+        "missing out/graph-rag.json",
+        "missing out/graph.json",
+        "missing out/letter.pdf",
+        "missing out/sources/source.json",
+        "missing out/tamper/graph.json"
+      ],
+      "name": "every baseline doc/folder present at the same path",
+      "pass": false
+    },
+    {
+      "detail": "APPENDIX/desk/docs tree sha256:6228f144176ba2a5d633a0a4589350a5546f93332622087dc140f69c333c815e",
+      "group": "parity",
+      "id": "P3",
+      "items": [],
+      "name": "baseline pin in CONCEPT.json matches the baseline on disk",
+      "pass": true
+    },
+    {
+      "detail": "89 files, manifest sha256:3dc613b71bd4339ac3bcd18cd5ba775e5a61a4bb0adb5a971e176ae7f9e648ae",
+      "group": "integrity",
+      "id": "I1",
+      "items": [],
+      "name": "sha256 manifest of every doc, output, input and crate file",
+      "pass": true
+    },
+    {
+      "detail": "0 certificates, 0 predictions",
+      "group": "integrity",
+      "id": "I2",
+      "items": [
+        "no claim certificates in docs/out/certificates"
+      ],
+      "name": "every claim certificate and prediction verifies; certificates name the concept binary",
+      "pass": false
+    },
+    {
+      "detail": "10 envelopes",
+      "group": "integrity",
+      "id": "I3",
+      "items": [],
+      "name": "every envelope in out/ verifies (content hash + seal rules)",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "group": "integrity",
+      "id": "I4",
+      "items": [
+        "CERTIFICATE.json: No such file or directory (os error 2)"
+      ],
+      "name": "concept pack verifies, tamper/ fails closed, root copies equal out/",
+      "pass": false
+    },
+    {
+      "detail": "4 probes routed; 32 JSON/CSV docs parsed, 6 instances validated",
+      "group": "integrity",
+      "id": "I5",
+      "items": [
+        "inputs/intake.json vs intake.schema.json: $.claims: fewer than 1 items",
+        "read concepts/bin-concept-cap/docs/out/CERTIFICATE.json: No such file or directory (os error 2)",
+        "schemas/graph.schema.json or out/graph.json unreadable",
+        "p.02.subject_id: routes to a non-core helper but has no pcvc tag {kind: [lookup|generative]}",
+        "p.02.subject_id: pcvc.could_serve_instead missing (core | deterministic | none, with reason)",
+        "p.02.subject_id: pcvc.linux_proves.data missing",
+        "p.02.subject_id: pcvc.linux_proves.schema missing",
+        "p.02.subject_id: pcvc.linux_proves.io missing",
+        "p.02.subject_id: pcvc.linux_proves.smoke missing",
+        "p.02.subject_id: pcvc.linux_proves.matrix missing",
+        "p.02.subject_id: pcvc.linux_proves.independent_graph missing",
+        "p.02.subject_id: pcvc.saved_writes must be 0 (coverage never paints Saved)",
+        "p.03.thesis: routes to a non-core helper but has no pcvc tag {kind: [lookup|generative]}",
+        "p.03.thesis: m3-generation route must be tagged pcvc kind generative",
+        "p.03.thesis: pcvc.could_serve_instead missing (core | deterministic | none, with reason)",
+        "p.03.thesis: pcvc.linux_proves.data missing",
+        "p.03.thesis: pcvc.linux_proves.schema missing",
+        "p.03.thesis: pcvc.linux_proves.io missing",
+        "p.03.thesis: pcvc.linux_proves.smoke missing",
+        "p.03.thesis: pcvc.linux_proves.matrix missing",
+        "p.03.thesis: pcvc.linux_proves.independent_graph missing",
+        "p.03.thesis: pcvc.saved_writes must be 0 (coverage never paints Saved)"
+      ],
+      "name": "schema docs validate: JSON/CSV parse, instances match schemas, grammar, probe routing",
+      "pass": false
+    },
+    {
+      "detail": "7 of 7 required binary docs; 29 files beyond the baseline app",
+      "group": "quality",
+      "id": "Q1",
+      "items": [],
+      "name": "binary/schema docs beyond parity are present",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "group": "quality",
+      "id": "Q2",
+      "items": [
+        "no usefulness envelope for tracn.cap: read concepts/bin-concept-cap/docs/out/usefulness/tracn.cap.json: No such file or directory (os error 2)"
+      ],
+      "name": "usefulness score recorded, current, and reproducible (Mode 2 recompute)",
+      "pass": false
+    },
+    {
+      "detail": "0 predictions checked, letter and prose scanned",
+      "group": "quality",
+      "id": "Q3",
+      "items": [
+        "out/letter.pdf unreadable"
+      ],
+      "name": "no generated-only claim is presented as a fact",
+      "pass": false
+    },
+    {
+      "detail": "0 local links checked, 0 external links listed but not fetched (no network in the parity check)",
+      "group": "quality",
+      "id": "Q4",
+      "items": [],
+      "name": "links resolve inside the proposed doc set",
+      "pass": true
+    },
+    {
+      "detail": "0 trace blocks, 0 certificates indexed",
+      "group": "quality",
+      "id": "Q5",
+      "items": [
+        "out/TRACE.txt missing"
+      ],
+      "name": "traces recorded and every certificate indexed",
+      "pass": false
+    },
+    {
+      "detail": "57 proposed files scanned for SCAFFOLD-STUB and TODO-fill, TODO-justify, TODO-judgment",
+      "group": "quality",
+      "id": "Q6",
+      "items": [
+        "SCAFFOLD-TODO.md still present at the concept root",
+        "docs/APP-MATRIX.md is still a scaffold stub",
+        "docs/BRIEFING.md is still a scaffold stub",
+        "docs/JUDGES.md is still a scaffold stub",
+        "docs/JUDGES.md still has a TODO-fill marker",
+        "docs/LOOP.md is still a scaffold stub",
+        "docs/MASTER.md is still a scaffold stub",
+        "docs/PACK.md is still a scaffold stub",
+        "docs/PASS-LOG.md is still a scaffold stub",
+        "docs/SMOKE.md is still a scaffold stub",
+        "docs/api requirement.txt is still a scaffold stub",
+        "docs/design/BEHAVIOR.md is still a scaffold stub",
+        "docs/design/ERD.md is still a scaffold stub",
+        "docs/design/ToolDoc.tla.md is still a scaffold stub",
+        "docs/design/UX-WIRE.md is still a scaffold stub",
+        "docs/design/frames/README.md is still a scaffold stub",
+        "docs/design/state-machine.md is still a scaffold stub",
+        "docs/design/wireframe.html is still a scaffold stub",
+        "docs/out/sources/owner-note.md is still a scaffold stub",
+        "docs/schemas/BINARY.md is still a scaffold stub",
+        "docs/schemas/guide.catalog.json is still a scaffold stub",
+        "docs/schemas/packet-schema.json is still a scaffold stub",
+        "docs/schemas/probe-routing.json is still a scaffold stub",
+        "docs/schemas/probes.catalog.json is still a scaffold stub",
+        "docs/schemas/slots.catalog.csv is still a scaffold stub"
+      ],
+      "name": "no scaffold stubs left (the concept's own content, not template text)",
+      "pass": false
+    },
+    {
+      "detail": "9/10 circuits PASS on the concept; 0 inherited, 4 new, 0 fixed vs no baseline app (new app: must fail none); D-items: D-1 present; D-5 present; D-7 present; D-12 clear (no ownerOnly list declared; C-PR3 covers origin=owner only)",
+      "group": "quality",
+      "id": "Q7",
+      "items": [
+        "C-GR1 fails on a new app's own definition",
+        "C-GR2 fails on a new app's own definition",
+        "C-GR3 fails on a new app's own definition",
+        "C-GR4 fails on a new app's own definition"
+      ],
+      "name": "S0 Mode 2 circuits on the concept's own definition + ERD: no defect beyond the baseline app's (D-1..D-12)",
+      "pass": false
+    },
+    {
+      "detail": "324 entries, sha256:d069bab8c7be4409ddf89794d93a8f17aa6871255ec5edb823fb31317d571d34",
+      "group": "read-only",
+      "id": "M4-RO",
+      "items": [],
+      "name": "baseline untouched by this run (tree hash before == after)",
+      "pass": true
+    }
+  ],
+  "concept": "bin-concept-cap",
+  "docs_for_appendix": [
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/APP-MATRIX.md",
+      "at_target_today": "absent",
+      "bytes": 734,
+      "concept_path": "docs/APP-MATRIX.md",
+      "folder": ".",
+      "kind": "parity",
+      "sha256": "sha256:02fa9f16417db7829ed0212eff8aadc29b387442df3944a5aabb62556e00128c",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/BRIEFING.md",
+      "at_target_today": "absent",
+      "bytes": 368,
+      "concept_path": "docs/BRIEFING.md",
+      "folder": ".",
+      "kind": "parity",
+      "sha256": "sha256:7c379f200c07e8b7fcf02f7c93af706f646069670d581fc335ed83b0f83d7c08",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/IMPLEMENTATION.md",
+      "at_target_today": "absent",
+      "bytes": 7930,
+      "concept_path": "docs/IMPLEMENTATION.md",
+      "folder": ".",
+      "kind": "extra",
+      "sha256": "sha256:f2bf46fa78243fee73e66b9a379037c267a1436bed5e98e5c1140f3283f68bfd",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/INCUMBENT.md",
+      "at_target_today": "absent",
+      "bytes": 12073,
+      "concept_path": "docs/INCUMBENT.md",
+      "folder": ".",
+      "kind": "extra",
+      "sha256": "sha256:5ecbda1b1e91a43105fd97eabbf6a141237b1551a7010e25a444721ec54a610a",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/JUDGES.md",
+      "at_target_today": "absent",
+      "bytes": 3191,
+      "concept_path": "docs/JUDGES.md",
+      "folder": ".",
+      "kind": "extra",
+      "sha256": "sha256:858e0814361745374754007178c3e7cdbd89c4af11b516cacd522e26b0654775",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/LOOP.md",
+      "at_target_today": "absent",
+      "bytes": 267,
+      "concept_path": "docs/LOOP.md",
+      "folder": ".",
+      "kind": "parity",
+      "sha256": "sha256:18249045470577b317056f4dff1aa9e8aa3e30e259c323b0976cef85d12c48f9",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/MASTER.md",
+      "at_target_today": "absent",
+      "bytes": 429,
+      "concept_path": "docs/MASTER.md",
+      "folder": ".",
+      "kind": "parity",
+      "sha256": "sha256:cdb5ffd30ecffad323dd4d95bec425c0428db19f7154fec29c44b146e7866839",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/PACK.md",
+      "at_target_today": "absent",
+      "bytes": 228,
+      "concept_path": "docs/PACK.md",
+      "folder": ".",
+      "kind": "parity",
+      "sha256": "sha256:751fe601891a8219c74032281172c1419cac6f507a9aa31fc2bc7fb49b917630",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/PASS-LOG.md",
+      "at_target_today": "absent",
+      "bytes": 208,
+      "concept_path": "docs/PASS-LOG.md",
+      "folder": ".",
+      "kind": "parity",
+      "sha256": "sha256:72e1cdce975375632992709470d3f77d8b664c304cfc60aff54e1e66948542c3",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/PIPE-FIT.md",
+      "at_target_today": "absent",
+      "bytes": 50595,
+      "concept_path": "docs/PIPE-FIT.md",
+      "folder": ".",
+      "kind": "extra",
+      "sha256": "sha256:e37ffe7d6a2ba112237dce222242562f0545ce6eec53924926992196415f37a2",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/PRD.md",
+      "at_target_today": "absent",
+      "bytes": 5471,
+      "concept_path": "docs/PRD.md",
+      "folder": ".",
+      "kind": "parity",
+      "sha256": "sha256:bafceac0ff5f82d81e0e68a015fe8db030b245d435287b8646edf8dfa03b7961",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/README.md",
+      "at_target_today": "absent",
+      "bytes": 3445,
+      "concept_path": "docs/README.md",
+      "folder": ".",
+      "kind": "parity",
+      "sha256": "sha256:601f4aeafc1fadc23a1753d389661879b0e3e5d9f9e5e83df1a2d349239eb085",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/RISKS.md",
+      "at_target_today": "absent",
+      "bytes": 7986,
+      "concept_path": "docs/RISKS.md",
+      "folder": ".",
+      "kind": "extra",
+      "sha256": "sha256:bb3b40168d4037248677d5d167527682ba0b8889a0329f50986fad9d6cd66b73",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/SMOKE.md",
+      "at_target_today": "absent",
+      "bytes": 267,
+      "concept_path": "docs/SMOKE.md",
+      "folder": ".",
+      "kind": "parity",
+      "sha256": "sha256:00595bfe963413e5ed51890143bb03155c51e42b35a1c0efc0e70c2e8f09a7fc",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/api requirement.txt",
+      "at_target_today": "absent",
+      "bytes": 109,
+      "concept_path": "docs/api requirement.txt",
+      "folder": ".",
+      "kind": "parity",
+      "sha256": "sha256:a0c4c1d9dd21d96e5414a8c3819769daf3fd29e6bfd721b96fda239266feab7d",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/design/BEHAVIOR.md",
+      "at_target_today": "absent",
+      "bytes": 282,
+      "concept_path": "docs/design/BEHAVIOR.md",
+      "folder": "design",
+      "kind": "parity",
+      "sha256": "sha256:b4a16329389c80bb02c2759e2b04180d7481b066628ee0b6a0250cfb4d6a696d",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/design/ERD.md",
+      "at_target_today": "absent",
+      "bytes": 245,
+      "concept_path": "docs/design/ERD.md",
+      "folder": "design",
+      "kind": "parity",
+      "sha256": "sha256:53c204d2c63e3dbb90e4934259423b35f52eefe635d07bc6bfc55a167ef89e25",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/design/ToolDoc.tla.md",
+      "at_target_today": "absent",
+      "bytes": 289,
+      "concept_path": "docs/design/ToolDoc.tla.md",
+      "folder": "design",
+      "kind": "parity",
+      "sha256": "sha256:f4f19e8403806bbbb922229cda78614c8322cdcb97c58c14b68e6bf56caadcbd",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/design/UX-WIRE.md",
+      "at_target_today": "absent",
+      "bytes": 280,
+      "concept_path": "docs/design/UX-WIRE.md",
+      "folder": "design",
+      "kind": "parity",
+      "sha256": "sha256:6adbc29eb558548d2d56eb438c07c199f9467b3a6dc51abd9596735b6100330c",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/design/frames/README.md",
+      "at_target_today": "absent",
+      "bytes": 248,
+      "concept_path": "docs/design/frames/README.md",
+      "folder": "design",
+      "kind": "parity",
+      "sha256": "sha256:f9c607e2f64d5da2bdf02b68fe1757e93fc7d84d35c86d96fe1119092039956c",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/design/state-machine.md",
+      "at_target_today": "absent",
+      "bytes": 292,
+      "concept_path": "docs/design/state-machine.md",
+      "folder": "design",
+      "kind": "parity",
+      "sha256": "sha256:1bb44703372dc020e7d161e21961be1f51bf8d8a4c7e0cb4e83db56afa8eea5b",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/openapi.yaml",
+      "at_target_today": "absent",
+      "bytes": 15177,
+      "concept_path": "docs/openapi.yaml",
+      "folder": ".",
+      "kind": "parity",
+      "sha256": "sha256:8f9dad45d37163f4f80ccc84048cc1fb6bbd458dc181e66d32f34fefcec9c9bf",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/pcvc/MAPPING.json",
+      "at_target_today": "absent",
+      "bytes": 150824,
+      "concept_path": "docs/pcvc/MAPPING.json",
+      "folder": "pcvc",
+      "kind": "extra",
+      "sha256": "sha256:b780fc85d0c4b41e574f872b04ec73955d5a561dc1305087da669b2ba693075a",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/pcvc/SHELF-BANS.proposal.json",
+      "at_target_today": "absent",
+      "bytes": 1186,
+      "concept_path": "docs/pcvc/SHELF-BANS.proposal.json",
+      "folder": "pcvc",
+      "kind": "extra",
+      "sha256": "sha256:ae9b0f7a1e4e98f99100c4ac8f74b8e367af3ab45ebca0907e0e25bf8f6316b7",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/BINARY.md",
+      "at_target_today": "absent",
+      "bytes": 2399,
+      "concept_path": "docs/schemas/BINARY.md",
+      "folder": "schemas",
+      "kind": "extra",
+      "sha256": "sha256:8f7c6b0ba05f09f90cf9892b2041e310b93fa7dd49226e133d8c1a6c5ec0092a",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/bans.json",
+      "at_target_today": "absent",
+      "bytes": 741,
+      "concept_path": "docs/schemas/bans.json",
+      "folder": "schemas",
+      "kind": "extra",
+      "sha256": "sha256:e7cb4d3da55fbffe7961a43b5bc3b02abf8f43f1aea436076da57af189c3aa51",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/certificate.schema.json",
+      "at_target_today": "absent",
+      "bytes": 11045,
+      "concept_path": "docs/schemas/certificate.schema.json",
+      "folder": "schemas",
+      "kind": "parity",
+      "sha256": "sha256:29445eeeeeacf86710976065ab59335e70ee9af921da9329ae7ad755efcd31e1",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/claim-certificate.schema.json",
+      "at_target_today": "absent",
+      "bytes": 7123,
+      "concept_path": "docs/schemas/claim-certificate.schema.json",
+      "folder": "schemas",
+      "kind": "extra",
+      "sha256": "sha256:3fd844ce65d704f03f6ea92aff6a62b5b64bb2f142893176d535e54e431391ae",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/entities.csv",
+      "at_target_today": "absent",
+      "bytes": 3532,
+      "concept_path": "docs/schemas/entities.csv",
+      "folder": "schemas",
+      "kind": "parity",
+      "sha256": "sha256:90f9a4d72faddc7bbfbef05d82e54e8cbb7eaacf8d738a654b47ab524beb9786",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/envelope.schema.json",
+      "at_target_today": "absent",
+      "bytes": 5535,
+      "concept_path": "docs/schemas/envelope.schema.json",
+      "folder": "schemas",
+      "kind": "extra",
+      "sha256": "sha256:65c1a119591a2b4149fa5ce0da128e4ed3c0e1d61763d1611b0448a7fa89465c",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/graph.schema.json",
+      "at_target_today": "absent",
+      "bytes": 11647,
+      "concept_path": "docs/schemas/graph.schema.json",
+      "folder": "schemas",
+      "kind": "parity",
+      "sha256": "sha256:8529177176b2466448f208937810a5aeb7a181bf9e0cc5571450b08200420312",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/guide.catalog.json",
+      "at_target_today": "absent",
+      "bytes": 1345,
+      "concept_path": "docs/schemas/guide.catalog.json",
+      "folder": "schemas",
+      "kind": "parity",
+      "sha256": "sha256:63769b9ecd519dfe402cd4ac6e4e2a79c63f0ac565cf157fcba00ba85b459377",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/intake.schema.json",
+      "at_target_today": "absent",
+      "bytes": 1830,
+      "concept_path": "docs/schemas/intake.schema.json",
+      "folder": "schemas",
+      "kind": "extra",
+      "sha256": "sha256:c2ba3edcdbe1afae40deece6cdc3a32d6443ed0cce387a14e7ce9934e05a9f1c",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/packet-schema.json",
+      "at_target_today": "absent",
+      "bytes": 190,
+      "concept_path": "docs/schemas/packet-schema.json",
+      "folder": "schemas",
+      "kind": "parity",
+      "sha256": "sha256:8763f69ca6b678dc16c7ec324451c8aeb22a6f8e1aed055680563d2911f97261",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/prediction.schema.json",
+      "at_target_today": "absent",
+      "bytes": 3218,
+      "concept_path": "docs/schemas/prediction.schema.json",
+      "folder": "schemas",
+      "kind": "extra",
+      "sha256": "sha256:a867ab17167e06e801549f7c6e21cb4507e5409e202ee43bd29c8bff1a3ec18a",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/probe-routing.json",
+      "at_target_today": "absent",
+      "bytes": 1319,
+      "concept_path": "docs/schemas/probe-routing.json",
+      "folder": "schemas",
+      "kind": "extra",
+      "sha256": "sha256:6b9e844250413727c2dec57668a15aebaa2d9387e0cbd632684e62d8e9d6aac4",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/probes.catalog.json",
+      "at_target_today": "absent",
+      "bytes": 1904,
+      "concept_path": "docs/schemas/probes.catalog.json",
+      "folder": "schemas",
+      "kind": "parity",
+      "sha256": "sha256:2a7f2b950b8b433c677c5d05a9da146cadd1972830327188add6d562ad771964",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/question.schema.json",
+      "at_target_today": "absent",
+      "bytes": 2236,
+      "concept_path": "docs/schemas/question.schema.json",
+      "folder": "schemas",
+      "kind": "extra",
+      "sha256": "sha256:f3cadb594f0f4c3c81d133f1c226a97422bde109715cb497dfdbdcd2bb05fc3f",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/questions.catalog.json",
+      "at_target_today": "absent",
+      "bytes": 33617,
+      "concept_path": "docs/schemas/questions.catalog.json",
+      "folder": "schemas",
+      "kind": "extra",
+      "sha256": "sha256:58a6308c5ca8016d8865731f57f20c7cf09c9d36132a8ff380e7b4c2e4b06e50",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/relations.catalog.csv",
+      "at_target_today": "absent",
+      "bytes": 3046,
+      "concept_path": "docs/schemas/relations.catalog.csv",
+      "folder": "schemas",
+      "kind": "parity",
+      "sha256": "sha256:3053330a70435c23f4c4c39b6fd8123d71f2db124d0cb516399f08c0294e6407",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/roles.catalog.csv",
+      "at_target_today": "absent",
+      "bytes": 32,
+      "concept_path": "docs/schemas/roles.catalog.csv",
+      "folder": "schemas",
+      "kind": "parity",
+      "sha256": "sha256:48a084df445ff123b66386eeb98daefafc8a49a727921e236930a0198125f719",
+      "why": "absent at target (new, additive)"
+    },
+    {
+      "action": "promote",
+      "appendix_path": "APPENDIX/cap/docs/schemas/slots.catalog.csv",
+      "at_target_today": "absent",
+      "bytes": 694,
+      "concept_path": "docs/schemas/slots.catalog.csv",
+      "folder": "schemas",
+      "kind": "parity",
+      "sha256": "sha256:bd0457c6213bf91c4288237ec759d7b4751301eae5dbf80722065a61e9f50837",
+      "why": "absent at target (new, additive)"
+    }
+  ],
+  "final_step": "APPENDIX parity NOT READY — fix the failed checks and run the parity check again. Nothing was copied to APPENDIX.",
+  "layout": "canonical",
+  "manifest": {
+    "files": [
+      {
+        "bytes": 2505,
+        "path": "CONCEPT.json",
+        "sha256": "sha256:b92480412b10de1cbd3709691330cc488c7e547be0b38833bbd718c4e5436a78"
+      },
+      {
+        "bytes": 799,
+        "path": "crate/Cargo.toml",
+        "sha256": "sha256:6b02bb417751ad0e3401d82bd809710b079ea013521f3f59ec20b169c3f8a626"
+      },
+      {
+        "bytes": 2287,
+        "path": "crate/src/circuits/approval.rs",
+        "sha256": "sha256:e6b019aae5d3a9f47cc092a56b97e85e9b51727778fae2049a3942af29b26a61"
+      },
+      {
+        "bytes": 14017,
+        "path": "crate/src/circuits/convert.rs",
+        "sha256": "sha256:775abab05a4ba568075d5ca03aac9625300a6a26d1509e09369bfa3988bc6613"
+      },
+      {
+        "bytes": 3928,
+        "path": "crate/src/circuits/fd.rs",
+        "sha256": "sha256:e78616abf0e4b6caa3d249869918fff9c2c00683cc48b9696722e3f97a3e8743"
+      },
+      {
+        "bytes": 4642,
+        "path": "crate/src/circuits/ledger.rs",
+        "sha256": "sha256:2d8503cbf71f5834e559ad57ad9fea32308663251f0dc3b4a55d7c740283a227"
+      },
+      {
+        "bytes": 3818,
+        "path": "crate/src/circuits/mod.rs",
+        "sha256": "sha256:94bba321f1110b34e9e909023dab6a118979073a7c36f59dac0999d2845c593a"
+      },
+      {
+        "bytes": 6357,
+        "path": "crate/src/circuits/pool.rs",
+        "sha256": "sha256:2b154e21121c37eb7a31efab694a1c7dccce51fc9c86e1398c1e2c4a5fc60cfe"
+      },
+      {
+        "bytes": 4816,
+        "path": "crate/src/circuits/pref.rs",
+        "sha256": "sha256:0f6b207db0761ff097a94d1e8ea3dce6033530ef8e11722d342abc41a8b458b8"
+      },
+      {
+        "bytes": 4147,
+        "path": "crate/src/circuits/statement.rs",
+        "sha256": "sha256:71e583d9ba6e8208529a8c6700e335bf5fe8529e7cec50796e8bc2d36764ec2d"
+      },
+      {
+        "bytes": 5659,
+        "path": "crate/src/circuits/valuation.rs",
+        "sha256": "sha256:312f6bbc4a1cd59a018c06cbe9e027b92e0e09ccb4b997a3c4f858e65716f759"
+      },
+      {
+        "bytes": 4948,
+        "path": "crate/src/circuits/vdr.rs",
+        "sha256": "sha256:4989fdcb2f242ec245f2ee94f69265351a39d0b4852df073b1c70a04cea69fd3"
+      },
+      {
+        "bytes": 2543,
+        "path": "crate/src/civil.rs",
+        "sha256": "sha256:b988988b66feb0dfa90d562441dae4ce8579a5c4d94089cd28d2d6a10bc14f22"
+      },
+      {
+        "bytes": 5607,
+        "path": "crate/src/fixture.rs",
+        "sha256": "sha256:b591b2cd3a957e529851ab0ee6a92489a42d194fb2633b52e1b2aa811722a61b"
+      },
+      {
+        "bytes": 240,
+        "path": "crate/src/lib.rs",
+        "sha256": "sha256:2cc1eda75043ab97c1dcfc53c3eb2cc8319ff8c53d37cb00f12cce2ef3d0cc72"
+      },
+      {
+        "bytes": 4839,
+        "path": "crate/src/main.rs",
+        "sha256": "sha256:cbe1effd2fe632933d31d18650a4b4579fdd7400cc8a1ce0a1773eb0a08fd22e"
+      },
+      {
+        "bytes": 5733,
+        "path": "crate/src/q.rs",
+        "sha256": "sha256:ce84d13c17b1f8a23acdcff719adcad524956a5ec44feabb548758a66e37ce06"
+      },
+      {
+        "bytes": 2207,
+        "path": "crate/tests/ferrow.rs",
+        "sha256": "sha256:68d075a4dbf88f13a78a87dd4b8df1f3fd25f5f63080d71fe8ba21d6cbfb1491"
+      },
+      {
+        "bytes": 734,
+        "path": "docs/APP-MATRIX.md",
+        "sha256": "sha256:02fa9f16417db7829ed0212eff8aadc29b387442df3944a5aabb62556e00128c"
+      },
+      {
+        "bytes": 368,
+        "path": "docs/BRIEFING.md",
+        "sha256": "sha256:7c379f200c07e8b7fcf02f7c93af706f646069670d581fc335ed83b0f83d7c08"
+      },
+      {
+        "bytes": 7930,
+        "path": "docs/IMPLEMENTATION.md",
+        "sha256": "sha256:f2bf46fa78243fee73e66b9a379037c267a1436bed5e98e5c1140f3283f68bfd"
+      },
+      {
+        "bytes": 12073,
+        "path": "docs/INCUMBENT.md",
+        "sha256": "sha256:5ecbda1b1e91a43105fd97eabbf6a141237b1551a7010e25a444721ec54a610a"
+      },
+      {
+        "bytes": 3191,
+        "path": "docs/JUDGES.md",
+        "sha256": "sha256:858e0814361745374754007178c3e7cdbd89c4af11b516cacd522e26b0654775"
+      },
+      {
+        "bytes": 267,
+        "path": "docs/LOOP.md",
+        "sha256": "sha256:18249045470577b317056f4dff1aa9e8aa3e30e259c323b0976cef85d12c48f9"
+      },
+      {
+        "bytes": 429,
+        "path": "docs/MASTER.md",
+        "sha256": "sha256:cdb5ffd30ecffad323dd4d95bec425c0428db19f7154fec29c44b146e7866839"
+      },
+      {
+        "bytes": 228,
+        "path": "docs/PACK.md",
+        "sha256": "sha256:751fe601891a8219c74032281172c1419cac6f507a9aa31fc2bc7fb49b917630"
+      },
+      {
+        "bytes": 208,
+        "path": "docs/PASS-LOG.md",
+        "sha256": "sha256:72e1cdce975375632992709470d3f77d8b664c304cfc60aff54e1e66948542c3"
+      },
+      {
+        "bytes": 50595,
+        "path": "docs/PIPE-FIT.md",
+        "sha256": "sha256:e37ffe7d6a2ba112237dce222242562f0545ce6eec53924926992196415f37a2"
+      },
+      {
+        "bytes": 5471,
+        "path": "docs/PRD.md",
+        "sha256": "sha256:bafceac0ff5f82d81e0e68a015fe8db030b245d435287b8646edf8dfa03b7961"
+      },
+      {
+        "bytes": 3445,
+        "path": "docs/README.md",
+        "sha256": "sha256:601f4aeafc1fadc23a1753d389661879b0e3e5d9f9e5e83df1a2d349239eb085"
+      },
+      {
+        "bytes": 7986,
+        "path": "docs/RISKS.md",
+        "sha256": "sha256:bb3b40168d4037248677d5d167527682ba0b8889a0329f50986fad9d6cd66b73"
+      },
+      {
+        "bytes": 267,
+        "path": "docs/SMOKE.md",
+        "sha256": "sha256:00595bfe963413e5ed51890143bb03155c51e42b35a1c0efc0e70c2e8f09a7fc"
+      },
+      {
+        "bytes": 109,
+        "path": "docs/api requirement.txt",
+        "sha256": "sha256:a0c4c1d9dd21d96e5414a8c3819769daf3fd29e6bfd721b96fda239266feab7d"
+      },
+      {
+        "bytes": 282,
+        "path": "docs/design/BEHAVIOR.md",
+        "sha256": "sha256:b4a16329389c80bb02c2759e2b04180d7481b066628ee0b6a0250cfb4d6a696d"
+      },
+      {
+        "bytes": 245,
+        "path": "docs/design/ERD.md",
+        "sha256": "sha256:53c204d2c63e3dbb90e4934259423b35f52eefe635d07bc6bfc55a167ef89e25"
+      },
+      {
+        "bytes": 289,
+        "path": "docs/design/ToolDoc.tla.md",
+        "sha256": "sha256:f4f19e8403806bbbb922229cda78614c8322cdcb97c58c14b68e6bf56caadcbd"
+      },
+      {
+        "bytes": 280,
+        "path": "docs/design/UX-WIRE.md",
+        "sha256": "sha256:6adbc29eb558548d2d56eb438c07c199f9467b3a6dc51abd9596735b6100330c"
+      },
+      {
+        "bytes": 248,
+        "path": "docs/design/frames/README.md",
+        "sha256": "sha256:f9c607e2f64d5da2bdf02b68fe1757e93fc7d84d35c86d96fe1119092039956c"
+      },
+      {
+        "bytes": 292,
+        "path": "docs/design/state-machine.md",
+        "sha256": "sha256:1bb44703372dc020e7d161e21961be1f51bf8d8a4c7e0cb4e83db56afa8eea5b"
+      },
+      {
+        "bytes": 302,
+        "path": "docs/design/wireframe.html",
+        "sha256": "sha256:aa3af40d31b4a3d1a4e03bb5e8fe91ad7207b7b34fdc6c2aa7146f0dc9a334f5"
+      },
+      {
+        "bytes": 15177,
+        "path": "docs/openapi.yaml",
+        "sha256": "sha256:8f9dad45d37163f4f80ccc84048cc1fb6bbd458dc181e66d32f34fefcec9c9bf"
+      },
+      {
+        "bytes": 13388,
+        "path": "docs/out/circuits/ferrow-q3.after-q7.json",
+        "sha256": "sha256:e4d92d7a907275ab27c16d9327b2fa1b986847c016dcdbf38c2f48d9db15c248"
+      },
+      {
+        "bytes": 9516,
+        "path": "docs/out/circuits/ferrow-q3.as-uploaded.json",
+        "sha256": "sha256:8abcf4581d73951546c3d4634d6ed67ff696b884c964c736416dfe48a23163bd"
+      },
+      {
+        "bytes": 2516,
+        "path": "docs/out/mode2/SUITE.json",
+        "sha256": "sha256:ceebc06489b562503ae4f3710cc05890a4eb753638abd63e2abedd8bc484880a"
+      },
+      {
+        "bytes": 6295,
+        "path": "docs/out/mode2/m2.ban.scan.json",
+        "sha256": "sha256:4923fb032890318a25220d2f96ebb1859fc2ef47212d6ec0e8b26f8e385a088b"
+      },
+      {
+        "bytes": 4790,
+        "path": "docs/out/mode2/m2.cutoff.gate.json",
+        "sha256": "sha256:e759f965ebc8babd881ee134872adf77ba154c12b207ebd1b0c66616ed179156"
+      },
+      {
+        "bytes": 6740,
+        "path": "docs/out/mode2/m2.grammar.conform.json",
+        "sha256": "sha256:e932fbb95eaf8fc08fe835c75ba46aa294714b88c5a700f7279080b96ba08110"
+      },
+      {
+        "bytes": 5480,
+        "path": "docs/out/mode2/m2.graph.collapse.json",
+        "sha256": "sha256:a09dd2525558bda29ed9360195b7e8888e0ca8ba90bf3638e152aa6259914167"
+      },
+      {
+        "bytes": 5214,
+        "path": "docs/out/mode2/m2.letter.subset.json",
+        "sha256": "sha256:e05b17c6487ea8219f2491c47d893c2c96efafd68ec0c4a30538c5edb231f596"
+      },
+      {
+        "bytes": 6723,
+        "path": "docs/out/mode2/m2.lineup.project.json",
+        "sha256": "sha256:922be679e321e6f0c628e93281754c6cf7e4df4fa99b2b2f0360ef838d4b563d"
+      },
+      {
+        "bytes": 5133,
+        "path": "docs/out/mode2/m2.numerals.scan.json",
+        "sha256": "sha256:1146b0b4967f8ea48ba40880407e1244175f9b16333dba0e8b801c375993758c"
+      },
+      {
+        "bytes": 2866,
+        "path": "docs/out/mode2/m2.pack.verify.json",
+        "sha256": "sha256:d3500a5ccde357148af5158d9d8d6630c4c1da1748fbc1167c1c456c1980135b"
+      },
+      {
+        "bytes": 8658,
+        "path": "docs/out/mode2/m2.probe.route.json",
+        "sha256": "sha256:ac0c389fd5a5c431fc9028a44acd77c1c7fe4f85c5a3c8326f8d765c47d3030a"
+      },
+      {
+        "bytes": 5210,
+        "path": "docs/out/mode2/m2.quote.in_bytes.json",
+        "sha256": "sha256:db655d815ac895b1c04250188f7635bab63109fc152f79b8f88f79c5527dfe2f"
+      },
+      {
+        "bytes": 227,
+        "path": "docs/out/sources/owner-note.md",
+        "sha256": "sha256:e88c4cab60359fa5fd7458462a82218c9c0a1a999917d8869701a383a79acd14"
+      },
+      {
+        "bytes": 150824,
+        "path": "docs/pcvc/MAPPING.json",
+        "sha256": "sha256:b780fc85d0c4b41e574f872b04ec73955d5a561dc1305087da669b2ba693075a"
+      },
+      {
+        "bytes": 1186,
+        "path": "docs/pcvc/SHELF-BANS.proposal.json",
+        "sha256": "sha256:ae9b0f7a1e4e98f99100c4ac8f74b8e367af3ab45ebca0907e0e25bf8f6316b7"
+      },
+      {
+        "bytes": 2399,
+        "path": "docs/schemas/BINARY.md",
+        "sha256": "sha256:8f7c6b0ba05f09f90cf9892b2041e310b93fa7dd49226e133d8c1a6c5ec0092a"
+      },
+      {
+        "bytes": 741,
+        "path": "docs/schemas/bans.json",
+        "sha256": "sha256:e7cb4d3da55fbffe7961a43b5bc3b02abf8f43f1aea436076da57af189c3aa51"
+      },
+      {
+        "bytes": 11045,
+        "path": "docs/schemas/certificate.schema.json",
+        "sha256": "sha256:29445eeeeeacf86710976065ab59335e70ee9af921da9329ae7ad755efcd31e1"
+      },
+      {
+        "bytes": 7123,
+        "path": "docs/schemas/claim-certificate.schema.json",
+        "sha256": "sha256:3fd844ce65d704f03f6ea92aff6a62b5b64bb2f142893176d535e54e431391ae"
+      },
+      {
+        "bytes": 3532,
+        "path": "docs/schemas/entities.csv",
+        "sha256": "sha256:90f9a4d72faddc7bbfbef05d82e54e8cbb7eaacf8d738a654b47ab524beb9786"
+      },
+      {
+        "bytes": 5535,
+        "path": "docs/schemas/envelope.schema.json",
+        "sha256": "sha256:65c1a119591a2b4149fa5ce0da128e4ed3c0e1d61763d1611b0448a7fa89465c"
+      },
+      {
+        "bytes": 11647,
+        "path": "docs/schemas/graph.schema.json",
+        "sha256": "sha256:8529177176b2466448f208937810a5aeb7a181bf9e0cc5571450b08200420312"
+      },
+      {
+        "bytes": 1345,
+        "path": "docs/schemas/guide.catalog.json",
+        "sha256": "sha256:63769b9ecd519dfe402cd4ac6e4e2a79c63f0ac565cf157fcba00ba85b459377"
+      },
+      {
+        "bytes": 1830,
+        "path": "docs/schemas/intake.schema.json",
+        "sha256": "sha256:c2ba3edcdbe1afae40deece6cdc3a32d6443ed0cce387a14e7ce9934e05a9f1c"
+      },
+      {
+        "bytes": 190,
+        "path": "docs/schemas/packet-schema.json",
+        "sha256": "sha256:8763f69ca6b678dc16c7ec324451c8aeb22a6f8e1aed055680563d2911f97261"
+      },
+      {
+        "bytes": 3218,
+        "path": "docs/schemas/prediction.schema.json",
+        "sha256": "sha256:a867ab17167e06e801549f7c6e21cb4507e5409e202ee43bd29c8bff1a3ec18a"
+      },
+      {
+        "bytes": 1319,
+        "path": "docs/schemas/probe-routing.json",
+        "sha256": "sha256:6b9e844250413727c2dec57668a15aebaa2d9387e0cbd632684e62d8e9d6aac4"
+      },
+      {
+        "bytes": 1904,
+        "path": "docs/schemas/probes.catalog.json",
+        "sha256": "sha256:2a7f2b950b8b433c677c5d05a9da146cadd1972830327188add6d562ad771964"
+      },
+      {
+        "bytes": 2236,
+        "path": "docs/schemas/question.schema.json",
+        "sha256": "sha256:f3cadb594f0f4c3c81d133f1c226a97422bde109715cb497dfdbdcd2bb05fc3f"
+      },
+      {
+        "bytes": 33617,
+        "path": "docs/schemas/questions.catalog.json",
+        "sha256": "sha256:58a6308c5ca8016d8865731f57f20c7cf09c9d36132a8ff380e7b4c2e4b06e50"
+      },
+      {
+        "bytes": 3046,
+        "path": "docs/schemas/relations.catalog.csv",
+        "sha256": "sha256:3053330a70435c23f4c4c39b6fd8123d71f2db124d0cb516399f08c0294e6407"
+      },
+      {
+        "bytes": 32,
+        "path": "docs/schemas/roles.catalog.csv",
+        "sha256": "sha256:48a084df445ff123b66386eeb98daefafc8a49a727921e236930a0198125f719"
+      },
+      {
+        "bytes": 694,
+        "path": "docs/schemas/slots.catalog.csv",
+        "sha256": "sha256:bd0457c6213bf91c4288237ec759d7b4751301eae5dbf80722065a61e9f50837"
+      },
+      {
+        "bytes": 14302,
+        "path": "inputs/PIPE-FIT.scaffold.md",
+        "sha256": "sha256:eb9d5e320b4da9f9877ec0572525b9c1b51e0d2cdcf4cb272c440008e26a3bed"
+      },
+      {
+        "bytes": 2890,
+        "path": "inputs/erd.graph.json",
+        "sha256": "sha256:02fa3a1cda5fda6a83230525f3e380a4f36391cc04be7ccaefd363681c99acc3"
+      },
+      {
+        "bytes": 56,
+        "path": "inputs/feeds.json",
+        "sha256": "sha256:2a1cc7c020c2083aa0ee33f6072ddcce14cfabd6d144f501a307f6204f7101c8"
+      },
+      {
+        "bytes": 21032,
+        "path": "inputs/fill_mapping.py",
+        "sha256": "sha256:ab0dac15920466159cec7e59f18bfa08c266fc9e96b610afae1f8da22318dc63"
+      },
+      {
+        "bytes": 14581,
+        "path": "inputs/fixtures/cap-ferrow-q3.json",
+        "sha256": "sha256:e48a34e9f2e42ef01ae53f0fe37c6e4a66a319bdeb96628543ea319a3631b0d5"
+      },
+      {
+        "bytes": 161,
+        "path": "inputs/intake.json",
+        "sha256": "sha256:6c5d1114a1c4d065d0708ca42d2d55f4b7dec56f6e7950287434860da1b05b8d"
+      },
+      {
+        "bytes": 459,
+        "path": "inputs/letter.lines.json",
+        "sha256": "sha256:77288118d2ac9cc0dc1d22c0eb71b976d6e9b3db527b06ae4b618a52ac6cf36b"
+      },
+      {
+        "bytes": 12171,
+        "path": "inputs/make_definition.py",
+        "sha256": "sha256:a8b5c438e6cf7c1095299cfd491e3d4eeffbf0e6de3267f98f7ad3f1c337341e"
+      },
+      {
+        "bytes": 15476,
+        "path": "inputs/make_fixture.py",
+        "sha256": "sha256:61c22512e309878882f10b5805c5133c4188515d29f8a5a3ac336c54b16c9495"
+      },
+      {
+        "bytes": 5174,
+        "path": "inputs/make_implementation.py",
+        "sha256": "sha256:e59678ba777796ee6bece87dc68fc29c995b80063fad959562dac6e2768c6d63"
+      },
+      {
+        "bytes": 5308,
+        "path": "inputs/make_openapi.py",
+        "sha256": "sha256:37e474c13354507e0af3f406e412883ba79f7a91cf87126fba469d61dbd9890d"
+      },
+      {
+        "bytes": 10574,
+        "path": "inputs/make_pipe_fit.py",
+        "sha256": "sha256:2fd66455e984ef04e9c7e6c62fd78a0dd5d7fac6e1a68a9c8807469daf188e5f"
+      },
+      {
+        "bytes": 2581,
+        "path": "inputs/make_questions.py",
+        "sha256": "sha256:4690d6e8d43dc9967490c6569e5421797f42d307ee3db58ad2b4a008d04b2e6c"
+      },
+      {
+        "bytes": 95,
+        "path": "inputs/sources/starter-source.txt",
+        "sha256": "sha256:2fab2802da2103131c59b2a4e05cb6021559949727558b31bbc639168c329f2d"
+      }
+    ],
+    "sha256": "sha256:3dc613b71bd4339ac3bcd18cd5ba775e5a61a4bb0adb5a971e176ae7f9e648ae"
+  },
+  "not_promoted": {
+    "counts": {
+      "kept from baseline (sealed)": 15
+    },
+    "files": [
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/cap/docs/design/wireframe.html",
+        "at_target_today": "absent",
+        "bytes": 302,
+        "concept_path": "docs/design/wireframe.html",
+        "folder": "design",
+        "kind": "parity",
+        "sha256": "sha256:aa3af40d31b4a3d1a4e03bb5e8fe91ad7207b7b34fdc6c2aa7146f0dc9a334f5",
+        "why": "frozen wireframe.html; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/cap/docs/out/circuits/ferrow-q3.after-q7.json",
+        "at_target_today": "absent",
+        "bytes": 13388,
+        "concept_path": "docs/out/circuits/ferrow-q3.after-q7.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:e4d92d7a907275ab27c16d9327b2fa1b986847c016dcdbf38c2f48d9db15c248",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/cap/docs/out/circuits/ferrow-q3.as-uploaded.json",
+        "at_target_today": "absent",
+        "bytes": 9516,
+        "concept_path": "docs/out/circuits/ferrow-q3.as-uploaded.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:8abcf4581d73951546c3d4634d6ed67ff696b884c964c736416dfe48a23163bd",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/cap/docs/out/mode2/SUITE.json",
+        "at_target_today": "absent",
+        "bytes": 2516,
+        "concept_path": "docs/out/mode2/SUITE.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:ceebc06489b562503ae4f3710cc05890a4eb753638abd63e2abedd8bc484880a",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/cap/docs/out/mode2/m2.ban.scan.json",
+        "at_target_today": "absent",
+        "bytes": 6295,
+        "concept_path": "docs/out/mode2/m2.ban.scan.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:4923fb032890318a25220d2f96ebb1859fc2ef47212d6ec0e8b26f8e385a088b",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/cap/docs/out/mode2/m2.cutoff.gate.json",
+        "at_target_today": "absent",
+        "bytes": 4790,
+        "concept_path": "docs/out/mode2/m2.cutoff.gate.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:e759f965ebc8babd881ee134872adf77ba154c12b207ebd1b0c66616ed179156",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/cap/docs/out/mode2/m2.grammar.conform.json",
+        "at_target_today": "absent",
+        "bytes": 6740,
+        "concept_path": "docs/out/mode2/m2.grammar.conform.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:e932fbb95eaf8fc08fe835c75ba46aa294714b88c5a700f7279080b96ba08110",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/cap/docs/out/mode2/m2.graph.collapse.json",
+        "at_target_today": "absent",
+        "bytes": 5480,
+        "concept_path": "docs/out/mode2/m2.graph.collapse.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:a09dd2525558bda29ed9360195b7e8888e0ca8ba90bf3638e152aa6259914167",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/cap/docs/out/mode2/m2.letter.subset.json",
+        "at_target_today": "absent",
+        "bytes": 5214,
+        "concept_path": "docs/out/mode2/m2.letter.subset.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:e05b17c6487ea8219f2491c47d893c2c96efafd68ec0c4a30538c5edb231f596",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/cap/docs/out/mode2/m2.lineup.project.json",
+        "at_target_today": "absent",
+        "bytes": 6723,
+        "concept_path": "docs/out/mode2/m2.lineup.project.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:922be679e321e6f0c628e93281754c6cf7e4df4fa99b2b2f0360ef838d4b563d",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/cap/docs/out/mode2/m2.numerals.scan.json",
+        "at_target_today": "absent",
+        "bytes": 5133,
+        "concept_path": "docs/out/mode2/m2.numerals.scan.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:1146b0b4967f8ea48ba40880407e1244175f9b16333dba0e8b801c375993758c",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/cap/docs/out/mode2/m2.pack.verify.json",
+        "at_target_today": "absent",
+        "bytes": 2866,
+        "concept_path": "docs/out/mode2/m2.pack.verify.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:d3500a5ccde357148af5158d9d8d6630c4c1da1748fbc1167c1c456c1980135b",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/cap/docs/out/mode2/m2.probe.route.json",
+        "at_target_today": "absent",
+        "bytes": 8658,
+        "concept_path": "docs/out/mode2/m2.probe.route.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:ac0c389fd5a5c431fc9028a44acd77c1c7fe4f85c5a3c8326f8d765c47d3030a",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/cap/docs/out/mode2/m2.quote.in_bytes.json",
+        "at_target_today": "absent",
+        "bytes": 5210,
+        "concept_path": "docs/out/mode2/m2.quote.in_bytes.json",
+        "folder": "out",
+        "kind": "extra",
+        "sha256": "sha256:db655d815ac895b1c04250188f7635bab63109fc152f79b8f88f79c5527dfe2f",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      },
+      {
+        "action": "kept from baseline (sealed)",
+        "appendix_path": "APPENDIX/cap/docs/out/sources/owner-note.md",
+        "at_target_today": "absent",
+        "bytes": 227,
+        "concept_path": "docs/out/sources/owner-note.md",
+        "folder": "out",
+        "kind": "parity",
+        "sha256": "sha256:e88c4cab60359fa5fd7458462a82218c9c0a1a999917d8869701a383a79acd14",
+        "why": "frozen out/**; five-rooms-execution-plan.md:101, :141, :912"
+      }
+    ],
+    "sealed_rule": "five-rooms-execution-plan.md:101, :141, :912"
+  },
+  "s0": {
+    "baseline_failing": [],
+    "baseline_suite": null,
+    "d_items": [
+      {
+        "constraints": [
+          "C-GR4",
+          "C-GR5"
+        ],
+        "id": "D-1",
+        "status": "present",
+        "what": "node records use kind/name/collapse, not the schema's record shape"
+      },
+      {
+        "constraints": [
+          "C-GR1.D2"
+        ],
+        "id": "D-2",
+        "status": "clear",
+        "what": "kind declared only in graph.schema nodeProperties"
+      },
+      {
+        "constraints": [
+          "C-NU2"
+        ],
+        "id": "D-3",
+        "status": "clear",
+        "what": "placeholder values (number refs that resolve to nothing)"
+      },
+      {
+        "constraints": [
+          "C-LP5"
+        ],
+        "id": "D-4",
+        "status": "clear",
+        "what": "spine names an omitted endpoint"
+      },
+      {
+        "constraints": [
+          "C-GR3"
+        ],
+        "id": "D-5",
+        "status": "present",
+        "what": "edge runs against its catalog ends"
+      },
+      {
+        "constraints": [
+          "C-LP.D6"
+        ],
+        "id": "D-6",
+        "status": "clear",
+        "what": "lineup.support holds edge ids"
+      },
+      {
+        "constraints": [
+          "C-PR.D7"
+        ],
+        "id": "D-7",
+        "status": "present",
+        "what": "probe property is not an ERD property"
+      },
+      {
+        "constraints": [
+          "C-PR.D8"
+        ],
+        "id": "D-8",
+        "status": "clear",
+        "what": "required slot without a probe"
+      },
+      {
+        "constraints": [],
+        "id": "D-9",
+        "status": "not machine-checked (document drift)",
+        "what": "version label drift (document)"
+      },
+      {
+        "constraints": [],
+        "id": "D-10",
+        "status": "not machine-checked (document drift)",
+        "what": "packet id / relation drift (document)"
+      },
+      {
+        "constraints": [],
+        "id": "D-11",
+        "status": "not machine-checked (document drift)",
+        "what": "member-count drift between plans (document)"
+      },
+      {
+        "constraints": [
+          "C-PR3"
+        ],
+        "id": "D-12",
+        "status": "clear (no ownerOnly list declared; C-PR3 covers origin=owner only)",
+        "what": "owner-only declarations routed to search or generation"
+      }
+    ],
+    "failing": [
+      "C-GR1",
+      "C-GR2",
+      "C-GR3",
+      "C-GR4"
+    ],
+    "fixed": [],
+    "info": [
+      "C-PR.D7",
+      "C-PV.NONE"
+    ],
+    "inherited": [],
+    "new": [
+      "C-GR1",
+      "C-GR2",
+      "C-GR3",
+      "C-GR4"
+    ],
+    "suite": {
+      "app": "cap",
+      "circuits": [
+        {
+          "circuit": "m2.grammar.conform",
+          "content_hash": "sha256:0ff8c7e869036f67da6528604c5aaa9bec047b0f12296a76e706cbffba982c57",
+          "failed": [
+            "C-GR1",
+            "C-GR2",
+            "C-GR3",
+            "C-GR4"
+          ],
+          "findings": 8,
+          "verdict": "FAIL"
+        },
+        {
+          "circuit": "m2.graph.collapse",
+          "content_hash": "sha256:b5f9797f0dd6abe62c4fb6e49bf0473ec62e5a3d2be5cb6dc955a1195ca453e7",
+          "failed": [],
+          "findings": 0,
+          "verdict": "PASS"
+        },
+        {
+          "circuit": "m2.ban.scan",
+          "content_hash": "sha256:29399a56857d11c81b3270ea2862506fbfdf329882bbc782b887643d26956119",
+          "failed": [],
+          "findings": 0,
+          "verdict": "PASS"
+        },
+        {
+          "circuit": "m2.cutoff.gate",
+          "content_hash": "sha256:b60fc35900c820453f1eb88a7bf16aa2e2274d5593a834c40a9fe9a88453a8b7",
+          "failed": [],
+          "findings": 0,
+          "verdict": "PASS"
+        },
+        {
+          "circuit": "m2.lineup.project",
+          "content_hash": "sha256:bf2f414995383b622866cb2452b8b5d30fb36c9efe165f661bca7f11ee8c4da2",
+          "failed": [],
+          "findings": 0,
+          "verdict": "PASS"
+        },
+        {
+          "circuit": "m2.letter.subset",
+          "content_hash": "sha256:253648733eb0f8bb5dc30b965d027729aece17f1472dc7543bc1effcff17ae3e",
+          "failed": [],
+          "findings": 0,
+          "verdict": "PASS"
+        },
+        {
+          "circuit": "m2.pack.verify",
+          "content_hash": "sha256:ffdece3c4b1cb8fb00f15262eb7bc7d01e4edca53f1eea0d8e0dcc1dcbd6420d",
+          "failed": [],
+          "findings": 1,
+          "verdict": "PASS"
+        },
+        {
+          "circuit": "m2.numerals.scan",
+          "content_hash": "sha256:a91a55e93583ed8a8a94ee3a96a9d7968d08c70063278229038327cdc8ee28bc",
+          "failed": [],
+          "findings": 0,
+          "verdict": "PASS"
+        },
+        {
+          "circuit": "m2.quote.in_bytes",
+          "content_hash": "sha256:a176af803e23103118881a69e2f694ba6e2948b73c3173290da9b724229e0314",
+          "failed": [],
+          "findings": 0,
+          "verdict": "PASS"
+        },
+        {
+          "circuit": "m2.probe.route",
+          "content_hash": "sha256:cb418120585917c53ba4f0b3c6e13e0c1f370e4481378e55f3158ef005510469",
+          "failed": [],
+          "findings": 3,
+          "verdict": "PASS"
+        }
+      ],
+      "definition_sha256": "sha256:5298391444e8837f2815a30d518a35883b3776d66750b8d694adcde5786aebcb",
+      "graph": {
+        "sha256": "sha256:02fa3a1cda5fda6a83230525f3e380a4f36391cc04be7ccaefd363681c99acc3",
+        "source": "../inputs/erd.graph.json"
+      },
+      "letter_lines": 2,
+      "pass": 9,
+      "profile": "canonical",
+      "spec": "supergrok-tracn.m2-suite.v1",
+      "total": 10
+    }
+  },
+  "spec": "supergrok-tracn.mode4-readiness.v1",
+  "summary": {
+    "appendixParityReady": false,
+    "failed": [
+      "P2",
+      "I2",
+      "I4",
+      "I5",
+      "Q2",
+      "Q3",
+      "Q5",
+      "Q6",
+      "Q7"
+    ],
+    "passed": 7,
+    "pcvcMode4Ready": false,
+    "pcvcMode4Status": "not-assessed",
+    "ready": false,
+    "total": 16
+  },
+  "usefulness": null,
+  "writes": "only concepts/bin-concept-cap/docs/out/mode4/ inside the concept; never the baseline"
+}
