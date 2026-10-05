@@ -112,10 +112,17 @@ def index() -> None:
 
 
 def fts_query(q: str) -> str:
-    if re.search(r'["()]|\b(AND|OR|NOT|NEAR)\b|\*$', q):
-        return q  # the user wrote FTS5 syntax
-    words = re.findall(r"\S+", q)
-    return " ".join('"' + w.replace('"', '""') + '"' for w in words)
+    """Pass FTS5 syntax through (quoted phrases, AND/OR/NOT/NEAR, parentheses, prefix*), and
+    quote any other token that has punctuation (16/16, market-maps, docs/pcvc) so it is a phrase."""
+    out = []
+    for tok in re.findall(r'"[^"]*"|\(|\)|[^\s()]+', q):
+        if tok.startswith('"') or tok in ("(", ")") or tok in ("AND", "OR", "NOT") or tok.startswith("NEAR"):
+            out.append(tok)
+        elif re.fullmatch(r"\w+\*?", tok):
+            out.append(tok)
+        else:
+            out.append('"' + tok.replace('"', '""') + '"')
+    return " ".join(out)
 
 
 def search(q: str, n: int, root: str | None, kind: str | None, as_json: bool) -> int:
