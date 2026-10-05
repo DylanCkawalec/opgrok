@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "supergrok-tracn.question-callback.v1",
-  "title": "supergrok-tracn QUESTION CALLBACK CONTRACT v1 (one questions catalog per app)",
-  "description": "Every question and sub-question of a context-tool app is its own subsystem with an axiomatic callback spec. A concept's docs/schemas/questions.catalog.json validates against this schema. This schema checks shape and the per-question rules JSON Schema can express; the Mode 2 conformance circuit m2.question.conform checks the cross-record rules: axiom 1 (every deliverable field is reached by an existing question), axiom 2 (every question is reachable from root through parent and spawns links), axiom 3 (no generated answer reaches Saved without certified evidence or owner confirmation), axiom 4 (tokens and projection recompute byte for byte from the fixtures), axiom 5 (user_visible only with a stated reason and no non-user source in the routing), plus id/app prefixes, route and operationId presence in the concept's openapi.yaml, and response.entity presence in graph.schema.json nodeKinds. Canonical JSON for hashing = sorted keys, no whitespace, UTF-8.",
+  "$id": "supergrok-tracn.question-callback.v1.1",
+  "title": "supergrok-tracn QUESTION CALLBACK CONTRACT v1.1 (one questions catalog per app)",
+  "description": "Every question and sub-question of a context-tool app is its own subsystem with an axiomatic callback spec. A concept's docs/schemas/questions.catalog.json validates against this schema. This schema checks shape and the per-question rules JSON Schema can express; the Mode 2 conformance circuit m2.question.conform checks the cross-record rules: axiom 1 (every deliverable field is reached by an existing question), axiom 2 (every question is reachable from root through parent and spawns links), axiom 3 (no generated answer reaches Saved without certified evidence or owner confirmation), axiom 4 (tokens and projection recompute byte for byte from the fixtures), axiom 5 (user_visible only with a stated reason and no non-user source in the routing), plus id/app prefixes, route and operationId presence in the concept's openapi.yaml, and response.entity presence in graph.schema.json nodeKinds. Canonical JSON for hashing = sorted keys, no whitespace, UTF-8. v1.1 (2026-10-04 PT, additive, decision D2 in plans/research/cap/DECISIONS.md): route.path may also be a real room-kernel route POST /api/<slug>/rooms/:id/(answer|enrich|helper|acknowledge|tools/:name|probes/:probeId/search), paired with its interfaceTable operationId; spec v1 is still accepted, and every v1 rule is unchanged. The Idempotency-Key and 428-on-missing-ccv rules stay contract requirements; room-kernel does not enforce them today (modes/schemas/VALIDATION-v1.1.md).",
   "type": "object",
   "additionalProperties": false,
   "required": ["spec", "app", "catalog_version", "root", "deliverable_fields", "questions"],
   "properties": {
-    "spec": { "const": "supergrok-tracn.question-callback.v1" },
+    "spec": { "enum": ["supergrok-tracn.question-callback.v1", "supergrok-tracn.question-callback.v1.1"] },
     "app": { "$ref": "#/$defs/app" },
     "catalog_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
     "$comment": { "type": "string" },
@@ -34,6 +34,9 @@
     "app": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,31}$" },
     "qid": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,31}\\.q\\.[a-z0-9_]{2,64}$" },
     "trust_state": { "enum": ["Draft", "Needs evidence", "Saved"] },
+    "apps_route": {"description": "v1 form, unchanged: a harness path under /apps/<app>/.", "pattern": "^/apps/[a-z][a-z0-9-]*/[A-Za-z0-9_{}/.-]+$"},
+    "kernel_route": {"description": "v1.1: a real room-kernel question route, exactly as tracn-private-apps registers it (packages/room-kernel/src/app.ts createRoomApp: answer at app.ts:423, enrich at app.ts:616; declared in packages/room-kernel/src/interfaces.ts interfaceTable lines 46-54, commit 3863cca). Only routes that act on one question or one of its checks: answer, enrich, helper, acknowledge, tools/:name, probes/:probeId/search. Path parameters may be written :id (kernel) or {id} (OpenAPI).", "pattern": "^/api/[a-z][a-z0-9-]*/rooms/(:id|\\{id\\})/(answer|enrich|helper|acknowledge|tools/(:name|\\{name\\}|[a-z][A-Za-z0-9_-]*)|probes/(:probeId|\\{probeId\\}|[a-z0-9][a-z0-9_.-]*)/search)$"},
+    "kernel_operation_id": {"description": "v1.1: an interfaceTable operation id (packages/room-kernel/src/interfaces.ts:33-64). Allowed only with a kernel_route path; question.allOf pairs each route with its id.", "pattern": "^[a-z][A-Za-z0-9]*$"},
     "question": {
       "type": "object",
       "additionalProperties": false,
@@ -78,8 +81,8 @@
           "required": ["method", "path", "operationId", "idempotency_key", "expected_ccv"],
           "properties": {
             "method": { "enum": ["POST", "PUT", "PATCH"] },
-            "path": { "type": "string", "pattern": "^/apps/[a-z][a-z0-9-]*/[A-Za-z0-9_{}/.-]+$" },
-            "operationId": { "type": "string", "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9_]*$" },
+            "path": { "type": "string", "anyOf": [{ "$ref": "#/$defs/apps_route" }, { "$ref": "#/$defs/kernel_route" }] },
+            "operationId": { "type": "string", "anyOf": [{ "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9_]*$" }, { "$ref": "#/$defs/kernel_operation_id" }] },
             "idempotency_key": {
               "type": "object", "additionalProperties": false,
               "required": ["required", "pattern"],
@@ -199,7 +202,14 @@
             "properties": { "user_visible": { "const": false }, "trust": { "properties": { "transitions": { "items": {
               "if": { "properties": { "to": { "const": "Saved" }, "from": { "not": { "const": "Saved" } } } },
               "then": { "properties": { "on": { "enum": ["owner confirmed", "evidence certified"] } } } } } } } } } },
-        { "if": { "properties": { "parent": { "type": "null" } } }, "else": { "properties": { "context_in": { "minItems": 1 } } } }
+        { "if": { "properties": { "parent": { "type": "null" } } }, "else": { "properties": { "context_in": { "minItems": 1 } } } },
+        { "if": { "properties": { "route": { "properties": { "path": { "$ref": "#/$defs/apps_route" } } } } }, "then": { "properties": { "route": { "properties": { "operationId": { "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9_]*$" } } } } } },
+        { "if": { "properties": { "route": { "properties": { "path": { "pattern": "^/api/[a-z][a-z0-9-]*/rooms/[^/]+/answer$" } } } } }, "then": { "properties": { "route": { "properties": { "operationId": { "const": "answerSave" } } } } } },
+        { "if": { "properties": { "route": { "properties": { "path": { "pattern": "^/api/[a-z][a-z0-9-]*/rooms/[^/]+/enrich$" } } } } }, "then": { "properties": { "route": { "properties": { "operationId": { "const": "questionEnrich" } } } } } },
+        { "if": { "properties": { "route": { "properties": { "path": { "pattern": "^/api/[a-z][a-z0-9-]*/rooms/[^/]+/acknowledge$" } } } } }, "then": { "properties": { "route": { "properties": { "operationId": { "const": "acknowledge" } } } } } },
+        { "if": { "properties": { "route": { "properties": { "path": { "pattern": "^/api/[a-z][a-z0-9-]*/rooms/[^/]+/tools/[^/]+$" } } } } }, "then": { "properties": { "route": { "properties": { "operationId": { "const": "toolRun" } } } } } },
+        { "if": { "properties": { "route": { "properties": { "path": { "pattern": "^/api/[a-z][a-z0-9-]*/rooms/[^/]+/probes/[^/]+/search$" } } } } }, "then": { "properties": { "route": { "properties": { "operationId": { "const": "probeSearch" } } } } } },
+        { "if": { "properties": { "route": { "properties": { "path": { "pattern": "^/api/[a-z][a-z0-9-]*/rooms/[^/]+/helper$" } } } } }, "then": { "properties": { "route": { "properties": { "operationId": { "$ref": "#/$defs/kernel_operation_id" } } } } } }
       ]
     }
   }
