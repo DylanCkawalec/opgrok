@@ -80,37 +80,37 @@
   "input": {
     "app_definition": {
       "app": "cap",
-      "definition_sha256": "sha256:8b214e6abb9dd729ea500847283650eb054dde151ee83ceffa71fe0fce877325",
+      "definition_sha256": "sha256:c5184c2a4f104725474700d94bd39751d8c3d10a662ec7c1ae1212d6e16bac63",
       "files": {
         "api requirement.txt": "sha256:a0c4c1d9dd21d96e5414a8c3819769daf3fd29e6bfd721b96fda239266feab7d",
-        "schemas/bans.json": "sha256:9e6d355c2db5848802e858a374d8e548d2bdc77a298b27d509205b8d3056c392",
-        "schemas/entities.csv": "sha256:6cf39c7139517a24ccb580e628c7108ca259329d013983c90207297850928073",
-        "schemas/graph.schema.json": "sha256:6604f05b8b4dbdaeadc764fdb35e8a12895c8a983c61b15dbcfa012f19e52450",
-        "schemas/guide.catalog.json": "sha256:63769b9ecd519dfe402cd4ac6e4e2a79c63f0ac565cf157fcba00ba85b459377",
-        "schemas/packet-schema.json": "sha256:8763f69ca6b678dc16c7ec324451c8aeb22a6f8e1aed055680563d2911f97261",
-        "schemas/probes.catalog.json": "sha256:2a7f2b950b8b433c677c5d05a9da146cadd1972830327188add6d562ad771964",
-        "schemas/relations.catalog.csv": "sha256:d64a15ff711f8eb7c75ac1242555d0f9e6b2b3a0d66c45dce530909bd9306f2e",
-        "schemas/slots.catalog.csv": "sha256:bd0457c6213bf91c4288237ec759d7b4751301eae5dbf80722065a61e9f50837"
+        "schemas/bans.json": "sha256:e7cb4d3da55fbffe7961a43b5bc3b02abf8f43f1aea436076da57af189c3aa51",
+        "schemas/entities.csv": "sha256:90f9a4d72faddc7bbfbef05d82e54e8cbb7eaacf8d738a654b47ab524beb9786",
+        "schemas/graph.schema.json": "sha256:8bb4a1752c8a7409f2285130f27e563e33b27b65696fad220b68c5cad818a93c",
+        "schemas/guide.catalog.json": "sha256:d56f6e29b26d8005a267436b45ea8546cff9f91514884e56e2b2aec550f9f1e5",
+        "schemas/packet-schema.json": "sha256:d3d2aae5cdd9bd74722aabd6f9a1163e48e2d1ddf7773b7321f62cc1493f2238",
+        "schemas/probes.catalog.json": "sha256:c135b9f89c155246a423a625bcd707ba7a5a3ead90ab887c0eaf16e89108d8fa",
+        "schemas/relations.catalog.csv": "sha256:3053330a70435c23f4c4c39b6fd8123d71f2db124d0cb516399f08c0294e6407",
+        "schemas/slots.catalog.csv": "sha256:f77e8cf71ba5f286e6deb3445523814392be790648c9634fa8832f33765df3ad"
       },
-      "kinds": 6,
-      "probes": 4,
+      "kinds": 16,
+      "probes": 18,
       "profile": "canonical",
-      "relations": 4,
-      "slots": 4
+      "relations": 24,
+      "slots": 12
     },
     "graph": {
-      "sha256": "sha256:02fa3a1cda5fda6a83230525f3e380a4f36391cc04be7ccaefd363681c99acc3",
+      "sha256": "sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242",
       "source": "../inputs/erd.graph.json"
     },
-    "lines_sha256": "sha256:0bba14d6af520b30d49c9acd65d9204826a292e9f96370a1364f33d7ec78fe46"
+    "lines_sha256": "sha256:46993a987f955bc14443491318270dbeb48082a1e2c6f8836b44d7bde09aa5cb"
   },
   "output": {
     "app": "cap",
     "findings": [],
-    "lines": 2,
-    "names": 3,
-    "printed": 6,
-    "relations": 1,
+    "lines": 31,
+    "names": 44,
+    "printed": 184,
+    "relations": 26,
     "rules": [
       {
         "enforced": false,
@@ -165,34 +165,34 @@
   ],
   "staging": null,
   "guidance": {
-    "summary": "../inputs/erd.graph.json: 2 letter lines, 3 names, 1 relations.",
+    "summary": "../inputs/erd.graph.json: 31 letter lines, 44 names, 26 relations.",
     "next_actions": [],
     "read_first": [
       "docs/S0_FOUNDATION.md#m2lettersubset"
     ]
   },
   "telemetry": {
-    "run_id": "m2.letter.subset-e1ea37edb721",
+    "run_id": "m2.letter.subset-338b25e009d1",
     "latency_class": "local-compute",
-    "wall_time_us": 37,
+    "wall_time_us": 168,
     "transitions": [
       {
         "seq": 0,
         "from": "init",
         "to": "checked",
-        "at_us": 37,
+        "at_us": 168,
         "detail": "rules evaluated"
       },
       {
         "seq": 1,
         "from": "checked",
         "to": "sealed",
-        "at_us": 37,
+        "at_us": 168,
         "detail": "verdict Pass"
       }
     ],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:2bab07d4186eeeaef34e96892526bfa605fc29e33d01e521d5fe01f5f0fcbdd6"
+  "content_hash": "sha256:202d7fa13ef1841cd5db036be2c4ee9b8d94623509612e50c31cc0423a875aec"
 }

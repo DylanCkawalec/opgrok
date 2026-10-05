@@ -29,8 +29,8 @@ CUTOFF = "2026-10-02"                 # evidence cutoff: the owner's q7 answer a
 ROOM = "cap.ferrow.2026-09-30"
 SYN = "SYNTHETIC: Ferrow Systems Inc. is fictional. Nothing here is a real company, holder, or valuation."
 
-LABEL = {"h.founder-a": "Founder A", "h.founder-b": "Founder B", "h.emp-1": "Employee 1", "h.emp-2": "Employee 2",
-         "h.emp-3": "Employee 3", "h.emp-4": "Employee 4", "h.emp-5": "Employee 5",
+LABEL = {"h.founder-a": "Founder A", "h.founder-b": "Founder B", "h.emp-1": "Employee emp-1", "h.emp-2": "Employee emp-2",
+         "h.emp-3": "Employee emp-3", "h.emp-4": "Employee emp-4", "h.emp-5": "Employee emp-5",
          "h.juniper-lane": "Juniper Lane Angels", "h.calder-micro": "Calder Micro Fund",
          "h.larkspur-seed-i": "Larkspur Seed Fund I", "h.cobalt-ridge-ii": "Cobalt Ridge Ventures II",
          "h.harbor-angels-2026": "Harbor Angels", "h.oriel-strategic": "Oriel Strategic"}

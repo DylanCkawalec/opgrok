@@ -80,42 +80,681 @@
   "input": {
     "app_definition": {
       "app": "cap",
-      "definition_sha256": "sha256:8b214e6abb9dd729ea500847283650eb054dde151ee83ceffa71fe0fce877325",
+      "definition_sha256": "sha256:c5184c2a4f104725474700d94bd39751d8c3d10a662ec7c1ae1212d6e16bac63",
       "files": {
         "api requirement.txt": "sha256:a0c4c1d9dd21d96e5414a8c3819769daf3fd29e6bfd721b96fda239266feab7d",
-        "schemas/bans.json": "sha256:9e6d355c2db5848802e858a374d8e548d2bdc77a298b27d509205b8d3056c392",
-        "schemas/entities.csv": "sha256:6cf39c7139517a24ccb580e628c7108ca259329d013983c90207297850928073",
-        "schemas/graph.schema.json": "sha256:6604f05b8b4dbdaeadc764fdb35e8a12895c8a983c61b15dbcfa012f19e52450",
-        "schemas/guide.catalog.json": "sha256:63769b9ecd519dfe402cd4ac6e4e2a79c63f0ac565cf157fcba00ba85b459377",
-        "schemas/packet-schema.json": "sha256:8763f69ca6b678dc16c7ec324451c8aeb22a6f8e1aed055680563d2911f97261",
-        "schemas/probes.catalog.json": "sha256:2a7f2b950b8b433c677c5d05a9da146cadd1972830327188add6d562ad771964",
-        "schemas/relations.catalog.csv": "sha256:d64a15ff711f8eb7c75ac1242555d0f9e6b2b3a0d66c45dce530909bd9306f2e",
-        "schemas/slots.catalog.csv": "sha256:bd0457c6213bf91c4288237ec759d7b4751301eae5dbf80722065a61e9f50837"
+        "schemas/bans.json": "sha256:e7cb4d3da55fbffe7961a43b5bc3b02abf8f43f1aea436076da57af189c3aa51",
+        "schemas/entities.csv": "sha256:90f9a4d72faddc7bbfbef05d82e54e8cbb7eaacf8d738a654b47ab524beb9786",
+        "schemas/graph.schema.json": "sha256:8bb4a1752c8a7409f2285130f27e563e33b27b65696fad220b68c5cad818a93c",
+        "schemas/guide.catalog.json": "sha256:d56f6e29b26d8005a267436b45ea8546cff9f91514884e56e2b2aec550f9f1e5",
+        "schemas/packet-schema.json": "sha256:d3d2aae5cdd9bd74722aabd6f9a1163e48e2d1ddf7773b7321f62cc1493f2238",
+        "schemas/probes.catalog.json": "sha256:c135b9f89c155246a423a625bcd707ba7a5a3ead90ab887c0eaf16e89108d8fa",
+        "schemas/relations.catalog.csv": "sha256:3053330a70435c23f4c4c39b6fd8123d71f2db124d0cb516399f08c0294e6407",
+        "schemas/slots.catalog.csv": "sha256:f77e8cf71ba5f286e6deb3445523814392be790648c9634fa8832f33765df3ad"
       },
-      "kinds": 6,
-      "probes": 4,
+      "kinds": 16,
+      "probes": 18,
       "profile": "canonical",
-      "relations": 4,
-      "slots": 4
+      "relations": 24,
+      "slots": 12
     },
     "graph": {
-      "sha256": "sha256:02fa3a1cda5fda6a83230525f3e380a4f36391cc04be7ccaefd363681c99acc3",
+      "sha256": "sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242",
       "source": "../inputs/erd.graph.json"
     }
   },
   "output": {
     "app": "cap",
-    "findings": [],
-    "omit": [],
-    "printed": [
-      "e.states",
-      "n.claim",
-      "n.evidence",
-      "n.gap",
-      "n.measure",
-      "n.subject"
+    "findings": [
+      {
+        "enforced": false,
+        "item": "support e.src.class.common is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.class.seed is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.issued.hd.calder-micro.seed1 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.hd.calder-micro.seed1 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.issued.hd.cobalt-ridge-ii.seed is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.hd.cobalt-ridge-ii.seed is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.hd.emp-2.common is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.hd.founder-a.common is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.hd.founder-b.common is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.issued.hd.harbor-angels-2026.seed is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.hd.harbor-angels-2026.seed is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.issued.hd.juniper-lane.seed1 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.hd.juniper-lane.seed1 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.issued.hd.larkspur-seed-i.seed is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.hd.larkspur-seed-i.seed is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.issued.hd.oriel-strategic.seed is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.hd.oriel-strategic.seed is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.r.seed is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.i.bridge-safe-cobalt is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.i.note-harbor is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.i.safe-calder is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.issued.i.safe-calder is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.i.safe-juniper is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.issued.i.safe-juniper is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.rank.seed1 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.pool is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.from.g.1 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.to.g.1 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.priced.g.1 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.g.1 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.approved.g.1 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.from.g.2 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.to.g.2 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.priced.g.2 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.g.2 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.approved.g.2 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.from.g.3 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.to.g.3 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.priced.g.3 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.g.3 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.approved.g.3 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.from.g.4 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.to.g.4 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.priced.g.4 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.g.4 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.approved.g.4 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.from.g.5 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.to.g.5 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.priced.g.5 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.g.5 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.bc.2026-02-01 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.bc.2026-05-12 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.bc.2026-07-20 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.v.409a-1 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.v.409a-2 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.st.cap-table-v7 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.src.st.ledger-row-emp2 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.supersedes.larkspur-seed-i is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.supersedes.cobalt-ridge-ii is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.supersedes.harbor-angels-2026 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.supersedes.emp2 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.class.common is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.class.seed is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.class.seed1 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.hd.calder-micro.seed1 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.hd.cobalt-ridge-ii.seed is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.hd.emp-2.common is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.hd.founder-a.common is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.hd.founder-b.common is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.hd.harbor-angels-2026.seed is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.hd.juniper-lane.seed1 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.hd.larkspur-seed-i.seed is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.hd.oriel-strategic.seed is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.i.bridge-safe-cobalt is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.i.note-harbor is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.i.safe-calder is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.i.safe-juniper is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.pool is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.g.1 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.g.2 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.g.3 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.g.4 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.g.5 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.gap.g5-approval is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.contains.gap.seed1-pref is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.answers.ledger_lock is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.answers.instrument_terms is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.answers.pool is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.answers.valuation_409a is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.answers.board_approval is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.answers.contradiction_ack is an edge id",
+        "rule": "C-LP.D6"
+      }
     ],
-    "printed_sha256": "sha256:4eef9a0eb5f8c0904605963c08630e01749a15a37c0c2e9f2ffa6ba11b1bc691",
+    "omit": [
+      "n.sc.series-a",
+      "n.q.conversion_scenario",
+      "e.modeled.bridge",
+      "e.modeled.note"
+    ],
+    "printed": [
+      "e.answers.board_approval",
+      "e.answers.contradiction_ack",
+      "e.answers.instrument_terms",
+      "e.answers.ledger_lock",
+      "e.answers.pool",
+      "e.answers.valuation_409a",
+      "e.approved.g.1",
+      "e.approved.g.2",
+      "e.approved.g.3",
+      "e.approved.g.4",
+      "e.blocked.g5",
+      "e.blocked.seed1",
+      "e.class.hd.calder-micro.seed1",
+      "e.class.hd.cobalt-ridge-ii.seed",
+      "e.class.hd.emp-2.common",
+      "e.class.hd.founder-a.common",
+      "e.class.hd.founder-b.common",
+      "e.class.hd.harbor-angels-2026.seed",
+      "e.class.hd.juniper-lane.seed1",
+      "e.class.hd.larkspur-seed-i.seed",
+      "e.class.hd.oriel-strategic.seed",
+      "e.contains.class.common",
+      "e.contains.class.seed",
+      "e.contains.class.seed1",
+      "e.contains.g.1",
+      "e.contains.g.2",
+      "e.contains.g.3",
+      "e.contains.g.4",
+      "e.contains.g.5",
+      "e.contains.gap.g5-approval",
+      "e.contains.gap.seed1-pref",
+      "e.contains.hd.calder-micro.seed1",
+      "e.contains.hd.cobalt-ridge-ii.seed",
+      "e.contains.hd.emp-2.common",
+      "e.contains.hd.founder-a.common",
+      "e.contains.hd.founder-b.common",
+      "e.contains.hd.harbor-angels-2026.seed",
+      "e.contains.hd.juniper-lane.seed1",
+      "e.contains.hd.larkspur-seed-i.seed",
+      "e.contains.hd.oriel-strategic.seed",
+      "e.contains.i.bridge-safe-cobalt",
+      "e.contains.i.note-harbor",
+      "e.contains.i.safe-calder",
+      "e.contains.i.safe-juniper",
+      "e.contains.pool",
+      "e.contradicts.emp2",
+      "e.contradicts.g4",
+      "e.contradicts.sheet",
+      "e.from.g.1",
+      "e.from.g.2",
+      "e.from.g.3",
+      "e.from.g.4",
+      "e.from.g.5",
+      "e.holds.calder-micro",
+      "e.holds.cobalt-ridge-ii",
+      "e.holds.emp-2",
+      "e.holds.founder-a",
+      "e.holds.founder-b",
+      "e.holds.harbor-angels-2026",
+      "e.holds.juniper-lane",
+      "e.holds.larkspur-seed-i",
+      "e.holds.oriel-strategic",
+      "e.issued.hd.calder-micro.seed1",
+      "e.issued.hd.cobalt-ridge-ii.seed",
+      "e.issued.hd.harbor-angels-2026.seed",
+      "e.issued.hd.juniper-lane.seed1",
+      "e.issued.hd.larkspur-seed-i.seed",
+      "e.issued.hd.oriel-strategic.seed",
+      "e.issued.i.safe-calder",
+      "e.issued.i.safe-juniper",
+      "e.priced.g.1",
+      "e.priced.g.2",
+      "e.priced.g.3",
+      "e.priced.g.4",
+      "e.priced.g.5",
+      "e.rank.bridge",
+      "e.rank.note",
+      "e.rank.seed",
+      "e.rank.seed1",
+      "e.reconciles.vdr",
+      "e.src.bc.2026-02-01",
+      "e.src.bc.2026-05-12",
+      "e.src.bc.2026-07-20",
+      "e.src.class.common",
+      "e.src.class.seed",
+      "e.src.g.1",
+      "e.src.g.2",
+      "e.src.g.3",
+      "e.src.g.4",
+      "e.src.g.5",
+      "e.src.hd.calder-micro.seed1",
+      "e.src.hd.cobalt-ridge-ii.seed",
+      "e.src.hd.emp-2.common",
+      "e.src.hd.founder-a.common",
+      "e.src.hd.founder-b.common",
+      "e.src.hd.harbor-angels-2026.seed",
+      "e.src.hd.juniper-lane.seed1",
+      "e.src.hd.larkspur-seed-i.seed",
+      "e.src.hd.oriel-strategic.seed",
+      "e.src.i.bridge-safe-cobalt",
+      "e.src.i.note-harbor",
+      "e.src.i.safe-calder",
+      "e.src.i.safe-juniper",
+      "e.src.pool",
+      "e.src.r.seed",
+      "e.src.st.cap-table-v7",
+      "e.src.st.ledger-row-emp2",
+      "e.src.v.409a-1",
+      "e.src.v.409a-2",
+      "e.supersedes.cobalt-ridge-ii",
+      "e.supersedes.emp2",
+      "e.supersedes.harbor-angels-2026",
+      "e.supersedes.larkspur-seed-i",
+      "e.to.g.1",
+      "e.to.g.2",
+      "e.to.g.3",
+      "e.to.g.4",
+      "e.to.g.5",
+      "n.bc.2026-02-01",
+      "n.bc.2026-05-12",
+      "n.bc.2026-07-20",
+      "n.class.common",
+      "n.class.seed",
+      "n.class.seed1",
+      "n.company",
+      "n.ev.409a",
+      "n.ev.cap-table-v7",
+      "n.ev.charter",
+      "n.ev.consents",
+      "n.ev.exercise-notice-g2",
+      "n.ev.instruments",
+      "n.ev.ledger-export",
+      "n.ev.owner-note",
+      "n.ev.plan",
+      "n.ev.seed-closing",
+      "n.ev.vdr-artifact",
+      "n.g.1",
+      "n.g.2",
+      "n.g.3",
+      "n.g.4",
+      "n.g.5",
+      "n.gap.g5-approval",
+      "n.gap.seed1-pref",
+      "n.h.calder-micro",
+      "n.h.cobalt-ridge-ii",
+      "n.h.emp-1",
+      "n.h.emp-2",
+      "n.h.emp-3",
+      "n.h.emp-4",
+      "n.h.emp-5",
+      "n.h.founder-a",
+      "n.h.founder-b",
+      "n.h.harbor-angels-2026",
+      "n.h.juniper-lane",
+      "n.h.larkspur-seed-i",
+      "n.h.oriel-strategic",
+      "n.hd.calder-micro.seed1",
+      "n.hd.cobalt-ridge-ii.seed",
+      "n.hd.emp-2.common",
+      "n.hd.founder-a.common",
+      "n.hd.founder-b.common",
+      "n.hd.harbor-angels-2026.seed",
+      "n.hd.juniper-lane.seed1",
+      "n.hd.larkspur-seed-i.seed",
+      "n.hd.oriel-strategic.seed",
+      "n.i.bridge-safe-cobalt",
+      "n.i.note-harbor",
+      "n.i.safe-calder",
+      "n.i.safe-juniper",
+      "n.pk.cap",
+      "n.pk.vdr",
+      "n.pool",
+      "n.q.board_approval",
+      "n.q.contradiction_ack",
+      "n.q.instrument_terms",
+      "n.q.issuer",
+      "n.q.ledger_lock",
+      "n.q.pool",
+      "n.q.valuation_409a",
+      "n.r.seed",
+      "n.st.cap-table-v7",
+      "n.st.ledger-row-emp2",
+      "n.v.409a-1",
+      "n.v.409a-2"
+    ],
+    "printed_sha256": "sha256:2ea6c2f215f953ea0deac23c83aeaf64954651ccf954cefa1ddaaabb19cb6c40",
     "rules": [
       {
         "enforced": true,
@@ -168,18 +807,289 @@
       },
       {
         "enforced": false,
-        "holds": true,
+        "holds": false,
         "id": "C-LP.D6",
-        "items": [],
+        "items": [
+          "support e.src.class.common is an edge id",
+          "support e.src.class.seed is an edge id",
+          "support e.issued.hd.calder-micro.seed1 is an edge id",
+          "support e.src.hd.calder-micro.seed1 is an edge id",
+          "support e.issued.hd.cobalt-ridge-ii.seed is an edge id",
+          "support e.src.hd.cobalt-ridge-ii.seed is an edge id",
+          "support e.src.hd.emp-2.common is an edge id",
+          "support e.src.hd.founder-a.common is an edge id",
+          "support e.src.hd.founder-b.common is an edge id",
+          "support e.issued.hd.harbor-angels-2026.seed is an edge id",
+          "support e.src.hd.harbor-angels-2026.seed is an edge id",
+          "support e.issued.hd.juniper-lane.seed1 is an edge id",
+          "support e.src.hd.juniper-lane.seed1 is an edge id",
+          "support e.issued.hd.larkspur-seed-i.seed is an edge id",
+          "support e.src.hd.larkspur-seed-i.seed is an edge id",
+          "support e.issued.hd.oriel-strategic.seed is an edge id",
+          "support e.src.hd.oriel-strategic.seed is an edge id",
+          "support e.src.r.seed is an edge id",
+          "support e.src.i.bridge-safe-cobalt is an edge id",
+          "support e.src.i.note-harbor is an edge id",
+          "support e.src.i.safe-calder is an edge id",
+          "support e.issued.i.safe-calder is an edge id",
+          "support e.src.i.safe-juniper is an edge id",
+          "support e.issued.i.safe-juniper is an edge id",
+          "support e.rank.seed1 is an edge id",
+          "support e.src.pool is an edge id",
+          "support e.from.g.1 is an edge id",
+          "support e.to.g.1 is an edge id",
+          "support e.priced.g.1 is an edge id",
+          "support e.src.g.1 is an edge id",
+          "support e.approved.g.1 is an edge id",
+          "support e.from.g.2 is an edge id",
+          "support e.to.g.2 is an edge id",
+          "support e.priced.g.2 is an edge id",
+          "support e.src.g.2 is an edge id",
+          "support e.approved.g.2 is an edge id",
+          "support e.from.g.3 is an edge id",
+          "support e.to.g.3 is an edge id",
+          "support e.priced.g.3 is an edge id",
+          "support e.src.g.3 is an edge id",
+          "support e.approved.g.3 is an edge id",
+          "support e.from.g.4 is an edge id",
+          "support e.to.g.4 is an edge id",
+          "support e.priced.g.4 is an edge id",
+          "support e.src.g.4 is an edge id",
+          "support e.approved.g.4 is an edge id",
+          "support e.from.g.5 is an edge id",
+          "support e.to.g.5 is an edge id",
+          "support e.priced.g.5 is an edge id",
+          "support e.src.g.5 is an edge id",
+          "support e.src.bc.2026-02-01 is an edge id",
+          "support e.src.bc.2026-05-12 is an edge id",
+          "support e.src.bc.2026-07-20 is an edge id",
+          "support e.src.v.409a-1 is an edge id",
+          "support e.src.v.409a-2 is an edge id",
+          "support e.src.st.cap-table-v7 is an edge id",
+          "support e.src.st.ledger-row-emp2 is an edge id",
+          "support e.supersedes.larkspur-seed-i is an edge id",
+          "support e.supersedes.cobalt-ridge-ii is an edge id",
+          "support e.supersedes.harbor-angels-2026 is an edge id",
+          "support e.supersedes.emp2 is an edge id",
+          "support e.contains.class.common is an edge id",
+          "support e.contains.class.seed is an edge id",
+          "support e.contains.class.seed1 is an edge id",
+          "support e.contains.hd.calder-micro.seed1 is an edge id",
+          "support e.contains.hd.cobalt-ridge-ii.seed is an edge id",
+          "support e.contains.hd.emp-2.common is an edge id",
+          "support e.contains.hd.founder-a.common is an edge id",
+          "support e.contains.hd.founder-b.common is an edge id",
+          "support e.contains.hd.harbor-angels-2026.seed is an edge id",
+          "support e.contains.hd.juniper-lane.seed1 is an edge id",
+          "support e.contains.hd.larkspur-seed-i.seed is an edge id",
+          "support e.contains.hd.oriel-strategic.seed is an edge id",
+          "support e.contains.i.bridge-safe-cobalt is an edge id",
+          "support e.contains.i.note-harbor is an edge id",
+          "support e.contains.i.safe-calder is an edge id",
+          "support e.contains.i.safe-juniper is an edge id",
+          "support e.contains.pool is an edge id",
+          "support e.contains.g.1 is an edge id",
+          "support e.contains.g.2 is an edge id",
+          "support e.contains.g.3 is an edge id",
+          "support e.contains.g.4 is an edge id",
+          "support e.contains.g.5 is an edge id",
+          "support e.contains.gap.g5-approval is an edge id",
+          "support e.contains.gap.seed1-pref is an edge id",
+          "support e.answers.ledger_lock is an edge id",
+          "support e.answers.instrument_terms is an edge id",
+          "support e.answers.pool is an edge id",
+          "support e.answers.valuation_409a is an edge id",
+          "support e.answers.board_approval is an edge id",
+          "support e.answers.contradiction_ack is an edge id"
+        ],
         "what": "support holds edge ids (D-6: the matrices list node ids)"
       }
     ],
     "spine": [
-      "e.states"
+      "e.holds.calder-micro",
+      "e.class.hd.calder-micro.seed1",
+      "e.holds.cobalt-ridge-ii",
+      "e.class.hd.cobalt-ridge-ii.seed",
+      "e.holds.emp-2",
+      "e.class.hd.emp-2.common",
+      "e.holds.founder-a",
+      "e.class.hd.founder-a.common",
+      "e.holds.founder-b",
+      "e.class.hd.founder-b.common",
+      "e.holds.harbor-angels-2026",
+      "e.class.hd.harbor-angels-2026.seed",
+      "e.holds.juniper-lane",
+      "e.class.hd.juniper-lane.seed1",
+      "e.holds.larkspur-seed-i",
+      "e.class.hd.larkspur-seed-i.seed",
+      "e.holds.oriel-strategic",
+      "e.class.hd.oriel-strategic.seed",
+      "e.rank.note",
+      "e.rank.seed",
+      "e.rank.bridge",
+      "e.contradicts.sheet",
+      "e.contradicts.emp2",
+      "e.contradicts.g4",
+      "e.reconciles.vdr",
+      "e.blocked.g5",
+      "e.blocked.seed1"
     ],
     "support": [
-      "n.measure",
-      "n.evidence"
+      "e.src.class.common",
+      "e.src.class.seed",
+      "e.issued.hd.calder-micro.seed1",
+      "e.src.hd.calder-micro.seed1",
+      "e.issued.hd.cobalt-ridge-ii.seed",
+      "e.src.hd.cobalt-ridge-ii.seed",
+      "e.src.hd.emp-2.common",
+      "e.src.hd.founder-a.common",
+      "e.src.hd.founder-b.common",
+      "e.issued.hd.harbor-angels-2026.seed",
+      "e.src.hd.harbor-angels-2026.seed",
+      "e.issued.hd.juniper-lane.seed1",
+      "e.src.hd.juniper-lane.seed1",
+      "e.issued.hd.larkspur-seed-i.seed",
+      "e.src.hd.larkspur-seed-i.seed",
+      "e.issued.hd.oriel-strategic.seed",
+      "e.src.hd.oriel-strategic.seed",
+      "e.src.r.seed",
+      "e.src.i.bridge-safe-cobalt",
+      "e.src.i.note-harbor",
+      "e.src.i.safe-calder",
+      "e.issued.i.safe-calder",
+      "e.src.i.safe-juniper",
+      "e.issued.i.safe-juniper",
+      "e.rank.seed1",
+      "e.src.pool",
+      "e.from.g.1",
+      "e.to.g.1",
+      "e.priced.g.1",
+      "e.src.g.1",
+      "e.approved.g.1",
+      "e.from.g.2",
+      "e.to.g.2",
+      "e.priced.g.2",
+      "e.src.g.2",
+      "e.approved.g.2",
+      "e.from.g.3",
+      "e.to.g.3",
+      "e.priced.g.3",
+      "e.src.g.3",
+      "e.approved.g.3",
+      "e.from.g.4",
+      "e.to.g.4",
+      "e.priced.g.4",
+      "e.src.g.4",
+      "e.approved.g.4",
+      "e.from.g.5",
+      "e.to.g.5",
+      "e.priced.g.5",
+      "e.src.g.5",
+      "e.src.bc.2026-02-01",
+      "e.src.bc.2026-05-12",
+      "e.src.bc.2026-07-20",
+      "e.src.v.409a-1",
+      "e.src.v.409a-2",
+      "e.src.st.cap-table-v7",
+      "e.src.st.ledger-row-emp2",
+      "e.supersedes.larkspur-seed-i",
+      "e.supersedes.cobalt-ridge-ii",
+      "e.supersedes.harbor-angels-2026",
+      "e.supersedes.emp2",
+      "e.contains.class.common",
+      "e.contains.class.seed",
+      "e.contains.class.seed1",
+      "e.contains.hd.calder-micro.seed1",
+      "e.contains.hd.cobalt-ridge-ii.seed",
+      "e.contains.hd.emp-2.common",
+      "e.contains.hd.founder-a.common",
+      "e.contains.hd.founder-b.common",
+      "e.contains.hd.harbor-angels-2026.seed",
+      "e.contains.hd.juniper-lane.seed1",
+      "e.contains.hd.larkspur-seed-i.seed",
+      "e.contains.hd.oriel-strategic.seed",
+      "e.contains.i.bridge-safe-cobalt",
+      "e.contains.i.note-harbor",
+      "e.contains.i.safe-calder",
+      "e.contains.i.safe-juniper",
+      "e.contains.pool",
+      "e.contains.g.1",
+      "e.contains.g.2",
+      "e.contains.g.3",
+      "e.contains.g.4",
+      "e.contains.g.5",
+      "e.contains.gap.g5-approval",
+      "e.contains.gap.seed1-pref",
+      "e.answers.ledger_lock",
+      "e.answers.instrument_terms",
+      "e.answers.pool",
+      "e.answers.valuation_409a",
+      "e.answers.board_approval",
+      "e.answers.contradiction_ack",
+      "n.ev.409a",
+      "n.ev.consents",
+      "n.ev.cap-table-v7",
+      "n.ev.charter",
+      "n.ev.plan",
+      "n.ev.exercise-notice-g2",
+      "n.ev.instruments",
+      "n.ev.ledger-export",
+      "n.ev.seed-closing",
+      "n.ev.vdr-artifact",
+      "n.ev.owner-note",
+      "n.company",
+      "n.class.common",
+      "n.class.seed",
+      "n.class.seed1",
+      "n.h.calder-micro",
+      "n.h.cobalt-ridge-ii",
+      "n.h.emp-1",
+      "n.h.emp-2",
+      "n.h.emp-3",
+      "n.h.emp-4",
+      "n.h.emp-5",
+      "n.h.founder-a",
+      "n.h.founder-b",
+      "n.h.harbor-angels-2026",
+      "n.h.juniper-lane",
+      "n.h.larkspur-seed-i",
+      "n.h.oriel-strategic",
+      "n.hd.calder-micro.seed1",
+      "n.hd.cobalt-ridge-ii.seed",
+      "n.hd.emp-2.common",
+      "n.hd.founder-a.common",
+      "n.hd.founder-b.common",
+      "n.hd.harbor-angels-2026.seed",
+      "n.hd.juniper-lane.seed1",
+      "n.hd.larkspur-seed-i.seed",
+      "n.hd.oriel-strategic.seed",
+      "n.r.seed",
+      "n.i.bridge-safe-cobalt",
+      "n.i.note-harbor",
+      "n.i.safe-calder",
+      "n.i.safe-juniper",
+      "n.pool",
+      "n.g.1",
+      "n.g.2",
+      "n.g.3",
+      "n.g.4",
+      "n.g.5",
+      "n.bc.2026-02-01",
+      "n.bc.2026-05-12",
+      "n.bc.2026-07-20",
+      "n.v.409a-1",
+      "n.v.409a-2",
+      "n.st.cap-table-v7",
+      "n.st.ledger-row-emp2",
+      "n.pk.cap",
+      "n.pk.vdr",
+      "n.q.issuer",
+      "n.q.ledger_lock",
+      "n.q.instrument_terms",
+      "n.q.pool",
+      "n.q.valuation_409a",
+      "n.q.board_approval",
+      "n.q.contradiction_ack"
     ]
   },
   "verdict": "PASS",
@@ -229,34 +1139,34 @@
   ],
   "staging": null,
   "guidance": {
-    "summary": "../inputs/erd.graph.json: 6 printed ids.",
+    "summary": "../inputs/erd.graph.json: 184 printed ids.",
     "next_actions": [],
     "read_first": [
       "docs/S0_FOUNDATION.md#m2lineupproject"
     ]
   },
   "telemetry": {
-    "run_id": "m2.lineup.project-a6be2426b260",
+    "run_id": "m2.lineup.project-ea6535936338",
     "latency_class": "local-compute",
-    "wall_time_us": 35,
+    "wall_time_us": 349,
     "transitions": [
       {
         "seq": 0,
         "from": "init",
         "to": "checked",
-        "at_us": 34,
+        "at_us": 348,
         "detail": "rules evaluated"
       },
       {
         "seq": 1,
         "from": "checked",
         "to": "sealed",
-        "at_us": 35,
+        "at_us": 349,
         "detail": "verdict Pass"
       }
     ],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:83251dcd8add8e9fb58a264f04da0432fd9f647f246a135c506714d6f8e166a7"
+  "content_hash": "sha256:97d65be979bcde0cf8f630a0b4c4e82532231a674409eb2bd946437d6c44527f"
 }

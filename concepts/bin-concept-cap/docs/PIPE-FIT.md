@@ -12,7 +12,7 @@ Fixed production hops (W2 Worker, A2 origin hook) are pre-filled from the handof
 
 ## 0. Summary
 - Concept / appId: bin-concept-cap / `tracn.cap`
-- Call types this concept would create: **export** (private-memory import of the sealed Cap pack) [FUTURE]. No sync read, no async research via gap, no research search and no PCVC callback: the MAPPING has 0 rows feeding `enrichment_gap`, `goal_research` or `research_search`. Cap has no room helper (pcvc-tagged) lookups in v1.
+- Call types this concept would create: **export** (private-memory import of the sealed Cap pack) [FUTURE]. No sync read, no async research via gap, no research search and no PCVC callback: the MAPPING has 0 rows feeding `enrichment_gap`, `goal_research` or `research_search`. Cap has no room helper (PCVC-tagged) lookups in v1.
 - MAPPING file + checker result: `python3 /workspace/bot/supervision/standards/check_mapping.py concepts/bin-concept-cap/docs/pcvc/MAPPING.json` → **PASS** `tracn.cap  PASS  (concepts/bin-concept-cap/docs/pcvc/MAPPING.json)` · `nodes      16/16  100.0%` · `relations  17/17  100.0%` · `properties 122/122  100.0%` · `definitions: {'real-definition': 62, 'new': 25, 'private-only': 68}  distinct real ids: 16` · `must_not_cross=true: 154  feeds: {'enrichment_gap': 0, 'goal_research': 0, 'research_search': 0, 'none': 155}`. Warnings: the 25 `new` rows (Δ1–Δ5, §8).
 - room-kernel verify result (VALIDATORS.md §1): **NOT RUN**. Cap has no `build` command yet, so there is no pack to verify (G3 open; PASS-LOG.md).
 - Hop count: Complete 2 (H1, H2) · Partial 2 (H3, H4) · Unknown 0 · Not used 2 (H5, H6)

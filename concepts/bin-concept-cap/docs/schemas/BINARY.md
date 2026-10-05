@@ -53,14 +53,14 @@ bin-concept-cap backs and where the room's baseline differs (today it has a per-
 
 _SCAFFOLD-STUB_
 
-## 9. pcvc dependencies
+## 9. PCVC dependencies
 
-Tag every non-core or generative helper source (pcvc) here, in `design/ERD.md` and in
+Tag every non-core or generative helper source (PCVC) here, in `design/ERD.md` and in
 `probe-routing.json`. Give each one a `kind` (`lookup` | `generative`), `could_serve_instead`
 (whether the core gateway or a deterministic package could serve it), and `linux_proves`
 (`data`, `schema`, `io`, `smoke`, `matrix`, `independent_graph`), and set `saved_writes` = 0.
-The APPENDIX parity check I5 fails an external or m3 route that has no pcvc block.
+The APPENDIX parity check I5 fails an external or m3 route that has no PCVC-tagged block.
 
-| pcvc | probes | kind | could serve instead | Linux proves |
+| PCVC | probes | kind | could serve instead | Linux proves |
 |---|---|---|---|---|
 | _SCAFFOLD-STUB_ | | | | |

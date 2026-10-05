@@ -69,7 +69,7 @@
     "baseline_app": "desk",
     "baseline_tree_sha256": "sha256:d069bab8c7be4409ddf89794d93a8f17aa6871255ec5edb823fb31317d571d34",
     "concept": "bin-concept-cap",
-    "manifest_sha256": "sha256:3dc613b71bd4339ac3bcd18cd5ba775e5a61a4bb0adb5a971e176ae7f9e648ae"
+    "manifest_sha256": "sha256:e18c0ce160d7671e928b8ee8380ce21f63b9cf4d2f7505a96e1c3d5445f2bc01"
   },
   "output": {
     "checks": [
@@ -91,7 +91,7 @@
       },
       {
         "id": "I2",
-        "pass": false
+        "pass": true
       },
       {
         "id": "I3",
@@ -99,11 +99,11 @@
       },
       {
         "id": "I4",
-        "pass": false
+        "pass": true
       },
       {
         "id": "I5",
-        "pass": false
+        "pass": true
       },
       {
         "id": "Q1",
@@ -111,11 +111,11 @@
       },
       {
         "id": "Q2",
-        "pass": false
+        "pass": true
       },
       {
         "id": "Q3",
-        "pass": false
+        "pass": true
       },
       {
         "id": "Q4",
@@ -123,7 +123,7 @@
       },
       {
         "id": "Q5",
-        "pass": false
+        "pass": true
       },
       {
         "id": "Q6",
@@ -131,14 +131,14 @@
       },
       {
         "id": "Q7",
-        "pass": false
+        "pass": true
       },
       {
         "id": "M4-RO",
         "pass": true
       }
     ],
-    "docs": 42,
+    "docs": 50,
     "final_step": "APPENDIX parity NOT READY — fix the failed checks and run the parity check again. Nothing was copied to APPENDIX.",
     "ready": false
   },
@@ -170,7 +170,7 @@
     },
     {
       "constraint_id": "C-M4-I2",
-      "holds": false,
+      "holds": true,
       "proof_status": "runtime_checked",
       "detail": "every claim certificate and prediction verifies; certificates name the concept binary"
     },
@@ -182,13 +182,13 @@
     },
     {
       "constraint_id": "C-M4-I4",
-      "holds": false,
+      "holds": true,
       "proof_status": "runtime_checked",
       "detail": "concept pack verifies, tamper/ fails closed, root copies equal out/"
     },
     {
       "constraint_id": "C-M4-I5",
-      "holds": false,
+      "holds": true,
       "proof_status": "runtime_checked",
       "detail": "schema docs validate: JSON/CSV parse, instances match schemas, grammar, probe routing"
     },
@@ -200,13 +200,13 @@
     },
     {
       "constraint_id": "C-M4-Q2",
-      "holds": false,
+      "holds": true,
       "proof_status": "runtime_checked",
       "detail": "usefulness score recorded, current, and reproducible (Mode 2 recompute)"
     },
     {
       "constraint_id": "C-M4-Q3",
-      "holds": false,
+      "holds": true,
       "proof_status": "runtime_checked",
       "detail": "no generated-only claim is presented as a fact"
     },
@@ -218,7 +218,7 @@
     },
     {
       "constraint_id": "C-M4-Q5",
-      "holds": false,
+      "holds": true,
       "proof_status": "runtime_checked",
       "detail": "traces recorded and every certificate indexed"
     },
@@ -230,7 +230,7 @@
     },
     {
       "constraint_id": "C-M4-Q7",
-      "holds": false,
+      "holds": true,
       "proof_status": "runtime_checked",
       "detail": "S0 Mode 2 circuits on the concept's own definition + ERD: no defect beyond the baseline app's (D-1..D-12)"
     },
@@ -246,26 +246,19 @@
     "summary": "APPENDIX parity NOT READY — fix the failed checks and run the parity check again. Nothing was copied to APPENDIX.",
     "next_actions": [
       "fix P2",
-      "fix I2",
-      "fix I4",
-      "fix I5",
-      "fix Q2",
-      "fix Q3",
-      "fix Q5",
-      "fix Q6",
-      "fix Q7"
+      "fix Q6"
     ],
     "read_first": [
       "docs/out/mode4/READINESS.md"
     ]
   },
   "telemetry": {
-    "run_id": "m4-bin-concept-cap-3dc613b71bd4",
+    "run_id": "m4-bin-concept-cap-e18c0ce160d7",
     "latency_class": "local-verify",
     "wall_time_us": 0,
     "transitions": [],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:de3677103bcfc54379c7a536a795fb1d26c34c030229bf561aa264a039c2fd09"
+  "content_hash": "sha256:313c885760b53fdcbb731cfaabcf7cb77a37b573b8549a58b2bd343bbc17c630"
 }
