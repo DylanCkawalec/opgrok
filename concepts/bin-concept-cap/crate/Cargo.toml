@@ -21,6 +21,10 @@ serde = { workspace = true }
 serde_json = { workspace = true }
 clap = { workspace = true }
 
+[lib]
+name = "opgrok_concept_cap"
+path = "src/lib.rs"
+
 [[bin]]
 name = "bin-concept-cap"
 path = "src/main.rs"

@@ -1,0 +1,554 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC: Ferrow Systems Inc. is fictional. Nothing here is a real company, holder, or valuation.",
+  "spec": "tracn.cap.fixture.v1",
+  "source": "plans/research/cap/fixture_math.py + MODE2-CIRCUITS.md §2-§3 (accepted brief; decisions D3, D4, D5); built by inputs/make_fixture.py",
+  "company": {
+    "issuerId": "ferrow-systems",
+    "legalName": "Ferrow Systems Inc. (SYNTHETIC)",
+    "currency": "USD",
+    "asOf": "2026-09-30",
+    "authorizedByClass": {
+      "common": 25000000,
+      "seed": 6000000,
+      "seed1": 1055555
+    }
+  },
+  "holders": [
+    {
+      "holderId": "h.founder-a",
+      "holderKind": "founder"
+    },
+    {
+      "holderId": "h.founder-b",
+      "holderKind": "founder"
+    },
+    {
+      "holderId": "h.emp-1",
+      "holderKind": "employee"
+    },
+    {
+      "holderId": "h.emp-2",
+      "holderKind": "employee"
+    },
+    {
+      "holderId": "h.emp-3",
+      "holderKind": "employee"
+    },
+    {
+      "holderId": "h.emp-4",
+      "holderKind": "employee"
+    },
+    {
+      "holderId": "h.emp-5",
+      "holderKind": "employee"
+    },
+    {
+      "holderId": "h.juniper-lane",
+      "holderKind": "angel"
+    },
+    {
+      "holderId": "h.calder-micro",
+      "holderKind": "fund"
+    },
+    {
+      "holderId": "h.larkspur-seed-i",
+      "holderKind": "fund"
+    },
+    {
+      "holderId": "h.cobalt-ridge-ii",
+      "holderKind": "fund"
+    },
+    {
+      "holderId": "h.harbor-angels-2026",
+      "holderKind": "angel"
+    },
+    {
+      "holderId": "h.oriel-strategic",
+      "holderKind": null
+    }
+  ],
+  "holders_note": "holderKind follows the brief's names (Juniper Lane Angels, Harbor Angels 2026 -> angel; ... Fund / Ventures -> fund); Oriel Strategic's kind is not stated in the brief, so it is null.",
+  "classes": [
+    {
+      "classId": "common",
+      "seniority": 3,
+      "evidence": "ev.charter"
+    },
+    {
+      "classId": "seed",
+      "seniority": 2,
+      "originalIssuePrice": "1",
+      "liqPrefMultiple": "1",
+      "participation": "non-participating",
+      "evidence": "ev.charter",
+      "page": 7
+    },
+    {
+      "classId": "seed1",
+      "seniority": 2,
+      "originalIssuePrice": "72/95",
+      "liqPrefMultiple": "1",
+      "participation": "non-participating",
+      "evidence": null,
+      "page": null,
+      "planted": "P5: the Series Seed-1 preference page of the charter is missing from the upload"
+    }
+  ],
+  "ledger": {
+    "export": "ev.ledger-export-2026-09-30",
+    "totals": {
+      "common": 8060000,
+      "seed": 6000000,
+      "seed1": 1055555
+    },
+    "rows": [
+      {
+        "holdingId": "hd.founder-a.common",
+        "holderId": "h.founder-a",
+        "classId": "common",
+        "shares": 5000000,
+        "evidence": "ev.stock-cert-founder-a"
+      },
+      {
+        "holdingId": "hd.founder-b.common",
+        "holderId": "h.founder-b",
+        "classId": "common",
+        "shares": 3000000,
+        "evidence": "ev.stock-cert-founder-b"
+      },
+      {
+        "holdingId": "hd.emp-2.common",
+        "holderId": "h.emp-2",
+        "classId": "common",
+        "shares": 50000,
+        "evidence": "ev.exercise-notice-g2",
+        "planted": "P1: the exercise row typed as 50,000; the signed exercise notice says 60,000"
+      },
+      {
+        "holdingId": "hd.juniper-lane.seed1",
+        "holderId": "h.juniper-lane",
+        "classId": "seed1",
+        "shares": 659722,
+        "evidence": "ev.safe-juniper-lane"
+      },
+      {
+        "holdingId": "hd.calder-micro.seed1",
+        "holderId": "h.calder-micro",
+        "classId": "seed1",
+        "shares": 395833,
+        "evidence": "ev.safe-calder-micro"
+      },
+      {
+        "holdingId": "hd.larkspur-seed-i.seed",
+        "holderId": "h.larkspur-seed-i",
+        "classId": "seed",
+        "shares": 1500000,
+        "evidence": "ev.seed-closing-schedule"
+      },
+      {
+        "holdingId": "hd.cobalt-ridge-ii.seed",
+        "holderId": "h.cobalt-ridge-ii",
+        "classId": "seed",
+        "shares": 3000000,
+        "evidence": "ev.seed-closing-schedule"
+      },
+      {
+        "holdingId": "hd.harbor-angels-2026.seed",
+        "holderId": "h.harbor-angels-2026",
+        "classId": "seed",
+        "shares": 400000,
+        "evidence": "ev.seed-closing-schedule"
+      },
+      {
+        "holdingId": "hd.oriel-strategic.seed",
+        "holderId": "h.oriel-strategic",
+        "classId": "seed",
+        "shares": 1100000,
+        "evidence": "ev.seed-closing-schedule"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "evidenceId": "ev.exercise-notice-g2",
+      "kind": "exercise notice",
+      "grantId": "g.2",
+      "holderId": "h.emp-2",
+      "shares": 60000,
+      "date": "2026-08-01"
+    },
+    {
+      "evidenceId": "ev.ledger-export-2026-09-30",
+      "kind": "ledger export (owner-pinned, q2)"
+    },
+    {
+      "evidenceId": "ev.charter",
+      "kind": "charter extract",
+      "missingPages": [
+        "Series Seed-1 preference"
+      ]
+    }
+  ],
+  "pool": {
+    "poolId": "pool.2025-plan",
+    "reserved": 2600000,
+    "planReserved": 1500000,
+    "increase": {
+      "shares": 1100000,
+      "date": "2026-03-20",
+      "withFinancing": true
+    },
+    "grants": [
+      {
+        "grantId": "g.1",
+        "holderId": "h.emp-1",
+        "grantDate": "2026-02-01",
+        "shares": 300000,
+        "strike": "0.12",
+        "vestStart": "2026-02-01",
+        "cliffMonths": 12,
+        "vestMonths": 48,
+        "approval": "bc.2026-02-01"
+      },
+      {
+        "grantId": "g.2",
+        "holderId": "h.emp-2",
+        "grantDate": "2026-02-01",
+        "shares": 240000,
+        "strike": "0.12",
+        "vestStart": "2025-08-01",
+        "cliffMonths": 12,
+        "vestMonths": 48,
+        "approval": "bc.2026-02-01"
+      },
+      {
+        "grantId": "g.3",
+        "holderId": "h.emp-3",
+        "grantDate": "2026-05-12",
+        "shares": 250000,
+        "strike": "0.12",
+        "vestStart": "2026-05-12",
+        "cliffMonths": 12,
+        "vestMonths": 48,
+        "approval": "bc.2026-05-12"
+      },
+      {
+        "grantId": "g.4",
+        "holderId": "h.emp-4",
+        "grantDate": "2026-07-20",
+        "shares": 150000,
+        "strike": "0.28",
+        "vestStart": "2026-07-20",
+        "cliffMonths": 12,
+        "vestMonths": 48,
+        "approval": "bc.2026-07-20"
+      },
+      {
+        "grantId": "g.5",
+        "holderId": "h.emp-5",
+        "grantDate": "2026-08-15",
+        "shares": 100000,
+        "strike": "0.31",
+        "vestStart": "2026-08-15",
+        "cliffMonths": 12,
+        "vestMonths": 48,
+        "approval": null
+      }
+    ],
+    "forfeits": [
+      {
+        "grantId": "g.1",
+        "shares": 300000,
+        "date": "2026-06-30"
+      }
+    ],
+    "exercises": [
+      {
+        "grantId": "g.2",
+        "shares": 60000,
+        "date": "2026-08-01",
+        "evidence": "ev.exercise-notice-g2"
+      }
+    ],
+    "stated": {
+      "outstanding": 680000,
+      "exercised": 60000,
+      "available": 1860000,
+      "source": "MODE2-CIRCUITS.md §2.2 pool identity"
+    }
+  },
+  "vesting_note": "vestMonths 48 is the fixture's assumption that makes g.2 25% vested at its 12-month cliff (fixture_math.py: g2_vested_at_exercise = shares // 4).",
+  "valuations": [
+    {
+      "valuationId": "v.409a-1",
+      "valuationDate": "2026-01-15",
+      "fmvPerCommon": "0.12"
+    },
+    {
+      "valuationId": "v.409a-2",
+      "valuationDate": "2026-06-30",
+      "fmvPerCommon": "0.31"
+    }
+  ],
+  "material_events": [
+    {
+      "event": "seed-close",
+      "date": "2026-03-20"
+    }
+  ],
+  "approvals": [
+    {
+      "approvalId": "bc.2026-02-01",
+      "approvedOn": "2026-02-01",
+      "covers": [
+        "g.1",
+        "g.2"
+      ],
+      "approvalHash": "sha256:SYNTHETIC-bc-2026-02-01"
+    },
+    {
+      "approvalId": "bc.2026-05-12",
+      "approvedOn": "2026-05-12",
+      "covers": [
+        "g.3"
+      ],
+      "approvalHash": "sha256:SYNTHETIC-bc-2026-05-12"
+    },
+    {
+      "approvalId": "bc.2026-07-20",
+      "approvedOn": "2026-07-20",
+      "covers": [
+        "g.4"
+      ],
+      "approvalHash": "sha256:SYNTHETIC-bc-2026-07-20"
+    }
+  ],
+  "approvals_scope": "The brief's fixture records consents for grants only; issuance, pool-change and instrument approvals are not modelled, so cap.approval.cover runs over grants.",
+  "rounds": [
+    {
+      "roundId": "r.seed",
+      "closeDate": "2026-03-20",
+      "pricePerShare": "1",
+      "newMoney": 6000000,
+      "shares": {
+        "h.larkspur-seed-i": 1500000,
+        "h.cobalt-ridge-ii": 3000000,
+        "h.harbor-angels-2026": 400000,
+        "h.oriel-strategic": 1100000
+      }
+    }
+  ],
+  "instruments": [
+    {
+      "instrumentId": "i.safe-juniper",
+      "holderId": "h.juniper-lane",
+      "kind": "post-money SAFE",
+      "purchaseAmount": 500000,
+      "valuationCap": 8000000,
+      "capBasis": "post-money",
+      "issued": "2025",
+      "convertedAt": "r.seed",
+      "recordedShares": 659722,
+      "classId": "seed1"
+    },
+    {
+      "instrumentId": "i.safe-calder",
+      "holderId": "h.calder-micro",
+      "kind": "post-money SAFE",
+      "purchaseAmount": 300000,
+      "valuationCap": 8000000,
+      "capBasis": "post-money",
+      "issued": "2025",
+      "convertedAt": "r.seed",
+      "recordedShares": 395833,
+      "classId": "seed1"
+    },
+    {
+      "instrumentId": "i.bridge-safe-cobalt",
+      "holderId": "h.cobalt-ridge-ii",
+      "kind": "post-money SAFE",
+      "purchaseAmount": 1000000,
+      "valuationCap": 30000000,
+      "capBasis": "post-money",
+      "date": "2026-08-05",
+      "convertedAt": null
+    },
+    {
+      "instrumentId": "i.note-harbor",
+      "holderId": "h.harbor-angels-2026",
+      "kind": "convertible note",
+      "purchaseAmount": 250000,
+      "interestRate": "0.06",
+      "interest": "simple",
+      "dayCount": "actual/365",
+      "discount": "0.20",
+      "valuationCap": 25000000,
+      "capDenominator": "FD immediately prior, excluding Notes and SAFEs",
+      "date": "2026-07-15",
+      "maturity": "2027-07-15",
+      "convertedAt": null
+    }
+  ],
+  "pre_seed_capitalization": {
+    "issuedCommon": 8000000,
+    "optionsOutstanding": 540000,
+    "unissuedPool": 960000,
+    "excludedPoolIncrease": 1100000,
+    "standardPrice": "1"
+  },
+  "statements": [
+    {
+      "statementId": "st.cap-table-v7",
+      "kind": "founder spreadsheet 'cap table v7.xlsx'",
+      "reportedFd": 18264367,
+      "rows": {
+        "h.cobalt-ridge-ii": 3608812
+      },
+      "reportedPct": {
+        "h.cobalt-ridge-ii": "19.76"
+      },
+      "planted": "P6: silently converts the bridge SAFE as 608,812 shares (= 17,655,555 / 29)"
+    }
+  ],
+  "vdr_artifact": {
+    "asOf": "2026-03-31",
+    "printedPct": {
+      "h.larkspur-seed-i": "8.5",
+      "h.cobalt-ridge-ii": "17.0",
+      "h.harbor-angels-2026": "2.3"
+    },
+    "tolerancePp": "1/20",
+    "control": "C1"
+  },
+  "scenario": {
+    "scenarioId": "sc.series-a-2027-01-31",
+    "label": "SCENARIO: hypothetical Series A, owner-locked (q8); not a fact",
+    "date": "2027-01-31",
+    "price": "5/2",
+    "newMoney": 10000000,
+    "poolChange": 0
+  },
+  "plants": [
+    {
+      "id": "P1",
+      "circuit": "cap.ledger.reconcile",
+      "expect": "fail",
+      "what": "common rows sum 8,050,000 vs ledger total and exercise notice 8,060,000 (delta 10,000)"
+    },
+    {
+      "id": "P2",
+      "circuit": "cap.strike.vs_409a",
+      "expect": "fail",
+      "what": "g.4 strike 0.28 < FMV 0.31 (v.409a-2)"
+    },
+    {
+      "id": "P3",
+      "circuit": "cap.409a.freshness",
+      "expect": "flag",
+      "what": "g.3 relies on v.409a-1, which predates the 2026-03-20 seed close"
+    },
+    {
+      "id": "P4",
+      "circuit": "cap.approval.cover",
+      "expect": "fail",
+      "what": "g.5 (100,000) has no board consent"
+    },
+    {
+      "id": "P5",
+      "circuit": "cap.pref.stack",
+      "expect": "needs-evidence",
+      "what": "Series Seed-1 preference page missing"
+    },
+    {
+      "id": "P6",
+      "circuit": "cap.statement.diff",
+      "expect": "fail",
+      "what": "sheet Cobalt 19.76% on FD 18,264,367 (CONVERT_SILENT)"
+    },
+    {
+      "id": "C1",
+      "circuit": "cap.vdr.reconcile",
+      "expect": "pass",
+      "what": "VDR 8.5 / 17.0 / 2.3 within 0.05pp"
+    }
+  ],
+  "expected": {
+    "pre_seed": {
+      "companyCapitalization": "95000000/9",
+      "safeShares": "9500000/9",
+      "safePrice": "72/95",
+      "seed1Shares": {
+        "h.juniper-lane": 659722,
+        "h.calder-micro": 395833
+      },
+      "seed1Total": 1055555
+    },
+    "seed_close": {
+      "postFd": 17655555,
+      "vdrDeltaPp": {
+        "h.larkspur-seed-i": "9629/2354074",
+        "h.cobalt-ridge-ii": "9629/1177037",
+        "h.harbor-angels-2026": "1215553/35311110"
+      }
+    },
+    "q3": {
+      "fd": 17655555,
+      "issued": 15115555,
+      "commonIssued": 8060000,
+      "optionsOutstanding": 680000,
+      "exercised": 60000,
+      "poolAvailable": 1860000,
+      "plantedCommonRowSum": 8050000,
+      "ledgerDelta": 10000,
+      "fdPct": {
+        "h.founder-a": "100000000/3531111",
+        "h.founder-b": "20000000/1177037",
+        "h.emp-2": "400000/1177037",
+        "h.juniper-lane": "13194440/3531111",
+        "h.calder-micro": "7916660/3531111",
+        "h.larkspur-seed-i": "10000000/1177037",
+        "h.cobalt-ridge-ii": "20000000/1177037",
+        "h.harbor-angels-2026": "8000000/3531111",
+        "h.oriel-strategic": "22000000/3531111"
+      }
+    },
+    "note_interest_q3": {
+      "days": 77,
+      "exact": "231000/73",
+      "usd": "3164.38"
+    },
+    "planted_sheet": {
+      "naiveBridgeShares": 608812,
+      "sheetFd": 18264367,
+      "cobaltPct": "360881200/18264367",
+      "computedCobaltPct": "20000000/1177037"
+    },
+    "scenario": {
+      "noteDays": 200,
+      "noteInterest": "600000/73",
+      "noteCapPrice": "5000000/3531111",
+      "notePrice": "5000000/3531111",
+      "noteShares": 182360,
+      "bridgeCompanyCapitalization": "535137450/29",
+      "bridgeSafePrice": "5800000/3567583",
+      "bridgeShares": 615100,
+      "newShares": 4000000,
+      "postFd": 22453015,
+      "pct": {
+        "h.cobalt-ridge-ii": "72302000/4490603",
+        "h.harbor-angels-2026": "11647200/4490603",
+        "h.larkspur-seed-i": "30000000/4490603",
+        "h.founder-a": "100000000/4490603"
+      }
+    },
+    "pref_stack_q3": {
+      "note": "18481000/73",
+      "seed": "6000000",
+      "seed1": "15199992/19",
+      "bridgeSafe": "1000000",
+      "total": "11169738416/1387",
+      "totalUsd": "8053163.96"
+    }
+  }
+}
