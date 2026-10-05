@@ -63,11 +63,13 @@
       "n.kpi.q2.runway": "20.6 months",
       "n.kpi.q3.arr": "$1,960,800",
       "n.kpi.q3.burn": "$303,033",
+      "n.kpi.q3.cash": "$4,802,900",
       "n.kpi.q3.customers": "67",
       "n.kpi.q3.growth": "15.2%",
       "n.kpi.q3.headcount": "22",
       "n.kpi.q3.mrr": "$163,400",
       "n.kpi.q3.revenue": "$479,400",
+      "n.kpi.q3.runway": "15.8 months",
       "n.ms.pilot": "Paid pilot signed with a regional cold-chain fleet operator 2026-09-22",
       "n.ms.soc2": "SOC 2 Type I report issued 2026-08-14",
       "n.pv.q2.cash": "$5,712,000",
@@ -89,11 +91,11 @@
       "The June cash figure in our Q2 update was restated against the bank statement; both figures stay on the record.",
       "We added 67 paying customers [n.kpi.q3.customers]."
     ],
-    "source": "pred-e48cf9fa455a4265"
+    "source": "pred-3090d0757fa691f1"
   },
   "output": {
-    "passed": 7,
-    "rejected": 3,
+    "passed": 8,
+    "rejected": 2,
     "scans": [
       {
         "cites": [
@@ -128,8 +130,8 @@
           "$4,802,900",
           "15.8"
         ],
-        "pass": false,
-        "reason": "cites a node that is not Saved: [\"n.kpi.q3.cash\", \"n.kpi.q3.runway\"]",
+        "pass": true,
+        "reason": "every figure quotes a cited Saved node",
         "sentence": "We ended September with $4,802,900 in the bank [n.kpi.q3.cash] and 15.8 months of runway at the trailing three-month burn [n.kpi.q3.runway]."
       },
       {
@@ -180,7 +182,7 @@
           "18"
         ],
         "pass": false,
-        "reason": "cites a node that is not Saved: [\"n.kpi.q3.runway\"]",
+        "reason": "figure(s) [\"18\"] not quoted from the cited node(s)",
         "sentence": "Runway is roughly 18 months [n.kpi.q3.runway]."
       },
       {
@@ -214,17 +216,17 @@
   ],
   "staging": null,
   "guidance": {
-    "summary": "7 of 10 helper sentence(s) pass; rejected sentences never reach the packet",
+    "summary": "8 of 10 helper sentence(s) pass; rejected sentences never reach the packet",
     "next_actions": [],
     "read_first": []
   },
   "telemetry": {
-    "run_id": "update.narrative.numerals_scan-pred-e48cf9fa455a4265",
+    "run_id": "update.narrative.numerals_scan-pred-3090d0757fa691f1",
     "latency_class": "local-compute",
     "wall_time_us": 0,
     "transitions": [],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:cbb2823743ec9aa86d99055a653981c44d4633df8d49b533580e3fd41790ad02"
+  "content_hash": "sha256:0a26049e1b278a8f6cab899c143de942a5dbd6b2e6bebc67a7922e4cae1ddebc"
 }
