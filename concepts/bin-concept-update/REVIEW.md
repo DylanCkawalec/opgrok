@@ -23,7 +23,7 @@ Compared with `bin-concept-desk`, its read-only baseline layout `APPENDIX/desk/d
 | Smoke paths | none | 8: happy, contradiction, monthly, restated seal; unacked, gap, drift, forged stop |
 | Reader views | none | founder, 3 investors, 2 LPs, observer; each a proven subset |
 | S0 suite on its own definition | n/a | 10 of 10 PASS |
-| Mode 4 | READY | READY (16 of 16) |
+| APPENDIX parity check | APPENDIX parity READY | APPENDIX parity READY (16 of 16; not PCVC Mode 4) |
 | Product schemas | packet-schema only | 9 JSON Schemas; 101 instances validate; openapi checked (26 operations) |
 
 ## Keep

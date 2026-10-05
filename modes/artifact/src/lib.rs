@@ -327,7 +327,7 @@ pub struct Guidance {
 pub struct Staging {
     /// bin-concept folder name directly under `concepts/` (e.g. `bin-concept-desk`).
     pub concept: String,
-    /// `staged` until a Mode 4 readiness report says the concept may be proposed.
+    /// `staged` until an APPENDIX parity readiness report says the concept may be proposed.
     pub status: String,
 }
 

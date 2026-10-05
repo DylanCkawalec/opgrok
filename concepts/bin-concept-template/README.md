@@ -29,7 +29,7 @@ What `concept new` does:
 4. Adds the binary docs (`BINARY_DOCS`), the five schema copies kept in sync by gate R13,
    `inputs/`, `crate/`, and `CONCEPT.json` with the baseline pin (`tree_sha256` + paths).
 
-Every write is refused if it resolves inside the baseline. A fresh scaffold fails Mode 4
+Every write is refused if it resolves inside the baseline. A fresh scaffold fails the APPENDIX parity check
 (missing media, build outputs, Q6 stubs) until it is real; that is intended.
 
 Every concept documents the target app shape: an in-browser, API-only Vue app on hidden logic,

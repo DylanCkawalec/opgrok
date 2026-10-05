@@ -73,7 +73,7 @@ Each invariant names the outcome it serves (*So that*), what holds it here, and 
 | Onboarding | `onboard` tests, `tests/library.rs`, `out/onboarding/` | the live VDR API |
 | Charts | `pdf::bars_are_vector_and_readable`, `chart:` check | — |
 | ERD doc | `make_erd_md.py --check` in build.sh | — |
-| Mode 4 | 16 of 16 checks READY against the read-only baseline | the user's promotion decision |
+| APPENDIX parity check | APPENDIX parity READY, 16 of 16 checks against the read-only baseline (not PCVC Mode 4) | the user's promotion decision |
 
 ## 6. The face
 28 questions, 17 required; 41 hidden probes. Each probe has one route in [schemas/probe-routing.json](schemas/probe-routing.json): core memory, then Mode 1 certificate, then Mode 2 circuit, then the external helper (coverage only), then the owner's note. Mode 3 is last and reaches only the two prose slots.

@@ -1,9 +1,9 @@
-//! `opgrok-m4` — supergrok-tracn Mode 4: readiness verification of a bin-concept.
+//! `opgrok-m4` — supergrok-tracn APPENDIX parity check: readiness verification of a bin-concept.
 //!
 //! ```text
 //! opgrok-m4 verify concepts/bin-concept-desk --baseline /path/to/APPENDIX [--app desk] [--no-write]
 //! ```
-//! Exit 0 = READY (ready to ask the user), 2 = NOT READY, 1 = error. Writes only
+//! Exit 0 = APPENDIX parity READY (ready to ask the user; not PCVC Mode 4 READY), 2 = APPENDIX parity NOT READY, 1 = error. Writes only
 //! `<concept>/docs/out/mode4/{READINESS.json,READINESS.md,envelope.json}`. Never writes
 //! to the baseline.
 
@@ -16,7 +16,7 @@ use std::process::ExitCode;
 #[command(
     name = "opgrok-m4",
     version,
-    about = "supergrok-tracn Mode 4: bin-concept readiness (parity, integrity, quality) against the read-only APPENDIX baseline"
+    about = "supergrok-tracn APPENDIX parity check: bin-concept readiness (parity, integrity, quality) against the read-only APPENDIX baseline"
 )]
 struct Cli {
     #[command(subcommand)]

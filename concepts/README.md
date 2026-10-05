@@ -20,7 +20,7 @@ A new concept:
 ```bash
 opgrok-mode-gate concept new <app> --baseline <APPENDIX> [--like <app>]   # writes stubs + SCAFFOLD-TODO.md, never inside the baseline
 opgrok-mode-gate concept pin concepts/bin-concept-<app> --baseline <APPENDIX>
-opgrok-m4 verify concepts/bin-concept-<app> --baseline <APPENDIX>          # NOT READY until stubs are replaced
+opgrok-m4 verify concepts/bin-concept-<app> --baseline <APPENDIX>          # APPENDIX parity NOT READY until stubs are replaced
 ```
 
 Rules: `docs/CANONICAL_APP_MODEL.md` and `docs/ARCHITECTURE_MODES.md` (R8, R11-R15).

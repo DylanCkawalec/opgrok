@@ -3,7 +3,7 @@
 #   Mode 3 (replay of a recorded fixture; no network, no xAI on Linux)
 #   -> bin-concept-desk build (Mode 1 certificates + Mode 2 usefulness + sealed pack)
 #   -> design/frames from the concept preview (headless Chrome, optional)
-#   -> ROADMAP.circuits.md -> mode gate -> Mode 4 readiness (only with a read-only baseline)
+#   -> ROADMAP.circuits.md -> mode gate -> APPENDIX parity check (only with a read-only baseline)
 # Never writes to the APPENDIX baseline. Usage:
 #   ops/scripts/supergrok_concepts.sh [--baseline /path/to/APPENDIX] [--no-frames]
 set -euo pipefail
@@ -64,9 +64,9 @@ mkdir -p "$X/out/usefulness"
 "$B/opgrok-mode-gate" check
 
 if [[ -n "$BASE" ]]; then
-  # Mode 4 reads the baseline and writes only $O/mode4/.
+  # The APPENDIX parity check reads the baseline and writes only $O/mode4/.
   "$B/opgrok-m4" verify "$C" --baseline "$BASE" || true
 else
-  echo "Mode 4 skipped: pass --baseline <APPENDIX> (read-only) or set SUPERGROK_BASELINE_DIR"
+  echo "APPENDIX parity check skipped: pass --baseline <APPENDIX> (read-only) or set SUPERGROK_BASELINE_DIR"
 fi
 echo "concepts rebuilt"

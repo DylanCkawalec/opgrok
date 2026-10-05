@@ -95,7 +95,7 @@ The instance is `inputs/update-intake.json`. `inputs/validate_schemas.py` valida
 | `out/CERTIFICATE.json` | The pack certificate. `verify-pack` checks it, and `out/tamper/` fails closed |
 | `out/smoke/` | Eight smoke paths: six scenarios compiled twice and compared byte for byte, plus the drift and forged scratch paths |
 | `out/mode2/` | The S0 suite: ten generic circuits run on Update's own definition, all PASS |
-| `out/mode4/` | The Mode 4 readiness report |
+| `out/mode4/` | The APPENDIX parity readiness report (not PCVC Mode 4) |
 | `out/usefulness/` | ERD usefulness: 123 of 137 elements backed (0.898) |
 | `out/preview/index.html` | The preview that the frames are rendered from |
 

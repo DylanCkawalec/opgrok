@@ -86,7 +86,7 @@ All of these run from the repo root and are Linux-safe. None of them calls xAI.
 | 1 (concept) | `bin-concept-desk` | `bin-concept-desk build --concept concepts/bin-concept-desk --now 2026-10-03T20:00:00-07:00` · `verify-pack --concept …` · `trace n.measure --concept …` |
 | 2 (local compute) | `opgrok-m2` | `opgrok-m2 graph-check --graph concepts/bin-concept-desk/inputs/erd.graph.json` · `simulate --k 4 --c 0.4 --dt 0.001 --steps 10000` · `usefulness --graph … --store …` · `verify <envelope.json>` |
 | 3 (xAI gateway) | `opgrok-m3` | Linux: `opgrok-m3 predict --request concepts/bin-concept-desk/inputs/m3-request.json --store concepts/bin-concept-desk/docs/out --dry-run` or `--replay concepts/bin-concept-desk/inputs/m3-reply.replay.json`. There is no live mode on Linux. |
-| 4 (local verification) | `opgrok-m4` | `opgrok-m4 verify concepts/bin-concept-desk --baseline $B` (exit 0 READY, 2 NOT READY; `--no-write` prints only) |
+| 4 (local verification) | `opgrok-m4` | `opgrok-m4 verify concepts/bin-concept-desk --baseline $B` (exit 0 APPENDIX parity READY, 2 APPENDIX parity NOT READY; `--no-write` prints only) |
 | gate | `opgrok-mode-gate` | `check` · `roadmap-md [--check]` · `xai-audit` · `proofs status [--write [--promote]]` · `concept new\|pin\|layout` |
 | legacy v1 | `opgrok-sg`, `opgrok-sg-harness`, `opgrok-sg-mcp` | unchanged (`opgrok-sg status`) |
 

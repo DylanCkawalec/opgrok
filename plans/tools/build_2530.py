@@ -52,7 +52,7 @@ def registry():
                     in_progress=sum(e["status"] == "in progress" for e in entries),
                     planned=sum(e["status"] == "planned" for e in entries)),
         field_notes=dict(
-            status="built | in progress | planned. Apps 1-6 are the sealed APPENDIX baseline; app 7 is Mode 4 READY on the box and not pushed.",
+            status="built | in progress | planned. Apps 1-6 are the sealed APPENDIX baseline; app 7 is APPENDIX parity READY on the box and not pushed.",
             replaces="Real, named products. 'Planner's assignment' in incumbent_note means the baseline names the job, not a product.",
             measured_facts="Only numbers read from files on the box. Planned apps have none.",
             key_questions="(id, text, who, user_visible, source_class) under the question callback contract; planned apps list targets.",
@@ -150,7 +150,7 @@ def status_html(a):
     if a["status"] == "built" and a["stage"] is None:
         return "<mark>built</mark> (sealed baseline)"
     if a["status"] == "built":
-        return "<mark>built</mark>, Mode 4 READY, not pushed"
+        return "<mark>built</mark>, APPENDIX parity READY, not pushed"
     return "planned (target)"
 
 
@@ -267,7 +267,7 @@ def s2(reg):
         % (c["built"], c["in_progress"], c["planned"], c["built"], c["built"])
         + table("The 30-second overview", ["Question", "Answer"], [
             ("What are we building?", "25 privacy apps by about <time datetime=\"2026-11-03\">Nov 3, 2026</time>, each replacing a real product (Carta, Visible.vc, PitchBook, Klue, DocSend and more) with a deliverable compiled from shared Current Context."),
-            ("What is done?", "Apps 1-6 (" + A("VDR") + ", Correction, Desk, Dispute, Preprint, Prior) are the sealed baseline. App 7 Update is Mode 4 READY: 83 certificates (81 / 1 / 1), usefulness 0.898, 8 of 8 smoke, 178 Rust tests, byte-identical rebuild."),
+            ("What is done?", "Apps 1-6 (" + A("VDR") + ", Correction, Desk, Dispute, Preprint, Prior) are the sealed baseline. App 7 Update is APPENDIX parity READY (not PCVC Mode 4): 83 certificates (81 / 1 / 1), usefulness 0.898, 8 of 8 smoke, 178 Rust tests, byte-identical rebuild."),
             ("What is coming?", "Week 1: the shared contract and apps 8-10 (Cap, Mark, Map). Weeks 2-3: six apps each. Week 4: three apps, then deepening and re-judging."),
             ("What is happening now?", "<time datetime=\"2026-10-04\">Sun Oct 4</time>: this plan, the registry and this document. Next: the constitution on <time datetime=\"2026-10-05\">Mon Oct 5</time>, including Update's judge panel and push card."),
             ("What waits on Dylan?", "Approval of the top-25 order and the cut rule; the Update push decision (\"yes, push Update\"); the open decisions in section 12."),
@@ -358,8 +358,8 @@ def s4():
             "Rule R15 scans every shipped file for the endpoint or a key read outside a macOS-only module."]))
          + det("Mode 4 in detail", ul([
             "Binary <code>opgrok-m4 verify &lt;concept&gt; --baseline &lt;APPENDIX&gt;</code>; scaffold and doc gate tooling in <code>opgrok-mode-gate</code> (<code>check</code>, <code>concept new|pin|layout</code>, <code>xai-audit</code>, <code>roadmap-md</code>).",
-            "16 checks: P1-P3 parity, I1-I5 integrity, Q1-Q7 quality, M4-RO baseline untouched. Exit 0 is READY, 2 is NOT READY.",
-            "READY means ready to ask the owner. It never promotes and never copies."])))
+            "16 checks: P1-P3 parity, I1-I5 integrity, Q1-Q7 quality, M4-RO baseline untouched. Exit 0 is APPENDIX parity READY, 2 is APPENDIX parity NOT READY.",
+            "APPENDIX parity READY means ready to ask the owner; it is not PCVC Mode 4 READY. It never promotes and never copies."])))
     lean = dl([
         ("What is proved", "Three statements over Nat/List models of Rust functions: <code>refill_le_cap</code> (C-TB1, token bucket), <code>backoff_le_cap</code> (C-BO1), <code>edgesClosed_sound</code> (C-G1, dangling-edge check)."),
         ("How it is proved", "<code>ops/ci/lean-receipt.sh</code> ran <code>lake build --wfail</code> (exit 0) on Lean 4.12.0 with an axiom audit (no <code>sorryAx</code>), recorded in <code>proofs/PROOF_RECEIPT.json</code> with every proof file's sha256."),
@@ -386,7 +386,7 @@ def s5():
         ("Planner", "Grok Bot", "The next item; check-ins at 9:12 AM and 6:12 PM PT"),
         ("Builder", "supergrok-tracn (build agent, Linux box)", "How to build one concept, inside its own folder"),
         ("Judges", "Four independent reviewers", "Pass or fail per concept in JUDGES.md"),
-        ("Gatekeeper", "opgrok-m4 + the push rule", "READY or NOT READY; never copies"),
+        ("Gatekeeper", "opgrok-m4 + the push rule", "APPENDIX parity READY or NOT READY; never copies"),
     ])
     order = ol([
         "<b>Memory</b> holds the durable rules.",
@@ -403,7 +403,7 @@ def s5():
         "Append one SHIFT-LOG line. Speak up only for a concept ready for review, a blocker, or a rule at risk.",
     ])
     gate = ol([
-        "Preconditions: Mode 4 READY, byte-identical rebuild, fresh CHECKSUMS.sha256, drafts folder synced and verified, judge panel passed, everything committed (hash recorded).",
+        "Preconditions: APPENDIX parity READY, byte-identical rebuild, fresh CHECKSUMS.sha256, drafts folder synced and verified, judge panel passed, everything committed (hash recorded).",
         "Ask once, with a card: app, commit, drafts link, checksum file hash, Mode 4 results, usefulness and certificate counts, the file-to-destination list, open gaps, and what will not change.",
         "Approval: only the owner's explicit <q>yes, push &lt;APP&gt;</q> in chat for that push. Silence, a no, or a requested change means push nothing.",
         "Push: copy only the listed files to the listed paths, once; record what was overwritten for rollback.",
@@ -415,7 +415,7 @@ def s5():
             "        |\n"
             " [2] drafts Drive     folder per concept, no format conversion\n"
             "        |\n"
-            " [3] Mode 4 (Linux)   opgrok-m4 verify  -&gt;  READY report\n"
+            " [3] parity (Linux)   opgrok-m4 verify  -&gt;  APPENDIX parity READY report\n"
             "        |\n"
             " [4] Dylan            \"yes, push &lt;APP&gt;\"   (one bundle sha)\n"
             "        |\n"
@@ -607,9 +607,9 @@ TERMS = [("Current Context", "The private entity graph for one profile, versione
          ("Collapse key", "The fields that make two records one node."),
          ("Shelf", "One user's private memory, namespaced by app."),
          ("bin-concept", "One app's binary concept folder in the harness."),
-         ("Mode 4 READY", "All 16 checks pass: ready to ask the owner, not promoted."),
+         ("APPENDIX parity READY", "All 16 checks pass: ready to ask the owner, not promoted."),
          ("Fixed point", "The build whose rebuild is byte-identical."),
-         ("Drafts Drive", "The Drive folder where concept docs are staged before Mode 4 and the push."),
+         ("Drafts Drive", "The Drive folder where concept docs are staged before the APPENDIX parity check and the push."),
          ("GOLD 100", "The 100-app registry; wave 1 is the top 25."), ("Cut rule", "The Oct 25 decision that protects quality over count.")]
 
 
@@ -633,7 +633,7 @@ DOD = [
     "Smoke: happy, contradiction, unacknowledged, gap, restated, drift, forged access, plus app paths.",
     "Docs open with <q>What success looks like</q>; measures marked <mark>measured</mark> or target.",
     "Judge panel: 4 of 4 pass, recorded in <code>JUDGES.md</code>.",
-    "Verify: tests, clippy, fmt, schemas, Mode 4 READY, byte-identical rebuild, fresh CHECKSUMS.",
+    "Verify: tests, clippy, fmt, schemas, APPENDIX parity READY, byte-identical rebuild, fresh CHECKSUMS.",
     "Drafts Drive synced without conversion; stale copies trashed in that folder only; re-verified.",
     "PASS-LOG, QUALITY-REVIEW (before and after rubric), SHIFT-LOG line; committed.",
 ]

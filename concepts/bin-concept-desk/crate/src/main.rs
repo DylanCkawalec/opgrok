@@ -362,7 +362,7 @@ fn build(c: &Path, now: Option<String>) -> Result<String, String> {
     env.verdict = if ok { Verdict::Pass } else { Verdict::Fail };
     env.guidance = Guidance {
         summary: format!("{CONCEPT}: {} certificates, {} predictions, usefulness {}", certs.len(), preds.len(), m["usefulness"]),
-        next_actions: vec!["Run `opgrok-m4 verify concepts/bin-concept-desk --baseline <APPENDIX>` for the Mode 4 readiness report.".into()],
+        next_actions: vec!["Run `opgrok-m4 verify concepts/bin-concept-desk --baseline <APPENDIX>` for the APPENDIX parity readiness report.".into()],
         read_first: vec!["concepts/bin-concept-desk/docs/schemas/BINARY.md".into()],
     };
     env.telemetry.run_id = format!("concept-desk-{}", &pc.certificate_sha256[7..19]);

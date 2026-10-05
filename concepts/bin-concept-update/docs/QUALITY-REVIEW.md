@@ -175,7 +175,7 @@ Every number in this part comes from a command that was run on the box on 4 Octo
 | Check | Command | Result |
 |---|---|---|
 | Full build | `env -u XAI_API_KEY build.sh --baseline …/APPENDIX` | exit 0 |
-| Mode 4 | inside `build.sh` | **READY, 16 of 16** (P1–P3, I1–I5, Q1–Q7, M4-RO); Q4: 108 local links resolve |
+| APPENDIX parity check | inside `build.sh` | **APPENDIX parity READY, 16 of 16** (P1–P3, I1–I5, Q1–Q7, M4-RO); Q4: 108 local links resolve |
 | Certificates | Mode 1 | 83 claims: 81 certified, 1 refuted (c75, intended), 1 inconclusive (intended) |
 | Cross-check | compile | 20 of 20 canvas values equal their certified figure |
 | Packet | compile | sealed `sha256:23b6b7c8…`; 17/17 required; 4 contradictions, 7 gaps carried |
@@ -358,7 +358,7 @@ Written on 4 October 2026 at about 13:50 PT, after the docs pass committed at 13
 | Check | Result |
 |---|---|
 | `env -u XAI_API_KEY build.sh --baseline …/APPENDIX` (×4 against the docs HEAD) | exit 0 each time |
-| Mode 4 (`opgrok-m4` inside `build.sh`) | **READY, 16 of 16**; Q4 now checks 114 local links (108 before) |
+| APPENDIX parity check (`opgrok-m4` inside `build.sh`) | **APPENDIX parity READY, 16 of 16**; Q4 now checks 114 local links (108 before) |
 | Certificates | 83: 81 certified, 1 refuted (c26, intended), 1 inconclusive (c04, intended) |
 | Cross-check; packet | 20 of 20; sealed, 17/17 required, 4 contradictions kept, 7 gaps |
 | S0 suite (`opgrok-m2 suite`) | 10 of 10 PASS; usefulness 0.898 (123 of 137 elements), backed vs generated 0.953 |

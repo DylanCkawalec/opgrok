@@ -1,6 +1,7 @@
-//! supergrok-tracn **Mode 4** — readiness verification of a bin-concept.
+//! supergrok-tracn **APPENDIX parity check** (crate `mode4-verify`, binary `opgrok-m4`) — readiness verification of a bin-concept.
+//! Its verdict is "APPENDIX parity READY"; that is not "PCVC Mode 4 READY" (reserved, see NAMING.md).
 //!
-//! Before anything could be proposed for APPENDIX, Mode 4 triple-checks a concept
+//! Before anything could be proposed for APPENDIX, the parity check triple-checks a concept
 //! folder against the sealed, read-only APPENDIX baseline:
 //!
 //! 1. **Parity** — the concept's `docs/` has every file and folder the matching (or
@@ -14,7 +15,7 @@
 //!    recorded and recomputes, no generated-only claim is presented as a fact, links
 //!    resolve inside the doc set, and traces are recorded.
 //!
-//! Mode 4 never writes to the baseline: the output path is refused if it resolves inside
+//! The parity check never writes to the baseline: the output path is refused if it resolves inside
 //! it, and the baseline tree hash is recomputed after the run and compared (check M4-RO).
 //! Its last step is a report. If every check passes it says "ready to ask the user";
 //! it does not copy, propose, or send anything.
@@ -173,7 +174,7 @@ fn csv_rows(text: &str) -> Result<Vec<Vec<String>>, String> {
         .collect())
 }
 
-/// Files of the concept that would be proposed (docs/** minus the Mode 4 report folder).
+/// Files of the concept that would be proposed (docs/** minus the parity report folder `out/mode4`).
 fn proposed(concept: &Path) -> Result<Vec<TreeEntry>, String> {
     let all = baseline::list_tree(&concept.join("docs")).map_err(|e| format!("list docs: {e}"))?;
     Ok(all
@@ -990,7 +991,7 @@ pub fn verify(o: &Options) -> Result<Report, String> {
             }
         }
     }
-    q4.detail = format!("{local} local links checked, {external} external links listed but not fetched (no network in Mode 4)");
+    q4.detail = format!("{local} local links checked, {external} external links listed but not fetched (no network in the parity check)");
     checks.push(q4);
 
     let mut q5 = Check::new(
@@ -1143,9 +1144,9 @@ pub fn verify(o: &Options) -> Result<Report, String> {
     let ready = checks.iter().all(|c| c.pass);
     let failed: Vec<&str> = checks.iter().filter(|c| !c.pass).map(|c| c.id).collect();
     let final_step = if ready {
-        "READY — every Mode 4 check passed. Ready to ask the user. Nothing was copied to APPENDIX; the user decides."
+        "APPENDIX parity READY — every parity, integrity and quality check passed against the read-only APPENDIX copy. This is not PCVC Mode 4 READY. Nothing was copied to APPENDIX; the user decides."
     } else {
-        "NOT READY — fix the failed checks and run Mode 4 again. Nothing was copied to APPENDIX."
+        "APPENDIX parity NOT READY — fix the failed checks and run the parity check again. Nothing was copied to APPENDIX."
     };
     let json = json!({
         "spec": REPORT_SPEC,
@@ -1159,7 +1160,7 @@ pub fn verify(o: &Options) -> Result<Report, String> {
         "docs_for_appendix": doc_list,
         "not_promoted": {"counts": np_counts, "files": not_promoted, "sealed_rule": s0q::SEALED_CITE},
         "s0": q7r.report,
-        "summary": {"ready": ready, "passed": checks.len() - failed.len(), "total": checks.len(), "failed": failed},
+        "summary": {"ready": ready, "appendixParityReady": ready, "pcvcMode4Ready": false, "pcvcMode4Status": "not-assessed", "passed": checks.len() - failed.len(), "total": checks.len(), "failed": failed},
         "final_step": final_step,
         "writes": format!("only {}/{REPORT_DIR}/ inside the concept; never the baseline", c.display()),
     });
@@ -1245,7 +1246,7 @@ fn render_md(r: &Value) -> String {
     let mut s = String::new();
     let _ = writeln!(
         s,
-        "# Mode 4 readiness — {}\n",
+        "# APPENDIX parity readiness — {}\n",
         r["concept"].as_str().unwrap_or("")
     );
     let _ = writeln!(s, "**{}**\n", r["final_step"].as_str().unwrap_or(""));
@@ -1343,7 +1344,7 @@ fn render_md(r: &Value) -> String {
     let _ = writeln!(s, "\nManifest of {} files (docs, inputs, crate, CONCEPT.json): `{}`. Full list in READINESS.json.", r["manifest"]["files"].as_array().map(|a| a.len()).unwrap_or(0), r["manifest"]["sha256"].as_str().unwrap_or(""));
     let _ = writeln!(
         s,
-        "\nMode 4 wrote only this report. It never writes to the baseline."
+        "\nThe parity check wrote only this report. It never writes to the baseline."
     );
     s
 }

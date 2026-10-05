@@ -94,7 +94,7 @@ TOP25 = [
         submits=["Comps (locked measures)", "Thesis (view as evidence)", "PDF to the research archive"],
         thesis="A view the owner will stand behind, with every figure locked to a source or printed as a gap, and no price target without a model lock.",
         problem="A normal model prints a price target because the genre expects one. The scarce object is the model file and the list of what the analyst did not see.",
-        status="built", status_detail="Sealed baseline specification; also the first harness concept (bin-concept-desk: Mode 4 READY 15 of 15, usefulness 9 of 11 = 81.8%).",
+        status="built", status_detail="Sealed baseline specification; also the first harness concept (bin-concept-desk: APPENDIX parity READY 15 of 15, usefulness 9 of 11 = 81.8%).",
         facts=["24 face questions, 10 required, 28 probes", "lookupFiling is the only helper and has no price field", "scanNumerals is pure and runs on edit"],
         week=0, compounds=[],
         questions=[
@@ -191,7 +191,7 @@ TOP25 = [
         submits=["Mark (certified KPIs)", "LP Report (lp-rollup.json)", "Board (KPI section)", "Next period's Update (sealed packet by hash)"],
         thesis="After a round closes, every figure an investor reads traces to its evidence, every change prints as a change, and the same certified figures reach each LP report without retyping.",
         problem="Investor updates are emails with KPI tables nobody can check, retyped by the founder and again by each fund.",
-        status="built", status_detail="Mode 4 READY (16 of 16 checks) on the box; not pushed to the Mac. Concept: concepts/bin-concept-update.",
+        status="built", status_detail="APPENDIX parity READY (16 of 16 checks; not PCVC Mode 4) on the box; not pushed to the Mac. Concept: concepts/bin-concept-update.",
         facts=["83 certificates: 81 certified, 1 refuted (intended: c26, the draft's stated runway), 1 inconclusive (c04, customers with no CRM export)", "Usefulness 0.898 (123 of 137 ERD elements backed); backed vs generated 0.953", "8 of 8 smoke paths; 178 Rust tests; byte-identical rebuild at the fixed point", "28 face questions, 17 required, 41 hidden probes; 20 of 20 canvas values equal their certificates"],
         week=0, compounds=[1],
         questions=[

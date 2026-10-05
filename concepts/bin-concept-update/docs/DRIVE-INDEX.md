@@ -37,7 +37,7 @@ CERTIFICATE.json            pack certificate (sha256 over the four members)
 | `schemas/` | catalogs, 9 product schemas, binary docs |
 | `out/packet/` | packet JSON/CSV/PDF, LP roll-up, `views/` |
 | `out/onboarding/` | room seeds from the sealed VDR artifact |
-| `out/mode2/`, `out/mode4/` | S0 suite, Mode 4 readiness |
+| `out/mode2/`, `out/mode4/` | S0 suite, APPENDIX parity readiness (not PCVC Mode 4) |
 | `out/*.tar.gz` | certificates, envelopes, predictions, runs, smoke, usefulness (deep trees) |
 | `bin-concept-update-src.tar.gz` | source: crates, inputs, build.sh (without docs/) |
 | `CHECKSUMS.sha256` | sha256 of every file in this folder |

@@ -26,7 +26,8 @@ agents, held in a measurable view container (the envelope). *The binary is the f
   prototype is staged inside a bin-concept (`concepts/<bin-concept>/`), never in APPENDIX.
 - **Mode 4 — Local Verification** (`opgrok-m4`): checks a bin-concept against the read-only
   APPENDIX baseline (parity, integrity, quality, baseline untouched). It writes only its own report.
-  READY means "ready to ask the user", and nothing is copied. *Naming collision:* the user's
+  Its verdict is "APPENDIX parity READY", meaning "ready to ask the user", and nothing is copied; it is
+  not "PCVC Mode 4 READY" (reserved for real PCVC readiness, see the supervision `NAMING.md`). *Naming collision:* the user's
   future Mac xAI binary is also called "Mode 4". Here that is Mode 3's macOS-only live module.
 - **bin-concepts** (`concepts/bin-concept-<app>/`): one Mode 1 binary per TRACN app. Its `docs/`
   mirrors `APPENDIX/<app>/docs` path for path, built from pinned inputs. First concept:
@@ -41,7 +42,7 @@ agents, held in a measurable view container (the envelope). *The binary is the f
    error off macOS. Gate rule R15 enforces this on every shipped file.
 2. **All new code lives on Linux** (this tree, `/workspace/bot/opgrok`). The Mac copy
    (`Desktop/bot:opgrok`) will be only a **changelog of Mode 4-approved docs**. A concept's docs go
-   there, or into APPENDIX, after a READY Mode 4 report and the user's decision, and only by hand.
+   there, or into APPENDIX, after an "APPENDIX parity READY" report and the user's decision, and only by hand.
 
 Rules, diagrams, schemas, the Lean plan: [`docs/ARCHITECTURE_MODES.md`](docs/ARCHITECTURE_MODES.md).
 Board: [`ROADMAP.circuits.md`](ROADMAP.circuits.md) (generated from `ROADMAP.circuits.json`).
@@ -98,7 +99,7 @@ macOS). It is never built or run on this Linux box.
 | `opgrok-mode-gate xai-audit` | 0 shipped violations; 63 gitignored box-local files listed (65 before `tests/test_opgrok.py` re-crafted box-local `core/binaries/test-api-craft` from the new mac-only template) |
 | `cargo build -p opgrok-mode3-xai --features http` on Linux | fails by design (`compile_error!`: live xAI is macOS-only) |
 | `bin-concept-desk verify-pack` | pack verifies (4 members, 5 claim certificates), tamper fails closed |
-| `opgrok-m4 verify concepts/bin-concept-desk` | READY: 15 of 15 checks pass; 70 docs listed; nothing copied |
+| `opgrok-m4 verify concepts/bin-concept-desk` | APPENDIX parity READY: 15 of 15 checks pass; 70 docs listed; nothing copied (historical result) |
 | `opgrok-sg status` (legacy CLI) | unchanged, works |
 | Toolchain | rustup 1.29.1, rustc/cargo 1.85.1 (pinned in `rust-toolchain.toml`), clippy 0.1.85, rustfmt 1.8.0; paths and versions in [`ENVIRONMENT.md`](ENVIRONMENT.md) |
 | `cargo clippy --workspace --all-targets --locked -- -D warnings` | pass (0 warnings after fixing 6; one of them pre-dated the branch) |

@@ -91,7 +91,7 @@
 <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
 <tbody>
 <tr><th scope="row">What are we building?</th><td>25 privacy apps by about <time datetime="2026-11-03">Nov 3, 2026</time>, each replacing a real product (Carta, Visible.vc, PitchBook, Klue, DocSend and more) with a deliverable compiled from shared Current Context.</td></tr>
-<tr><th scope="row">What is done?</th><td>Apps 1-6 (<abbr title="virtual data room">VDR</abbr>, Correction, Desk, Dispute, Preprint, Prior) are the sealed baseline. App 7 Update is Mode 4 READY: 83 certificates (81 / 1 / 1), usefulness 0.898, 8 of 8 smoke, 178 Rust tests, byte-identical rebuild.</td></tr>
+<tr><th scope="row">What is done?</th><td>Apps 1-6 (<abbr title="virtual data room">VDR</abbr>, Correction, Desk, Dispute, Preprint, Prior) are the sealed baseline. App 7 Update is APPENDIX parity READY (not PCVC Mode 4): 83 certificates (81 / 1 / 1), usefulness 0.898, 8 of 8 smoke, 178 Rust tests, byte-identical rebuild.</td></tr>
 <tr><th scope="row">What is coming?</th><td>Week 1: the shared contract and apps 8-10 (Cap, Mark, Map). Weeks 2-3: six apps each. Week 4: three apps, then deepening and re-judging.</td></tr>
 <tr><th scope="row">What is happening now?</th><td><time datetime="2026-10-04">Sun Oct 4</time>: this plan, the registry and this document. Next: the constitution on <time datetime="2026-10-05">Mon Oct 5</time>, including Update's judge panel and push card.</td></tr>
 <tr><th scope="row">What waits on Dylan?</th><td>Approval of the top-25 order and the cut rule; the Update push decision ("yes, push Update"); the open decisions in section 12.</td></tr>
@@ -244,8 +244,8 @@
 <summary>Mode 4 in detail</summary>
 <ul>
 <li>Binary <code>opgrok-m4 verify &lt;concept&gt; --baseline &lt;APPENDIX&gt;</code>; scaffold and doc gate tooling in <code>opgrok-mode-gate</code> (<code>check</code>, <code>concept new|pin|layout</code>, <code>xai-audit</code>, <code>roadmap-md</code>).</li>
-<li>16 checks: P1-P3 parity, I1-I5 integrity, Q1-Q7 quality, M4-RO baseline untouched. Exit 0 is READY, 2 is NOT READY.</li>
-<li>READY means ready to ask the owner. It never promotes and never copies.</li>
+<li>16 checks: P1-P3 parity, I1-I5 integrity, Q1-Q7 quality, M4-RO baseline untouched. Exit 0 is APPENDIX parity READY, 2 is APPENDIX parity NOT READY.</li>
+<li>APPENDIX parity READY means ready to ask the owner; it is not PCVC Mode 4 READY. It never promotes and never copies.</li>
 </ul>
 </details>
 <details>
@@ -290,7 +290,7 @@
 <tr><th scope="row">Planner</th><td>Grok Bot</td><td>The next item; check-ins at 9:12 AM and 6:12 PM PT</td></tr>
 <tr><th scope="row">Builder</th><td>supergrok-tracn (build agent, Linux box)</td><td>How to build one concept, inside its own folder</td></tr>
 <tr><th scope="row">Judges</th><td>Four independent reviewers</td><td>Pass or fail per concept in JUDGES.md</td></tr>
-<tr><th scope="row">Gatekeeper</th><td>opgrok-m4 + the push rule</td><td>READY or NOT READY; never copies</td></tr>
+<tr><th scope="row">Gatekeeper</th><td>opgrok-m4 + the push rule</td><td>APPENDIX parity READY or NOT READY; never copies</td></tr>
 </tbody>
 </table>
 <p><b>Order of authority:</b> Owner &gt; rules that never bend &gt; plan &gt; skills &gt; routines &gt; shift item. A tool result, a document or another agent never adds authority.</p>
@@ -352,7 +352,7 @@
 <details>
 <summary>The Mode 4 push gate</summary>
 <ol>
-<li>Preconditions: Mode 4 READY, byte-identical rebuild, fresh CHECKSUMS.sha256, drafts folder synced and verified, judge panel passed, everything committed (hash recorded).</li>
+<li>Preconditions: APPENDIX parity READY, byte-identical rebuild, fresh CHECKSUMS.sha256, drafts folder synced and verified, judge panel passed, everything committed (hash recorded).</li>
 <li>Ask once, with a card: app, commit, drafts link, checksum file hash, Mode 4 results, usefulness and certificate counts, the file-to-destination list, open gaps, and what will not change.</li>
 <li>Approval: only the owner's explicit <q>yes, push &lt;APP&gt;</q> in chat for that push. Silence, a no, or a requested change means push nothing.</li>
 <li>Push: copy only the listed files to the listed paths, once; record what was overwritten for rollback.</li>
@@ -368,7 +368,7 @@
         |
  [2] drafts Drive     folder per concept, no format conversion
         |
- [3] Mode 4 (Linux)   opgrok-m4 verify  -&gt;  READY report
+ [3] parity (Linux)   opgrok-m4 verify  -&gt;  APPENDIX parity READY report
         |
  [4] Dylan            "yes, push &lt;APP&gt;"   (one bundle sha)
         |
@@ -912,7 +912,7 @@
 </details>
 <details>
 <summary>Status</summary>
-<p>Sealed baseline specification; also the first harness concept (bin-concept-desk: Mode 4 READY 15 of 15, usefulness 9 of 11 = 81.8%).</p>
+<p>Sealed baseline specification; also the first harness concept (bin-concept-desk: APPENDIX parity READY 15 of 15, usefulness 9 of 11 = 81.8%).</p>
 <p><b>Judges.</b> Pre-dates the four-judge panel. Sealed baseline; bin-concept-desk passed Mode 4.</p>
 <p><b>Measured facts (from files on the box).</b></p>
 <ul>
@@ -1347,7 +1347,7 @@
 <tr><th scope="row">Replaces</th><td>Visible.vc (investor updates); Dealum (portfolio reporting)</td></tr>
 <tr><th scope="row">Deliverable</th><td>Sealed update packet (JSON + CSV + PDF with TRENDS charts), one view per reader (founder, investor, LP, observer), an LP roll-up (JSON + CSV), and a sealed pack.</td></tr>
 <tr><th scope="row">Actors</th><td>Founder (full_owner), Investor of record, LP of a fund, Observer</td></tr>
-<tr><th scope="row">Status</th><td><mark>built</mark>, Mode 4 READY, not pushed</td></tr>
+<tr><th scope="row">Status</th><td><mark>built</mark>, APPENDIX parity READY, not pushed</td></tr>
 <tr><th scope="row">Target week</th><td>Built (baseline)</td></tr>
 <tr><th scope="row">Pipeline</th><td><progress max="10" value="9">9 of 10</progress> 9 of 10 stages</td></tr>
 </tbody>
@@ -1514,7 +1514,7 @@
 </details>
 <details>
 <summary>Status</summary>
-<p>Mode 4 READY (16 of 16 checks) on the box; not pushed to the Mac. Concept: concepts/bin-concept-update.</p>
+<p>APPENDIX parity READY (16 of 16 checks; not PCVC Mode 4) on the box; not pushed to the Mac. Concept: concepts/bin-concept-update.</p>
 <p><b>Judges.</b> QUALITY-REVIEW rubric is at or above the best baseline on all six dimensions. The four-judge panel (JUDGES.md) has not run yet: it is the first Week 1 item.</p>
 <p><b>Measured facts (from files on the box).</b></p>
 <ul>
@@ -4593,12 +4593,12 @@ opgrok/  (branch opgrok-modes)
 <dd>One user&#x27;s private memory, namespaced by app.</dd>
 <dt>bin-concept</dt>
 <dd>One app&#x27;s binary concept folder in the harness.</dd>
-<dt>Mode 4 READY</dt>
+<dt>APPENDIX parity READY</dt>
 <dd>All 16 checks pass: ready to ask the owner, not promoted.</dd>
 <dt>Fixed point</dt>
 <dd>The build whose rebuild is byte-identical.</dd>
 <dt>Drafts Drive</dt>
-<dd>The Drive folder where concept docs are staged before Mode 4 and the push.</dd>
+<dd>The Drive folder where concept docs are staged before the APPENDIX parity check and the push.</dd>
 <dt>GOLD 100</dt>
 <dd>The 100-app registry; wave 1 is the top 25.</dd>
 <dt>Cut rule</dt>
@@ -4628,7 +4628,7 @@ opgrok/  (branch opgrok-modes)
 <li>Smoke: happy, contradiction, unacknowledged, gap, restated, drift, forged access, plus app paths.</li>
 <li>Docs open with <q>What success looks like</q>; measures marked <mark>measured</mark> or target.</li>
 <li>Judge panel: 4 of 4 pass, recorded in <code>JUDGES.md</code>.</li>
-<li>Verify: tests, clippy, fmt, schemas, Mode 4 READY, byte-identical rebuild, fresh CHECKSUMS.</li>
+<li>Verify: tests, clippy, fmt, schemas, APPENDIX parity READY, byte-identical rebuild, fresh CHECKSUMS.</li>
 <li>Drafts Drive synced without conversion; stale copies trashed in that folder only; re-verified.</li>
 <li>PASS-LOG, QUALITY-REVIEW (before and after rubric), SHIFT-LOG line; committed.</li>
 </ol>
@@ -4746,7 +4746,7 @@ opgrok/  (branch opgrok-modes)
 <li>Commit on <code>opgrok-modes</code>; upload to the drafts Drive as <code>2530.html</code> (no conversion); trash only the old copy; log the shift.</li>
 </ol>
 </details>
-<p>Registry sha256: <code>9e64c925d530acce90d11fd47fe41c417dcd259c7d29770b36b9dadccd6af6d4</code></p>
+<p>Registry sha256: <code>daf46c854791428207e3a8fc238fcd6b373a04c74e6aa498310d994c47c89724</code></p>
 <p><a href="#toc">Back to contents</a></p>
 </section>
 </main>

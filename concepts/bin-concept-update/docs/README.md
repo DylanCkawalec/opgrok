@@ -122,6 +122,6 @@ target/debug/bin-concept-update trace <claim-or-cert-id>
 | ERD drift | `python3 inputs/make_erd_md.py --check` | `ERD.md matches the grammar` |
 | Schemas | `python3 inputs/validate_schemas.py` | 0 errors |
 | Library | `cargo test -p opgrok-concept-update` | unit + `tests/library.rs` (a foreign app lifting the API) |
-| Mode 4 | `build.sh --baseline …` | READY, 16 of 16 |
+| APPENDIX parity check | `build.sh --baseline …` | APPENDIX parity READY, 16 of 16 (not PCVC Mode 4) |
 
 Trust is Saved, Draft, Needs evidence, or Absence. Coverage is proposal, no-finding, limitation, truncation, or failure, and never paints Saved. The cut-off is the clock. The ledger export is the figure of record; a sealed figure is never edited, only superseded by a new version that prints the restatement. A picture that says 17 of 17 required while a canvas value differs from its certificate is wrong; the cross-check exists so it cannot.

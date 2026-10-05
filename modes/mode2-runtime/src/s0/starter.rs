@@ -1,8 +1,8 @@
 //! A **starter app definition** for a brand-new app (the 7th and beyond), in the canonical
 //! profile. `opgrok-mode-gate concept new <APP>` writes it into the concept's
 //! `docs/schemas/` + `inputs/`, then runs the S0 suite against it; the S0 tests use it as
-//! the generic, passing reference. Every file is marked `SCAFFOLD-STUB` so Mode 4 (Q6)
-//! reports NOT READY until the designer replaces it with the new app's real grammar.
+//! the generic, passing reference. Every file is marked `SCAFFOLD-STUB` so the APPENDIX parity check (Q6)
+//! reports APPENDIX parity NOT READY until the designer replaces it with the new app's real grammar.
 //!
 //! The vocabulary (record shape, trust, fam, share, shared spellings, rule texts) is the
 //! one all five canonical rooms share in `APPENDIX/<room>/docs/schemas/graph.schema.json`;

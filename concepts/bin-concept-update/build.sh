@@ -4,7 +4,7 @@
 #   -> Mode 3 replay (hand-written fixture; no network, no xAI on Linux)
 #   -> build (Mode 1 certificates, packet, LP roll-up, usefulness, sealed pack, preview)
 #   -> smoke (happy, contradiction, unacked, gap) -> S0 suite (ten generic Mode 2 circuits) -> design/frames (headless Chrome, optional)
-#   -> Mode 4 readiness (only with a read-only baseline; writes only docs/out/mode4/)
+#   -> APPENDIX parity check (only with a read-only baseline; writes only docs/out/mode4/)
 # Never writes to the APPENDIX baseline. Usage (from the repo root):
 #   concepts/bin-concept-update/build.sh [--baseline /path/to/APPENDIX] [--no-frames]
 set -euo pipefail
@@ -63,6 +63,6 @@ fi
 if [[ -n "$BASE" ]]; then
   "$B/opgrok-m4" verify "$C" --baseline "$BASE" || true
 else
-  echo "Mode 4 skipped: pass --baseline <APPENDIX> (read-only) or set SUPERGROK_BASELINE_DIR"
+  echo "APPENDIX parity check skipped: pass --baseline <APPENDIX> (read-only) or set SUPERGROK_BASELINE_DIR"
 fi
 echo "bin-concept-update rebuilt"
