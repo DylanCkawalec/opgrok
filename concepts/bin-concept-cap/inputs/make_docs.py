@@ -176,7 +176,7 @@ w("PACK.md", f"""# PACK: Cap
 |---|---|
 | graph.json | the room graph with each element's certificates, status, fact flag and contract fields |
 | graph-rag.json | one chunk per certificate on each element |
-| letter.pdf | FACTS (each figure with its certified certificate), CONTRADICTIONS, NEEDS EVIDENCE / ABSENCE, RECONCILIATION, OTHER CERTIFIED CHECKS, FLAGS, SCENARIO |
+| letter.pdf | OWNERSHIP PER HOLDING and PREFERENCE STACK (the two things an investor reads first), OTHER FACTS (each figure with its certified certificate), CONTRADICTIONS, NEEDS EVIDENCE / ABSENCE, RECONCILIATION, OTHER CERTIFIED CHECKS, FLAGS, SCENARIO |
 | sources/source.json | owner items (sha256, no URL) and the derived files bin-concept-cap computed |
 | CERTIFICATE.json | room-kernel spec v2 pack certificate over the four members above |
 | tamper/graph.json | one uncertified node presented as fact; verification must fail |
@@ -194,7 +194,7 @@ No scenario smoke runner exists for Cap yet (the questions catalog names `happy`
 ## Property checks
 
 - `bin-concept-cap derive` refuses a derived table that differs from the circuits (drift).
-- `bin-concept-cap build` refuses a letter whose FACTS figure is not certified.
+- `bin-concept-cap build` refuses a letter whose ownership, preference-stack or other FACTS figure is not certified.
 - `bin-concept-cap verify-pack`: the pack verifies and `tamper/` fails closed.
 - `opgrok-m2 suite`: the ten S0 circuits on Cap's own definition, ERD and letter lines.
 - `opgrok-m2 question-conform`: axioms 1-5, routes, entities, answer schemas.
@@ -229,7 +229,7 @@ Six frames, rendered from the sealed pack by `inputs/make_preview.py` (`docs/out
 |---|---|
 | 01 Empty | the face's {len(SLOTS)} slots and the room id; nothing filled by default |
 | 02 Filling | the owner uploads, each pinned by sha256 |
-| 03 Proposal | FACTS with their certificates, and the certified / refuted / inconclusive counts |
+| 03 Proposal | Ownership per holding, the preference stack and the other facts with their certificates, and the certified / refuted / inconclusive counts |
 | 04 Absence | contradictions with both sides, typed Absence and Needs evidence |
 | 05 Ready | the owner's q7 supersede; the scenario stays Draft |
 | 06 Pack | CERTIFICATE.json hash and members; tamper fails closed |
@@ -331,12 +331,5 @@ None. Cap has no non-core or generative helper source, so no route carries a PCV
 | none | none | n/a | n/a | data, schema, io (the build and verify-pack) |
 """)
 
-w("JUDGES.md", """# JUDGES: cap
-
-The four-judge panel for `bin-concept-cap` (plan 04 §4, skill `context-tool-judge-panel`). Each judge reads only this concept's docs and outputs and gives constructive findings, not just a score. The concept passes only when all four judges pass.
-
-## Status: the panel has not run
-
-No judge run has happened for Cap yet, so there is no verdict, score or finding to record. Cap does not count toward the 25 until a dated run below shows all four judges passing (Thesis, Investor, Focus and clarity, Logic and contract), scored against the best APPENDIX app on each dimension.
-""")
-print("make_docs: BINARY.md, JUDGES.md")
+# docs/JUDGES.md is the judge panel's own record (hand-written per run); make_docs never writes it.
+print("make_docs: BINARY.md (JUDGES.md is the panel record, not generated)")

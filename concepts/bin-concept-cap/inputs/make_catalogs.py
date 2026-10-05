@@ -127,7 +127,7 @@ def main():
     face = {"coreQuestion": "Who owns what, fully diluted, as of the cutoff, and which uploaded figures disagree?",
             "note": "SYNTHETIC. A future server hashes this file the way the VDR server hashes its packet. bin-concept-cap binds it into CERTIFICATE.json (packetSchemaHash).",
             "packetSchemaId": "tracn.cap.face", "questionCount": len(probes), "requiredQuestionCount": sum(1 for s in SLOTS if s[5]),
-            "room": "Cap table", "sections": ["FACTS", "CONTRADICTIONS", "NEEDS EVIDENCE / ABSENCE", "RECONCILIATION", "OTHER CERTIFIED CHECKS", "FLAGS", "SCENARIO"],
+            "room": "Cap table", "sections": ["OWNERSHIP PER HOLDING", "PREFERENCE STACK", "OTHER FACTS", "CONTRADICTIONS", "NEEDS EVIDENCE / ABSENCE", "RECONCILIATION", "OTHER CERTIFIED CHECKS", "FLAGS", "SCENARIO"],
             "slots": [{"completeWhen": cw, "entities": e, "id": s, "module": s.split(".")[1], "n": i + 1, "name": p, "property": cw, "relation": r, "required": req}
                       for i, (s, p, k, e, r, req, cw) in enumerate(SLOTS)]}
     (S / "packet-schema.json").write_text(json.dumps(face, indent=2, sort_keys=True) + "\n")

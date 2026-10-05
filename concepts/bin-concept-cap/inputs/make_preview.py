@@ -72,13 +72,15 @@ table{{border-collapse:collapse;width:100%;font-size:12px}} td{{border-top:1px s
 <section class="f" data-on="01 02"><h2>The face: {len(slots)} slots</h2><table>{slot_rows}</table></section>
 <section class="f" data-on="01"><h2>Room {E(g.get("roomId", ""))}</h2><p>No upload yet. Cap asks for the ledger export, the charter, the equity plan, board consents, the 409A reports and every SAFE or note. Nothing is filled in by default; a missing document becomes a typed Absence, never a guess.</p></section>
 <section class="f" data-on="02"><h2>Owner uploads (pinned by sha256)</h2><table>{src_rows}</table></section>
-<section class="f" data-on="03 05"><h2>FACTS - each figure names its certificate</h2><ul>{section("facts")}</ul></section>
+<section class="f" data-on="03 05"><h2>OWNERSHIP PER HOLDING - fully diluted, computed</h2><ul>{section("ownership")}</ul></section>
+<section class="f" data-on="03 05"><h2>PREFERENCE STACK - from the extracts only</h2><ul>{section("prefstack")}</ul></section>
+<section class="f" data-on="03 05"><h2>OTHER FACTS - each figure names its certificate</h2><ul>{section("facts")}</ul></section>
 <section class="f" data-on="03"><h2>Proposal</h2><p>Cap's circuits computed the fully diluted count and every holder's share. Each figure is Draft until its Mode 1 certificate is certified; the owner locks.</p><p class="big">{sum(1 for c in certs.values() if c["verdict"]=="certified")} certified · {verd.get("refuted",0)} refuted · {verd.get("inconclusive",0)} inconclusive</p></section>
 <section class="f" data-on="04"><h2>CONTRADICTIONS</h2><ul>{section("contradictions")}{refuted}</ul></section>
 <section class="f" data-on="04"><h2>NEEDS EVIDENCE / ABSENCE</h2><ul>{section("absence")}{inconc}</ul></section>
 <section class="f" data-on="05"><h2>Ready to seal</h2><ul>{section("reconcile")}<li>The owner answered q7: the signed exercise notice supersedes the typed ledger row, dated.</li><li>The Series A scenario stays Draft (q8 unanswered): nothing converts.</li></ul></section>
 <section class="f" data-on="06"><h2>Sealed pack · CERTIFICATE.json spec v{E(str(pc.get("specVersion", "")))}</h2><p class="mono">{E(pc.get("certificateSha256", ""))}</p><table>{member_rows}</table><p class="small">pcvcSavedWrites {E(str(pc.get("pcvcSavedWrites")))} · tamper/graph.json fails closed (member hash mismatch)</p></section>
-<section class="f" data-on="06"><h2>Letter</h2><p>letter.pdf prints the FACTS above with their certificates, then contradictions, absences, other certified checks, flags and the scenario. Cap gives no legal or valuation opinion.</p></section>
+<section class="f" data-on="06"><h2>Letter</h2><p>letter.pdf prints ownership per holding, the preference stack and the other facts above with their certificates, then contradictions, absences, other certified checks, flags and the scenario. Cap gives no legal or valuation opinion.</p></section>
 </main>
 <script>
 var f=(new URLSearchParams(location.search).get("frame")||"03");

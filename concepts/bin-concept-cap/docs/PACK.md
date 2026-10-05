@@ -8,7 +8,7 @@ The fixture company, Ferrow Systems Inc., is **SYNTHETIC**.
 |---|---|
 | graph.json | the room graph with each element's certificates, status, fact flag and contract fields |
 | graph-rag.json | one chunk per certificate on each element |
-| letter.pdf | FACTS (each figure with its certified certificate), CONTRADICTIONS, NEEDS EVIDENCE / ABSENCE, RECONCILIATION, OTHER CERTIFIED CHECKS, FLAGS, SCENARIO |
+| letter.pdf | OWNERSHIP PER HOLDING and PREFERENCE STACK (the two things an investor reads first), OTHER FACTS (each figure with its certified certificate), CONTRADICTIONS, NEEDS EVIDENCE / ABSENCE, RECONCILIATION, OTHER CERTIFIED CHECKS, FLAGS, SCENARIO |
 | sources/source.json | owner items (sha256, no URL) and the derived files bin-concept-cap computed |
 | CERTIFICATE.json | room-kernel spec v2 pack certificate over the four members above |
 | tamper/graph.json | one uncertified node presented as fact; verification must fail |

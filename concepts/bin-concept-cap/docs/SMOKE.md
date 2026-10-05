@@ -7,7 +7,7 @@ No scenario smoke runner exists for Cap yet (the questions catalog names `happy`
 ## Property checks
 
 - `bin-concept-cap derive` refuses a derived table that differs from the circuits (drift).
-- `bin-concept-cap build` refuses a letter whose FACTS figure is not certified.
+- `bin-concept-cap build` refuses a letter whose ownership, preference-stack or other FACTS figure is not certified.
 - `bin-concept-cap verify-pack`: the pack verifies and `tamper/` fails closed.
 - `opgrok-m2 suite`: the ten S0 circuits on Cap's own definition, ERD and letter lines.
 - `opgrok-m2 question-conform`: axioms 1-5, routes, entities, answer schemas.

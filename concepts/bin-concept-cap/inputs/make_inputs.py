@@ -554,11 +554,11 @@ def line(section, text, names=(), rels=()):
 
 nv = {x["id"]: x["p"].get("value") for x in nodes}
 line("head", f"Ferrow Systems Inc. (SYNTHETIC) - cap table as of {ASOF}. SYNTHETIC DATA.", ["n.company"])
-line("facts", f"Fully diluted shares: {grp(nv['n.company'])} [[n.company]]")
-line("facts", "FD basis: issued capital stock + outstanding options + unissued pool; SAFEs and the note unconverted (no locked scenario).", ["n.company"])
+line("ownership", f"Fully diluted shares: {grp(nv['n.company'])} [[n.company]]")
+line("ownership", "FD basis: issued capital stock + outstanding options + unissued pool; SAFEs and the note unconverted (no locked scenario).", ["n.company"])
 for h in sorted(holdings, key=lambda h: (-shares_after[h], h)):
     r = holdings[h]
-    line("facts", f"{LABEL[h]}: {grp(nv['n.' + r['holdingId']])} {CLASS_LABEL[r['classId']]} shares [[n.{r['holdingId']}]], {nv['n.' + h]} fully diluted [[n.{h}]]",
+    line("ownership", f"{LABEL[h]}: {grp(nv['n.' + r['holdingId']])} {CLASS_LABEL[r['classId']]} shares [[n.{r['holdingId']}]], {nv['n.' + h]} fully diluted [[n.{h}]]",
          rels=[f"e.holds.{h[2:]}"])
 line("facts", f"Unissued pool available: {grp(nv['n.pool'])} shares [[n.pool]]")
 for g in pl["grants"]:
@@ -568,9 +568,9 @@ for v in FX["valuations"]:
     line("facts", f"409A {v['valuationId']} ({v['valuationDate']}): FMV per common share ${nv['n.' + v['valuationId']]} [[n.{v['valuationId']}]]")
 line("facts", f"Unconverted: Cobalt Ridge bridge post-money SAFE, purchase amount {money(str(nv['n.i.bridge-safe-cobalt']))} [[n.i.bridge-safe-cobalt]]")
 line("facts", f"Unconverted: Harbor convertible note, principal plus accrued interest {money(nv['n.i.note-harbor'])} [[n.i.note-harbor]]")
-line("facts", f"Preference stack, senior rank (debt): Harbor note {money(nv['n.i.note-harbor'])} [[n.i.note-harbor]]", rels=["e.rank.note"])
-line("facts", f"Preference stack, second rank: Series Seed Preferred 1x non-participating {money(nv['n.class.seed'])} [[n.class.seed]]", rels=["e.rank.seed"])
-line("facts", f"Preference stack, second rank (on par): bridge SAFE Cash-Out Amount {money(str(nv['n.i.bridge-safe-cobalt']))} [[n.i.bridge-safe-cobalt]]", rels=["e.rank.bridge"])
+line("prefstack", f"Preference stack, senior rank (debt): Harbor note {money(nv['n.i.note-harbor'])} [[n.i.note-harbor]]", rels=["e.rank.note"])
+line("prefstack", f"Preference stack, second rank: Series Seed Preferred 1x non-participating {money(nv['n.class.seed'])} [[n.class.seed]]", rels=["e.rank.seed"])
+line("prefstack", f"Preference stack, second rank (on par): bridge SAFE Cash-Out Amount {money(str(nv['n.i.bridge-safe-cobalt']))} [[n.i.bridge-safe-cobalt]]", rels=["e.rank.bridge"])
 line("facts", f"Pre-seed SAFEs converted at the seed close: Juniper Lane {money(str(nv['n.i.safe-juniper']))} [[n.i.safe-juniper]], Calder Micro {money(str(nv['n.i.safe-calder']))} [[n.i.safe-calder]]")
 line("contradictions", f"CONTRADICTS: the uploaded ledger row read {grp(nv['n.st.ledger-row-emp2'])} [[n.st.ledger-row-emp2]]; the signed notice gives {grp(nv['n.hd.emp-2.common'])} [[n.hd.emp-2.common]]. Superseded by the owner (q7), dated.",
      rels=["e.contradicts.emp2", "e.supersedes.emp2"])

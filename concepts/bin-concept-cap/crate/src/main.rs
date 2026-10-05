@@ -781,7 +781,18 @@ fn letter(
     }
     d.line(Style::Small, &format!("Room {}   cutoff {}   packed {now}   by {} {} commit {}", erd["roomId"].as_str().unwrap_or(""), erd["cutoff"].as_str().unwrap_or(""), b.name, b.version, b.git_commit));
     d.rule();
-    d.line(Style::Heading, "FACTS - every figure names the certified Mode 1 certificate that holds it");
+    d.line(Style::Heading, "OWNERSHIP PER HOLDING - fully diluted, computed (never typed); each figure names its certified certificate");
+    for t in sec("ownership") {
+        d.line(Style::Text, &format!(" {}", render(t, true, &mut used)));
+    }
+    d.blank();
+    d.line(Style::Heading, "PREFERENCE STACK - rank, class and amount from the charter, SAFE and note extracts only");
+    for t in sec("prefstack") {
+        d.line(Style::Text, &format!(" {}", render(t, true, &mut used)));
+    }
+    d.line(Style::Small, "  A class whose preference page is missing is listed under NEEDS EVIDENCE, never ranked by guess. Payouts are app 32 Waterfall's job.");
+    d.blank();
+    d.line(Style::Heading, "OTHER FACTS - every figure names the certified Mode 1 certificate that holds it");
     for t in sec("facts") {
         d.line(Style::Text, &format!(" {}", render(t, true, &mut used)));
     }

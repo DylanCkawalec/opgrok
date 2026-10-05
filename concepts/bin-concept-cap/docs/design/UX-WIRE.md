@@ -8,7 +8,7 @@ Six frames, rendered from the sealed pack by `inputs/make_preview.py` (`docs/out
 |---|---|
 | 01 Empty | the face's 12 slots and the room id; nothing filled by default |
 | 02 Filling | the owner uploads, each pinned by sha256 |
-| 03 Proposal | FACTS with their certificates, and the certified / refuted / inconclusive counts |
+| 03 Proposal | Ownership per holding, the preference stack and the other facts with their certificates, and the certified / refuted / inconclusive counts |
 | 04 Absence | contradictions with both sides, typed Absence and Needs evidence |
 | 05 Ready | the owner's q7 supersede; the scenario stays Draft |
 | 06 Pack | CERTIFICATE.json hash and members; tamper fails closed |
