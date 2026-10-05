@@ -5,7 +5,7 @@
     "conceptId": "bin-concept-cap",
     "typeSource": "/workspace/bot/opgrok/concepts/bin-concept-cap/docs/schemas/graph.schema.json",
     "mappedAt": "2026-10-04",
-    "notes": "Authored for bin-concept-cap: tools/mapping_skeleton.py pre-filled the 'generator:' rows (v2 rules + --carry from tracn.update); 'hand:' rows are judgments from plans/research/cap/GRAPH-SKETCH.md and QUESTIONS.md (inputs/fill_mapping.py). Every row feeds none. Person holders, grants, approvals, scenarios, statements, packets, questions and every room id or hash are private-only. 'new' rows are the five proposed tracn-api deltas Δ1-Δ5 (pool, convertible terms, preference stack, 409A FMV, FD basis), dev_branch not-started."
+    "notes": "Authored for bin-concept-cap: tools/mapping_skeleton.py pre-filled the 'generator:' rows (v2 rules + --carry from tracn.update); 'hand:' rows are judgments from plans/research/cap/GRAPH-SKETCH.md and QUESTIONS.md (inputs/fill_mapping.py). Every row feeds none. Person holders, grants, approvals, scenarios, statements, packets, questions and every room id or hash are private-only. 'new' rows are the three proposed tracn-api deltas Δ1-Δ3 (pool, convertible terms, preference stack), dev_branch not-started; Δ4 and Δ5 were withdrawn on review (organization.036, organization.009)."
   },
   "catalogue": {
     "source": "tracn-api/contracts/pcvc/entity-intelligence-configuration.v1.json",
@@ -17,8 +17,8 @@
   "pcvc_impact": {
     "memory_schema": "none: Cap adds no PCVC memory kind; every row is private memory (future app.privacy_memory_node / app.privacy_memory_relation). Owner-attested holdings may later land in app.canonical_entity_claims with origin_kind first-party-attestation, never in pcvc.* or PCVCEligibleMemory (privateInfluenced true).",
     "possible_memory_return_shape": "none: Cap dispatches no research requirement.",
-    "expectations": "No holder, share count, %, term, FMV or approval in any dispatch or in Neo4j; pcvcSavedWrites 0 (graph.schema.json). The five 'new' rows are Entity Intelligence catalogue proposals (Δ1-Δ5) for the tracn-api owner, not memory changes.",
-    "dev_branch": "not-started (owner: tracn-api contracts/pcvc/** decides Δ1-Δ5; decision D6)"
+    "expectations": "No holder, share count, %, term, FMV or approval in any dispatch or in Neo4j; pcvcSavedWrites 0 (graph.schema.json). The 20 'new' rows are Entity Intelligence catalogue proposals (Δ1-Δ3) for the tracn-api owner, not memory changes.",
+    "dev_branch": "not-started (owner: tracn-api contracts/pcvc/** decides Δ1-Δ3; decision D6)"
   },
   "nodes": [
     {
@@ -290,13 +290,15 @@
       "kind": "valuation",
       "collapse": "valuationId",
       "structural_class": null,
-      "entity_intelligence_definition": "new",
+      "entity_intelligence_definition": "entity-intelligence.organization.036.valuation-and-valuation-date",
+      "definition_version": 1,
+      "definition_body_hash": "4dd1646af93cb71d27d1b57928b97d4579ca403799cace8c2ac205f70321c0d0",
       "target_fields": [
         "none (no production contract field; private memory only)"
       ],
       "must_not_cross_boundary": {
         "value": true,
-        "reason": "409A FMV per common share of a private company; not organization.036 (company valuation). Fail-closed."
+        "reason": "A 409A report: a private valuation of the company's common stock with its valuation date. Fail-closed."
       },
       "feeds": [
         "none"
@@ -307,12 +309,12 @@
         "key": "(user_id, app, 'valuation', valuationId)"
       },
       "pcvc_impact": {
-        "memory_schema": "none (Cap adds no PCVC memory kind; the delta is an Entity Intelligence catalogue proposal, not a memory change)",
-        "possible_memory_return_shape": "none (feeds none in v1; Cap dispatches no requirement)",
-        "expectations": "proposed Δ4 organization.0xx.common-stock-fmv-409a; the tracn-api owner decides (contracts/pcvc/**). Until then nothing crosses.",
-        "dev_branch": "not-started (owner: tracn-api contracts/pcvc/**)"
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "dev_branch": "not-started"
       },
-      "notes": "hand: proposed delta Δ4 organization.0xx.common-stock-fmv-409a (fmvPerCommon; organization.036 is company valuation, a different measure with a different safe-harbor lifetime)"
+      "notes": "hand: trim 2026-10-04 (MAPPING 'new' review against the 167 definitions): organization.036 'Valuation and valuation date' covers a 409A valuation (was proposed Δ4, withdrawn)."
     },
     {
       "kind": "scenario",
@@ -1538,13 +1540,15 @@
     {
       "owner": "node:holding",
       "name": "fdBasis",
-      "entity_intelligence_definition": "new",
+      "entity_intelligence_definition": "entity-intelligence.organization.009.shareholders-and-ownership-percentages",
+      "definition_version": 1,
+      "definition_body_hash": "56fe5199329012f6b5f19e8d3b38510c2c61c1ceaa57e7c291dd787d876d75f7",
       "target_fields": [
         "none (no production contract field; private memory only)"
       ],
       "must_not_cross_boundary": {
         "value": true,
-        "reason": "What the FD denominator counts; no definition today. Fail-closed."
+        "reason": "What the FD denominator counts: the basis of the ownership percentage, which organization.009 carries; a percentage without its basis is not a value. Fail-closed."
       },
       "feeds": [
         "none"
@@ -1555,7 +1559,7 @@
         "key": "(holding key, 'fdBasis')",
         "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
       },
-      "notes": "hand: proposed delta Δ5 organization.0xx.fully-diluted-basis (holding.fdBasis, the FD denominator definition; organization.009 has percentages but no denominator)"
+      "notes": "hand: trim 2026-10-04 (MAPPING 'new' review against the 167 definitions): the basis is a qualifier of the organization.009 percentage, not a separate datum (was proposed Δ5, withdrawn)."
     },
     {
       "owner": "node:holding",
@@ -1653,13 +1657,15 @@
     {
       "owner": "node:instrument",
       "name": "kind",
-      "entity_intelligence_definition": "new",
+      "entity_intelligence_definition": "entity-intelligence.organization.037.financing-stage-rounds-investors-debt-grants-acquisitions-listings-and-exits",
+      "definition_version": 1,
+      "definition_body_hash": "ec5f9a54dfd7c8b4e6bf7e928f56d7ca577c44eb384df6bbda3fbba3e98b5c28",
       "target_fields": [
         "none (no production contract field; private memory only)"
       ],
       "must_not_cross_boundary": {
         "value": true,
-        "reason": "SAFE (post- or pre-money) or convertible note: part of the instrument's terms. Fail-closed."
+        "reason": "SAFE or convertible note: the type of the financing, which organization.037 records (rounds, debt). Fail-closed."
       },
       "feeds": [
         "none"
@@ -1670,18 +1676,20 @@
         "key": "(instrument key, 'kind')",
         "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
       },
-      "notes": "hand: proposed delta Δ2 organization.0xx.convertible-instrument-terms (SAFE and note cap, discount, interest, day count, maturity, MFN, pre/post basis; organization.037 records the event, not the terms). Overrides the generator carry from Update's period.kind (a different meaning)."
+      "notes": "hand: trim 2026-10-04 (MAPPING 'new' review against the 167 definitions): the instrument type is part of the financing event organization.037 records; overrides the generator carry from Update's period.kind (a different meaning)."
     },
     {
       "owner": "node:instrument",
       "name": "purchaseAmount",
-      "entity_intelligence_definition": "new",
+      "entity_intelligence_definition": "entity-intelligence.organization.037.financing-stage-rounds-investors-debt-grants-acquisitions-listings-and-exits",
+      "definition_version": 1,
+      "definition_body_hash": "ec5f9a54dfd7c8b4e6bf7e928f56d7ca577c44eb384df6bbda3fbba3e98b5c28",
       "target_fields": [
         "none (no production contract field; private memory only)"
       ],
       "must_not_cross_boundary": {
         "value": true,
-        "reason": "Convertible term (purchaseAmount), certified only against an owner-locked extract. Fail-closed."
+        "reason": "Amount invested through the SAFE or note, like round.newMoney. Fail-closed."
       },
       "feeds": [
         "none"
@@ -1692,7 +1700,7 @@
         "key": "(instrument key, 'purchaseAmount')",
         "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
       },
-      "notes": "hand: proposed delta Δ2 organization.0xx.convertible-instrument-terms (SAFE and note cap, discount, interest, day count, maturity, MFN, pre/post basis; organization.037 records the event, not the terms)"
+      "notes": "hand: trim 2026-10-04 (MAPPING 'new' review against the 167 definitions): the amount of a financing is organization.037 (same as round.newMoney); the conversion terms stay Δ2."
     },
     {
       "owner": "node:instrument",
@@ -2479,13 +2487,15 @@
     {
       "owner": "node:valuation",
       "name": "fmvPerCommon",
-      "entity_intelligence_definition": "new",
+      "entity_intelligence_definition": "entity-intelligence.organization.036.valuation-and-valuation-date",
+      "definition_version": 1,
+      "definition_body_hash": "4dd1646af93cb71d27d1b57928b97d4579ca403799cace8c2ac205f70321c0d0",
       "target_fields": [
         "none (no production contract field; private memory only)"
       ],
       "must_not_cross_boundary": {
         "value": true,
-        "reason": "409A FMV per common share; not the company valuation. Fail-closed."
+        "reason": "409A FMV per common share: a valuation of the company's common stock at a valuation date. Fail-closed."
       },
       "feeds": [
         "none"
@@ -2496,7 +2506,7 @@
         "key": "(valuation key, 'fmvPerCommon')",
         "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
       },
-      "notes": "hand: proposed delta Δ4 organization.0xx.common-stock-fmv-409a (fmvPerCommon; organization.036 is company valuation, a different measure with a different safe-harbor lifetime)"
+      "notes": "hand: trim 2026-10-04 (MAPPING 'new' review against the 167 definitions): organization.036 'Valuation and valuation date' covers it; the per-common-share measure and the safe-harbor freshness are qualifiers Cap applies (was proposed Δ4, withdrawn)."
     },
     {
       "owner": "node:valuation",

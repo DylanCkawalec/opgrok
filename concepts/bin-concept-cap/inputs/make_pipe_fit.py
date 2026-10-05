@@ -33,15 +33,21 @@ def replace_section(doc, head_prefix, body):
     return doc[: m.start()] + m.group(1) + body + "\n" + doc[m.end():]
 
 
-DELTAS = """Five proposed Entity Intelligence definitions (GRAPH-SKETCH.md §4; decision D6). Each is a **tracn-api proposal**: owner tracn-api (`contracts/pcvc/**`), dev_branch **not-started**, status **not-started**. TRACN SUPERVISOR carries them into the API dev note; the tracn-api owner decides. Until then every row below stays `feeds: ["none"]` and `must_not_cross_boundary: true`.
+DELTAS = """Three proposed Entity Intelligence definitions (GRAPH-SKETCH.md §4; decision D6; trimmed from five on 2026-10-04 PT). Each is a **tracn-api proposal**: owner tracn-api (`contracts/pcvc/**`), dev_branch **not-started**, status **not-started**. TRACN SUPERVISOR carries them into the API dev note; the tracn-api owner decides. Until then every row below stays `feeds: ["none"]` and `must_not_cross_boundary: true`.
 
 | Δ | Proposed definition | Why no existing definition fits | MAPPING rows naming `new` | Owner | Status |
 |---|---|---|---|---|---|
 | Δ1 | `organization.0xx.equity-incentive-pool` | organization.009 is ownership, not the unissued reserve | node pool; pool.reserved, .outstanding, .exercised, .available | tracn-api | not-started |
-| Δ2 | `organization.0xx.convertible-instrument-terms` | organization.037 records the financing event, not the SAFE / note terms | instrument.kind, .purchaseAmount, .valuationCap, .capBasis, .discount, .interestRate, .dayCount, .maturity, .mfn | tracn-api | not-started |
+| Δ2 | `organization.0xx.convertible-instrument-terms` | organization.037 records the financing event, not the SAFE / note terms | instrument.valuationCap, .capBasis, .discount, .interestRate, .dayCount, .maturity, .mfn | tracn-api | not-started |
 | Δ3 | `organization.0xx.liquidation-preference-stack` | organization.012 is voting and control, not economic preference | relation RANKS_ABOVE (+ .seniority); security_class.liqPrefMultiple, .participation, .seniority, .originalIssuePrice, .conversionPrice; company.authorizedByClass | tracn-api | not-started |
-| Δ4 | `organization.0xx.common-stock-fmv-409a` | organization.036 is company valuation, a different measure (conflating them is a known error) | node valuation; valuation.fmvPerCommon | tracn-api | not-started |
-| Δ5 | `organization.0xx.fully-diluted-basis` | organization.009 has percentages but no denominator definition | holding.fdBasis | tracn-api | not-started |
+
+Withdrawn on review (2026-10-04 PT; the rows now map to an existing definition):
+
+| Was | Rows | Now maps to | Why |
+|---|---|---|---|
+| Δ4 `organization.0xx.common-stock-fmv-409a` | node valuation; valuation.fmvPerCommon | `organization.036.valuation-and-valuation-date` | a 409A report is a valuation with a valuation date; 036 is a measurement-set, so FMV per common share is its own labelled measurement there and is never read as the company (post-money) valuation |
+| Δ5 `organization.0xx.fully-diluted-basis` | holding.fdBasis | `organization.009.shareholders-and-ownership-percentages` | the basis is a qualifier of the 009 percentage, not a separate datum |
+| part of Δ2 | instrument.kind, instrument.purchaseAmount | `organization.037.financing-stage-rounds-investors-debt-grants-acquisitions-listings-and-exits` | the instrument type and amount are the financing event 037 records (like round.newMoney); only the conversion terms stay Δ2 |
 
 Per-row list (generated from MAPPING by `opgrok-mode-gate concept derive concepts/bin-concept-cap pipe-fit`):
 
@@ -88,7 +94,7 @@ def main():
     check = run(sys.executable, "/workspace/bot/supervision/standards/check_mapping.py", str((CONCEPT / "docs/pcvc/MAPPING.json").relative_to(REPO)))
     summary = " · ".join(f"`{l.strip()}`" for l in check.splitlines()[:6])
     doc = re.sub(r"^- MAPPING file \+ checker result:.*$",
-                 lambda _: f"- MAPPING file + checker result: `python3 /workspace/bot/supervision/standards/check_mapping.py concepts/bin-concept-cap/docs/pcvc/MAPPING.json` → **PASS** {summary}. Warnings: the 25 `new` rows (Δ1–Δ5, §8).",
+                 lambda _: f"- MAPPING file + checker result: `python3 /workspace/bot/supervision/standards/check_mapping.py concepts/bin-concept-cap/docs/pcvc/MAPPING.json` → **PASS** {summary}. Warnings: the 20 `new` rows (Δ1–Δ3, §8).",
                  doc, flags=re.M)
     for a, b in FILL + H3 + H4 + H5 + H6 + CONTRACTS + WRITE + FAIL:
         assert a in doc, a[:80]

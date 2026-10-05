@@ -35,7 +35,7 @@ Why now: Pulley, a Carta rival, is shutting down (https://techcrunch.com/2026/09
 | `docs/schemas/graph.schema.json`, `entities.csv`, `relations.catalog.csv`, `bans.json` | Graph grammar: 16 node kinds, 17 verbs, 7 bans (`inputs/make_definition.py`) |
 | `docs/schemas/questions.catalog.json` | 8 questions under the question callback contract, schema v1.1 (`inputs/make_questions.py`) |
 | `docs/pcvc/MAPPING.json` | 155 rows, 100%, every row feeds none (`inputs/fill_mapping.py`) |
-| `docs/PIPE-FIT.md`, `docs/IMPLEMENTATION.md` | Pipe fit and the five proposed tracn-api deltas; Reuse table and interface diff |
+| `docs/PIPE-FIT.md`, `docs/IMPLEMENTATION.md` | Pipe fit and the three proposed tracn-api deltas; Reuse table and interface diff |
 | `inputs/fixtures/cap-ferrow-q3.json` | SYNTHETIC Ferrow fixture: six plants + one control |
 | `crate/src/circuits/` | Mode 2 circuits (Rust, exact rationals) |
 

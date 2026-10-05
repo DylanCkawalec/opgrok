@@ -42,7 +42,7 @@ Target on Ferrow: at most 5 prompts (S1).
 
 ## PCVC in the loop
 
-None in v1. Every MAPPING row feeds none; person holders, grants, approvals and scenarios are private-only; `pcvcSavedWrites` 0. Five Entity Intelligence definitions are missing and are proposed to tracn-api as deltas Δ1–Δ5 (PIPE-FIT.md §8, decision D6).
+None in v1. Every MAPPING row feeds none; person holders, grants, approvals and scenarios are private-only; `pcvcSavedWrites` 0. Three Entity Intelligence definitions are missing and are proposed to tracn-api as deltas Δ1–Δ3 (PIPE-FIT.md §8, decision D6); Δ4 and Δ5 were withdrawn on review because organization.036 and organization.009 cover them.
 
 ## Readiness
 

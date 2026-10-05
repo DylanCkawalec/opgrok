@@ -34,8 +34,8 @@ DELTA = {
     "D1": "Δ1 organization.0xx.equity-incentive-pool (pool reserved/outstanding/exercised/available; organization.009 is ownership, not the unissued reserve)",
     "D2": "Δ2 organization.0xx.convertible-instrument-terms (SAFE and note cap, discount, interest, day count, maturity, MFN, pre/post basis; organization.037 records the event, not the terms)",
     "D3": "Δ3 organization.0xx.liquidation-preference-stack (multiple, participation, seniority/RANKS_ABOVE, original issue price, conversion price, authorizedByClass; organization.012 is voting and control, not economic preference)",
-    "D4": "Δ4 organization.0xx.common-stock-fmv-409a (fmvPerCommon; organization.036 is company valuation, a different measure with a different safe-harbor lifetime)",
-    "D5": "Δ5 organization.0xx.fully-diluted-basis (holding.fdBasis, the FD denominator definition; organization.009 has percentages but no denominator)",
+    # Δ4 (409A FMV) and Δ5 (FD basis) were withdrawn on review 2026-10-04: organization.036 and
+    # organization.009 already cover them (see the trim notes on those rows).
 }
 IMPACT_NEW = lambda d: {  # noqa: E731
     "memory_schema": "none (Cap adds no PCVC memory kind; the delta is an Entity Intelligence catalogue proposal, not a memory change)",
@@ -70,7 +70,7 @@ HAND = {
     "node grant": (PRIV, ["none"], f"Option or RSA grant to a person: employee compensation; {NEVER}.", "hand: GRAPH-SKETCH §1: private-only (employee compensation never crosses)."),
     "node approval": (PRIV, ["none"], f"Board or stockholder consent: a corporate record; its presence or Absence is a gap (universal.028 on the gap row); {NEVER}.",
                       "hand: GRAPH-SKETCH §1: private-only. Overrides the generator: approval is a record pinned by a document hash, not the evidence node itself."),
-    "node valuation": ("new:D4", ["none"], "409A FMV per common share of a private company; not organization.036 (company valuation). Fail-closed.", "hand: proposed delta " + DELTA["D4"]),
+    "node valuation": ("organization.036.valuation-and-valuation-date", ["none"], "A 409A report: a private valuation of the company's common stock with its valuation date. Fail-closed.", "hand: trim 2026-10-04 (MAPPING 'new' review against the 167 definitions): organization.036 'Valuation and valuation date' covers a 409A valuation (was proposed Δ4, withdrawn)."),
     "node gap": ("universal.028.limitations-and-applicable-gaps", ["gap"], "Typed Absence / Needs evidence of a private room; fail-closed (owner-origin gaps are never searched).",
                  "hand: carried from tracn.update node gap (same definition): a typed gap is a limitation."),
     # ---- relations
@@ -106,17 +106,18 @@ HAND.update({
     "node:security_class.protectiveVote": D("organization.012.voting-and-control-rights", f"Protective provisions from the charter extract. {FC}.", "hand: GRAPH-SKETCH §3."),
     "node:holding.shares": D("organization.009.shareholders-and-ownership-percentages", f"Integer share count from the owner-locked ledger export (first-party-attestation, verification-required: stays proposed until certified). {FC}.", "hand: GRAPH-SKETCH §3."),
     "node:holding.ownershipFd": D("organization.009.shareholders-and-ownership-percentages", f"Computed by cap.fd.compute only (ban TYPE_FD); privateInfluenced true, never PCVCEligibleMemory. {FC}.", "hand: carried from tracn.update node:investor.ownershipFd (same definition); Cap computes it."),
-    "node:holding.fdBasis": ("new:D5", ["none"], f"What the FD denominator counts; no definition today. {FC}.", "hand: proposed delta " + DELTA["D5"]),
+    "node:holding.fdBasis": D("organization.009.shareholders-and-ownership-percentages", f"What the FD denominator counts: the basis of the ownership percentage, which organization.009 carries; a percentage without its basis is not a value. {FC}.", "hand: trim 2026-10-04 (MAPPING 'new' review against the 167 definitions): the basis is a qualifier of the organization.009 percentage, not a separate datum (was proposed Δ5, withdrawn)."),
     "node:holding.asOf": D("universal.025.observation-and-effective-dates", f"As-of date of the row. {FC}.", "hand: GRAPH-SKETCH §3 (universal.025)."),
     "node:holding.class": D("organization.009.shareholders-and-ownership-percentages", f"Share class of the holding. {FC}.", "hand: carried from tracn.update node:investor.instrument -> holding.class (same definition)."),
     "node:round.closeDate": D("organization.037.financing-stage-rounds-investors-debt-grants-acquisitions-listings-and-exits", f"Close date of a private financing. {FC}.", "hand: GRAPH-SKETCH §3."),
     "node:round.pricePerShare": D("organization.037.financing-stage-rounds-investors-debt-grants-acquisitions-listings-and-exits", f"Price per share of a private round. {FC}.", "hand: GRAPH-SKETCH §3."),
     "node:round.newMoney": D("organization.037.financing-stage-rounds-investors-debt-grants-acquisitions-listings-and-exits", f"New money of a private round. {FC}.", "hand: GRAPH-SKETCH §3."),
     "node:valuation.valuationDate": D("universal.025.observation-and-effective-dates", f"Valuation date of a 409A report. {FC}.", "hand: GRAPH-SKETCH §3 (valuationDate -> universal.025)."),
-    "node:valuation.fmvPerCommon": ("new:D4", ["none"], f"409A FMV per common share; not the company valuation. {FC}.", "hand: proposed delta " + DELTA["D4"]),
+    "node:valuation.fmvPerCommon": D("organization.036.valuation-and-valuation-date", f"409A FMV per common share: a valuation of the company's common stock at a valuation date. {FC}.", "hand: trim 2026-10-04 (MAPPING 'new' review against the 167 definitions): organization.036 'Valuation and valuation date' covers it; the per-common-share measure and the safe-harbor freshness are qualifiers Cap applies (was proposed Δ4, withdrawn)."),
     "node:valuation.appraiser": P("Name of the 409A appraiser firm (the brief's 'provider'; renamed so the contract-field rule for extraction.provider does not apply)", "hand: private-only: Cap gives no 409A opinion and needs the appraiser only as a printed reference."),
     "node:gap.items": P("Room-local ids of the items a gap blocks", "hand: a list of room ids (internal ids are left out of facts)."),
-    "node:instrument.kind": ("new:D2", ["none"], f"SAFE (post- or pre-money) or convertible note: part of the instrument's terms. {FC}.", "hand: proposed delta " + DELTA["D2"] + ". Overrides the generator carry from Update's period.kind (a different meaning)."),
+    "node:instrument.kind": D("organization.037.financing-stage-rounds-investors-debt-grants-acquisitions-listings-and-exits", f"SAFE or convertible note: the type of the financing, which organization.037 records (rounds, debt). {FC}.", "hand: trim 2026-10-04 (MAPPING 'new' review against the 167 definitions): the instrument type is part of the financing event organization.037 records; overrides the generator carry from Update's period.kind (a different meaning)."),
+    "node:instrument.purchaseAmount": D("organization.037.financing-stage-rounds-investors-debt-grants-acquisitions-listings-and-exits", f"Amount invested through the SAFE or note, like round.newMoney. {FC}.", "hand: trim 2026-10-04 (MAPPING 'new' review against the 167 definitions): the amount of a financing is organization.037 (same as round.newMoney); the conversion terms stay Δ2."),
     "relation:HOLDS.asOf": D("universal.025.observation-and-effective-dates", f"As-of date of the holder-row link. {FC}.", "hand: universal.025."),
     "relation:ISSUED_IN.closeDate": D("organization.037.financing-stage-rounds-investors-debt-grants-acquisitions-listings-and-exits", f"Close date of the financing. {FC}.", "hand: GRAPH-SKETCH §2 (organization.037)."),
     "relation:PRICED_UNDER.valuationDate": P("Valuation date on a private grant-to-409A link", "hand: the edge is private-only (GRAPH-SKETCH §2)."),
@@ -125,7 +126,7 @@ HAND.update({
 })
 for p in ("liqPrefMultiple", "participation", "seniority", "originalIssuePrice", "conversionPrice"):
     HAND[f"node:security_class.{p}"] = ("new:D3", ["none"], f"Preference term ({p}) from the charter extract; Needs evidence when the page is missing. {FC}.", "hand: proposed delta " + DELTA["D3"])
-for p in ("purchaseAmount", "valuationCap", "capBasis", "discount", "interestRate", "dayCount", "maturity", "mfn"):
+for p in ("valuationCap", "capBasis", "discount", "interestRate", "dayCount", "maturity", "mfn"):
     HAND[f"node:instrument.{p}"] = ("new:D2", ["none"], f"Convertible term ({p}), certified only against an owner-locked extract. {FC}.", "hand: proposed delta " + DELTA["D2"])
 for p in ("reserved", "outstanding", "exercised", "available"):
     HAND[f"node:pool.{p}"] = ("new:D1", ["none"], f"Pool {p} (computed identity, cap.pool.balance). {FC}.", "hand: proposed delta " + DELTA["D1"])
@@ -137,7 +138,9 @@ for p in ("reported", "ledger", "delta", "acknowledged"):
     HAND[f"relation:CONTRADICTS.{p}"] = D("universal.027.contradictions-and-ambiguity", f"Part of the contradiction record (both figures, the delta, the acknowledgement). {FC}.", f"hand: carried from tracn.update relation:CONTRADICTS.{p} (same definition).")
 
 # Generator rows Cap overrides (the rule fires, but the meaning differs).
-OVERRIDE = {"node approval", "relation APPROVED_BY", "node:instrument.kind"}
+OVERRIDE = {"node approval", "relation APPROVED_BY", "node:instrument.kind",
+            # the 2026-10-04 trim of 'new' rows that map to an existing definition
+            "node valuation", "node:valuation.fmvPerCommon", "node:holding.fdBasis", "node:instrument.purchaseAmount"}
 
 
 def key(part, r):
@@ -179,13 +182,13 @@ def main():
     m["concept"]["notes"] = ("Authored for bin-concept-cap: tools/mapping_skeleton.py pre-filled the 'generator:' rows (v2 rules + --carry from "
                              "tracn.update); 'hand:' rows are judgments from plans/research/cap/GRAPH-SKETCH.md and QUESTIONS.md "
                              "(inputs/fill_mapping.py). Every row feeds none. Person holders, grants, approvals, scenarios, statements, "
-                             "packets, questions and every room id or hash are private-only. 'new' rows are the five proposed tracn-api "
-                             "deltas Δ1-Δ5 (pool, convertible terms, preference stack, 409A FMV, FD basis), dev_branch not-started.")
+                             "packets, questions and every room id or hash are private-only. 'new' rows are the three proposed tracn-api "
+                             "deltas Δ1-Δ3 (pool, convertible terms, preference stack), dev_branch not-started; Δ4 and Δ5 were withdrawn on review (organization.036, organization.009).")
     m["pcvc_impact"] = {
         "memory_schema": "none: Cap adds no PCVC memory kind; every row is private memory (future app.privacy_memory_node / app.privacy_memory_relation). Owner-attested holdings may later land in app.canonical_entity_claims with origin_kind first-party-attestation, never in pcvc.* or PCVCEligibleMemory (privateInfluenced true).",
         "possible_memory_return_shape": "none: Cap dispatches no research requirement.",
-        "expectations": "No holder, share count, %, term, FMV or approval in any dispatch or in Neo4j; pcvcSavedWrites 0 (graph.schema.json). The five 'new' rows are Entity Intelligence catalogue proposals (Δ1-Δ5) for the tracn-api owner, not memory changes.",
-        "dev_branch": "not-started (owner: tracn-api contracts/pcvc/** decides Δ1-Δ5; decision D6)",
+        "expectations": "No holder, share count, %, term, FMV or approval in any dispatch or in Neo4j; pcvcSavedWrites 0 (graph.schema.json). The 20 'new' rows are Entity Intelligence catalogue proposals (Δ1-Δ3) for the tracn-api owner, not memory changes.",
+        "dev_branch": "not-started (owner: tracn-api contracts/pcvc/** decides Δ1-Δ3; decision D6)",
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(m, indent=2, ensure_ascii=False) + "\n")
