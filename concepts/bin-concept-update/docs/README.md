@@ -15,6 +15,8 @@ references: [UPD-001, UPD-010, UPD-020, UPD-100, UPD-102, UPD-103, UPD-206]
 
 After the VDR closes a round, the founder owes investors a monthly or quarterly update and every fund owes its LPs a portfolio report. Today both are an email with a KPI table nobody can check, retyped once by the founder and again by each fund. **Update compiles one sealed update packet** (JSON + CSV + PDF with charts) from the same Current Context the VDR used, and projects the same certified figures into a **view per reader**: the founder, each investor of record, each fund's LP roll-up, and an observer. Nobody retypes a figure, and a figure that changed is printed as a change, never edited.
 
+In plain words: the **VDR** is the virtual data room the round closed in; **Current Context** is the room's graph of figures, each with its evidence; a **certificate** is a check that a figure equals what a pinned export (a file fixed by its sha256) says. The incumbent is the hand-typed update email, often sent from an investor-update tool such as Visible, and each fund's own LP report, built on portfolio tools such as Dealum ([design/Visible-and-Dealum-to-TRACN.md](design/Visible-and-Dealum-to-TRACN.md)). The founder is asked only what nobody else can answer: 5 of the 28 questions (the cut-off, the contradiction acknowledgements and the three asks). The other 23 answer themselves from memory, certificates and circuits, and the founder confirms or adds to them ([schemas/questions.catalog.json](schemas/questions.catalog.json)).
+
 Workspace memory after the seal: *Ferrow Systems Inc. (SYNTHETIC), 2026-Q3, quarterly, sealed v1, 17 of 17 required, 4 contradictions kept with their deltas, 20 of 20 canvas values equal their certificates, 3 holders, 3 asks (one carried from Q2).*
 
 Every figure here is **SYNTHETIC**: a fictional company (Ferrow Systems Inc.) and three fictional holders (Larkspur Seed Fund I, Cobalt Ridge Ventures II, Harbor Angels 2026). No xAI call was made; Mode 3 is a labelled replay fixture.
@@ -96,6 +98,7 @@ The aha for the investor is not the chart. It is that the runway they read is th
 | Roles | [schemas/roles.catalog.csv](schemas/roles.catalog.csv) | 9 roles × 11 boolean capabilities, with the rule that enforces each |
 | Visibility | [schemas/visibility.catalog.csv](schemas/visibility.catalog.csv) | 24 packet sections × 4 reader roles (full, own, pointer, count, hidden) |
 | Packet face | [schemas/packet-schema.json](schemas/packet-schema.json) | 28 slots with element templates (`{cur}`, `{prior}`) so any cadence reuses them |
+| Questions | [schemas/questions.catalog.json](schemas/questions.catalog.json) (question-callback v1.1; `inputs/make_questions.py`, `inputs/check_questions.py`) | 28 questions with callback token, route, trust transitions, failures and tests; 5 user-visible; axioms 1–5 checked |
 | Probes | [schemas/probes.catalog.json](schemas/probes.catalog.json), [probe-routing.json](schemas/probe-routing.json) | 41 hidden checks, one route each |
 | Guide | [schemas/guide.catalog.json](schemas/guide.catalog.json) | 28 cards: oneLine, why, answerShape, example, rules, pitfalls, whoMoves, doneWhen |
 | Graph grammar | [schemas/graph.schema.json](schemas/graph.schema.json), [entities.csv](schemas/entities.csv) | 14 kinds, properties, collapse keys, verbs, ends, bans |

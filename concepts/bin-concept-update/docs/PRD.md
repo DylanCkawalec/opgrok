@@ -32,6 +32,19 @@ After a round closes, the founder owes investors an update every month or quarte
 
 The bet: **a founder will send a sealed packet instead of an email if it costs less effort than the email**, because the figures compute themselves from the exports the founder already has, and **an investor will prefer it** because every figure names its certificate and every change prints as a change.
 
+## Investor questions
+The questions a seed or Series A investor would ask, answered from this concept's evidence. Where the answer is not known, it says so.
+
+| Question | Answer | Status |
+|---|---|---|
+| Why now? | Inside TRACN: the VDR room already seals the close's Current Context, so the first update after a close starts from sealed bytes, not a blank email (S6: 13 of 17 required slots filled for the founder). Outside, dated: ILPA released an updated Reporting Template and a new Performance Template in January 2025, and the Reporting Template is expected from the Q1 2026 reporting period for funds still in their investment period ([ilpa.org, ILPA Reporting Template](https://ilpa.org/industry-guidance/templates-standards-model-documents/ilpa-templates-hub/ilpa-reporting-template/)). That raises the bar for fund-level quarterly reporting. It covers fund fees, expenses and performance, not portfolio-company KPIs, and adoption is voluntary. Update's LP roll-up uses ILPA-analog field names; it is not an ILPA template. | Answered |
+| Why this wedge? | The period right after a close. The investor has just relied on the VDR figures, so the first update is a reconciliation against them: the ARR the data room showed against 12 × live MRR, the last printed runway against the restated one. A hand-typed email cannot show that reconciliation. | Answered (README §The aha) |
+| Who pays, and how much? | Hypothesis: the company pays for the room as part of TRACN, because the founder saves the time; a fund may pay for the LP roll-up side. **No price is set.** No pricing research has been done for this concept, so no number is stated. | **Unproven** |
+| What is defensible? | The history compounds per company. Each sealed packet is recalled by hash as the next period's reconciliation target (S14), and the sealed VDR artifact is the first. The certificates and the reader views (S10) are mechanisms, and anyone can copy those. A competitor without the sealed history has nothing to reconcile against. | Argued, not measured |
+| Why is this not just a feature of the incumbent? | An update tool can add a "source" column. The reconciliation needs the sealed VDR artifact and the last sealed packet, by hash, in the company's private memory (APP-MATRIX §Final layer). Those live in TRACN's rooms, not in an email tool. | Argued, not measured |
+| What is the first customer's aha, and how fast does it come? | In the first room after the close: at the first Build, the room prints the 4 contradictions (runway, June cash, Q2 runway, VDR ARR) with both figures and the deltas, before any investor asks. How fast in minutes is not measured: S8 is a proxy (5 owner decisions, 0 KPIs typed). | Mechanism shown on fixtures; time is a target |
+| What has to be true, and what is still unproven? | (1) A founder sends a sealed packet when it costs less effort than an email: untested (S8 timing, Acceptance gate 1). (2) Investors read and value the certificates: untested (S15). (3) Live bank and billing feeds exist: not built (§The road to success). (4) Real identity behind owner-only writes: not built (U01). | **Unproven**, listed |
+
 ## Solution
 Update compiles the update as a **sealed packet**, a deterministic projection of the same Current Context the VDR used. One Mode 2 crate (`opgrok-concept-update-kpi`) computes every derived KPI from the owner's pinned exports, at either cadence: burn, runway, growth (QoQ or MoM), the period roll-up, the cash roll-forward, and three reconciliations (the founder's stated figures, the last sealed update, the sealed VDR packet). One Mode 1 binary (`bin-concept-update`, a library plus a CLI) certifies each checkable claim against those pinned files, projects trust onto the ERD, **cross-checks every canvas value against its certificate**, gates the face, and writes the packet (JSON, CSV, PDF with charts), one **view per reader**, the LP roll-up, and a sealed pack.
 
@@ -56,6 +69,8 @@ Fourteen kinds from `schemas/entities.csv`: company, process (the update room), 
 
 ## Questions (the face)
 28 questions, 17 required ([schemas/slots.catalog.csv](schemas/slots.catalog.csv)). R = required for the seal. `complete when` is the exact rule the gate applies.
+
+Who answers each question is set in [schemas/questions.catalog.json](schemas/questions.catalog.json) (question-callback contract v1.1), from the probe routes. Five are put to the founder because only the owner can answer them: the cut-off (slot 4), the contradiction acknowledgements (slot 19) and the three asks (slots 21–23). The other 23 are answered by memory, certificates, circuits or the helper. The founder sees each as a result to confirm or enrich, never as a blank question. The ledger lock (slot 28) is an owner-only write, but it is not a separate question: the founder makes it as part of dropping the export (golden path step 2), and a certificate checks its hash.
 
 | # | Slot | R | Entities | Sufficient relation | Complete when | Default helper (PCVC-tagged) |
 |---|---|---|---|---|---|---|
