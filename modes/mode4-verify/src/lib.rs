@@ -174,6 +174,9 @@ fn csv_rows(text: &str) -> Result<Vec<Vec<String>>, String> {
         .collect())
 }
 
+/// Gap markers `opgrok-mode-gate concept new` writes into the standards docs; Q6 fails on any.
+pub const TODO_MARKERS: &[&str] = &["TODO-fill", "TODO-justify", "TODO-judgment"];
+
 /// Files of the concept that would be proposed (docs/** minus the parity report folder `out/mode4`).
 fn proposed(concept: &Path) -> Result<Vec<TreeEntry>, String> {
     let all = baseline::list_tree(&concept.join("docs")).map_err(|e| format!("list docs: {e}"))?;
@@ -1049,8 +1052,18 @@ pub fn verify(o: &Options) -> Result<Report, String> {
         if b.windows(13).any(|w| w == b"SCAFFOLD-STUB") {
             q6.fail(format!("docs/{} is still a scaffold stub", e.path));
         }
+        // Standards-doc gaps written by `concept new` (PIPE-FIT, IMPLEMENTATION, JUDGES,
+        // MAPPING, shelfBans proposal, questions catalog stub).
+        for m in TODO_MARKERS {
+            if b.windows(m.len()).any(|w| w == m.as_bytes()) {
+                q6.fail(format!("docs/{} still has a {m} marker", e.path));
+            }
+        }
     }
-    q6.detail = format!("{scanned} proposed files scanned for SCAFFOLD-STUB");
+    q6.detail = format!(
+        "{scanned} proposed files scanned for SCAFFOLD-STUB and {}",
+        TODO_MARKERS.join(", ")
+    );
     checks.push(q6);
 
     // ---------------- S0 Mode 2 circuits (D-1..D-12) ----------------
@@ -1653,6 +1666,29 @@ mod tests {
         assert_eq!(
             check(&r, "Q6")["items"].as_array().unwrap().len(),
             2,
+            "{}",
+            r.markdown
+        );
+    }
+
+    #[test]
+    fn synthetic_concept_todo_marker_left_fails() {
+        let fx = Fx::new();
+        let r0 = verify(&fx.opts()).unwrap();
+        let before = check(&r0, "Q6")["items"].as_array().unwrap().len();
+        for (i, m) in TODO_MARKERS.iter().enumerate() {
+            std::fs::write(
+                fx.concept.join(format!("docs/GAP{i}.md")),
+                format!("# gap\n| R1 | x | {m}: why |\n"),
+            )
+            .unwrap();
+        }
+        let r = verify(&fx.opts()).unwrap();
+        assert!(!r.ready);
+        assert_eq!(check(&r, "Q6")["pass"], false, "{}", r.markdown);
+        assert_eq!(
+            check(&r, "Q6")["items"].as_array().unwrap().len(),
+            before + TODO_MARKERS.len(),
             "{}",
             r.markdown
         );

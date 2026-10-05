@@ -1,6 +1,7 @@
 //! `opgrok-mode-gate check | roadmap-md [--check]`, run from the repo root.
 
 mod scaffold;
+mod scaffold_extras;
 
 use opgrok_mode_gate::*;
 use serde_json::Value;
@@ -355,7 +356,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            eprintln!("usage: opgrok-mode-gate check | roadmap-md [--check] | xai-audit | proofs status [--write [--promote]] | concept new <APP> --baseline <APPENDIX> [--like <app>] [--into <dir>] (a new APP gets the generic S0 starter definition + a Mode 2 suite run in docs/out/mode2/) | concept pin <concept-dir> --baseline <APPENDIX> | concept layout --baseline <APPENDIX> [--write]\n       (run from repo root or set SUPERGROK_REPO)");
+            eprintln!("usage: opgrok-mode-gate check | roadmap-md [--check] | xai-audit | proofs status [--write [--promote]] | concept new <APP> --baseline <APPENDIX> [--like <app>] [--into <dir>] [--mapped-at YYYY-MM-DD] [--standards <dir>] [--carry <MAPPING.json>]... (a new APP gets the generic S0 starter definition + a Mode 2 suite run in docs/out/mode2/, plus docs/pcvc/MAPPING.json, PIPE-FIT.md, IMPLEMENTATION.md, pcvc/SHELF-BANS.proposal.json, JUDGES.md, schemas/questions.catalog.json) | concept derive <concept-dir> pipe-fit|shelf-bans|interfaces | concept pin <concept-dir> --baseline <APPENDIX> | concept layout --baseline <APPENDIX> [--write]\n       (run from repo root or set SUPERGROK_REPO)");
             ExitCode::from(1)
         }
     }
