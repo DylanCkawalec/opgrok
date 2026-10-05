@@ -55,26 +55,24 @@
   },
   "input": {
     "saved": {
-      "n.kpi.m03.arr": "$1,488,000",
-      "n.kpi.m03.cash": "$6,541,700",
-      "n.kpi.m03.headcount": "14",
-      "n.kpi.m08.cash": "$5,088,600",
-      "n.kpi.m08.mrr": "$155,100",
-      "n.kpi.m08.runway": "16.7 months",
-      "n.kpi.m09.arr": "$1,960,800",
-      "n.kpi.m09.burn": "$303,033",
-      "n.kpi.m09.cash": "$4,802,900",
-      "n.kpi.m09.customers": "67",
-      "n.kpi.m09.growth": "5.4%",
-      "n.kpi.m09.headcount": "22",
-      "n.kpi.m09.mrr": "$163,400",
-      "n.kpi.m09.revenue": "$167,300",
-      "n.kpi.m09.runway": "15.8 months",
+      "n.kpi.q1.arr": "$1,488,000",
+      "n.kpi.q1.cash": "$6,541,700",
+      "n.kpi.q1.headcount": "14",
+      "n.kpi.q2.cash": "$5,712,000",
+      "n.kpi.q2.mrr": "$141,900",
+      "n.kpi.q2.runway": "20.6 months",
+      "n.kpi.q3.arr": "$1,960,800",
+      "n.kpi.q3.burn": "$303,033",
+      "n.kpi.q3.customers": "67",
+      "n.kpi.q3.growth": "15.2%",
+      "n.kpi.q3.headcount": "22",
+      "n.kpi.q3.mrr": "$163,400",
+      "n.kpi.q3.revenue": "$479,400",
       "n.ms.pilot": "Paid pilot signed with a regional cold-chain fleet operator 2026-09-22",
       "n.ms.soc2": "SOC 2 Type I report issued 2026-08-14",
-      "n.pv.m08.cash": "$5,088,600",
-      "n.pv.m08.mrr": "$155,100",
-      "n.pv.m08.runway": "16.7 months",
+      "n.pv.q2.cash": "$5,712,000",
+      "n.pv.q2.mrr": "$141,900",
+      "n.pv.q2.runway": "20.6 months",
       "n.pv.vdr.arr": "$1,488,000",
       "n.pv.vdr.cash": "$6,541,700",
       "n.pv.vdr.headcount": "14"
@@ -91,11 +89,11 @@
       "The June cash figure in our Q2 update was restated against the bank statement; both figures stay on the record.",
       "We added 67 paying customers [n.kpi.q3.customers]."
     ],
-    "source": "pred-005b98405871b50e"
+    "source": "pred-38bfd0eaf34c7ff1"
   },
   "output": {
-    "passed": 3,
-    "rejected": 7,
+    "passed": 7,
+    "rejected": 3,
     "scans": [
       {
         "cites": [
@@ -106,8 +104,8 @@
           "$163,400",
           "$1,960,800"
         ],
-        "pass": false,
-        "reason": "cites a node that is not Saved: [\"n.kpi.q3.mrr\", \"n.kpi.q3.arr\"]",
+        "pass": true,
+        "reason": "every figure quotes a cited Saved node",
         "sentence": "MRR closed the quarter at $163,400 [n.kpi.q3.mrr], an ARR run-rate of $1,960,800 [n.kpi.q3.arr]."
       },
       {
@@ -117,8 +115,8 @@
         "numerals": [
           "15.2%"
         ],
-        "pass": false,
-        "reason": "cites a node that is not Saved: [\"n.kpi.q3.growth\"]",
+        "pass": true,
+        "reason": "every figure quotes a cited Saved node",
         "sentence": "MRR grew 15.2% quarter over quarter [n.kpi.q3.growth]."
       },
       {
@@ -170,8 +168,8 @@
           "n.kpi.q3.burn"
         ],
         "numerals": [],
-        "pass": false,
-        "reason": "cites a node that is not Saved: [\"n.kpi.q3.burn\"]",
+        "pass": true,
+        "reason": "prose without figures",
         "sentence": "Burn stepped up in August with two senior hires and the annual insurance prepayment [n.kpi.q3.burn]."
       },
       {
@@ -199,8 +197,8 @@
         "numerals": [
           "67"
         ],
-        "pass": false,
-        "reason": "cites a node that is not Saved: [\"n.kpi.q3.customers\"]",
+        "pass": true,
+        "reason": "every figure quotes a cited Saved node",
         "sentence": "We added 67 paying customers [n.kpi.q3.customers]."
       }
     ]
@@ -216,17 +214,17 @@
   ],
   "staging": null,
   "guidance": {
-    "summary": "3 of 10 helper sentence(s) pass; rejected sentences never reach the packet",
+    "summary": "7 of 10 helper sentence(s) pass; rejected sentences never reach the packet",
     "next_actions": [],
     "read_first": []
   },
   "telemetry": {
-    "run_id": "update.narrative.numerals_scan-pred-005b98405871b50e",
+    "run_id": "update.narrative.numerals_scan-pred-38bfd0eaf34c7ff1",
     "latency_class": "local-compute",
     "wall_time_us": 0,
     "transitions": [],
     "counters": {},
     "notes": []
   },
-  "content_hash": "sha256:e69b80209c90ea70230d16c28f6f8caf589706487b57a966f22ce24aed5219be"
+  "content_hash": "sha256:d3c9a2816840f0c3ac8d9845e4ee56afc518460cd0c42eaabe95dbdd735cbf81"
 }
