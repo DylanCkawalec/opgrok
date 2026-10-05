@@ -1,19 +1,39 @@
 {
-  "$comment": "SCAFFOLD-STUB: machine-readable bans for this app (A-BANS). List any verb, kind, property, origin or letter token the app forbids; the S0 m2.ban.scan circuit enforces them.",
+  "note": "Machine-readable bans for Cap (A-BANS). m2.ban.scan enforces them; the prose source is docs/RISKS.md section 1 and docs/PRD.md 'Refuses'.",
+  "verbs": [
+    "AVERAGE",
+    "WRITE_PUBLIC",
+    "RESTATE_SILENT",
+    "ESTIMATE",
+    "CONVERT_SILENT",
+    "TYPE_FD",
+    "VALUE_OPINION"
+  ],
   "kinds": [],
-  "numberRefs": "numberRefs",
-  "origins": [
-    "model"
-  ],
-  "ownerOnly": [],
   "properties": [
-    "average"
+    "average",
+    "blended",
+    "estimate",
+    "fdTyped"
   ],
-  "textProperties": [
-    "wordingNorm"
+  "origins": [
+    "model",
+    "pcvc"
   ],
   "tokens": [
-    "guaranteed"
+    "approximately",
+    "roughly",
+    "estimated",
+    "official stock ledger",
+    "system of record",
+    "audit-ready",
+    "legally accurate",
+    "409A compliant"
   ],
-  "verbs": []
+  "ownerOnly": [],
+  "numberRefs": "numberRefs",
+  "textProperties": [
+    "answer",
+    "assumptions"
+  ]
 }
