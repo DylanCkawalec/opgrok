@@ -12,50 +12,84 @@ sys.path.insert(0, HERE)
 import tracn100_data as D  # noqa: E402
 
 E = lambda s: html.escape(str(s), quote=True)
-WK_SHORT = {0: "Built", 1: "W1", 2: "W2", 3: "W3", 4: "W4"}
+WK_SHORT = {0: "Built", 1: "W1", 2: "W2", 3: "W3", 4: "W4", 5: "Wave 2"}
 
 
 def wave_of(i):
     return 1 if i <= 25 else (2 if i <= 60 else 3)
 
 
+def ranks():
+    """priority_rank, unique 1-100. Wave 1: the slot. Wave 2: the two alternates first, then id order,
+    merged apps last. Wave 3: id order. Ids never change; only rank, slot, wave and week move."""
+    w2 = sorted([i for (i, *_r) in D.LATER if wave_of(i) == 2] + D.MOVED_TO_WAVE2 + list(D.MERGED))
+    w2 = D.ALTERNATES + [i for i in w2 if i not in D.ALTERNATES and i not in D.MERGED] + sorted(D.MERGED)
+    w3 = sorted(i for (i, *_r) in D.LATER if wave_of(i) == 3)
+    order = D.WAVE1_ORDER + w2 + w3
+    assert sorted(order) == list(range(1, 101))
+    return {i: n for n, i in enumerate(order, start=1)}
+
+
+def week_label(a):
+    if a["wave"] != 1:
+        return "Wave 2 (after Nov 3, 2026)"
+    return D.WEEKS[a["week"]]
+
+
 def registry():
+    rk = ranks()
     entries = []
-    for a in D.TOP25:
+    for a in D.APPS:
         entries.append(dict(
             id=a["id"], slug=a["slug"], app=a["name"], full_name=a["full"], category=a["category"],
             replaces=a["incumbents"], incumbent_note=a["incumbent_note"], deliverable=a["deliverable"],
             actors=a["actors"], core_entities=a["entities"], submits_to=a["submits"],
-            wave=1, priority_rank=a["id"], status=a["status"], status_detail=a["status_detail"],
-            target_week=(None if a["week"] == 0 else a["week"]), target_week_label=D.WEEKS[a["week"]],
+            wave=a["wave"], slot=a["slot"], priority_rank=rk[a["id"]], status=a["status"], status_detail=a["status_detail"],
+            merged_into=a.get("merged_into"), absorbs=a.get("absorbs", []), alternate=False,
+            target_week=(a["week"] if a["wave"] == 1 and a["week"] else None), target_week_label=week_label(a),
+            target_date=a.get("date"),
             compounds_on=a["compounds"], thesis=a["thesis"],
             key_questions=[dict(id=q[0], text=q[1], who=q[2], user_visible=q[3], source_class=q[4]) for q in a["questions"]],
+            must_haves=a.get("must", []), lineup_note=a.get("lineup", ""),
             mode1_gates=a["m1"], mode2_gates=a["m2"], judges=a["judges"],
             measured_facts=a["facts"],
         ))
     for (i, name, cat, inc, deliv, actors, ents, subs, thesis) in D.LATER:
         entries.append(dict(
             id=i, slug=re.sub(r"[^a-z0-9]+", "", name.lower()), app=name, full_name=name, category=cat,
-            replaces=inc, incumbent_note="", deliverable=deliv, actors=actors, core_entities=ents,
-            submits_to=subs, wave=wave_of(i), priority_rank=i, status="planned",
-            status_detail="Planned for wave %d; not started." % wave_of(i), target_week=None,
-            target_week_label="Wave %d (after Nov 3, 2026)" % wave_of(i), compounds_on=[], thesis=thesis,
-            key_questions=[], mode1_gates=[], mode2_gates=[], judges="Not run (planned).", measured_facts=[],
+            replaces=inc, incumbent_note=D.LATER_NOTES.get(i, ""), deliverable=deliv, actors=actors, core_entities=ents,
+            submits_to=subs, wave=wave_of(i), slot=None, priority_rank=rk[i], status="planned",
+            status_detail=("Wave-1 alternate; planned for wave 2 unless a wave-1 app slips." if i in D.ALTERNATES
+                           else "Planned for wave %d; not started." % wave_of(i)),
+            merged_into=None, absorbs=[], alternate=(i in D.ALTERNATES), target_week=None,
+            target_week_label="Wave %d (after Nov 3, 2026)" % wave_of(i), target_date=None, compounds_on=[], thesis=thesis,
+            key_questions=[], must_haves=[], lineup_note="", mode1_gates=[], mode2_gates=[], judges="Not run (planned).", measured_facts=[],
         ))
+    entries.sort(key=lambda e: e["id"])
     assert [e["id"] for e in entries] == list(range(1, 101))
+    assert sorted(e["priority_rank"] for e in entries) == list(range(1, 101))
+    assert sorted(e["slot"] for e in entries if e["wave"] == 1) == list(range(1, 26))
     return dict(
         spec="tracn.gold100.registry.v1", version=D.VERSION, date=D.DATE,
         owner="Dylan Kawalec (CTO, TRACN)", window=dict(start="2026-10-04", end="2026-11-03", tz="America/Los_Angeles"),
         goal="25 apps at high quality in 30 days; quality before count",
-        counts=dict(total=len(entries), wave1=25, wave2=35, wave3=40,
+        counts=dict(total=len(entries), wave1=sum(e["wave"] == 1 for e in entries),
+                    wave2=sum(e["wave"] == 2 for e in entries), wave3=sum(e["wave"] == 3 for e in entries),
                     built=sum(e["status"] == "built" for e in entries),
                     in_progress=sum(e["status"] == "in progress" for e in entries),
-                    planned=sum(e["status"] == "planned" for e in entries)),
+                    planned=sum(e["status"] == "planned" for e in entries),
+                    merged=sum(e["status"] == "merged" for e in entries)),
+        wave1_order=D.WAVE1_ORDER, alternates=D.ALTERNATES, cut_rule=D.CUT_RULE,
+        positioning=D.POSITIONING, lineup_revision=D.LINEUP_REVISION,
         field_notes=dict(
-            status="built | in progress | planned. Apps 1-6 are the sealed APPENDIX baseline; app 7 is APPENDIX parity READY on the box; work goes no further than the master Drive folder.",
+            id="Stable forever: an app keeps its id when its slot, rank, wave or week changes.",
+            slot="Wave-1 build slot 1-25 (null outside wave 1); wave1_order lists the ids in slot order.",
+            priority_rank="Unique 1-100: wave 1 = slot; wave 2 = alternates, then id order, merged apps last; wave 3 = id order.",
+            status="built | in progress | planned | merged. Apps 1-6 are the sealed APPENDIX baseline; app 7 is APPENDIX parity READY on the box; work goes no further than the master Drive folder. A merged app's job lives in merged_into.",
             replaces="Real, named products. 'Planner's assignment' in incumbent_note means the baseline names the job, not a product.",
             measured_facts="Only numbers read from files on the box. Planned apps have none.",
             key_questions="(id, text, who, user_visible, source_class) under the question callback contract; planned apps list targets.",
+            must_haves="Targets from the Oct 4 lineup review; never results.",
         ),
         categories=D.CATEGORIES, apps=entries,
     )
@@ -72,25 +106,40 @@ def splice_md(path, top_md, later_md):
     open(path, "w", encoding="utf-8").write(s)
 
 
+def later_name(e):
+    if e["status"] == "merged":
+        return "%s (merged into %d %s)" % (e["app"], e["merged_into"], next(x["app"] for x in REG_APPS if x["id"] == e["merged_into"]))
+    if e["id"] in D.MOVED_TO_WAVE2:
+        return "%s (moved out of wave 1, Oct 4)" % e["app"]
+    if e["alternate"]:
+        return "%s (wave-1 alternate)" % e["app"]
+    return e["app"]
+
+
+REG_APPS = []
+
+
 def md_tables(reg):
-    rows = ["| # | App | Replaces | Deliverable | Status | Week | Reads from |", "|---|---|---|---|---|---|---|"]
-    for e in reg["apps"][:25]:
+    REG_APPS[:] = reg["apps"]
+    rows = ["| Slot | Id | App | Replaces | Deliverable | Status | Week | Reads from |", "|---|---|---|---|---|---|---|---|"]
+    w1 = sorted((e for e in reg["apps"] if e["wave"] == 1), key=lambda e: e["slot"])
+    for e in w1:
         reads = ", ".join(str(c) for c in e["compounds_on"]) or "-"
-        rows.append("| %d | **%s** | %s | %s | %s | %s | %s |" % (
-            e["id"], e["app"], "; ".join(e["replaces"]), e["deliverable"].split(". ")[0].rstrip(".") + ".",
+        rows.append("| %d | %d | **%s** | %s | %s | %s | %s | %s |" % (
+            e["slot"], e["id"], e["app"], "; ".join(e["replaces"]), e["deliverable"].split(". ")[0].rstrip(".") + ".",
             e["status"], e["target_week_label"], reads))
     top = "\n".join(rows) + "\n"
     out = []
     for w in (2, 3):
-        out.append("**Wave %d** (%s)\n" % (w, "26-60" if w == 2 else "61-100"))
+        out.append("**Wave %d** (%s)\n" % (w, "26-60 less the five promoted on Oct 4, plus 16, 17, 19, 22, 24" if w == 2 else "61-100"))
         for cat in D.CATEGORIES:
-            es = [e for e in reg["apps"] if e["wave"] == w and e["category"] == cat]
+            es = sorted((e for e in reg["apps"] if e["wave"] == w and e["category"] == cat), key=lambda e: e["priority_rank"])
             if not es:
                 continue
             out.append("*%s*\n" % cat)
             out.append("| # | App | Replaces | Deliverable |\n|---|---|---|---|")
             for e in es:
-                out.append("| %d | %s | %s | %s |" % (e["id"], e["app"], "; ".join(e["replaces"]), e["deliverable"]))
+                out.append("| %d | %s | %s | %s |" % (e["id"], later_name(e), "; ".join(e["replaces"]), e["deliverable"]))
             out.append("")
     return top, "\n".join(out) + "\n"
 
@@ -151,7 +200,19 @@ def status_html(a):
         return "<mark>built</mark> (sealed baseline)"
     if a["status"] == "built":
         return "<mark>built</mark>, APPENDIX parity READY, on the box and the master Drive folder"
+    if a["status"] == "in progress":
+        return "<mark>in progress</mark> (does not count yet)"
+    if a["status"] == "merged":
+        return "<mark>merged</mark> into app %02d" % a["merged_into"]
+    if a["wave"] != 1:
+        return "planned for wave 2"
     return "planned (target)"
+
+
+def slot_label(a):
+    if a["wave"] == 1:
+        return "Slot %02d &middot; app %02d" % (a["slot"], a["id"])
+    return "App %02d (wave 2)" % a["id"]
 
 
 def callback_html(c):
@@ -186,14 +247,19 @@ def app_html(a):
     stage = a["stage"]
     if stage is None:
         prog = "not applicable (sealed baseline)"
+    elif a["status"] == "in progress":
+        prog = "in progress; stage not recorded in the registry (see STATE.md and the concept's PASS-LOG)"
+    elif a["status"] == "merged" or a["wave"] != 1:
+        prog = "not scheduled (wave 2)"
     else:
         prog = '<progress max="10" value="%d">%d of 10</progress> %d of 10 stages' % (stage, stage, stage)
-    card = table("Card: app %02d %s" % (i, E(a["name"])), ["Field", "Value"], [
+    card = table("Card: %s %s" % (slot_label(a), E(a["name"])), ["Field", "Value"], [
+        ("Slot and id", "%s (the id never changes)" % slot_label(a)),
         ("Replaces", inc),
         ("Deliverable", E(a["deliverable"])),
         ("Actors", E(", ".join(a["actors"]))),
         ("Status", status_html(a)),
-        ("Target week", E(D.WEEKS[a["week"]])),
+        ("Target week", E(D.WEEKS[a["week"]]) + (' (<time datetime="%s">%s</time>)' % (a["date"], a["date"]) if a.get("date") else "")),
         ("Pipeline", prog),
     ])
     reads = ", ".join('<a href="#app-%02d">%02d</a>' % (c, c) for c in a["compounds"]) or "none (root)"
@@ -205,14 +271,16 @@ def app_html(a):
     qs += "".join(callback_html(c) for c in D.CALLBACKS.get(i, []))
     gates = det("Mode 1 gates (certificates)", ul([E(x) for x in a["m1"]])) + det("Mode 2 gates (deterministic)", ul([E(x) for x in a["m2"]]))
     facts = ul([E(x) for x in a["facts"]]) if a["facts"] else "<p>No results yet. Everything above is a target.</p>\n"
+    must = (ul([E(x) for x in a["must"]]) if a.get("must") else "<p>None recorded.</p>\n") + (
+        "<p><b>Lineup (Oct 4).</b> <mark>%s</mark></p>\n" % E(a["lineup"]) if a.get("lineup") else "")
     status = "<p>%s</p>\n<p><b>Judges.</b> %s</p>\n<p><b>Measured facts (from files on the box).</b></p>\n%s" % (E(a["status_detail"]), E(a["judges"]), facts)
-    inner = ("<article aria-labelledby=\"%s-h\">\n<h3 id=\"%s-h\">%02d. %s</h3>\n" % (aid, aid, i, E(a["full"])) +
+    inner = ("<article aria-labelledby=\"%s-h\">\n<h3 id=\"%s-h\">%s. %s</h3>\n" % (aid, aid, slot_label(a), E(a["full"])) +
              ip(E(a["thesis"]), "Replace %s with a deliverable compiled from shared Current Context." % inc) + card +
-             det("Problem", problem) + det("Deliverable", deliver) + det("Entities", ents) +
+             det("Problem", problem) + det("Must-haves (Oct 4 review)", must) + det("Deliverable", deliver) + det("Entities", ents) +
              det("Questions (%d)" % len(a["questions"]), qs) + det("Gates", gates) + det("Status", status) +
              "</article>\n")
-    summ = "<b>%02d %s</b>: replaces %s; %s; %s" % (i, E(a["name"]), E(a["incumbents"][0]), E(WK_SHORT[a["week"]]),
-                                                 "<mark>built</mark>" if a["status"] == "built" else "planned")
+    summ = "<b>%s %s</b>: replaces %s; %s; %s" % (slot_label(a), E(a["name"]), E(a["incumbents"][0]), E(WK_SHORT[a["week"]]),
+                                               "<mark>built</mark>" if a["status"] == "built" else E(a["status"]))
     return det(summ, inner, ident=aid)
 
 
@@ -224,6 +292,8 @@ ABBR = {
     "MCP": "Model Context Protocol, how tools connect to agents", "ILPA": "Institutional Limited Partners Association",
     "FD": "fully diluted", "IC": "investment committee", "GTM": "go-to-market", "PT": "Pacific Time",
     "SBOM": "software bill of materials", "RLS": "row-level security",
+    "IPEV": "International Private Equity and Venture Capital Valuation (guidelines board)",
+    "OPM": "option pricing method", "RUV": "roll-up vehicle (AngelList)",
 }
 
 
@@ -243,12 +313,15 @@ def s1():
             ("Answer", "<mark>A live state engine, no new dashboard.</mark> One private Current Context (nodes, relations, properties) that each app projects into a real product's deliverable."),
             ("Unit of product", "One app replaces one named incumbent and emits that incumbent's deliverable: a letter, a packet, a certificate, a map."),
             ("Trust", "A figure is a fact only as a Mode 1 certificate. Generated text is labeled and can never become Saved."),
+            ("Why TRACN wins", "<mark>Not human sign-off alone</mark> (Visible and Affinity ship it). A sealed packet an auditor or LP can verify outside the vendor, typed Absence, and cross-app reconciliation: ownership ties to Cap, KPIs tie to Update."),
         ])
         + det("Why not another dashboard", "<p>A dashboard is one more place state goes stale. TRACN apps write sealed artifacts "
               "into the tools a team already uses (Drive, Slack, a CRM, a fund admin), and every artifact can be traced back to "
               "the node and certificate it came from.</p>\n"
               + det("Why private memory", "<p>The scarce inputs are first-party: the owner's exhibit, model file, ledger lock or "
                     "acknowledgement. They stay on the owner's profile shelf, namespaced by app. A public node is a pointer, never a copy.</p>\n"))
+        + det("<mark>Positioning (Oct 4 lineup review)</mark>", "<p>Every app spec leads with these three, not with <q>human in the loop</q>.</p>\n"
+              + ol([E(x) for x in D.POSITIONING]))
         + det("The product line in one sentence", "<p><b>TRACN PRIVACY APPS</b> are tool-agnostic context tools for entity-intelligent "
               "private memory; each is a deterministic projection of one shared Current Context into a real product's deliverable.</p>\n")
     )
@@ -258,24 +331,34 @@ def s1():
                    body)
 
 
+def w1_names(week):
+    return ", ".join("%s (%02d)" % (E(a["name"]), a["id"]) for a in D.TOP25 if a["week"] == week)
+
+
 def s2(reg):
     c = reg["counts"]
+    weeks = [("Built", 0), ("Week 1", 1), ("Week 2", 2), ("Week 3", 3), ("Week 4", 4)]
+    wrows = []
+    for label, w in weeks:
+        apps = [a for a in D.TOP25 if a["week"] == w]
+        slots = "%02d-%02d" % (apps[0]["slot"], apps[-1]["slot"])
+        wrows.append((label, "slots %s: %s" % (slots, ", ".join(E(a["name"]) for a in apps)), str(len(apps))))
     body = (
         "<p><b>7 of 25 built</b> <meter min=\"0\" max=\"25\" low=\"10\" high=\"20\" optimum=\"25\" value=\"7\">7 of 25</meter> "
         "<progress max=\"25\" value=\"7\">7 of 25</progress></p>\n"
-        "<p><b>GOLD 100:</b> %d built, %d in progress, %d planned <meter min=\"0\" max=\"100\" value=\"%d\">%d of 100</meter></p>\n"
-        % (c["built"], c["in_progress"], c["planned"], c["built"], c["built"])
+        "<p><b>GOLD 100:</b> %d built, %d in progress, %d planned, %d merged <meter min=\"0\" max=\"100\" value=\"%d\">%d of 100</meter></p>\n"
+        % (c["built"], c["in_progress"], c["planned"], c["merged"], c["built"], c["built"])
         + table("The 30-second overview", ["Question", "Answer"], [
-            ("What are we building?", "25 privacy apps by about <time datetime=\"2026-11-03\">Nov 3, 2026</time>, each replacing a real product (Carta, Visible.vc, PitchBook, Klue, DocSend and more) with a deliverable compiled from shared Current Context."),
+            ("What are we building?", "25 privacy apps by about <time datetime=\"2026-11-03\">Nov 3, 2026</time>, each replacing a real product (Carta, Standard Metrics, CB Insights, PitchBook, Affinity, Juniper Square and more) with a deliverable compiled from shared Current Context."),
             ("What is done?", "Apps 1-6 (" + A("VDR") + ", Correction, Desk, Dispute, Preprint, Prior) are the sealed baseline. App 7 Update is APPENDIX parity READY (not PCVC Mode 4): 83 certificates (81 / 1 / 1), usefulness 0.898, 8 of 8 smoke, 178 Rust tests, byte-identical rebuild."),
-            ("What is coming?", "Week 1: the shared contract and apps 8-10 (Cap, Mark, Map). Weeks 2-3: six apps each. Week 4: three apps, then deepening and re-judging."),
-            ("What is happening now?", "<time datetime=\"2026-10-04\">Sun Oct 4</time>: this plan, the registry and this document. Next: the constitution on <time datetime=\"2026-10-05\">Mon Oct 5</time>, including Update's judge panel and a verified Drive sync."),
-            ("What waits on Dylan?", "Approval of the top-25 order and the cut rule; the open decisions in section 12."),
+            ("What is coming?", "Week 1: the shared contract, then " + w1_names(1) + ": Cap in flight, Map (#4) in parallel, Mark only after Cap counts. Week 2: " + w1_names(2) + ". Week 3: " + w1_names(3) + ". Week 4: " + w1_names(4) + ", then deepening and re-judging."),
+            ("What changed?", "<mark>Lineup revision, %s</mark>: Thesis, Battlecard and Board move to wave 2; Warm Path merges into Pipeline and Read Receipt into Raise; Funding Momentum, Market Brief, Waterfall, Reserves and IC Memo join wave 1. Source: <code>%s</code>." % (E(D.LINEUP_REVISION["label"]), E(D.LINEUP_REVISION["source"]))),
+            ("Why we win", "A sealed packet an auditor or LP can verify outside the vendor, typed Absence, and cross-app reconciliation. Human sign-off alone no longer differentiates."),
+            ("What waits on Dylan?", "Review of the Oct 4 lineup revision (made under his standing planning permission; he can reverse it) and the open decisions in section 12."),
         ])
-        + det("Counts by week (targets)", table("Apps by target week", ["Week", "Apps", "Count"], [
-            ("Built", "01-07", "7"), ("Week 1", "08-10", "3"), ("Week 2", "11-16", "6"), ("Week 3", "17-22", "6"), ("Week 4", "23-25", "3")]))
-        + det("Cut rule", "<p>On <time datetime=\"2026-10-25\">Sun Oct 25</time>, if fewer than 16 of the 25 count as done (apps 1-7 plus new apps "
-              "that meet the definition of done), apps 24-25 move to wave 2. The bar does not move.</p>\n")
+        + det("Counts by week (targets)", table("Apps by target week", ["Week", "Apps", "Count"], wrows))
+        + det("Cut rule", "<p>%s</p>\n" % E(D.CUT_RULE).replace("Sun Oct 25", '<time datetime="2026-10-25">Sun Oct 25</time>'))
+        + det("Wave-1 alternates", "<p>If a wave-1 app slips: " + ", ".join('<a href="#wave2">%02d %s</a>' % (i, E(n)) for (i, n, *_r) in D.LATER if i in D.ALTERNATES) + ". Capital Call lets LP Report lock performance; Term Grid feeds Cap instrument terms.</p>\n")
     )
     return section(2, "s2", "The 30-second overview",
                    "Give a reader the whole status in the time it takes to read one screen.",
@@ -450,39 +533,44 @@ def s5():
                    "Let Grok Bot and the supergrok-tracn harness agent work around the clock without ever acting beyond their authority.", body)
 
 
+DAY = {"2026-10-12": "Mon Oct 12", "2026-10-13": "Tue Oct 13", "2026-10-14": "Wed Oct 14", "2026-10-15": "Thu Oct 15",
+       "2026-10-16": "Fri Oct 16", "2026-10-17": "Sat Oct 17", "2026-10-19": "Mon Oct 19", "2026-10-20": "Tue Oct 20",
+       "2026-10-21": "Wed Oct 21", "2026-10-22": "Thu Oct 22", "2026-10-23": "Fri Oct 23", "2026-10-24": "Sat Oct 24",
+       "2026-10-26": "Mon Oct 26", "2026-10-27": "Tue Oct 27", "2026-10-28": "Wed Oct 28"}
+
+
 def s6():
     def wk(title, rows, ident, extra=""):
         return det(title, table(title, ["Date (PT)", "Work", "Exit criterion"], rows) + extra, ident=ident)
     t = lambda d, s: '<time datetime="%s">%s</time>' % (d, s)
+    def build_rows(week):
+        return [(t(a["date"], DAY[a["date"]]), "Slot %02d %s (app %02d)" % (a["slot"], E(a["name"]), a["id"]), "built")
+                for a in D.TOP25 if a["week"] == week]
+    def span(week):
+        apps = [a for a in D.TOP25 if a["week"] == week]
+        return "slots %02d-%02d" % (apps[0]["slot"], apps[-1]["slot"])
     body = (
         "<p>Shifts run hourly at :37. Default day: 06:37-21:37 build shifts on the day's app; 22:37-05:37 judging and deepening "
         "shifts on the previous day's app.</p>\n"
         "<p>Calendar progress: day 1 of 31 <progress max=\"31\" value=\"1\">1 of 31</progress></p>\n"
-        + wk("Week 1: the constitution, then apps 8-10", [
-            (t("2026-10-04", "Sun Oct 4"), "Master plan, registry, this document, SHIFT-LOG", "plan committed; 2530.html on Drive"),
-            (t("2026-10-05", "Mon Oct 5"), "<b>Constitution:</b> contract schema v1, conformance gate spec, JUDGES template, Update's questions under the contract, <b>Update judge panel</b>, Update Drive sync verified", "Update JUDGES.md 4 of 4, or fixes listed"),
-            (t("2026-10-06", "Tue Oct 6"), "App 08 Cap", "gates green on fixtures"),
-            (t("2026-10-07", "Wed Oct 7"), "App 09 Mark", "gates green"),
-            (t("2026-10-08", "Thu Oct 8"), "App 10 Map", "gates green"),
-            (t("2026-10-09", "Fri Oct 9") + " - " + t("2026-10-10", "Sat Oct 10"), "Judge 08-10, fix, APPENDIX parity check, verified Drive sync", "08-10 done (target)"),
+        + wk("Week 1: the constitution, then Cap, Map and Mark", [
+            (t("2026-10-04", "Sun Oct 4"), "Master plan, registry, this document, SHIFT-LOG; Cap build in flight; <mark>lineup revision (7:15 PM PT)</mark>", "plan committed; 2530.html on Drive"),
+            (t("2026-10-05", "Mon Oct 5"), "<b>Constitution:</b> contract schema v1, conformance gate spec, JUDGES template, Update's questions under the contract, <b>Update judge panel</b>, Update Drive sync verified. Cap and Map (#4) continue in parallel", "Update JUDGES.md 4 of 4, or fixes listed"),
+            (t("2026-10-06", "Tue Oct 6"), "Slot 08 Cap (app 08), investor-read scope: ownership per holding and the liquidation-preference stack; judges, seal, Drive sync", "Cap counts (G1-G8, 4 of 4 judges), or Mark waits"),
+            (t("2026-10-07", "Wed Oct 7"), "Slot 09 Map (app 10), built in parallel since Oct 4; judges and Drive sync", "Map ships no later than today"),
+            (t("2026-10-08", "Thu Oct 8") + " - " + t("2026-10-09", "Fri Oct 9"), "Slot 10 Mark (app 09), only after Cap counts", "gates green"),
+            (t("2026-10-10", "Sat Oct 10"), "Judge Mark, fix, APPENDIX parity check, verified Drive sync for slots 08-10", "slots 08-10 done (target)"),
         ], "wk1")
-        + wk("Week 2: six apps", [
+        + wk("Week 2: six apps (" + span(2) + ")", [
             (t("2026-10-11", "Sun Oct 11"), "Shared entity pass (company, person, source collapse keys across apps)", "cross-app collapse test"),
-            (t("2026-10-12", "Mon Oct 12"), "App 11 Coverage", "built"), (t("2026-10-13", "Tue Oct 13"), "App 12 Hiring", "built"),
-            (t("2026-10-14", "Wed Oct 14"), "App 13 Watch", "built"), (t("2026-10-15", "Thu Oct 15"), "App 14 Raise", "built"),
-            (t("2026-10-16", "Fri Oct 16"), "App 15 LP Report", "built"), (t("2026-10-17", "Sat Oct 17"), "App 16 Thesis", "built"),
-        ], "wk2")
-        + wk("Week 3: six apps", [
-            (t("2026-10-18", "Sun Oct 18"), "Re-judge Week 2; APPENDIX parity check for 11-16; early cut-rule check", "11-16 done (target)"),
-            (t("2026-10-19", "Mon Oct 19"), "App 17 Battlecard", "built"), (t("2026-10-20", "Tue Oct 20"), "App 18 Comps", "built"),
-            (t("2026-10-21", "Wed Oct 21"), "App 19 Warm Path", "built"), (t("2026-10-22", "Thu Oct 22"), "App 20 Pipeline", "built"),
-            (t("2026-10-23", "Fri Oct 23"), "App 21 DDQ", "built"), (t("2026-10-24", "Sat Oct 24"), "App 22 Board", "built"),
-        ], "wk3")
-        + wk("Week 4: three apps, then deepening", [
-            (t("2026-10-25", "Sun Oct 25"), "Re-judge Week 3; APPENDIX parity check for 17-22; <b>cut-rule decision</b>", "decision in SHIFT-LOG"),
-            (t("2026-10-26", "Mon Oct 26"), "App 23 Fund Tear", "built"), (t("2026-10-27", "Tue Oct 27"), "App 24 Read Receipt", "built"),
-            (t("2026-10-28", "Wed Oct 28"), "App 25 Syndicate", "built"),
-            (t("2026-10-29", "Thu Oct 29") + " - " + t("2026-10-31", "Sat Oct 31"), "Deepening; cross-app compounding gate; full re-judge of 08-25", "every done app still passes"),
+        ] + build_rows(2), "wk2")
+        + wk("Week 3: six apps (" + span(3) + ")", [
+            (t("2026-10-18", "Sun Oct 18"), "Re-judge Week 2; APPENDIX parity check for " + span(2) + "; early cut-rule check", span(2) + " done (target)"),
+        ] + build_rows(3), "wk3")
+        + wk("Week 4: three apps (" + span(4) + "), then deepening", [
+            (t("2026-10-25", "Sun Oct 25"), "Re-judge Week 3; APPENDIX parity check for " + span(3) + "; <b>cut-rule decision</b> (slots 24-25 move to wave 2 if fewer than 16 count)", "decision in SHIFT-LOG"),
+        ] + build_rows(4) + [
+            (t("2026-10-29", "Thu Oct 29") + " - " + t("2026-10-31", "Sat Oct 31"), "Deepening; cross-app compounding gate; full re-judge of slots 08-25", "every done app still passes"),
         ], "wk4")
         + wk("Close-out", [
             (t("2026-11-01", "Sun Nov 1") + " - " + t("2026-11-03", "Tue Nov 3"), "APPENDIX parity check on all; final verified Drive sync per done app; retrospective; re-rank wave 2", "25 of 25 done (target)"),
@@ -494,17 +582,19 @@ def s6():
 
 
 def s7():
-    groups = [("Built: apps 01-07", 0, "grp-built"), ("Week 1: apps 08-10", 1, "grp-w1"), ("Week 2: apps 11-16", 2, "grp-w2"),
-              ("Week 3: apps 17-22", 3, "grp-w3"), ("Week 4: apps 23-25", 4, "grp-w4")]
-    idx = table("Index of the 25", ["#", "App", "Replaces", "Week"], [
-        ('<a href="#app-%02d">%02d</a>' % (a["id"], a["id"]), E(a["name"]), E("; ".join(a["incumbents"])), E(WK_SHORT[a["week"]]))
-        for a in D.TOP25])
-    body = ("<p>Every app uses the same template: card, then Problem, Deliverable, Entities, Questions (each example question opens "
-            "into its callback fields, then its trust transitions and failure states), Gates and Status. Apps 08-25 are planned: their "
-            "questions, gates and callbacks are <b>targets</b>, and no results are claimed.</p>\n"
-            + det("Index of the 25 (with links)", idx))
-    for title, w, gid in groups:
+    groups = []
+    for w, label, gid in [(0, "Built", "grp-built"), (1, "Week 1", "grp-w1"), (2, "Week 2", "grp-w2"), (3, "Week 3", "grp-w3"), (4, "Week 4", "grp-w4")]:
         apps = [a for a in D.TOP25 if a["week"] == w]
+        groups.append(("%s: slots %02d-%02d" % (label, apps[0]["slot"], apps[-1]["slot"]), apps, gid))
+    groups.append(("<mark>Moved out of wave 1 or merged (Oct 4)</mark>", D.OUT_OF_WAVE1, "grp-out"))
+    idx = table("Index of the 25 (slot order)", ["Slot", "App (id)", "Replaces", "Week"], [
+        ('<a href="#app-%02d">%02d</a>' % (a["id"], a["slot"]), "%s (%02d)" % (E(a["name"]), a["id"]), E("; ".join(a["incumbents"])), E(WK_SHORT[a["week"]]))
+        for a in D.TOP25])
+    body = ("<p>Every app uses the same template: card, then Problem, Must-haves, Deliverable, Entities, Questions (each example question opens "
+            "into its callback fields, then its trust transitions and failure states), Gates and Status. Slots 08-25 are planned or in progress: their "
+            "questions, gates and callbacks are <b>targets</b>, and no results are claimed. A slot is the build order; the app id never changes.</p>\n"
+            + det("Index of the 25 (with links)", idx))
+    for title, apps, gid in groups:
         body += det("<b>%s</b>" % title, "".join(app_html(a) for a in apps), ident=gid)
     return section(7, "s7", "The 25 apps",
                    "Describe each of the 25 apps with one template, from the incumbent it replaces down to each question's callback.",
@@ -512,18 +602,28 @@ def s7():
 
 
 def s8(reg):
+    REG_APPS[:] = reg["apps"]
+    w1 = [e for e in reg["apps"] if e["wave"] == 1]
+    def st(es):
+        n = {}
+        for e in es:
+            n[e["status"]] = n.get(e["status"], 0) + 1
+        return ", ".join("%d %s" % (n[k], k) for k in ("built", "in progress", "planned", "merged") if k in n)
+    w2 = [e for e in reg["apps"] if e["wave"] == 2]
     body = table("GOLD 100 by wave", ["Wave", "Ids", "Count", "Status"], [
-        ("1", "01-25", "25", "7 built, 18 planned"), ("2", "26-60", "35", "planned"), ("3", "61-100", "40", "planned")])
+        ("1", "01-15, 18, 20, 21, 23, 25, 29, 32, 34, 36, 56", str(len(w1)), st(w1)),
+        ("2", "16, 17, 19, 22, 24 and 26-60 less 29, 32, 34, 36, 56", str(len(w2)), st(w2)),
+        ("3", "61-100", str(sum(e["wave"] == 3 for e in reg["apps"])), "planned")])
     for w in (2, 3):
         inner = ""
         for cat in D.CATEGORIES:
-            es = [e for e in reg["apps"] if e["wave"] == w and e["category"] == cat]
+            es = sorted((e for e in reg["apps"] if e["wave"] == w and e["category"] == cat), key=lambda e: e["priority_rank"])
             if not es:
                 continue
-            rows = [(str(e["id"]), "<b>%s</b>" % E(e["app"]), E("; ".join(e["replaces"])), E(e["deliverable"])) for e in es]
+            rows = [(str(e["id"]), "<b>%s</b>" % E(later_name(e)), E("; ".join(e["replaces"])), E(e["deliverable"])) for e in es]
             inner += det("%s (%d)" % (E(cat), len(es)), table("Wave %d: %s" % (w, E(cat)), ["#", "App", "Replaces", "Deliverable"], rows))
-        body += det("<b>Wave %d</b> (%s)" % (w, "26-60" if w == 2 else "61-100"), inner, ident="wave%d" % w)
-    body += "<p>Machine-readable: <code>plans/tracn-100-registry.json</code> (100 entries: id, app, replaces, deliverable, actors, core entities, submits to, wave, rank, status, thesis).</p>\n"
+        body += det("<b>Wave %d</b> (%s)" % (w, "alternates first, then id order, merged last" if w == 2 else "61-100"), inner, ident="wave%d" % w)
+    body += "<p>Machine-readable: <code>plans/tracn-100-registry.json</code> (100 entries: id, slot, app, replaces, deliverable, actors, core entities, submits to, wave, rank, status, must-haves, thesis).</p>\n"
     return section(8, "s8", "The GOLD 100 registry",
                    "Hold the later waves in one place, grouped by category, without distracting from the top 25.",
                    "Keep the next 75 ranked and ready, so wave 2 starts on Nov 4 without a planning gap.", body)
@@ -565,7 +665,7 @@ def s9():
             "</pre>\n<figcaption>Figure 4. Repository and box layout.</figcaption>\n</figure>\n")
     drive = ul(["Master folder <code>tracn-tools-concepts</code>: <code>1fy_nsqVQucLbSbEEpQYxbXa9dyEvLHu0</code>; this document sits at its top level as <code>2530.html</code>. It is the only sync target.",
                 "<code>privacy-apps-concepts</code> is a personal scratch folder for ideas and notes: never a sync target, never the master.",
-                "Concept folders today: <code>bin-concept-update</code>, <code>bin-concept-desk</code>, Correction-plan-concept, Desk-note-concept, Dispute-plan-concept, Preprint-concept, Prior-art-plan-concept, VDR concept.",
+                "Concept folders today: <code>bin-concept-update</code>, <code>bin-concept-desk</code>, <code>bin-concept-cap</code>, Correction-plan-concept, Desk-note-concept, Dispute-plan-concept, Preprint-concept, Prior-art-plan-concept, VDR concept.",
                 "Rule: one folder per concept; uploads without conversion; only stale copies in that folder are trashed; sharing never changes."])
     gw = table("Future TypeScript gateway namespaces (plan 03 §C)", ["Namespace", "Does"], [
         ("<code>session.*</code>", "identity and the MCP handshake"), ("<code>room.*</code>", "the per-app room kernel: face, probes, answer_save, compile, commit, verify, trace"),
@@ -658,11 +758,13 @@ P01 = ["Public-map export: allowed, or private only?", "Certificate members: 3 o
 P03 = ["Mac binary name and Keychain item string.", "Desk fixture privacy.", "Is ARCHITECTURE_MODES private?", "Commit Cargo.lock?",
        "Commit in 5of5 / privacy-apps?", "Push the mode4-changelog branch? (moot: nothing is pushed to the Mac or APPENDIX since Oct 4)", "Certificate members: 3 or 4 (shared with plan 01).",
        "Read gateway/schema/memory.erd.md before the TypeScript hand-off?"]
-P04 = ["Approve the top-25 order and the cut rule (Sun Oct 25).", "Approve planner's-assignment incumbents for Correction, Desk, Dispute, Preprint, Prior.",
+P04 = ["Review the Oct 4 lineup revision (7:15 PM PT; made by supergrok-tracn under standing planning permission; reversible) and the adapted cut rule (Sun Oct 25).", "Approve planner's-assignment incumbents for Correction, Desk, Dispute, Preprint, Prior.",
        "Confirm the Week 1 constitution scope (contract schema, conformance gate, JUDGES template).",
        "Fixture policy: one SYNTHETIC company (Ferrow Systems) across capital apps so compounding is testable."]
 RISKS = [
-    ("Pace: 18 apps in about 24 build days", "Cut rule; fixed judging shifts; count never outranks a failed judge"),
+    ("Pace: 18 apps in about 24 build days", "Cut rule (slots 24-25 move); fixed judging shifts; count never outranks a failed judge"),
+    ("Human sign-off is now table stakes (Visible, Affinity)", "Lead every spec with the sealed, externally verifiable packet, typed Absence and cross-app reconciliation"),
+    ("Mark waits on Cap", "Cap re-scoped to the investor-read job; Mark starts only after Cap counts; Map runs in parallel so Week 1 is not idle"),
     ("Shared-code changes ripple across concepts", "Change shared code only on constitution or deepening days; re-run every APPENDIX parity check"),
     ("c76 fixed-point dependency on the previous source pack", "Add the source_pack parameter in shared Mode 1 code (U13)"),
     ("Synthetic fixtures prove mechanism, not adoption", "Mark measured vs target; real-user sessions are a wave-2 item"),
@@ -690,7 +792,9 @@ def s13(sha):
         ("1.0.0", '<time datetime="2026-10-04">2026-10-04</time>',
          "First edition: plan 04, GOLD 100 registry (100 entries), 25 app containers, governance, calendar, systems, glossary."),
         ("1.0.1", '<time datetime="2026-10-04">2026-10-04</time>',
-         "Rule change (Oct 4, 3:49 PM PT): no writes to the Mac or APPENDIX; the push gate and promotion flow are replaced by the Drive release gate; done = DEFINITION-OF-DONE G1-G8.")])
+         "Rule change (Oct 4, 3:49 PM PT): no writes to the Mac or APPENDIX; the push gate and promotion flow are replaced by the Drive release gate; done = DEFINITION-OF-DONE G1-G8."),
+        ("1.1.0", '<time datetime="2026-10-04">2026-10-04</time>',
+         "<mark>Lineup revision (Oct 4, 7:15 PM PT), from plans/research/LINEUP-REVIEW-2026-10-04.md</mark>: new slots 08-25 (Cap, Map, Mark; Coverage, Funding Momentum, Watch, Comps, LP Report, Syndicate; Hiring, Market Brief, Waterfall, Reserves, Pipeline, DDQ; IC Memo, Fund Tear, Raise). Thesis, Battlecard, Board to wave 2; Warm Path merged into Pipeline, Read Receipt into Raise; alternates Capital Call and Term Grid. Incumbents, compounds, weeks and must-haves updated; positioning added. Ids unchanged; slot is a new field.")])
     how = ol(["Edit the data in <code>plans/tools/tracn100_data.py</code> (apps, weeks, callbacks) or the prose in <code>build_2530.py</code>.",
               "Bump <code>VERSION</code> and <code>DATE</code>; add a changelog row.",
               "Run <kbd>python3 plans/tools/build_2530.py</kbd>; it rewrites the registry JSON, the plan's tables and this page.",
@@ -729,7 +833,7 @@ def page(reg, sha):
     main = ("<main>\n" + s1() + s2(reg) + s3() + s4() + s5() + s6() + s7() + s8(reg) + s9() + s10() + s11() + s12() + s13(sha) + "</main>\n")
     foot = ('<footer>\n<p>TRACN PRIVACY APPS: 2530 &middot; version %s &middot; <time datetime="%s">%s</time> &middot; '
             'generated from <code>plans/tracn-100-registry.json</code> by <code>plans/tools/build_2530.py</code>.</p>\n'
-            '<p>Facts are only numbers read from files on the build box; everything for apps 08-25 is a target. '
+            '<p>Facts are only numbers read from files on the build box; everything for slots 08-25 is a target. '
             'No CSS, no script, no external resources.</p>\n<p><a href="#top">Back to top</a></p>\n</footer>\n</body>\n</html>\n'
             % (D.VERSION, D.DATE, D.DATE))
     return head + cover + nav + main + foot

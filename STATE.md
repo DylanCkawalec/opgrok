@@ -25,13 +25,22 @@ with this page, this page and the rules below win. Unknown means "unverified", n
    proposals only); `pcvcSavedWrites` stays 0.
 6. **Program:** 25 apps in 30 days, quality first. Shifts hourly at :37; check-ins 9:12 AM and 6:12 PM PT;
    2530.html refresh 8:47 PM PT. Four judges per concept; every question has its own callback spec. Cut rule:
-   fewer than 16 done by Oct 25 moves apps 24-25 to the next wave.
+   fewer than 16 done by Oct 25 moves the last two Week 4 apps (slot 24 Fund Tear, slot 25 Raise) to wave 2.
+7. **Lineup revision, Oct 4 2026 7:15 PM PT** (plan 04 §5.1; source
+   `/workspace/bot/plans/research/LINEUP-REVIEW-2026-10-04.md`). Slots 8-25: W1 Cap (8), Map (10), Mark (9);
+   W2 Coverage (11), Funding Momentum (34), Watch (13), Comps (18), LP Report (15), Syndicate (25); W3 Hiring (12),
+   Market Brief (36), Waterfall (32), Reserves (29), Pipeline (20, absorbs Warm Path 19), DDQ (21); W4 IC Memo (56),
+   Fund Tear (23), Raise (14, absorbs Read Receipt 24). Thesis (16), Battlecard (17), Board (22) are wave 2.
+   Alternates: Capital Call (27), Term Grid (31). Registry ids never change; `slot` is the build order.
+   Positioning: a sealed packet anyone can verify outside the vendor, typed Absence, cross-app reconciliation
+   (ownership ties to Cap, KPIs tie to Update); human sign-off alone no longer differentiates.
 
 ## Where things live
 Repo `/workspace/bot/opgrok`, branch `opgrok-modes`. Concepts `concepts/bin-concept-<app>/`. Standards
 `/workspace/bot/supervision/standards/`. Plans `/workspace/bot/plans` (plan 04, registry, 2530.html, SHIFT-LOG are
 also in the repo under `plans/`; the repo copy is the one committed). Research `/workspace/bot/plans/research/<app>/`.
-Shift log: `plans/SHIFT-LOG.md`. Drive folders: Update `1MngDXj5xGT61-5e-zRp6jFi-lkd24YZK`, Desk
+Shift log: `plans/SHIFT-LOG.md`. Work plan through Wed Oct 7:
+[`WORKPLAN-through-2026-10-07.md`](WORKPLAN-through-2026-10-07.md) (`/workspace/bot/opgrok/WORKPLAN-through-2026-10-07.md`). Drive folders: Update `1MngDXj5xGT61-5e-zRp6jFi-lkd24YZK`, Desk
 `1r5tjBXws4Q1m0G6kEK6pmE6qUGw0LE6-`, Cap none yet.
 
 ## Gate status (G1-G8), from evidence at `6ee6f90`
@@ -57,4 +66,6 @@ Shift log: `plans/SHIFT-LOG.md`. Drive folders: Update `1MngDXj5xGT61-5e-zRp6jFi
 3. Desk: PIPE-FIT (G5, G8 §7), IMPLEMENTATION Reuse table (G6), G4 record, G7; then Drive re-sync.
 4. `concept new` scaffolds the gates (landed `b2afdc2`; confirm on Cap), then `m2.question.conform`.
 5. Update finish: questions catalog under the contract, the four judges, JUDGES.md.
-6. Cap (then Mark, Map): seal (G3), parity (G1), PASS-LOG evidence, judges, first Drive sync.
+6. **Next concepts (lineup of Oct 4, 7:15 PM PT):** Cap (registry 8) counts first, ownership per holding plus the
+   liquidation-preference stack; **#4 Map** (registry 10, scaffold `a306facd`) in parallel, ships no later than Wed
+   Oct 7; **then Mark** (registry 9), started only after Cap counts. Then Week 2: Coverage (11), Funding Momentum (34).

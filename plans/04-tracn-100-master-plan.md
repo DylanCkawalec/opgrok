@@ -1,6 +1,6 @@
 # 04: TRACN 25-in-30 master plan (GOLD 100)
 
-Status: **plan of record**, v1.0.0, written 2026-10-04 (Sunday) PT on the box by Grok Bot for
+Status: **plan of record**, v1.1.0 (lineup revised Oct 4, 7:15 PM PT; see §5.1), written 2026-10-04 (Sunday) PT on the box by Grok Bot for
 supergrok-tracn. Owner: **Dylan Kawalec, CTO**. Window: **Sun Oct 4 to Tue Nov 3, 2026 PT**.
 Goal: **25 privacy apps at high quality in 30 days. Quality comes before count.** A 100-tool
 registry (the GOLD 100) holds waves 2 and 3.
@@ -9,6 +9,7 @@ Machine-readable registry: [`tracn-100-registry.json`](tracn-100-registry.json) 
 Product and consensus document: [`2530.html`](2530.html) (pure HTML5, no CSS, no JS).
 Both are generated from `tools/tracn100_data.py` by `tools/build_2530.py`; edit the data, not the outputs.
 State: [`SHIFT-LOG.md`](SHIFT-LOG.md); current rules and gate status: `/workspace/bot/opgrok/STATE.md`.
+Execution queue through Wed Oct 7: [`/workspace/bot/opgrok/WORKPLAN-through-2026-10-07.md`](/workspace/bot/opgrok/WORKPLAN-through-2026-10-07.md).
 **Rule change, Oct 4 2026, 3:49 PM PT (Dylan):** nothing is ever written to Dylan's Mac (`bot:opgrok`,
 `developer/opgrok`) or to `tracn-private-apps/APPENDIX`, even with approval. Google Drive (`tracn-tools-concepts`)
 is as far as work goes. Push cards, "yes, push <APP>" and the Mac/APPENDIX promotion flow are retired. Earlier plans: 01 roadmap, 02 verification toolchain, 03 handoff and gateway.
@@ -24,20 +25,31 @@ baseline names only a job and not a product, the entry says so ("planner's assig
 1. **7 of 25 built.** Apps 1-6 are the sealed APPENDIX baseline (read-only). App 7 Update is
    APPENDIX parity READY on the box (16 of 16 checks, not PCVC Mode 4; 83 certificates, 81 / 1 / 1; usefulness 0.898;
    8 of 8 smoke; 178 Rust tests; byte-identical rebuild). It lives on the box and in the master Drive folder only.
-2. **18 new apps (8-25)**, ranked so each one reads the Current Context the earlier ones wrote:
-   capital first (Cap, Mark), then the market substrate (Map), then companies and people
-   (Coverage, Hiring, Watch), fundraising and portfolio (Raise, LP Report), products (Thesis),
-   then competitive intel, comps, relationships, pipeline, diligence, board, fund tear,
-   engagement and syndicate.
-3. **Week 1 is the constitution**: the shared question callback contract (schema + Mode 2
-   conformance gate), JUDGES.md, Update's judge panel and a verified Drive sync, then apps 8-10.
+2. **18 new apps in slots 8-25**, revised Oct 4, 7:15 PM PT (§5.1). A slot is the build order; the registry id never
+   changes (`slot`, `priority_rank`, `wave` and `target_week` are separate fields).
+   - **Week 1 (Oct 4-10):** 8 Cap (in flight; re-scoped to what investors read: ownership per holding plus the
+     liquidation-preference stack), Map (id 10) as concept #4 in parallel, then Mark (id 9) only after Cap counts.
+   - **Week 2 (Oct 11-17):** Coverage (11), Funding Momentum (34), Watch (13), Comps (18, Mark's calibration basket),
+     LP Report (15), Syndicate (25, the co-investor view).
+   - **Week 3 (Oct 18-24):** Hiring (12), Market Brief (36), Waterfall (32), Reserves (29), Pipeline (20, absorbs
+     Warm Path 19), DDQ (21).
+   - **Week 4 (Oct 25-31):** IC Memo (56), Fund Tear (23), Raise (14, absorbs Read Receipt 24).
+   - **Out of wave 1:** Thesis (16), Battlecard (17), Board (22) move to wave 2; Warm Path (19) and Read Receipt (24)
+     are merged. Alternates: Capital Call (27), Term Grid (31).
+3. **Positioning.** "AI proposes, humans commit" alone no longer differentiates: Visible and Affinity ship human
+   sign-off. TRACN wins on a **sealed packet an auditor or LP can verify outside the vendor**, **typed Absence**, and
+   **cross-app reconciliation** (ownership ties to Cap, KPIs tie to Update). Every app spec and research pack leads
+   with these three.
+4. **Week 1 is the constitution**: the shared question callback contract (schema + Mode 2
+   conformance gate), JUDGES.md, Update's judge panel and a verified Drive sync, alongside Cap and Map; then Mark.
    Weeks 2 and 3 build six apps each; Week 4 builds three and spends the rest on deepening,
    re-judging and the cross-app compounding gate. Nov 1-3 is the APPENDIX parity check and a final verified Drive sync.
-4. **Done** means gates G1-G8 of `/workspace/bot/supervision/standards/DEFINITION-OF-DONE.md` pass with
+5. **Done** means gates G1-G8 of `/workspace/bot/supervision/standards/DEFINITION-OF-DONE.md` pass with
    evidence in the concept's `PASS-LOG.md`, plus every judge, the rubric at or above the best baseline app on
    all six dimensions, the master Drive folder verified byte for byte, and committed. There is no push step.
-5. **Cut rule**: on Sun Oct 25, if fewer than 16 of the 25 count as done (apps 1-7 plus new apps
-   that meet §7), apps 24-25 move to wave 2 instead of lowering the bar. Count never outranks quality.
+6. **Cut rule**: on Sun Oct 25, if fewer than 16 of the 25 count as done (apps 1-7 plus new apps
+   that meet §7), the last two Week 4 apps (slot 24 Fund Tear, slot 25 Raise) move to wave 2 instead of lowering the
+   bar. Count never outranks quality.
 
 ---
 
@@ -186,42 +198,74 @@ fixes. A concept passes only when all four pass. Judging shifts are scheduled (�
 ## 5. The top 25
 
 Ranking rule: an app ranks higher when (a) more later apps read what it writes, (b) its incumbent
-is a real budget line for founders, funds or analysts, and (c) its deliverable can be checked
-deterministically. Each app names the apps it compounds on.
+is a real budget line for the paying buyers (VC portfolio-review teams, fund ops, market-intel teams), and (c) its
+deliverable can be checked deterministically. Each app names the apps it compounds on. The table is in slot order;
+**Slot** is the build order and **Id** is the stable registry id.
+
+### 5.1 Lineup revision, Oct 4 2026 7:15 PM PT
+
+Decided by supergrok-tracn under Dylan's standing planning permission (Dylan can reverse it). Source:
+[`/workspace/bot/plans/research/LINEUP-REVIEW-2026-10-04.md`](/workspace/bot/plans/research/LINEUP-REVIEW-2026-10-04.md); its low-confidence items were treated
+as leads, not facts.
+
+- **Order.** Map moves up and runs in parallel with Cap because it is the Market Map Canvas, a first-release View
+  and the market-intel demo; Mark comes after its Cap dependency (review §4). Comps moves into Week 2 as Mark's
+  calibration basket, so the market approach has certified inputs.
+- **Out to wave 2:** Thesis (Productboard / Aha! is off-ICP for VC and market-intel buyers), Battlecard
+  (sales-enablement buyer; Klue and Crayon did NOT merge and stay entrenched), Board (founder-side; Update already
+  ships the certified KPI section).
+- **Merged:** Warm Path into Pipeline (same incumbent, Affinity, which now ships a Warm Intros agent); Read Receipt
+  into Raise (its output is stage evidence for Raise).
+- **In:** Funding Momentum (34) and Syndicate re-scoped as the co-investor view (two of the three first-release
+  Views, with Map), Market Brief (36), Waterfall (32), Reserves (29), IC Memo (56).
+- **Re-scoped:** Cap (ownership per holding plus the liquidation-preference stack), Comps (calibration basket),
+  Syndicate (co-investor view; AngelList moved to RUVs and Rollups).
+- **Incumbents corrected:** Pipeline's VC incumbents are Affinity and Attio (DealCloud is PE and banking); Watch's
+  alerting leaders are VC data tools and CI platforms (Owler is a Meltwater sub-brand); Mark's leader depends on the
+  segment (Standard Metrics and Visible for VC, Chronograph for large PE and LPs).
+- **Events cited:** Pulley shuts down Dec 8, 2026 (TechCrunch, Sep 16, 2026); the 2025 IPEV Valuation Guidelines
+  apply to periods starting on or after Apr 1, 2026 and require calibration at every measurement date; Nasdaq closed
+  its Dasseti acquisition on Sep 2, 2026; BlackRock owns Preqin (completed Mar 3, 2025); Dropbox retired Send & Track
+  and deleted its analytics (Mar 31, 2025); Klue and Crayon did NOT merge.
+- **Positioning:** see §0.3. Per-app must-haves are in the registry (`must_haves`) and 2530.html §7.
+- **Not acted on (too weak):** whether CB Insights is absent from the Gartner CMI Magic Quadrant Leaders, Klue and
+  Crayon "Leader" claims, the CB Insights CEO change, the AngelList Link MCP, Papermark and 4Degrees size, ghost-job
+  percentages (kept only as "studies disagree").
 
 <!-- BEGIN:TOP25 (generated by tools/build_2530.py; do not edit by hand) -->
-| # | App | Replaces | Deliverable | Status | Week | Reads from |
-|---|---|---|---|---|---|---|
-| 1 | **VDR** | Dealum (deal room and application flow) | Sealed deal artifact: deal.json + PDF letter + graph.json frozen at one version; Commit writes a ZIP whose certificate hashes every member; Restore reopens it as a new room. | built | Built (baseline) | - |
-| 2 | **Correction** | Crunchbase profile edit requests; PitchBook profile update requests | A letter addressed to one public node id: quotes the public sentence, quotes the exhibit, states the ask, states that the public map was not written. | built | Built (baseline) | - |
-| 3 | **Desk** | Bipsync (research management); SS&C Tamale RMS | A desk note: the question, the view, a table of locked figures, and an absence shelf. | built | Built (baseline) | - |
-| 4 | **Dispute** | No single product: spreadsheet reconciliation across data vendors (for example PitchBook vs Crunchbase figures) | A two-column brief: source A and source B keep their values, units and dates; the winner line prints Absence unless a lock picks one. | built | Built (baseline) | - |
-| 5 | **Preprint** | Overleaf; Authorea | A preprint in article order: every underlined name is a node, every abstract number has a lock, and related work is a retrieved citation or an Absence row. | built | Built (baseline) | - |
-| 6 | **Prior** | PatSnap; Derwent Innovation (Clarivate); Questel Orbit | A claim chart: each element is reads, does not read, or not found; the footer says this is not a legal opinion; the chart never says novel. | built | Built (baseline) | - |
-| 7 | **Update** | Visible.vc (investor updates); Dealum (portfolio reporting) | Sealed update packet (JSON + CSV + PDF with TRENDS charts), one view per reader (founder, investor, LP, observer), an LP roll-up (JSON + CSV), and a sealed pack. | built | Built (baseline) | 1 |
-| 8 | **Cap** | Carta (cap table management); Pulley | Sealed cap-table certificate: holder ledger (JSON + CSV) and PDF. | planned | Week 1 (Oct 4-10) | 1, 7 |
-| 9 | **Mark** | Visible.vc (portfolio monitoring); Standard Metrics; Chronograph | Mark certificate per holding (FMV as a dated claim with its methodology and evidence) plus a schedule of investments (JSON + CSV + PDF). | planned | Week 1 (Oct 4-10) | 7, 8 |
-| 10 | **Map** | CB Insights (market maps); PitchBook (emerging-tech market maps) | One of the 25 TRACN map types (for example 01 Competitive Radar) as graph JSON, an SVG figure in a PDF, and a CSV of entities and segments, with the evidence cut-off printed. | planned | Week 1 (Oct 4-10) | 3, 4 |
-| 11 | **Coverage** | PitchBook (company profiles); Crunchbase | Coverage certificate for one entity (company, investor or fund): what is in scope, what is self-reported, primary vs secondary source per field, and what is Absence (JSON + PDF). | planned | Week 2 (Oct 11-17) | 2, 4, 10 |
-| 12 | **Hiring** | LinkedIn Talent Insights; Revelio Labs | Hiring-trend brief per company or segment: headcount by function per period, open roles with sources, computed net change and trend bars (JSON + CSV + PDF). | planned | Week 2 (Oct 11-17) | 7, 10 |
-| 13 | **Watch** | Owler; Feedly (Market Intelligence) | Sealed change digest for a watchlist: each change is a supersession event on a Current Context node (before, after, source, time). | planned | Week 2 (Oct 11-17) | 10, 11 |
-| 14 | **Raise** | Foundersuite; Visible.vc (fundraising CRM) | Round tracker: investor pipeline by stage, commitments locked only by signed documents, and a computed round total (JSON + CSV + PDF). | planned | Week 2 (Oct 11-17) | 1, 8, 11 |
-| 15 | **LP Report** | Carta (fund administration LP reporting); Juniper Square | Quarterly LP report with ILPA-analog field names: fund performance only where a statement locks it, the schedule of investments from Mark, portfolio highlights from Update, and one view per LP (JSON + CSV + PDF). | planned | Week 2 (Oct 11-17) | 7, 9 |
-| 16 | **Thesis** | Productboard; Aha! Roadmaps | Product thesis brief: the thesis claim, evidence for and against (locked), assumptions with kill criteria, and the bets it implies (JSON + PDF), plus a falsification watchlist handed to Watch. | planned | Week 2 (Oct 11-17) | 10, 12, 13 |
-| 17 | **Battlecard** | Klue; Crayon | Battlecard per competitor: their claim vs our claim, proof or Absence, trap questions and do-not-say; competitor claims stay Said unless a source locks them (PDF + JSON for sales enablement). | planned | Week 3 (Oct 18-24) | 10, 13, 16 |
-| 18 | **Comps** | S&P Capital IQ; PitchBook (comparables) | Comparable-company table: each multiple computed from locked inputs (filings, rounds) with periods aligned (CSV + JSON + PDF). | planned | Week 3 (Oct 18-24) | 3, 4, 10, 11 |
-| 19 | **Warm Path** | Affinity (relationship intelligence); 4Degrees | Intro-path brief: target, path owner, connection type direct or inferred (inferred stays Said), strength Draft unless an export is locked, last interaction, do-not-cross (PDF + JSON). | planned | Week 3 (Oct 18-24) | 11, 14 |
-| 20 | **Pipeline** | DealCloud (Intapp); Affinity (deal pipeline) | Deal-flow snapshot and IC queue: stage, source, owner, next step and conflicts per deal; stage changes are supersession events (CSV + JSON + PDF). | planned | Week 3 (Oct 18-24) | 1, 11, 19 |
-| 21 | **DDQ** | DiligenceVault; Dasseti | DDQ response pack: each answer locked to a document or a prior sealed answer, expiry tracked, unanswered items explicit; shaped like an ILPA DDQ as an analog (JSON + CSV + PDF). | planned | Week 3 (Oct 18-24) | 1, 15 |
-| 22 | **Board** | Diligent Boards; BoardPro | Board pack: agenda, a KPI section from Update (certified), approvals from Cap, a resolutions register, and minutes with actions (PDF + JSON register). | planned | Week 3 (Oct 18-24) | 7, 8 |
-| 23 | **Fund Tear** | Preqin (fund profiles); PitchBook (fund profiles) | Fund tear sheet: fund, vintage, strategy, status; called, DPI, TVPI and IRR only when a statement locks them (otherwise Absence); top holdings or Absence (PDF + JSON). | planned | Week 4 (Oct 25-31) | 9, 15, 21 |
-| 24 | **Read Receipt** | DocSend (Dropbox); Papermark | Engagement certificate per shared document: who opened which pages and when, from a locked export, under the rule that opens are not intent and forwards are not introductions (JSON + PDF). | planned | Week 4 (Oct 25-31) | 14, 19 |
-| 25 | **Syndicate** | AngelList (syndicate deal memos) | Syndicate memo: the lead is a claim, allocation is Absence unless a term sheet locks it, plus participants, pro-rata, conflicts and who introduced (PDF + JSON). | planned | Week 4 (Oct 25-31) | 8, 14, 18, 20 |
+| Slot | Id | App | Replaces | Deliverable | Status | Week | Reads from |
+|---|---|---|---|---|---|---|---|
+| 1 | 1 | **VDR** | Dealum (deal room and application flow) | Sealed deal artifact: deal.json + PDF letter + graph.json frozen at one version; Commit writes a ZIP whose certificate hashes every member; Restore reopens it as a new room. | built | Built (baseline) | - |
+| 2 | 2 | **Correction** | Crunchbase profile edit requests; PitchBook profile update requests | A letter addressed to one public node id: quotes the public sentence, quotes the exhibit, states the ask, states that the public map was not written. | built | Built (baseline) | - |
+| 3 | 3 | **Desk** | Bipsync (research management); SS&C Tamale RMS | A desk note: the question, the view, a table of locked figures, and an absence shelf. | built | Built (baseline) | - |
+| 4 | 4 | **Dispute** | No single product: spreadsheet reconciliation across data vendors (for example PitchBook vs Crunchbase figures) | A two-column brief: source A and source B keep their values, units and dates; the winner line prints Absence unless a lock picks one. | built | Built (baseline) | - |
+| 5 | 5 | **Preprint** | Overleaf; Authorea | A preprint in article order: every underlined name is a node, every abstract number has a lock, and related work is a retrieved citation or an Absence row. | built | Built (baseline) | - |
+| 6 | 6 | **Prior** | PatSnap; Derwent Innovation (Clarivate); Questel Orbit | A claim chart: each element is reads, does not read, or not found; the footer says this is not a legal opinion; the chart never says novel. | built | Built (baseline) | - |
+| 7 | 7 | **Update** | Visible.vc (investor updates); Dealum (portfolio reporting) | Sealed update packet (JSON + CSV + PDF with TRENDS charts), one view per reader (founder, investor, LP, observer), an LP roll-up (JSON + CSV), and a sealed pack. | built | Built (baseline) | 1 |
+| 8 | 8 | **Cap** | Carta (cap table management); Pulley (shuts down Dec 8, 2026; Carta migration partnership) | Sealed cap-table certificate in investor-read scope: ownership per holding (each holder row tied to a signed document hash or a typed Absence) and the liquidation-preference stack per series, as a holder ledger (JSON + CSV) and PDF. | in progress | Week 1 (Oct 4-10) | 1, 7 |
+| 9 | 10 | **Map** | CB Insights (Market Map Maker); PitchBook (emerging-tech market maps) | One of the 25 TRACN map types (for example 01 Competitive Radar) as graph JSON, an SVG figure in a PDF, and a CSV of entities and segments: every placement carries its source, fetch date and cut-off, an as-of diff against the previous sealed map, empty lanes printed as gaps, and a printable source appendix. | in progress | Week 1 (Oct 4-10) | 3, 4 |
+| 10 | 9 | **Mark** | Standard Metrics (VC portfolio monitoring); Visible.vc (emerging managers); Chronograph (large PE and LPs); Carta (funds on Carta fund administration) | Mark certificate per holding per measurement date (FMV as a dated claim with its locked method, calibration trail, cut-off and the human valuer's sign-off) plus a schedule of investments and a staleness and markdown-history table (JSON + CSV shaped for Standard Metrics and Carta re-import, and PDF). | planned | Week 1 (Oct 4-10) | 7, 8 |
+| 11 | 11 | **Coverage** | PitchBook (company profiles); Harmonic (VC sourcing); Specter (VC sourcing); Crunchbase (pivoted to AI predictions, Feb 2025) | Coverage certificate for one entity (company, investor or fund): what is in scope, the source class per field (primary, secondary, self-reported or Absence), and a gap list per portfolio company, the find-gaps step of portfolio review (JSON + PDF). | planned | Week 2 (Oct 11-17) | 2, 4, 10 |
+| 12 | 34 | **Funding Momentum** | Crunchbase (Pro); Dealroom.co | Funding timeline per company or segment: each round a node with date, amount, instrument, lead and participants, each cited to a pinned source; undisclosed amounts and missing rounds print as typed Absence; conflicting figures route to Dispute (JSON + CSV + PDF). | planned | Week 2 (Oct 11-17) | 4, 10, 11 |
+| 13 | 13 | **Watch** | Harmonic / Specter / Affinity alerts (VC); Crayon / Klue / AlphaSense alerts (corporate CI); Owler (Meltwater); Feedly (Market Intelligence) | Sealed change digest for a watchlist: each change is a supersession event on a Current Context node (before, after, source, time), filtered by a materiality threshold and routed into the portfolio-review queue. | planned | Week 2 (Oct 11-17) | 10, 11, 34 |
+| 14 | 18 | **Comps** | PitchBook (private comparables); S&P Capital IQ (public and M&A comps) | Versioned comps basket for Mark's calibration: the peer set, each multiple computed from locked inputs (filings, rounds) with periods aligned, and a content-hashed basket version that each mark cites (CSV + JSON + PDF). | planned | Week 2 (Oct 11-17) | 3, 4, 10, 11, 34 |
+| 15 | 15 | **LP Report** | Juniper Square (investor portal; Headless GPX, Jun 2026); Carta (fund administration LP reporting) | Quarterly LP report mapped to ILPA template fields: fund performance only where a statement locks it, the schedule of investments from Mark, portfolio highlights from Update, and one view per LP (JSON + CSV + PDF). | planned | Week 2 (Oct 11-17) | 7, 9 |
+| 16 | 25 | **Syndicate** | AngelList (syndicates; now Rollups for RUVs); Vendor investor profiles (PitchBook and Crunchbase co-investor lists) | Investor Syndicate view: a co-investor graph for a company, fund or segment, where each edge is a round both investors joined, cited to a sealed Funding Momentum round; the lead is a claim, and allocation is Absence unless a term sheet locks it (JSON + SVG + PDF). | planned | Week 2 (Oct 11-17) | 34, 11, 8 |
+| 17 | 12 | **Hiring** | LinkedIn Talent Insights; Revelio Labs (Revelio Terminal, 2026) | Hiring-trend brief per company or segment: headcount by function per period and open roles kept as separate series, posting age and staleness flags, computed net change and trend bars, each from a pinned snapshot (JSON + CSV + PDF). | planned | Week 3 (Oct 18-24) | 7, 10 |
+| 18 | 36 | **Market Brief** | CB Insights (research briefs); AlphaSense | Market intelligence brief (TRACN map 25): every sentence cites a node or certificate from Map, Watch or Hiring, every number has a lock, gaps print as gaps, and a printable source appendix lets the brief go into a published report (PDF + JSON). | planned | Week 3 (Oct 18-24) | 10, 13, 12 |
+| 19 | 32 | **Waterfall** | Carta (scenario modeling); Pulley (shuts down Dec 8, 2026) | Exit waterfall per holder under locked scenarios: payouts computed from Cap's liquidation-preference stack and conversion terms, each scenario labeled a scenario, never a price, and the allocation inputs Mark cites for a scenario or OPM method (JSON + CSV + PDF). | planned | Week 3 (Oct 18-24) | 8 |
+| 20 | 29 | **Reserves** | Carta Fund Forecasting (formerly Tactyc; acquired Oct 2024) | Reserves and follow-on plan per fund: each projected check is a scenario over certified holdings from Mark, with reserve ratio and remaining capacity computed; new-deal reserves from Pipeline stay Draft (JSON + CSV + PDF). | planned | Week 3 (Oct 18-24) | 9, 20 |
+| 21 | 20 | **Pipeline** | Affinity (VC relationship CRM; Warm Intros agent); Attio (VC CRM); DealCloud (Intapp; PE and investment banking) | Deal-flow snapshot and IC queue: stage, source, owner, next step and conflicts per deal, plus an intro-path section (direct or inferred; inferred stays Said; strength Draft unless an export is locked); stage changes are supersession events (CSV + JSON + PDF). | planned | Week 3 (Oct 18-24) | 1, 9, 10, 11 |
+| 22 | 21 | **DDQ** | DiligenceVault; Dasseti (Nasdaq eVestment, since Sep 2, 2026) | DDQ response pack mapped to ILPA DDQ 2.0: each answer locked to a document or a prior sealed answer, each reused answer carrying an expiry, unanswered items explicit (JSON + CSV + PDF). | planned | Week 3 (Oct 18-24) | 1, 15 |
+| 23 | 56 | **IC Memo** | No single product: Notion / Google Docs memo templates; DealCloud (notes) | Investment memo: each claim cites VDR, Coverage, Comps or Map nodes, risks and open questions print as their own rows, and the decision line stays human (PDF + JSON). | planned | Week 4 (Oct 25-31) | 1, 11, 18, 10 |
+| 24 | 23 | **Fund Tear** | Preqin (BlackRock; integrated into Aladdin and eFront); PitchBook (fund profiles) | Fund tear sheet: fund, vintage, strategy, status; called, DPI, TVPI and IRR only when a statement locks them, each naming its statement date (otherwise Absence); top holdings or Absence (PDF + JSON). | planned | Week 4 (Oct 25-31) | 9, 15, 21 |
+| 25 | 14 | **Raise** | Foundersuite; Visible.vc (fundraising CRM); DocSend (Dropbox; engagement analytics) | Round tracker: investor pipeline by stage, commitments locked only by signed documents, a computed round total, and sealed engagement evidence (view events from a locked DocSend or Papermark export) as stage evidence, never as intent (JSON + CSV + PDF). | planned | Week 4 (Oct 25-31) | 1, 8, 11 |
 <!-- END:TOP25 -->
 
 Compounding spine (who reads whom): VDR → Cap → Update → Mark → LP Report → Fund Tear;
-Map → Coverage / Hiring / Watch → Thesis → Battlecard; Coverage + Map → Comps → Syndicate;
-Raise → Warm Path → Pipeline → DDQ; Cap + Update → Board; Raise → Read Receipt.
+Cap → Waterfall → Mark; Mark + Pipeline → Reserves; Map → Coverage → Funding Momentum → Syndicate / Comps → Mark;
+Map + Watch + Hiring → Market Brief; VDR + Coverage + Comps + Map → IC Memo; Coverage + Mark + Map → Pipeline
+(with Warm Path's intro paths) → DDQ; Cap → Raise (with Read Receipt's engagement evidence).
 
 ## 6. 30-day calendar (all dates PT)
 
@@ -231,20 +275,23 @@ and committed, whether or not it is done.
 
 | Week | Dates | Work | Exit criterion |
 |---|---|---|---|
-| 1 | Sun Oct 4 | Master plan, registry, 2530.html, SHIFT-LOG (this commit) | plan committed, 2530.html on Drive |
-| 1 | Mon Oct 5 | **Constitution**: `question-callback.schema.json` v1; `m2.question.conform` spec and first code; JUDGES.md template in `bin-concept-template`; Update questions catalog under the contract; **Update judge panel**; Update Drive sync verified | Update JUDGES.md 4/4 or fixes listed; Drive VERIFY PASS |
-| 1 | Tue Oct 6 | App 8 **Cap** | gates green on fixtures |
-| 1 | Wed Oct 7 | App 9 **Mark** (reads Cap, Update) | gates green |
-| 1 | Thu Oct 8 | App 10 **Map** | gates green |
-| 1 | Fri Oct 9 - Sat Oct 10 | Judge 8-10, fix, APPENDIX parity check, verified Drive sync, rubric | 8-10 done (target) |
+| 1 | Sun Oct 4 | Master plan, registry, 2530.html, SHIFT-LOG; Cap build in flight; lineup revision (7:15 PM PT) | plan committed, 2530.html on Drive |
+| 1 | Mon Oct 5 | **Constitution**: `question-callback.schema.json` v1; `m2.question.conform` spec and first code; JUDGES.md template in `bin-concept-template`; Update questions catalog under the contract; **Update judge panel**; Update Drive sync verified. Cap and Map (#4) continue in parallel | Update JUDGES.md 4/4 or fixes listed; Drive VERIFY PASS |
+| 1 | Tue Oct 6 | Slot 8 **Cap** (id 8), investor-read scope: ownership per holding + liquidation-preference stack; judges, seal, Drive sync | Cap counts, or Mark waits |
+| 1 | Wed Oct 7 | Slot 9 **Map** (id 10), built in parallel since Oct 4 | Map ships no later than today |
+| 1 | Thu Oct 8 - Fri Oct 9 | Slot 10 **Mark** (id 9; reads Cap, Update), only after Cap counts | gates green |
+| 1 | Sat Oct 10 | Judge Mark, fix, APPENDIX parity check, verified Drive sync, rubric for slots 8-10 | slots 8-10 done (target) |
 | 2 | Sun Oct 11 | Shared entity pass (company, person, source collapse keys across apps); slack for Week 1 | cross-app collapse test |
-| 2 | Mon Oct 12 - Sat Oct 17 | Apps 11 **Coverage**, 12 **Hiring**, 13 **Watch**, 14 **Raise**, 15 **LP Report**, 16 **Thesis** (one per day; night shifts judge the previous day) | 6 built, judged the next night |
-| 3 | Sun Oct 18 | Re-judge Week 2, APPENDIX parity check for 11-16, verified Drive sync; early cut-rule check (§0.5) | 11-16 done (target) |
-| 3 | Mon Oct 19 - Sat Oct 24 | Apps 17 **Battlecard**, 18 **Comps**, 19 **Warm Path**, 20 **Pipeline**, 21 **DDQ**, 22 **Board** | 6 built |
-| 4 | Sun Oct 25 | Re-judge Week 3, APPENDIX parity check for 17-22; cut-rule decision recorded | decision in SHIFT-LOG |
-| 4 | Mon Oct 26 - Wed Oct 28 | Apps 23 **Fund Tear**, 24 **Read Receipt**, 25 **Syndicate** | 3 built |
-| 4 | Thu Oct 29 - Sat Oct 31 | Deepening; **cross-app compounding gate** (each app's inputs resolve to another app's sealed outputs); full re-judge of 8-25 | every done app still passes |
+| 2 | Mon Oct 12 - Sat Oct 17 | Slots 11-16: **Coverage** (11), **Funding Momentum** (34), **Watch** (13), **Comps** (18, calibration basket), **LP Report** (15), **Syndicate** (25, co-investor view); one per day, night shifts judge the previous day | 6 built, judged the next night |
+| 3 | Sun Oct 18 | Re-judge Week 2, APPENDIX parity check for slots 11-16, verified Drive sync; early cut-rule check (§0.6) | slots 11-16 done (target) |
+| 3 | Mon Oct 19 - Sat Oct 24 | Slots 17-22: **Hiring** (12), **Market Brief** (36), **Waterfall** (32), **Reserves** (29), **Pipeline** (20, + Warm Path), **DDQ** (21) | 6 built |
+| 4 | Sun Oct 25 | Re-judge Week 3, APPENDIX parity check for slots 17-22; cut-rule decision recorded (slots 24-25 move if fewer than 16 count) | decision in SHIFT-LOG |
+| 4 | Mon Oct 26 - Wed Oct 28 | Slots 23-25: **IC Memo** (56), **Fund Tear** (23), **Raise** (14, + Read Receipt) | 3 built |
+| 4 | Thu Oct 29 - Sat Oct 31 | Deepening; **cross-app compounding gate** (each app's inputs resolve to another app's sealed outputs); full re-judge of slots 8-25 | every done app still passes |
 | Close | Sun Nov 1 - Tue Nov 3 | APPENDIX parity check on all; final verified Drive sync per done app; retrospective; re-rank wave 2 | 25 of 25 done (target) |
+
+Alternates if a wave-1 app slips: Capital Call (27; lets LP Report lock performance) and Term Grid (31; feeds Cap
+instrument terms, but its named incumbents are document generators, so its replaces line still needs fixing).
 
 ## 7. Definition of done
 
@@ -276,7 +323,9 @@ precision, modularity, framework consistency, testability, readability. Update's
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| Pace: 18 apps in ~24 build days is about one per day | quality slips | the cut rule (§0.5); judging shifts are fixed in the calendar; count never outranks a failed judge |
+| Pace: 18 apps in ~24 build days is about one per day | quality slips | the cut rule (§0.6, slots 24-25 move); judging shifts are fixed in the calendar; count never outranks a failed judge |
+| Human sign-off is table stakes (Visible metric approvals, Affinity Ascend) | thesis and investor judges fail "human in the loop" as a wedge | lead every spec with the externally verifiable sealed packet, typed Absence and cross-app reconciliation (§0.3) |
+| Mark depends on Cap | Week 1 slips if Cap stalls | Cap re-scoped to the investor-read job; Map runs in parallel; Mark starts only after Cap counts |
 | Shared-code changes (S0, certificate format) ripple across concepts | rebuild churn | change shared code only on constitution or deepening days; re-run every concept's APPENDIX parity check after |
 | c76 fixed-point dependency (`m2.quote.in_bytes` binds the previous build's source pack) | first build after a change differs | add the `source_pack` param in shared Mode 1 code (Update QUALITY-REVIEW U13) on Oct 5 or 11 |
 | Synthetic fixtures prove mechanism, not adoption | investor judge pushback | every app marks measures as measured vs target; first real-user sessions are a wave-2 item |
@@ -307,31 +356,28 @@ Open questions carried from plan 01 §6 (11 items) and plan 03 §E (8 items) are
 
 ## 10. GOLD 100 waves
 
-Wave 1 is §5. Waves 2 (26-60) and 3 (61-100) are planned, grouped by category:
+Wave 1 is §5 (25 slots). Wave 2 is ids 26-60 less the five promoted on Oct 4 (29, 32, 34, 36, 56), plus Thesis, Battlecard and Board (moved out) and Warm Path and Read Receipt (merged); wave 3 is 61-100. Both are planned, grouped by category:
 
 <!-- BEGIN:LATER (generated by tools/build_2530.py; do not edit by hand) -->
-**Wave 2** (26-60)
+**Wave 2** (26-60 less the five promoted on Oct 4, plus 16, 17, 19, 22, 24)
 
 *Capital & Fund Ops*
 
 | # | App | Replaces | Deliverable |
 |---|---|---|---|
+| 27 | Capital Call (wave-1 alternate) | Carta (fund administration); Juniper Square | Capital call and distribution notice packet per LP |
+| 31 | Term Grid (wave-1 alternate) | Clerky; Cooley GO (document generators) | Term-sheet comparison grid; each term locked to a clause |
+| 22 | Board (moved out of wave 1, Oct 4) | Diligent Boards; BoardPro | Board pack: agenda, a KPI section from Update (certified), approvals from Cap, a resolutions register, and minutes with actions (PDF + JSON register). |
 | 26 | Exit Ready | Carta (exit-readiness checklist); Datasite Prepare | Exit-readiness certificate; the waterfall is a scenario, not a price |
-| 27 | Capital Call | Carta (fund administration); Juniper Square | Capital call and distribution notice packet per LP |
 | 28 | Capital Account | Carta (fund administration); Allvue Systems | LP capital account statement |
-| 29 | Reserves | Tactyc | Reserves and follow-on plan; each projected check is a scenario |
 | 30 | Valuation Inputs | Carta (409A valuations); Eqvista | 409A input packet; inputs certified, the valuation stays an external opinion |
-| 31 | Term Grid | Clerky; Cooley GO (document generators) | Term-sheet comparison grid; each term locked to a clause |
-| 32 | Waterfall | Carta (scenario modeling); Pulley | Exit waterfall per holder under locked scenarios |
 | 33 | Co-invest | AngelList (SPVs and RUVs); Allocations | Co-invest SPV allocation memo |
 
 *Companies & Markets*
 
 | # | App | Replaces | Deliverable |
 |---|---|---|---|
-| 34 | Funding Momentum | Crunchbase (Pro); Dealroom.co | Funding timeline per company or segment; gaps explicit |
 | 35 | Lineage | LinkedIn Sales Navigator; PitchBook (people profiles) | Founder and operator lineage map with sourced roles |
-| 36 | Market Brief | CB Insights (research briefs); AlphaSense | Market intelligence brief (map 25); every sentence cites a node |
 | 37 | TAM | Statista; Gartner (market forecasts) | Bottom-up market sizing with locked inputs; top-down figures cited as external claims |
 | 38 | Expert Call | Tegus; Third Bridge (Forum) | Expert call note with quotes locked to transcript bytes |
 
@@ -339,6 +385,8 @@ Wave 1 is §5. Waves 2 (26-60) and 3 (61-100) are planned, grouped by category:
 
 | # | App | Replaces | Deliverable |
 |---|---|---|---|
+| 16 | Thesis (moved out of wave 1, Oct 4) | Productboard; Aha! Roadmaps | Product thesis brief: the thesis claim, evidence for and against (locked), assumptions with kill criteria, and the bets it implies (JSON + PDF), plus a falsification watchlist handed to Watch. |
+| 17 | Battlecard (moved out of wave 1, Oct 4) | Klue; Crayon | Battlecard per competitor: their claim vs our claim, proof or Absence, trap questions and do-not-say; competitor claims stay Said unless a source locks them (PDF + JSON for sales enablement). |
 | 39 | ICP | ZoomInfo; Apollo.io | ICP and expansion brief (map 16) with firmographic locks |
 | 40 | Customer Proof | UserEvidence; Point of Reference (ReferenceEdge) | Customer logo and reference sheet (map 06) with permission locks |
 | 41 | Insight | Dovetail; Condens | Research readout; each insight cites interview clips or notes |
@@ -365,7 +413,8 @@ Wave 1 is §5. Waves 2 (26-60) and 3 (61-100) are planned, grouped by category:
 |---|---|---|---|
 | 54 | Investor List | NFX Signal; OpenVC | Fundraising target list with sourced fit reasons |
 | 55 | Deck Audit | Pitch; Gamma | Pitch-deck number certificate: every figure traced or flagged |
-| 56 | IC Memo | No single product: Notion / Google Docs memo templates; DealCloud (notes) | Investment memo; each claim cites VDR, Coverage or Comps nodes |
+| 19 | Warm Path (merged into 20 Pipeline) | Affinity (relationship intelligence); 4Degrees | Intro-path brief: target, path owner, connection type direct or inferred (inferred stays Said), strength Draft unless an export is locked, last interaction, do-not-cross (PDF + JSON). |
+| 24 | Read Receipt (merged into 14 Raise) | DocSend (Dropbox); Papermark | Engagement certificate per shared document: who opened which pages and when, from a locked export, under the rule that opens are not intent and forwards are not introductions (JSON + PDF). |
 
 *Diligence & Legal*
 
@@ -473,15 +522,17 @@ Wave 1 is §5. Waves 2 (26-60) and 3 (61-100) are planned, grouped by category:
 
 ## 11. Open decisions for Dylan (new in this plan)
 
-1. Approve the top-25 order and the cut rule.
+1. Review the Oct 4 lineup revision (§5.1) and the adapted cut rule; it was decided under standing planning
+   permission and can be reversed.
 2. Approve "planner's assignment" incumbents for Correction, Desk, Dispute, Preprint and Prior
    (the baseline names their jobs, not products).
 3. Confirm the Week 1 constitution scope (contract schema, conformance gate, JUDGES template).
 4. Fixture policy: continue the SYNTHETIC Ferrow Systems company across capital apps (Cap, Mark,
-   LP Report, Board) so compounding is testable.
+   Waterfall, Reserves, LP Report) so compounding is testable.
 
 ## 12. Changelog
 
 | Version | Date (PT) | Change |
 |---|---|---|
 | 1.0.0 | 2026-10-04 | First plan of record: mission, governance, contract sketch, judge charter, top 25, calendar, DoD, risks, TypeScript hand-off, GOLD 100 registry. |
+| 1.1.0 | 2026-10-04 7:15 PM | Lineup revision (§5.1) from `research/LINEUP-REVIEW-2026-10-04.md`: new slots 8-25, three apps to wave 2, two merges, two alternates, five promotions; incumbents, compounds, weeks and must-haves updated; positioning (§0.3); cut rule adapted; link to the work plan through Oct 7. Ids unchanged. |

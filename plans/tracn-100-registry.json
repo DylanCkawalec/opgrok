@@ -1,6 +1,6 @@
 {
   "spec": "tracn.gold100.registry.v1",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "date": "2026-10-04",
   "owner": "Dylan Kawalec (CTO, TRACN)",
   "window": {
@@ -15,14 +15,71 @@
     "wave2": 35,
     "wave3": 40,
     "built": 7,
-    "in_progress": 0,
-    "planned": 93
+    "in_progress": 2,
+    "planned": 89,
+    "merged": 2
+  },
+  "wave1_order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    9,
+    11,
+    34,
+    13,
+    18,
+    15,
+    25,
+    12,
+    36,
+    32,
+    29,
+    20,
+    21,
+    56,
+    23,
+    14
+  ],
+  "alternates": [
+    27,
+    31
+  ],
+  "cut_rule": "On Sun Oct 25, if fewer than 16 of the 25 count as done (G1-G8 plus 4 of 4 judges), the last two Week 4 apps (slot 24 Fund Tear and slot 25 Raise) move to wave 2. The bar does not move.",
+  "positioning": [
+    "'AI proposes, humans commit' alone no longer differentiates: Visible ships Metric Approval Workflows (Feb 20, 2026) and Affinity Ascend says nothing updates without your explicit sign-off (Jul 22, 2026).",
+    "The win is a sealed packet an auditor or LP can verify outside the vendor.",
+    "Typed Absence: a missing fact prints as a typed absenceCode, never as a default or an estimate.",
+    "Cross-app reconciliation: ownership ties to Cap, KPIs tie to Update, and a mark ties to its method plus evidence."
+  ],
+  "lineup_revision": {
+    "when": "2026-10-04T19:15:00-07:00",
+    "label": "Oct 4 2026 7:15 PM PT",
+    "by": "supergrok-tracn, under Dylan's standing planning permission",
+    "source": "plans/research/LINEUP-REVIEW-2026-10-04.md",
+    "events": [
+      "Pulley shuts down Dec 8, 2026 (TechCrunch, Sep 16, 2026)",
+      "2025 IPEV Valuation Guidelines apply to periods starting on or after Apr 1, 2026",
+      "Nasdaq closed its Dasseti acquisition on Sep 2, 2026",
+      "BlackRock owns Preqin (completed Mar 3, 2025)",
+      "Dropbox retired Send & Track (Mar 31, 2025) and deleted its analytics",
+      "Klue and Crayon did NOT merge"
+    ]
   },
   "field_notes": {
-    "status": "built | in progress | planned. Apps 1-6 are the sealed APPENDIX baseline; app 7 is APPENDIX parity READY on the box; work goes no further than the master Drive folder.",
+    "id": "Stable forever: an app keeps its id when its slot, rank, wave or week changes.",
+    "slot": "Wave-1 build slot 1-25 (null outside wave 1); wave1_order lists the ids in slot order.",
+    "priority_rank": "Unique 1-100: wave 1 = slot; wave 2 = alternates, then id order, merged apps last; wave 3 = id order.",
+    "status": "built | in progress | planned | merged. Apps 1-6 are the sealed APPENDIX baseline; app 7 is APPENDIX parity READY on the box; work goes no further than the master Drive folder. A merged app's job lives in merged_into.",
     "replaces": "Real, named products. 'Planner's assignment' in incumbent_note means the baseline names the job, not a product.",
     "measured_facts": "Only numbers read from files on the box. Planned apps have none.",
-    "key_questions": "(id, text, who, user_visible, source_class) under the question callback contract; planned apps list targets."
+    "key_questions": "(id, text, who, user_visible, source_class) under the question callback contract; planned apps list targets.",
+    "must_haves": "Targets from the Oct 4 lineup review; never results."
   },
   "categories": [
     "Capital & Fund Ops",
@@ -68,11 +125,16 @@
         "Diligence readers (ZIP pack)"
       ],
       "wave": 1,
+      "slot": 1,
       "priority_rank": 1,
       "status": "built",
       "status_detail": "Sealed room, release 0.1.0 (runnable app: 5of5/vdr-vue-app). Baseline is read-only.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Built (baseline)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "A data room that cannot emit a Saved answer the graph does not hold: owner bytes, hashed sources, and a build that stays closed until every required question is resolved.",
       "key_questions": [
@@ -105,6 +167,8 @@
           "source_class": "first-party-core"
         }
       ],
+      "must_haves": [],
+      "lineup_note": "Built (unchanged).",
       "mode1_gates": [
         "Pack certificate hashes every ZIP member (checked by server/pack.ts in the app repo)",
         "Mode 1 certificates over the sealed fixtures: a later concept task (plan 01 W6: vdr last, size XL)"
@@ -149,11 +213,16 @@
         "Watch (revision to recheck)"
       ],
       "wave": 1,
+      "slot": 2,
       "priority_rank": 2,
       "status": "built",
       "status_detail": "Sealed baseline specification (its README says no app ships from this folder yet).",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Built (baseline)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "A correction is a private record that one public sentence is contradicted by an exhibit the public record does not have, and that the map was not edited.",
       "key_questions": [
@@ -186,6 +255,8 @@
           "source_class": "first-party-core"
         }
       ],
+      "must_haves": [],
+      "lineup_note": "Built (unchanged).",
       "mode1_gates": [
         "Concept target: a certificate that the CONTRADICTS edge copies fieldPath, exhibitHash and exhibitPage from Saved nodes"
       ],
@@ -232,11 +303,16 @@
         "PDF to the research archive"
       ],
       "wave": 1,
+      "slot": 3,
       "priority_rank": 3,
       "status": "built",
       "status_detail": "Sealed baseline specification; also the first harness concept (bin-concept-desk: APPENDIX parity READY 15 of 15, usefulness 9 of 11 = 81.8%).",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Built (baseline)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "A view the owner will stand behind, with every figure locked to a source or printed as a gap, and no price target without a model lock.",
       "key_questions": [
@@ -269,6 +345,8 @@
           "source_class": "deterministic"
         }
       ],
+      "must_haves": [],
+      "lineup_note": "Built (unchanged).",
       "mode1_gates": [
         "bin-concept-desk: claim certificates over a pinned dataset; the pack verifies with 4 members and 5 claim certificates; tamper fails closed"
       ],
@@ -312,11 +390,16 @@
         "Update and Mark reconciliation inputs"
       ],
       "wave": 1,
+      "slot": 4,
       "priority_rank": 4,
       "status": "built",
       "status_detail": "Sealed baseline specification.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Built (baseline)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "The conflict is the artifact: two sources stay two stories, and a midpoint is never a node.",
       "key_questions": [
@@ -342,6 +425,8 @@
           "source_class": "external-driver"
         }
       ],
+      "must_haves": [],
+      "lineup_note": "Built (unchanged).",
       "mode1_gates": [
         "Concept target: per-side dataset_equals certificates"
       ],
@@ -388,11 +473,16 @@
         "PDF for submission"
       ],
       "wave": 1,
+      "slot": 5,
       "priority_rank": 5,
       "status": "built",
       "status_detail": "Sealed baseline specification.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Built (baseline)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "A manuscript the author will stand behind, where the model never remembers a paper into the graph.",
       "key_questions": [
@@ -418,6 +508,8 @@
           "source_class": "first-party-core"
         }
       ],
+      "must_haves": [],
+      "lineup_note": "Built (unchanged).",
       "mode1_gates": [
         "Concept target: citation-retrieved certificates from a pinned Crossref / arXiv snapshot (plan 01 §6 Q6 is open)"
       ],
@@ -464,11 +556,16 @@
         "Trademark Watch and IP Docket (wave 3)"
       ],
       "wave": 1,
+      "slot": 6,
       "priority_rank": 6,
       "status": "built",
       "status_detail": "Sealed baseline specification.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Built (baseline)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "A chart of what the search actually read, with not-found printed as a gap beside what was not searched.",
       "key_questions": [
@@ -494,6 +591,8 @@
           "source_class": "external-driver"
         }
       ],
+      "must_haves": [],
+      "lineup_note": "Built (unchanged).",
       "mode1_gates": [
         "Concept target: art candidates as pinned-feed certificates (EPO OPS needs a key that stays on Dylan's machine)"
       ],
@@ -549,11 +648,16 @@
         "Next period's Update (sealed packet by hash)"
       ],
       "wave": 1,
+      "slot": 7,
       "priority_rank": 7,
       "status": "built",
       "status_detail": "APPENDIX parity READY (16 of 16 checks; not PCVC Mode 4) on the box and in its master Drive folder (nothing goes to the Mac or APPENDIX). Concept: concepts/bin-concept-update.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Built (baseline)",
+      "target_date": null,
       "compounds_on": [
         1
       ],
@@ -595,6 +699,8 @@
           "source_class": "generated"
         }
       ],
+      "must_haves": [],
+      "lineup_note": "Built (unchanged).",
       "mode1_gates": [
         "83 claim certificates over pinned exports (81 / 1 / 1)",
         "Cross-check: 20 of 20 canvas values equal their certified values"
@@ -616,14 +722,14 @@
       "id": 8,
       "slug": "cap",
       "app": "Cap",
-      "full_name": "Cap (cap-table certificate)",
+      "full_name": "Cap (cap-table certificate, investor-read scope)",
       "category": "Capital & Fund Ops",
       "replaces": [
         "Carta (cap table management)",
-        "Pulley"
+        "Pulley (shuts down Dec 8, 2026; Carta migration partnership)"
       ],
-      "incumbent_note": "Dylan's tools-12 list (T03 Cap Certificate) binds this to the Carta SAFE FAQ and the exit-ready cap-table checklist.",
-      "deliverable": "Sealed cap-table certificate: holder ledger (JSON + CSV) and PDF. Fully diluted only when a scenario is modeled; SAFEs and notes listed unconverted unless a conversion scenario is locked; 409A and board approval present or typed Absence.",
+      "incumbent_note": "Dylan's tools-12 list (T03 Cap Certificate) binds this to the Carta SAFE FAQ and the exit-ready cap-table checklist. Oct 4 review: Carta is the leader; Pulley shuts down on Dec 8, 2026 and has a Carta migration partnership (TechCrunch, Sep 16, 2026, fetched). Migrating platforms does not validate the cap table.",
+      "deliverable": "Sealed cap-table certificate in investor-read scope: ownership per holding (each holder row tied to a signed document hash or a typed Absence) and the liquidation-preference stack per series, as a holder ledger (JSON + CSV) and PDF. Fully diluted only when a scenario is modeled; SAFEs and notes listed unconverted unless a conversion scenario is locked; 409A and board approval present or typed Absence.",
       "actors": [
         "Founder (owner)",
         "Company counsel (evidence steward)",
@@ -636,29 +742,36 @@
         "instrument",
         "grant",
         "round",
+        "preference",
         "approval",
         "valuation_409a",
         "scenario",
         "evidence"
       ],
       "submits_to": [
+        "Mark (ownership per holding and the preference stack)",
+        "Waterfall (preference stack and conversion terms)",
         "Update (holders of record and FD %)",
-        "Mark (ownership per holding)",
-        "Board (approvals register)",
         "VDR (cap section)",
+        "Board (wave 2: approvals register)",
         "CSV shaped for spreadsheet import"
       ],
       "wave": 1,
+      "slot": 8,
       "priority_rank": 8,
-      "status": "planned",
-      "status_detail": "Target: Week 1, Oct 6. Fixture target: continue the SYNTHETIC Ferrow Systems company that Update uses.",
+      "status": "in progress",
+      "status_detail": "In flight in concepts/bin-concept-cap: certificate sealed, APPENDIX parity READY 16/16, question-conform 9/9; judge panel Run 2 (Oct 4, 7:17 PM PT, commit 0c7f8cce) records 4 of 4 pass; the master Drive folder is stale since its 6:26 PM PT sync, so it does not count yet (counts only when just gates says YES). Re-scoped Oct 4 to what investors read: ownership per holding plus the liquidation-preference stack. Target: counts by Tue Oct 6; Mark starts only after Cap counts.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": 1,
       "target_week_label": "Week 1 (Oct 4-10)",
+      "target_date": "2026-10-06",
       "compounds_on": [
         1,
         7
       ],
-      "thesis": "The cap table every other app reads: each row locks to a signed document, and fully diluted is a computed scenario, never a typed number.",
+      "thesis": "The cap table every other app reads: each row locks to a signed document, the preference stack is explicit, and fully diluted is a computed scenario, never a typed number.",
       "key_questions": [
         {
           "id": "cap.q.issuer",
@@ -670,6 +783,13 @@
         {
           "id": "cap.q.instrument_terms",
           "text": "What are this instrument's terms (cap, discount, pre or post)?",
+          "who": "connector",
+          "user_visible": false,
+          "source_class": "external-driver"
+        },
+        {
+          "id": "cap.q.pref_stack",
+          "text": "Liquidation preference per series (multiple, seniority, participation), from the signed charter or typed Absence",
           "who": "connector",
           "user_visible": false,
           "source_class": "external-driver"
@@ -696,18 +816,26 @@
           "source_class": "deterministic"
         }
       ],
+      "must_haves": [
+        "Import the Carta or Pulley export, then reconcile each holder row to a signed document hash or a typed Absence",
+        "SAFEs stay unconverted unless a scenario is locked",
+        "Emit the liquidation-preference stack that Mark needs under the 2025 IPEV Valuation Guidelines (effective for periods starting on or after Apr 1, 2026)",
+        "Ownership per holding is the number Mark and LP Report read; nobody retypes a percentage"
+      ],
+      "lineup_note": "Kept at slot 08 and re-scoped to the investor-read job (review §1, §4).",
       "mode1_gates": [
-        "dataset_equals: every holder row equals the pinned ledger export",
-        "rule_holds: issued shares sum to the ledger total",
-        "Instrument terms certified only against an owner-locked document extract"
+        "dataset_equals: every holder row equals the pinned ledger export (Carta or Pulley)",
+        "Each holder row ties to a signed document hash or a typed Absence",
+        "Instrument and preference terms certified only against an owner-locked document extract"
       ],
       "mode2_gates": [
         "S0 suite 10 of 10",
         "fd.compute: fully diluted = issued + options + modeled conversions only",
         "SAFE conversion math is deterministic for a locked scenario; ban CONVERT_SILENT",
+        "Preference stack emitted per series in seniority order for Mark and Waterfall",
         "numerals.scan over the PDF"
       ],
-      "judges": "Not run (planned).",
+      "judges": "Run 2 (Oct 4, 7:17 PM PT): 4 of 4 pass, recorded in concepts/bin-concept-cap/docs/JUDGES.md.",
       "measured_facts": []
     },
     {
@@ -717,14 +845,16 @@
       "full_name": "Mark (holding marks and schedule of investments)",
       "category": "Capital & Fund Ops",
       "replaces": [
-        "Visible.vc (portfolio monitoring)",
-        "Standard Metrics",
-        "Chronograph"
+        "Standard Metrics (VC portfolio monitoring)",
+        "Visible.vc (emerging managers)",
+        "Chronograph (large PE and LPs)",
+        "Carta (funds on Carta fund administration)"
       ],
-      "incumbent_note": "Dylan's tools-12 list (T06 Mark Packet) binds this to Visible investment tracking: transactions, rounds, FMV.",
-      "deliverable": "Mark certificate per holding (FMV as a dated claim with its methodology and evidence) plus a schedule of investments (JSON + CSV + PDF).",
+      "incumbent_note": "Dylan's tools-12 list (T06 Mark Packet) binds this to Visible investment tracking: transactions, rounds, FMV. Oct 4 review: the leader depends on the segment. VC: Standard Metrics ($20M Series B, Aug 24, 2026; search snippets) and Visible for emerging managers; large PE and LPs: Chronograph ($140M+ from Sixth Street, announced Jun 16, 2026, fetched); Carta for funds already on its fund admin (snippets). All ship AI analysts. Mark is the certification layer over them, not a data-collection rival.",
+      "deliverable": "Mark certificate per holding per measurement date (FMV as a dated claim with its locked method, calibration trail, cut-off and the human valuer's sign-off) plus a schedule of investments and a staleness and markdown-history table (JSON + CSV shaped for Standard Metrics and Carta re-import, and PDF).",
       "actors": [
         "GP / portfolio analyst (owner)",
+        "Valuer (signs the mark)",
         "Fund controller",
         "Auditor (reader)",
         "LP (reader, through LP Report)"
@@ -737,26 +867,33 @@
         "instrument",
         "cashflow",
         "mark",
+        "calibration",
         "kpi",
         "evidence"
       ],
       "submits_to": [
         "LP Report (schedule of investments)",
         "Fund Tear (top holdings)",
+        "Reserves (certified holdings)",
         "Update LP roll-up (fills the GP mark field that Update leaves as Absence)",
         "CSV for the fund administrator"
       ],
       "wave": 1,
-      "priority_rank": 9,
+      "slot": 10,
+      "priority_rank": 10,
       "status": "planned",
-      "status_detail": "Target: Week 1, Oct 7.",
+      "status_detail": "Target: Week 1, Thu Oct 8 - Fri Oct 9, and only after Cap counts (Mark reads Cap's ownership and preference stack). v1 accepts a pinned comps basket CSV as Draft; it upgrades to Comps certificates when Comps lands (Thu Oct 15).",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": 1,
       "target_week_label": "Week 1 (Oct 4-10)",
+      "target_date": "2026-10-08",
       "compounds_on": [
         7,
         8
       ],
-      "thesis": "A mark is a dated claim with a method and evidence; ownership comes from Cap and KPIs from Update, so the fund never retypes the portfolio.",
+      "thesis": "A mark is a dated claim with a method, a calibration trail and a human signature; ownership comes from Cap and KPIs from Update, so the fund never retypes the portfolio and an auditor can check every mark outside the vendor.",
       "key_questions": [
         {
           "id": "mark.q.holding",
@@ -773,11 +910,25 @@
           "source_class": "first-party-core"
         },
         {
+          "id": "mark.q.calibration",
+          "text": "Calibration anchor (entry or last orderly round) and what moved since (Update KPIs, comps basket version, new round)",
+          "who": "system",
+          "user_visible": false,
+          "source_class": "deterministic"
+        },
+        {
           "id": "mark.q.fmv",
           "text": "Fair value and as-of date",
           "who": "system",
           "user_visible": false,
           "source_class": "deterministic"
+        },
+        {
+          "id": "mark.q.signoff",
+          "text": "Valuer sign-off (typed human signature)",
+          "who": "user",
+          "user_visible": true,
+          "source_class": "first-party-core"
         },
         {
           "id": "mark.q.cashflows",
@@ -794,12 +945,24 @@
           "source_class": "deterministic"
         }
       ],
+      "must_haves": [
+        "Per-holding calibration trail: entry price, then each measurement date, then what moved and why (IPEV 2025 requires calibration at every measurement date)",
+        "A locked method per period and a known-or-knowable cut-off",
+        "Human valuer sign-off",
+        "Staleness flag (held flat for N quarters) and markdown history",
+        "Ownership read from Cap; import Standard Metrics, Visible or Carta exports instead of fighting them on founder data collection"
+      ],
+      "lineup_note": "Slot 10, after its Cap dependency (review §4).",
       "mode1_gates": [
         "Ownership equals the Cap certificate for the same as-of date",
         "Cashflows equal the pinned fund-admin export",
-        "Every KPI cited names its Update certificate"
+        "Every KPI cited names its Update certificate",
+        "mark.signoff: a typed human valuer signature; the AI may propose a method or inputs but never commits the FMV"
       ],
       "mode2_gates": [
+        "mark.calibration: every mark after entry names its anchor and the deltas since; nothing moved for N periods raises a held-flat staleness flag, never a silent carry-forward",
+        "mark.cutoff: a known-or-knowable cut-off date; evidence dated after it is Draft only",
+        "mark.capstruct: non-pari-passu preferences or unconverted SAFEs in Cap require a scenario, OPM or hybrid method, or Absence; plain pro-rata is banned",
         "MOIC and unrealized value computed deterministically",
         "A mark exists only with a locked method; ban AVERAGE across methods",
         "Supersession, never edit (ban RESTATE_SILENT)"
@@ -811,17 +974,17 @@
       "id": 10,
       "slug": "map",
       "app": "Map",
-      "full_name": "Map (readiness-gated market map)",
+      "full_name": "Map (source-audited market map)",
       "category": "Companies & Markets",
       "replaces": [
-        "CB Insights (market maps)",
+        "CB Insights (Market Map Maker)",
         "PitchBook (emerging-tech market maps)"
       ],
-      "incumbent_note": "Dylan's tools-12 list (T01 Map Simulator) binds this to the TRACN Market Map Compendium: 25 map types, readiness-gated.",
-      "deliverable": "One of the 25 TRACN map types (for example 01 Competitive Radar) as graph JSON, an SVG figure in a PDF, and a CSV of entities and segments, with the evidence cut-off printed.",
+      "incumbent_note": "Dylan's tools-12 list (T01 Map Simulator) binds this to the TRACN Market Map Compendium: 25 map types, readiness-gated. Oct 4 review: CB Insights is the right leader and already sells living, cited maps (1,700 evolving markets, ChatCBI, MCP; fetched). AI map generators are commoditising the canvas: Headline Market Map and the Affinity Ascend Market Map skill (Jul 22, 2026), both fetched. Map wins on provenance per placement, the as-of diff, printed gaps and a private overlay.",
+      "deliverable": "One of the 25 TRACN map types (for example 01 Competitive Radar) as graph JSON, an SVG figure in a PDF, and a CSV of entities and segments: every placement carries its source, fetch date and cut-off, an as-of diff against the previous sealed map, empty lanes printed as gaps, and a printable source appendix.",
       "actors": [
         "Analyst / associate (owner)",
-        "Founder or GTM lead",
+        "Market-intel lead",
         "Partner (reader)"
       ],
       "core_entities": [
@@ -830,26 +993,33 @@
         "segment",
         "company",
         "product",
+        "placement",
         "claim",
         "signal",
         "source"
       ],
       "submits_to": [
-        "Battlecard, Comps, Coverage, Thesis and Watch (shared segments)",
+        "Coverage, Comps, Watch, Market Brief, Funding Momentum and Pipeline (shared segments)",
+        "IC Memo (market context)",
         "SVG / PDF for slides",
         "CSV"
       ],
       "wave": 1,
-      "priority_rank": 10,
-      "status": "planned",
-      "status_detail": "Target: Week 1, Oct 8.",
+      "slot": 9,
+      "priority_rank": 9,
+      "status": "in progress",
+      "status_detail": "Concept #4 scaffolded in concepts/bin-concept-map (commit a306facd, registry id 10); built in parallel with Cap. Decision D1: a market landscape map with a private holdings overlay. Target: ships no later than Wed Oct 7.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": 1,
       "target_week_label": "Week 1 (Oct 4-10)",
+      "target_date": "2026-10-07",
       "compounds_on": [
         3,
         4
       ],
-      "thesis": "A market map where every logo placement is an edge with a source and a cut-off, and an empty lane prints as a gap.",
+      "thesis": "A source-audited market map, not a prettier one: every logo placement is an edge with a source and a cut-off, the map diffs against its last sealed version, and an empty lane prints as a gap.",
       "key_questions": [
         {
           "id": "map.q.map_type",
@@ -885,32 +1055,53 @@
           "who": "system",
           "user_visible": false,
           "source_class": "deterministic"
+        },
+        {
+          "id": "map.q.overlay",
+          "text": "Which of your portfolio and pipeline companies to highlight (private overlay)?",
+          "who": "user",
+          "user_visible": true,
+          "source_class": "first-party-core"
         }
       ],
+      "must_haves": [
+        "Each placement is an edge with source, fetch date and cut-off; without one it stays Draft",
+        "As-of diff against the previous sealed map (the seed of Watch)",
+        "Empty lane = gap row (typed Absence)",
+        "Private overlay of the user's portfolio and pipeline, scoped to the Workspace, never written to shared truth",
+        "Import CB Insights, PitchBook or Affinity CSV lists as Draft placements",
+        "Slide-ready SVG / PDF, a deterministic PPTX export (in the work plan; buyer demand for PPTX is the review's inference) and a printable source appendix"
+      ],
+      "lineup_note": "Moved up to slot 09 and built in parallel with Cap: it is the Market Map Canvas, a first-release View and the market-intel demo (review §4).",
       "mode1_gates": [
-        "Each placement's source pinned by sha256 (dataset_equals on a snapshot)",
+        "Each placement's source pinned by sha256 or URL plus fetch date (dataset_equals on a snapshot)",
         "Company identity resolves to an existing node (no duplicates)"
       ],
       "mode2_gates": [
         "Map readiness rules from T01: 8 required slots, minimum entities, required edges",
+        "A placement without {source, fetched_at, cutoff} stays Draft and is drawn hollow",
+        "As-of diff against the previous sealed map of the same type: added, moved, removed",
         "m2.cutoff.gate and m2.graph.collapse",
+        "The private overlay is never written to the shared map",
         "SVG render is byte-stable"
       ],
-      "judges": "Not run (planned).",
+      "judges": "Not run (in progress).",
       "measured_facts": []
     },
     {
       "id": 11,
       "slug": "coverage",
       "app": "Coverage",
-      "full_name": "Coverage (coverage dossier)",
+      "full_name": "Coverage (coverage dossier and gap list)",
       "category": "Companies & Markets",
       "replaces": [
         "PitchBook (company profiles)",
-        "Crunchbase"
+        "Harmonic (VC sourcing)",
+        "Specter (VC sourcing)",
+        "Crunchbase (pivoted to AI predictions, Feb 2025)"
       ],
-      "incumbent_note": "Dylan's tools-12 list (T02 Coverage Dossier) binds this to PitchBook's tracking-scope and profile FAQ.",
-      "deliverable": "Coverage certificate for one entity (company, investor or fund): what is in scope, what is self-reported, primary vs secondary source per field, and what is Absence (JSON + PDF).",
+      "incumbent_note": "Dylan's tools-12 list (T02 Coverage Dossier) binds this to PitchBook's tracking-scope and profile FAQ. Oct 4 review: PitchBook (Morningstar) is the institutional leader (search snippets); Crunchbase relaunched on Feb 19, 2025 as an AI predictions engine and declared historical data dead (fetched); Harmonic and Specter are the VC-sourcing challengers (snippets).",
+      "deliverable": "Coverage certificate for one entity (company, investor or fund): what is in scope, the source class per field (primary, secondary, self-reported or Absence), and a gap list per portfolio company, the find-gaps step of portfolio review (JSON + PDF).",
       "actors": [
         "VC / hedge analyst (owner)",
         "Founder (own profile)",
@@ -923,19 +1114,25 @@
         "person",
         "source",
         "claim",
-        "coverage_scope"
+        "coverage_scope",
+        "gap"
       ],
       "submits_to": [
         "Correction (when a public field is wrong)",
         "Dispute (conflicts)",
-        "Map, Comps and Pipeline (trusted profile fields)"
+        "Map, Comps, Funding Momentum, Syndicate, Pipeline and IC Memo (trusted profile fields)"
       ],
       "wave": 1,
+      "slot": 11,
       "priority_rank": 11,
       "status": "planned",
-      "status_detail": "Target: Week 2, Oct 12.",
+      "status_detail": "Target: Week 2, Mon Oct 12.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": 2,
       "target_week_label": "Week 2 (Oct 11-17)",
+      "target_date": "2026-10-12",
       "compounds_on": [
         2,
         4,
@@ -972,12 +1169,18 @@
           "source_class": "first-party-core"
         }
       ],
+      "must_haves": [
+        "A source class per field: primary, secondary, self-reported or Absence",
+        "A gap list for each portfolio company (the find-gaps step of the portfolio-review golden path)"
+      ],
+      "lineup_note": "Slot 11 (unchanged id); opens the portfolio-review path in Week 2 (review §4).",
       "mode1_gates": [
         "Each covered field cites a pinned source snapshot",
         "Self-reported fields are certified as self-reported, never as verified"
       ],
       "mode2_gates": [
         "Coverage ratio computed per section",
+        "Gap list per portfolio company computed from required fields",
         "Conflicting sources routed to a Dispute record, never averaged"
       ],
       "judges": "Not run (planned).",
@@ -991,13 +1194,13 @@
       "category": "People & Talent",
       "replaces": [
         "LinkedIn Talent Insights",
-        "Revelio Labs"
+        "Revelio Labs (Revelio Terminal, 2026)"
       ],
-      "incumbent_note": "Both sell workforce analytics: headcount, hiring and postings by company and role.",
-      "deliverable": "Hiring-trend brief per company or segment: headcount by function per period, open roles with sources, computed net change and trend bars (JSON + CSV + PDF). It never infers strategy from a posting.",
+      "incumbent_note": "Both sell workforce analytics: headcount, hiring and postings by company and role. Oct 4 review: both are active; LinkedIn Talent Insights is not retired, and Revelio launched the Revelio Terminal in 2026 (search snippets).",
+      "deliverable": "Hiring-trend brief per company or segment: headcount by function per period and open roles kept as separate series, posting age and staleness flags, computed net change and trend bars, each from a pinned snapshot (JSON + CSV + PDF). It never infers strategy from a posting.",
       "actors": [
         "Analyst (owner)",
-        "Founder / talent lead",
+        "Market-intel lead",
         "Partner (reader)"
       ],
       "core_entities": [
@@ -1009,22 +1212,27 @@
         "source"
       ],
       "submits_to": [
+        "Market Brief (signal layer)",
         "Map (signal layer)",
         "Watch",
-        "Thesis (evidence)",
         "Update (headcount reconciliation for your own company)"
       ],
       "wave": 1,
-      "priority_rank": 12,
+      "slot": 17,
+      "priority_rank": 17,
       "status": "planned",
-      "status_detail": "Target: Week 2, Oct 13.",
-      "target_week": 2,
-      "target_week_label": "Week 2 (Oct 11-17)",
+      "status_detail": "Moved from Week 2 to Week 3 so it lands just before Market Brief, which reads it. Target: Mon Oct 19.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
+      "target_week": 3,
+      "target_week_label": "Week 3 (Oct 18-24)",
+      "target_date": "2026-10-19",
       "compounds_on": [
         7,
         10
       ],
-      "thesis": "Hiring is the earliest honest signal of strategy, so each count is sourced and each trend computed; the brief never turns a job post into a claim about strategy.",
+      "thesis": "Hiring is the earliest honest signal of strategy, so each count is sourced and each trend computed; the brief never turns a job post into a claim about strategy, and a posting is never counted as a hire.",
       "key_questions": [
         {
           "id": "hiring.q.scope",
@@ -1055,11 +1263,20 @@
           "source_class": "first-party-core"
         }
       ],
+      "must_haves": [
+        "Keep posting counts and headcount separate",
+        "Flag posting age and staleness",
+        "Pin the source snapshot",
+        "Keep the INFER_STRATEGY ban"
+      ],
+      "lineup_note": "Slot 17, moved to Week 3 to feed Market Brief (review §4).",
       "mode1_gates": [
         "Posting counts equal the pinned snapshot",
         "Own-company headcount equals the HRIS export Update certified"
       ],
       "mode2_gates": [
+        "Posting counts and headcount are separate series; no edge turns a posting into a hire",
+        "Posting age computed; stale postings flagged",
         "Trend derivation (net change, growth by function)",
         "Ban INFER_STRATEGY: no edge from a posting to a strategy claim",
         "numerals.scan"
@@ -1074,16 +1291,18 @@
       "full_name": "Watch (change digest)",
       "category": "Companies & Markets",
       "replaces": [
-        "Owler",
+        "Harmonic / Specter / Affinity alerts (VC)",
+        "Crayon / Klue / AlphaSense alerts (corporate CI)",
+        "Owler (Meltwater)",
         "Feedly (Market Intelligence)"
       ],
-      "incumbent_note": "Alerting products that send articles about companies.",
-      "deliverable": "Sealed change digest for a watchlist: each change is a supersession event on a Current Context node (before, after, source, time). JSON, a text digest shaped for Slack or email, and a PDF.",
+      "incumbent_note": "Oct 4 review: Owler has been a Meltwater sub-brand since 2021 and cut its free tier in June 2024 (search snippets); Feedly Market Intelligence is active (snippets). The leaders for alerting are CI platforms for corporates and VC data tools for funds (the review's inference plus snippets).",
+      "deliverable": "Sealed change digest for a watchlist: each change is a supersession event on a Current Context node (before, after, source, time), filtered by a materiality threshold and routed into the portfolio-review queue. JSON, a text digest shaped for Slack or email, and a PDF.",
       "actors": [
         "Partner",
         "Analyst",
-        "Founder",
-        "GTM lead"
+        "Market-intel lead",
+        "Founder"
       ],
       "core_entities": [
         "watchlist",
@@ -1097,17 +1316,24 @@
       "submits_to": [
         "Slack / email (text projection)",
         "Every app's reconcile step (stale-context flags)",
-        "Map, Battlecard, Thesis (kill-criteria hits)"
+        "Market Brief and Map (what changed)",
+        "Portfolio-review queue (find changes)"
       ],
       "wave": 1,
+      "slot": 13,
       "priority_rank": 13,
       "status": "planned",
-      "status_detail": "Target: Week 2, Oct 14.",
+      "status_detail": "Target: Week 2, Wed Oct 14.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": 2,
       "target_week_label": "Week 2 (Oct 11-17)",
+      "target_date": "2026-10-14",
       "compounds_on": [
         10,
-        11
+        11,
+        34
       ],
       "thesis": "The live state engine made visible: not a news feed, but what actually changed in your context, with the before and the after.",
       "key_questions": [
@@ -1140,12 +1366,18 @@
           "source_class": "first-party-core"
         }
       ],
+      "must_haves": [
+        "A per-property before/after diff between two context versions, with a materiality threshold",
+        "Route each change into the portfolio-review queue (the find-changes step)"
+      ],
+      "lineup_note": "Slot 13 (unchanged id); incumbent line corrected (review §0.4).",
       "mode1_gates": [
         "Every change cites a pinned source snapshot",
         "Before and after equal the two context versions"
       ],
       "mode2_gates": [
         "Deterministic diff: the same two versions give the same digest bytes",
+        "Materiality threshold applied per property",
         "Supersession, never edit"
       ],
       "judges": "Not run (planned).",
@@ -1155,14 +1387,15 @@
       "id": 14,
       "slug": "raise",
       "app": "Raise",
-      "full_name": "Raise (round tracker)",
+      "full_name": "Raise (round tracker with sealed engagement evidence)",
       "category": "Fundraising & Relationships",
       "replaces": [
         "Foundersuite",
-        "Visible.vc (fundraising CRM)"
+        "Visible.vc (fundraising CRM)",
+        "DocSend (Dropbox; engagement analytics)"
       ],
-      "incumbent_note": "Founder-side fundraising CRMs.",
-      "deliverable": "Round tracker: investor pipeline by stage, commitments locked only by signed documents, and a computed round total (JSON + CSV + PDF).",
+      "incumbent_note": "Founder-side fundraising CRMs; no clear leader (founders also use Attio, Notion or spreadsheets; vendor and third-party blogs, low confidence). Absorbs Read Receipt (24): Dropbox retired Send & Track on Mar 31, 2025 and deleted its analytics (Dropbox community page, fetched), so the vendor can delete your engagement evidence.",
+      "deliverable": "Round tracker: investor pipeline by stage, commitments locked only by signed documents, a computed round total, and sealed engagement evidence (view events from a locked DocSend or Papermark export) as stage evidence, never as intent (JSON + CSV + PDF).",
       "actors": [
         "Founder (owner)",
         "CFO",
@@ -1176,26 +1409,33 @@
         "commitment",
         "term_sheet",
         "intro",
-        "document"
+        "document",
+        "view_event"
       ],
       "submits_to": [
         "Cap (pending instruments at close)",
-        "Syndicate",
-        "Warm Path",
+        "Pipeline (investor side)",
         "Update (asks)"
       ],
       "wave": 1,
-      "priority_rank": 14,
+      "slot": 25,
+      "priority_rank": 25,
       "status": "planned",
-      "status_detail": "Target: Week 2, Oct 15.",
-      "target_week": 2,
-      "target_week_label": "Week 2 (Oct 11-17)",
+      "status_detail": "Absorbs Read Receipt (24) on Oct 4; moved to Week 4 as the founder-side capstone. Target: Wed Oct 28. Cut rule: one of the last two Week 4 apps; moves to wave 2 if fewer than 16 count on Oct 25.",
+      "merged_into": null,
+      "absorbs": [
+        24
+      ],
+      "alternate": false,
+      "target_week": 4,
+      "target_week_label": "Week 4 (Oct 25-31)",
+      "target_date": "2026-10-28",
       "compounds_on": [
         1,
         8,
         11
       ],
-      "thesis": "A fundraising pipeline where committed means a signed document, soft circles stay Said, and the round total is computed, not hoped.",
+      "thesis": "A fundraising pipeline where committed means a signed document, soft circles stay Said, engagement evidence is sealed and yours, and the round total is computed, not hoped.",
       "key_questions": [
         {
           "id": "raise.q.round_terms",
@@ -1224,15 +1464,29 @@
           "who": "user",
           "user_visible": true,
           "source_class": "first-party-core"
+        },
+        {
+          "id": "read.q.export",
+          "text": "Engagement export (locked file)",
+          "who": "connector",
+          "user_visible": false,
+          "source_class": "external-driver"
         }
       ],
+      "must_haves": [
+        "Commitment locked to a signed document, otherwise it stays Said",
+        "Sealed export of view events as stage evidence (the Dropbox Send & Track deletion is the pitch)"
+      ],
+      "lineup_note": "Slot 25; absorbs Read Receipt (24); moved to Week 4 (review §3a).",
       "mode1_gates": [
         "Committed amounts equal signed-document extracts",
-        "Round total certified as the sum of locked commitments"
+        "Round total certified as the sum of locked commitments",
+        "View events equal the locked export (from Read Receipt)"
       ],
       "mode2_gates": [
         "Stage changes are supersession events",
-        "Ban: a soft circle never adds to committed"
+        "Ban: a soft circle never adds to committed",
+        "Ban INFER_INTENT and FORWARD_AS_INTRO edges (from Read Receipt)"
       ],
       "judges": "Not run (planned).",
       "measured_facts": []
@@ -1244,11 +1498,11 @@
       "full_name": "LP Report (quarterly LP report)",
       "category": "Capital & Fund Ops",
       "replaces": [
-        "Carta (fund administration LP reporting)",
-        "Juniper Square"
+        "Juniper Square (investor portal; Headless GPX, Jun 2026)",
+        "Carta (fund administration LP reporting)"
       ],
-      "incumbent_note": "Fund administration and investor-portal products that produce quarterly LP reports.",
-      "deliverable": "Quarterly LP report with ILPA-analog field names: fund performance only where a statement locks it, the schedule of investments from Mark, portfolio highlights from Update, and one view per LP (JSON + CSV + PDF).",
+      "incumbent_note": "Oct 4 review: Juniper Square leads ($130M Series D at $1.1B in Jun 2025; Headless GPX on Jun 2, 2026; fetched); Carta is VC-heavy (snippets). ILPA Reporting Template v2 applies from Q1 2026, and the Performance Template covers funds launched on or after Jan 1, 2026 (ILPA pages seen in search, medium confidence).",
+      "deliverable": "Quarterly LP report mapped to ILPA template fields: fund performance only where a statement locks it, the schedule of investments from Mark, portfolio highlights from Update, and one view per LP (JSON + CSV + PDF).",
       "actors": [
         "GP (owner)",
         "Fund controller",
@@ -1272,11 +1526,16 @@
         "Capital Account (wave 2)"
       ],
       "wave": 1,
+      "slot": 15,
       "priority_rank": 15,
       "status": "planned",
-      "status_detail": "Target: Week 2, Oct 16. The ILPA 2026 template is not final (external).",
+      "status_detail": "Target: Week 2, Fri Oct 16. If it slips, the alternate Capital Call (27) is what lets LP Report lock performance instead of printing Absence.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": 2,
       "target_week_label": "Week 2 (Oct 11-17)",
+      "target_date": "2026-10-16",
       "compounds_on": [
         7,
         9
@@ -1312,12 +1571,20 @@
           "source_class": "deterministic"
         }
       ],
+      "must_haves": [
+        "ILPA-template field mapping",
+        "Holdings rows from Mark certificates; KPIs from Update",
+        "Performance stays Absence unless a statement locks it",
+        "One view per LP"
+      ],
+      "lineup_note": "Slot 15 (unchanged).",
       "mode1_gates": [
         "Every holding row cites a Mark certificate",
         "Every KPI cites an Update certificate"
       ],
       "mode2_gates": [
         "Performance metrics computed only from locked statements",
+        "ILPA template field mapping is total: every template field maps to a node or a typed Absence",
         "View subset proofs per LP (like Update's is_subset)"
       ],
       "judges": "Not run (planned).",
@@ -1355,12 +1622,17 @@
         "Map and Battlecard",
         "Update (narrative citations)"
       ],
-      "wave": 1,
-      "priority_rank": 16,
+      "wave": 2,
+      "slot": null,
+      "priority_rank": 28,
       "status": "planned",
-      "status_detail": "Target: Week 2, Oct 17.",
-      "target_week": 2,
-      "target_week_label": "Week 2 (Oct 11-17)",
+      "status_detail": "Moved to wave 2 on Oct 4 (lineup revision): off-ICP for VC and market-intel buyers; Productboard is an agentic product-management system sold to product orgs (fetched). The VC-relevant jobs are IC Memo (56) and Market Brief (36), now in wave 1.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
+      "target_week": null,
+      "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [
         10,
         12,
@@ -1397,6 +1669,8 @@
           "source_class": "first-party-core"
         }
       ],
+      "must_haves": [],
+      "lineup_note": "Moved out of wave 1 to wave 2 (review §3a); replaced by Funding Momentum (34).",
       "mode1_gates": [
         "Each evidence edge cites a certificate or a pinned source"
       ],
@@ -1436,12 +1710,17 @@
         "Thesis",
         "Map"
       ],
-      "wave": 1,
-      "priority_rank": 17,
+      "wave": 2,
+      "slot": null,
+      "priority_rank": 29,
       "status": "planned",
-      "status_detail": "Target: Week 3, Oct 19.",
-      "target_week": 3,
-      "target_week_label": "Week 3 (Oct 18-24)",
+      "status_detail": "Moved to wave 2 on Oct 4 (lineup revision): a sales-enablement buyer, not a VC. Klue and Crayon are entrenched and did NOT merge (Klue bought Goldpan.ai in Mar 2025 and Ignition in Sep 2025; the SoftwareOne 'Crayon' deal is a different company). Revisit if market-intel clients ask for it.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
+      "target_week": null,
+      "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [
         10,
         13,
@@ -1478,6 +1757,8 @@
           "source_class": "first-party-core"
         }
       ],
+      "must_haves": [],
+      "lineup_note": "Moved out of wave 1 to wave 2 (review §3a); replaced by Market Brief (36).",
       "mode1_gates": [
         "Competitor claims cite pinned public snapshots",
         "Our proof cites a certificate"
@@ -1493,22 +1774,24 @@
       "id": 18,
       "slug": "comps",
       "app": "Comps",
-      "full_name": "Comps (comparable-company table)",
+      "full_name": "Comps (Mark's calibration basket)",
       "category": "Companies & Markets",
       "replaces": [
-        "S&P Capital IQ",
-        "PitchBook (comparables)"
+        "PitchBook (private comparables)",
+        "S&P Capital IQ (public and M&A comps)"
       ],
-      "incumbent_note": "Terminal products used to build comparable-company tables.",
-      "deliverable": "Comparable-company table: each multiple computed from locked inputs (filings, rounds) with periods aligned (CSV + JSON + PDF).",
+      "incumbent_note": "Oct 4 review: Capital IQ leads for public and M&A comps; for VC private comps PitchBook is the closest match (vendor-comparison pages, medium-to-low confidence). Re-scoped as Mark's calibration basket because the 2025 IPEV Valuation Guidelines require calibration at every measurement date.",
+      "deliverable": "Versioned comps basket for Mark's calibration: the peer set, each multiple computed from locked inputs (filings, rounds) with periods aligned, and a content-hashed basket version that each mark cites (CSV + JSON + PDF).",
       "actors": [
         "Analyst (owner)",
+        "Valuer",
         "Partner",
         "Founder (pricing a round)"
       ],
       "core_entities": [
         "company",
         "peer_set",
+        "basket_version",
         "kpi",
         "filing",
         "round",
@@ -1516,24 +1799,30 @@
         "period"
       ],
       "submits_to": [
-        "Mark (comps method)",
+        "Mark (calibration basket version)",
+        "IC Memo",
         "Desk",
-        "Syndicate",
         "Valuation Inputs (wave 2)"
       ],
       "wave": 1,
-      "priority_rank": 18,
+      "slot": 14,
+      "priority_rank": 14,
       "status": "planned",
-      "status_detail": "Target: Week 3, Oct 20.",
-      "target_week": 3,
-      "target_week_label": "Week 3 (Oct 18-24)",
+      "status_detail": "Re-scoped Oct 4 and pulled into Week 2 so Mark's market approach has a certified basket. Target: Thu Oct 15.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
+      "target_week": 2,
+      "target_week_label": "Week 2 (Oct 11-17)",
+      "target_date": "2026-10-15",
       "compounds_on": [
         3,
         4,
         10,
-        11
+        11,
+        34
       ],
-      "thesis": "Every multiple in the table is computed from inputs you can trace, with periods aligned, so nobody argues about where a number came from.",
+      "thesis": "Every multiple in the basket is computed from inputs you can trace, with periods aligned, and every mark names the basket version it was calibrated to.",
       "key_questions": [
         {
           "id": "comps.q.peer_set",
@@ -1564,12 +1853,18 @@
           "source_class": "first-party-core"
         }
       ],
+      "must_haves": [
+        "Aligned periods and locked inputs",
+        "A basket version cited by each mark (IPEV 2025 calibration)"
+      ],
+      "lineup_note": "Slot 14, re-scoped and moved from Week 3 to Week 2 (review §1, §2).",
       "mode1_gates": [
         "Each input equals a pinned filing or round record"
       ],
       "mode2_gates": [
         "Multiples computed deterministically; ban AVERAGE across mismatched periods",
-        "Median and range only over aligned periods"
+        "Median and range only over aligned periods",
+        "The basket version is content-hashed; a mark cites exactly one version"
       ],
       "judges": "Not run (planned).",
       "measured_facts": []
@@ -1604,12 +1899,17 @@
         "Pipeline",
         "CRM (JSON)"
       ],
-      "wave": 1,
-      "priority_rank": 19,
-      "status": "planned",
-      "status_detail": "Target: Week 3, Oct 21.",
-      "target_week": 3,
-      "target_week_label": "Week 3 (Oct 18-24)",
+      "wave": 2,
+      "slot": null,
+      "priority_rank": 59,
+      "status": "merged",
+      "status_detail": "Merged into Pipeline (20) on Oct 4 (lineup revision): same incumbent (Affinity, which now ships a Warm Intros agent) and the same entities. Its questions and gates live in Pipeline's intro-path section; a standalone app is wave 2 only if ever needed.",
+      "merged_into": 20,
+      "absorbs": [],
+      "alternate": false,
+      "target_week": null,
+      "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [
         11,
         14
@@ -1645,6 +1945,8 @@
           "source_class": "first-party-core"
         }
       ],
+      "must_haves": [],
+      "lineup_note": "Merged into 20 Pipeline (review §3a); its slot went to Reserves (29).",
       "mode1_gates": [
         "Interaction dates equal the locked export"
       ],
@@ -1659,18 +1961,20 @@
       "id": 20,
       "slug": "pipeline",
       "app": "Pipeline",
-      "full_name": "Pipeline (deal-flow snapshot and IC queue)",
+      "full_name": "Pipeline (deal-flow snapshot, IC queue and intro paths)",
       "category": "Fundraising & Relationships",
       "replaces": [
-        "DealCloud (Intapp)",
-        "Affinity (deal pipeline)"
+        "Affinity (VC relationship CRM; Warm Intros agent)",
+        "Attio (VC CRM)",
+        "DealCloud (Intapp; PE and investment banking)"
       ],
-      "incumbent_note": "Investor-side deal-flow CRMs.",
-      "deliverable": "Deal-flow snapshot and IC queue: stage, source, owner, next step and conflicts per deal; stage changes are supersession events (CSV + JSON + PDF).",
+      "incumbent_note": "Oct 4 review: for VC the incumbents are Affinity and Attio; DealCloud leads in PE, investment banking and large multi-strategy firms (vendor pages and blogs, low-to-medium confidence on rankings). Affinity shipped the Ascend Warm Intros agent (Jul 22, 2026, fetched) and an MCP server (Apr 28, 2026). Absorbs Warm Path (19).",
+      "deliverable": "Deal-flow snapshot and IC queue: stage, source, owner, next step and conflicts per deal, plus an intro-path section (direct or inferred; inferred stays Said; strength Draft unless an export is locked); stage changes are supersession events (CSV + JSON + PDF).",
       "actors": [
         "Partner (owner)",
         "Associate",
-        "Platform / ops"
+        "Platform / ops",
+        "Path owner (asked)"
       ],
       "core_entities": [
         "deal",
@@ -1679,26 +1983,38 @@
         "stage",
         "person",
         "referrer",
+        "relationship",
+        "interaction",
+        "intro_ask",
         "decision"
       ],
       "submits_to": [
         "VDR (open a room)",
         "DDQ",
-        "Syndicate",
+        "IC Memo",
+        "Reserves (new-deal reserves)",
         "Coverage"
       ],
       "wave": 1,
-      "priority_rank": 20,
+      "slot": 21,
+      "priority_rank": 21,
       "status": "planned",
-      "status_detail": "Target: Week 3, Oct 22.",
-      "target_week": 3,
-      "target_week_label": "Week 3 (Oct 18-24)",
-      "compounds_on": [
-        1,
-        11,
+      "status_detail": "Absorbs Warm Path (19) on Oct 4. Target: Week 3, Fri Oct 23.",
+      "merged_into": null,
+      "absorbs": [
         19
       ],
-      "thesis": "The pipeline is a projection of deals in Current Context, so stage history and conflicts are always there.",
+      "alternate": false,
+      "target_week": 3,
+      "target_week_label": "Week 3 (Oct 18-24)",
+      "target_date": "2026-10-23",
+      "compounds_on": [
+        1,
+        9,
+        10,
+        11
+      ],
+      "thesis": "The pipeline is a projection of deals in Current Context, so stage history, conflicts and intro paths are always there and an inferred path never reads as a real introduction.",
       "key_questions": [
         {
           "id": "pipe.q.deal",
@@ -1727,14 +2043,44 @@
           "who": "system",
           "user_visible": false,
           "source_class": "deterministic"
+        },
+        {
+          "id": "warm.q.paths",
+          "text": "Candidate intro paths (from memory and a locked export)",
+          "who": "system",
+          "user_visible": false,
+          "source_class": "existing-memory"
+        },
+        {
+          "id": "warm.q.last_interaction",
+          "text": "Last interaction date per path",
+          "who": "connector",
+          "user_visible": false,
+          "source_class": "external-driver"
+        },
+        {
+          "id": "warm.q.do_not_cross",
+          "text": "Any deal or person not to cross?",
+          "who": "user",
+          "user_visible": true,
+          "source_class": "first-party-core"
         }
       ],
+      "must_haves": [
+        "Append-only stage history",
+        "Conflict check against Mark holdings and Map segments",
+        "Intro paths absorbed from Warm Path; inferred paths stay Said"
+      ],
+      "lineup_note": "Slot 21; absorbs Warm Path (19); incumbent corrected from DealCloud to Affinity and Attio for VC (review §0.4, §3a).",
       "mode1_gates": [
-        "Referrer and dates equal locked CRM export rows"
+        "Referrer and dates equal locked CRM export rows",
+        "Interaction dates equal the locked export (from Warm Path)"
       ],
       "mode2_gates": [
         "Conflict check against Mark holdings and Map segments",
-        "Stage history is append-only"
+        "Stage history is append-only",
+        "Inferred paths can never print as direct",
+        "The strength score stays Draft without a locked export"
       ],
       "judges": "Not run (planned).",
       "measured_facts": []
@@ -1747,10 +2093,10 @@
       "category": "Diligence & Legal",
       "replaces": [
         "DiligenceVault",
-        "Dasseti"
+        "Dasseti (Nasdaq eVestment, since Sep 2, 2026)"
       ],
-      "incumbent_note": "Diligence platforms for allocators and managers (DDQ collection and response).",
-      "deliverable": "DDQ response pack: each answer locked to a document or a prior sealed answer, expiry tracked, unanswered items explicit; shaped like an ILPA DDQ as an analog (JSON + CSV + PDF).",
+      "incumbent_note": "Diligence platforms for allocators and managers. Oct 4 review: Nasdaq completed its acquisition of Dasseti on Sep 2, 2026, folding it into eVestment (GlobeNewswire, several outlets in search); DiligenceVault is still independent (snippets).",
+      "deliverable": "DDQ response pack mapped to ILPA DDQ 2.0: each answer locked to a document or a prior sealed answer, each reused answer carrying an expiry, unanswered items explicit (JSON + CSV + PDF).",
       "actors": [
         "IR / GP (responder, owner)",
         "LP / allocator (requester)",
@@ -1771,11 +2117,16 @@
         "VDR"
       ],
       "wave": 1,
-      "priority_rank": 21,
+      "slot": 22,
+      "priority_rank": 22,
       "status": "planned",
-      "status_detail": "Target: Week 3, Oct 23.",
+      "status_detail": "Target: Week 3, Sat Oct 24.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": 3,
       "target_week_label": "Week 3 (Oct 18-24)",
+      "target_date": "2026-10-24",
       "compounds_on": [
         1,
         15
@@ -1811,12 +2162,18 @@
           "source_class": "deterministic"
         }
       ],
+      "must_haves": [
+        "Map to ILPA DDQ 2.0",
+        "Reuse each answer with an expiry; an expired answer blocks the seal"
+      ],
+      "lineup_note": "Slot 22 (unchanged id).",
       "mode1_gates": [
         "Each answer cites a pinned document hash or a sealed prior answer"
       ],
       "mode2_gates": [
         "Expired answers block the seal",
-        "Every imported question is reachable (contract axiom 2)"
+        "Every imported question is reachable (contract axiom 2)",
+        "ILPA DDQ 2.0 mapping: each template question maps to an answer or a typed Absence"
       ],
       "judges": "Not run (planned).",
       "measured_facts": []
@@ -1853,12 +2210,17 @@
         "Update",
         "VDR"
       ],
-      "wave": 1,
-      "priority_rank": 22,
+      "wave": 2,
+      "slot": null,
+      "priority_rank": 30,
       "status": "planned",
-      "status_detail": "Target: Week 3, Oct 24.",
-      "target_week": 3,
-      "target_week_label": "Week 3 (Oct 18-24)",
+      "status_detail": "Moved to wave 2 on Oct 4 (lineup revision): founder-side; Diligent's market is enterprise and public boards; Update already ships the certified KPI section.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
+      "target_week": null,
+      "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [
         7,
         8
@@ -1894,6 +2256,8 @@
           "source_class": "first-party-core"
         }
       ],
+      "must_haves": [],
+      "lineup_note": "Moved out of wave 1 to wave 2 (review §3a); replaced by Waterfall (32).",
       "mode1_gates": [
         "KPI rows cite Update certificates",
         "Resolutions cite signed consent hashes"
@@ -1912,11 +2276,11 @@
       "full_name": "Fund Tear (fund tear sheet)",
       "category": "Capital & Fund Ops",
       "replaces": [
-        "Preqin (fund profiles)",
+        "Preqin (BlackRock; integrated into Aladdin and eFront)",
         "PitchBook (fund profiles)"
       ],
-      "incumbent_note": "tools-12 T10 Fund Tear names no single public FAQ; the fund-profile products are the incumbents.",
-      "deliverable": "Fund tear sheet: fund, vintage, strategy, status; called, DPI, TVPI and IRR only when a statement locks them (otherwise Absence); top holdings or Absence (PDF + JSON).",
+      "incumbent_note": "tools-12 T10 Fund Tear names no single public FAQ; the fund-profile products are the incumbents. Oct 4 review: BlackRock completed its Preqin acquisition on Mar 3, 2025 (BlackRock press release, seen in search).",
+      "deliverable": "Fund tear sheet: fund, vintage, strategy, status; called, DPI, TVPI and IRR only when a statement locks them, each naming its statement date (otherwise Absence); top holdings or Absence (PDF + JSON).",
       "actors": [
         "GP / IR (owner)",
         "Prospective LPs",
@@ -1936,11 +2300,16 @@
         "Coverage (fund profile)"
       ],
       "wave": 1,
-      "priority_rank": 23,
+      "slot": 24,
+      "priority_rank": 24,
       "status": "planned",
-      "status_detail": "Target: Week 4, Oct 26.",
+      "status_detail": "Target: Week 4, Tue Oct 27. Cut rule: one of the last two Week 4 apps; moves to wave 2 if fewer than 16 count on Oct 25.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": 4,
       "target_week_label": "Week 4 (Oct 25-31)",
+      "target_date": "2026-10-27",
       "compounds_on": [
         9,
         15,
@@ -1970,6 +2339,10 @@
           "source_class": "first-party-core"
         }
       ],
+      "must_haves": [
+        "Every TVPI, DPI or IRR figure names its statement date, otherwise Absence"
+      ],
+      "lineup_note": "Slot 24 (unchanged id).",
       "mode1_gates": [
         "Performance figures equal locked statements"
       ],
@@ -2006,12 +2379,17 @@
         "Pipeline",
         "Warm Path"
       ],
-      "wave": 1,
-      "priority_rank": 24,
-      "status": "planned",
-      "status_detail": "Target: Week 4, Oct 27.",
-      "target_week": 4,
-      "target_week_label": "Week 4 (Oct 25-31)",
+      "wave": 2,
+      "slot": null,
+      "priority_rank": 60,
+      "status": "merged",
+      "status_detail": "Merged into Raise (14) on Oct 4 (lineup revision): founder-side, and its output is stage evidence for Raise. The sealed view-event export lives in Raise; a standalone app is wave 2 only if ever needed.",
+      "merged_into": 14,
+      "absorbs": [],
+      "alternate": false,
+      "target_week": null,
+      "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [
         14,
         19
@@ -2040,6 +2418,8 @@
           "source_class": "first-party-core"
         }
       ],
+      "must_haves": [],
+      "lineup_note": "Merged into 14 Raise (review §3a); its slot went to IC Memo (56).",
       "mode1_gates": [
         "View events equal the locked export"
       ],
@@ -2053,49 +2433,62 @@
       "id": 25,
       "slug": "syndicate",
       "app": "Syndicate",
-      "full_name": "Syndicate (syndicate and round memo)",
+      "full_name": "Syndicate (co-investor view)",
       "category": "Fundraising & Relationships",
       "replaces": [
-        "AngelList (syndicate deal memos)"
+        "AngelList (syndicates; now Rollups for RUVs)",
+        "Vendor investor profiles (PitchBook and Crunchbase co-investor lists)"
       ],
-      "incumbent_note": "tools-12 T09 Syndicate Memo is bound to TRACN map 05 Investor Syndicate; AngelList syndicates are the product it replaces.",
-      "deliverable": "Syndicate memo: the lead is a claim, allocation is Absence unless a term sheet locks it, plus participants, pro-rata, conflicts and who introduced (PDF + JSON).",
+      "incumbent_note": "tools-12 T09 is bound to TRACN map 05 Investor Syndicate. Oct 4 review: AngelList launched Rollups (RUVs and consolidation vehicles) on Jul 30, 2025 (fetched), so syndicate memos are a shrinking niche; the job that remains is the co-investor graph, which is scattered across vendor profiles. The second incumbent line is the planner's assignment.",
+      "deliverable": "Investor Syndicate view: a co-investor graph for a company, fund or segment, where each edge is a round both investors joined, cited to a sealed Funding Momentum round; the lead is a claim, and allocation is Absence unless a term sheet locks it (JSON + SVG + PDF).",
       "actors": [
-        "Syndicate lead / GP (owner)",
-        "Backers (readers)",
-        "Founder"
+        "Analyst / associate (owner)",
+        "Partner (reader)",
+        "Syndicate lead / GP"
       ],
       "core_entities": [
+        "investor",
         "round",
+        "company",
+        "co_investment",
         "lead",
-        "participant",
         "allocation",
-        "instrument",
-        "pro_rata",
-        "conflict"
+        "source"
       ],
       "submits_to": [
-        "Backers (memo)",
-        "Cap (instrument at close)",
-        "Pipeline"
+        "Pipeline (who co-invests with whom)",
+        "IC Memo (syndicate context)",
+        "Map (investor layer)",
+        "Co-invest (wave 2)"
       ],
       "wave": 1,
-      "priority_rank": 25,
+      "slot": 16,
+      "priority_rank": 16,
       "status": "planned",
-      "status_detail": "Target: Week 4, Oct 28.",
-      "target_week": 4,
-      "target_week_label": "Week 4 (Oct 25-31)",
+      "status_detail": "Re-scoped Oct 4 to the Investor Syndicate view (a first-release View, BRAIN §3) and moved to Week 2. Target: Sat Oct 17.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
+      "target_week": 2,
+      "target_week_label": "Week 2 (Oct 11-17)",
+      "target_date": "2026-10-17",
       "compounds_on": [
-        8,
-        14,
-        18,
-        20
+        34,
+        11,
+        8
       ],
-      "thesis": "A syndicate memo built from Raise, Cap and Comps, where the lead and the allocations are claims until a term sheet locks them.",
+      "thesis": "Who co-invests with whom, as a graph where every edge is a sourced round, not a vendor's profile list.",
       "key_questions": [
         {
-          "id": "synd.q.round",
-          "text": "Which round and instrument?",
+          "id": "synd.q.scope",
+          "text": "Which company, fund or segment?",
+          "who": "system",
+          "user_visible": false,
+          "source_class": "existing-memory"
+        },
+        {
+          "id": "synd.q.rounds",
+          "text": "Rounds in scope (from sealed Funding Momentum timelines)",
           "who": "system",
           "user_visible": false,
           "source_class": "existing-memory"
@@ -2108,13 +2501,6 @@
           "source_class": "first-party-core"
         },
         {
-          "id": "synd.q.allocation",
-          "text": "Allocation per participant",
-          "who": "system",
-          "user_visible": false,
-          "source_class": "deterministic"
-        },
-        {
           "id": "synd.q.conflicts",
           "text": "Conflicts to disclose",
           "who": "user",
@@ -2122,12 +2508,19 @@
           "source_class": "first-party-core"
         }
       ],
+      "must_haves": [
+        "A co-investor graph with each round sourced",
+        "Lead stays a claim and allocation stays Absence unless a term sheet locks it"
+      ],
+      "lineup_note": "Slot 16, re-scoped from syndicate memo to co-investor view; AngelList's own direction is RUVs and Rollups (review §1, §3a).",
       "mode1_gates": [
+        "Each co-investment edge cites a sealed Funding Momentum round",
         "Lead and allocations equal locked term-sheet extracts"
       ],
       "mode2_gates": [
-        "Allocations sum to the round's locked amount",
-        "Comps cited only from sealed Comps tables"
+        "Co-investment counts computed deterministically from rounds",
+        "Allocations sum to the round's locked amount, else Absence",
+        "An inferred syndicate never prints as a confirmed one"
       ],
       "judges": "Not run (planned).",
       "measured_facts": []
@@ -2163,14 +2556,21 @@
         "Cap"
       ],
       "wave": 2,
-      "priority_rank": 26,
+      "slot": null,
+      "priority_rank": 31,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Readiness is a checklist of locks, not a valuation.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -2186,7 +2586,7 @@
         "Carta (fund administration)",
         "Juniper Square"
       ],
-      "incumbent_note": "",
+      "incumbent_note": "Wave-1 alternate (Oct 4): lets LP Report lock performance instead of printing Absence.",
       "deliverable": "Capital call and distribution notice packet per LP",
       "actors": [
         "GP",
@@ -2205,14 +2605,21 @@
         "Capital Account"
       ],
       "wave": 2,
-      "priority_rank": 27,
+      "slot": null,
+      "priority_rank": 26,
       "status": "planned",
-      "status_detail": "Planned for wave 2; not started.",
+      "status_detail": "Wave-1 alternate; planned for wave 2 unless a wave-1 app slips.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": true,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Every notice is computed from locked commitments.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -2246,14 +2653,21 @@
         "K-1 Tracker"
       ],
       "wave": 2,
-      "priority_rank": 28,
+      "slot": null,
+      "priority_rank": 32,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "An LP balance is a roll-forward with zero residual.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -2263,38 +2677,84 @@
       "id": 29,
       "slug": "reserves",
       "app": "Reserves",
-      "full_name": "Reserves",
+      "full_name": "Reserves (reserves and follow-on plan)",
       "category": "Capital & Fund Ops",
       "replaces": [
-        "Tactyc"
+        "Carta Fund Forecasting (formerly Tactyc; acquired Oct 2024)"
       ],
-      "incumbent_note": "",
-      "deliverable": "Reserves and follow-on plan; each projected check is a scenario",
+      "incumbent_note": "Registry wave-2 entry promoted on Oct 4. Review: Carta acquired Tactyc in Oct 2024 (Business Wire, seen in search), so the incumbent is now bundled inside Carta, which leaves room for a neutral, portable alternative.",
+      "deliverable": "Reserves and follow-on plan per fund: each projected check is a scenario over certified holdings from Mark, with reserve ratio and remaining capacity computed; new-deal reserves from Pipeline stay Draft (JSON + CSV + PDF).",
       "actors": [
-        "GP"
+        "GP (owner)",
+        "Fund controller",
+        "Partner"
       ],
       "core_entities": [
         "fund",
         "holding",
         "reserve",
         "scenario",
-        "round"
+        "round",
+        "deal"
       ],
       "submits_to": [
-        "Mark",
-        "Pipeline"
+        "IC Memo (follow-on capacity)",
+        "LP Report (reserves commentary)",
+        "Fund Tear"
       ],
-      "wave": 2,
-      "priority_rank": 29,
+      "wave": 1,
+      "slot": 20,
+      "priority_rank": 20,
       "status": "planned",
-      "status_detail": "Planned for wave 2; not started.",
-      "target_week": null,
-      "target_week_label": "Wave 2 (after Nov 3, 2026)",
-      "compounds_on": [],
-      "thesis": "Reserves are scenarios over certified holdings.",
-      "key_questions": [],
-      "mode1_gates": [],
-      "mode2_gates": [],
+      "status_detail": "Promoted from wave 2 on Oct 4 (takes Warm Path's slot after the merge). Target: Week 3, Thu Oct 22. Pipeline lands the next day, so new-deal reserves start as Draft.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
+      "target_week": 3,
+      "target_week_label": "Week 3 (Oct 18-24)",
+      "target_date": "2026-10-22",
+      "compounds_on": [
+        9,
+        20
+      ],
+      "thesis": "Reserves are scenarios over certified holdings, so the follow-on plan moves when a mark moves.",
+      "key_questions": [
+        {
+          "id": "reserves.q.fund",
+          "text": "Which fund, size and remaining capacity?",
+          "who": "system",
+          "user_visible": false,
+          "source_class": "existing-memory"
+        },
+        {
+          "id": "reserves.q.policy",
+          "text": "Reserve policy (ratio or per-holding plan)",
+          "who": "user",
+          "user_visible": true,
+          "source_class": "first-party-core"
+        },
+        {
+          "id": "reserves.q.follow_on",
+          "text": "Projected follow-on per holding (a scenario)",
+          "who": "system",
+          "user_visible": false,
+          "source_class": "deterministic"
+        }
+      ],
+      "must_haves": [
+        "Read certified holdings from Mark",
+        "Projected checks are scenarios",
+        "Portable output outside Carta"
+      ],
+      "lineup_note": "Slot 20, promoted from wave 2 into Warm Path's slot (review §3b).",
+      "mode1_gates": [
+        "Holdings and cost basis equal Mark certificates"
+      ],
+      "mode2_gates": [
+        "Every projected check is a scenario, never a commitment",
+        "Reserve ratio and remaining capacity computed deterministically",
+        "New-deal reserves stay Draft until a Pipeline decision locks them"
+      ],
       "judges": "Not run (planned).",
       "measured_facts": []
     },
@@ -2325,14 +2785,21 @@
         "Exit Ready"
       ],
       "wave": 2,
-      "priority_rank": 30,
+      "slot": null,
+      "priority_rank": 33,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Certify the inputs; never compute the opinion.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -2348,7 +2815,7 @@
         "Clerky",
         "Cooley GO (document generators)"
       ],
-      "incumbent_note": "",
+      "incumbent_note": "Wave-1 alternate (Oct 4). The named incumbents, Clerky and Cooley GO, generate documents; they do not compare term sheets, so this replaces line still needs a real comparison incumbent (open).",
       "deliverable": "Term-sheet comparison grid; each term locked to a clause",
       "actors": [
         "Founder",
@@ -2366,14 +2833,21 @@
         "Syndicate"
       ],
       "wave": 2,
-      "priority_rank": 31,
+      "slot": null,
+      "priority_rank": 27,
       "status": "planned",
-      "status_detail": "Planned for wave 2; not started.",
+      "status_detail": "Wave-1 alternate; planned for wave 2 unless a wave-1 app slips.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": true,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Compare term sheets clause by clause, never from memory.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -2383,38 +2857,85 @@
       "id": 32,
       "slug": "waterfall",
       "app": "Waterfall",
-      "full_name": "Waterfall",
+      "full_name": "Waterfall (exit waterfall under locked scenarios)",
       "category": "Capital & Fund Ops",
       "replaces": [
         "Carta (scenario modeling)",
-        "Pulley"
+        "Pulley (shuts down Dec 8, 2026)"
       ],
-      "incumbent_note": "",
-      "deliverable": "Exit waterfall per holder under locked scenarios",
+      "incumbent_note": "Registry wave-2 entry promoted on Oct 4. Review: it feeds Mark directly, because the 2025 IPEV Valuation Guidelines add a section on complex capital structures (SAFEs, liquidation preferences); Pulley customers lose their waterfall tool on Dec 8, 2026 (TechCrunch, fetched).",
+      "deliverable": "Exit waterfall per holder under locked scenarios: payouts computed from Cap's liquidation-preference stack and conversion terms, each scenario labeled a scenario, never a price, and the allocation inputs Mark cites for a scenario or OPM method (JSON + CSV + PDF).",
       "actors": [
         "Founder",
-        "Investor"
+        "Investor / GP",
+        "Valuer"
       ],
       "core_entities": [
-        "cap table",
+        "cap_table",
         "preference",
-        "scenario"
+        "instrument",
+        "scenario",
+        "exit_value",
+        "payout",
+        "holder"
       ],
       "submits_to": [
-        "Exit Ready",
-        "Mark"
+        "Mark (scenario allocation)",
+        "Exit Ready (wave 2)",
+        "IC Memo (returns scenarios)"
       ],
-      "wave": 2,
-      "priority_rank": 32,
+      "wave": 1,
+      "slot": 19,
+      "priority_rank": 19,
       "status": "planned",
-      "status_detail": "Planned for wave 2; not started.",
-      "target_week": null,
-      "target_week_label": "Wave 2 (after Nov 3, 2026)",
-      "compounds_on": [],
-      "thesis": "Payouts are deterministic functions of locked terms.",
-      "key_questions": [],
-      "mode1_gates": [],
-      "mode2_gates": [],
+      "status_detail": "Promoted from wave 2 on Oct 4 (replaces Board). Target: Week 3, Wed Oct 21.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
+      "target_week": 3,
+      "target_week_label": "Week 3 (Oct 18-24)",
+      "target_date": "2026-10-21",
+      "compounds_on": [
+        8
+      ],
+      "thesis": "Payouts are deterministic functions of locked terms, so a preference stack can be checked, not argued.",
+      "key_questions": [
+        {
+          "id": "waterfall.q.pref_stack",
+          "text": "Preference stack and conversion terms (from the Cap certificate)",
+          "who": "system",
+          "user_visible": false,
+          "source_class": "existing-memory"
+        },
+        {
+          "id": "waterfall.q.scenario",
+          "text": "Exit values and dates to model",
+          "who": "user",
+          "user_visible": true,
+          "source_class": "first-party-core"
+        },
+        {
+          "id": "waterfall.q.payouts",
+          "text": "Payout per holder per scenario",
+          "who": "system",
+          "user_visible": false,
+          "source_class": "deterministic"
+        }
+      ],
+      "must_haves": [
+        "Read the preference stack from Cap; never retype it",
+        "Each scenario printed as a scenario",
+        "Outputs Mark can cite for a scenario or OPM method"
+      ],
+      "lineup_note": "Slot 19, promoted from wave 2 into Board's place (review §3b).",
+      "mode1_gates": [
+        "Preference terms equal Cap's certified stack for the same as-of date"
+      ],
+      "mode2_gates": [
+        "Payouts are deterministic; their sum equals the exit value",
+        "Conversion decisions follow the locked terms (convert when common pays more)",
+        "Ban plain pro-rata allocation when preferences are non-pari-passu"
+      ],
       "judges": "Not run (planned).",
       "measured_facts": []
     },
@@ -2445,14 +2966,21 @@
         "Cap"
       ],
       "wave": 2,
-      "priority_rank": 33,
+      "slot": null,
+      "priority_rank": 34,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Allocations lock to signed subscriptions.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -2462,39 +2990,96 @@
       "id": 34,
       "slug": "fundingmomentum",
       "app": "Funding Momentum",
-      "full_name": "Funding Momentum",
+      "full_name": "Funding Momentum (sourced funding timeline)",
       "category": "Companies & Markets",
       "replaces": [
         "Crunchbase (Pro)",
         "Dealroom.co"
       ],
-      "incumbent_note": "",
-      "deliverable": "Funding timeline per company or segment; gaps explicit",
+      "incumbent_note": "Registry wave-2 entry promoted on Oct 4. Review: one of the three first-release Views (BRAIN §3); Crunchbase's Feb 2025 move away from the historical record (fetched) leaves a gap for a sourced funding timeline.",
+      "deliverable": "Funding timeline per company or segment: each round a node with date, amount, instrument, lead and participants, each cited to a pinned source; undisclosed amounts and missing rounds print as typed Absence; conflicting figures route to Dispute (JSON + CSV + PDF).",
       "actors": [
-        "Analyst"
+        "Analyst (owner)",
+        "Partner (reader)",
+        "Market-intel lead"
       ],
       "core_entities": [
         "company",
         "round",
         "investor",
-        "source"
+        "instrument",
+        "amount",
+        "source",
+        "period"
       ],
       "submits_to": [
-        "Map",
-        "Coverage",
-        "Comps"
+        "Syndicate (co-investor edges)",
+        "Comps (round prices)",
+        "Map and Coverage (funding layer)",
+        "Watch (new rounds as changes)",
+        "Market Brief"
       ],
-      "wave": 2,
-      "priority_rank": 34,
+      "wave": 1,
+      "slot": 12,
+      "priority_rank": 12,
       "status": "planned",
-      "status_detail": "Planned for wave 2; not started.",
-      "target_week": null,
-      "target_week_label": "Wave 2 (after Nov 3, 2026)",
-      "compounds_on": [],
-      "thesis": "A funding history where every round has a source.",
-      "key_questions": [],
-      "mode1_gates": [],
-      "mode2_gates": [],
+      "status_detail": "Promoted from wave 2 on Oct 4 (replaces Thesis). Target: Week 2, Tue Oct 13.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
+      "target_week": 2,
+      "target_week_label": "Week 2 (Oct 11-17)",
+      "target_date": "2026-10-13",
+      "compounds_on": [
+        4,
+        10,
+        11
+      ],
+      "thesis": "A funding history where every round has a source, every undisclosed figure prints as Absence, and momentum is computed, not asserted.",
+      "key_questions": [
+        {
+          "id": "momentum.q.scope",
+          "text": "Which companies or segment, and which window?",
+          "who": "system",
+          "user_visible": false,
+          "source_class": "existing-memory"
+        },
+        {
+          "id": "momentum.q.rounds",
+          "text": "Rounds in the window (pinned source per round)",
+          "who": "connector",
+          "user_visible": false,
+          "source_class": "external-driver"
+        },
+        {
+          "id": "momentum.q.amount_conflict",
+          "text": "Do two sources disagree on a round's amount or date?",
+          "who": "system",
+          "user_visible": false,
+          "source_class": "deterministic"
+        },
+        {
+          "id": "momentum.q.private_exhibit",
+          "text": "Do you hold a document for this round (term sheet or closing set)?",
+          "who": "user",
+          "user_visible": true,
+          "source_class": "first-party-core"
+        }
+      ],
+      "must_haves": [
+        "Every round cites a pinned source; undisclosed amounts are typed Absence",
+        "Conflicts go to Dispute, never blended",
+        "Feeds Syndicate, Comps, Map and Coverage from one certified timeline"
+      ],
+      "lineup_note": "Slot 12, promoted from wave 2 into Thesis's place (review §3b).",
+      "mode1_gates": [
+        "Each round equals a pinned source record (filing, press release or vendor export)"
+      ],
+      "mode2_gates": [
+        "Undisclosed amount is Absence, never estimated",
+        "Conflicting amounts route to a Dispute record; ban AVERAGE",
+        "Momentum figures (rounds per period, time since last round) computed deterministically"
+      ],
       "judges": "Not run (planned).",
       "measured_facts": []
     },
@@ -2526,14 +3111,21 @@
         "Pipeline"
       ],
       "wave": 2,
+      "slot": null,
       "priority_rank": 35,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "People history as sourced edges, not resume prose.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -2543,39 +3135,94 @@
       "id": 36,
       "slug": "marketbrief",
       "app": "Market Brief",
-      "full_name": "Market Brief",
+      "full_name": "Market Brief (market intelligence brief, map 25)",
       "category": "Companies & Markets",
       "replaces": [
         "CB Insights (research briefs)",
         "AlphaSense"
       ],
-      "incumbent_note": "",
-      "deliverable": "Market intelligence brief (map 25); every sentence cites a node",
+      "incumbent_note": "Registry wave-2 entry promoted on Oct 4. Review: this is the deliverable market-intel teams actually produce. Gartner's first Competitive and Market Intelligence Magic Quadrant (Apr 21, 2026) names AlphaSense and Northern Light as Leaders (seen via Northern Light's page), and the category sells traceable briefs.",
+      "deliverable": "Market intelligence brief (TRACN map 25): every sentence cites a node or certificate from Map, Watch or Hiring, every number has a lock, gaps print as gaps, and a printable source appendix lets the brief go into a published report (PDF + JSON).",
       "actors": [
-        "Analyst",
-        "Partner"
+        "Analyst (owner)",
+        "Market-intel lead",
+        "Partner (reader)"
       ],
       "core_entities": [
         "market",
+        "segment",
         "company",
         "signal",
-        "claim"
+        "claim",
+        "source",
+        "brief"
       ],
       "submits_to": [
-        "Thesis",
-        "Map"
+        "Published reports (PDF with source appendix)",
+        "IC Memo (market section)",
+        "Watch (claims to recheck)"
       ],
-      "wave": 2,
-      "priority_rank": 36,
+      "wave": 1,
+      "slot": 18,
+      "priority_rank": 18,
       "status": "planned",
-      "status_detail": "Planned for wave 2; not started.",
-      "target_week": null,
-      "target_week_label": "Wave 2 (after Nov 3, 2026)",
-      "compounds_on": [],
-      "thesis": "A brief that cannot say more than the graph holds.",
-      "key_questions": [],
-      "mode1_gates": [],
-      "mode2_gates": [],
+      "status_detail": "Promoted from wave 2 on Oct 4 (replaces Battlecard). Target: Week 3, Tue Oct 20.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
+      "target_week": 3,
+      "target_week_label": "Week 3 (Oct 18-24)",
+      "target_date": "2026-10-20",
+      "compounds_on": [
+        10,
+        13,
+        12
+      ],
+      "thesis": "A brief that cannot say more than the graph holds: every sentence points at a node, and what the graph lacks prints as a gap.",
+      "key_questions": [
+        {
+          "id": "brief.q.market",
+          "text": "Which market and map?",
+          "who": "system",
+          "user_visible": false,
+          "source_class": "existing-memory"
+        },
+        {
+          "id": "brief.q.question",
+          "text": "What question does the brief answer?",
+          "who": "user",
+          "user_visible": true,
+          "source_class": "first-party-core"
+        },
+        {
+          "id": "brief.q.support",
+          "text": "Does every sentence cite a node or certificate?",
+          "who": "system",
+          "user_visible": false,
+          "source_class": "deterministic"
+        },
+        {
+          "id": "brief.q.view",
+          "text": "Your view (optional, kept as your claim)",
+          "who": "user",
+          "user_visible": true,
+          "source_class": "first-party-core"
+        }
+      ],
+      "must_haves": [
+        "Every sentence cites a node; every number has a lock",
+        "Printable source appendix for published reports",
+        "Gaps print as gaps"
+      ],
+      "lineup_note": "Slot 18, promoted from wave 2 into Battlecard's place (review §3b).",
+      "mode1_gates": [
+        "Each cited figure equals a certificate from Map, Watch or Hiring"
+      ],
+      "mode2_gates": [
+        "A sentence without a cited node fails compile",
+        "numerals.scan: no number without a lock id",
+        "Generated prose is labeled generated and never Saved"
+      ],
       "judges": "Not run (planned).",
       "measured_facts": []
     },
@@ -2607,14 +3254,21 @@
         "Raise"
       ],
       "wave": 2,
-      "priority_rank": 37,
+      "slot": null,
+      "priority_rank": 36,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Sizing you can rebuild from its inputs.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -2647,14 +3301,21 @@
         "Comps"
       ],
       "wave": 2,
-      "priority_rank": 38,
+      "slot": null,
+      "priority_rank": 37,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "A quote is only a quote if it is in the bytes.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -2685,14 +3346,21 @@
         "Map"
       ],
       "wave": 2,
-      "priority_rank": 39,
+      "slot": null,
+      "priority_rank": 38,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "An ICP that names its evidence.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -2726,14 +3394,21 @@
         "Wire"
       ],
       "wave": 2,
-      "priority_rank": 40,
+      "slot": null,
+      "priority_rank": 39,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "No logo without a permission lock.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -2767,14 +3442,21 @@
         "Roadmap"
       ],
       "wave": 2,
-      "priority_rank": 41,
+      "slot": null,
+      "priority_rank": 40,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Insights that point at evidence.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -2807,14 +3489,21 @@
         "Update"
       ],
       "wave": 2,
-      "priority_rank": 42,
+      "slot": null,
+      "priority_rank": 41,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "A roadmap tied to the thesis it serves.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -2847,14 +3536,21 @@
         "Thesis"
       ],
       "wave": 2,
-      "priority_rank": 43,
+      "slot": null,
+      "priority_rank": 42,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Reasons with evidence, not anecdotes.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -2886,14 +3582,21 @@
         "Comps"
       ],
       "wave": 2,
-      "priority_rank": 44,
+      "slot": null,
+      "priority_rank": 43,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Price comparisons with dates and sources.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -2926,14 +3629,21 @@
         "Pipeline"
       ],
       "wave": 2,
-      "priority_rank": 45,
+      "slot": null,
+      "priority_rank": 44,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Account plans built from locked facts.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -2965,14 +3675,21 @@
         "DDQ"
       ],
       "wave": 2,
-      "priority_rank": 46,
+      "slot": null,
+      "priority_rank": 45,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Reusable answers that expire honestly.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3006,14 +3723,21 @@
         "VDR"
       ],
       "wave": 2,
-      "priority_rank": 47,
+      "slot": null,
+      "priority_rank": 46,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Security answers backed by controls.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3045,14 +3769,21 @@
         "Win-Loss"
       ],
       "wave": 2,
-      "priority_rank": 48,
+      "slot": null,
+      "priority_rank": 47,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "A QBR whose numbers are certified.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3086,14 +3817,21 @@
         "Update"
       ],
       "wave": 2,
-      "priority_rank": 49,
+      "slot": null,
+      "priority_rank": 48,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "The org chart as versioned state.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3125,14 +3863,21 @@
         "Hiring"
       ],
       "wave": 2,
-      "priority_rank": 50,
+      "slot": null,
+      "priority_rank": 49,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Bands cite their benchmark.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3164,14 +3909,21 @@
         "Org"
       ],
       "wave": 2,
-      "priority_rank": 51,
+      "slot": null,
+      "priority_rank": 50,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Ratings tied to evidence.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3201,14 +3953,21 @@
         "Scorecard"
       ],
       "wave": 2,
-      "priority_rank": 52,
+      "slot": null,
+      "priority_rank": 51,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Who said what, typed.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3242,14 +4001,21 @@
         "Hiring"
       ],
       "wave": 2,
-      "priority_rank": 53,
+      "slot": null,
+      "priority_rank": 52,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Plan vs actual from certified HRIS data.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3281,14 +4047,21 @@
         "Warm Path"
       ],
       "wave": 2,
-      "priority_rank": 54,
+      "slot": null,
+      "priority_rank": 53,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Targets chosen from evidence.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3321,14 +4094,21 @@
         "Read Receipt"
       ],
       "wave": 2,
-      "priority_rank": 55,
+      "slot": null,
+      "priority_rank": 54,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "No deck number without a lock.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3338,39 +4118,95 @@
       "id": 56,
       "slug": "icmemo",
       "app": "IC Memo",
-      "full_name": "IC Memo",
+      "full_name": "IC Memo (investment committee memo)",
       "category": "Fundraising & Relationships",
       "replaces": [
         "No single product: Notion / Google Docs memo templates",
         "DealCloud (notes)"
       ],
-      "incumbent_note": "",
-      "deliverable": "Investment memo; each claim cites VDR, Coverage or Comps nodes",
+      "incumbent_note": "Registry wave-2 entry promoted on Oct 4. Review: the daily VC artifact; it compounds on VDR, Coverage, Comps and Map, and it respects the rule that the system never decides invest or pass.",
+      "deliverable": "Investment memo: each claim cites VDR, Coverage, Comps or Map nodes, risks and open questions print as their own rows, and the decision line stays human (PDF + JSON).",
       "actors": [
-        "Associate",
-        "Partner"
+        "Associate (owner)",
+        "Partner",
+        "IC members (readers)"
       ],
       "core_entities": [
         "deal",
+        "company",
         "claim",
         "risk",
-        "evidence"
+        "evidence",
+        "question",
+        "decision"
       ],
       "submits_to": [
-        "Pipeline",
+        "Pipeline (decision as a stage event)",
+        "VDR",
         "Syndicate"
       ],
-      "wave": 2,
-      "priority_rank": 56,
+      "wave": 1,
+      "slot": 23,
+      "priority_rank": 23,
       "status": "planned",
-      "status_detail": "Planned for wave 2; not started.",
-      "target_week": null,
-      "target_week_label": "Wave 2 (after Nov 3, 2026)",
-      "compounds_on": [],
-      "thesis": "A memo compiled from the deal's context.",
-      "key_questions": [],
-      "mode1_gates": [],
-      "mode2_gates": [],
+      "status_detail": "Promoted from wave 2 on Oct 4 (takes Read Receipt's slot after the merge). Target: Week 4, Mon Oct 26.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
+      "target_week": 4,
+      "target_week_label": "Week 4 (Oct 25-31)",
+      "target_date": "2026-10-26",
+      "compounds_on": [
+        1,
+        11,
+        18,
+        10
+      ],
+      "thesis": "A memo compiled from the deal's context, so every claim traces to a node and the decision stays with the committee.",
+      "key_questions": [
+        {
+          "id": "icmemo.q.deal",
+          "text": "Which deal and data room?",
+          "who": "system",
+          "user_visible": false,
+          "source_class": "existing-memory"
+        },
+        {
+          "id": "icmemo.q.claims",
+          "text": "Does each claim cite a VDR, Coverage, Comps or Map node?",
+          "who": "system",
+          "user_visible": false,
+          "source_class": "deterministic"
+        },
+        {
+          "id": "icmemo.q.risks",
+          "text": "Risks and open questions you want on the record",
+          "who": "user",
+          "user_visible": true,
+          "source_class": "first-party-core"
+        },
+        {
+          "id": "icmemo.q.recommendation",
+          "text": "Your recommendation (kept as your claim; the decision stays with IC)",
+          "who": "user",
+          "user_visible": true,
+          "source_class": "first-party-core"
+        }
+      ],
+      "must_haves": [
+        "Every claim cites a node",
+        "The decision stays human",
+        "Risks and gaps printed, not smoothed over"
+      ],
+      "lineup_note": "Slot 23, promoted from wave 2 into Read Receipt's slot (review §3b).",
+      "mode1_gates": [
+        "Each cited figure equals a certificate from VDR, Coverage or Comps"
+      ],
+      "mode2_gates": [
+        "A claim without a cited node fails compile",
+        "Ban: no invest or pass decision is generated",
+        "numerals.scan"
+      ],
       "judges": "Not run (planned).",
       "measured_facts": []
     },
@@ -3401,14 +4237,21 @@
         "Exit Ready"
       ],
       "wave": 2,
-      "priority_rank": 57,
+      "slot": null,
+      "priority_rank": 55,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Findings from pinned bytes.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3442,14 +4285,21 @@
         "DDQ"
       ],
       "wave": 2,
-      "priority_rank": 58,
+      "slot": null,
+      "priority_rank": 56,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Extracted terms that quote their source.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3482,14 +4332,21 @@
         "Syndicate"
       ],
       "wave": 2,
-      "priority_rank": 59,
+      "slot": null,
+      "priority_rank": 57,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Onboarding as locked documents.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3521,14 +4378,21 @@
         "Board"
       ],
       "wave": 2,
-      "priority_rank": 60,
+      "slot": null,
+      "priority_rank": 58,
       "status": "planned",
       "status_detail": "Planned for wave 2; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 2 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Variances computed from certified actuals.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3561,14 +4425,21 @@
         "Customer Proof"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 61,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "A launch post cannot upgrade a prototype to GA.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3598,14 +4469,21 @@
         "Wire"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 62,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Facts a journalist can trust.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3636,14 +4514,21 @@
         "Exhibit"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 63,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Scripts that match the filing.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3675,14 +4560,21 @@
         "Wire"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 64,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Only shipped changes appear in the notes.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3714,14 +4606,21 @@
         "Preprint"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 65,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Failed runs stay on the record.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3752,14 +4651,21 @@
         "Lab Note"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 66,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Reproducibility with the gaps printed.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3791,14 +4697,21 @@
         "Preprint"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 67,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Objections anchored to the manuscript.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3831,14 +4744,21 @@
         "Budget vs Actual"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 68,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Applications that cite their evidence.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3870,14 +4790,21 @@
         "Methods"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 69,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Provenance by hash.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3909,14 +4836,21 @@
         "Dispute"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 70,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "What the expert says, split from what the file supports.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3948,14 +4882,21 @@
         "VDR"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 71,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "No risk paragraph without an exhibit.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -3988,14 +4929,21 @@
         "Thesis"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 72,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Hearsay is a typed relation, not a finding.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4026,14 +4974,21 @@
         "Watch"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 73,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Conflicts from pinned registry records.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4063,14 +5018,21 @@
         "Prior"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 74,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Deadlines that compute, not remember.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4101,14 +5063,21 @@
         "Cap"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 75,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Tenders computed from the certified cap table.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4140,14 +5109,21 @@
         "Cap"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 76,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Transfers that respect locked restrictions.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4178,14 +5154,21 @@
         "Capital Account"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 77,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Missing documents print as missing.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4217,14 +5200,21 @@
         "DDQ"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 78,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Reported and estimated stay distinguishable.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4258,14 +5248,21 @@
         "Update"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 79,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Portfolio graphics without another dashboard.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4295,14 +5292,21 @@
         "LP Report"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 80,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "A NAV that traces to positions.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4334,14 +5338,21 @@
         "Update"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 81,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Commit means evidence.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4371,14 +5382,21 @@
         "Account Plan"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 82,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Assignments as versioned state.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4409,14 +5427,21 @@
         "Pipeline"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 83,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Overlap without leaking private lists.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4447,14 +5472,21 @@
         "Thesis"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 84,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Demand you can trace.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4486,14 +5518,21 @@
         "Update"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 85,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Key results that compute themselves.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4524,14 +5563,21 @@
         "Wire"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 86,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Mentions sourced, sentiment labeled.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4564,14 +5610,21 @@
         "Battlecard"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 87,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Ranks with dates and sources.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4602,14 +5655,21 @@
         "Comps"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 88,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Estimates never become facts.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4640,14 +5700,21 @@
         "Battlecard"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 89,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Detected, dated, sourced.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4678,14 +5745,21 @@
         "Comp"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 90,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Specs tied to the role graph.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4717,14 +5791,21 @@
         "Comp"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 91,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Offers consistent with Cap and the bands.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4756,14 +5837,21 @@
         "Org"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 92,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Reviews anchored to evidence.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4795,14 +5883,21 @@
         "Tender"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 93,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Vesting that computes from the grant.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4833,14 +5928,21 @@
         "Budget vs Actual"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 94,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "A close you can trace.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4872,14 +5974,21 @@
         "Board"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 95,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Forecasts labeled as scenarios.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4911,14 +6020,21 @@
         "VDR"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 96,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Requests closed by evidence.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4949,14 +6065,21 @@
         "Close Pack"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 97,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Revenue that computes from contracts.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -4987,14 +6110,21 @@
         "Security Questionnaire"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 98,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Vendor findings with evidence.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -5025,14 +6155,21 @@
         "Board"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 99,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "Exposures from certified figures.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
@@ -5065,14 +6202,21 @@
         "Vendor Risk"
       ],
       "wave": 3,
+      "slot": null,
       "priority_rank": 100,
       "status": "planned",
       "status_detail": "Planned for wave 3; not started.",
+      "merged_into": null,
+      "absorbs": [],
+      "alternate": false,
       "target_week": null,
       "target_week_label": "Wave 3 (after Nov 3, 2026)",
+      "target_date": null,
       "compounds_on": [],
       "thesis": "The privacy register is a projection of the private memory graph.",
       "key_questions": [],
+      "must_haves": [],
+      "lineup_note": "",
       "mode1_gates": [],
       "mode2_gates": [],
       "judges": "Not run (planned).",
