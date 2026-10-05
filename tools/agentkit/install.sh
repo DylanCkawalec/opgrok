@@ -4,6 +4,7 @@
 # private venv (~/.local/share/agentkit/venv), npm tools under ~/.local (npm prefix).
 # Each step is independent: a failure is reported and skipped. No credentials, no AI.
 # Usage: tools/agentkit/install.sh   (then: tools/agentkit/versions.sh > tools/agentkit/VERSIONS.md)
+# shellcheck disable=SC2015  # "A && ok || fail" is the intended report-and-continue idiom
 set -uo pipefail
 BIN="$HOME/.local/bin"; mkdir -p "$BIN"
 VENV="$HOME/.local/share/agentkit/venv"

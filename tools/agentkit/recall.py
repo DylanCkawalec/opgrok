@@ -125,9 +125,11 @@ def search(q: str, n: int, root: str | None, kind: str | None, as_json: bool) ->
     db = connect()
     where, args = ["chunks MATCH ?"], [fts_query(q)]
     if root:
-        where.append("root = ?"); args.append(root)
+        where.append("root = ?")
+        args.append(root)
     if kind:
-        where.append("kind = ?"); args.append(kind)
+        where.append("kind = ?")
+        args.append(kind)
     sql = (f"SELECT path, line, endline, text, snippet(chunks, 0, '[', ']', ' … ', 18), bm25(chunks) "
            f"FROM chunks WHERE {' AND '.join(where)} ORDER BY bm25(chunks), path, line LIMIT ?")
     try:
@@ -139,8 +141,8 @@ def search(q: str, n: int, root: str | None, kind: str | None, as_json: bool) ->
     hits = []
     for path, line, endline, text, snip, score in rows:
         exact = line  # first line inside the chunk that contains a query term
-        for off, l in enumerate(text.split("\n")):
-            if any(t and t in l.lower() for t in terms):
+        for off, ln in enumerate(text.split("\n")):
+            if any(t and t in ln.lower() for t in terms):
                 exact = line + off
                 break
         hits.append({"file": path, "line": exact, "chunk": [line, endline], "score": round(score, 3),

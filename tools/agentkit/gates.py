@@ -195,7 +195,7 @@ def pipefit_defects(c: Path) -> list[str]:
         return ["docs/PIPE-FIT.md missing"]
     text = f.read_text(encoding="utf-8")
     d = []
-    stubs = [i for i, l in enumerate(text.splitlines(), 1) if STUB.search(l)]
+    stubs = [i for i, ln in enumerate(text.splitlines(), 1) if STUB.search(ln)]
     if stubs:
         d.append(f"{len(stubs)} TODO/stub line(s) (first :{stubs[0]})")
     secs = sections(text)
@@ -265,7 +265,7 @@ def gate8(c: Path, rep) -> dict:
         d.append("no concept-level pcvc_impact")
     entries = [("node", e.get("kind")) for e in mp.get("nodes", [])] + [("relation", e.get("verb")) for e in mp.get("relations", [])]
     rows = mp.get("nodes", []) + mp.get("relations", [])
-    bad = [f"{t}:{n}" for (t, n), e in zip(entries, rows)
+    bad = [f"{t}:{n}" for (t, n), e in zip(entries, rows, strict=True)
            if not isinstance(e.get("pcvc_impact"), dict) or any(not str(e["pcvc_impact"].get(k, "")).strip() for k in fields)]
     if bad:
         d.append(f"{len(bad)} node/relation row(s) without a full pcvc_impact (e.g. {bad[0]})")

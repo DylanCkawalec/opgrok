@@ -177,7 +177,7 @@ def main(argv=None) -> int:
     cols = [d[0] for d in cur.description]
     rows = cur.fetchall()
     if a.json:
-        print(json.dumps([dict(zip(cols, r)) for r in rows], indent=2, default=str))
+        print(json.dumps([dict(zip(cols, r, strict=True)) for r in rows], indent=2, default=str))
     elif a.csv:
         buf = io.StringIO()
         w = csv.writer(buf)

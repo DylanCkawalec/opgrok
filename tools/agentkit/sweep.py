@@ -248,7 +248,7 @@ def fix_file(path: Path) -> tuple[int, str]:
             new[no - 1] = fix_line(line, spans)
     else:  # .txt: whole file is prose for Mode 4; pcvc rule is Markdown-only
         new = [_fix_mode4(x) for x in lines]
-    changed = sum(1 for a, b in zip(lines, new) if a != b)
+    changed = sum(1 for a, b in zip(lines, new, strict=True) if a != b)
     if changed:
         diff = "".join(difflib.unified_diff([x + "\n" for x in lines], [x + "\n" for x in new],
                                             rel(path), rel(path) + " (fixed)", n=0))

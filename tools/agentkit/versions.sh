@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Print tools/agentkit/VERSIONS.md: the version of every agentkit tool on this box.
+# shellcheck disable=SC2016,SC1091  # backticks are literal Markdown; os-release is a system file
 export PATH="$HOME/.local/bin:$PATH"
 v() { # label command...
   local out; out="$("${@:2}" 2>&1 | head -1)" || out=""
