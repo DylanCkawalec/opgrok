@@ -309,6 +309,20 @@ def drive_lag() -> dict[str, str]:
     return res
 
 
+def identity_check(app: str) -> dict:
+    """Registry id + collision guard (tools/agentkit/identity.py). Shown as a row; not part
+    of the Counts rule (DEFINITION-OF-DONE v1 has no identity gate)."""
+    import identity
+    try:
+        r = identity.check_concept(app)
+    except (OSError, ValueError, KeyError) as e:
+        return {"status": "FAIL", "evidence": f"identity check error: {e}"}
+    head = f"registry {r['registry_id']}, slug `{r['slug']}`, display `{r['display_name']}`"
+    if r["ok"]:
+        return {"status": "PASS", "evidence": head + (f", {r['kind']}" if r.get("kind") else "") + "; no collision"}
+    return {"status": "FAIL", "evidence": head + "; " + "; ".join(r["conflicts"])}
+
+
 def evaluate(names: list[str], with_mode_gate: bool = True) -> dict:
     mg = mode_gate() if with_mode_gate else []
     lag = drive_lag()
@@ -323,12 +337,13 @@ def evaluate(names: list[str], with_mode_gate: bool = True) -> dict:
             gates[k]["passlog"] = log[k][-1] if log[k] else None
         viol = [x for x in mg if x.startswith("[") and name in x]
         judge = countrule.judges(name)
+        idn = identity_check(slug(name))
         drv = countrule.drive(name, lag.get(name))
         ok, why = countrule.counts(gates, judge, drv)
         rows.append({
             "concept": name, "app": slug(name), "gates": gates,
             "judges": judge, "driveSync": drv, "counts": ok, "countsFailed": why,
-            "drive": lag.get(name, "unknown"),
+            "drive": lag.get(name, "unknown"), "identity": idn,
             "modeGate": {"violations": len(viol), "rules": sorted({v.split("]")[0][1:] for v in viol})},
         })
     verdict = next((x for x in mg if x.startswith("MODE GATE")), "not run")
@@ -364,6 +379,7 @@ def render(rep: dict) -> str:
             L.append(f"| {k} {NAMES[k]} | {short(x['status'])} | {x['evidence'].replace('|', '/')} | {x['passlog'] or '-'} |")
         L.append(f"| Judges (JUDGES.md) | {short(r['judges']['status'])} | {r['judges']['evidence'].replace('|', '/')} | |")
         L.append(f"| Drive sync | {short(r['driveSync']['status'])} | {r['driveSync']['evidence'].replace('|', '/')} | |")
+        L.append(f"| Identity (registry, collisions; not in Counts) | {short(r['identity']['status'])} | {r['identity']['evidence'].replace('|', '/')} | |")
         L.append(f"| **Counts toward the 25** | {'**YES**' if r['counts'] else 'NO'} | "
                  f"{'all three hold' if r['counts'] else 'failed: ' + '; '.join(r['countsFailed']).replace('|', '/')} | |")
         rules = ", ".join(r["modeGate"]["rules"]) or "-"

@@ -2,6 +2,19 @@
 
 What is the view, and which figures are locked?
 
+## Identity
+
+| Field | Value |
+|---|---|
+| Registry id | **3** (`plans/tracn-100-registry.json`, app Desk, status built) |
+| Slug | `desk` (`tracn.desk`) |
+| Display name | **Desk Note** |
+| Source pack | Drive folder `Desk-note-concept` (id `16loKCAVI0Qa5lUVXpQg45hGhdmLp75dg`, Sept 30, read-only; never written) |
+| Baseline | `APPENDIX/desk` (sealed, read-only) |
+| Harness copy | Drive folder `1r5tjBXws4Q1m0G6kEK6pmE6qUGw0LE6-` |
+
+This is a **parity rebuild of an existing app, not a new concept.** Desk Note already exists as registry app 3; `bin-concept-desk` re-expresses its design pack in the harness and is held to APPENDIX parity (G1). The same identity is in `CONCEPT.json` (`identity`), and `tools/agentkit/identity.py` refuses any other concept that reuses this slug, display name or pack name.
+
 This folder is the desk room re-expressed as a **binary concept**: the same documents, folders and catalogs as `APPENDIX/desk/docs/` (the sealed, read-only baseline), plus the binary docs in `schemas/` that say how one Linux binary, `bin-concept-desk` (Mode 1), must behave. The binary turns an intake digest into claim certificates, scores the room's ERD, and seals a pack with the same members as an APPENDIX room pack. A missing fact is an absenceCode, or the step waits. It is not a default.
 
 The target app is an in-browser Vue app that talks only to an API. The logic it relies on (probes, pure rules, the gate, the pack) is hidden behind that API, in a shared package proven by binaries like this one. A light server assists only with the profile's private memory. See [PRD.md](PRD.md) "Target app shape" and [schemas/BINARY.md](schemas/BINARY.md).

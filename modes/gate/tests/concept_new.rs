@@ -20,10 +20,25 @@ fn scaffold(app: &str, into: &Path, base: &Path) -> std::process::Output {
         .arg(base)
         .arg("--into")
         .arg(into)
+        .arg("--registry")
+        .arg(test_registry())
         .env("SUPERGROK_REPO", &repo)
         .current_dir(&repo)
         .output()
         .expect("run gate")
+}
+
+/// The real registry plus fixture apps `ledger` (999) and `prior-art` (998), so the identity
+/// guard has an entry for the test app (`concept new` needs a registry id).
+fn test_registry() -> PathBuf {
+    let repo = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let mut v = read_json(&repo.join("plans/tracn-100-registry.json"));
+    let apps = v["apps"].as_array_mut().unwrap();
+    apps.push(serde_json::json!({"id": 999, "slug": "ledger", "app": "Ledger", "full_name": "Ledger (test fixture)"}));
+    apps.push(serde_json::json!({"id": 998, "slug": "prior-art", "app": "Prior Art", "full_name": "Prior Art (test fixture)"}));
+    let p = std::env::temp_dir().join(format!("opgrok-test-registry-{}.json", std::process::id()));
+    std::fs::write(&p, serde_json::to_vec(&v).unwrap()).unwrap();
+    p
 }
 
 fn tmp(tag: &str) -> PathBuf {
@@ -157,6 +172,38 @@ fn refuses_to_scaffold_inside_the_baseline() {
     assert!(String::from_utf8_lossy(&out.stderr).contains("read-only baseline"));
 }
 
+#[test]
+fn identity_guard_refuses_collisions_and_records_identity() {
+    let Some(b) = base() else { return };
+    // prior-art: its own registry entry (998), but the slug is the Prior-art-plan-concept pack.
+    let d = tmp("collide");
+    let out = scaffold("prior-art", &d, &b);
+    let err = String::from_utf8_lossy(&out.stderr);
+    assert!(!out.status.success());
+    assert!(err.contains("identity refused") && err.contains("Prior-art-plan-concept"), "{err}");
+    // ledger with another app's display name.
+    let out = scaffold_with("ledger", &d, &b, &["--display-name", "Desk Note"], &[]);
+    let err = String::from_utf8_lossy(&out.stderr);
+    assert!(!out.status.success());
+    assert!(err.contains("registry 3 `desk`") && err.contains("Desk-note-concept"), "{err}");
+    // ledger claiming desk's registry id.
+    let out = scaffold_with("ledger", &d, &b, &["--registry-id", "3"], &[]);
+    assert!(String::from_utf8_lossy(&out.stderr).contains("registry id 3 is `desk`"));
+    // an app with no registry entry at all.
+    let out = scaffold("nosuchapp", &d, &b);
+    assert!(String::from_utf8_lossy(&out.stderr).contains("no registry id"));
+    // a clean scaffold records the identity.
+    assert!(scaffold("ledger", &d, &b).status.success());
+    let meta = read_json(&d.join("bin-concept-ledger/CONCEPT.json"));
+    assert_eq!(meta["identity"]["registry_id"], 999);
+    assert_eq!(meta["identity"]["display_name"], "Ledger");
+    assert_eq!(meta["identity"]["kind"], "new-concept");
+    // a second app with the same display name, into the same root, collides with the folder.
+    let out = scaffold_with("prior-art", &d, &b, &["--display-name", "Ledger"], &[]);
+    assert!(String::from_utf8_lossy(&out.stderr).contains("matches existing folder"));
+    let _ = std::fs::remove_dir_all(&d);
+}
+
 // ---- G2/G5/G6/G8 starter docs (scaffold_extras) ----
 
 fn scaffold_with(
@@ -172,6 +219,8 @@ fn scaffold_with(
         .arg(base)
         .arg("--into")
         .arg(into)
+        .arg("--registry")
+        .arg(test_registry())
         .args(extra)
         .env("SUPERGROK_REPO", &repo)
         .current_dir(&repo);

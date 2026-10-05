@@ -1,5 +1,6 @@
 //! `opgrok-mode-gate check | roadmap-md [--check]`, run from the repo root.
 
+mod identity;
 mod scaffold;
 mod scaffold_extras;
 

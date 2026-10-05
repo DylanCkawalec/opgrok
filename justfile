@@ -20,6 +20,10 @@ gates *args:
 sweep app *args:
     @python3 {{kit}}/sweep.py "$@"
 
+# identity + collision guard (registry id, slug, display name, plan 01 §7.2 pack names)
+identity *args:
+    @python3 {{kit}}/identity.py "$@"
+
 # same rules as a Vale style (editor-friendly; sweep.py is the authoritative check)
 vale app:
     vale --config {{kit}}/vale/.vale.ini --output=line concepts/bin-concept-{{app}}

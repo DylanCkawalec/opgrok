@@ -1,7 +1,7 @@
 //! `opgrok-mode-gate concept …` — scaffold and pin bin-concepts from the read-only
 //! APPENDIX baseline.
 //!
-//! * `concept new <APP> --baseline <APPENDIX> [--like <app>] [--into <dir>]` creates
+//! * `concept new <APP> --baseline <APPENDIX> [--registry-id N] [--display-name NAME] [--registry FILE] [--roadmap FILE] [--like <app>] [--into <dir>]` creates
 //!   `<dir>/bin-concept-<APP>/` (default dir: `<repo>/concepts`) whose `docs/` mirrors every
 //!   path of `APPENDIX/<like>/docs/`, plus the binary docs, `inputs/`, `crate/` and a
 //!   pinned `CONCEPT.json`. Text docs become marked stubs (`SCAFFOLD-STUB`); media and
@@ -20,6 +20,7 @@
 //! The baseline is only ever read (`artifact::baseline`). Every write is refused if it
 //! resolves inside the baseline.
 
+use crate::identity;
 use crate::scaffold_extras as extras;
 use opgrok_circuit_artifact::baseline::{self, TreeEntry};
 use opgrok_circuit_artifact::sha256_tag;
@@ -29,7 +30,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 pub const CONCEPT_SPEC: &str = "supergrok-tracn.concept.v1";
-pub const NEW_USAGE: &str = "usage: concept new <APP> --baseline <APPENDIX> [--like <app>] [--into <dir>] [--mapped-at YYYY-MM-DD] [--standards <dir>] [--carry <MAPPING.json>]...";
+pub const NEW_USAGE: &str = "usage: concept new <APP> --baseline <APPENDIX> [--registry-id N] [--display-name NAME] [--registry FILE] [--roadmap FILE] [--like <app>] [--into <dir>] [--mapped-at YYYY-MM-DD] [--standards <dir>] [--carry <MAPPING.json>]...";
 /// Binary docs every concept adds in `docs/schemas/` beyond the APPENDIX layout.
 pub const BINARY_DOCS: &[&str] = &[
     "schemas/BINARY.md",
@@ -217,6 +218,51 @@ pub fn new_concept(repo: &Path, args: &[String]) -> Result<String, String> {
     }
     let apps = baseline::list_apps(&base).map_err(|e| e.to_string())?;
     let (canon_apps, _, _) = canonical_layout(&base)?;
+    // Identity + collision guard (tools/agentkit/identity.py is the gates-side twin).
+    let reg_path = arg(args, "--registry")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| repo.join("plans/tracn-100-registry.json"));
+    let registry = identity::load_registry(&reg_path)?;
+    let registry_id = match arg(args, "--registry-id") {
+        Some(s) => Some(
+            s.parse::<i64>()
+                .map_err(|_| format!("--registry-id {s}: expected an integer"))?,
+        ),
+        None => registry.iter().find(|e| e.slug == app).map(|e| e.id),
+    };
+    let entry = registry_id.and_then(|id| registry.iter().find(|e| e.id == id));
+    let display = arg(args, "--display-name")
+        .or_else(|| entry.map(|e| e.app.clone()))
+        .unwrap_or_default();
+    let mut roadmaps: Vec<PathBuf> = arg(args, "--roadmap").map(PathBuf::from).into_iter().collect();
+    roadmaps.push(repo.join("plans/01-bin-concept-roadmap.md"));
+    roadmaps.push(repo.join("../plans/01-bin-concept-roadmap.md"));
+    let (packs, _) = identity::load_packs(&roadmaps);
+    let mut roots = vec![into.clone()];
+    let repo_concepts = repo.join("concepts");
+    if canon_ancestor(&into) != canon_ancestor(&repo_concepts) {
+        // a scratch --into still may not reuse an identity that a real concept already has
+        // under another slug; same-slug rebuilds in scratch dirs are allowed.
+        roots.push(repo_concepts.clone());
+    }
+    let mut conflicts = identity::collisions(&app, &display, registry_id, &registry, &roots[..1], &packs);
+    if roots.len() > 1 {
+        conflicts.extend(
+            identity::collisions(&app, &display, registry_id, &registry, &roots[1..], &packs)
+                .into_iter()
+                .filter(|c| c.contains("matches existing folder") && !c.ends_with(&format!("bin-concept-{app}"))),
+        );
+    }
+    if display.is_empty() {
+        conflicts.push("no display name (pass --display-name)".into());
+    }
+    if !conflicts.is_empty() {
+        return Err(format!(
+            "concept new {app}: identity refused ({} conflict(s)):\n  - {}",
+            conflicts.len(),
+            conflicts.join("\n  - ")
+        ));
+    }
     let like = match arg(args, "--like") {
         Some(l) => l,
         None if apps.contains(&app) => app.clone(),
@@ -426,6 +472,14 @@ pub fn new_concept(repo: &Path, args: &[String]) -> Result<String, String> {
         "copied_from_baseline": copied,
         "extra_binary_docs": BINARY_DOCS,
         "scaffolded_from": {"template": "concepts/bin-concept-template", "like": like},
+        "identity": {
+            "registry_id": registry_id,
+            "slug": app,
+            "display_name": display,
+            "kind": if apps.contains(&app) { "parity-rebuild" } else { "new-concept" },
+            "baseline": if apps.contains(&app) { format!("APPENDIX/{app}") } else { format!("none (layout from APPENDIX/{like})") },
+            "source_pack": packs.iter().find(|(_, o)| o == &app).map(|(n, _)| n.clone()),
+        },
     });
     w.put(
         &root,
@@ -649,6 +703,6 @@ pub fn run(repo: &Path, args: &[String]) -> Result<String, String> {
         Some("pin") => pin(&args[1..]),
         Some("layout") => layout(repo, &args[1..]),
         Some("derive") => extras::derive(repo, &args[1..]),
-        _ => Err("usage: concept new <APP> --baseline <APPENDIX> [--like <app>] [--into <dir>] [--mapped-at YYYY-MM-DD] [--standards <dir>] [--carry <MAPPING.json>]... | concept derive <dir> pipe-fit|shelf-bans|interfaces | concept pin <dir> --baseline <APPENDIX> [--app <app>] | concept layout --baseline <APPENDIX> [--write]".into()),
+        _ => Err("usage: concept new <APP> --baseline <APPENDIX> [--registry-id N] [--display-name NAME] [--registry FILE] [--roadmap FILE] [--like <app>] [--into <dir>] [--mapped-at YYYY-MM-DD] [--standards <dir>] [--carry <MAPPING.json>]... | concept derive <dir> pipe-fit|shelf-bans|interfaces | concept pin <dir> --baseline <APPENDIX> [--app <app>] | concept layout --baseline <APPENDIX> [--write]".into()),
     }
 }
