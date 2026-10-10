@@ -63,3 +63,8 @@ bench runs="2":
 # install or update the toolkit's CLI tools (user-local), then refresh VERSIONS.md
 install:
     {{kit}}/install.sh && {{kit}}/versions.sh > {{kit}}/VERSIONS.md
+
+# OP-JOURNEY core logic: test + clippy (-D warnings) for op-journey-core; `just opj export <dir>` is not a CLI yet (lib only)
+opj *args:
+    cargo test -p op-journey-core {{args}}
+    cargo clippy -p op-journey-core --all-targets -- -D warnings

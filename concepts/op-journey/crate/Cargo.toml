@@ -1,0 +1,27 @@
+[package]
+name = "op-journey-core"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "OP-JOURNEY core logic: stories, storyboards, anchors, provenance (Yarn), Next Second, Save Story gate + Story Seal. Pure; only IO is the optional folder writer."
+publish = false
+
+[package.metadata.supergrok]
+concept = "op-journey"
+owner_port = "opgrok-studio-agent (Studio server, /workspace/grok-video)"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = "1.5"
+
+[lib]
+name = "op_journey_core"
+path = "src/lib.rs"

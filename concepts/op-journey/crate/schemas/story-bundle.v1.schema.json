@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "op-journey.story-bundle.v1",
+  "title": "OP-JOURNEY StoryBundle manifest (Save Story gate output)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "story_id", "title", "kind", "logline", "starting_scene_sha", "anchors", "assets", "lanes", "shots", "screenplay", "directors_cuts", "attributions", "seal"],
+  "$defs": {
+    "sha": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "license": { "enum": ["commercial_ok", "commercial_with_attribution"], "description": "bundle only admits exportable licences; non_commercial and unknown fail closed" },
+    "asset": { "type": "object", "required": ["sha256", "origin", "parents", "model", "seed", "prompt", "refs", "license", "license_source_url"],
+      "properties": { "sha256": { "$ref": "#/$defs/sha" }, "origin": { "enum": ["uploaded", "generated"] },
+        "parents": { "type": "array", "items": { "$ref": "#/$defs/sha" } }, "model": { "type": ["string", "null"] },
+        "seed": { "type": ["integer", "null"] }, "prompt": { "type": ["string", "null"] }, "refs": { "type": "array", "items": { "type": "string" } },
+        "license": { "$ref": "#/$defs/license" }, "license_source_url": { "type": ["string", "null"] } } },
+    "anchor": { "type": "object", "required": ["id", "kind", "name", "bible", "canonical", "version_sha"],
+      "properties": { "id": { "type": "string" }, "kind": { "enum": ["character", "location", "style"] }, "name": { "type": "string" }, "bible": { "type": "string" },
+        "canonical": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sha" } }, "version_sha": { "$ref": "#/$defs/sha" } } },
+    "shotspec": { "type": "object", "required": ["angle", "lens_mm", "movement", "duration_ms", "start_frame_sha", "end_frame_sha"],
+      "properties": { "angle": { "type": "string" }, "lens_mm": { "type": "integer" }, "movement": { "type": "string" }, "duration_ms": { "type": "integer", "minimum": 1 },
+        "start_frame_sha": { "$ref": "#/$defs/sha" }, "end_frame_sha": { "$ref": "#/$defs/sha" } } },
+    "shot": { "type": "object", "required": ["id", "lane_id", "scene_id", "t_start_ms", "spec", "cut_before", "note"], "not": { "required": ["layout_hint"] },
+      "properties": { "id": { "type": "string" }, "lane_id": { "type": "string" }, "scene_id": { "type": ["string", "null"] }, "t_start_ms": { "type": "integer", "minimum": 0 },
+        "spec": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/shotspec" }] }, "cut_before": { "type": "boolean" }, "note": { "type": ["string", "null"] } } }
+  },
+  "properties": {
+    "schema": { "const": "op-journey.story-bundle.v1" },
+    "story_id": { "type": "string" }, "title": { "type": "string" }, "kind": { "enum": ["film", "game", "ad", "speech"] }, "logline": { "type": "string" },
+    "starting_scene_sha": { "$ref": "#/$defs/sha" },
+    "anchors": { "type": "array", "items": { "$ref": "#/$defs/anchor" } },
+    "assets": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/asset" }, "description": "Yarn topological order, ties by sha" },
+    "lanes": { "type": "array", "items": { "type": "object", "required": ["id", "kind", "name", "order"] } },
+    "shots": { "type": "array", "items": { "$ref": "#/$defs/shot" }, "description": "projection order (t_start_ms, lane row, id)" },
+    "screenplay": { "type": "array" }, "directors_cuts": { "type": "array" },
+    "attributions": { "type": "array", "items": { "type": "string" } },
+    "seal": { "$ref": "#/$defs/sha", "description": "sha256 of canonical JSON (sorted keys, no whitespace) of this object without 'seal'" }
+  }
+}
