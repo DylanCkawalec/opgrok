@@ -393,7 +393,7 @@ pub fn job_event_schema() -> serde_json::Value {
       "properties": {
         "v": {"const": 1},
         "job_id": {"type": "string", "minLength": 1},
-        "app": {"enum": ["op_journey","blender_tripo","sound","reactor","gravy"]},
+        "app": {"enum": ["op_journey","blender_tripo","sound","reactor","gravy","studio"]},
         "tool": {"type": "string", "minLength": 1},
         "seq": {"type": "integer", "minimum": 0},
         "at_ms": {"type": "integer"},
