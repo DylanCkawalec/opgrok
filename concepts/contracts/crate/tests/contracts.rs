@@ -133,3 +133,33 @@ proptest! {
         if let Some(first) = hist.first() { prop_assert_eq!(*first, JobState::Queued); }
     }
 }
+
+#[test]
+fn reserved_multiplayer_codes() {
+    use ErrorCode::*;
+    let reserved = [SessionNotFound, StaleInputFrame, NotSessionMember, DesyncDetected, RoomCodeInvalid, RoomFull, RoomClosed];
+    assert_eq!(ErrorCode::RESERVED_MULTIPLAYER, &reserved);
+    assert_eq!(ErrorCode::ALL.len(), 45);
+    for c in reserved {
+        assert!(c.is_reserved(), "{c:?}");
+        assert_eq!(c.refund(), RefundPolicy::NothingReserved, "{c:?} is no-charge");
+    }
+    assert_eq!(SessionNotFound.http_status(), 404);
+    assert!(!SessionNotFound.retryable());
+    assert_eq!(StaleInputFrame.http_status(), 409);
+    assert!(StaleInputFrame.retryable());
+    assert_eq!(NotSessionMember.http_status(), 403);
+    assert!(!NotSessionMember.retryable());
+    // 409 not 500: client/server parity conflict; recover by resync, not an internal fault.
+    assert_eq!(DesyncDetected.http_status(), 409);
+    assert!(DesyncDetected.retryable());
+    assert_eq!(RoomCodeInvalid.http_status(), 400);
+    assert!(!RoomCodeInvalid.retryable());
+    assert_eq!(RoomFull.http_status(), 409);
+    assert!(RoomFull.retryable());
+    assert_eq!(RoomClosed.http_status(), 410);
+    assert!(!RoomClosed.retryable());
+    assert_eq!(ProposalKind::PlayerInput.as_str(), "player_input");
+    assert!(ProposalKind::PlayerInput.is_reserved());
+    assert_eq!(ProposalKind::from_code("player_input"), Some(ProposalKind::PlayerInput));
+}

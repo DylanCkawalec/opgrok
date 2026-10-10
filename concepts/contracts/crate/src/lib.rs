@@ -1,6 +1,6 @@
 //! OpGrok shared contracts: `ErrorCode` (typed errors) and `JobEvent` (callbacks) with a
 //! legal-transition state machine. Source of truth for the table in
-//! `/workspace/shared/opgrok-gravy/ERRORS-AND-CALLBACKS.md` and the DB enums in `0123_job_events.sql`.
+//! `/workspace/shared/opgrok-gravy/ERRORS-AND-CALLBACKS.md` and the DB enums in `0124_job_events.sql`.
 //!
 //! State machine (job lifecycle):
 //! ```text
@@ -15,7 +15,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Callback / job state names, identical to the Postgres enum `ops.job_state` (0123).
+/// Callback / job state names, identical to the Postgres enum `ops.job_state` (0124).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum JobState {
@@ -206,6 +206,61 @@ error_codes! {
     ServiceUnavailable => "service_unavailable", 503, true, NothingReserved, "A part of the studio is offline right now. Try again in a moment.";
     MethodNotFound     => "method_not_found", 404, false, NothingReserved, "That tool doesn't exist in this server.";
     Internal           => "internal", 500, false, ReleaseHold, "Something went wrong on our side. Any held credits were returned.";
+    // --- reserved: multiplayer (post-launch; not in the v1 / Oct 22 critical path) ---
+    // Refund is nothing_reserved (= no charge): these never place a hold.
+    // desync_detected is 409 (client/server parity conflict; recover by resync), not 500.
+    SessionNotFound    => "session_not_found", 404, false, NothingReserved, "That multiplayer session isn't here. It may have ended or the link is wrong.";
+    StaleInputFrame    => "stale_input_frame", 409, true, NothingReserved, "Your move arrived for an old game frame. The session moved on; send it again for the current frame.";
+    NotSessionMember   => "not_session_member", 403, false, NothingReserved, "You aren't in this multiplayer session, so that action was refused.";
+    DesyncDetected     => "desync_detected", 409, true, NothingReserved, "Your game state no longer matches the host. Re-syncing from the last shared checkpoint.";
+    // --- reserved: multiplayer LAN rooms (post-launch; not in the v1 / Oct 22 critical path) ---
+    RoomCodeInvalid    => "room_code_invalid", 400, false, NothingReserved, "That room code isn't valid. Check the letters and try again.";
+    RoomFull           => "room_full", 409, true, NothingReserved, "That multiplayer room is full. Wait for a spot or start a new one.";
+    RoomClosed         => "room_closed", 410, false, NothingReserved, "That multiplayer room has closed. Ask the host for a new invite.";
+}
+
+impl ErrorCode {
+    /// Multiplayer-only codes reserved for post-launch. Not in the v1 / Oct 22 critical path.
+    pub const RESERVED_MULTIPLAYER: &'static [ErrorCode] = &[
+        ErrorCode::SessionNotFound,
+        ErrorCode::StaleInputFrame,
+        ErrorCode::NotSessionMember,
+        ErrorCode::DesyncDetected,
+        ErrorCode::RoomCodeInvalid,
+        ErrorCode::RoomFull,
+        ErrorCode::RoomClosed,
+    ];
+    pub fn is_reserved(self) -> bool {
+        Self::RESERVED_MULTIPLAYER.contains(&self)
+    }
+}
+
+/// Reserved proposal kinds for the GRAVY gate (MCPPropose path). These are **not**
+/// `EventKind` lifecycle callbacks. `PlayerInput` is reserved for multiplayer lockstep
+/// (see `/workspace/shared/opgrok-gravy/MULTIPLAYER-FEASIBILITY.md`); not in the v1 critical path.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ProposalKind {
+    PlayerInput,
+}
+
+impl ProposalKind {
+    pub const ALL: [ProposalKind; 1] = [ProposalKind::PlayerInput];
+    pub const RESERVED_MULTIPLAYER: &'static [ProposalKind] = &[ProposalKind::PlayerInput];
+    pub fn as_str(self) -> &'static str {
+        match self {
+            ProposalKind::PlayerInput => "player_input",
+        }
+    }
+    pub fn is_reserved(self) -> bool {
+        Self::RESERVED_MULTIPLAYER.contains(&self)
+    }
+    pub fn from_code(s: &str) -> Option<ProposalKind> {
+        match s {
+            "player_input" => Some(ProposalKind::PlayerInput),
+            _ => None,
+        }
+    }
 }
 
 /// Error body carried by a `failed` event or an error HTTP/MCP response.
