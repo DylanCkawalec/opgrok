@@ -1,0 +1,135 @@
+use opgrok_contracts::*;
+use proptest::prelude::*;
+use std::collections::HashSet;
+
+fn ev(seq: u64, kind: EventKind, pct: Option<u8>) -> JobEvent {
+    JobEvent {
+        v: 1, job_id: "j1".into(), app: "op_journey".into(), tool: "journey.shot.to_video".into(),
+        seq, at_ms: seq as i64, kind, progress_pct: pct, stage: None, idempotency_key: None, credits: None,
+        error: (kind == EventKind::Failed).then(|| ErrorBody::new(ErrorCode::Timeout, None)),
+    }
+}
+
+#[test]
+fn every_error_code_has_a_message_and_sane_metadata() {
+    let mut seen = HashSet::new();
+    for &c in ErrorCode::ALL {
+        let m = c.message();
+        assert!(m.len() >= 20, "{c:?} message too short");
+        assert!(m.ends_with('.'), "{c:?} message must be a full sentence");
+        assert!(!m.contains('_'), "{c:?} message must be plain words, no identifiers");
+        assert!((400..=599).contains(&c.http_status()), "{c:?}");
+        assert!(seen.insert(c.code()), "duplicate code {}", c.code());
+        assert_eq!(ErrorCode::from_code(c.code()), Some(c));
+        let wire = serde_json::to_value(c).unwrap();
+        assert_eq!(wire, serde_json::json!(c.code()), "serde form == code()");
+    }
+}
+
+#[test]
+fn required_codes_present() {
+    for c in ["validation","licence_blocked","price_unknown","budget_exceeded","hold_missing","ram_insufficient",
+              "gpu_unavailable","provider_error","timeout","seal_mismatch","parity_fail","idempotency_replay"] {
+        assert!(ErrorCode::from_code(c).is_some(), "missing {c}");
+    }
+}
+
+#[test]
+fn refund_rules_are_consistent() {
+    for &c in ErrorCode::ALL {
+        // Fail-closed gates never reserve credits.
+        if matches!(c, ErrorCode::PriceUnknown | ErrorCode::BudgetExceeded | ErrorCode::LicenceBlocked
+            | ErrorCode::ConfirmRequired | ErrorCode::InsufficientCredits | ErrorCode::Validation) {
+            assert_eq!(c.refund(), RefundPolicy::NothingReserved, "{c:?}");
+        }
+        if c == ErrorCode::IdempotencyReplay { assert_eq!(c.refund(), RefundPolicy::NoNewCharge); assert!(!c.retryable()); }
+    }
+}
+
+#[test]
+fn transition_table_is_exact() {
+    use EventKind as E; use JobState as S;
+    let expected: HashSet<(Option<S>, E)> = [
+        (None, E::Queued),
+        (Some(S::Queued), E::Running), (Some(S::Queued), E::Failed), (Some(S::Queued), E::Cancelled),
+        (Some(S::Running), E::Progress), (Some(S::Running), E::Succeeded), (Some(S::Running), E::Failed), (Some(S::Running), E::Cancelled),
+        (Some(S::Succeeded), E::Refunded), (Some(S::Failed), E::Refunded), (Some(S::Cancelled), E::Refunded),
+    ].into_iter().collect();
+    let froms = std::iter::once(None).chain(S::ALL.iter().copied().map(Some));
+    let mut n = 0;
+    for f in froms { for &e in &E::ALL { assert_eq!(legal(f, e), expected.contains(&(f, e)), "{f:?} {e:?}"); n += legal(f,e) as usize; } }
+    assert_eq!(n, 11);
+    for &e in &E::ALL { assert!(!legal(Some(S::Refunded), e), "refunded is terminal"); }
+}
+
+#[test]
+fn happy_path_and_guards() {
+    let mut m = JobMachine::default();
+    m.apply(&ev(1, EventKind::Queued, None)).unwrap();
+    m.apply(&ev(2, EventKind::Running, None)).unwrap();
+    m.apply(&ev(3, EventKind::Progress, Some(40))).unwrap();
+    assert!(matches!(m.apply(&ev(4, EventKind::Progress, Some(10))), Err(TransitionError::ProgressBackwards{..})));
+    assert!(matches!(m.apply(&ev(3, EventKind::Progress, Some(50))), Err(TransitionError::SeqNotIncreasing{..})));
+    let mut bad = ev(5, EventKind::Failed, None); bad.error = None;
+    assert_eq!(m.apply(&bad), Err(TransitionError::FailedWithoutError));
+    assert_eq!(m.apply(&ev(6, EventKind::Succeeded, None)), Ok(JobState::Succeeded));
+    assert_eq!(m.apply(&ev(7, EventKind::Refunded, None)), Ok(JobState::Refunded));
+    assert!(m.apply(&ev(8, EventKind::Refunded, None)).is_err());
+}
+
+#[test]
+fn schema_file_matches_generated() {
+    let gen = serde_json::to_string_pretty(&job_event_schema()).unwrap() + "\n";
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(JOB_EVENT_SCHEMA_PATH);
+    if std::env::var_os("UPDATE_SCHEMA").is_some() { std::fs::write(&path, &gen).unwrap(); }
+    assert_eq!(std::fs::read_to_string(&path).expect("run with UPDATE_SCHEMA=1"), gen);
+    let s = job_event_schema();
+    assert_eq!(s["$defs"]["ErrorCode"]["enum"].as_array().unwrap().len(), ErrorCode::ALL.len());
+    assert_eq!(s["properties"]["kind"]["enum"].as_array().unwrap().len(), 7);
+}
+
+#[test]
+fn event_roundtrips() {
+    let e = ev(1, EventKind::Failed, None);
+    let j = serde_json::to_string(&e).unwrap();
+    assert!(j.contains("\"code\":\"timeout\""));
+    assert_eq!(serde_json::from_str::<JobEvent>(&j).unwrap(), e);
+}
+
+fn any_kind() -> impl Strategy<Value = EventKind> { prop::sample::select(EventKind::ALL.to_vec()) }
+
+proptest! {
+    /// Random event streams: the machine accepts exactly the events `legal` allows, never leaves
+    /// refunded, and state always equals the last accepted event's target.
+    #[test]
+    fn machine_only_takes_legal_steps(kinds in prop::collection::vec((any_kind(), 0u8..=120), 0..40)) {
+        let mut m = JobMachine::default();
+        let mut seq = 0;
+        for (k, pct) in kinds {
+            seq += 1;
+            let before = m.clone();
+            let p = if k == EventKind::Progress { Some(pct) } else { None };
+            let r = m.apply(&ev(seq, k, p));
+            let ok_expected = legal(before.state, k) && !(p.is_some_and(|x| x > 100 || x < before.progress));
+            prop_assert_eq!(r.is_ok(), ok_expected);
+            if r.is_ok() { prop_assert_eq!(m.state, Some(k.target())); } else { prop_assert_eq!(&m, &before); }
+            if before.state == Some(JobState::Refunded) { prop_assert!(r.is_err()); }
+            prop_assert!(m.progress <= 100);
+        }
+    }
+
+    /// Every reachable state is reachable only via a legal path from `queued`.
+    #[test]
+    fn refunded_requires_prior_terminal(kinds in prop::collection::vec(any_kind(), 0..30)) {
+        let mut m = JobMachine::default();
+        let mut hist = vec![];
+        for (i, k) in kinds.into_iter().enumerate() {
+            if m.apply(&ev(i as u64 + 1, k, None)).is_ok() { hist.push(m.state.unwrap()); }
+        }
+        if let Some(pos) = hist.iter().position(|s| *s == JobState::Refunded) {
+            prop_assert!(pos > 0 && hist[pos-1].is_settled());
+            prop_assert_eq!(pos, hist.len() - 1);
+        }
+        if let Some(first) = hist.first() { prop_assert_eq!(*first, JobState::Queued); }
+    }
+}

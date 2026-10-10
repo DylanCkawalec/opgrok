@@ -1,0 +1,174 @@
+{
+  "$defs": {
+    "ErrorBody": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/ErrorCode"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "message": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "refund": {
+          "enum": [
+            "nothing_reserved",
+            "release_hold",
+            "settle_actual",
+            "no_new_charge"
+          ]
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable",
+        "refund"
+      ],
+      "type": "object"
+    },
+    "ErrorCode": {
+      "enum": [
+        "validation",
+        "licence_blocked",
+        "price_unknown",
+        "budget_exceeded",
+        "hold_missing",
+        "ram_insufficient",
+        "gpu_unavailable",
+        "provider_error",
+        "timeout",
+        "seal_mismatch",
+        "parity_fail",
+        "idempotency_replay",
+        "confirm_required",
+        "insufficient_credits",
+        "hold_expired",
+        "refund_too_large",
+        "not_found",
+        "not_configured",
+        "not_available",
+        "rate_limited",
+        "url_expired",
+        "task_failed",
+        "verify_failed",
+        "story_gate_failed",
+        "next_second_broken",
+        "anchor_missing",
+        "starting_scene_missing",
+        "starting_scene_set",
+        "yarn_cycle",
+        "stale_checkpoint",
+        "invariant_violated",
+        "bad_certificate",
+        "path_refused",
+        "admit_refused",
+        "payload_too_large",
+        "service_unavailable",
+        "method_not_found",
+        "internal"
+      ]
+    }
+  },
+  "$id": "https://opgrok.local/schemas/job-event.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "else": {
+        "not": {
+          "required": [
+            "error"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "failed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "error"
+        ]
+      }
+    }
+  ],
+  "properties": {
+    "app": {
+      "enum": [
+        "op_journey",
+        "blender_tripo",
+        "sound",
+        "reactor",
+        "gravy"
+      ]
+    },
+    "at_ms": {
+      "type": "integer"
+    },
+    "credits": {
+      "pattern": "^-?[0-9]{1,8}(\\.[0-9]{1,4})?$",
+      "type": "string"
+    },
+    "error": {
+      "$ref": "#/$defs/ErrorBody"
+    },
+    "idempotency_key": {
+      "type": "string"
+    },
+    "job_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "queued",
+        "running",
+        "progress",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "refunded"
+      ]
+    },
+    "progress_pct": {
+      "maximum": 100,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "seq": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "stage": {
+      "type": "string"
+    },
+    "tool": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "v": {
+      "const": 1
+    }
+  },
+  "required": [
+    "v",
+    "job_id",
+    "app",
+    "tool",
+    "seq",
+    "at_ms",
+    "kind"
+  ],
+  "title": "OpGrok JobEvent v1",
+  "type": "object"
+}
