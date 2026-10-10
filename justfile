@@ -66,5 +66,5 @@ install:
 
 # OP-JOURNEY core logic: test + clippy (-D warnings) for op-journey-core; `just opj export <dir>` is not a CLI yet (lib only)
 opj *args:
-    cargo test -p op-journey-core {{args}}
-    cargo clippy -p op-journey-core --all-targets -- -D warnings
+    cargo test -p op-journey-core -p billing-core {{args}}
+    cargo clippy -p op-journey-core -p billing-core --all-targets -- -D warnings

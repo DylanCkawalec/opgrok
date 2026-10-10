@@ -315,3 +315,41 @@ fn schemas_cover_outputs() {
         serde_json::to_value(lighthouse_s2_statement()).unwrap(),
     );
 }
+
+#[test]
+fn r6_paid_job_needs_price_and_hold() {
+    use billing_core::*;
+    let pol = BudgetPolicy {
+        app: App::OpJourney,
+        max_credits_per_job: Amount::from_units(50),
+        max_credits_per_day: Amount::from_units(100),
+        require_confirm_above: Amount::from_units(100),
+    };
+    let mut st = lighthouse_s2_statement();
+    st.model = "fal/wan-flf2v".into();
+    let mut l = Ledger::new(Amount::from_units(10));
+    let e = authorize_paid_video_job(&lighthouse(), &st, &mut l, &[], &pol, Amount(0), false, 0)
+        .unwrap_err();
+    assert!(matches!(
+        e,
+        PaidJobError::Billing(BillingError::UnknownPrice { .. })
+    ));
+    let cat = vec![PriceRow {
+        provider: "fal".into(),
+        sku: "wan-flf2v".into(),
+        version: 1,
+        credits_per_unit: Some(Amount::from_units(2)),
+        usd_per_unit: Some(Amount(500)),
+        source_url: None,
+        effective_from_ms: 0,
+    }];
+    let (t, q) =
+        authorize_paid_video_job(&lighthouse(), &st, &mut l, &cat, &pol, Amount(0), false, 0)
+            .unwrap();
+    assert_eq!(q.credits, Amount::from_units(6));
+    assert_eq!(q.idempotency_key, t.statement_sha);
+    assert!(
+        authorize_paid_video_job(&lighthouse(), &st, &mut l, &cat, &pol, Amount(0), false, 0)
+            .is_err()
+    ); // idempotent: no double hold
+}

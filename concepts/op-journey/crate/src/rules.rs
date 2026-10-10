@@ -509,3 +509,47 @@ pub fn authorize_video_job(
         Err(errs)
     }
 }
+
+/// Rule 6 + paywall: a paid video job needs a valid statement AND a billing hold for the same
+/// idempotency key (the statement sha). Free/local models pass `None` quote only if the catalog
+/// prices them at 0; an unpriced model fails closed in `billing_core::quote`.
+#[allow(clippy::too_many_arguments)]
+pub fn authorize_paid_video_job(
+    story: &Story,
+    st: &VideoStatement,
+    ledger: &mut billing_core::Ledger,
+    catalog: &[billing_core::PriceRow],
+    policy: &billing_core::BudgetPolicy,
+    spent_today: billing_core::Amount,
+    confirmed: bool,
+    now_ms: u64,
+) -> Result<(JobTicket, billing_core::Quote), PaidJobError> {
+    let ticket = authorize_video_job(story, st).map_err(PaidJobError::Rules)?;
+    let (provider, sku) = st
+        .model
+        .split_once('/')
+        .unwrap_or((st.model.as_str(), "video"));
+    let secs = (st.duration_ms as i64 + 999) / 1000;
+    let q = billing_core::quote(
+        catalog,
+        billing_core::App::OpJourney,
+        &ticket.statement_sha,
+        provider,
+        sku,
+        secs,
+        now_ms,
+    )
+    .map_err(PaidJobError::Billing)?;
+    ledger
+        .hold(&q, policy, spent_today, confirmed)
+        .map_err(PaidJobError::Billing)?;
+    Ok((ticket, q))
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Error)]
+pub enum PaidJobError {
+    #[error("rules: {0:?}")]
+    Rules(Vec<RuleError>),
+    #[error("billing: {0}")]
+    Billing(billing_core::BillingError),
+}
