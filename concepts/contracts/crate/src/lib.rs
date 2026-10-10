@@ -199,6 +199,8 @@ error_codes! {
     StartingSceneSet   => "starting_scene_set", 409, false, NothingReserved, "The Starting Scene is already set, and every frame refers to it, so it can't be replaced.";
     YarnCycle          => "yarn_cycle", 422, false, NothingReserved, "That link would make a loop in how images were made, so it was refused.";
     StaleCheckpoint    => "stale_checkpoint", 409, true, NothingReserved, "The scene changed since this edit was proposed. Reload and propose it again.";
+    StaleBase          => "stale_base", 409, true, NothingReserved, "Your edit was based on an older checkpoint; refresh and try again.";
+    AssetNotAdmitted   => "asset_not_admitted", 422, false, NothingReserved, "This asset has not passed Admit yet.";
     InvariantViolated  => "invariant_violated", 422, false, NothingReserved, "This change would break a rule of the game world, so it was undone and nothing changed.";
     BadCertificate     => "bad_certificate", 422, false, NothingReserved, "This change's certificate doesn't check out, so it wasn't applied.";
     PathRefused        => "path_refused", 403, false, NothingReserved, "That file is outside the allowed folders, so it was refused.";
