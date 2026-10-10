@@ -139,7 +139,7 @@ fn reserved_multiplayer_codes() {
     use ErrorCode::*;
     let reserved = [SessionNotFound, StaleInputFrame, NotSessionMember, DesyncDetected, RoomCodeInvalid, RoomFull, RoomClosed];
     assert_eq!(ErrorCode::RESERVED_MULTIPLAYER, &reserved);
-    assert_eq!(ErrorCode::ALL.len(), 45);
+    assert_eq!(ErrorCode::ALL.len(), 48);
     for c in reserved {
         assert!(c.is_reserved(), "{c:?}");
         assert_eq!(c.refund(), RefundPolicy::NothingReserved, "{c:?} is no-charge");

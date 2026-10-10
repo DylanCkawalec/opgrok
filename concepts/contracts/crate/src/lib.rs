@@ -206,6 +206,10 @@ error_codes! {
     ServiceUnavailable => "service_unavailable", 503, true, NothingReserved, "A part of the studio is offline right now. Try again in a moment.";
     MethodNotFound     => "method_not_found", 404, false, NothingReserved, "That tool doesn't exist in this server.";
     Internal           => "internal", 500, false, ReleaseHold, "Something went wrong on our side. Any held credits were returned.";
+    // --- auth / state (non-reserved; gateway + agent; GROK-ROUTING-MAP §1b) ---
+    Unauthenticated    => "unauthenticated", 401, false, NothingReserved, "Sign in to continue.";
+    Forbidden          => "forbidden", 403, false, NothingReserved, "This request came from somewhere that isn't allowed.";
+    InvalidTransition  => "invalid_transition", 409, false, NothingReserved, "This item can't move to that state from where it is now.";
     // --- reserved: multiplayer (post-launch; not in the v1 / Oct 22 critical path) ---
     // Refund is nothing_reserved (= no charge): these never place a hold.
     // desync_detected is 409 (client/server parity conflict; recover by resync), not 500.
