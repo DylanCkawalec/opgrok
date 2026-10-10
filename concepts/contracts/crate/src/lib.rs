@@ -1,6 +1,7 @@
-//! OpGrok shared contracts: `ErrorCode` (typed errors) and `JobEvent` (callbacks) with a
-//! legal-transition state machine. Source of truth for the table in
-//! `/workspace/shared/opgrok-gravy/ERRORS-AND-CALLBACKS.md` and the DB enums in `0124_job_events.sql`.
+//! OpGrok shared contracts: `ErrorCode` (typed errors), `JobEvent` (callbacks) with a
+//! legal-transition state machine, and `ConfirmNotice` (428 confirm wake to Grok). Source of truth
+//! for the table in `/workspace/shared/opgrok-gravy/ERRORS-AND-CALLBACKS.md` and the DB enums in
+//! `0124_job_events.sql`.
 //!
 //! State machine (job lifecycle):
 //! ```text
@@ -311,6 +312,19 @@ pub struct JobEvent {
     pub credits: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub error: Option<ErrorBody>,
+    /// Short human label for the job (wake / inbox title). Additive; older emitters omit it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    /// Stable delivery id: `{tool}:{job_id}:{seq}`. Additive; older emitters omit it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub event_id: Option<String>,
+}
+
+impl JobEvent {
+    /// Wire form of `event_id`: `tool:job_id:seq`.
+    pub fn make_event_id(tool: &str, job_id: &str, seq: u64) -> String {
+        format!("{tool}:{job_id}:{seq}")
+    }
 }
 
 /// Why an event was rejected by the state machine.
@@ -382,6 +396,7 @@ pub fn job_event_schema() -> serde_json::Value {
     use serde_json::json;
     let codes: Vec<&str> = ErrorCode::ALL.iter().map(|c| c.code()).collect();
     let kinds: Vec<&str> = EventKind::ALL.iter().map(|k| k.as_str()).collect();
+    let apps: Vec<&str> = JOB_EVENT_APPS.to_vec();
     let refunds = ["nothing_reserved", "release_hold", "settle_actual", "no_new_charge"];
     json!({
       "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -393,7 +408,7 @@ pub fn job_event_schema() -> serde_json::Value {
       "properties": {
         "v": {"const": 1},
         "job_id": {"type": "string", "minLength": 1},
-        "app": {"enum": ["op_journey","blender_tripo","sound","reactor","gravy","studio"]},
+        "app": {"enum": apps},
         "tool": {"type": "string", "minLength": 1},
         "seq": {"type": "integer", "minimum": 0},
         "at_ms": {"type": "integer"},
@@ -402,7 +417,13 @@ pub fn job_event_schema() -> serde_json::Value {
         "stage": {"type": "string"},
         "idempotency_key": {"type": "string"},
         "credits": {"type": "string", "pattern": "^-?[0-9]{1,8}(\\.[0-9]{1,4})?$"},
-        "error": {"$ref": "#/$defs/ErrorBody"}
+        "error": {"$ref": "#/$defs/ErrorBody"},
+        "title": {"type": "string", "minLength": 1},
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable delivery id in the form tool:job_id:seq"
+        }
       },
       "allOf": [
         {"if": {"properties": {"kind": {"const": "failed"}}}, "then": {"required": ["error"]},
@@ -426,3 +447,85 @@ pub fn job_event_schema() -> serde_json::Value {
 }
 
 pub const JOB_EVENT_SCHEMA_PATH: &str = "schemas/job-event.v1.schema.json";
+
+/// Apps that may appear on JobEvent / ConfirmNotice wires. Keep in sync with `job_event_schema`.
+/// Note: Postgres `billing.app` is a separate enum and does **not** automatically gain new values
+/// (adding `linux_video` there needs a migration + Dylan's OK).
+pub const JOB_EVENT_APPS: [&str; 7] = [
+    "op_journey",
+    "blender_tripo",
+    "sound",
+    "reactor",
+    "gravy",
+    "studio",
+    "linux_video",
+];
+
+/// 428 `confirm_required` wake payload to Grok. There is no `job_id` yet — the job starts only after confirm.
+/// `amount` is a decimal string (numeric(12,4)); denominate it with `currency` (fiat code) and/or `credits`
+/// (same decimal form as [`JobEvent::credits`]). At least one of `currency` / `credits` must be present.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ConfirmNotice {
+    pub v: u8,
+    pub app: String,
+    pub tool: String,
+    pub quote_id: String,
+    /// Decimal string in numeric(12,4) form ("12.5000"), never a float.
+    pub amount: String,
+    /// Fiat currency code when `amount` is money (e.g. "USD").
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub currency: Option<String>,
+    /// Credits decimal when the quote is in credits (same pattern as JobEvent.credits).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub credits: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hold_id: Option<String>,
+    pub expires_at_ms: i64,
+    pub idempotency_key: String,
+    pub request_id: String,
+    pub message: String,
+}
+
+impl ConfirmNotice {
+    /// True when the notice names a denomination (`currency` and/or `credits`).
+    pub fn has_unit(&self) -> bool {
+        self.currency.as_ref().is_some_and(|c| !c.is_empty())
+            || self.credits.as_ref().is_some_and(|c| !c.is_empty())
+    }
+}
+
+/// JSON Schema (draft 2020-12) for [`ConfirmNotice`], generated so it can't drift from the type.
+pub fn confirm_notice_schema() -> serde_json::Value {
+    use serde_json::json;
+    let apps: Vec<&str> = JOB_EVENT_APPS.to_vec();
+    let decimal = json!({"type": "string", "pattern": "^-?[0-9]{1,8}(\\.[0-9]{1,4})?$"});
+    json!({
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "https://opgrok.local/schemas/confirm-notice.v1.schema.json",
+      "title": "OpGrok ConfirmNotice v1",
+      "description": "428 confirm_required wake to Grok. No job_id — the job starts only after the owner confirms.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v","app","tool","quote_id","amount","expires_at_ms","idempotency_key","request_id","message"],
+      "properties": {
+        "v": {"const": 1},
+        "app": {"enum": apps},
+        "tool": {"type": "string", "minLength": 1},
+        "quote_id": {"type": "string", "minLength": 1},
+        "amount": decimal,
+        "currency": {"type": "string", "minLength": 1, "description": "Fiat code when amount is money (e.g. USD)"},
+        "credits": {"type": "string", "pattern": "^-?[0-9]{1,8}(\\.[0-9]{1,4})?$", "description": "Credits decimal when the quote is in credits"},
+        "hold_id": {"type": "string", "minLength": 1},
+        "expires_at_ms": {"type": "integer"},
+        "idempotency_key": {"type": "string", "minLength": 1},
+        "request_id": {"type": "string", "minLength": 1},
+        "message": {"type": "string", "minLength": 1}
+      },
+      "anyOf": [
+        {"required": ["currency"]},
+        {"required": ["credits"]}
+      ]
+    })
+}
+
+pub const CONFIRM_NOTICE_SCHEMA_PATH: &str = "schemas/confirm-notice.v1.schema.json";

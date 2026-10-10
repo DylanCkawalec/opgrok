@@ -1,0 +1,88 @@
+{
+  "$id": "https://opgrok.local/schemas/confirm-notice.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "required": [
+        "currency"
+      ]
+    },
+    {
+      "required": [
+        "credits"
+      ]
+    }
+  ],
+  "description": "428 confirm_required wake to Grok. No job_id — the job starts only after the owner confirms.",
+  "properties": {
+    "amount": {
+      "pattern": "^-?[0-9]{1,8}(\\.[0-9]{1,4})?$",
+      "type": "string"
+    },
+    "app": {
+      "enum": [
+        "op_journey",
+        "blender_tripo",
+        "sound",
+        "reactor",
+        "gravy",
+        "studio",
+        "linux_video"
+      ]
+    },
+    "credits": {
+      "description": "Credits decimal when the quote is in credits",
+      "pattern": "^-?[0-9]{1,8}(\\.[0-9]{1,4})?$",
+      "type": "string"
+    },
+    "currency": {
+      "description": "Fiat code when amount is money (e.g. USD)",
+      "minLength": 1,
+      "type": "string"
+    },
+    "expires_at_ms": {
+      "type": "integer"
+    },
+    "hold_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "idempotency_key": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "message": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "quote_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "request_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "tool": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "v": {
+      "const": 1
+    }
+  },
+  "required": [
+    "v",
+    "app",
+    "tool",
+    "quote_id",
+    "amount",
+    "expires_at_ms",
+    "idempotency_key",
+    "request_id",
+    "message"
+  ],
+  "title": "OpGrok ConfirmNotice v1",
+  "type": "object"
+}

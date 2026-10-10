@@ -7,6 +7,7 @@ fn ev(seq: u64, kind: EventKind, pct: Option<u8>) -> JobEvent {
         v: 1, job_id: "j1".into(), app: "op_journey".into(), tool: "journey.shot.to_video".into(),
         seq, at_ms: seq as i64, kind, progress_pct: pct, stage: None, idempotency_key: None, credits: None,
         error: (kind == EventKind::Failed).then(|| ErrorBody::new(ErrorCode::Timeout, None)),
+        title: None, event_id: None,
     }
 }
 
@@ -86,6 +87,76 @@ fn schema_file_matches_generated() {
     let s = job_event_schema();
     assert_eq!(s["$defs"]["ErrorCode"]["enum"].as_array().unwrap().len(), ErrorCode::ALL.len());
     assert_eq!(s["properties"]["kind"]["enum"].as_array().unwrap().len(), 7);
+    assert_eq!(s["properties"]["app"]["enum"].as_array().unwrap().len(), JOB_EVENT_APPS.len());
+    assert!(s["properties"]["app"]["enum"].as_array().unwrap().iter().any(|v| v == "linux_video"));
+    assert!(s["properties"]["title"].is_object());
+    assert_eq!(s["properties"]["event_id"]["description"], "Stable delivery id in the form tool:job_id:seq");
+}
+
+#[test]
+fn confirm_notice_schema_file_matches_generated() {
+    let gen = serde_json::to_string_pretty(&confirm_notice_schema()).unwrap() + "\n";
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(CONFIRM_NOTICE_SCHEMA_PATH);
+    if std::env::var_os("UPDATE_SCHEMA").is_some() { std::fs::write(&path, &gen).unwrap(); }
+    assert_eq!(std::fs::read_to_string(&path).expect("run with UPDATE_SCHEMA=1"), gen);
+    let s = confirm_notice_schema();
+    assert_eq!(s["properties"]["app"]["enum"].as_array().unwrap().len(), JOB_EVENT_APPS.len());
+    assert!(s["properties"].get("job_id").is_none(), "confirm notice has no job_id yet");
+    assert!(s["required"].as_array().unwrap().iter().any(|v| v == "quote_id"));
+    assert!(s["anyOf"].as_array().unwrap().len() >= 2);
+}
+
+#[test]
+fn confirm_notice_roundtrips_credits_and_currency() {
+    let credits = ConfirmNotice {
+        v: 1,
+        app: "linux_video".into(),
+        tool: "tripo.job".into(),
+        quote_id: "q1".into(),
+        amount: "1.2500".into(),
+        currency: None,
+        credits: Some("1.2500".into()),
+        hold_id: Some("h1".into()),
+        expires_at_ms: 1_700_000_000_000,
+        idempotency_key: "idem-1".into(),
+        request_id: "req-1".into(),
+        message: "This costs credits. Check the price and confirm to go ahead.".into(),
+    };
+    assert!(credits.has_unit());
+    let j = serde_json::to_string(&credits).unwrap();
+    assert!(!j.contains("currency"));
+    assert!(j.contains("\"credits\":\"1.2500\""));
+    assert_eq!(serde_json::from_str::<ConfirmNotice>(&j).unwrap(), credits);
+
+    let fiat = ConfirmNotice {
+        currency: Some("USD".into()),
+        credits: None,
+        amount: "0.0400".into(),
+        ..credits.clone()
+    };
+    assert!(fiat.has_unit());
+    let j2 = serde_json::to_string(&fiat).unwrap();
+    assert!(j2.contains("\"currency\":\"USD\""));
+    assert!(!j2.contains("\"credits\":"));
+    assert_eq!(serde_json::from_str::<ConfirmNotice>(&j2).unwrap(), fiat);
+}
+
+#[test]
+fn job_event_additive_fields_roundtrip_and_event_id_form() {
+    let mut e = ev(3, EventKind::Running, None);
+    e.app = "linux_video".into();
+    e.title = Some("Tripo crate".into());
+    e.event_id = Some(JobEvent::make_event_id(&e.tool, &e.job_id, e.seq));
+    assert_eq!(e.event_id.as_deref(), Some("journey.shot.to_video:j1:3"));
+    let j = serde_json::to_string(&e).unwrap();
+    assert!(j.contains("\"title\":\"Tripo crate\""));
+    assert!(j.contains("\"event_id\":\"journey.shot.to_video:j1:3\""));
+    assert_eq!(serde_json::from_str::<JobEvent>(&j).unwrap(), e);
+    // Omitting the new fields still deserializes (backward compatible).
+    let legacy = r#"{"v":1,"job_id":"j1","app":"studio","tool":"t","seq":1,"at_ms":0,"kind":"queued"}"#;
+    let parsed: JobEvent = serde_json::from_str(legacy).unwrap();
+    assert_eq!(parsed.title, None);
+    assert_eq!(parsed.event_id, None);
 }
 
 #[test]

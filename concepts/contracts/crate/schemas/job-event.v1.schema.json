@@ -120,7 +120,8 @@
         "sound",
         "reactor",
         "gravy",
-        "studio"
+        "studio",
+        "linux_video"
       ]
     },
     "at_ms": {
@@ -132,6 +133,11 @@
     },
     "error": {
       "$ref": "#/$defs/ErrorBody"
+    },
+    "event_id": {
+      "description": "Stable delivery id in the form tool:job_id:seq",
+      "minLength": 1,
+      "type": "string"
     },
     "idempotency_key": {
       "type": "string"
@@ -161,6 +167,10 @@
       "type": "integer"
     },
     "stage": {
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
       "type": "string"
     },
     "tool": {
