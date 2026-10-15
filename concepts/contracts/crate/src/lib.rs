@@ -201,6 +201,7 @@ error_codes! {
     StaleCheckpoint    => "stale_checkpoint", 409, true, NothingReserved, "The scene changed since this edit was proposed. Reload and propose it again.";
     StaleBase          => "stale_base", 409, true, NothingReserved, "Your edit was based on an older checkpoint; refresh and try again.";
     AssetNotAdmitted   => "asset_not_admitted", 422, false, NothingReserved, "This asset has not passed Admit yet.";
+    NotImplemented     => "not_implemented", 501, false, NothingReserved, "This feature is not available yet.";
     InvariantViolated  => "invariant_violated", 422, false, NothingReserved, "This change would break a rule of the game world, so it was undone and nothing changed.";
     BadCertificate     => "bad_certificate", 422, false, NothingReserved, "This change's certificate doesn't check out, so it wasn't applied.";
     PathRefused        => "path_refused", 403, false, NothingReserved, "That file is outside the allowed folders, so it was refused.";
