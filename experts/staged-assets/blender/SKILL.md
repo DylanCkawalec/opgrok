@@ -25,7 +25,7 @@ metadata:
 - Generator output is the **target** that a clean quad mesh is shrunk onto at S3. It is never kept as the final topology; keep it only as a high-resolution reference.
 
 ## Procedural Workflow
-1. **Confirm the entry rule.** `stage_router.py next` must say the part is ready. A part waits for the parts it depends on; parts joined at a joint or seam are retopologised as one batch, and their ring counts must agree before the group is marked PASS.
+1. **Confirm the entry rule.** `stage_router.py next` must say the part is ready. A part waits for the parts it depends on; parts joined at a joint or seam are retopologised as one batch, and every join's combined ring count must reach the minimum the join declares before the group is marked PASS.
 2. **S3 retopology.** Build a quad mesh from stations along each part's own axis, with rings that stay mirror-symmetric. Put edge loops at every deforming joint (a pinch pattern across the joint, not one ring), and loops around eyes and mouth on the head. Shrinkwrap with nearest-surface-point onto the blockout, not projection. Automatic quad remeshing is a comparison only: it gives clean quads but no joint loops.
 3. **S4 cleanup.** Count and fix non-manifold edges, holes, duplicate vertices, loose geometry, zero-area faces, inconsistent winding and inside-out shells. Prove the gate with an injected-defect negative control before trusting a zero.
 4. **S5 UV (only after S4).** Seams on hidden edges, one UV map per part, no overlap except declared mirrored or hair-card overlap, even texel density across parts, margins at the target resolution.

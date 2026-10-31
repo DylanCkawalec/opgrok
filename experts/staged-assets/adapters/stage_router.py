@@ -5,6 +5,7 @@ An asset is a dependency graph of parts. Every part carries its own state for
 eight ordered stages (S1..S8). Parts that meet at a joint or a seam are linked by
 a shared edge (`joins`): their ring counts are a mutual constraint, so connected
 parts are retopologised and rigged as one batch instead of one after another.
+Each join declares the minimum combined ring count it needs (`min_summed`).
 This module validates a graph, orders the parts, lists what may run next, and
 reports the asset-level ladder. It never runs a generator, never spends anything
 and never writes files.
@@ -45,7 +46,8 @@ DEP_REQ = {"S3": "S2", "S7": "S7"}
 
 # Stages that connected (joined) parts pass together. Inside a join group the
 # one-way DEP_REQ is waived between the members and replaced by the batch rule:
-# a member may be PASS only when every member is PASS and every join agrees.
+# a member may be PASS only when every member is PASS and every join reaches its
+# required minimum ring count.
 BATCH_STAGES = ("S3", "S7")
 
 # Stages that may never be NA for a kind.
@@ -138,6 +140,9 @@ def validate(graph: dict) -> list[dict]:
         if key in seen_j:
             e("bad_join", None, f"duplicate join {sorted(key)}")
         seen_j.add(key)
+        mn = j.get("min_summed")
+        if not (isinstance(mn, int) and not isinstance(mn, bool) and mn >= 1):
+            e("join_min_missing", None, f"join {sorted(key)} must declare min_summed, an integer >= 1 (the required combined ring count); there is no default")
         rg = j.get("rings")
         if rg is not None and not (isinstance(rg, dict) and set(rg) == set(jp)
                                    and all(isinstance(v, int) and not isinstance(v, bool) and v >= 1 for v in rg.values())):
@@ -162,7 +167,7 @@ def validate(graph: dict) -> list[dict]:
                         continue  # joined parts pass this stage as one batch
                     if not _ok(_state(byid[d], need)):
                         e("dependency_not_ready", pid, f"{s} started but dependency {d} has not passed {need}")
-    # batch rule: joined parts pass S3 / S7 together, and joined rings must agree
+    # batch rule: joined parts pass S3 / S7 together, and every join must reach its minimum ring count
     for s in BATCH_STAGES:
         done = set()
         for pid in byid:
@@ -181,10 +186,10 @@ def validate(graph: dict) -> list[dict]:
             if rg is None:
                 e("join_rings_missing", a_, f"S3 PASS but the join {a_}-{b_} has no ring counts")
                 continue
-            need = j.get("min_summed")
+            need = j["min_summed"]
             summed = rg[a_] + rg[b_] - (1 if j.get("shared_ring") else 0)
-            if isinstance(need, int) and summed < need:
-                e("join_rings_disagree", a_, f"join {a_}-{b_}: {summed} rings (shared ring counted once) < required {need}")
+            if summed < need:
+                e("join_rings_below_minimum", a_, f"join {a_}-{b_}: {summed} rings (shared ring counted once) < required minimum {need}")
     return errs
 
 

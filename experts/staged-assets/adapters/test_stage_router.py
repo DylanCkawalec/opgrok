@@ -210,17 +210,35 @@ class StagedAssets(unittest.TestCase):
         part(y, "seg_2")["stage"]["S3"] = {"state": "FAIL"}
         self.assertIn("batch_incomplete", codes(y))  # others PASS while one failed
 
-    def test_joint_rings_must_agree(self):
+    def test_joint_rings_must_reach_the_declared_minimum(self):
         x = chain(3, upto=3, rings=True)
         self.assertEqual(R.validate(x), [])
         x["joins"][0]["rings"] = {"seg_0": 1, "seg_1": 1}  # 1 + 1 - 1 = 1 < 3
-        self.assertIn("join_rings_disagree", codes(x))
+        self.assertIn("join_rings_below_minimum", codes(x))
+        x["joins"][0]["rings"] = {"seg_0": 2, "seg_1": 2}  # 2 + 2 - 1 = 3 meets 3
+        self.assertEqual(R.validate(x), [])
+        x["joins"][0]["rings"] = {"seg_0": 5, "seg_1": 4}  # above the minimum is fine: not an equality
+        self.assertEqual(R.validate(x), [])
         y = chain(3, upto=3, rings=True)
         del y["joins"][1]["rings"]
         self.assertIn("join_rings_missing", codes(y))
         z = chain(3, upto=3, rings=True)
         z["joins"][0]["rings"] = {"seg_0": 3, "other": 3}
         self.assertIn("bad_join", codes(z))
+
+    def test_min_summed_is_required_on_every_join(self):
+        x = chain(3, upto=3, rings=True)
+        del x["joins"][0]["min_summed"]
+        self.assertIn("join_min_missing", codes(x))  # elbow-style 1+1 can no longer slip through unchecked
+        y = chain(3, upto=2)  # planning state: still required before any ring is recorded
+        del y["joins"][1]["min_summed"]
+        self.assertIn("join_min_missing", codes(y))
+        for bad in (0, -1, True, "3", None):
+            z = chain(3, upto=2)
+            z["joins"][0]["min_summed"] = bad
+            self.assertIn("join_min_missing", codes(z), bad)
+        s = json.loads((HERE / "part-graph.schema.json").read_text())
+        self.assertIn("min_summed", s["$defs"]["join"]["required"])
 
     def test_bad_joins(self):
         x = chain(3, upto=2)

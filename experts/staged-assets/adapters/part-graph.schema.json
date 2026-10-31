@@ -171,7 +171,8 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "parts"
+        "parts",
+        "min_summed"
       ],
       "properties": {
         "parts": {
@@ -201,7 +202,7 @@
         "min_summed": {
           "type": "integer",
           "minimum": 1,
-          "description": "Required combined ring count (shared ring counted once)."
+          "description": "Required MINIMUM combined ring count at the join (the two parts' counts added, a shared seam ring counted once). Required on every join; there is no default because the router cannot know a joint's requirement."
         }
       }
     }

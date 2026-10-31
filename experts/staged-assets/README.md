@@ -56,7 +56,7 @@ Rules the planner enforces:
 - a part may enter retopology only after every part it depends on has passed split (the parts it is fitted against exist)
 - a part may enter rig only after the parts it depends on have passed rig (the skeleton owner first)
 - cleanup, UV, hair and materials are per part: no neighbour rule, only the part's own earlier stages
-- parts that meet at a joint or seam are linked by a shared edge (`joins`). Ring counts at a joint are a mutual constraint, not a one-way dependency, so joined parts are retopologised and rigged as one batch: the group passes together, and only when each join's ring counts agree (shared ring counted once)
+- parts that meet at a joint or seam are linked by a shared edge (`joins`). Ring counts at a joint are a mutual constraint, not a one-way dependency, so joined parts are retopologised and rigged as one batch: the group passes together, and only when each join reaches the minimum combined ring count it declares (`min_summed`, required on every join; a shared ring counts once). The check is a minimum, not an equality
 - no cycles; at most one `body_base`; exactly one body root
 - every recorded stage status except NOT_RUN and NA (so PASS and FAIL) needs every earlier stage PASS or NA
 - an asset-level stage passes only when every part has passed it (or marked it NA)
