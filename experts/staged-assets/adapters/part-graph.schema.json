@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asset.part_graph.v1",
+  "title": "Asset part graph",
+  "description": "An asset planned as a dependency graph of parts. Each part has its own state for the eight ordered production stages. Semantic rules (cycles, one body_base, stage order, dependency entry) are enforced by stage_router.py; this schema covers shape only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "asset_id",
+    "parts"
+  ],
+  "properties": {
+    "schema": {
+      "const": "asset.part_graph.v1"
+    },
+    "asset_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]{1,80}$"
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/part"
+      }
+    }
+  },
+  "$defs": {
+    "stage_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "FAIL",
+            "NA"
+          ]
+        },
+        "na_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "string",
+          "description": "Pointer to the measurement that produced PASS or FAIL."
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "depends_on",
+        "stage"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_]{0,63}$"
+        },
+        "kind": {
+          "enum": [
+            "body_base",
+            "face",
+            "armor",
+            "cloth",
+            "hair",
+            "prop",
+            "accessory"
+          ]
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "origin": {
+              "enum": [
+                "generator",
+                "hand_built",
+                "library",
+                "derived"
+              ]
+            },
+            "role": {
+              "type": "string"
+            },
+            "licence": {
+              "type": "string"
+            }
+          }
+        },
+        "attach": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "bone": {
+              "type": "string"
+            },
+            "socket": {
+              "type": "string"
+            }
+          }
+        },
+        "stage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8"
+          ],
+          "properties": {
+            "S1": {
+              "$ref": "#/$defs/stage_entry"
+            },
+            "S2": {
+              "$ref": "#/$defs/stage_entry"
+            },
+            "S3": {
+              "$ref": "#/$defs/stage_entry"
+            },
+            "S4": {
+              "$ref": "#/$defs/stage_entry"
+            },
+            "S5": {
+              "$ref": "#/$defs/stage_entry"
+            },
+            "S6": {
+              "$ref": "#/$defs/stage_entry"
+            },
+            "S7": {
+              "$ref": "#/$defs/stage_entry"
+            },
+            "S8": {
+              "$ref": "#/$defs/stage_entry"
+            }
+          }
+        }
+      }
+    }
+  }
+}

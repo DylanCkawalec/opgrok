@@ -1,0 +1,37 @@
+{
+  "schema": "asset.part_graph.v1",
+  "asset_id": "example-knight",
+  "parts": [
+    {"id": "body_base", "kind": "body_base", "depends_on": [],
+     "source": {"origin": "generator", "role": "blockout_reference"},
+     "attach": {"bone": "root"},
+     "stage": {
+       "S1": {"state": "PASS"}, "S2": {"state": "PASS"}, "S3": {"state": "PASS"}, "S4": {"state": "PASS"},
+       "S5": {"state": "NOT_RUN"}, "S6": {"state": "NA", "na_reason": "hair is its own part"},
+       "S7": {"state": "NOT_RUN"}, "S8": {"state": "NOT_RUN"}}},
+    {"id": "helm", "kind": "armor", "depends_on": ["body_base"],
+     "source": {"origin": "hand_built"}, "attach": {"bone": "head"},
+     "stage": {
+       "S1": {"state": "PASS"}, "S2": {"state": "PASS"}, "S3": {"state": "FAIL"}, "S4": {"state": "NOT_RUN"},
+       "S5": {"state": "NOT_RUN"}, "S6": {"state": "NA", "na_reason": "not hair"},
+       "S7": {"state": "NOT_RUN"}, "S8": {"state": "NOT_RUN"}}},
+    {"id": "cloak", "kind": "cloth", "depends_on": ["body_base"],
+     "source": {"origin": "hand_built"}, "attach": {"bone": "spine"},
+     "stage": {
+       "S1": {"state": "PASS"}, "S2": {"state": "PASS"}, "S3": {"state": "NOT_RUN"}, "S4": {"state": "NOT_RUN"},
+       "S5": {"state": "NOT_RUN"}, "S6": {"state": "NA", "na_reason": "not hair"},
+       "S7": {"state": "NOT_RUN"}, "S8": {"state": "NOT_RUN"}}},
+    {"id": "hair_cards", "kind": "hair", "depends_on": ["body_base", "helm"],
+     "source": {"origin": "hand_built"}, "attach": {"bone": "head"},
+     "stage": {
+       "S1": {"state": "NA", "na_reason": "pose is carried by the body base"}, "S2": {"state": "PASS"},
+       "S3": {"state": "NOT_RUN"}, "S4": {"state": "NOT_RUN"}, "S5": {"state": "NOT_RUN"},
+       "S6": {"state": "NOT_RUN"}, "S7": {"state": "NOT_RUN"}, "S8": {"state": "NOT_RUN"}}},
+    {"id": "sword", "kind": "prop", "depends_on": ["body_base"],
+     "source": {"origin": "library"}, "attach": {"socket": "hand_grip_r"},
+     "stage": {
+       "S1": {"state": "NA", "na_reason": "stand-alone prop"}, "S2": {"state": "PASS"},
+       "S3": {"state": "NOT_RUN"}, "S4": {"state": "NOT_RUN"}, "S5": {"state": "NOT_RUN"},
+       "S6": {"state": "NA", "na_reason": "not hair"}, "S7": {"state": "NOT_RUN"}, "S8": {"state": "NOT_RUN"}}}
+  ]
+}
