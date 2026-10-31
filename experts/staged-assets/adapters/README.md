@@ -19,11 +19,11 @@ Any MCP server or script can serve the staged-asset experts if it offers three c
 
 ## Per-part use
 
-The adapter's stage check is asset-level (it measures a bundle). Per-part state lives in the part graph (`part-graph.schema.json`). A stage is recorded PASS on the graph only from the gate rows that name that part, and the asset-level stage passes only when every part has passed it. `stage_router.py` computes order, readiness and the asset verdict from the graph; it makes no calls.
+The adapter's stage check is asset-level (it measures a bundle). Per-part state lives in the part graph (`part-graph.schema.json`). A stage is recorded PASS on the graph only from the gate rows that name that part, and the asset-level stage passes only when every part has passed it. `stage_router.py` computes order, readiness (including batches of joined parts) and the asset verdict from the graph; it makes no calls.
 
 ## Files
 
 - `part-graph.schema.json` shape of the graph
 - `stage_router.py` validate, order, next, status (stdlib, read-only)
-- `example-part-graph.json` a small valid graph
+- `example-part-graph.json` a small valid graph; `example-split-body-graph.json` a split body with joined parts
 - `test_stage_router.py` tests: `python3 -m unittest discover -s experts/staged-assets/adapters -p 'test_*.py'`

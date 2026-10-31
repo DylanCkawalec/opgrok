@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "asset.part_graph.v1",
   "title": "Asset part graph",
-  "description": "An asset planned as a dependency graph of parts. Each part has its own state for the eight ordered production stages. Semantic rules (cycles, one body_base, stage order, dependency entry) are enforced by stage_router.py; this schema covers shape only.",
+  "description": "An asset planned as a dependency graph of parts. Each part has its own state for the eight ordered production stages. Semantic rules (cycles, one body_base, stage order, dependency entry) are enforced by stage_router.py; this schema covers shape only. Parts that meet at a joint or seam are linked by `joins`; joined parts are retopologised and rigged as one batch.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -24,6 +24,13 @@
       "items": {
         "$ref": "#/$defs/part"
       }
+    },
+    "joins": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/join"
+      },
+      "description": "Shared edges between neighbouring parts. Ring counts at a joint are a mutual constraint, not a one-way dependency."
     }
   },
   "$defs": {
@@ -69,13 +76,15 @@
         "kind": {
           "enum": [
             "body_base",
+            "body_segment",
             "face",
             "armor",
             "cloth",
             "hair",
             "prop",
             "accessory"
-          ]
+          ],
+          "description": "body_base is the single body part, or the skeleton-owning root when the base is split; body_segment is every other piece of a split base (limb, neck, head). Exactly one body part may have no body dependency."
         },
         "depends_on": {
           "type": "array",
@@ -155,6 +164,44 @@
               "$ref": "#/$defs/stage_entry"
             }
           }
+        }
+      }
+    },
+    "join": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parts"
+      ],
+      "properties": {
+        "parts": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string"
+          }
+        },
+        "joint": {
+          "type": "string",
+          "description": "Free label, e.g. elbow."
+        },
+        "rings": {
+          "type": "object",
+          "description": "Edge-ring count each part contributes at the shared edge; keys are exactly the two part ids.",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "shared_ring": {
+          "type": "boolean",
+          "description": "True when the two parts share one coincident seam ring that counts once."
+        },
+        "min_summed": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Required combined ring count (shared ring counted once)."
         }
       }
     }

@@ -41,7 +41,7 @@ Treat the generator's mesh as input to S2 (split) and as the target that S3 (ret
 
 Do not treat a character as one mesh. List parts, say what each depends on, and keep one stage state per part. Order of dependency:
 
-1. `body_base` (exactly one): the clean, posed-for-rigging base that owns the skeleton
+1. the body: one `body_base`, or a base split into a `body_base` root plus `body_segment` pieces (limbs, neck, head), exactly one of them without a body dependency (the skeleton owner)
 2. `face` pieces (eyes, lids, teeth), attached to the head
 3. `armor` pieces: one rigid shell per piece, fitted to the body base after its topology is frozen
 4. `cloth` pieces: one object per garment, skinned from the body base
@@ -53,9 +53,12 @@ Schema and planner: `adapters/part-graph.schema.json`, `adapters/stage_router.py
 Rules the planner enforces:
 
 - a part may only mark a stage PASS if every earlier stage is PASS or marked NA with a reason
-- a part may enter retopology, cleanup, UV or hair only after every part it depends on has passed cleanup
-- a part may enter rig or materials only after the parts it depends on have passed rig
-- no cycles; exactly one `body_base`
+- a part may enter retopology only after every part it depends on has passed split (the parts it is fitted against exist)
+- a part may enter rig only after the parts it depends on have passed rig (the skeleton owner first)
+- cleanup, UV, hair and materials are per part: no neighbour rule, only the part's own earlier stages
+- parts that meet at a joint or seam are linked by a shared edge (`joins`). Ring counts at a joint are a mutual constraint, not a one-way dependency, so joined parts are retopologised and rigged as one batch: the group passes together, and only when each join's ring counts agree (shared ring counted once)
+- no cycles; at most one `body_base`; exactly one body root
+- every recorded stage status except NOT_RUN and NA (so PASS and FAIL) needs every earlier stage PASS or NA
 - an asset-level stage passes only when every part has passed it (or marked it NA)
 - an asset that still contains raw generator output with no passed cleanup is reported as a blockout
 

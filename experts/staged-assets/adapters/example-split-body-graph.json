@@ -1,0 +1,231 @@
+{
+ "schema": "asset.part_graph.v1",
+ "asset_id": "example-split-body",
+ "parts": [
+  {
+   "id": "torso",
+   "kind": "body_base",
+   "depends_on": [],
+   "attach": {
+    "bone": "torso"
+   },
+   "stage": {
+    "S1": {
+     "state": "PASS"
+    },
+    "S2": {
+     "state": "PASS"
+    },
+    "S3": {
+     "state": "PASS"
+    },
+    "S4": {
+     "state": "NOT_RUN"
+    },
+    "S5": {
+     "state": "NOT_RUN"
+    },
+    "S6": {
+     "state": "NA",
+     "na_reason": "not hair"
+    },
+    "S7": {
+     "state": "NOT_RUN"
+    },
+    "S8": {
+     "state": "NOT_RUN"
+    }
+   }
+  },
+  {
+   "id": "upper_arm",
+   "kind": "body_segment",
+   "depends_on": [
+    "torso"
+   ],
+   "attach": {
+    "bone": "upper_arm"
+   },
+   "stage": {
+    "S1": {
+     "state": "PASS"
+    },
+    "S2": {
+     "state": "PASS"
+    },
+    "S3": {
+     "state": "PASS"
+    },
+    "S4": {
+     "state": "NOT_RUN"
+    },
+    "S5": {
+     "state": "NOT_RUN"
+    },
+    "S6": {
+     "state": "NA",
+     "na_reason": "not hair"
+    },
+    "S7": {
+     "state": "NOT_RUN"
+    },
+    "S8": {
+     "state": "NOT_RUN"
+    }
+   }
+  },
+  {
+   "id": "forearm",
+   "kind": "body_segment",
+   "depends_on": [
+    "upper_arm"
+   ],
+   "attach": {
+    "bone": "forearm"
+   },
+   "stage": {
+    "S1": {
+     "state": "PASS"
+    },
+    "S2": {
+     "state": "PASS"
+    },
+    "S3": {
+     "state": "PASS"
+    },
+    "S4": {
+     "state": "NOT_RUN"
+    },
+    "S5": {
+     "state": "NOT_RUN"
+    },
+    "S6": {
+     "state": "NA",
+     "na_reason": "not hair"
+    },
+    "S7": {
+     "state": "NOT_RUN"
+    },
+    "S8": {
+     "state": "NOT_RUN"
+    }
+   }
+  },
+  {
+   "id": "hand",
+   "kind": "body_segment",
+   "depends_on": [
+    "forearm"
+   ],
+   "attach": {
+    "bone": "hand"
+   },
+   "stage": {
+    "S1": {
+     "state": "PASS"
+    },
+    "S2": {
+     "state": "PASS"
+    },
+    "S3": {
+     "state": "PASS"
+    },
+    "S4": {
+     "state": "NOT_RUN"
+    },
+    "S5": {
+     "state": "NOT_RUN"
+    },
+    "S6": {
+     "state": "NA",
+     "na_reason": "not hair"
+    },
+    "S7": {
+     "state": "NOT_RUN"
+    },
+    "S8": {
+     "state": "NOT_RUN"
+    }
+   }
+  },
+  {
+   "id": "gauntlet",
+   "kind": "armor",
+   "depends_on": [
+    "hand",
+    "forearm"
+   ],
+   "attach": {
+    "bone": "hand"
+   },
+   "stage": {
+    "S1": {
+     "state": "PASS"
+    },
+    "S2": {
+     "state": "PASS"
+    },
+    "S3": {
+     "state": "NOT_RUN"
+    },
+    "S4": {
+     "state": "NOT_RUN"
+    },
+    "S5": {
+     "state": "NOT_RUN"
+    },
+    "S6": {
+     "state": "NA",
+     "na_reason": "not hair"
+    },
+    "S7": {
+     "state": "NOT_RUN"
+    },
+    "S8": {
+     "state": "NOT_RUN"
+    }
+   }
+  }
+ ],
+ "joins": [
+  {
+   "parts": [
+    "torso",
+    "upper_arm"
+   ],
+   "joint": "shoulder",
+   "rings": {
+    "torso": 3,
+    "upper_arm": 3
+   },
+   "shared_ring": true,
+   "min_summed": 3
+  },
+  {
+   "parts": [
+    "upper_arm",
+    "forearm"
+   ],
+   "joint": "elbow",
+   "rings": {
+    "upper_arm": 3,
+    "forearm": 3
+   },
+   "shared_ring": true,
+   "min_summed": 3
+  },
+  {
+   "parts": [
+    "forearm",
+    "hand"
+   ],
+   "joint": "wrist",
+   "rings": {
+    "forearm": 3,
+    "hand": 3
+   },
+   "shared_ring": true,
+   "min_summed": 3
+  }
+ ]
+}

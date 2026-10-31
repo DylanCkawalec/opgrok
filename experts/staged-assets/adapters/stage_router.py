@@ -2,9 +2,12 @@
 """Part-graph planner for staged 3D asset production (stdlib only, read-only).
 
 An asset is a dependency graph of parts. Every part carries its own state for
-eight ordered stages (S1..S8). This module validates a graph, orders the parts,
-lists what may run next, and reports the asset-level ladder. It never runs a
-generator, never spends anything and never writes files.
+eight ordered stages (S1..S8). Parts that meet at a joint or a seam are linked by
+a shared edge (`joins`): their ring counts are a mutual constraint, so connected
+parts are retopologised and rigged as one batch instead of one after another.
+This module validates a graph, orders the parts, lists what may run next, and
+reports the asset-level ladder. It never runs a generator, never spends anything
+and never writes files.
 
     python3 stage_router.py validate <graph.json>
     python3 stage_router.py order    <graph.json>
@@ -24,17 +27,30 @@ STAGES = ("S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8")
 NAMES = {"S1": "pose", "S2": "split", "S3": "retopology", "S4": "cleanup",
          "S5": "uv", "S6": "hair", "S7": "rig", "S8": "materials"}
 STATES = ("NOT_RUN", "PASS", "FAIL", "NA")
-KINDS = ("body_base", "face", "armor", "cloth", "hair", "prop", "accessory")
+KINDS = ("body_base", "body_segment", "face", "armor", "cloth", "hair", "prop", "accessory")
+BODY_KINDS = ("body_base", "body_segment")
 ORIGINS = ("generator", "hand_built", "library", "derived")
 ID_RX = re.compile(r"^[a-z0-9][a-z0-9_]{0,63}$")
 
-# A part may ENTER the key stage only after every part it depends on has
-# passed (or marked NA) the value stage. Topology is fitted against frozen
-# topology (S4) and rigging follows the skeleton owner (S7).
-DEP_REQ = {"S3": "S4", "S4": "S4", "S5": "S4", "S6": "S4", "S7": "S7", "S8": "S7"}
+# One-way dependency rule: a part that has started the key stage (PASS or FAIL)
+# needs every part it depends on to be PASS/NA at the value stage.
+#   S3 <- S2: the parts it is fitted against exist and are split.
+#   S7 <- S7: rigging follows the skeleton owner.
+# Deliberately absent: S4, S5, S6 and S8. Cleanup, UV and materials are per part
+# and read nothing from a neighbour, and once S3 needs only S2 a row for S4..S6
+# could never bind. S8 needing S7 is already implied by each part's own stage
+# order. Topology is NOT gated on a neighbour's cleanup: neighbouring topologies
+# constrain each other (shared rings), see JOIN rules below.
+DEP_REQ = {"S3": "S2", "S7": "S7"}
+
+# Stages that connected (joined) parts pass together. Inside a join group the
+# one-way DEP_REQ is waived between the members and replaced by the batch rule:
+# a member may be PASS only when every member is PASS and every join agrees.
+BATCH_STAGES = ("S3", "S7")
 
 # Stages that may never be NA for a kind.
-NEVER_NA = {"body_base": {"S2", "S3", "S4", "S5", "S7", "S8"},
+_BODY_NEVER_NA = {"S2", "S3", "S4", "S5", "S7", "S8"}
+NEVER_NA = {"body_base": _BODY_NEVER_NA, "body_segment": _BODY_NEVER_NA,
             "hair": {"S6"}, "face": {"S3", "S4"}, "armor": {"S4"},
             "cloth": {"S4"}, "prop": {"S4"}, "accessory": {"S4"}}
 
@@ -97,28 +113,97 @@ def validate(graph: dict) -> list[dict]:
                     e("na_without_reason", pid, s)
                 if s in NEVER_NA.get(p.get("kind"), set()):
                     e("na_not_allowed", pid, f"{s} cannot be NA for kind {p.get('kind')}")
-    bases = [pid for pid, p in byid.items() if p.get("kind") == "body_base"]
-    if len(bases) != 1:
-        e("body_base_count", None, f"exactly one body_base is required, found {len(bases)}")
+    # the body: one root, either a single body_base or a base split into segments
+    body = [pid for pid, p in byid.items() if p.get("kind") in BODY_KINDS]
+    nbase = sum(1 for pid in body if byid[pid]["kind"] == "body_base")
+    if not body:
+        e("body_base_count", None, "a body_base (or a base split into body_segment parts) is required")
+    elif nbase > 1:
+        e("body_base_count", None, f"at most one body_base is allowed, found {nbase}; split a base into body_segment parts")
+    roots = [pid for pid in body
+             if not any(byid[d]["kind"] in BODY_KINDS for d in byid[pid].get("depends_on", []) if d in byid)]
+    if body and len(roots) != 1:
+        e("body_root_count", None, f"exactly one body part with no body dependency (the skeleton owner) is required, found {len(roots)}")
+    joins = graph.get("joins", [])
+    if not isinstance(joins, list):
+        e("bad_join", None, "joins must be a list")
+        joins = []
+    seen_j = set()
+    for j in joins:
+        jp = j.get("parts") if isinstance(j, dict) else None
+        if not (isinstance(jp, list) and len(jp) == 2 and jp[0] != jp[1] and all(x in byid for x in jp)):
+            e("bad_join", None, f"a join needs two distinct existing part ids: {j!r}")
+            continue
+        key = frozenset(jp)
+        if key in seen_j:
+            e("bad_join", None, f"duplicate join {sorted(key)}")
+        seen_j.add(key)
+        rg = j.get("rings")
+        if rg is not None and not (isinstance(rg, dict) and set(rg) == set(jp)
+                                   and all(isinstance(v, int) and not isinstance(v, bool) and v >= 1 for v in rg.values())):
+            e("bad_join", None, f"rings must give an integer >= 1 for exactly {sorted(key)}")
     if errs:
         return errs
     # cycles
     if _order(byid) is None:
         e("dependency_cycle", None, "depends_on contains a cycle")
         return errs
-    # per-part stage order and dependency entry rule
+    group = _groups(byid, joins)
+    # per-part stage order (every status except NOT_RUN and NA) and dependency entry rule
     for pid, p in byid.items():
         sts = [_state(p, s) for s in STAGES]
         for i, s in enumerate(STAGES):
-            started = sts[i] in ("PASS", "FAIL")
-            if sts[i] == "PASS" and not all(_ok(x) for x in sts[:i]):
-                e("order_violation", pid, f"{s} PASS but an earlier stage is not PASS/NA")
-            if started and s in DEP_REQ:
+            if sts[i] in ("PASS", "FAIL") and not all(_ok(x) for x in sts[:i]):
+                e("order_violation", pid, f"{s} is {sts[i]} but an earlier stage is not PASS/NA")
+            if sts[i] in ("PASS", "FAIL") and s in DEP_REQ:
                 need = DEP_REQ[s]
                 for d in p.get("depends_on", []):
+                    if d in group[pid] and s in BATCH_STAGES:
+                        continue  # joined parts pass this stage as one batch
                     if not _ok(_state(byid[d], need)):
                         e("dependency_not_ready", pid, f"{s} started but dependency {d} has not passed {need}")
+    # batch rule: joined parts pass S3 / S7 together, and joined rings must agree
+    for s in BATCH_STAGES:
+        done = set()
+        for pid in byid:
+            g = group[pid]
+            if len(g) < 2 or g in done:
+                continue
+            done.add(g)
+            sts = {m: _state(byid[m], s) for m in g}
+            if "PASS" in sts.values() and not all(_ok(v) for v in sts.values()):
+                lag = sorted(m for m, v in sts.items() if not _ok(v))
+                e("batch_incomplete", sorted(g)[0], f"{s} PASS inside a joined group needs every member PASS/NA; not yet: {', '.join(lag)}")
+    for j in joins:
+        a_, b_ = j["parts"]
+        if _state(byid[a_], "S3") == "PASS" or _state(byid[b_], "S3") == "PASS":
+            rg = j.get("rings")
+            if rg is None:
+                e("join_rings_missing", a_, f"S3 PASS but the join {a_}-{b_} has no ring counts")
+                continue
+            need = j.get("min_summed")
+            summed = rg[a_] + rg[b_] - (1 if j.get("shared_ring") else 0)
+            if isinstance(need, int) and summed < need:
+                e("join_rings_disagree", a_, f"join {a_}-{b_}: {summed} rings (shared ring counted once) < required {need}")
     return errs
+
+
+def _groups(byid, joins):
+    """Connected components of the join graph: part id -> frozenset of members."""
+    parent = {k: k for k in byid}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for j in joins:
+        a, b = j["parts"]
+        parent[find(a)] = find(b)
+    comp: dict[str, set] = {}
+    for k in byid:
+        comp.setdefault(find(k), set()).add(k)
+    return {k: frozenset(comp[find(k)]) for k in byid}
 
 
 def _state(p, s):
@@ -156,22 +241,40 @@ def build_order(graph: dict) -> list[str]:
 
 
 def next_actions(graph: dict) -> list[dict]:
-    """For each part, the first stage that is not PASS/NA, and whether it may start."""
+    """For each part, the first stage that is not PASS/NA, and whether it may start.
+    Parts joined by a shared edge are one batch at S3 and S7: the batch is ready only when
+    every member is at that stage and every member's outside dependencies are satisfied."""
     byid = {p["id"]: p for p in graph["parts"]}
-    out = []
+    group = _groups(byid, graph.get("joins", []))
+    cur = {}
     for pid in build_order(graph):
         p = byid[pid]
-        for s in STAGES:
-            st = _state(p, s)
-            if _ok(st):
-                continue
-            blocked = []
-            need = DEP_REQ.get(s)
-            if need:
-                blocked = [d for d in p.get("depends_on", []) if not _ok(_state(byid[d], need))]
-            out.append({"part": pid, "stage": s, "name": NAMES[s], "state": st,
-                        "ready": not blocked, "blocked_by": [f"{d}:{need}" for d in blocked]})
-            break
+        cur[pid] = next((s for s in STAGES if not _ok(_state(p, s))), None)
+    out = []
+    for pid in build_order(graph):
+        s = cur[pid]
+        if s is None:
+            continue
+        p = byid[pid]
+        batch = s in BATCH_STAGES and len(group[pid]) > 1
+        need = DEP_REQ.get(s)
+        blocked = []
+
+        def outside(m):
+            return [d for d in byid[m].get("depends_on", []) if need and not (batch and d in group[pid])
+                    and not _ok(_state(byid[d], need))]
+        if batch:
+            for m in sorted(group[pid]):
+                if cur[m] != s:
+                    blocked.append(f"{m}:{cur[m] or 'done'}")
+                blocked += [f"{d}:{need}" for d in outside(m)]
+        else:
+            blocked = [f"{d}:{need}" for d in outside(pid)]
+        e = {"part": pid, "stage": s, "name": NAMES[s], "state": _state(p, s),
+             "ready": not blocked, "blocked_by": sorted(set(blocked))}
+        if batch:
+            e["batch"] = sorted(group[pid])
+        out.append(e)
     return out
 
 
