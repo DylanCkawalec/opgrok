@@ -1,0 +1,1194 @@
+{
+  "kind": "tracn.room-graph",
+  "specVersion": 2,
+  "appId": "tracn.map",
+  "app": "map",
+  "roomId": "map.lmd.2026-09-30",
+  "profileId": "profile.map.fixture",
+  "ccv": 1,
+  "synthetic": "SYNTHETIC - fictional market, companies and URLs (.example) for bin-concept-map smoke paths.",
+  "cutoff": "2026-09-30",
+  "mapType": "market_landscape",
+  "completion": "the shared map: trust here is re-derived by map.placement.gate and must agree (bin-concept-map derive fails on drift)",
+  "pcvc": {
+    "coverage": "no PCVC helper return in this fixture",
+    "savedWrites": 0,
+    "may": "draft lane prose and return public page pointers as Draft",
+    "mayNot": "place a company, write a figure or a Saved value"
+  },
+  "provenance": "inputs/make_map.py (synthetic generator; deterministic)",
+  "events": [
+    {
+      "n": 1,
+      "h": "cutoff 2026-09-30",
+      "ref": "n.process"
+    },
+    {
+      "n": 2,
+      "h": "previous sealed map map.lmd.2026-06-30",
+      "ref": "n.prev"
+    },
+    {
+      "n": 3,
+      "h": "vendor lists imported as Draft",
+      "ref": "n.imp.01"
+    },
+    {
+      "n": 4,
+      "h": "contradiction acknowledged by full_owner",
+      "ref": "n.pl.cindra"
+    }
+  ],
+  "lineup": {
+    "spine": [
+      "e.pl.arlo.lane",
+      "e.pl.bexley.lane",
+      "e.pl.tessel.lane",
+      "e.pl.cindra.lane",
+      "e.pl.dovetail.lane",
+      "e.pl.fennick.lane"
+    ],
+    "support": [
+      "e.gates",
+      "e.part.routing",
+      "e.part.visibility",
+      "e.part.driver",
+      "e.part.returns",
+      "e.part.compliance",
+      "e.pl.arlo.co",
+      "e.pl.arlo.src",
+      "e.pl.bexley.co",
+      "e.pl.bexley.src",
+      "e.pl.tessel.co",
+      "e.pl.tessel.src",
+      "e.pl.cindra.co",
+      "e.pl.cindra.src",
+      "e.pl.dovetail.co",
+      "e.pl.dovetail.src",
+      "e.pl.fennick.co",
+      "e.pl.fennick.src",
+      "e.chg.tessel",
+      "e.chg.fennick",
+      "e.chg.orbin",
+      "e.gap.compliance",
+      "e.x.desk.cindra",
+      "e.x.dispute.dovetail"
+    ],
+    "gaps": [
+      "n.gap.compliance"
+    ],
+    "bans": [],
+    "omit": []
+  },
+  "forbidden": "OVERLAY_WRITE",
+  "nodes": [
+    {
+      "id": "n.market",
+      "kind": "market",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "last-mile-delivery-software",
+      "name": "Last-mile delivery software (SYNTHETIC market)",
+      "p": {
+        "marketId": "last-mile-delivery-software",
+        "name": "Last-mile delivery software (SYNTHETIC market)"
+      }
+    },
+    {
+      "id": "n.process",
+      "kind": "process",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "map.lmd.2026-09-30",
+      "name": "Map room 2026-09-30",
+      "p": {
+        "mapId": "map.lmd.2026-09-30",
+        "cutoff": "2026-09-30",
+        "audience": "market_intel_subscribers",
+        "mapType": "market_landscape"
+      }
+    },
+    {
+      "id": "n.lane.routing",
+      "kind": "lane",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "routing",
+      "name": "Route planning and dispatch",
+      "p": {
+        "laneId": "routing",
+        "label": "Route planning and dispatch",
+        "order": 1
+      }
+    },
+    {
+      "id": "n.lane.visibility",
+      "kind": "lane",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "visibility",
+      "name": "Shipment visibility and tracking",
+      "p": {
+        "laneId": "visibility",
+        "label": "Shipment visibility and tracking",
+        "order": 2
+      }
+    },
+    {
+      "id": "n.lane.driver",
+      "kind": "lane",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "driver",
+      "name": "Driver apps and proof of delivery",
+      "p": {
+        "laneId": "driver",
+        "label": "Driver apps and proof of delivery",
+        "order": 3
+      }
+    },
+    {
+      "id": "n.lane.returns",
+      "kind": "lane",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "returns",
+      "name": "Returns and reverse logistics",
+      "p": {
+        "laneId": "returns",
+        "label": "Returns and reverse logistics",
+        "order": 4
+      }
+    },
+    {
+      "id": "n.lane.compliance",
+      "kind": "lane",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "compliance",
+      "name": "Carrier compliance and safety",
+      "p": {
+        "laneId": "compliance",
+        "label": "Carrier compliance and safety",
+        "order": 5
+      }
+    },
+    {
+      "id": "n.co.arlo",
+      "kind": "company",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "arlo",
+      "name": "Arlo Routeworks (SYNTHETIC)",
+      "p": {
+        "companyId": "arlo",
+        "name": "Arlo Routeworks"
+      }
+    },
+    {
+      "id": "n.pl.arlo",
+      "kind": "placement",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "arlo~map.lmd.2026-09-30",
+      "name": "Arlo Routeworks in routing",
+      "p": {
+        "companyId": "arlo",
+        "laneId": "routing",
+        "mapId": "map.lmd.2026-09-30",
+        "cutoff": "2026-09-30",
+        "drawn": "solid",
+        "sourceSha256": "82c327dae9f12d3b50ed45b5d60383947ae94d2eded0f1992038915232742750",
+        "fetchedAt": "2026-09-12",
+        "lockId": "map.lock.arlo"
+      }
+    },
+    {
+      "id": "n.src.arlo",
+      "kind": "source",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "82c327dae9f12d3b50ed45b5d60383947ae94d2eded0f1992038915232742750",
+      "name": "snapshot of https://arlo.example/product",
+      "p": {
+        "sourceId": "src.arlo",
+        "sha256": "82c327dae9f12d3b50ed45b5d60383947ae94d2eded0f1992038915232742750",
+        "url": "https://arlo.example/product",
+        "fetchedAt": "2026-09-12",
+        "quote": "Arlo Routeworks plans multi-stop routes and dispatches drivers for regional parcel fleets."
+      }
+    },
+    {
+      "id": "n.co.bexley",
+      "kind": "company",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "bexley",
+      "name": "Bexley Dispatch (SYNTHETIC)",
+      "p": {
+        "companyId": "bexley",
+        "name": "Bexley Dispatch"
+      }
+    },
+    {
+      "id": "n.pl.bexley",
+      "kind": "placement",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "bexley~map.lmd.2026-09-30",
+      "name": "Bexley Dispatch in routing",
+      "p": {
+        "companyId": "bexley",
+        "laneId": "routing",
+        "mapId": "map.lmd.2026-09-30",
+        "cutoff": "2026-09-30",
+        "drawn": "solid",
+        "sourceSha256": "29430b30223bca8119036382eb90cba11249aa17ae05004ec052c012f828c019",
+        "fetchedAt": "2026-09-20",
+        "lockId": "map.lock.bexley"
+      }
+    },
+    {
+      "id": "n.src.bexley",
+      "kind": "source",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "29430b30223bca8119036382eb90cba11249aa17ae05004ec052c012f828c019",
+      "name": "snapshot of https://bexley.example/product",
+      "p": {
+        "sourceId": "src.bexley",
+        "sha256": "29430b30223bca8119036382eb90cba11249aa17ae05004ec052c012f828c019",
+        "url": "https://bexley.example/product",
+        "fetchedAt": "2026-09-20",
+        "quote": "Bexley Dispatch assigns same-day jobs to couriers and re-plans routes when an order changes."
+      }
+    },
+    {
+      "id": "n.co.tessel",
+      "kind": "company",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "tessel",
+      "name": "Tessel Data (SYNTHETIC)",
+      "p": {
+        "companyId": "tessel",
+        "name": "Tessel Data"
+      }
+    },
+    {
+      "id": "n.pl.tessel",
+      "kind": "placement",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "tessel~map.lmd.2026-09-30",
+      "name": "Tessel Data in routing",
+      "p": {
+        "companyId": "tessel",
+        "laneId": "routing",
+        "mapId": "map.lmd.2026-09-30",
+        "cutoff": "2026-09-30",
+        "drawn": "solid",
+        "sourceSha256": "845aa6b24f916bc823568c1e20d20aef1ed207221abe639eb5f4e9d4ceb41c9f",
+        "fetchedAt": "2026-09-18",
+        "lockId": "map.lock.tessel"
+      }
+    },
+    {
+      "id": "n.src.tessel",
+      "kind": "source",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "845aa6b24f916bc823568c1e20d20aef1ed207221abe639eb5f4e9d4ceb41c9f",
+      "name": "snapshot of https://tessel.example/product",
+      "p": {
+        "sourceId": "src.tessel",
+        "sha256": "845aa6b24f916bc823568c1e20d20aef1ed207221abe639eb5f4e9d4ceb41c9f",
+        "url": "https://tessel.example/product",
+        "fetchedAt": "2026-09-18",
+        "quote": "Tessel Data now sells route optimisation for urban delivery fleets; its tracking feed is a legacy add-on."
+      }
+    },
+    {
+      "id": "n.co.cindra",
+      "kind": "company",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "cindra",
+      "name": "Cindra Track (SYNTHETIC)",
+      "p": {
+        "companyId": "cindra",
+        "name": "Cindra Track"
+      }
+    },
+    {
+      "id": "n.pl.cindra",
+      "kind": "placement",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "cindra~map.lmd.2026-09-30",
+      "name": "Cindra Track in visibility",
+      "p": {
+        "companyId": "cindra",
+        "laneId": "visibility",
+        "mapId": "map.lmd.2026-09-30",
+        "cutoff": "2026-09-30",
+        "drawn": "solid",
+        "sourceSha256": "f92cd29a2dcc7f0aa4157e630f2602bf78f13adfc4a5d38818b0dcb907b271a2",
+        "fetchedAt": "2026-09-05",
+        "lockId": "map.lock.cindra",
+        "acknowledged": true
+      }
+    },
+    {
+      "id": "n.src.cindra",
+      "kind": "source",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "f92cd29a2dcc7f0aa4157e630f2602bf78f13adfc4a5d38818b0dcb907b271a2",
+      "name": "snapshot of https://cindra.example/product",
+      "p": {
+        "sourceId": "src.cindra",
+        "sha256": "f92cd29a2dcc7f0aa4157e630f2602bf78f13adfc4a5d38818b0dcb907b271a2",
+        "url": "https://cindra.example/product",
+        "fetchedAt": "2026-09-05",
+        "quote": "Cindra Track shows shippers where every parcel is, with carrier status events in one timeline."
+      }
+    },
+    {
+      "id": "n.co.quillon",
+      "kind": "company",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "quillon",
+      "name": "Quillon Freight (SYNTHETIC)",
+      "p": {
+        "companyId": "quillon",
+        "name": "Quillon Freight"
+      }
+    },
+    {
+      "id": "n.pl.quillon",
+      "kind": "placement",
+      "fam": "classification",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "quillon~map.lmd.2026-09-30",
+      "name": "Quillon Freight in driver",
+      "p": {
+        "companyId": "quillon",
+        "laneId": "driver",
+        "mapId": "map.lmd.2026-09-30",
+        "cutoff": "2026-09-30",
+        "drawn": "hollow",
+        "draftReason": "no_source"
+      }
+    },
+    {
+      "id": "n.co.dovetail",
+      "kind": "company",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "dovetail",
+      "name": "Dovetail POD (SYNTHETIC)",
+      "p": {
+        "companyId": "dovetail",
+        "name": "Dovetail POD"
+      }
+    },
+    {
+      "id": "n.pl.dovetail",
+      "kind": "placement",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "dovetail~map.lmd.2026-09-30",
+      "name": "Dovetail POD in driver",
+      "p": {
+        "companyId": "dovetail",
+        "laneId": "driver",
+        "mapId": "map.lmd.2026-09-30",
+        "cutoff": "2026-09-30",
+        "drawn": "solid",
+        "sourceSha256": "bb9cea97283ed9c62baf9a6c01b59eb3fa637fde8202d88f8663c7338712a104",
+        "fetchedAt": "2026-09-22",
+        "lockId": "map.lock.dovetail"
+      }
+    },
+    {
+      "id": "n.src.dovetail",
+      "kind": "source",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "bb9cea97283ed9c62baf9a6c01b59eb3fa637fde8202d88f8663c7338712a104",
+      "name": "snapshot of https://dovetail.example/product",
+      "p": {
+        "sourceId": "src.dovetail",
+        "sha256": "bb9cea97283ed9c62baf9a6c01b59eb3fa637fde8202d88f8663c7338712a104",
+        "url": "https://dovetail.example/product",
+        "fetchedAt": "2026-09-22",
+        "quote": "Dovetail POD is a driver app that captures photo and signature proof of delivery."
+      }
+    },
+    {
+      "id": "n.co.fennick",
+      "kind": "company",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "fennick",
+      "name": "Fennick Returns (SYNTHETIC)",
+      "p": {
+        "companyId": "fennick",
+        "name": "Fennick Returns"
+      }
+    },
+    {
+      "id": "n.pl.fennick",
+      "kind": "placement",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "fennick~map.lmd.2026-09-30",
+      "name": "Fennick Returns in returns",
+      "p": {
+        "companyId": "fennick",
+        "laneId": "returns",
+        "mapId": "map.lmd.2026-09-30",
+        "cutoff": "2026-09-30",
+        "drawn": "solid",
+        "sourceSha256": "7a7c89c892b00a4b35541c911df5c5cddf91e8eace67feba76d8931f39ebcc87",
+        "fetchedAt": "2026-09-15",
+        "lockId": "map.lock.fennick"
+      }
+    },
+    {
+      "id": "n.src.fennick",
+      "kind": "source",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "7a7c89c892b00a4b35541c911df5c5cddf91e8eace67feba76d8931f39ebcc87",
+      "name": "snapshot of https://fennick.example/product",
+      "p": {
+        "sourceId": "src.fennick",
+        "sha256": "7a7c89c892b00a4b35541c911df5c5cddf91e8eace67feba76d8931f39ebcc87",
+        "url": "https://fennick.example/product",
+        "fetchedAt": "2026-09-15",
+        "quote": "Fennick Returns books return pickups and routes returned items back to the merchant."
+      }
+    },
+    {
+      "id": "n.co.gorse",
+      "kind": "company",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "gorse",
+      "name": "Gorse Logistics (SYNTHETIC)",
+      "p": {
+        "companyId": "gorse",
+        "name": "Gorse Logistics"
+      }
+    },
+    {
+      "id": "n.pl.gorse",
+      "kind": "placement",
+      "fam": "classification",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "gorse~map.lmd.2026-09-30",
+      "name": "Gorse Logistics in returns",
+      "p": {
+        "companyId": "gorse",
+        "laneId": "returns",
+        "mapId": "map.lmd.2026-09-30",
+        "cutoff": "2026-09-30",
+        "drawn": "hollow",
+        "sourceSha256": "ef757f9a2b1ff4f48b21bb3dd47fa672bca6c4a5d1b7116339f3a8909fb1d468",
+        "fetchedAt": "2026-10-01",
+        "draftReason": "fetched_after_cutoff"
+      }
+    },
+    {
+      "id": "n.src.gorse",
+      "kind": "source",
+      "fam": "evidence",
+      "trust": "Draft",
+      "share": "pointer",
+      "key": "ef757f9a2b1ff4f48b21bb3dd47fa672bca6c4a5d1b7116339f3a8909fb1d468",
+      "name": "snapshot of https://gorse.example/product",
+      "p": {
+        "sourceId": "src.gorse",
+        "sha256": "ef757f9a2b1ff4f48b21bb3dd47fa672bca6c4a5d1b7116339f3a8909fb1d468",
+        "url": "https://gorse.example/product",
+        "fetchedAt": "2026-10-01",
+        "quote": "Gorse Logistics launched a returns consolidation service for marketplaces."
+      }
+    },
+    {
+      "id": "n.prev",
+      "kind": "prior_map",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "sha256:f9958f2c8c9c45b3d9c650b5990ff6a79e308adc8b7887f20062c221827f8a8d",
+      "name": "Sealed map 2026-06-30",
+      "p": {
+        "mapId": "map.lmd.2026-06-30",
+        "cutoff": "2026-06-30",
+        "contentHash": "sha256:f9958f2c8c9c45b3d9c650b5990ff6a79e308adc8b7887f20062c221827f8a8d"
+      }
+    },
+    {
+      "id": "n.co.orbin",
+      "kind": "company",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "orbin",
+      "name": "Orbin Labs (SYNTHETIC)",
+      "p": {
+        "companyId": "orbin",
+        "name": "Orbin Labs"
+      }
+    },
+    {
+      "id": "n.chg.tessel",
+      "kind": "change",
+      "fam": "assertion",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "tessel~map.lmd.2026-09-30",
+      "name": "Tessel Data moved",
+      "p": {
+        "companyId": "tessel",
+        "mapId": "map.lmd.2026-09-30",
+        "changeKind": "moved",
+        "fromLane": "visibility",
+        "toLane": "routing"
+      }
+    },
+    {
+      "id": "n.chg.fennick",
+      "kind": "change",
+      "fam": "assertion",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "fennick~map.lmd.2026-09-30",
+      "name": "Fennick Returns added",
+      "p": {
+        "companyId": "fennick",
+        "mapId": "map.lmd.2026-09-30",
+        "changeKind": "added",
+        "fromLane": "",
+        "toLane": "returns"
+      }
+    },
+    {
+      "id": "n.chg.orbin",
+      "kind": "change",
+      "fam": "assertion",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "orbin~map.lmd.2026-09-30",
+      "name": "Orbin Labs removed",
+      "p": {
+        "companyId": "orbin",
+        "mapId": "map.lmd.2026-09-30",
+        "changeKind": "removed",
+        "fromLane": "visibility",
+        "toLane": ""
+      }
+    },
+    {
+      "id": "n.gap.compliance",
+      "kind": "gap",
+      "fam": "gap",
+      "trust": "Absence",
+      "share": "workspace",
+      "key": "compliance",
+      "name": "Carrier compliance and safety: no company found",
+      "p": {
+        "laneId": "compliance",
+        "absenceCode": "no_company_found",
+        "reason": "searched the three vendor lists and the pinned snapshots to the cut-off; no company qualified"
+      }
+    },
+    {
+      "id": "n.co.ivo",
+      "kind": "company",
+      "fam": "pointer",
+      "trust": "Draft",
+      "share": "pointer",
+      "key": "ivo",
+      "name": "Ivo Parcel (SYNTHETIC, imported lead)",
+      "p": {
+        "companyId": "ivo",
+        "name": "Ivo Parcel"
+      }
+    },
+    {
+      "id": "n.imp.01",
+      "kind": "import",
+      "fam": "assertion",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "imp.01",
+      "name": "cbinsights row: Tessel Data",
+      "p": {
+        "importId": "imp.01",
+        "vendor": "cbinsights",
+        "name": "Tessel Data",
+        "category": "visibility",
+        "companyId": "tessel"
+      }
+    },
+    {
+      "id": "n.imp.02",
+      "kind": "import",
+      "fam": "assertion",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "imp.02",
+      "name": "pitchbook row: Ivo Parcel",
+      "p": {
+        "importId": "imp.02",
+        "vendor": "pitchbook",
+        "name": "Ivo Parcel",
+        "category": "returns",
+        "companyId": "ivo"
+      }
+    },
+    {
+      "id": "n.imp.03",
+      "kind": "import",
+      "fam": "assertion",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "imp.03",
+      "name": "affinity row: Arlo Routeworks",
+      "p": {
+        "importId": "imp.03",
+        "vendor": "affinity",
+        "name": "Arlo Routeworks",
+        "category": "routing",
+        "companyId": "arlo"
+      }
+    },
+    {
+      "id": "n.x.desk.cindra",
+      "kind": "crossref",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "desk~desk-lock-17",
+      "name": "desk on Cindra Track",
+      "p": {
+        "app": "desk",
+        "ref": "desk-lock-17",
+        "value": "routing",
+        "companyId": "cindra"
+      }
+    },
+    {
+      "id": "n.x.dispute.dovetail",
+      "kind": "crossref",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "dispute~dsp-04",
+      "name": "dispute on Dovetail POD",
+      "p": {
+        "app": "dispute",
+        "ref": "dsp-04",
+        "value": "refuted:returns_claim",
+        "companyId": "dovetail"
+      }
+    },
+    {
+      "id": "n.ov.hollis",
+      "kind": "holding",
+      "fam": "pointer",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "hollis",
+      "name": "Hollis Dock (overlay)",
+      "p": {
+        "fundName": "Northbeam Fund II",
+        "stage": "first_meeting"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e.gates",
+      "v": "GATES",
+      "from": "n.process",
+      "to": "n.market",
+      "fam": "gate",
+      "trust": "Saved",
+      "p": {
+        "cutoff": "2026-09-30"
+      }
+    },
+    {
+      "id": "e.part.routing",
+      "v": "PART_OF",
+      "from": "n.lane.routing",
+      "to": "n.market",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "order": 1
+      }
+    },
+    {
+      "id": "e.part.visibility",
+      "v": "PART_OF",
+      "from": "n.lane.visibility",
+      "to": "n.market",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "order": 2
+      }
+    },
+    {
+      "id": "e.part.driver",
+      "v": "PART_OF",
+      "from": "n.lane.driver",
+      "to": "n.market",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "order": 3
+      }
+    },
+    {
+      "id": "e.part.returns",
+      "v": "PART_OF",
+      "from": "n.lane.returns",
+      "to": "n.market",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "order": 4
+      }
+    },
+    {
+      "id": "e.part.compliance",
+      "v": "PART_OF",
+      "from": "n.lane.compliance",
+      "to": "n.market",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "order": 5
+      }
+    },
+    {
+      "id": "e.pl.arlo.lane",
+      "v": "IN_LANE",
+      "from": "n.pl.arlo",
+      "to": "n.lane.routing",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {
+        "laneId": "routing"
+      }
+    },
+    {
+      "id": "e.pl.arlo.co",
+      "v": "PLACES",
+      "from": "n.pl.arlo",
+      "to": "n.co.arlo",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "companyId": "arlo"
+      }
+    },
+    {
+      "id": "e.pl.arlo.src",
+      "v": "SOURCED_FROM",
+      "from": "n.pl.arlo",
+      "to": "n.src.arlo",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "sha256": "82c327dae9f12d3b50ed45b5d60383947ae94d2eded0f1992038915232742750",
+        "fetchedAt": "2026-09-12"
+      }
+    },
+    {
+      "id": "e.pl.bexley.lane",
+      "v": "IN_LANE",
+      "from": "n.pl.bexley",
+      "to": "n.lane.routing",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {
+        "laneId": "routing"
+      }
+    },
+    {
+      "id": "e.pl.bexley.co",
+      "v": "PLACES",
+      "from": "n.pl.bexley",
+      "to": "n.co.bexley",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "companyId": "bexley"
+      }
+    },
+    {
+      "id": "e.pl.bexley.src",
+      "v": "SOURCED_FROM",
+      "from": "n.pl.bexley",
+      "to": "n.src.bexley",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "sha256": "29430b30223bca8119036382eb90cba11249aa17ae05004ec052c012f828c019",
+        "fetchedAt": "2026-09-20"
+      }
+    },
+    {
+      "id": "e.pl.tessel.lane",
+      "v": "IN_LANE",
+      "from": "n.pl.tessel",
+      "to": "n.lane.routing",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {
+        "laneId": "routing"
+      }
+    },
+    {
+      "id": "e.pl.tessel.co",
+      "v": "PLACES",
+      "from": "n.pl.tessel",
+      "to": "n.co.tessel",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "companyId": "tessel"
+      }
+    },
+    {
+      "id": "e.pl.tessel.src",
+      "v": "SOURCED_FROM",
+      "from": "n.pl.tessel",
+      "to": "n.src.tessel",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "sha256": "845aa6b24f916bc823568c1e20d20aef1ed207221abe639eb5f4e9d4ceb41c9f",
+        "fetchedAt": "2026-09-18"
+      }
+    },
+    {
+      "id": "e.pl.cindra.lane",
+      "v": "IN_LANE",
+      "from": "n.pl.cindra",
+      "to": "n.lane.visibility",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {
+        "laneId": "visibility"
+      }
+    },
+    {
+      "id": "e.pl.cindra.co",
+      "v": "PLACES",
+      "from": "n.pl.cindra",
+      "to": "n.co.cindra",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "companyId": "cindra"
+      }
+    },
+    {
+      "id": "e.pl.cindra.src",
+      "v": "SOURCED_FROM",
+      "from": "n.pl.cindra",
+      "to": "n.src.cindra",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "sha256": "f92cd29a2dcc7f0aa4157e630f2602bf78f13adfc4a5d38818b0dcb907b271a2",
+        "fetchedAt": "2026-09-05"
+      }
+    },
+    {
+      "id": "e.pl.quillon.lane",
+      "v": "IN_LANE",
+      "from": "n.pl.quillon",
+      "to": "n.lane.driver",
+      "fam": "spine",
+      "trust": "Draft",
+      "p": {
+        "laneId": "driver"
+      }
+    },
+    {
+      "id": "e.pl.quillon.co",
+      "v": "PLACES",
+      "from": "n.pl.quillon",
+      "to": "n.co.quillon",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {
+        "companyId": "quillon"
+      }
+    },
+    {
+      "id": "e.pl.dovetail.lane",
+      "v": "IN_LANE",
+      "from": "n.pl.dovetail",
+      "to": "n.lane.driver",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {
+        "laneId": "driver"
+      }
+    },
+    {
+      "id": "e.pl.dovetail.co",
+      "v": "PLACES",
+      "from": "n.pl.dovetail",
+      "to": "n.co.dovetail",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "companyId": "dovetail"
+      }
+    },
+    {
+      "id": "e.pl.dovetail.src",
+      "v": "SOURCED_FROM",
+      "from": "n.pl.dovetail",
+      "to": "n.src.dovetail",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "sha256": "bb9cea97283ed9c62baf9a6c01b59eb3fa637fde8202d88f8663c7338712a104",
+        "fetchedAt": "2026-09-22"
+      }
+    },
+    {
+      "id": "e.pl.fennick.lane",
+      "v": "IN_LANE",
+      "from": "n.pl.fennick",
+      "to": "n.lane.returns",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {
+        "laneId": "returns"
+      }
+    },
+    {
+      "id": "e.pl.fennick.co",
+      "v": "PLACES",
+      "from": "n.pl.fennick",
+      "to": "n.co.fennick",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "companyId": "fennick"
+      }
+    },
+    {
+      "id": "e.pl.fennick.src",
+      "v": "SOURCED_FROM",
+      "from": "n.pl.fennick",
+      "to": "n.src.fennick",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "sha256": "7a7c89c892b00a4b35541c911df5c5cddf91e8eace67feba76d8931f39ebcc87",
+        "fetchedAt": "2026-09-15"
+      }
+    },
+    {
+      "id": "e.pl.gorse.lane",
+      "v": "IN_LANE",
+      "from": "n.pl.gorse",
+      "to": "n.lane.returns",
+      "fam": "spine",
+      "trust": "Draft",
+      "p": {
+        "laneId": "returns"
+      }
+    },
+    {
+      "id": "e.pl.gorse.co",
+      "v": "PLACES",
+      "from": "n.pl.gorse",
+      "to": "n.co.gorse",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {
+        "companyId": "gorse"
+      }
+    },
+    {
+      "id": "e.pl.gorse.src",
+      "v": "SOURCED_FROM",
+      "from": "n.pl.gorse",
+      "to": "n.src.gorse",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {
+        "sha256": "ef757f9a2b1ff4f48b21bb3dd47fa672bca6c4a5d1b7116339f3a8909fb1d468",
+        "fetchedAt": "2026-10-01"
+      }
+    },
+    {
+      "id": "e.chg.tessel",
+      "v": "CHANGED_SINCE",
+      "from": "n.chg.tessel",
+      "to": "n.prev",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "changeKind": "moved",
+        "fromLane": "visibility",
+        "toLane": "routing"
+      }
+    },
+    {
+      "id": "e.chg.fennick",
+      "v": "CHANGED_SINCE",
+      "from": "n.chg.fennick",
+      "to": "n.prev",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "changeKind": "added",
+        "fromLane": "",
+        "toLane": "returns"
+      }
+    },
+    {
+      "id": "e.chg.orbin",
+      "v": "CHANGED_SINCE",
+      "from": "n.chg.orbin",
+      "to": "n.prev",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "changeKind": "removed",
+        "fromLane": "visibility",
+        "toLane": ""
+      }
+    },
+    {
+      "id": "e.gap.compliance",
+      "v": "GAP_IN",
+      "from": "n.gap.compliance",
+      "to": "n.lane.compliance",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "absenceCode": "no_company_found"
+      }
+    },
+    {
+      "id": "e.imp.01",
+      "v": "CONTRADICTS",
+      "from": "n.imp.01",
+      "to": "n.pl.tessel",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {
+        "left": "import visibility",
+        "right": "placement routing",
+        "acknowledged": false
+      }
+    },
+    {
+      "id": "e.imp.02",
+      "v": "PROPOSES",
+      "from": "n.imp.02",
+      "to": "n.lane.returns",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {
+        "category": "returns"
+      }
+    },
+    {
+      "id": "e.imp.02.co",
+      "v": "PLACES",
+      "from": "n.imp.02",
+      "to": "n.co.ivo",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {
+        "companyId": "ivo"
+      }
+    },
+    {
+      "id": "e.imp.03",
+      "v": "RECONCILES",
+      "from": "n.imp.03",
+      "to": "n.pl.arlo",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {
+        "left": "import routing",
+        "right": "placement routing"
+      }
+    },
+    {
+      "id": "e.x.desk.cindra",
+      "v": "CONTRADICTS",
+      "from": "n.pl.cindra",
+      "to": "n.x.desk.cindra",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "left": "placement visibility",
+        "right": "desk lock routing",
+        "acknowledged": true
+      }
+    },
+    {
+      "id": "e.x.dispute.dovetail",
+      "v": "RECONCILES",
+      "from": "n.pl.dovetail",
+      "to": "n.x.dispute.dovetail",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "left": "placement driver",
+        "right": "dispute refuted returns claim"
+      }
+    }
+  ]
+}

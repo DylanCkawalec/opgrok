@@ -1,19 +1,40 @@
 {
-  "$comment": "SCAFFOLD-STUB: machine-readable bans for this app (A-BANS). List any verb, kind, property, origin or letter token the app forbids; the S0 m2.ban.scan circuit enforces them.",
-  "kinds": [],
-  "numberRefs": "numberRefs",
-  "origins": [
-    "model"
+  "note": "Machine-readable bans for Map (A-BANS). m2.ban.scan enforces them; the prose source is PRD.md 'Refuses'. The overlay kinds and fields are banned from the shared graph.",
+  "verbs": [
+    "OVERLAY_WRITE",
+    "PLACE_UNSOURCED",
+    "AVERAGE",
+    "WRITE_PUBLIC"
   ],
-  "ownerOnly": [],
+  "kinds": [
+    "holding",
+    "pipeline_deal",
+    "overlay_entry",
+    "estimate"
+  ],
   "properties": [
-    "average"
+    "fundName",
+    "stage",
+    "ownership",
+    "holdingKind",
+    "average",
+    "estimate"
   ],
-  "textProperties": [
-    "wordingNorm"
+  "origins": [
+    "model",
+    "pcvc"
   ],
   "tokens": [
-    "guaranteed"
+    "approximately",
+    "roughly",
+    "estimated",
+    "guaranteed",
+    "projected"
   ],
-  "verbs": []
+  "ownerOnly": [],
+  "numberRefs": "numberRefs",
+  "textProperties": [
+    "quote",
+    "description"
+  ]
 }
