@@ -1,0 +1,1296 @@
+{
+  "spec": "supergrok-tracn.probe-routing.v1",
+  "concept": "bin-concept-update",
+  "order": [
+    "core-memory",
+    "m1-certificate",
+    "m2-compute",
+    "external-source",
+    "owner-note",
+    "m3-generation"
+  ],
+  "order_meaning": {
+    "core-memory": "(a) memory: the last sealed update packet and the sealed VDR deal artifact (pinned feeds ferrow-sealed-update-q2, ferrow-vdr-packet)",
+    "m1-certificate": "(b) Mode 1: a claim certificate from bin-concept-update over the owner's pinned exports (ferrow-ledger, ferrow-update-draft)",
+    "m2-compute": "(b) Mode 2: a deterministic circuit of opgrok-concept-update-kpi, re-derived every build (update-kpi-derived)",
+    "external-source": "(c) an external source through the room helper: pcvc lookup, coverage only, trust Draft",
+    "owner-note": "(d) a typed answerable note by the owner or an MCP client acting for them (ferrow-room-notes): the owner locks or marks Absence",
+    "m3-generation": "(e) Mode 3 generation, last resort: pcvc generative prose only, never a number, never saved, never on Linux"
+  },
+  "feed_rungs": {
+    "ferrow-sealed-update-q2": "core-memory",
+    "ferrow-vdr-packet": "core-memory",
+    "ferrow-ledger": "m1-certificate",
+    "ferrow-update-draft": "m1-certificate",
+    "update-kpi-derived": "m2-compute",
+    "ferrow-room-notes": "owner-note",
+    "(graph_structure)": "m1-certificate"
+  },
+  "rules": [
+    "owner-origin probes are never searched or generated: memory, certificate, compute, then the owner note",
+    "pcvc may draft narrative prose (p.31.highlights, p.32.lowlights) and return public pointers (p.12.fx_reference, p.27.milestone_public, p.38.peer_benchmark); it never writes a number or a Saved value",
+    "a resolved probe names the rung that resolved it in out/probe-resolution.json; a probe whose claims are refuted or inconclusive is Needs evidence, not resolved",
+    "a CONTRADICTS edge is resolved only by an owner acknowledgement (p.25.ack); the packet prints both figures and the delta"
+  ],
+  "mode3_prototype": {
+    "prediction_target_ids": [
+      "n.narrative"
+    ],
+    "answers_probes": [
+      "p.31.highlights",
+      "p.32.lowlights"
+    ],
+    "pcvc": {
+      "kind": [
+        "generative"
+      ],
+      "saved_writes": 0
+    },
+    "note": "The replayed Mode 3 prediction (hand-written fixture, GENERATED) drafts highlights and lowlights. numerals.scan keeps only sentences whose figures quote a cited Saved node; it never becomes a fact."
+  },
+  "routes": [
+    {
+      "probe_id": "p.01.legal_name",
+      "slot_id": "slot.01_company.issuer",
+      "origin": "either",
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c43.vdr-hash"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.company"
+        ],
+        "property": "legalName",
+        "valueType": "string",
+        "relations": [
+          "REPORTS"
+        ],
+        "memoryClass": "anchor",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.02.issuer_id",
+      "slot_id": "slot.01_company.issuer",
+      "origin": "either",
+      "order": [
+        "core-memory",
+        "m1-certificate",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c51.issuer"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.company"
+        ],
+        "property": "issuerId",
+        "valueType": "id",
+        "relations": [
+          "REPORTS"
+        ],
+        "memoryClass": "anchor",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.03.period_id",
+      "slot_id": "slot.02_period.period",
+      "origin": "owner",
+      "order": [
+        "core-memory",
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c51.issuer"
+      ],
+      "m2_rule": "calendar rule: quarter_months(period) has three closed months in the ledger",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.period.q3"
+        ],
+        "property": "periodId",
+        "valueType": "period",
+        "relations": [
+          "REPORTS"
+        ],
+        "memoryClass": "anchor",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.04.cadence",
+      "slot_id": "slot.03_cadence.cadence",
+      "origin": "owner",
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c62.cadence"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.process"
+        ],
+        "property": "cadence",
+        "valueType": "enum",
+        "relations": [
+          "GATES"
+        ],
+        "memoryClass": "classification",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.05.cutoff",
+      "slot_id": "slot.04_cutoff.cutoff",
+      "origin": "owner",
+      "order": [
+        "owner-note"
+      ],
+      "claims": [
+        "update.c50.cutoff"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.process"
+        ],
+        "property": "cutoff",
+        "valueType": "date",
+        "relations": [
+          "GATES"
+        ],
+        "memoryClass": "anchor",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.06.audience",
+      "slot_id": "slot.05_audience.audience",
+      "origin": "owner",
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c63.audience"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.process"
+        ],
+        "property": "audience",
+        "valueType": "enum",
+        "relations": [
+          "GATES"
+        ],
+        "memoryClass": "classification",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.07.mrr_end",
+      "slot_id": "slot.06_mrr.mrr",
+      "origin": "owner",
+      "order": [
+        "core-memory",
+        "m1-certificate",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c01.mrr-q3"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.kpi.q3.mrr"
+        ],
+        "property": "value",
+        "valueType": "money",
+        "relations": [
+          "SOURCED_FROM"
+        ],
+        "memoryClass": "measurement",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.08.arr",
+      "slot_id": "slot.07_arr.arr",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c11.arr-q3"
+      ],
+      "m2_rule": "update.kpi.growth: arr = 12 x mrr.end (C-UK3)",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.kpi.q3.arr"
+        ],
+        "property": "value",
+        "valueType": "money",
+        "relations": [
+          "DERIVED_FROM"
+        ],
+        "memoryClass": "measurement",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.09.revenue",
+      "slot_id": "slot.08_revenue.revenue",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c10.revenue-q3"
+      ],
+      "m2_rule": "update.kpi.growth: revenue.total = sum of the three monthly GL rows",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.kpi.q3.revenue"
+        ],
+        "property": "value",
+        "valueType": "money",
+        "relations": [
+          "SOURCED_FROM"
+        ],
+        "memoryClass": "measurement",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.10.growth_qoq",
+      "slot_id": "slot.09_growth.growth",
+      "origin": "owner",
+      "order": [
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c12.growth-q3"
+      ],
+      "m2_rule": "update.kpi.growth: growth_tenths(prev, cur), half away from zero",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.kpi.q3.growth"
+        ],
+        "property": "value",
+        "valueType": "percent",
+        "relations": [
+          "DERIVED_FROM"
+        ],
+        "memoryClass": "measurement",
+        "memoryShare": "workspace",
+        "absenceCode": "no_prior_period"
+      }
+    },
+    {
+      "probe_id": "p.11.cash_bank",
+      "slot_id": "slot.10_cash.cash",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c02.cash-q3"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.kpi.q3.cash"
+        ],
+        "property": "value",
+        "valueType": "money",
+        "relations": [
+          "SOURCED_FROM"
+        ],
+        "memoryClass": "measurement",
+        "memoryShare": "workspace",
+        "absenceCode": "needs_evidence"
+      }
+    },
+    {
+      "probe_id": "p.12.fx_reference",
+      "slot_id": "slot.10_cash.cash",
+      "origin": "public",
+      "order": [
+        "core-memory",
+        "external-source",
+        "owner-note"
+      ],
+      "claims": [],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": {
+        "kind": [
+          "lookup"
+        ],
+        "helper": "lookupFxReference (a public central-bank reference rate; planned)",
+        "returns": "COVERAGE (proposal | no-finding | limitation | truncation | failure); trust stays Draft",
+        "saved_writes": 0,
+        "could_serve_instead": "deterministic: a sha256-pinned reference-rate file as a Mode 1 dataset feed; the owner still locks which rate converts the balance",
+        "linux_proves": {
+          "data": "no non-USD balance in the synthetic ledger (inputs/datasets/ferrow-ledger.v1.csv); the probe resolves to Absence not_applicable",
+          "schema": "probe record vs schemas/question.schema.json; slot shape per schemas/packet-schema.json",
+          "io": "Draft pointer or Draft prose only; no certificate; never a Saved write (pcvcSavedWrites 0)",
+          "smoke": "bin-concept-update smoke; out/smoke/SMOKE-RESULTS.json",
+          "matrix": "this probe x route row, validated by parity check I5 (order, owner rule, pcvc fields)",
+          "independent_graph": "inputs/erd.graph.json checked by m2.graph.validate (out/runs/m2.graph.validate.erd.json) independent of the pack graph"
+        }
+      },
+      "erd": {
+        "nodes": [
+          "n.kpi.q3.cash"
+        ],
+        "property": "fxRate",
+        "valueType": "number",
+        "relations": [
+          "SOURCED_FROM"
+        ],
+        "memoryClass": "pointer",
+        "memoryShare": "pointer",
+        "absenceCode": "not_applicable"
+      }
+    },
+    {
+      "probe_id": "p.13.net_burn",
+      "slot_id": "slot.11_burn.burn",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c13.burn-q3"
+      ],
+      "m2_rule": "update.kpi.burn: mean(disbursements - collections) over the quarter (C-UK1)",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.kpi.q3.burn"
+        ],
+        "property": "value",
+        "valueType": "money",
+        "relations": [
+          "SOURCED_FROM"
+        ],
+        "memoryClass": "measurement",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.14.burn_definition",
+      "slot_id": "slot.11_burn.burn",
+      "origin": "owner",
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c64.burn-definition"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.kpi.q3.burn"
+        ],
+        "property": "definition",
+        "valueType": "enum",
+        "relations": [
+          "SOURCED_FROM"
+        ],
+        "memoryClass": "classification",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.15.runway",
+      "slot_id": "slot.12_runway.runway",
+      "origin": "owner",
+      "order": [
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c14.runway-q3"
+      ],
+      "m2_rule": "update.kpi.runway: floor(10 x cash / burn) tenths; burn <= 0 is DefaultAlive (C-UK4)",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.kpi.q3.runway"
+        ],
+        "property": "value",
+        "valueType": "months",
+        "relations": [
+          "DERIVED_FROM"
+        ],
+        "memoryClass": "measurement",
+        "memoryShare": "workspace",
+        "absenceCode": "default_alive"
+      }
+    },
+    {
+      "probe_id": "p.16.stated_runway",
+      "slot_id": "slot.12_runway.runway",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c26.stated-runway",
+        "update.c30.check-stated-runway"
+      ],
+      "m2_rule": "update.kpi.stated_check: stated vs computed, both kept (C-UK5)",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.st.runway"
+        ],
+        "property": "statedValue",
+        "valueType": "months",
+        "relations": [
+          "STATES",
+          "CONTRADICTS"
+        ],
+        "memoryClass": "assertion",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.17.rollforward",
+      "slot_id": "slot.13_rollforward.rollforward",
+      "origin": "owner",
+      "order": [
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c15.rollforward-q3"
+      ],
+      "m2_rule": "update.kpi.rollforward: close - (open + collections - disbursements + financing) (C-UK2)",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.kpi.q3.cash",
+          "n.kpi.q2.cash"
+        ],
+        "property": "residual",
+        "valueType": "money",
+        "relations": [
+          "ROLLS_FORWARD"
+        ],
+        "memoryClass": "measurement",
+        "memoryShare": "workspace",
+        "absenceCode": "needs_evidence"
+      }
+    },
+    {
+      "probe_id": "p.18.headcount",
+      "slot_id": "slot.14_headcount.headcount",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c03.headcount-q3"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.kpi.q3.headcount"
+        ],
+        "property": "value",
+        "valueType": "count",
+        "relations": [
+          "SOURCED_FROM"
+        ],
+        "memoryClass": "measurement",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.19.customers",
+      "slot_id": "slot.15_customers.customers",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c04.customers-q3"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.kpi.q3.customers"
+        ],
+        "property": "value",
+        "valueType": "count",
+        "relations": [
+          "SOURCED_FROM"
+        ],
+        "memoryClass": "measurement",
+        "memoryShare": "workspace",
+        "absenceCode": "needs_evidence"
+      }
+    },
+    {
+      "probe_id": "p.20.nrr",
+      "slot_id": "slot.16_nrr.nrr",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c59.nrr-absence"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.kpi.q3.nrr"
+        ],
+        "property": "value",
+        "valueType": "percent",
+        "relations": [
+          "MEASURED_IN"
+        ],
+        "memoryClass": "measurement",
+        "memoryShare": "workspace",
+        "absenceCode": "not_tracked"
+      }
+    },
+    {
+      "probe_id": "p.21.prior_packet",
+      "slot_id": "slot.17_prior.reconcile",
+      "origin": "either",
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c48.sealed-q2-hash"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.pk.q2"
+        ],
+        "property": "contentHash",
+        "valueType": "sha256",
+        "relations": [
+          "COVERS"
+        ],
+        "memoryClass": "pointer",
+        "memoryShare": "pointer",
+        "absenceCode": "first_update"
+      }
+    },
+    {
+      "probe_id": "p.22.restatement",
+      "slot_id": "slot.17_prior.reconcile",
+      "origin": "owner",
+      "order": [
+        "core-memory",
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c45.sealed-q2-cash",
+        "update.c31.check-prior-cash"
+      ],
+      "m2_rule": "update.kpi.reconcile: sealed vs restated ledger figure, same period (C-UK5)",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.pv.q2.cash",
+          "n.kpi.q2.cash"
+        ],
+        "property": "delta",
+        "valueType": "money",
+        "relations": [
+          "CONTRADICTS",
+          "RECONCILES"
+        ],
+        "memoryClass": "measurement",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.23.vdr_packet",
+      "slot_id": "slot.18_vdr.reconcile",
+      "origin": "either",
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c43.vdr-hash"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.pk.vdr"
+        ],
+        "property": "contentHash",
+        "valueType": "sha256",
+        "relations": [
+          "COVERS"
+        ],
+        "memoryClass": "pointer",
+        "memoryShare": "pointer",
+        "absenceCode": "no_vdr_room"
+      }
+    },
+    {
+      "probe_id": "p.24.vdr_check",
+      "slot_id": "slot.18_vdr.reconcile",
+      "origin": "owner",
+      "order": [
+        "core-memory",
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c40.vdr-arr",
+        "update.c33.check-vdr-arr"
+      ],
+      "m2_rule": "update.kpi.vdr_check: VDR slot vs ledger at the packet as-of (C-UK5)",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.pv.vdr.arr",
+          "n.kpi.q1.arr"
+        ],
+        "property": "delta",
+        "valueType": "money",
+        "relations": [
+          "CONTRADICTS",
+          "RECONCILES"
+        ],
+        "memoryClass": "measurement",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.25.ack",
+      "slot_id": "slot.19_conflicts.acknowledged",
+      "origin": "owner",
+      "order": [
+        "owner-note"
+      ],
+      "claims": [
+        "update.c61.ack-st-runway",
+        "update.c61.ack-q2-cash",
+        "update.c61.ack-q2-runway",
+        "update.c61.ack-vdr-arr"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.ev.notes"
+        ],
+        "property": "acknowledged",
+        "valueType": "bool",
+        "relations": [
+          "CONTRADICTS"
+        ],
+        "memoryClass": "assertion",
+        "memoryShare": "workspace",
+        "absenceCode": "not_applicable"
+      }
+    },
+    {
+      "probe_id": "p.26.milestone_date",
+      "slot_id": "slot.20_milestones.milestones",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c57.ms-soc2"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.ms.soc2"
+        ],
+        "property": "date",
+        "valueType": "date",
+        "relations": [
+          "OCCURRED_IN"
+        ],
+        "memoryClass": "assertion",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.27.milestone_public",
+      "slot_id": "slot.20_milestones.milestones",
+      "origin": "public",
+      "order": [
+        "core-memory",
+        "external-source",
+        "owner-note"
+      ],
+      "claims": [],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": {
+        "kind": [
+          "lookup"
+        ],
+        "helper": "lookupPublicPointer (press release or registry page; planned)",
+        "returns": "COVERAGE (proposal | no-finding | limitation | truncation | failure); trust stays Draft",
+        "saved_writes": 0,
+        "could_serve_instead": "deterministic: a sha256-pinned snapshot of the public page as a Mode 1 dataset; the owner still locks the milestone",
+        "linux_proves": {
+          "data": "milestone rows of inputs/datasets/ferrow-room-notes.v1.csv (owner); no live lookup on Linux",
+          "schema": "probe record vs schemas/question.schema.json; slot shape per schemas/packet-schema.json",
+          "io": "Draft pointer or Draft prose only; no certificate; never a Saved write (pcvcSavedWrites 0)",
+          "smoke": "bin-concept-update smoke; out/smoke/SMOKE-RESULTS.json",
+          "matrix": "this probe x route row, validated by parity check I5 (order, owner rule, pcvc fields)",
+          "independent_graph": "inputs/erd.graph.json checked by m2.graph.validate (out/runs/m2.graph.validate.erd.json) independent of the pack graph"
+        }
+      },
+      "erd": {
+        "nodes": [
+          "n.ms.pilot"
+        ],
+        "property": "pointerUri",
+        "valueType": "uri",
+        "relations": [
+          "OCCURRED_IN"
+        ],
+        "memoryClass": "pointer",
+        "memoryShare": "pointer",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.28.ask_intro",
+      "slot_id": "slot.21_asks.intro",
+      "origin": "owner",
+      "order": [
+        "owner-note"
+      ],
+      "claims": [
+        "update.c56.ask-intro"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.ask.intro"
+        ],
+        "property": "text",
+        "valueType": "string",
+        "relations": [
+          "ASKS"
+        ],
+        "memoryClass": "assertion",
+        "memoryShare": "workspace",
+        "absenceCode": "no_ask"
+      }
+    },
+    {
+      "probe_id": "p.29.ask_hire",
+      "slot_id": "slot.22_asks.hire",
+      "origin": "owner",
+      "order": [
+        "owner-note"
+      ],
+      "claims": [
+        "update.c56.ask-hire"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.ask.hire"
+        ],
+        "property": "text",
+        "valueType": "string",
+        "relations": [
+          "ASKS"
+        ],
+        "memoryClass": "assertion",
+        "memoryShare": "workspace",
+        "absenceCode": "no_ask"
+      }
+    },
+    {
+      "probe_id": "p.30.ask_help",
+      "slot_id": "slot.23_asks.help",
+      "origin": "owner",
+      "order": [
+        "owner-note"
+      ],
+      "claims": [
+        "update.c56.ask-help"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.ask.help"
+        ],
+        "property": "text",
+        "valueType": "string",
+        "relations": [
+          "ASKS"
+        ],
+        "memoryClass": "assertion",
+        "memoryShare": "workspace",
+        "absenceCode": "no_ask"
+      }
+    },
+    {
+      "probe_id": "p.31.highlights",
+      "slot_id": "slot.24_narrative.highlights",
+      "origin": "either",
+      "order": [
+        "owner-note",
+        "m3-generation"
+      ],
+      "claims": [],
+      "m2_rule": "update.narrative.numerals_scan: every numeral quotes a cited Saved node (C-UN1)",
+      "generated_may_save": false,
+      "pcvc": {
+        "kind": [
+          "generative"
+        ],
+        "helper": "Mode 3 prose draft (replay fixture on Linux; xAI only on macOS)",
+        "returns": "GENERATED prose; trust stays Draft; numerals.scan gates every sentence",
+        "saved_writes": 0,
+        "could_serve_instead": "deterministic: a template sentence per Saved KPI (\"<label> was <display> [node]\") rendered by Mode 2; prose stays optional",
+        "linux_proves": {
+          "data": "inputs/m3-reply.replay.json (hand-written replay fixture, GENERATED); out/predictions/",
+          "schema": "probe record vs schemas/question.schema.json; slot shape per schemas/packet-schema.json",
+          "io": "Draft pointer or Draft prose only; no certificate; never a Saved write (pcvcSavedWrites 0)",
+          "smoke": "bin-concept-update smoke; out/smoke/SMOKE-RESULTS.json",
+          "matrix": "this probe x route row, validated by parity check I5 (order, owner rule, pcvc fields)",
+          "independent_graph": "inputs/erd.graph.json checked by m2.graph.validate (out/runs/m2.graph.validate.erd.json) independent of the pack graph"
+        }
+      },
+      "erd": {
+        "nodes": [
+          "n.narrative"
+        ],
+        "property": "prose",
+        "valueType": "text",
+        "relations": [
+          "CITES"
+        ],
+        "memoryClass": "assertion",
+        "memoryShare": "workspace",
+        "absenceCode": "no_draft"
+      }
+    },
+    {
+      "probe_id": "p.32.lowlights",
+      "slot_id": "slot.25_narrative.lowlights",
+      "origin": "either",
+      "order": [
+        "owner-note",
+        "m3-generation"
+      ],
+      "claims": [],
+      "m2_rule": "update.narrative.numerals_scan (C-UN1)",
+      "generated_may_save": false,
+      "pcvc": {
+        "kind": [
+          "generative"
+        ],
+        "helper": "Mode 3 prose draft (replay fixture on Linux; xAI only on macOS)",
+        "returns": "GENERATED prose; trust stays Draft; numerals.scan gates every sentence",
+        "saved_writes": 0,
+        "could_serve_instead": "deterministic: one sentence per CONTRADICTS edge and per Needs-evidence gap, from their typed fields",
+        "linux_proves": {
+          "data": "inputs/m3-reply.replay.json (hand-written replay fixture, GENERATED)",
+          "schema": "probe record vs schemas/question.schema.json; slot shape per schemas/packet-schema.json",
+          "io": "Draft pointer or Draft prose only; no certificate; never a Saved write (pcvcSavedWrites 0)",
+          "smoke": "bin-concept-update smoke; out/smoke/SMOKE-RESULTS.json",
+          "matrix": "this probe x route row, validated by parity check I5 (order, owner rule, pcvc fields)",
+          "independent_graph": "inputs/erd.graph.json checked by m2.graph.validate (out/runs/m2.graph.validate.erd.json) independent of the pack graph"
+        }
+      },
+      "erd": {
+        "nodes": [
+          "n.narrative"
+        ],
+        "property": "prose",
+        "valueType": "text",
+        "relations": [
+          "CITES"
+        ],
+        "memoryClass": "assertion",
+        "memoryShare": "workspace",
+        "absenceCode": "no_draft"
+      }
+    },
+    {
+      "probe_id": "p.33.question_answer",
+      "slot_id": "slot.26_questions.questions",
+      "origin": "owner",
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c53.q-burn"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.q.burn"
+        ],
+        "property": "answer",
+        "valueType": "text",
+        "relations": [
+          "ANSWERS"
+        ],
+        "memoryClass": "assertion",
+        "memoryShare": "workspace",
+        "absenceCode": "open"
+      }
+    },
+    {
+      "probe_id": "p.34.question_open",
+      "slot_id": "slot.26_questions.questions",
+      "origin": "owner",
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c55.q-pipeline"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.q.pipeline"
+        ],
+        "property": "status",
+        "valueType": "enum",
+        "relations": [
+          "RAISED_IN"
+        ],
+        "memoryClass": "assertion",
+        "memoryShare": "workspace",
+        "absenceCode": "open"
+      }
+    },
+    {
+      "probe_id": "p.35.invested_capital",
+      "slot_id": "slot.27_lp.rollup",
+      "origin": "either",
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c44.holding-larkspur-seed-fund-i",
+        "update.c44b.holding-cobalt-ridge-ventures-ii",
+        "update.c44c.holding-harbor-angels-2026"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.investor"
+        ],
+        "property": "investedCapital",
+        "valueType": "money",
+        "relations": [
+          "HOLDS"
+        ],
+        "memoryClass": "measurement",
+        "memoryShare": "profile-only",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.36.ownership_fd",
+      "slot_id": "slot.27_lp.rollup",
+      "origin": "either",
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c65.ownership-larkspur-seed-fund-i",
+        "update.c65b.ownership-cobalt-ridge-ventures-ii",
+        "update.c65c.ownership-harbor-angels-2026"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.investor"
+        ],
+        "property": "ownershipFd",
+        "valueType": "percent",
+        "relations": [
+          "HOLDS"
+        ],
+        "memoryClass": "measurement",
+        "memoryShare": "profile-only",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.37.fair_value",
+      "slot_id": "slot.27_lp.rollup",
+      "origin": "owner",
+      "order": [
+        "owner-note"
+      ],
+      "claims": [
+        "update.c66.fair-value-absence"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.lp.rollup"
+        ],
+        "property": "reportedValue",
+        "valueType": "money",
+        "relations": [
+          "REPORTS_TO"
+        ],
+        "memoryClass": "measurement",
+        "memoryShare": "profile-only",
+        "absenceCode": "not_marked"
+      }
+    },
+    {
+      "probe_id": "p.38.peer_benchmark",
+      "slot_id": "slot.27_lp.rollup",
+      "origin": "public",
+      "order": [
+        "core-memory",
+        "external-source",
+        "owner-note"
+      ],
+      "claims": [],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": {
+        "kind": [
+          "lookup"
+        ],
+        "helper": "lookupBenchmark (published SaaS benchmark tables; planned)",
+        "returns": "COVERAGE (proposal | no-finding | limitation | truncation | failure); trust stays Draft",
+        "saved_writes": 0,
+        "could_serve_instead": "deterministic: a sha256-pinned benchmark table as a Mode 1 dataset with its publication date; context only, never a KPI",
+        "linux_proves": {
+          "data": "no benchmark feed pinned; the probe stays Draft or Absence no_benchmark",
+          "schema": "probe record vs schemas/question.schema.json; slot shape per schemas/packet-schema.json",
+          "io": "Draft pointer or Draft prose only; no certificate; never a Saved write (pcvcSavedWrites 0)",
+          "smoke": "bin-concept-update smoke; out/smoke/SMOKE-RESULTS.json",
+          "matrix": "this probe x route row, validated by parity check I5 (order, owner rule, pcvc fields)",
+          "independent_graph": "inputs/erd.graph.json checked by m2.graph.validate (out/runs/m2.graph.validate.erd.json) independent of the pack graph"
+        }
+      },
+      "erd": {
+        "nodes": [
+          "n.lp.rollup"
+        ],
+        "property": "benchmark",
+        "valueType": "number",
+        "relations": [
+          "ROLLS_UP"
+        ],
+        "memoryClass": "pointer",
+        "memoryShare": "pointer",
+        "absenceCode": "no_benchmark"
+      }
+    },
+    {
+      "probe_id": "p.39.ask_lifecycle",
+      "slot_id": "slot.21_asks.intro",
+      "origin": "owner",
+      "order": [
+        "owner-note"
+      ],
+      "claims": [
+        "update.c57.ask-intro-status",
+        "update.c57.ask-hire-status",
+        "update.c57.ask-help-status"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.ask.intro",
+          "n.ask.hire",
+          "n.ask.help"
+        ],
+        "property": "status",
+        "valueType": "enum",
+        "relations": [
+          "ASKS"
+        ],
+        "memoryClass": "classification",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.40.source_register",
+      "slot_id": "slot.28_sources.register",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c52.ledger-lock"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.ev.ledger"
+        ],
+        "property": "sha256",
+        "valueType": "sha256",
+        "relations": [
+          "SOURCED_FROM"
+        ],
+        "memoryClass": "evidence",
+        "memoryShare": "pointer",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.41.ledger_lock",
+      "slot_id": "slot.28_sources.register",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "owner-note"
+      ],
+      "claims": [
+        "update.c52.ledger-lock"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.ev.ledger"
+        ],
+        "property": "lockId",
+        "valueType": "id",
+        "relations": [
+          "SOURCED_FROM"
+        ],
+        "memoryClass": "evidence",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    }
+  ]
+}

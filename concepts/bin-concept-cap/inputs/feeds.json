@@ -1,0 +1,463 @@
+{
+  "spec": "supergrok-tracn.feeds.v1",
+  "feeds": [
+    {
+      "id": "cap-ferrow-derived",
+      "kind": "dataset",
+      "uri": "datasets/cap-ferrow-derived.v1.csv",
+      "version": "1",
+      "sha256": "sha256:4ff399f097e570e559c115f79f3da8f89862a48fb2f2cdfecf2f33e2f4e2cffe",
+      "as_of": "2026-09-30",
+      "description": "Every finding of Cap's Mode 2 circuits on the Ferrow fixture, runs as-uploaded and after-q7 (bin-concept-cap derive --write). Derived, re-pinned each build; drift is refused.",
+      "record_schema": {
+        "id": "cap-ferrow-derived.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "run",
+            "type": "string",
+            "required": true,
+            "doc": ""
+          },
+          {
+            "name": "subject",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "circuit",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "attribute",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "code",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "verdict",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "ferrow-409a-extract",
+      "kind": "dataset",
+      "uri": "sources/ferrow-409a-extract.csv",
+      "version": "1",
+      "sha256": "sha256:f5e161cc90e25c1b2caae56143ec93772fe0d76be5cc80b13dab0d931ee3d659",
+      "as_of": "2026-06-30",
+      "description": "SYNTHETIC owner upload. 409A report extracts: valuation date and FMV per common share (q5). Cap gives no 409A opinion. Local bytes, no URL: origin owner.",
+      "record_schema": {
+        "id": "ferrow-409a-extract.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "valuationId",
+            "type": "string",
+            "required": true,
+            "doc": ""
+          },
+          {
+            "name": "valuationDate",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "fmvPerCommon",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "ferrow-board-consents",
+      "kind": "dataset",
+      "uri": "sources/ferrow-board-consents.csv",
+      "version": "1",
+      "sha256": "sha256:6302713242603e91acef1eafaea65e55b2a46f93c7aecdaf0836e21ce0ca6a09",
+      "as_of": "2026-07-20",
+      "description": "SYNTHETIC owner upload. Board consents for grants (q6). No consent names g.5 (plant P4). Local bytes, no URL: origin owner.",
+      "record_schema": {
+        "id": "ferrow-board-consents.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "approvalId",
+            "type": "string",
+            "required": true,
+            "doc": ""
+          },
+          {
+            "name": "approvedOn",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "covers",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "approvalHash",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "ferrow-cap-table-v7",
+      "kind": "dataset",
+      "uri": "sources/ferrow-cap-table-v7.csv",
+      "version": "1",
+      "sha256": "sha256:bb564bc1020131870e0d645886e7db6c44c151f51af41211a93bb6c3be45c631",
+      "as_of": "2026-09-30",
+      "description": "SYNTHETIC owner upload. The founder's spreadsheet 'cap table v7' (a statement Cap compares against; plant P6). Local bytes, no URL: origin owner.",
+      "record_schema": {
+        "id": "ferrow-cap-table-v7.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "row",
+            "type": "string",
+            "required": true,
+            "doc": ""
+          },
+          {
+            "name": "holderId",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "shares",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "pct",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "ferrow-charter-extract",
+      "kind": "dataset",
+      "uri": "sources/ferrow-charter-extract.csv",
+      "version": "1",
+      "sha256": "sha256:c0e2beda1b1e1c4daba79c6462509eba71f8c09e71866679e151a061acd1494a",
+      "as_of": "2026-03-20",
+      "description": "SYNTHETIC owner upload. Charter extract (owner-locked). The Series Seed-1 preference page is missing (plant P5). Local bytes, no URL: origin owner.",
+      "record_schema": {
+        "id": "ferrow-charter-extract.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "classId",
+            "type": "string",
+            "required": true,
+            "doc": ""
+          },
+          {
+            "name": "term",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "page",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "ferrow-equity-plan",
+      "kind": "dataset",
+      "uri": "sources/ferrow-equity-plan-extract.csv",
+      "version": "1",
+      "sha256": "sha256:ae42ce8ca5a490b566b359ee6ddd791925a1c8aa0262879bdb3f8a31ba9d8538",
+      "as_of": "2026-08-15",
+      "description": "SYNTHETIC owner upload. 2025 equity incentive plan extract: reserve, grants, forfeits, exercises (q4). Local bytes, no URL: origin owner.",
+      "record_schema": {
+        "id": "ferrow-equity-plan.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "record",
+            "type": "string",
+            "required": true,
+            "doc": ""
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "term",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "ferrow-exercise-notice-g2",
+      "kind": "dataset",
+      "uri": "sources/ferrow-exercise-notice-g2.csv",
+      "version": "1",
+      "sha256": "sha256:543da31ca54d075970f244203b3ad72271ff792d154b2d95fd8757264783735d",
+      "as_of": "2026-08-01",
+      "description": "SYNTHETIC owner upload. Signed exercise notice for g.2 (the owner's q7 answer cites it). Local bytes, no URL: origin owner.",
+      "record_schema": {
+        "id": "ferrow-exercise-notice-g2.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "grantId",
+            "type": "string",
+            "required": true,
+            "doc": ""
+          },
+          {
+            "name": "holderId",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "shares",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "date",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "ferrow-instrument-extracts",
+      "kind": "dataset",
+      "uri": "sources/ferrow-instrument-extracts.csv",
+      "version": "1",
+      "sha256": "sha256:f08ed5441bf41c351e1f0ca1f79e59243169720833bcb32ae52dd93147cd8e49",
+      "as_of": "2026-08-05",
+      "description": "SYNTHETIC owner upload. SAFE and convertible note term extracts (owner-locked, q3). Local bytes, no URL: origin owner.",
+      "record_schema": {
+        "id": "ferrow-instrument-extracts.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "instrumentId",
+            "type": "string",
+            "required": true,
+            "doc": ""
+          },
+          {
+            "name": "holderId",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "term",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "ferrow-ledger-export",
+      "kind": "dataset",
+      "uri": "sources/ferrow-ledger-export-2026-09-30.csv",
+      "version": "1",
+      "sha256": "sha256:b0dab69f17971748468e843f7f25ab8f52b4d47f6a3506ee76d423412d93f061",
+      "as_of": "2026-09-30",
+      "description": "SYNTHETIC owner upload. Ledger export as uploaded (owner-pinned, q2). The hd.emp-2.common row is typed 50,000 (plant P1). Local bytes, no URL: origin owner.",
+      "record_schema": {
+        "id": "ferrow-ledger-export.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "holdingId",
+            "type": "string",
+            "required": true,
+            "doc": ""
+          },
+          {
+            "name": "holderId",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "classId",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "shares",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "evidence",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "ferrow-seed-closing",
+      "kind": "dataset",
+      "uri": "sources/ferrow-seed-closing-schedule.csv",
+      "version": "1",
+      "sha256": "sha256:d4a57c02bf0a527fc9f923ec7f34320617d647e9c7c4813abb8d8771e366772d",
+      "as_of": "2026-03-20",
+      "description": "SYNTHETIC owner upload. Seed closing schedule (2026-03-20). Local bytes, no URL: origin owner.",
+      "record_schema": {
+        "id": "ferrow-seed-closing.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "roundId",
+            "type": "string",
+            "required": true,
+            "doc": ""
+          },
+          {
+            "name": "holderId",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "shares",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "pricePerShare",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "closeDate",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "ferrow-vdr-deal-artifact",
+      "kind": "dataset",
+      "uri": "sources/ferrow-vdr-deal-artifact-2026-03-31.csv",
+      "version": "1",
+      "sha256": "sha256:4783841767efebc8e005e4a75c5bb1119c32664db945ad8f9b9e6f7ddb1254d8",
+      "as_of": "2026-03-31",
+      "description": "SYNTHETIC owner upload. Sealed VDR deal artifact, printed FD % (as of 2026-03-31; the control case C1). Local bytes, no URL: origin owner.",
+      "record_schema": {
+        "id": "ferrow-vdr-deal-artifact.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "holderId",
+            "type": "string",
+            "required": true,
+            "doc": ""
+          },
+          {
+            "name": "printedPct",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          },
+          {
+            "name": "asOf",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    }
+  ]
+}

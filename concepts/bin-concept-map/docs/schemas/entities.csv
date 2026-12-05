@@ -1,0 +1,12 @@
+kind,collapses_on,properties,note
+market,marketId,"marketId, name",Class anchor. One per map room.
+process,mapId,"mapId, cutoff, audience, mapType, exportPptx, overlayIsolated",The map room. Cut-off is the only clock. mapType is market_landscape (D1). Class classification.
+lane,laneId,"laneId, label, order, description",A lane of the owner-locked taxonomy. Class classification.
+company,companyId,"companyId, name, url","A company that is placed, imported or changed. Class pointer."
+placement,companyId + mapId,"companyId, laneId, mapId, sourceSha256, fetchedAt, cutoff, lockId, drawn, draftReason, acknowledged",One company in one lane of one map. Saved only with a pinned source fetched on or before the cut-off; otherwise Draft and drawn hollow. Class classification.
+source,sha256,"sourceId, sha256, url, fetchedAt, quote",A pinned snapshot of a public page. Class evidence.
+prior_map,contentHash,"mapId, cutoff, contentHash",The previous sealed map of the same type. Read-only memory. Class pointer.
+change,companyId + mapId,"companyId, mapId, changeKind, fromLane, toLane","One row of the diff against the previous sealed map: added, moved or removed. Class assertion."
+import,importId,"importId, vendor, name, category, companyId","A row of a CB Insights, PitchBook or Affinity list export. Always Draft. Class assertion."
+crossref,app + ref,"app, ref, value, companyId","A sealed fact from another TRACN app about a placed company (Desk lock, Dispute finding). Class pointer."
+gap,laneId,"laneId, absenceCode, reason","An empty lane, printed as a typed Absence. Class gap."

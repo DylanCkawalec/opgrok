@@ -1,0 +1,10 @@
+role,may_open,may_bind_export,may_answer,may_ask_question,may_ack,may_lock,may_supersede,may_compile,may_seal,may_draft_prose,may_write_number,view,enforced
+full_owner,true,true,true,false,true,true,true,true,true,false,true,founder,compile: ack/restate/supersede/lock notes must carry source full_owner (permissions blocker)
+finance_steward,false,true,false,false,false,false,false,false,false,false,true,founder,binds the ledger export; the lock note is full_owner's (a lock by any other source is a permissions blocker)
+kpi_steward,false,false,false,false,false,false,false,false,false,false,false,founder,definitions are owner notes; values only from certificates
+investor_relations,false,false,true,false,false,false,false,false,false,false,false,founder,answers are owner-note text; numerals in answers must cite nodes (compile blocker)
+briefing_editor,false,false,false,false,false,false,false,true,false,false,false,founder,compile never inserts a numeral; only Saved figures print
+helper_pcvc,false,false,false,false,false,false,false,false,false,true,false,none,pcvcSavedWrites 0; numerals.scan; m2.ban.scan refuses pcvc origin
+investor,false,false,false,true,false,false,false,false,false,false,false,investor,views: visibility.catalog.csv role investor; own holding and own open questions only
+lp,false,false,false,false,false,false,false,false,false,false,false,lp,views: visibility.catalog.csv role lp; own fund's roll-up only
+observer,false,false,false,false,false,false,false,false,false,false,false,observer,"views: visibility.catalog.csv role observer; no holdings, no asks"

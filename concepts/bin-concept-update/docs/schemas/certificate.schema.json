@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "supergrok-tracn.pack-certificate",
+  "title": "Concept pack CERTIFICATE (docs/out/CERTIFICATE.json): room-kernel spec v2, or the legacy v1 for concepts not yet resealed",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/v2"
+    },
+    {
+      "$ref": "#/$defs/v1"
+    }
+  ],
+  "$defs": {
+    "v2": {
+      "title": "room-kernel spec v2 pack certificate (sealCertificate, pack.ts:501)",
+      "description": "Exactly the room-kernel sealCertificate field set. Verified by modes/artifact pack_v2 (a port of verifyMembers) and <workspace>/supervision/standards/verify_pack_port.py. conceptId, binary and claimCertificates live in graph.json (a member). pcvcSavedWrites must be 0. links: source.json and graph-rag.json name graph.json's sha256.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "specVersion",
+        "packedAt",
+        "appId",
+        "appSlug",
+        "roomId",
+        "ccv",
+        "profileId",
+        "packetSchemaId",
+        "packetSchemaHash",
+        "graphSchemaHash",
+        "parentCertificateSha256",
+        "pcvcSavedWrites",
+        "members",
+        "records",
+        "provenance",
+        "links",
+        "certificateSha256"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "pattern": "^tracn\\.[a-z0-9-]+\\.certificate$"
+        },
+        "specVersion": {
+          "const": 2
+        },
+        "packedAt": {
+          "type": "string",
+          "minLength": 20
+        },
+        "appId": {
+          "type": "string",
+          "pattern": "^tracn\\.[a-z0-9-]+$"
+        },
+        "appSlug": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ccv": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "profileId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "binding profile id (dev: local-dev-owner, a label, not a TRACN Profile id)"
+        },
+        "packetSchemaId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "packetSchemaHash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "graphSchemaHash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "parentCertificateSha256": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          ]
+        },
+        "pcvcSavedWrites": {
+          "const": 0
+        },
+        "members": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "graph.json",
+            "graph-rag.json",
+            "letter.pdf",
+            "sources/source.json"
+          ],
+          "properties": {
+            "graph.json": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "graph-rag.json": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "letter.pdf": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "sources/source.json": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          }
+        },
+        "records": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nodes",
+            "edges",
+            "events",
+            "lineup"
+          ],
+          "properties": {
+            "nodes": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "edges": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "events": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "lineup": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sources",
+            "findings"
+          ],
+          "properties": {
+            "sources": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "owner",
+                "tracn"
+              ],
+              "properties": {
+                "owner": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "tracn": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "findings": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "owner",
+                "tracn",
+                "none"
+              ],
+              "properties": {
+                "owner": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "tracn": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "none": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "links": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_to_graph",
+            "rag_to_graph",
+            "graph_to_letter"
+          ],
+          "properties": {
+            "source_to_graph": {
+              "const": true
+            },
+            "rag_to_graph": {
+              "const": true
+            },
+            "graph_to_letter": {
+              "const": true
+            }
+          }
+        },
+        "certificateSha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "v1": {
+      "title": "supergrok-tracn concept pack CERTIFICATE (out/CERTIFICATE.json of a bin-concept)",
+      "description": "Sealed by the concept's Mode 1 binary over docs/out/{graph.json, graph-rag.json, letter.pdf, sources/source.json}. Same idiom as an APPENDIX room out/CERTIFICATE.json (members hashed, records over canonical nodes/edges/lineup, self hash). certificateSha256 = sha256 over canonical JSON of every other field. generatedSavedWrites must be 0: no generated-only element is marked as fact.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "appId",
+        "conceptId",
+        "packedAt",
+        "binary",
+        "members",
+        "records",
+        "claimCertificates",
+        "generatedSavedWrites",
+        "parentCertificateSha256",
+        "certificateSha256"
+      ],
+      "properties": {
+        "kind": {
+          "const": "supergrok-tracn.pack-certificate.v1"
+        },
+        "appId": {
+          "type": "string",
+          "pattern": "^tracn\\.[a-z0-9-]+$"
+        },
+        "conceptId": {
+          "type": "string",
+          "pattern": "^bin-concept-[a-z0-9-]+$"
+        },
+        "packedAt": {
+          "type": "string",
+          "minLength": 20
+        },
+        "binary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "version",
+            "mode",
+            "git_commit",
+            "content_hash"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "mode": {
+              "const": "mode1"
+            },
+            "git_commit": {
+              "type": "string",
+              "description": "git rev-parse HEAD at build time; -dirty when the tree had uncommitted changes"
+            },
+            "content_hash": {
+              "type": "string",
+              "pattern": "^(sha256:[0-9a-f]{64})?$",
+              "description": "sha256 of the executable that ran"
+            }
+          }
+        },
+        "members": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "graph.json",
+            "graph-rag.json",
+            "letter.pdf",
+            "sources/source.json"
+          ],
+          "properties": {
+            "graph.json": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "graph-rag.json": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "letter.pdf": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "sources/source.json": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          }
+        },
+        "records": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "nodes",
+            "edges",
+            "lineup"
+          ],
+          "properties": {
+            "nodes": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "edges": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "lineup": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          }
+        },
+        "claimCertificates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "certificateSha256",
+              "verdict"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^cert-[0-9a-f]{16}$"
+              },
+              "certificateSha256": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              },
+              "verdict": {
+                "enum": [
+                  "certified",
+                  "refuted",
+                  "simulated",
+                  "inconclusive"
+                ]
+              }
+            }
+          }
+        },
+        "generatedSavedWrites": {
+          "const": 0
+        },
+        "parentCertificateSha256": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          ]
+        },
+        "certificateSha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

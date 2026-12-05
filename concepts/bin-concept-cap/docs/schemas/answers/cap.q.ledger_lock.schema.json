@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tracn.cap.answer.cap.q.ledger_lock",
+  "title": "Cap answer for cap.q.ledger_lock (a value for each written property, or a typed Absence; never a default)",
+  "description": "Writes n.holding.shares, n.evidence.sha256 on holding. SYNTHETIC room.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "token",
+        "values"
+      ],
+      "properties": {
+        "token": {
+          "type": "string",
+          "pattern": "^cap:cap\\.q\\.[a-z0-9_]+:[0-9a-f]{16}:[0-9a-f]{8}$"
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sha256",
+            "shares"
+          ],
+          "properties": {
+            "shares": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^(sha256:)?[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "token",
+        "absenceCode"
+      ],
+      "properties": {
+        "token": {
+          "type": "string"
+        },
+        "absenceCode": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        }
+      }
+    }
+  ]
+}

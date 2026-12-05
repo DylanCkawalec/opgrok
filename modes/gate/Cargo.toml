@@ -1,0 +1,19 @@
+[package]
+name = "opgrok-mode-gate"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "supergrok-tracn gate: enforce Mode 1/2/3 dependency separation, routing/roadmap consistency, roadmap rendering"
+publish = false
+
+[package.metadata.supergrok]
+mode = "tooling"
+
+[dependencies]
+serde_json = { workspace = true }
+opgrok-circuit-artifact = { path = "../artifact" }
+opgrok-mode2-runtime = { path = "../mode2-runtime" }
+

@@ -1,0 +1,25 @@
+n,slot_id,module,prompt,input_kind,required_entities,sufficient_relations,default_pcvc,required,complete_when
+1,slot.01_issuer.issuer,01_issuer,Issuer,text,company,STATES,never,true,issuerId on company via STATES
+2,slot.01_issuer.as_of,01_issuer,As-of,date,process,GATES,never,true,asOf on process via GATES
+3,slot.02_question.question_the_note_answers,02_question,Question the note answers,text,claim,STATES,never,true,wordingNorm on claimRole question via STATES
+4,slot.03_measures.metric,03_measures,Metric,text,measure,STATES,never,false,measure lockId or absenceCode metric_unset via STATES
+5,slot.03_measures.period_of_metric,03_measures,Period of metric,text,measure,GATES,never,true,"period required when the metric trust is Saved, via GATES"
+6,slot.03_measures.model_lock,03_measures,Model lock,file,model,SOURCED_FROM,never,false,"model sha256 and version, or absent, via SOURCED_FROM"
+7,slot.04_view.recommendation,04_view,Recommendation,text,claim,STATES,never,true,wordingNorm and numberRefs covering every numeral via STATES; scanNumerals passes
+8,slot.05_absence.what_was_not_seen,05_absence,What was not seen,text,absence,GATES,never,true,"absenceCode not_seen and items[], share workspace, via GATES"
+9,slot.04_view.channel_check,04_view,Channel check,text,"claim, person",STATES,never,false,"person displayName and channelLock or null, share profile-only, via STATES"
+10,slot.03_measures.public_filing_via_pcvc,03_measures,Public filing via PCVC,text,evidence,CORRELATES_TO_PUBLIC,draft,false,"filingUri, filingDate, coverage as Draft until lock, via CORRELATES_TO_PUBLIC"
+11,slot.04_view.contradiction_with_filing,04_view,Contradiction with filing,text,claim,CONTRADICTS,never,false,CONTRADICTS with kept true; both ends remain
+12,slot.00_root.cut_off,00_root,Cut-off,date,process,GATES,never,true,cutoff on process via GATES
+13,slot.00_root.audience,00_root,Audience,text,process,LABELS_AS,never,true,audience fixed owner_desk via LABELS_AS
+14,slot.03_measures.position_size,03_measures,Position size,text,measure,GATES,never,false,"measureRole position, share profile-only, or absenceCode not_on_blotter via GATES"
+15,slot.04_view.catalyst,04_view,Catalyst,text,claim,GATES,never,false,"claimRole catalyst, Absence allowed, via GATES"
+16,slot.04_view.kill_criterion,04_view,Kill criterion,text,claim,GATES,never,false,"claimRole kill, Absence allowed, via GATES"
+17,slot.00_root.source_register,00_root,Source register,text,evidence,SOURCED_FROM,never,true,sourceRegister of lock ids via SOURCED_FROM
+18,slot.00_root.open_item,00_root,Open item,text,absence,GATES,never,false,"open item list, share profile-only, via GATES"
+19,slot.03_measures.price_target,03_measures,Price target,text,measure,SOURCED_FROM,never,true,modelId set or absenceCode price_unlocked; price_target.value is null unless modelId is set
+20,slot.03_measures.base_vs_downside,03_measures,Base vs downside,text,measure,STATES,never,false,"separate measures for base, downside, and upside via STATES"
+21,slot.03_measures.subsection_revenue_definition,03_measures,Subsection: revenue definition,text,measure,LABELS_AS,never,false,name + unit on the measure via LABELS_AS
+22,slot.03_measures.subsection_consensus_source,03_measures,Subsection: consensus source,text,measure,CORRELATES_TO_PUBLIC,never,false,measureRole consensus with a URI or absenceCode consensus_unset; the helper does not fill value
+23,slot.03_measures.subsection_blotter_line,03_measures,Subsection: blotter line,text,measure,SOURCED_FROM,never,false,"measureRole blotter, share profile-only, or absenceCode not_on_blotter via SOURCED_FROM"
+24,slot.05_absence.subsection_what_would_falsify,05_absence,Subsection: what would falsify,text,claim,GATES,never,false,"claimRole falsifier, Absence allowed, via GATES"

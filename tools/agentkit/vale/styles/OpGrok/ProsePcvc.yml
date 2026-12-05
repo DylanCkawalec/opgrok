@@ -1,0 +1,12 @@
+# DoD G7 / NAMING.md, as tightened 2026-10-04 PT: in prose the term must be "PCVC" or
+# "PCVC-tagged". Lowercase "pcvc" is allowed only in inline code spans, fenced code and
+# identifiers (docs/pcvc/ paths, pcvc_impact / pcvcSavedWrites keys, pcvc.* tables,
+# origin:pcvc tags, quoted "pcvc" JSON keys). So "helper (pcvc-tagged)" in prose is flagged.
+# Vale skips code spans and fences itself; tools/agentkit/sweep.py is the authoritative check.
+extends: existence
+message: "Lowercase '%s' in prose is banned (DoD G7): write 'PCVC' or 'PCVC-tagged' (lowercase only in code spans, fences and identifiers)."
+level: error
+ignorecase: false
+nonword: true
+tokens:
+  - '(?<![\w/.:#"''`@])pcvc(?![\w/"''`]|\.(?:\w|\*(?!\*))|:\w)'

@@ -26,3 +26,7 @@ path = "src/lib.rs"
 [[bin]]
 name = "opgrok-sg-harness"
 path = "src/main.rs"
+
+# supergrok-tracn mode tag (enforced by modes/gate). Legacy v1.0.0 factory: not a circuit.
+[package.metadata.supergrok]
+mode = "control-plane"

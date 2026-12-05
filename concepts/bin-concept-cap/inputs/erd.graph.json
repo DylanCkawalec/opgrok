@@ -1,0 +1,2403 @@
+{
+  "kind": "tracn.room-graph",
+  "specVersion": 2,
+  "appId": "tracn.cap",
+  "roomId": "cap.ferrow.2026-09-30",
+  "profileId": "p-owner",
+  "ccv": 1,
+  "cutoff": "2026-10-02",
+  "synthetic": "SYNTHETIC: Ferrow Systems Inc. is fictional. Nothing here is a real company, holder, or valuation.",
+  "asOf": "2026-09-30",
+  "completion": "projection of Current Context after the owner's q7 answer; figures (p.value) come from the derived table; lockId names the claim that certifies each",
+  "pcvc": {
+    "savedWrites": 0,
+    "may": "nothing: Cap has no helper lookup in v1",
+    "mayNot": "write a number or a Saved value"
+  },
+  "provenance": "inputs/make_inputs.py (deterministic) over inputs/fixtures/cap-ferrow-q3.json and inputs/datasets/cap-ferrow-derived.v1.csv",
+  "events": [
+    {
+      "n": 1,
+      "h": "ledger export pinned by the owner (q2)",
+      "ref": "n.ev.ledger-export"
+    },
+    {
+      "n": 2,
+      "h": "cap.ledger.reconcile: the exercise row differs from the signed notice (P1)",
+      "ref": "n.st.ledger-row-emp2"
+    },
+    {
+      "n": 3,
+      "h": "owner answer q7: the notice supersedes the typed row, dated",
+      "ref": "n.ev.owner-note"
+    },
+    {
+      "n": 4,
+      "h": "cap.fd.compute: FD table written (the only writer of ownershipFd)",
+      "ref": "n.company"
+    },
+    {
+      "n": 5,
+      "h": "cap.statement.diff: the spreadsheet silently converts the bridge SAFE (P6)",
+      "ref": "n.st.cap-table-v7"
+    },
+    {
+      "n": 6,
+      "h": "cap.vdr.reconcile: the VDR artifact reconciles within tolerance (C1)",
+      "ref": "n.pk.vdr"
+    }
+  ],
+  "lineup": {
+    "spine": [
+      "e.holds.calder-micro",
+      "e.class.hd.calder-micro.seed1",
+      "e.holds.cobalt-ridge-ii",
+      "e.class.hd.cobalt-ridge-ii.seed",
+      "e.holds.emp-2",
+      "e.class.hd.emp-2.common",
+      "e.holds.founder-a",
+      "e.class.hd.founder-a.common",
+      "e.holds.founder-b",
+      "e.class.hd.founder-b.common",
+      "e.holds.harbor-angels-2026",
+      "e.class.hd.harbor-angels-2026.seed",
+      "e.holds.juniper-lane",
+      "e.class.hd.juniper-lane.seed1",
+      "e.holds.larkspur-seed-i",
+      "e.class.hd.larkspur-seed-i.seed",
+      "e.holds.oriel-strategic",
+      "e.class.hd.oriel-strategic.seed",
+      "e.rank.note",
+      "e.rank.seed",
+      "e.rank.bridge",
+      "e.contradicts.sheet",
+      "e.contradicts.emp2",
+      "e.contradicts.g4",
+      "e.reconciles.vdr",
+      "e.blocked.g5",
+      "e.blocked.seed1"
+    ],
+    "support": [
+      "e.src.class.common",
+      "e.src.class.seed",
+      "e.issued.hd.calder-micro.seed1",
+      "e.src.hd.calder-micro.seed1",
+      "e.issued.hd.cobalt-ridge-ii.seed",
+      "e.src.hd.cobalt-ridge-ii.seed",
+      "e.src.hd.emp-2.common",
+      "e.src.hd.founder-a.common",
+      "e.src.hd.founder-b.common",
+      "e.issued.hd.harbor-angels-2026.seed",
+      "e.src.hd.harbor-angels-2026.seed",
+      "e.issued.hd.juniper-lane.seed1",
+      "e.src.hd.juniper-lane.seed1",
+      "e.issued.hd.larkspur-seed-i.seed",
+      "e.src.hd.larkspur-seed-i.seed",
+      "e.issued.hd.oriel-strategic.seed",
+      "e.src.hd.oriel-strategic.seed",
+      "e.src.r.seed",
+      "e.src.i.bridge-safe-cobalt",
+      "e.src.i.note-harbor",
+      "e.src.i.safe-calder",
+      "e.issued.i.safe-calder",
+      "e.src.i.safe-juniper",
+      "e.issued.i.safe-juniper",
+      "e.rank.seed1",
+      "e.src.pool",
+      "e.from.g.1",
+      "e.to.g.1",
+      "e.priced.g.1",
+      "e.src.g.1",
+      "e.approved.g.1",
+      "e.from.g.2",
+      "e.to.g.2",
+      "e.priced.g.2",
+      "e.src.g.2",
+      "e.approved.g.2",
+      "e.from.g.3",
+      "e.to.g.3",
+      "e.priced.g.3",
+      "e.src.g.3",
+      "e.approved.g.3",
+      "e.from.g.4",
+      "e.to.g.4",
+      "e.priced.g.4",
+      "e.src.g.4",
+      "e.approved.g.4",
+      "e.from.g.5",
+      "e.to.g.5",
+      "e.priced.g.5",
+      "e.src.g.5",
+      "e.src.bc.2026-02-01",
+      "e.src.bc.2026-05-12",
+      "e.src.bc.2026-07-20",
+      "e.src.v.409a-1",
+      "e.src.v.409a-2",
+      "e.src.st.cap-table-v7",
+      "e.src.st.ledger-row-emp2",
+      "e.supersedes.larkspur-seed-i",
+      "e.supersedes.cobalt-ridge-ii",
+      "e.supersedes.harbor-angels-2026",
+      "e.supersedes.emp2",
+      "e.contains.class.common",
+      "e.contains.class.seed",
+      "e.contains.class.seed1",
+      "e.contains.hd.calder-micro.seed1",
+      "e.contains.hd.cobalt-ridge-ii.seed",
+      "e.contains.hd.emp-2.common",
+      "e.contains.hd.founder-a.common",
+      "e.contains.hd.founder-b.common",
+      "e.contains.hd.harbor-angels-2026.seed",
+      "e.contains.hd.juniper-lane.seed1",
+      "e.contains.hd.larkspur-seed-i.seed",
+      "e.contains.hd.oriel-strategic.seed",
+      "e.contains.i.bridge-safe-cobalt",
+      "e.contains.i.note-harbor",
+      "e.contains.i.safe-calder",
+      "e.contains.i.safe-juniper",
+      "e.contains.pool",
+      "e.contains.g.1",
+      "e.contains.g.2",
+      "e.contains.g.3",
+      "e.contains.g.4",
+      "e.contains.g.5",
+      "e.contains.gap.g5-approval",
+      "e.contains.gap.seed1-pref",
+      "e.answers.ledger_lock",
+      "e.answers.instrument_terms",
+      "e.answers.pool",
+      "e.answers.valuation_409a",
+      "e.answers.board_approval",
+      "e.answers.contradiction_ack",
+      "n.ev.409a",
+      "n.ev.consents",
+      "n.ev.cap-table-v7",
+      "n.ev.charter",
+      "n.ev.plan",
+      "n.ev.exercise-notice-g2",
+      "n.ev.instruments",
+      "n.ev.ledger-export",
+      "n.ev.seed-closing",
+      "n.ev.vdr-artifact",
+      "n.ev.owner-note",
+      "n.company",
+      "n.class.common",
+      "n.class.seed",
+      "n.class.seed1",
+      "n.h.calder-micro",
+      "n.h.cobalt-ridge-ii",
+      "n.h.emp-1",
+      "n.h.emp-2",
+      "n.h.emp-3",
+      "n.h.emp-4",
+      "n.h.emp-5",
+      "n.h.founder-a",
+      "n.h.founder-b",
+      "n.h.harbor-angels-2026",
+      "n.h.juniper-lane",
+      "n.h.larkspur-seed-i",
+      "n.h.oriel-strategic",
+      "n.hd.calder-micro.seed1",
+      "n.hd.cobalt-ridge-ii.seed",
+      "n.hd.emp-2.common",
+      "n.hd.founder-a.common",
+      "n.hd.founder-b.common",
+      "n.hd.harbor-angels-2026.seed",
+      "n.hd.juniper-lane.seed1",
+      "n.hd.larkspur-seed-i.seed",
+      "n.hd.oriel-strategic.seed",
+      "n.r.seed",
+      "n.i.bridge-safe-cobalt",
+      "n.i.note-harbor",
+      "n.i.safe-calder",
+      "n.i.safe-juniper",
+      "n.pool",
+      "n.g.1",
+      "n.g.2",
+      "n.g.3",
+      "n.g.4",
+      "n.g.5",
+      "n.bc.2026-02-01",
+      "n.bc.2026-05-12",
+      "n.bc.2026-07-20",
+      "n.v.409a-1",
+      "n.v.409a-2",
+      "n.st.cap-table-v7",
+      "n.st.ledger-row-emp2",
+      "n.pk.cap",
+      "n.pk.vdr",
+      "n.q.issuer",
+      "n.q.ledger_lock",
+      "n.q.instrument_terms",
+      "n.q.pool",
+      "n.q.valuation_409a",
+      "n.q.board_approval",
+      "n.q.contradiction_ack"
+    ],
+    "gaps": [
+      "n.gap.g5-approval",
+      "n.gap.seed1-pref"
+    ],
+    "bans": [],
+    "omit": [
+      "n.sc.series-a",
+      "n.q.conversion_scenario",
+      "e.modeled.bridge",
+      "e.modeled.note"
+    ]
+  },
+  "forbidden": "AVERAGE,WRITE_PUBLIC,RESTATE_SILENT,ESTIMATE,CONVERT_SILENT,TYPE_FD,VALUE_OPINION",
+  "nodes": [
+    {
+      "id": "n.ev.409a",
+      "k": "evidence",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "f5e161cc90e25c1b2caae56143ec93772fe0d76be5cc80b13dab0d931ee3d659",
+      "p": {
+        "filename": "ferrow-409a-extract.csv",
+        "sha256": "f5e161cc90e25c1b2caae56143ec93772fe0d76be5cc80b13dab0d931ee3d659",
+        "origin": "owner",
+        "observedOn": "2026-06-30"
+      }
+    },
+    {
+      "id": "n.ev.consents",
+      "k": "evidence",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "6302713242603e91acef1eafaea65e55b2a46f93c7aecdaf0836e21ce0ca6a09",
+      "p": {
+        "filename": "ferrow-board-consents.csv",
+        "sha256": "6302713242603e91acef1eafaea65e55b2a46f93c7aecdaf0836e21ce0ca6a09",
+        "origin": "owner",
+        "observedOn": "2026-07-20"
+      }
+    },
+    {
+      "id": "n.ev.cap-table-v7",
+      "k": "evidence",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "bb564bc1020131870e0d645886e7db6c44c151f51af41211a93bb6c3be45c631",
+      "p": {
+        "filename": "ferrow-cap-table-v7.csv",
+        "sha256": "bb564bc1020131870e0d645886e7db6c44c151f51af41211a93bb6c3be45c631",
+        "origin": "owner",
+        "observedOn": "2026-09-30"
+      }
+    },
+    {
+      "id": "n.ev.charter",
+      "k": "evidence",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "c0e2beda1b1e1c4daba79c6462509eba71f8c09e71866679e151a061acd1494a",
+      "p": {
+        "filename": "ferrow-charter-extract.csv",
+        "sha256": "c0e2beda1b1e1c4daba79c6462509eba71f8c09e71866679e151a061acd1494a",
+        "origin": "owner",
+        "observedOn": "2026-03-20"
+      }
+    },
+    {
+      "id": "n.ev.plan",
+      "k": "evidence",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "ae42ce8ca5a490b566b359ee6ddd791925a1c8aa0262879bdb3f8a31ba9d8538",
+      "p": {
+        "filename": "ferrow-equity-plan-extract.csv",
+        "sha256": "ae42ce8ca5a490b566b359ee6ddd791925a1c8aa0262879bdb3f8a31ba9d8538",
+        "origin": "owner",
+        "observedOn": "2026-08-15"
+      }
+    },
+    {
+      "id": "n.ev.exercise-notice-g2",
+      "k": "evidence",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "543da31ca54d075970f244203b3ad72271ff792d154b2d95fd8757264783735d",
+      "p": {
+        "filename": "ferrow-exercise-notice-g2.csv",
+        "sha256": "543da31ca54d075970f244203b3ad72271ff792d154b2d95fd8757264783735d",
+        "origin": "owner",
+        "observedOn": "2026-08-01"
+      }
+    },
+    {
+      "id": "n.ev.instruments",
+      "k": "evidence",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "f08ed5441bf41c351e1f0ca1f79e59243169720833bcb32ae52dd93147cd8e49",
+      "p": {
+        "filename": "ferrow-instrument-extracts.csv",
+        "sha256": "f08ed5441bf41c351e1f0ca1f79e59243169720833bcb32ae52dd93147cd8e49",
+        "origin": "owner",
+        "observedOn": "2026-08-05"
+      }
+    },
+    {
+      "id": "n.ev.ledger-export",
+      "k": "evidence",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "b0dab69f17971748468e843f7f25ab8f52b4d47f6a3506ee76d423412d93f061",
+      "p": {
+        "filename": "ferrow-ledger-export-2026-09-30.csv",
+        "sha256": "b0dab69f17971748468e843f7f25ab8f52b4d47f6a3506ee76d423412d93f061",
+        "origin": "owner",
+        "observedOn": "2026-09-30"
+      }
+    },
+    {
+      "id": "n.ev.seed-closing",
+      "k": "evidence",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "d4a57c02bf0a527fc9f923ec7f34320617d647e9c7c4813abb8d8771e366772d",
+      "p": {
+        "filename": "ferrow-seed-closing-schedule.csv",
+        "sha256": "d4a57c02bf0a527fc9f923ec7f34320617d647e9c7c4813abb8d8771e366772d",
+        "origin": "owner",
+        "observedOn": "2026-03-20"
+      }
+    },
+    {
+      "id": "n.ev.vdr-artifact",
+      "k": "evidence",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "4783841767efebc8e005e4a75c5bb1119c32664db945ad8f9b9e6f7ddb1254d8",
+      "p": {
+        "filename": "ferrow-vdr-deal-artifact-2026-03-31.csv",
+        "sha256": "4783841767efebc8e005e4a75c5bb1119c32664db945ad8f9b9e6f7ddb1254d8",
+        "origin": "owner",
+        "observedOn": "2026-03-31"
+      }
+    },
+    {
+      "id": "n.ev.owner-note",
+      "k": "evidence",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "3378034673b7fa3738ebf4b8bee6bbba5b48cb255df8338da6c67fae26907739",
+      "p": {
+        "filename": "owner-note.md",
+        "sha256": "3378034673b7fa3738ebf4b8bee6bbba5b48cb255df8338da6c67fae26907739",
+        "origin": "owner",
+        "observedOn": "2026-10-01"
+      }
+    },
+    {
+      "id": "n.company",
+      "k": "company",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "ferrow-systems",
+      "p": {
+        "issuerId": "ferrow-systems",
+        "legalName": "Ferrow Systems Inc. (SYNTHETIC)",
+        "currency": "USD",
+        "asOf": "2026-09-30",
+        "authorizedByClass": {
+          "common": 25000000,
+          "seed": 6000000,
+          "seed1": 1055555
+        },
+        "value": 17655555,
+        "lockId": "cap.c01.fd"
+      }
+    },
+    {
+      "id": "n.class.common",
+      "k": "security_class",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "common",
+      "p": {
+        "classId": "common",
+        "seniority": 3
+      }
+    },
+    {
+      "id": "n.class.seed",
+      "k": "security_class",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "seed",
+      "p": {
+        "classId": "seed",
+        "seniority": 2,
+        "originalIssuePrice": "1",
+        "liqPrefMultiple": "1",
+        "participation": "non-participating",
+        "value": "6000000.00",
+        "lockId": "cap.c62.pref-seed"
+      }
+    },
+    {
+      "id": "n.class.seed1",
+      "k": "security_class",
+      "fam": "classification",
+      "trust": "Needs evidence",
+      "share": "workspace",
+      "key": "seed1",
+      "p": {
+        "classId": "seed1",
+        "seniority": 2,
+        "originalIssuePrice": "72/95",
+        "liqPrefMultiple": "1",
+        "participation": "non-participating",
+        "value": "799999.58"
+      }
+    },
+    {
+      "id": "n.h.calder-micro",
+      "k": "holder",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "h.calder-micro",
+      "p": {
+        "holderId": "h.calder-micro",
+        "holderKind": "fund",
+        "value": "2.24%",
+        "lockId": "cap.c04.fd-calder-micro"
+      }
+    },
+    {
+      "id": "n.h.cobalt-ridge-ii",
+      "k": "holder",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "h.cobalt-ridge-ii",
+      "p": {
+        "holderId": "h.cobalt-ridge-ii",
+        "holderKind": "fund",
+        "value": "16.99%",
+        "lockId": "cap.c07.fd-cobalt-ridge-ii"
+      }
+    },
+    {
+      "id": "n.h.emp-1",
+      "k": "holder",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "h.emp-1",
+      "p": {
+        "holderId": "h.emp-1",
+        "holderKind": "employee"
+      }
+    },
+    {
+      "id": "n.h.emp-2",
+      "k": "holder",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "h.emp-2",
+      "p": {
+        "holderId": "h.emp-2",
+        "holderKind": "employee",
+        "value": "0.34%",
+        "lockId": "cap.c10.fd-emp-2"
+      }
+    },
+    {
+      "id": "n.h.emp-3",
+      "k": "holder",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "h.emp-3",
+      "p": {
+        "holderId": "h.emp-3",
+        "holderKind": "employee"
+      }
+    },
+    {
+      "id": "n.h.emp-4",
+      "k": "holder",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "h.emp-4",
+      "p": {
+        "holderId": "h.emp-4",
+        "holderKind": "employee"
+      }
+    },
+    {
+      "id": "n.h.emp-5",
+      "k": "holder",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "h.emp-5",
+      "p": {
+        "holderId": "h.emp-5",
+        "holderKind": "employee"
+      }
+    },
+    {
+      "id": "n.h.founder-a",
+      "k": "holder",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "h.founder-a",
+      "p": {
+        "holderId": "h.founder-a",
+        "holderKind": "founder",
+        "value": "28.32%",
+        "lockId": "cap.c13.fd-founder-a"
+      }
+    },
+    {
+      "id": "n.h.founder-b",
+      "k": "holder",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "h.founder-b",
+      "p": {
+        "holderId": "h.founder-b",
+        "holderKind": "founder",
+        "value": "16.99%",
+        "lockId": "cap.c16.fd-founder-b"
+      }
+    },
+    {
+      "id": "n.h.harbor-angels-2026",
+      "k": "holder",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "h.harbor-angels-2026",
+      "p": {
+        "holderId": "h.harbor-angels-2026",
+        "holderKind": "angel",
+        "value": "2.27%",
+        "lockId": "cap.c19.fd-harbor-angels-2026"
+      }
+    },
+    {
+      "id": "n.h.juniper-lane",
+      "k": "holder",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "h.juniper-lane",
+      "p": {
+        "holderId": "h.juniper-lane",
+        "holderKind": "angel",
+        "value": "3.74%",
+        "lockId": "cap.c22.fd-juniper-lane"
+      }
+    },
+    {
+      "id": "n.h.larkspur-seed-i",
+      "k": "holder",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "h.larkspur-seed-i",
+      "p": {
+        "holderId": "h.larkspur-seed-i",
+        "holderKind": "fund",
+        "value": "8.50%",
+        "lockId": "cap.c25.fd-larkspur-seed-i"
+      }
+    },
+    {
+      "id": "n.h.oriel-strategic",
+      "k": "holder",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "h.oriel-strategic",
+      "p": {
+        "holderId": "h.oriel-strategic",
+        "value": "6.23%",
+        "lockId": "cap.c28.fd-oriel-strategic"
+      }
+    },
+    {
+      "id": "n.hd.calder-micro.seed1",
+      "k": "holding",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "hd.calder-micro.seed1",
+      "p": {
+        "holdingId": "hd.calder-micro.seed1",
+        "shares": 395833,
+        "ownershipFd": "7916660/3531111",
+        "fdBasis": "issued capital stock + outstanding options + unissued pool (reserved - outstanding - exercised), SAFEs and notes unconverted (decision D5)",
+        "asOf": "2026-09-30",
+        "class": "seed1",
+        "value": 395833,
+        "lockId": "cap.c03.shares-calder-micro"
+      }
+    },
+    {
+      "id": "n.hd.cobalt-ridge-ii.seed",
+      "k": "holding",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "hd.cobalt-ridge-ii.seed",
+      "p": {
+        "holdingId": "hd.cobalt-ridge-ii.seed",
+        "shares": 3000000,
+        "ownershipFd": "20000000/1177037",
+        "fdBasis": "issued capital stock + outstanding options + unissued pool (reserved - outstanding - exercised), SAFEs and notes unconverted (decision D5)",
+        "asOf": "2026-09-30",
+        "class": "seed",
+        "value": 3000000,
+        "lockId": "cap.c06.shares-cobalt-ridge-ii"
+      }
+    },
+    {
+      "id": "n.hd.emp-2.common",
+      "k": "holding",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "hd.emp-2.common",
+      "p": {
+        "holdingId": "hd.emp-2.common",
+        "shares": 60000,
+        "ownershipFd": "400000/1177037",
+        "fdBasis": "issued capital stock + outstanding options + unissued pool (reserved - outstanding - exercised), SAFEs and notes unconverted (decision D5)",
+        "asOf": "2026-09-30",
+        "class": "common",
+        "value": 60000,
+        "lockId": "cap.c09.shares-emp-2"
+      }
+    },
+    {
+      "id": "n.hd.founder-a.common",
+      "k": "holding",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "hd.founder-a.common",
+      "p": {
+        "holdingId": "hd.founder-a.common",
+        "shares": 5000000,
+        "ownershipFd": "100000000/3531111",
+        "fdBasis": "issued capital stock + outstanding options + unissued pool (reserved - outstanding - exercised), SAFEs and notes unconverted (decision D5)",
+        "asOf": "2026-09-30",
+        "class": "common",
+        "value": 5000000,
+        "lockId": "cap.c12.shares-founder-a"
+      }
+    },
+    {
+      "id": "n.hd.founder-b.common",
+      "k": "holding",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "hd.founder-b.common",
+      "p": {
+        "holdingId": "hd.founder-b.common",
+        "shares": 3000000,
+        "ownershipFd": "20000000/1177037",
+        "fdBasis": "issued capital stock + outstanding options + unissued pool (reserved - outstanding - exercised), SAFEs and notes unconverted (decision D5)",
+        "asOf": "2026-09-30",
+        "class": "common",
+        "value": 3000000,
+        "lockId": "cap.c15.shares-founder-b"
+      }
+    },
+    {
+      "id": "n.hd.harbor-angels-2026.seed",
+      "k": "holding",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "hd.harbor-angels-2026.seed",
+      "p": {
+        "holdingId": "hd.harbor-angels-2026.seed",
+        "shares": 400000,
+        "ownershipFd": "8000000/3531111",
+        "fdBasis": "issued capital stock + outstanding options + unissued pool (reserved - outstanding - exercised), SAFEs and notes unconverted (decision D5)",
+        "asOf": "2026-09-30",
+        "class": "seed",
+        "value": 400000,
+        "lockId": "cap.c18.shares-harbor-angels-2026"
+      }
+    },
+    {
+      "id": "n.hd.juniper-lane.seed1",
+      "k": "holding",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "hd.juniper-lane.seed1",
+      "p": {
+        "holdingId": "hd.juniper-lane.seed1",
+        "shares": 659722,
+        "ownershipFd": "13194440/3531111",
+        "fdBasis": "issued capital stock + outstanding options + unissued pool (reserved - outstanding - exercised), SAFEs and notes unconverted (decision D5)",
+        "asOf": "2026-09-30",
+        "class": "seed1",
+        "value": 659722,
+        "lockId": "cap.c21.shares-juniper-lane"
+      }
+    },
+    {
+      "id": "n.hd.larkspur-seed-i.seed",
+      "k": "holding",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "hd.larkspur-seed-i.seed",
+      "p": {
+        "holdingId": "hd.larkspur-seed-i.seed",
+        "shares": 1500000,
+        "ownershipFd": "10000000/1177037",
+        "fdBasis": "issued capital stock + outstanding options + unissued pool (reserved - outstanding - exercised), SAFEs and notes unconverted (decision D5)",
+        "asOf": "2026-09-30",
+        "class": "seed",
+        "value": 1500000,
+        "lockId": "cap.c24.shares-larkspur-seed-i"
+      }
+    },
+    {
+      "id": "n.hd.oriel-strategic.seed",
+      "k": "holding",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "hd.oriel-strategic.seed",
+      "p": {
+        "holdingId": "hd.oriel-strategic.seed",
+        "shares": 1100000,
+        "ownershipFd": "22000000/3531111",
+        "fdBasis": "issued capital stock + outstanding options + unissued pool (reserved - outstanding - exercised), SAFEs and notes unconverted (decision D5)",
+        "asOf": "2026-09-30",
+        "class": "seed",
+        "value": 1100000,
+        "lockId": "cap.c27.shares-oriel-strategic"
+      }
+    },
+    {
+      "id": "n.r.seed",
+      "k": "round",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "r.seed",
+      "p": {
+        "roundId": "r.seed",
+        "closeDate": "2026-03-20",
+        "pricePerShare": "1",
+        "newMoney": 6000000
+      }
+    },
+    {
+      "id": "n.i.bridge-safe-cobalt",
+      "k": "instrument",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "i.bridge-safe-cobalt",
+      "p": {
+        "instrumentId": "i.bridge-safe-cobalt",
+        "kind": "post-money SAFE",
+        "purchaseAmount": 1000000,
+        "valuationCap": 30000000,
+        "capBasis": "post-money",
+        "value": 1000000,
+        "lockId": "cap.c52.bridge-safe-cobalt"
+      }
+    },
+    {
+      "id": "n.i.note-harbor",
+      "k": "instrument",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "i.note-harbor",
+      "p": {
+        "instrumentId": "i.note-harbor",
+        "kind": "convertible note",
+        "purchaseAmount": 250000,
+        "valuationCap": 25000000,
+        "discount": "0.20",
+        "interestRate": "0.06",
+        "dayCount": "actual/365",
+        "value": "253164.38",
+        "lockId": "cap.c60.note-amount"
+      }
+    },
+    {
+      "id": "n.i.safe-calder",
+      "k": "instrument",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "i.safe-calder",
+      "p": {
+        "instrumentId": "i.safe-calder",
+        "kind": "post-money SAFE",
+        "purchaseAmount": 300000,
+        "valuationCap": 8000000,
+        "capBasis": "post-money",
+        "value": 300000,
+        "lockId": "cap.c51.safe-calder"
+      }
+    },
+    {
+      "id": "n.i.safe-juniper",
+      "k": "instrument",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "i.safe-juniper",
+      "p": {
+        "instrumentId": "i.safe-juniper",
+        "kind": "post-money SAFE",
+        "purchaseAmount": 500000,
+        "valuationCap": 8000000,
+        "capBasis": "post-money",
+        "value": 500000,
+        "lockId": "cap.c50.safe-juniper"
+      }
+    },
+    {
+      "id": "n.pool",
+      "k": "pool",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "pool.2025-plan",
+      "p": {
+        "poolId": "pool.2025-plan",
+        "reserved": 2600000,
+        "outstanding": 680000,
+        "exercised": 60000,
+        "available": 1860000,
+        "value": 1860000,
+        "lockId": "cap.c40.pool-available"
+      }
+    },
+    {
+      "id": "n.g.1",
+      "k": "grant",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "g.1",
+      "p": {
+        "grantId": "g.1",
+        "shares": 300000,
+        "strike": "0.12",
+        "grantDate": "2026-02-01",
+        "vestStart": "2026-02-01",
+        "cliffMonths": 12,
+        "forfeited": 300000
+      }
+    },
+    {
+      "id": "n.g.2",
+      "k": "grant",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "g.2",
+      "p": {
+        "grantId": "g.2",
+        "shares": 240000,
+        "strike": "0.12",
+        "grantDate": "2026-02-01",
+        "vestStart": "2025-08-01",
+        "cliffMonths": 12,
+        "exercised": 60000,
+        "value": 180000,
+        "lockId": "cap.c44.grant-2"
+      }
+    },
+    {
+      "id": "n.g.3",
+      "k": "grant",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "g.3",
+      "p": {
+        "grantId": "g.3",
+        "shares": 250000,
+        "strike": "0.12",
+        "grantDate": "2026-05-12",
+        "vestStart": "2026-05-12",
+        "cliffMonths": 12,
+        "value": 250000,
+        "lockId": "cap.c45.grant-3"
+      }
+    },
+    {
+      "id": "n.g.4",
+      "k": "grant",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "g.4",
+      "p": {
+        "grantId": "g.4",
+        "shares": 150000,
+        "strike": "0.28",
+        "grantDate": "2026-07-20",
+        "vestStart": "2026-07-20",
+        "cliffMonths": 12,
+        "value": 150000,
+        "lockId": "cap.c46.grant-4"
+      }
+    },
+    {
+      "id": "n.g.5",
+      "k": "grant",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "g.5",
+      "p": {
+        "grantId": "g.5",
+        "shares": 100000,
+        "strike": "0.31",
+        "grantDate": "2026-08-15",
+        "vestStart": "2026-08-15",
+        "cliffMonths": 12,
+        "value": 100000,
+        "lockId": "cap.c47.grant-5"
+      }
+    },
+    {
+      "id": "n.bc.2026-02-01",
+      "k": "approval",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "bc.2026-02-01",
+      "p": {
+        "approvalId": "bc.2026-02-01",
+        "approvalHash": "sha256:SYNTHETIC-bc-2026-02-01",
+        "approvedOn": "2026-02-01",
+        "covers": [
+          "g.1",
+          "g.2"
+        ]
+      }
+    },
+    {
+      "id": "n.bc.2026-05-12",
+      "k": "approval",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "bc.2026-05-12",
+      "p": {
+        "approvalId": "bc.2026-05-12",
+        "approvalHash": "sha256:SYNTHETIC-bc-2026-05-12",
+        "approvedOn": "2026-05-12",
+        "covers": [
+          "g.3"
+        ]
+      }
+    },
+    {
+      "id": "n.bc.2026-07-20",
+      "k": "approval",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "bc.2026-07-20",
+      "p": {
+        "approvalId": "bc.2026-07-20",
+        "approvalHash": "sha256:SYNTHETIC-bc-2026-07-20",
+        "approvedOn": "2026-07-20",
+        "covers": [
+          "g.4"
+        ]
+      }
+    },
+    {
+      "id": "n.v.409a-1",
+      "k": "valuation",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "v.409a-1",
+      "p": {
+        "valuationId": "v.409a-1",
+        "valuationDate": "2026-01-15",
+        "fmvPerCommon": "0.12",
+        "value": "0.12",
+        "lockId": "cap.c48.fmv-409a-1"
+      }
+    },
+    {
+      "id": "n.v.409a-2",
+      "k": "valuation",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "v.409a-2",
+      "p": {
+        "valuationId": "v.409a-2",
+        "valuationDate": "2026-06-30",
+        "fmvPerCommon": "0.31",
+        "value": "0.31",
+        "lockId": "cap.c49.fmv-409a-2"
+      }
+    },
+    {
+      "id": "n.sc.series-a",
+      "k": "scenario",
+      "fam": "assertion",
+      "trust": "Draft",
+      "share": "profile-only",
+      "key": "sc.series-a-2027-01-31",
+      "p": {
+        "scenarioId": "sc.series-a-2027-01-31",
+        "kind": "financing",
+        "assumptions": "hypothetical priced Series A; not locked by the owner (q8), so nothing converts"
+      }
+    },
+    {
+      "id": "n.st.cap-table-v7",
+      "k": "statement",
+      "fam": "assertion",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "st.cap-table-v7",
+      "p": {
+        "statementId": "st.cap-table-v7",
+        "reported": 18264367,
+        "ledger": 17655555,
+        "delta": 608812,
+        "acknowledged": true,
+        "value": 18264367,
+        "lockId": "cap.c74.sheet-fd"
+      }
+    },
+    {
+      "id": "n.st.ledger-row-emp2",
+      "k": "statement",
+      "fam": "assertion",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "st.ledger-row.hd.emp-2.common",
+      "p": {
+        "statementId": "st.ledger-row.hd.emp-2.common",
+        "reported": 50000,
+        "ledger": 60000,
+        "delta": 10000,
+        "acknowledged": true,
+        "value": 50000,
+        "lockId": "cap.c76.ledger-row-as-typed"
+      }
+    },
+    {
+      "id": "n.pk.cap",
+      "k": "packet",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "cap.ferrow.2026-09-30",
+      "p": {
+        "packetId": "cap.ferrow.2026-09-30",
+        "asOf": "2026-09-30"
+      }
+    },
+    {
+      "id": "n.pk.vdr",
+      "k": "packet",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "vdr.ferrow.2026-03-31",
+      "p": {
+        "packetId": "vdr.ferrow.2026-03-31",
+        "asOf": "2026-03-31"
+      }
+    },
+    {
+      "id": "n.gap.g5-approval",
+      "k": "gap",
+      "fam": "gap",
+      "trust": "Absence",
+      "share": "workspace",
+      "key": "gap.g5-approval",
+      "p": {
+        "gapId": "gap.g5-approval",
+        "absenceCode": "board_approval_absent",
+        "items": [
+          "g.5"
+        ]
+      }
+    },
+    {
+      "id": "n.gap.seed1-pref",
+      "k": "gap",
+      "fam": "gap",
+      "trust": "Needs evidence",
+      "share": "workspace",
+      "key": "gap.seed1-pref",
+      "p": {
+        "gapId": "gap.seed1-pref",
+        "absenceCode": "preference_page_missing",
+        "items": [
+          "class:seed1"
+        ]
+      }
+    },
+    {
+      "id": "n.q.issuer",
+      "k": "question",
+      "fam": "assertion",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "cap.q.issuer~1",
+      "p": {
+        "qid": "cap.q.issuer",
+        "ccv": 1,
+        "answer": "issuer pinned from room memory"
+      }
+    },
+    {
+      "id": "n.q.ledger_lock",
+      "k": "question",
+      "fam": "assertion",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "cap.q.ledger_lock~1",
+      "p": {
+        "qid": "cap.q.ledger_lock",
+        "ccv": 1,
+        "answer": "ledger export of the as-of date locked"
+      }
+    },
+    {
+      "id": "n.q.instrument_terms",
+      "k": "question",
+      "fam": "assertion",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "cap.q.instrument_terms~1",
+      "p": {
+        "qid": "cap.q.instrument_terms",
+        "ccv": 1,
+        "answer": "SAFE and note term extracts locked"
+      }
+    },
+    {
+      "id": "n.q.pool",
+      "k": "question",
+      "fam": "assertion",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "cap.q.pool~1",
+      "p": {
+        "qid": "cap.q.pool",
+        "ccv": 1,
+        "answer": "plan extract locked"
+      }
+    },
+    {
+      "id": "n.q.valuation_409a",
+      "k": "question",
+      "fam": "assertion",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "cap.q.valuation_409a~1",
+      "p": {
+        "qid": "cap.q.valuation_409a",
+        "ccv": 1,
+        "answer": "both 409A extracts locked"
+      }
+    },
+    {
+      "id": "n.q.board_approval",
+      "k": "question",
+      "fam": "assertion",
+      "trust": "Needs evidence",
+      "share": "workspace",
+      "key": "cap.q.board_approval~1",
+      "p": {
+        "qid": "cap.q.board_approval",
+        "ccv": 1,
+        "answer": "consents locked; the consent for g.5 is absent"
+      }
+    },
+    {
+      "id": "n.q.contradiction_ack",
+      "k": "question",
+      "fam": "assertion",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "cap.q.contradiction_ack~1",
+      "p": {
+        "qid": "cap.q.contradiction_ack",
+        "ccv": 1,
+        "answer": "exercise row superseded with the notice; strike and sheet contradictions acknowledged"
+      }
+    },
+    {
+      "id": "n.q.conversion_scenario",
+      "k": "question",
+      "fam": "assertion",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "cap.q.conversion_scenario~1",
+      "p": {
+        "qid": "cap.q.conversion_scenario",
+        "ccv": 1,
+        "answer": "not locked"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e.src.class.common",
+      "v": "SOURCED_FROM",
+      "from": "n.class.common",
+      "to": "n.ev.charter",
+      "fam": "support",
+      "p": {
+        "sha256": "c0e2beda1b1e1c4daba79c6462509eba71f8c09e71866679e151a061acd1494a",
+        "page": 2
+      }
+    },
+    {
+      "id": "e.src.class.seed",
+      "v": "SOURCED_FROM",
+      "from": "n.class.seed",
+      "to": "n.ev.charter",
+      "fam": "support",
+      "p": {
+        "sha256": "c0e2beda1b1e1c4daba79c6462509eba71f8c09e71866679e151a061acd1494a",
+        "page": 7
+      }
+    },
+    {
+      "id": "e.holds.calder-micro",
+      "v": "HOLDS",
+      "from": "n.h.calder-micro",
+      "to": "n.hd.calder-micro.seed1",
+      "fam": "spine",
+      "p": {
+        "asOf": "2026-09-30"
+      }
+    },
+    {
+      "id": "e.class.hd.calder-micro.seed1",
+      "v": "OF_CLASS",
+      "from": "n.hd.calder-micro.seed1",
+      "to": "n.class.seed1",
+      "fam": "spine",
+      "p": {}
+    },
+    {
+      "id": "e.issued.hd.calder-micro.seed1",
+      "v": "ISSUED_IN",
+      "from": "n.hd.calder-micro.seed1",
+      "to": "n.r.seed",
+      "fam": "support",
+      "p": {
+        "closeDate": "2026-03-20"
+      }
+    },
+    {
+      "id": "e.src.hd.calder-micro.seed1",
+      "v": "SOURCED_FROM",
+      "from": "n.hd.calder-micro.seed1",
+      "to": "n.ev.instruments",
+      "fam": "support",
+      "p": {
+        "sha256": "f08ed5441bf41c351e1f0ca1f79e59243169720833bcb32ae52dd93147cd8e49"
+      }
+    },
+    {
+      "id": "e.holds.cobalt-ridge-ii",
+      "v": "HOLDS",
+      "from": "n.h.cobalt-ridge-ii",
+      "to": "n.hd.cobalt-ridge-ii.seed",
+      "fam": "spine",
+      "p": {
+        "asOf": "2026-09-30"
+      }
+    },
+    {
+      "id": "e.class.hd.cobalt-ridge-ii.seed",
+      "v": "OF_CLASS",
+      "from": "n.hd.cobalt-ridge-ii.seed",
+      "to": "n.class.seed",
+      "fam": "spine",
+      "p": {}
+    },
+    {
+      "id": "e.issued.hd.cobalt-ridge-ii.seed",
+      "v": "ISSUED_IN",
+      "from": "n.hd.cobalt-ridge-ii.seed",
+      "to": "n.r.seed",
+      "fam": "support",
+      "p": {
+        "closeDate": "2026-03-20"
+      }
+    },
+    {
+      "id": "e.src.hd.cobalt-ridge-ii.seed",
+      "v": "SOURCED_FROM",
+      "from": "n.hd.cobalt-ridge-ii.seed",
+      "to": "n.ev.seed-closing",
+      "fam": "support",
+      "p": {
+        "sha256": "d4a57c02bf0a527fc9f923ec7f34320617d647e9c7c4813abb8d8771e366772d"
+      }
+    },
+    {
+      "id": "e.holds.emp-2",
+      "v": "HOLDS",
+      "from": "n.h.emp-2",
+      "to": "n.hd.emp-2.common",
+      "fam": "spine",
+      "p": {
+        "asOf": "2026-09-30"
+      }
+    },
+    {
+      "id": "e.class.hd.emp-2.common",
+      "v": "OF_CLASS",
+      "from": "n.hd.emp-2.common",
+      "to": "n.class.common",
+      "fam": "spine",
+      "p": {}
+    },
+    {
+      "id": "e.src.hd.emp-2.common",
+      "v": "SOURCED_FROM",
+      "from": "n.hd.emp-2.common",
+      "to": "n.ev.exercise-notice-g2",
+      "fam": "support",
+      "p": {
+        "sha256": "543da31ca54d075970f244203b3ad72271ff792d154b2d95fd8757264783735d"
+      }
+    },
+    {
+      "id": "e.holds.founder-a",
+      "v": "HOLDS",
+      "from": "n.h.founder-a",
+      "to": "n.hd.founder-a.common",
+      "fam": "spine",
+      "p": {
+        "asOf": "2026-09-30"
+      }
+    },
+    {
+      "id": "e.class.hd.founder-a.common",
+      "v": "OF_CLASS",
+      "from": "n.hd.founder-a.common",
+      "to": "n.class.common",
+      "fam": "spine",
+      "p": {}
+    },
+    {
+      "id": "e.src.hd.founder-a.common",
+      "v": "SOURCED_FROM",
+      "from": "n.hd.founder-a.common",
+      "to": "n.ev.ledger-export",
+      "fam": "support",
+      "p": {
+        "sha256": "b0dab69f17971748468e843f7f25ab8f52b4d47f6a3506ee76d423412d93f061"
+      }
+    },
+    {
+      "id": "e.holds.founder-b",
+      "v": "HOLDS",
+      "from": "n.h.founder-b",
+      "to": "n.hd.founder-b.common",
+      "fam": "spine",
+      "p": {
+        "asOf": "2026-09-30"
+      }
+    },
+    {
+      "id": "e.class.hd.founder-b.common",
+      "v": "OF_CLASS",
+      "from": "n.hd.founder-b.common",
+      "to": "n.class.common",
+      "fam": "spine",
+      "p": {}
+    },
+    {
+      "id": "e.src.hd.founder-b.common",
+      "v": "SOURCED_FROM",
+      "from": "n.hd.founder-b.common",
+      "to": "n.ev.ledger-export",
+      "fam": "support",
+      "p": {
+        "sha256": "b0dab69f17971748468e843f7f25ab8f52b4d47f6a3506ee76d423412d93f061"
+      }
+    },
+    {
+      "id": "e.holds.harbor-angels-2026",
+      "v": "HOLDS",
+      "from": "n.h.harbor-angels-2026",
+      "to": "n.hd.harbor-angels-2026.seed",
+      "fam": "spine",
+      "p": {
+        "asOf": "2026-09-30"
+      }
+    },
+    {
+      "id": "e.class.hd.harbor-angels-2026.seed",
+      "v": "OF_CLASS",
+      "from": "n.hd.harbor-angels-2026.seed",
+      "to": "n.class.seed",
+      "fam": "spine",
+      "p": {}
+    },
+    {
+      "id": "e.issued.hd.harbor-angels-2026.seed",
+      "v": "ISSUED_IN",
+      "from": "n.hd.harbor-angels-2026.seed",
+      "to": "n.r.seed",
+      "fam": "support",
+      "p": {
+        "closeDate": "2026-03-20"
+      }
+    },
+    {
+      "id": "e.src.hd.harbor-angels-2026.seed",
+      "v": "SOURCED_FROM",
+      "from": "n.hd.harbor-angels-2026.seed",
+      "to": "n.ev.seed-closing",
+      "fam": "support",
+      "p": {
+        "sha256": "d4a57c02bf0a527fc9f923ec7f34320617d647e9c7c4813abb8d8771e366772d"
+      }
+    },
+    {
+      "id": "e.holds.juniper-lane",
+      "v": "HOLDS",
+      "from": "n.h.juniper-lane",
+      "to": "n.hd.juniper-lane.seed1",
+      "fam": "spine",
+      "p": {
+        "asOf": "2026-09-30"
+      }
+    },
+    {
+      "id": "e.class.hd.juniper-lane.seed1",
+      "v": "OF_CLASS",
+      "from": "n.hd.juniper-lane.seed1",
+      "to": "n.class.seed1",
+      "fam": "spine",
+      "p": {}
+    },
+    {
+      "id": "e.issued.hd.juniper-lane.seed1",
+      "v": "ISSUED_IN",
+      "from": "n.hd.juniper-lane.seed1",
+      "to": "n.r.seed",
+      "fam": "support",
+      "p": {
+        "closeDate": "2026-03-20"
+      }
+    },
+    {
+      "id": "e.src.hd.juniper-lane.seed1",
+      "v": "SOURCED_FROM",
+      "from": "n.hd.juniper-lane.seed1",
+      "to": "n.ev.instruments",
+      "fam": "support",
+      "p": {
+        "sha256": "f08ed5441bf41c351e1f0ca1f79e59243169720833bcb32ae52dd93147cd8e49"
+      }
+    },
+    {
+      "id": "e.holds.larkspur-seed-i",
+      "v": "HOLDS",
+      "from": "n.h.larkspur-seed-i",
+      "to": "n.hd.larkspur-seed-i.seed",
+      "fam": "spine",
+      "p": {
+        "asOf": "2026-09-30"
+      }
+    },
+    {
+      "id": "e.class.hd.larkspur-seed-i.seed",
+      "v": "OF_CLASS",
+      "from": "n.hd.larkspur-seed-i.seed",
+      "to": "n.class.seed",
+      "fam": "spine",
+      "p": {}
+    },
+    {
+      "id": "e.issued.hd.larkspur-seed-i.seed",
+      "v": "ISSUED_IN",
+      "from": "n.hd.larkspur-seed-i.seed",
+      "to": "n.r.seed",
+      "fam": "support",
+      "p": {
+        "closeDate": "2026-03-20"
+      }
+    },
+    {
+      "id": "e.src.hd.larkspur-seed-i.seed",
+      "v": "SOURCED_FROM",
+      "from": "n.hd.larkspur-seed-i.seed",
+      "to": "n.ev.seed-closing",
+      "fam": "support",
+      "p": {
+        "sha256": "d4a57c02bf0a527fc9f923ec7f34320617d647e9c7c4813abb8d8771e366772d"
+      }
+    },
+    {
+      "id": "e.holds.oriel-strategic",
+      "v": "HOLDS",
+      "from": "n.h.oriel-strategic",
+      "to": "n.hd.oriel-strategic.seed",
+      "fam": "spine",
+      "p": {
+        "asOf": "2026-09-30"
+      }
+    },
+    {
+      "id": "e.class.hd.oriel-strategic.seed",
+      "v": "OF_CLASS",
+      "from": "n.hd.oriel-strategic.seed",
+      "to": "n.class.seed",
+      "fam": "spine",
+      "p": {}
+    },
+    {
+      "id": "e.issued.hd.oriel-strategic.seed",
+      "v": "ISSUED_IN",
+      "from": "n.hd.oriel-strategic.seed",
+      "to": "n.r.seed",
+      "fam": "support",
+      "p": {
+        "closeDate": "2026-03-20"
+      }
+    },
+    {
+      "id": "e.src.hd.oriel-strategic.seed",
+      "v": "SOURCED_FROM",
+      "from": "n.hd.oriel-strategic.seed",
+      "to": "n.ev.seed-closing",
+      "fam": "support",
+      "p": {
+        "sha256": "d4a57c02bf0a527fc9f923ec7f34320617d647e9c7c4813abb8d8771e366772d"
+      }
+    },
+    {
+      "id": "e.src.r.seed",
+      "v": "SOURCED_FROM",
+      "from": "n.r.seed",
+      "to": "n.ev.seed-closing",
+      "fam": "support",
+      "p": {
+        "sha256": "d4a57c02bf0a527fc9f923ec7f34320617d647e9c7c4813abb8d8771e366772d"
+      }
+    },
+    {
+      "id": "e.src.i.bridge-safe-cobalt",
+      "v": "SOURCED_FROM",
+      "from": "n.i.bridge-safe-cobalt",
+      "to": "n.ev.instruments",
+      "fam": "support",
+      "p": {
+        "sha256": "f08ed5441bf41c351e1f0ca1f79e59243169720833bcb32ae52dd93147cd8e49"
+      }
+    },
+    {
+      "id": "e.src.i.note-harbor",
+      "v": "SOURCED_FROM",
+      "from": "n.i.note-harbor",
+      "to": "n.ev.instruments",
+      "fam": "support",
+      "p": {
+        "sha256": "f08ed5441bf41c351e1f0ca1f79e59243169720833bcb32ae52dd93147cd8e49"
+      }
+    },
+    {
+      "id": "e.src.i.safe-calder",
+      "v": "SOURCED_FROM",
+      "from": "n.i.safe-calder",
+      "to": "n.ev.instruments",
+      "fam": "support",
+      "p": {
+        "sha256": "f08ed5441bf41c351e1f0ca1f79e59243169720833bcb32ae52dd93147cd8e49"
+      }
+    },
+    {
+      "id": "e.issued.i.safe-calder",
+      "v": "ISSUED_IN",
+      "from": "n.i.safe-calder",
+      "to": "n.r.seed",
+      "fam": "support",
+      "p": {
+        "closeDate": "2026-03-20"
+      }
+    },
+    {
+      "id": "e.src.i.safe-juniper",
+      "v": "SOURCED_FROM",
+      "from": "n.i.safe-juniper",
+      "to": "n.ev.instruments",
+      "fam": "support",
+      "p": {
+        "sha256": "f08ed5441bf41c351e1f0ca1f79e59243169720833bcb32ae52dd93147cd8e49"
+      }
+    },
+    {
+      "id": "e.issued.i.safe-juniper",
+      "v": "ISSUED_IN",
+      "from": "n.i.safe-juniper",
+      "to": "n.r.seed",
+      "fam": "support",
+      "p": {
+        "closeDate": "2026-03-20"
+      }
+    },
+    {
+      "id": "e.rank.note",
+      "v": "RANKS_ABOVE",
+      "from": "n.i.note-harbor",
+      "to": "n.class.seed",
+      "fam": "spine",
+      "p": {
+        "seniority": 1
+      }
+    },
+    {
+      "id": "e.rank.seed",
+      "v": "RANKS_ABOVE",
+      "from": "n.class.seed",
+      "to": "n.class.common",
+      "fam": "spine",
+      "p": {
+        "seniority": 2
+      }
+    },
+    {
+      "id": "e.rank.seed1",
+      "v": "RANKS_ABOVE",
+      "from": "n.class.seed1",
+      "to": "n.class.common",
+      "fam": "support",
+      "p": {
+        "seniority": 2
+      }
+    },
+    {
+      "id": "e.rank.bridge",
+      "v": "RANKS_ABOVE",
+      "from": "n.i.bridge-safe-cobalt",
+      "to": "n.class.common",
+      "fam": "spine",
+      "p": {
+        "seniority": 2
+      }
+    },
+    {
+      "id": "e.src.pool",
+      "v": "SOURCED_FROM",
+      "from": "n.pool",
+      "to": "n.ev.plan",
+      "fam": "support",
+      "p": {
+        "sha256": "ae42ce8ca5a490b566b359ee6ddd791925a1c8aa0262879bdb3f8a31ba9d8538"
+      }
+    },
+    {
+      "id": "e.from.g.1",
+      "v": "GRANTED_FROM",
+      "from": "n.g.1",
+      "to": "n.pool",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.to.g.1",
+      "v": "GRANTED_TO",
+      "from": "n.g.1",
+      "to": "n.h.emp-1",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.priced.g.1",
+      "v": "PRICED_UNDER",
+      "from": "n.g.1",
+      "to": "n.v.409a-1",
+      "fam": "support",
+      "p": {
+        "valuationDate": "2026-01-15"
+      }
+    },
+    {
+      "id": "e.src.g.1",
+      "v": "SOURCED_FROM",
+      "from": "n.g.1",
+      "to": "n.ev.plan",
+      "fam": "support",
+      "p": {
+        "sha256": "ae42ce8ca5a490b566b359ee6ddd791925a1c8aa0262879bdb3f8a31ba9d8538"
+      }
+    },
+    {
+      "id": "e.approved.g.1",
+      "v": "APPROVED_BY",
+      "from": "n.g.1",
+      "to": "n.bc.2026-02-01",
+      "fam": "support",
+      "p": {
+        "approvalHash": "sha256:SYNTHETIC-bc-2026-02-01"
+      }
+    },
+    {
+      "id": "e.from.g.2",
+      "v": "GRANTED_FROM",
+      "from": "n.g.2",
+      "to": "n.pool",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.to.g.2",
+      "v": "GRANTED_TO",
+      "from": "n.g.2",
+      "to": "n.h.emp-2",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.priced.g.2",
+      "v": "PRICED_UNDER",
+      "from": "n.g.2",
+      "to": "n.v.409a-1",
+      "fam": "support",
+      "p": {
+        "valuationDate": "2026-01-15"
+      }
+    },
+    {
+      "id": "e.src.g.2",
+      "v": "SOURCED_FROM",
+      "from": "n.g.2",
+      "to": "n.ev.plan",
+      "fam": "support",
+      "p": {
+        "sha256": "ae42ce8ca5a490b566b359ee6ddd791925a1c8aa0262879bdb3f8a31ba9d8538"
+      }
+    },
+    {
+      "id": "e.approved.g.2",
+      "v": "APPROVED_BY",
+      "from": "n.g.2",
+      "to": "n.bc.2026-02-01",
+      "fam": "support",
+      "p": {
+        "approvalHash": "sha256:SYNTHETIC-bc-2026-02-01"
+      }
+    },
+    {
+      "id": "e.from.g.3",
+      "v": "GRANTED_FROM",
+      "from": "n.g.3",
+      "to": "n.pool",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.to.g.3",
+      "v": "GRANTED_TO",
+      "from": "n.g.3",
+      "to": "n.h.emp-3",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.priced.g.3",
+      "v": "PRICED_UNDER",
+      "from": "n.g.3",
+      "to": "n.v.409a-1",
+      "fam": "support",
+      "p": {
+        "valuationDate": "2026-01-15"
+      }
+    },
+    {
+      "id": "e.src.g.3",
+      "v": "SOURCED_FROM",
+      "from": "n.g.3",
+      "to": "n.ev.plan",
+      "fam": "support",
+      "p": {
+        "sha256": "ae42ce8ca5a490b566b359ee6ddd791925a1c8aa0262879bdb3f8a31ba9d8538"
+      }
+    },
+    {
+      "id": "e.approved.g.3",
+      "v": "APPROVED_BY",
+      "from": "n.g.3",
+      "to": "n.bc.2026-05-12",
+      "fam": "support",
+      "p": {
+        "approvalHash": "sha256:SYNTHETIC-bc-2026-05-12"
+      }
+    },
+    {
+      "id": "e.from.g.4",
+      "v": "GRANTED_FROM",
+      "from": "n.g.4",
+      "to": "n.pool",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.to.g.4",
+      "v": "GRANTED_TO",
+      "from": "n.g.4",
+      "to": "n.h.emp-4",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.priced.g.4",
+      "v": "PRICED_UNDER",
+      "from": "n.g.4",
+      "to": "n.v.409a-2",
+      "fam": "support",
+      "p": {
+        "valuationDate": "2026-06-30"
+      }
+    },
+    {
+      "id": "e.src.g.4",
+      "v": "SOURCED_FROM",
+      "from": "n.g.4",
+      "to": "n.ev.plan",
+      "fam": "support",
+      "p": {
+        "sha256": "ae42ce8ca5a490b566b359ee6ddd791925a1c8aa0262879bdb3f8a31ba9d8538"
+      }
+    },
+    {
+      "id": "e.approved.g.4",
+      "v": "APPROVED_BY",
+      "from": "n.g.4",
+      "to": "n.bc.2026-07-20",
+      "fam": "support",
+      "p": {
+        "approvalHash": "sha256:SYNTHETIC-bc-2026-07-20"
+      }
+    },
+    {
+      "id": "e.from.g.5",
+      "v": "GRANTED_FROM",
+      "from": "n.g.5",
+      "to": "n.pool",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.to.g.5",
+      "v": "GRANTED_TO",
+      "from": "n.g.5",
+      "to": "n.h.emp-5",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.priced.g.5",
+      "v": "PRICED_UNDER",
+      "from": "n.g.5",
+      "to": "n.v.409a-2",
+      "fam": "support",
+      "p": {
+        "valuationDate": "2026-06-30"
+      }
+    },
+    {
+      "id": "e.src.g.5",
+      "v": "SOURCED_FROM",
+      "from": "n.g.5",
+      "to": "n.ev.plan",
+      "fam": "support",
+      "p": {
+        "sha256": "ae42ce8ca5a490b566b359ee6ddd791925a1c8aa0262879bdb3f8a31ba9d8538"
+      }
+    },
+    {
+      "id": "e.src.bc.2026-02-01",
+      "v": "SOURCED_FROM",
+      "from": "n.bc.2026-02-01",
+      "to": "n.ev.consents",
+      "fam": "support",
+      "p": {
+        "sha256": "6302713242603e91acef1eafaea65e55b2a46f93c7aecdaf0836e21ce0ca6a09"
+      }
+    },
+    {
+      "id": "e.src.bc.2026-05-12",
+      "v": "SOURCED_FROM",
+      "from": "n.bc.2026-05-12",
+      "to": "n.ev.consents",
+      "fam": "support",
+      "p": {
+        "sha256": "6302713242603e91acef1eafaea65e55b2a46f93c7aecdaf0836e21ce0ca6a09"
+      }
+    },
+    {
+      "id": "e.src.bc.2026-07-20",
+      "v": "SOURCED_FROM",
+      "from": "n.bc.2026-07-20",
+      "to": "n.ev.consents",
+      "fam": "support",
+      "p": {
+        "sha256": "6302713242603e91acef1eafaea65e55b2a46f93c7aecdaf0836e21ce0ca6a09"
+      }
+    },
+    {
+      "id": "e.src.v.409a-1",
+      "v": "SOURCED_FROM",
+      "from": "n.v.409a-1",
+      "to": "n.ev.409a",
+      "fam": "support",
+      "p": {
+        "sha256": "f5e161cc90e25c1b2caae56143ec93772fe0d76be5cc80b13dab0d931ee3d659"
+      }
+    },
+    {
+      "id": "e.src.v.409a-2",
+      "v": "SOURCED_FROM",
+      "from": "n.v.409a-2",
+      "to": "n.ev.409a",
+      "fam": "support",
+      "p": {
+        "sha256": "f5e161cc90e25c1b2caae56143ec93772fe0d76be5cc80b13dab0d931ee3d659"
+      }
+    },
+    {
+      "id": "e.modeled.bridge",
+      "v": "MODELED_IN",
+      "from": "n.i.bridge-safe-cobalt",
+      "to": "n.sc.series-a",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.modeled.note",
+      "v": "MODELED_IN",
+      "from": "n.i.note-harbor",
+      "to": "n.sc.series-a",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.src.st.cap-table-v7",
+      "v": "SOURCED_FROM",
+      "from": "n.st.cap-table-v7",
+      "to": "n.ev.cap-table-v7",
+      "fam": "support",
+      "p": {
+        "sha256": "bb564bc1020131870e0d645886e7db6c44c151f51af41211a93bb6c3be45c631"
+      }
+    },
+    {
+      "id": "e.contradicts.sheet",
+      "v": "CONTRADICTS",
+      "from": "n.st.cap-table-v7",
+      "to": "n.hd.cobalt-ridge-ii.seed",
+      "fam": "spine",
+      "p": {
+        "reported": 18264367,
+        "ledger": 17655555,
+        "delta": 608812,
+        "acknowledged": true
+      }
+    },
+    {
+      "id": "e.src.st.ledger-row-emp2",
+      "v": "SOURCED_FROM",
+      "from": "n.st.ledger-row-emp2",
+      "to": "n.ev.ledger-export",
+      "fam": "support",
+      "p": {
+        "sha256": "b0dab69f17971748468e843f7f25ab8f52b4d47f6a3506ee76d423412d93f061"
+      }
+    },
+    {
+      "id": "e.contradicts.emp2",
+      "v": "CONTRADICTS",
+      "from": "n.st.ledger-row-emp2",
+      "to": "n.hd.emp-2.common",
+      "fam": "spine",
+      "p": {
+        "reported": 50000,
+        "ledger": 60000,
+        "delta": 10000,
+        "acknowledged": true
+      }
+    },
+    {
+      "id": "e.contradicts.g4",
+      "v": "CONTRADICTS",
+      "from": "n.g.4",
+      "to": "n.v.409a-2",
+      "fam": "spine",
+      "p": {
+        "reported": "7/25",
+        "ledger": "31/100",
+        "delta": "3/100",
+        "acknowledged": true
+      }
+    },
+    {
+      "id": "e.reconciles.vdr",
+      "v": "RECONCILES",
+      "from": "n.pk.cap",
+      "to": "n.pk.vdr",
+      "fam": "spine",
+      "p": {}
+    },
+    {
+      "id": "e.supersedes.larkspur-seed-i",
+      "v": "SUPERSEDES",
+      "from": "n.hd.larkspur-seed-i.seed",
+      "to": "n.pk.vdr",
+      "fam": "support",
+      "p": {
+        "asOf": "2026-09-30"
+      }
+    },
+    {
+      "id": "e.supersedes.cobalt-ridge-ii",
+      "v": "SUPERSEDES",
+      "from": "n.hd.cobalt-ridge-ii.seed",
+      "to": "n.pk.vdr",
+      "fam": "support",
+      "p": {
+        "asOf": "2026-09-30"
+      }
+    },
+    {
+      "id": "e.supersedes.harbor-angels-2026",
+      "v": "SUPERSEDES",
+      "from": "n.hd.harbor-angels-2026.seed",
+      "to": "n.pk.vdr",
+      "fam": "support",
+      "p": {
+        "asOf": "2026-09-30"
+      }
+    },
+    {
+      "id": "e.supersedes.emp2",
+      "v": "SUPERSEDES",
+      "from": "n.hd.emp-2.common",
+      "to": "n.pk.cap",
+      "fam": "support",
+      "p": {
+        "asOf": "2026-09-30"
+      }
+    },
+    {
+      "id": "e.blocked.g5",
+      "v": "BLOCKED_BY",
+      "from": "n.g.5",
+      "to": "n.gap.g5-approval",
+      "fam": "spine",
+      "p": {
+        "absenceCode": "board_approval_absent"
+      }
+    },
+    {
+      "id": "e.blocked.seed1",
+      "v": "BLOCKED_BY",
+      "from": "n.pk.cap",
+      "to": "n.gap.seed1-pref",
+      "fam": "spine",
+      "p": {
+        "absenceCode": "preference_page_missing"
+      }
+    },
+    {
+      "id": "e.contains.class.common",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.class.common",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.class.seed",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.class.seed",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.class.seed1",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.class.seed1",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.hd.calder-micro.seed1",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.hd.calder-micro.seed1",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.hd.cobalt-ridge-ii.seed",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.hd.cobalt-ridge-ii.seed",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.hd.emp-2.common",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.hd.emp-2.common",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.hd.founder-a.common",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.hd.founder-a.common",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.hd.founder-b.common",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.hd.founder-b.common",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.hd.harbor-angels-2026.seed",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.hd.harbor-angels-2026.seed",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.hd.juniper-lane.seed1",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.hd.juniper-lane.seed1",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.hd.larkspur-seed-i.seed",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.hd.larkspur-seed-i.seed",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.hd.oriel-strategic.seed",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.hd.oriel-strategic.seed",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.i.bridge-safe-cobalt",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.i.bridge-safe-cobalt",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.i.note-harbor",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.i.note-harbor",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.i.safe-calder",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.i.safe-calder",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.i.safe-juniper",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.i.safe-juniper",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.pool",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.pool",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.g.1",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.g.1",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.g.2",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.g.2",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.g.3",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.g.3",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.g.4",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.g.4",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.g.5",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.g.5",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.gap.g5-approval",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.gap.g5-approval",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.contains.gap.seed1-pref",
+      "v": "CONTAINS",
+      "from": "n.pk.cap",
+      "to": "n.gap.seed1-pref",
+      "fam": "support",
+      "p": {}
+    },
+    {
+      "id": "e.answers.ledger_lock",
+      "v": "ANSWERS",
+      "from": "n.ev.ledger-export",
+      "to": "n.q.ledger_lock",
+      "fam": "support",
+      "p": {
+        "ccv": 1
+      }
+    },
+    {
+      "id": "e.answers.instrument_terms",
+      "v": "ANSWERS",
+      "from": "n.ev.instruments",
+      "to": "n.q.instrument_terms",
+      "fam": "support",
+      "p": {
+        "ccv": 1
+      }
+    },
+    {
+      "id": "e.answers.pool",
+      "v": "ANSWERS",
+      "from": "n.ev.plan",
+      "to": "n.q.pool",
+      "fam": "support",
+      "p": {
+        "ccv": 1
+      }
+    },
+    {
+      "id": "e.answers.valuation_409a",
+      "v": "ANSWERS",
+      "from": "n.ev.409a",
+      "to": "n.q.valuation_409a",
+      "fam": "support",
+      "p": {
+        "ccv": 1
+      }
+    },
+    {
+      "id": "e.answers.board_approval",
+      "v": "ANSWERS",
+      "from": "n.ev.consents",
+      "to": "n.q.board_approval",
+      "fam": "support",
+      "p": {
+        "ccv": 1
+      }
+    },
+    {
+      "id": "e.answers.contradiction_ack",
+      "v": "ANSWERS",
+      "from": "n.ev.owner-note",
+      "to": "n.q.contradiction_ack",
+      "fam": "support",
+      "p": {
+        "ccv": 1
+      }
+    }
+  ]
+}

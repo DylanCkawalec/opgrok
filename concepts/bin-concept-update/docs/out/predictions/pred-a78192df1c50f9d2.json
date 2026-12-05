@@ -1,0 +1,61 @@
+{
+  "spec": "supergrok-tracn.prediction.v1",
+  "prediction_id": "pred-a78192df1c50f9d2",
+  "question": "Draft the highlights and lowlights prose for the Ferrow Systems (SYNTHETIC) Q3 2026 investor update. Every figure must be quoted from a certified node and cited as [n.id]; do not compute or estimate any number.",
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/erd.graph.json",
+    "graph_sha256": "sha256:1d66330c3b4d4150f5039b376e164448fc4521312d3779a70320c06c0abf8e88",
+    "entity_ids": [
+      "n.narrative"
+    ],
+    "relation_ids": [
+      "e.cite.mrr",
+      "e.cite.arr",
+      "e.cite.growth",
+      "e.cite.cash",
+      "e.cite.runway"
+    ]
+  },
+  "predicted": {
+    "confidence": 0.4,
+    "rationale": "Prose assembled from the Saved displays in the context frames. Two sentences deliberately carry figures that are not quoted from a cited Saved node so the numerals.scan gate can be seen rejecting them.",
+    "testable_by": "dataset_equals",
+    "value": {
+      "highlights": [
+        "MRR closed the quarter at $163,400 [n.kpi.q3.mrr], an ARR run-rate of $1,960,800 [n.kpi.q3.arr].",
+        "MRR grew 15.2% quarter over quarter [n.kpi.q3.growth].",
+        "We ended September with $4,802,900 in the bank [n.kpi.q3.cash] and 15.8 months of runway at the trailing three-month burn [n.kpi.q3.runway].",
+        "Our SOC 2 Type I report was issued on 2026-08-14 [n.ms.soc2].",
+        "We signed our first paid pilot with a regional cold-chain fleet operator [n.ms.pilot].",
+        "We expect ARR to pass $3,000,000 by mid-2027."
+      ],
+      "lowlights": [
+        "Burn stepped up in August with two senior hires and the annual insurance prepayment [n.kpi.q3.burn].",
+        "Runway is roughly 18 months [n.kpi.q3.runway].",
+        "The June cash figure in our Q2 update was restated against the bank statement; both figures stay on the record.",
+        "We added 67 paying customers [n.kpi.q3.customers]."
+      ]
+    }
+  },
+  "provenance": "generated",
+  "status": "uncertified",
+  "binary": {
+    "name": "opgrok-m3",
+    "version": "0.1.0",
+    "mode": "mode3",
+    "git_commit": "6781c32c1bd958fb006c43f2afb3d344b3ddb978-dirty",
+    "content_hash": "sha256:3bb98e85b810863e010608c9b3efd76fd3874c1f408efc5e45c0e023dde7d9ba"
+  },
+  "model": "replay-fixture",
+  "request_sha256": "sha256:abb1f05a528bcd2d6c845f22f4794f499718c6b8a673f7316415e74f9a6d95a8",
+  "response_sha256": "sha256:906410c9e98f375d42a40f29e2b9aa10c533a79ebc977e88a10d5c0b32d0a08c",
+  "replay": true,
+  "concept": "bin-concept-update",
+  "created_at": "2026-10-03T20:00:00-07:00",
+  "notes": [
+    "GENERATED: a predicted response, not a fact. Backing requires a Mode 1 certificate.",
+    "Replayed from concepts/bin-concept-update/inputs/m3-reply.replay.json — no xAI call was made for this record."
+  ],
+  "prediction_sha256": "sha256:0c75c938baf7c7b265d9046ecff529ef09aae5df0524ec03067959fe4519ee30"
+}

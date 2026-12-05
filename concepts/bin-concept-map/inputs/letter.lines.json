@@ -1,0 +1,56 @@
+{
+  "lines": [
+    {
+      "text": "[[n.market]]: the sealed map at the cut-off, five lanes.",
+      "names": [
+        "n.process"
+      ],
+      "relations": [
+        "e.gates"
+      ]
+    },
+    {
+      "text": "[[n.lane.routing]] holds [[n.pl.arlo]], [[n.pl.bexley]] and [[n.pl.tessel]], each sourced.",
+      "names": [],
+      "relations": [
+        "e.pl.arlo.lane",
+        "e.pl.bexley.lane",
+        "e.pl.tessel.lane"
+      ]
+    },
+    {
+      "text": "[[n.lane.visibility]] holds [[n.pl.cindra]]; a Desk lock disagrees and both views print.",
+      "names": [
+        "n.x.desk.cindra"
+      ],
+      "relations": [
+        "e.pl.cindra.lane",
+        "e.x.desk.cindra"
+      ]
+    },
+    {
+      "text": "[[n.lane.driver]] holds [[n.pl.dovetail]]; [[n.lane.returns]] holds [[n.pl.fennick]].",
+      "names": [],
+      "relations": [
+        "e.pl.dovetail.lane",
+        "e.pl.fennick.lane"
+      ]
+    },
+    {
+      "text": "[[n.lane.compliance]] is empty and prints as [[n.gap.compliance]].",
+      "names": [],
+      "relations": [
+        "e.gap.compliance"
+      ]
+    },
+    {
+      "text": "Since [[n.prev]]: [[n.chg.tessel]], [[n.chg.fennick]], [[n.chg.orbin]].",
+      "names": [],
+      "relations": [
+        "e.chg.tessel",
+        "e.chg.fennick",
+        "e.chg.orbin"
+      ]
+    }
+  ]
+}

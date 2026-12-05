@@ -1,0 +1,339 @@
+{
+  "kind": "tracn.update.kpi-catalog",
+  "note": "The KPIs an Update packet can print. Each is a node with a trust state; Saved only when every covering certificate is certified. Shape inspired by Visible (metrics + updates), Dealum (company reporting data) and the ILPA Portfolio Company Metrics Template; not a clone. Sources: design/Visible-and-Dealum-to-TRACN.md.",
+  "sources": [
+    "design/Visible-and-Dealum-to-TRACN.md#sources"
+  ],
+  "kpis": [
+    {
+      "kpiRole": "mrr",
+      "label": "MRR at period end",
+      "unit": "USD",
+      "slot": "slot.06_mrr.mrr",
+      "required": true,
+      "definition": "Monthly recurring revenue live on the last day of the period (billing export).",
+      "formula": "ledger mrr row for the period's last month",
+      "inputs": [
+        "mrr"
+      ],
+      "circuit": "update.kpi.growth",
+      "constraint": "C-UK3",
+      "derivedAttribute": "mrr.end",
+      "precision": "integer USD",
+      "checks": [
+        "stated_vs_computed",
+        "period_over_period"
+      ],
+      "absenceCodes": [
+        "needs_evidence"
+      ],
+      "visibleAnalog": "MRR",
+      "dealumAnalog": "Revenue (company reporting data)",
+      "ilpaAnalog": "company-reported metric",
+      "lpRollup": false
+    },
+    {
+      "kpiRole": "arr",
+      "label": "ARR (12 x live MRR)",
+      "unit": "USD",
+      "slot": "slot.07_arr.arr",
+      "required": true,
+      "definition": "Annualized run-rate: twelve times live MRR. Signed-not-live contracts are excluded (definition 12x_live_mrr).",
+      "formula": "arr = 12 * mrr.end",
+      "inputs": [
+        "mrr"
+      ],
+      "circuit": "update.kpi.growth",
+      "constraint": "C-UK3",
+      "derivedAttribute": "arr.end",
+      "precision": "integer USD",
+      "checks": [
+        "stated_vs_computed",
+        "period_over_period",
+        "update_vs_vdr_packet"
+      ],
+      "absenceCodes": [
+        "needs_evidence"
+      ],
+      "visibleAnalog": "ARR",
+      "dealumAnalog": null,
+      "ilpaAnalog": "ARR (company-reported metric)",
+      "lpRollup": true
+    },
+    {
+      "kpiRole": "revenue",
+      "label": "Revenue (period)",
+      "unit": "USD",
+      "slot": "slot.08_revenue.revenue",
+      "required": true,
+      "definition": "GL revenue summed over the period's months (recurring + services).",
+      "formula": "sum(revenue[m]) for m in period",
+      "inputs": [
+        "revenue"
+      ],
+      "circuit": "update.kpi.growth",
+      "constraint": "C-UK3",
+      "derivedAttribute": "revenue.total",
+      "precision": "integer USD",
+      "checks": [
+        "stated_vs_computed"
+      ],
+      "absenceCodes": [
+        "needs_evidence"
+      ],
+      "visibleAnalog": "Revenue",
+      "dealumAnalog": "Revenue",
+      "ilpaAnalog": "quarterly revenue (current metrics)",
+      "lpRollup": true
+    },
+    {
+      "kpiRole": "growth",
+      "label": "MRR growth QoQ",
+      "unit": "pct",
+      "slot": "slot.09_growth.growth",
+      "required": false,
+      "definition": "Change in period-end MRR against the prior period-end MRR.",
+      "formula": "growth = (mrr_q - mrr_q-1) / mrr_q-1 * 100, half-up to 0.1",
+      "inputs": [
+        "mrr"
+      ],
+      "circuit": "update.kpi.growth",
+      "constraint": "C-UK3",
+      "derivedAttribute": "growth.mrr_qoq",
+      "precision": "tenths of a percent",
+      "checks": [
+        "stated_vs_computed",
+        "period_over_period"
+      ],
+      "absenceCodes": [
+        "insufficient_history"
+      ],
+      "visibleAnalog": "MRR Growth",
+      "dealumAnalog": null,
+      "ilpaAnalog": null,
+      "lpRollup": false
+    },
+    {
+      "kpiRole": "cash",
+      "label": "Bank cash at period end",
+      "unit": "USD",
+      "slot": "slot.10_cash.cash",
+      "required": true,
+      "definition": "Bank statement balance on the period's last day. The statement is the cash of record.",
+      "formula": "ledger cash.end row for the period's last month",
+      "inputs": [
+        "cash.end"
+      ],
+      "circuit": "update.kpi.rollforward",
+      "constraint": "C-UK2",
+      "derivedAttribute": "cash.end",
+      "precision": "integer cents",
+      "checks": [
+        "stated_vs_computed",
+        "period_over_period",
+        "update_vs_vdr_packet",
+        "rollforward"
+      ],
+      "absenceCodes": [
+        "needs_evidence"
+      ],
+      "visibleAnalog": "Cash Balance",
+      "dealumAnalog": "Cash",
+      "ilpaAnalog": "cash (balance sheet)",
+      "lpRollup": true
+    },
+    {
+      "kpiRole": "burn",
+      "label": "Net burn (trailing three-month mean)",
+      "unit": "USD",
+      "slot": "slot.11_burn.burn",
+      "required": true,
+      "definition": "Operating net burn: disbursements minus collections, financing excluded; mean of the period's three months.",
+      "formula": "burn = mean(disbursements[m] - collections[m]) over 3 months, half-up to the cent",
+      "inputs": [
+        "cash.disbursements",
+        "cash.collections"
+      ],
+      "circuit": "update.kpi.burn",
+      "constraint": "C-UK1",
+      "derivedAttribute": "burn.t3m",
+      "precision": "integer cents",
+      "checks": [
+        "stated_vs_computed",
+        "period_over_period"
+      ],
+      "absenceCodes": [
+        "needs_evidence",
+        "insufficient_history"
+      ],
+      "visibleAnalog": "Cash Burn",
+      "dealumAnalog": "Burn rate",
+      "ilpaAnalog": "net burn (venture practice)",
+      "lpRollup": true
+    },
+    {
+      "kpiRole": "runway",
+      "label": "Runway (months)",
+      "unit": "months",
+      "slot": "slot.12_runway.runway",
+      "required": true,
+      "definition": "Bank cash divided by T3M operating net burn; floored to 0.1 month. Burn <= 0 is default-alive, not infinite runway.",
+      "formula": "runway = floor(cash.end / burn.t3m, 0.1); burn <= 0 -> status default_alive",
+      "inputs": [
+        "cash.end",
+        "burn.t3m"
+      ],
+      "circuit": "update.kpi.runway",
+      "constraint": "C-UK4",
+      "derivedAttribute": "runway.months",
+      "precision": "tenths of a month (floor)",
+      "checks": [
+        "stated_vs_computed",
+        "period_over_period"
+      ],
+      "absenceCodes": [
+        "needs_evidence",
+        "default_alive"
+      ],
+      "visibleAnalog": "Runway",
+      "dealumAnalog": "Runway",
+      "ilpaAnalog": "runway (venture practice)",
+      "lpRollup": true
+    },
+    {
+      "kpiRole": "rollforward",
+      "label": "Cash roll-forward residual",
+      "unit": "USD",
+      "slot": "slot.13_rollforward.rollforward",
+      "required": true,
+      "definition": "Opening cash + collections - disbursements + financing must equal closing bank cash, month by month.",
+      "formula": "residual = cash.end[m] - (cash.end[m-1] + collections - disbursements + financing); ties when 0",
+      "inputs": [
+        "cash.end",
+        "cash.collections",
+        "cash.disbursements",
+        "cash.financing"
+      ],
+      "circuit": "update.kpi.rollforward",
+      "constraint": "C-UK2",
+      "derivedAttribute": "rollforward.residual",
+      "precision": "integer cents",
+      "checks": [
+        "rollforward"
+      ],
+      "absenceCodes": [
+        "needs_evidence"
+      ],
+      "visibleAnalog": null,
+      "dealumAnalog": null,
+      "ilpaAnalog": null,
+      "lpRollup": false
+    },
+    {
+      "kpiRole": "headcount",
+      "label": "Headcount",
+      "unit": "count",
+      "slot": "slot.14_headcount.headcount",
+      "required": true,
+      "definition": "Employees on payroll on the period's last day (HRIS export).",
+      "formula": "ledger headcount row for the period's last month",
+      "inputs": [
+        "headcount"
+      ],
+      "circuit": "update.kpi.growth",
+      "constraint": "C-UK3",
+      "derivedAttribute": "headcount.end",
+      "precision": "integer",
+      "checks": [
+        "stated_vs_computed",
+        "period_over_period",
+        "update_vs_vdr_packet"
+      ],
+      "absenceCodes": [
+        "needs_evidence"
+      ],
+      "visibleAnalog": "Headcount",
+      "dealumAnalog": "Employees",
+      "ilpaAnalog": "employees",
+      "lpRollup": true
+    },
+    {
+      "kpiRole": "customers",
+      "label": "Paying customers",
+      "unit": "count",
+      "slot": "slot.15_customers.customers",
+      "required": false,
+      "definition": "Paying customers on the period's last day (CRM export).",
+      "formula": "ledger customers row for the period's last month",
+      "inputs": [
+        "customers"
+      ],
+      "circuit": "update.kpi.growth",
+      "constraint": "C-UK3",
+      "derivedAttribute": "customers.end",
+      "precision": "integer",
+      "checks": [
+        "stated_vs_computed",
+        "period_over_period"
+      ],
+      "absenceCodes": [
+        "needs_evidence"
+      ],
+      "visibleAnalog": "Customers",
+      "dealumAnalog": "Customers",
+      "ilpaAnalog": null,
+      "lpRollup": false
+    },
+    {
+      "kpiRole": "nrr",
+      "label": "Net revenue retention",
+      "unit": "pct",
+      "slot": "slot.16_nrr.nrr",
+      "required": false,
+      "definition": "Cohort revenue retention. Not tracked by the fixture company; a typed Absence (not_tracked), never a guess.",
+      "formula": "requires cohort revenue (not in the ledger export)",
+      "inputs": [
+        "cohort revenue"
+      ],
+      "circuit": null,
+      "constraint": null,
+      "derivedAttribute": null,
+      "precision": "tenths of a percent",
+      "checks": [],
+      "absenceCodes": [
+        "not_tracked"
+      ],
+      "visibleAnalog": "Net Revenue Retention",
+      "dealumAnalog": null,
+      "ilpaAnalog": null,
+      "lpRollup": false
+    }
+  ],
+  "typedNodes": [
+    {
+      "kind": "milestone",
+      "schema": "graph.schema.json#nodeProperties.milestone",
+      "note": "Dated event in the period (owner note); a public pointer may corroborate it as Draft."
+    },
+    {
+      "kind": "ask",
+      "schema": "ask.schema.json",
+      "note": "intro | hire | help; never a figure."
+    },
+    {
+      "kind": "question",
+      "schema": "investor-question.schema.json",
+      "note": "Type A in-room question; answered once, remembered."
+    },
+    {
+      "kind": "narrative",
+      "schema": "narrative-draft.schema.json",
+      "note": "pcvc prose; Draft; every figure quotes a cited Saved node."
+    },
+    {
+      "kind": "lp_report",
+      "schema": "lp-rollup.schema.json",
+      "note": "Investor-side projection of the same certified nodes."
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "spec": "supergrok-tracn.routing.v1",
+  "description": "Maps every circuit to exactly one mode, its crate and binary, and (Mode 3) the bin-concept it stages in (concepts/<concept>/). APPENDIX is a sealed, read-only baseline: nothing here writes to it. Checked by `opgrok-mode-gate check`.",
+  "modes": {
+    "mode1": {
+      "name": "Known Feed & Agent Loops (intake -> verification -> certificate)",
+      "dir": "modes/mode1-feeds",
+      "crate": "opgrok-mode1-feeds",
+      "latency": "external-feed-io",
+      "may_link": [
+        "shared",
+        "mode2",
+        "mode1 (bin-concepts link the mode1 library)"
+      ],
+      "must_not_link": [
+        "mode3",
+        "control-plane",
+        "AI clients"
+      ],
+      "emits": [
+        "certificate",
+        "envelope(mode1)"
+      ],
+      "note": "A bin-concept binary (concepts/bin-concept-<app>/crate) is a Mode 1 binary: it issues claim certificates and seals the concept pack."
+    },
+    "mode2": {
+      "name": "Pure Local System Runtimes (no AI, no network)",
+      "dir": "modes/mode2-runtime",
+      "crate": "opgrok-mode2-runtime",
+      "latency": "local-compute",
+      "may_link": [
+        "shared"
+      ],
+      "must_not_link": [
+        "mode1",
+        "mode3",
+        "control-plane",
+        "network/HTTP/TLS/async-runtime/AI crates"
+      ],
+      "emits": [
+        "envelope(mode2)"
+      ]
+    },
+    "mode3": {
+      "name": "Dynamic xAI Context & Research Gateway (generated predictions only)",
+      "dir": "modes/mode3-xai",
+      "crate": "opgrok-mode3-xai",
+      "latency": "external-xai (macOS only; Linux: dry-run / replay)",
+      "may_link": [
+        "shared"
+      ],
+      "must_not_link": [
+        "mode1",
+        "mode2",
+        "control-plane"
+      ],
+      "emits": [
+        "prediction(generated, uncertified)",
+        "envelope(mode3, staged)"
+      ],
+      "staging": "Mode 3 stages inside a bin-concept: concepts/<concept>/CONCEPT.json must exist; predictions land in concepts/<concept>/docs/out/predictions/.",
+      "xai": "The xAI API is never called on Linux. The endpoint and key live only in modes/mode3-xai/src/mac_live.rs (#![cfg(target_os = \"macos\")]); `--features http` is a compile_error! elsewhere; ureq is a macOS-only target dependency (gate R15)."
+    },
+    "mode4": {
+      "name": "Readiness verification of a bin-concept against the read-only APPENDIX baseline (parity, integrity, quality)",
+      "dir": "modes/mode4-verify",
+      "crate": "opgrok-mode4-verify",
+      "latency": "local-verify",
+      "may_link": [
+        "shared",
+        "mode2"
+      ],
+      "must_not_link": [
+        "mode1",
+        "mode3",
+        "control-plane",
+        "network/HTTP/TLS/async-runtime/AI crates"
+      ],
+      "emits": [
+        "READINESS.json + READINESS.md + envelope(mode4) in concepts/<concept>/docs/out/mode4/"
+      ],
+      "writes": "never the baseline; the final step is a report that says ready to ask the user",
+      "naming_note": "The fourth mode here is the APPENDIX parity check, a Linux docs verifier (not PCVC Mode 4). The user's future Mac-local binary that may call xAI is Mode 3's separate, macOS-only build; it never runs on the Linux box (see docs/ARCHITECTURE_MODES.md)."
+    },
+    "shared": {
+      "crate": "opgrok-circuit-artifact",
+      "dir": "modes/artifact",
+      "rules": "same dependency rules as mode2; links no workspace crate"
+    }
+  },
+  "circuits": [
+    {
+      "id": "m1.intake.certify",
+      "mode": "mode1",
+      "crate": "opgrok-mode1-feeds",
+      "binary": "opgrok-m1",
+      "command": "opgrok-m1 certify --intake <intake.json> --manifest <feeds.json> --store <store>"
+    },
+    {
+      "id": "m1.trace",
+      "mode": "mode1",
+      "crate": "opgrok-mode1-feeds",
+      "binary": "opgrok-m1",
+      "command": "opgrok-m1 trace <cert-id|pred-id|erd-id> --store <store>"
+    },
+    {
+      "id": "m1.feed.http",
+      "mode": "mode1",
+      "crate": null,
+      "binary": null,
+      "command": null
+    },
+    {
+      "id": "m2.graph.validate",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 graph-check --graph <graph.json>"
+    },
+    {
+      "id": "m2.sim.oscillator",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 simulate [--k --c --dt --steps]"
+    },
+    {
+      "id": "m2.erd.usefulness",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 usefulness --graph <graph.json> --store <store>"
+    },
+    {
+      "id": "m2.grammar.conform",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 suite --docs <app docs> --app <app> [--graph <graph.json>] [--letter <lines.json>] [--sources <dir>] [--overlay <bans.json>] [--out-dir <dir>]"
+    },
+    {
+      "id": "m2.graph.collapse",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 suite --docs <app docs> --app <app> [--graph <graph.json>] [--letter <lines.json>] [--sources <dir>] [--overlay <bans.json>] [--out-dir <dir>]"
+    },
+    {
+      "id": "m2.ban.scan",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 suite --docs <app docs> --app <app> [--graph <graph.json>] [--letter <lines.json>] [--sources <dir>] [--overlay <bans.json>] [--out-dir <dir>]"
+    },
+    {
+      "id": "m2.cutoff.gate",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 suite --docs <app docs> --app <app> [--graph <graph.json>] [--letter <lines.json>] [--sources <dir>] [--overlay <bans.json>] [--out-dir <dir>]"
+    },
+    {
+      "id": "m2.lineup.project",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 suite --docs <app docs> --app <app> [--graph <graph.json>] [--letter <lines.json>] [--sources <dir>] [--overlay <bans.json>] [--out-dir <dir>]"
+    },
+    {
+      "id": "m2.letter.subset",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 suite --docs <app docs> --app <app> [--graph <graph.json>] [--letter <lines.json>] [--sources <dir>] [--overlay <bans.json>] [--out-dir <dir>]"
+    },
+    {
+      "id": "m2.pack.verify",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 suite --docs <app docs> --app <app> [--graph <graph.json>] [--letter <lines.json>] [--sources <dir>] [--overlay <bans.json>] [--out-dir <dir>]"
+    },
+    {
+      "id": "m2.numerals.scan",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 suite --docs <app docs> --app <app> [--graph <graph.json>] [--letter <lines.json>] [--sources <dir>] [--overlay <bans.json>] [--out-dir <dir>]"
+    },
+    {
+      "id": "m2.quote.in_bytes",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 suite --docs <app docs> --app <app> [--graph <graph.json>] [--letter <lines.json>] [--sources <dir>] [--overlay <bans.json>] [--out-dir <dir>]"
+    },
+    {
+      "id": "m2.probe.route",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 suite --docs <app docs> --app <app> [--graph <graph.json>] [--letter <lines.json>] [--sources <dir>] [--overlay <bans.json>] [--out-dir <dir>]"
+    },
+    {
+      "id": "m2.question.conform",
+      "mode": "mode2",
+      "crate": "opgrok-mode2-runtime",
+      "binary": "opgrok-m2",
+      "command": "opgrok-m2 question-conform --concept <concept dir> [--smoke a,b] [--out <report.json>]"
+    },
+    {
+      "id": "m3.xai.predict",
+      "mode": "mode3",
+      "crate": "opgrok-mode3-xai",
+      "binary": "opgrok-m3",
+      "command": "opgrok-m3 predict --request <req.json> --store <store> --dry-run|--replay <recorded-fixture.json>   (live only in the macOS build)",
+      "concept": "bin-concept-desk"
+    },
+    {
+      "id": "m3.question-matrix",
+      "mode": "mode3",
+      "crate": null,
+      "binary": null,
+      "command": null,
+      "concept": "bin-concept-desk"
+    },
+    {
+      "id": "concept.desk.build",
+      "mode": "mode1",
+      "crate": "opgrok-concept-desk",
+      "binary": "bin-concept-desk",
+      "command": "bin-concept-desk build [--concept concepts/bin-concept-desk] [--now RFC3339]",
+      "concept": "bin-concept-desk"
+    },
+    {
+      "id": "m4.concept.verify",
+      "mode": "mode4",
+      "crate": "opgrok-mode4-verify",
+      "binary": "opgrok-m4",
+      "command": "opgrok-m4 verify concepts/<concept> --baseline <APPENDIX (read-only)> [--app <app>] [--no-write]"
+    },
+    {
+      "id": "tool.concept.scaffold",
+      "mode": "control-plane",
+      "crate": null,
+      "binary": "opgrok-mode-gate",
+      "command": "opgrok-mode-gate concept new <APP> --baseline <APPENDIX> [--like <app>] | concept pin <dir> --baseline <APPENDIX> | concept layout --baseline <APPENDIX> [--write]",
+      "note": "Lives in the opgrok-mode-gate tooling crate (mode tag `tooling`); listed here so the board shows it."
+    },
+    {
+      "id": "cp.opgrok-sg",
+      "mode": "control-plane",
+      "crate": "opgrok-sg-cli",
+      "binary": "opgrok-sg",
+      "command": "opgrok-sg --repo . status|route|craft|..."
+    },
+    {
+      "id": "cp.opgrok-sg-mcp",
+      "mode": "control-plane",
+      "crate": "opgrok-sg-mcp",
+      "binary": "opgrok-sg-mcp",
+      "command": "opgrok-sg-mcp --repo . tools-manifest"
+    },
+    {
+      "id": "cp.opgrok-sg-harness",
+      "mode": "control-plane",
+      "crate": "opgrok-sg-harness",
+      "binary": "opgrok-sg-harness",
+      "command": "opgrok-sg-harness ..."
+    }
+  ],
+  "mode3_prototypes": [
+    {
+      "id": "m3.proto.desk-not-seen",
+      "engine": "m3.xai.predict",
+      "status": "staged",
+      "request": "concepts/bin-concept-desk/inputs/m3-request.json",
+      "concept": "bin-concept-desk",
+      "replay_fixture": "concepts/bin-concept-desk/inputs/m3-reply.replay.json (HAND-WRITTEN fixture, not an xAI output)"
+    }
+  ]
+}

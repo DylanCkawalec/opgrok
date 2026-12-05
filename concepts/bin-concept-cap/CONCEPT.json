@@ -1,0 +1,134 @@
+{
+  "app": "cap",
+  "app_id": "tracn.cap",
+  "baseline": {
+    "access": "read-only",
+    "app": "desk",
+    "dirs": 6,
+    "files": 43,
+    "ignored": [
+      "._* (AppleDouble)",
+      ".DS_Store"
+    ],
+    "paths": [
+      "APP-MATRIX.md",
+      "BRIEFING.md",
+      "CERTIFICATE.json",
+      "LOOP.md",
+      "MASTER.md",
+      "PACK.md",
+      "PASS-LOG.md",
+      "PRD.md",
+      "README.md",
+      "SMOKE.md",
+      "api requirement.txt",
+      "design",
+      "design/BEHAVIOR.md",
+      "design/ERD.md",
+      "design/ToolDoc.tla.md",
+      "design/UX-WIRE.md",
+      "design/frames",
+      "design/frames/01-empty.jpg",
+      "design/frames/02-filling.jpg",
+      "design/frames/03-proposal.jpg",
+      "design/frames/04-absence.jpg",
+      "design/frames/05-ready.jpg",
+      "design/frames/06-pack.jpg",
+      "design/frames/README.md",
+      "design/state-machine.md",
+      "design/wireframe.html",
+      "graph.json",
+      "letter.pdf",
+      "openapi.yaml",
+      "out",
+      "out/CERTIFICATE.json",
+      "out/graph-rag.json",
+      "out/graph.json",
+      "out/letter.pdf",
+      "out/sources",
+      "out/sources/owner-note.md",
+      "out/sources/source.json",
+      "out/tamper",
+      "out/tamper/graph.json",
+      "schemas",
+      "schemas/certificate.schema.json",
+      "schemas/entities.csv",
+      "schemas/graph.schema.json",
+      "schemas/guide.catalog.json",
+      "schemas/packet-schema.json",
+      "schemas/probes.catalog.json",
+      "schemas/relations.catalog.csv",
+      "schemas/roles.catalog.csv",
+      "schemas/slots.catalog.csv"
+    ],
+    "source": "APPENDIX/desk/docs",
+    "tree_sha256": "sha256:6228f144176ba2a5d633a0a4589350a5546f93332622087dc140f69c333c815e"
+  },
+  "binary": {
+    "commands": [
+      "derive",
+      "build",
+      "certify",
+      "circuits",
+      "trace",
+      "question-tokens",
+      "verify-pack"
+    ],
+    "crate": "opgrok-concept-cap",
+    "mode": "mode1",
+    "name": "bin-concept-cap",
+    "path": "crate"
+  },
+  "build": {
+    "command": "bin-concept-cap build --concept concepts/bin-concept-cap --now 2026-10-03T20:00:00-07:00",
+    "s0": "opgrok-m2 suite --docs docs --app cap --graph inputs/erd.graph.json --letter inputs/letter.lines.json --sources inputs/sources --out-dir docs/out/mode2",
+    "script": "concepts/bin-concept-cap/build.sh"
+  },
+  "concept": "bin-concept-cap",
+  "copied_from_baseline": [],
+  "deviations": [
+    {
+      "what": "no file is copied from APPENDIX",
+      "why": "Cap is a new app with no APPENDIX room; desk supplies only the layout (read-only). The grammar, ERD, catalogs and fixture are authored by inputs/*.py."
+    },
+    {
+      "what": "docs/out/circuits/ and sources/derived/",
+      "why": "Cap's Mode 2 circuit reports and the derived table they flatten into; bound into the pack through sources/source.json derived."
+    },
+    {
+      "what": "graph.schema sharedSpellings adds value and lockId",
+      "why": "print binding: value copies one declared property, lockId names its certifying claim; not a new datum."
+    },
+    {
+      "what": "no predictions",
+      "why": "Cap has no Mode 3 step and no PCVC helper; out/predictions/ stays empty."
+    },
+    {
+      "what": "envelope telemetry wall_time_us and at_us are written as 0 in docs/out (inputs/zero_telemetry.py, last build step)",
+      "why": "they are the run's stopwatch and are not part of any content_hash, certificate or pack member; with them two identical builds differ in every envelope and `just ship cap` has no fixed point"
+    }
+  ],
+  "extra_binary_docs": [
+    "schemas/BINARY.md",
+    "schemas/intake.schema.json",
+    "schemas/question.schema.json",
+    "schemas/probe-routing.json",
+    "schemas/claim-certificate.schema.json",
+    "schemas/prediction.schema.json",
+    "schemas/envelope.schema.json"
+  ],
+  "identity": {
+    "display_name": "Cap",
+    "registry_id": 8
+  },
+  "layout": {
+    "docs": "docs/ mirrors APPENDIX/<app>/docs/ path for path; inputs/ and crate/ are concept-only and never proposed",
+    "root": "concepts/"
+  },
+  "scaffolded_from": {
+    "like": "desk",
+    "template": "concepts/bin-concept-template"
+  },
+  "spec": "supergrok-tracn.concept.v1",
+  "status": "built"
+}

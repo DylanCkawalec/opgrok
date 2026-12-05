@@ -1,0 +1,13 @@
+n,slot_id,module,prompt,input_kind,required_entities,sufficient_relations,default_pcvc,required,complete_when
+1,slot.00_root.as_of,00_root,As-of date,date,company,SOURCED_FROM,never,true,"asOf on company, every Saved figure dated on or before it"
+2,slot.00_root.cutoff,00_root,Evidence cutoff,date,company,SOURCED_FROM,never,true,cutoff on the room; no locked element dated after it
+3,slot.01_ledger.holdings,01_ledger,Ledger holdings,file,holding,SOURCED_FROM,never,true,every holding row SOURCED_FROM an owner document with sha256
+4,slot.01_ledger.exercise,01_ledger,Exercise rows,file,holding,SUPERSEDES,never,true,"a row that disagrees with its signed notice is superseded by the owner, dated"
+5,slot.02_plan.pool,02_plan,Equity plan pool,file,pool,SOURCED_FROM,never,true,reserved = outstanding + exercised + available (cap.pool.identity)
+6,slot.02_plan.grants,02_plan,Grants and approvals,file,grant,APPROVED_BY,never,true,"every grant APPROVED_BY a board consent, or a typed Absence"
+7,slot.02_plan.valuation,02_plan,409A in effect,file,valuation,PRICED_UNDER,never,true,every grant PRICED_UNDER the 409A in effect on its grant date
+8,slot.03_instruments.safes_notes,03_instruments,SAFEs and notes,file,instrument,SOURCED_FROM,never,true,"purchase amount, cap, discount and status from the instrument documents"
+9,slot.03_instruments.preferences,03_instruments,Preference stack,file,security_class,RANKS_ABOVE,never,true,"each class's preference from the charter, or Needs evidence"
+10,slot.04_fd.fully_diluted,04_fd,Fully diluted count,measure,company,HOLDS,never,true,FD = issued + outstanding options + unissued pool; only cap.fd.compute writes it
+11,slot.04_fd.statements,04_fd,Uploaded cap table,file,statement,CONTRADICTS,never,false,"any uploaded FD that disagrees is shown as CONTRADICTS, never averaged"
+12,slot.05_scenario.conversion,05_scenario,Conversion scenario,text,scenario,MODELED_IN,never,false,Draft until the owner locks it; profile-only; nothing converts silently

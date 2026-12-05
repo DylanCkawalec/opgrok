@@ -1,0 +1,345 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.graph.validate",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.graph.validate.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "source",
+        "type": "string",
+        "required": true,
+        "doc": "path or label of the graph file"
+      },
+      {
+        "name": "source_sha256",
+        "type": "string",
+        "required": true,
+        "doc": "sha256 of the exact bytes validated"
+      },
+      {
+        "name": "bytes",
+        "type": "integer",
+        "required": true,
+        "doc": "size of the input"
+      },
+      {
+        "name": "forbidden_verbs",
+        "type": "array",
+        "required": true,
+        "doc": "verbs that must not appear"
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.graph.validate.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": false,
+        "doc": "graph app id"
+      },
+      {
+        "name": "graph_kind",
+        "type": "string",
+        "required": false,
+        "doc": "graph kind tag"
+      },
+      {
+        "name": "node_count",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "edge_count",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "kinds",
+        "type": "object",
+        "required": true,
+        "doc": "node kind -> count"
+      },
+      {
+        "name": "verbs",
+        "type": "object",
+        "required": true,
+        "doc": "edge verb -> count"
+      },
+      {
+        "name": "trust",
+        "type": "object",
+        "required": true,
+        "doc": "trust value -> count (nodes+edges)"
+      },
+      {
+        "name": "dangling_edges",
+        "type": "array",
+        "required": true,
+        "doc": "edge ids with a missing endpoint"
+      },
+      {
+        "name": "duplicate_ids",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "forbidden_present",
+        "type": "array",
+        "required": true,
+        "doc": "edge ids using a forbidden verb"
+      },
+      {
+        "name": "lineup_unresolved",
+        "type": "array",
+        "required": true,
+        "doc": "lineup ids not in the graph"
+      },
+      {
+        "name": "draft_in_lineup",
+        "type": "array",
+        "required": true,
+        "doc": "Draft ids in spine/support"
+      },
+      {
+        "name": "spine_not_edges",
+        "type": "array",
+        "required": true,
+        "doc": "spine ids that are not edge ids"
+      },
+      {
+        "name": "acyclic",
+        "type": "bool",
+        "required": true,
+        "doc": "informational: edge graph has no cycle"
+      },
+      {
+        "name": "topo_order",
+        "type": "array",
+        "required": true,
+        "doc": "Kahn order (empty when cyclic)"
+      },
+      {
+        "name": "mermaid",
+        "type": "string",
+        "required": true,
+        "doc": "flowchart rendering for the gateway"
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "bytes": 39826,
+    "forbidden_verbs": [
+      "AVERAGE",
+      "ESTIMATE",
+      "RESTATE_SILENT",
+      "WRITE_PUBLIC"
+    ],
+    "source": "concepts/bin-concept-update/inputs/scenarios/monthly/erd.graph.json",
+    "source_sha256": "sha256:05b9722c7bcbe885046e87ee90d4806c8cb0496944133721695f920664d33de3"
+  },
+  "output": {
+    "acyclic": true,
+    "app": "update",
+    "dangling_edges": [],
+    "draft_in_lineup": [],
+    "duplicate_ids": [],
+    "edge_count": 81,
+    "forbidden_present": [],
+    "graph_kind": "tracn.room-graph",
+    "kinds": {
+      "ask": 3,
+      "company": 1,
+      "evidence": 3,
+      "investor": 3,
+      "kpi": 22,
+      "lp_report": 1,
+      "milestone": 2,
+      "narrative": 1,
+      "packet": 2,
+      "period": 3,
+      "process": 1,
+      "question": 3,
+      "statement": 9
+    },
+    "lineup_unresolved": [],
+    "mermaid": "flowchart LR\n  n_company[\"n.company<br/>company · Saved\"]\n  n_process[\"n.process<br/>process · Saved\"]\n  n_investor[\"n.investor<br/>investor · Saved\"]\n  n_investor_cobalt[\"n.investor.cobalt<br/>investor · Saved\"]\n  n_investor_harbor[\"n.investor.harbor<br/>investor · Saved\"]\n  n_period_m03[\"n.period.m03<br/>period · Saved\"]\n  n_period_m08[\"n.period.m08<br/>period · Saved\"]\n  n_period_m09[\"n.period.m09<br/>period · Saved\"]\n  n_ev_ledger[\"n.ev.ledger<br/>evidence · Saved\"]\n  n_ev_notes[\"n.ev.notes<br/>evidence · Saved\"]\n  n_ev_draft[\"n.ev.draft<br/>evidence · Draft · omit\"]\n  n_pk_vdr[\"n.pk.vdr<br/>packet · Saved\"]\n  n_pk_m08[\"n.pk.m08<br/>packet · Saved\"]\n  n_kpi_m09_mrr[\"n.kpi.m09.mrr<br/>kpi · Saved\"]\n  n_kpi_m09_arr[\"n.kpi.m09.arr<br/>kpi · Saved\"]\n  n_kpi_m09_revenue[\"n.kpi.m09.revenue<br/>kpi · Saved\"]\n  n_kpi_m09_growth[\"n.kpi.m09.growth<br/>kpi · Saved\"]\n  n_kpi_m09_cash[\"n.kpi.m09.cash<br/>kpi · Saved\"]\n  n_kpi_m09_burn[\"n.kpi.m09.burn<br/>kpi · Saved\"]\n  n_kpi_m09_runway[\"n.kpi.m09.runway<br/>kpi · Saved\"]\n  n_kpi_m09_headcount[\"n.kpi.m09.headcount<br/>kpi · Saved\"]\n  n_kpi_m09_customers[\"n.kpi.m09.customers<br/>kpi · Saved\"]\n  n_kpi_m09_nrr[\"n.kpi.m09.nrr<br/>kpi · Absence\"]\n  n_kpi_m08_mrr[\"n.kpi.m08.mrr<br/>kpi · Saved\"]\n  n_kpi_m08_cash[\"n.kpi.m08.cash<br/>kpi · Saved\"]\n  n_kpi_m08_runway[\"n.kpi.m08.runway<br/>kpi · Saved\"]\n  n_kpi_m03_arr[\"n.kpi.m03.arr<br/>kpi · Saved\"]\n  n_kpi_m03_cash[\"n.kpi.m03.cash<br/>kpi · Saved\"]\n  n_kpi_m03_headcount[\"n.kpi.m03.headcount<br/>kpi · Saved\"]\n  n_pv_m08_mrr[\"n.pv.m08.mrr<br/>kpi · Saved\"]\n  n_pv_m08_cash[\"n.pv.m08.cash<br/>kpi · Saved\"]\n  n_pv_m08_runway[\"n.pv.m08.runway<br/>kpi · Saved\"]\n  n_pv_vdr_arr[\"n.pv.vdr.arr<br/>kpi · Saved\"]\n  n_pv_vdr_cash[\"n.pv.vdr.cash<br/>kpi · Saved\"]\n  n_pv_vdr_headcount[\"n.pv.vdr.headcount<br/>kpi · Saved\"]\n  n_st_mrr[\"n.st.mrr<br/>statement · Draft · omit\"]\n  n_st_arr[\"n.st.arr<br/>statement · Draft · omit\"]\n  n_st_revenue[\"n.st.revenue<br/>statement · Draft · omit\"]\n  n_st_growth[\"n.st.growth<br/>statement · Draft · omit\"]\n  n_st_cash[\"n.st.cash<br/>statement · Draft · omit\"]\n  n_st_burn[\"n.st.burn<br/>statement · Draft · omit\"]\n  n_st_runway[\"n.st.runway<br/>statement · Draft · omit\"]\n  n_st_headcount[\"n.st.headcount<br/>statement · Draft · omit\"]\n  n_st_customers[\"n.st.customers<br/>statement · Draft · omit\"]\n  n_q_burn[\"n.q.burn<br/>question · Saved\"]\n  n_q_restate[\"n.q.restate<br/>question · Saved\"]\n  n_q_pipeline[\"n.q.pipeline<br/>question · Draft · omit\"]\n  n_ask_intro[\"n.ask.intro<br/>ask · Saved\"]\n  n_ask_hire[\"n.ask.hire<br/>ask · Saved\"]\n  n_ask_help[\"n.ask.help<br/>ask · Saved\"]\n  n_ms_soc2[\"n.ms.soc2<br/>milestone · Saved\"]\n  n_ms_pilot[\"n.ms.pilot<br/>milestone · Saved\"]\n  n_narrative[\"n.narrative<br/>narrative · Draft · omit\"]\n  n_lp_rollup[\"n.lp.rollup<br/>lp_report · Saved\"]\n  n_company -->|REPORTS| n_period_m03\n  n_company -->|REPORTS| n_period_m08\n  n_company -->|REPORTS| n_period_m09\n  n_period_m09 -->|GATES| n_process\n  n_investor -->|HOLDS| n_company\n  n_investor_cobalt -->|HOLDS| n_company\n  n_investor_harbor -->|HOLDS| n_company\n  n_pk_vdr -->|COVERS| n_period_m03\n  n_pk_m08 -->|COVERS| n_period_m08\n  n_kpi_m09_mrr -->|MEASURED_IN| n_period_m09\n  n_kpi_m09_arr -->|MEASURED_IN| n_period_m09\n  n_kpi_m09_revenue -->|MEASURED_IN| n_period_m09\n  n_kpi_m09_growth -->|MEASURED_IN| n_period_m09\n  n_kpi_m09_cash -->|MEASURED_IN| n_period_m09\n  n_kpi_m09_burn -->|MEASURED_IN| n_period_m09\n  n_kpi_m09_runway -->|MEASURED_IN| n_period_m09\n  n_kpi_m09_headcount -->|MEASURED_IN| n_period_m09\n  n_kpi_m09_customers -->|MEASURED_IN| n_period_m09\n  n_kpi_m09_nrr -->|MEASURED_IN| n_period_m09\n  n_kpi_m09_mrr -->|SOURCED_FROM| n_ev_ledger\n  n_kpi_m09_revenue -->|SOURCED_FROM| n_ev_ledger\n  n_kpi_m09_cash -->|SOURCED_FROM| n_ev_ledger\n  n_kpi_m09_burn -->|SOURCED_FROM| n_ev_ledger\n  n_kpi_m09_headcount -->|SOURCED_FROM| n_ev_ledger\n  n_kpi_m09_customers -->|SOURCED_FROM| n_ev_ledger\n  n_kpi_m08_mrr -->|SOURCED_FROM| n_ev_ledger\n  n_kpi_m08_cash -->|SOURCED_FROM| n_ev_ledger\n  n_kpi_m03_arr -->|SOURCED_FROM| n_ev_ledger\n  n_kpi_m03_cash -->|SOURCED_FROM| n_ev_ledger\n  n_kpi_m03_headcount -->|SOURCED_FROM| n_ev_ledger\n  n_kpi_m09_arr -->|DERIVED_FROM| n_kpi_m09_mrr\n  n_kpi_m09_growth -->|DERIVED_FROM| n_kpi_m09_mrr\n  n_kpi_m09_growth -->|DERIVED_FROM| n_kpi_m08_mrr\n  n_kpi_m09_runway -->|DERIVED_FROM| n_kpi_m09_cash\n  n_kpi_m09_runway -->|DERIVED_FROM| n_kpi_m09_burn\n  n_kpi_m08_runway -->|DERIVED_FROM| n_kpi_m08_cash\n  n_kpi_m09_cash -->|ROLLS_FORWARD| n_kpi_m08_cash\n  n_st_mrr -.->|STATES| n_kpi_m09_mrr\n  n_st_arr -.->|STATES| n_kpi_m09_arr\n  n_st_revenue -.->|STATES| n_kpi_m09_revenue\n  n_st_growth -.->|STATES| n_kpi_m09_growth\n  n_st_cash -.->|STATES| n_kpi_m09_cash\n  n_st_burn -.->|STATES| n_kpi_m09_burn\n  n_st_runway -.->|STATES| n_kpi_m09_runway\n  n_st_headcount -.->|STATES| n_kpi_m09_headcount\n  n_st_customers -.->|STATES| n_kpi_m09_customers\n  n_st_runway -->|RECONCILES| n_kpi_m09_runway\n  n_pv_m08_cash -->|RECONCILES| n_kpi_m08_cash\n  n_pv_m08_runway -->|RECONCILES| n_kpi_m08_runway\n  n_pv_vdr_arr -->|RECONCILES| n_kpi_m03_arr\n  n_pv_m08_mrr -->|RECONCILES| n_kpi_m08_mrr\n  n_pv_vdr_cash -->|RECONCILES| n_kpi_m03_cash\n  n_pv_vdr_headcount -->|RECONCILES| n_kpi_m03_headcount\n  n_pk_m08 -->|CONTAINS| n_pv_m08_mrr\n  n_pk_m08 -->|CONTAINS| n_pv_m08_cash\n  n_pk_m08 -->|CONTAINS| n_pv_m08_runway\n  n_pk_vdr -->|CONTAINS| n_pv_vdr_arr\n  n_pk_vdr -->|CONTAINS| n_pv_vdr_cash\n  n_pk_vdr -->|CONTAINS| n_pv_vdr_headcount\n  n_q_burn -->|ANSWERS| n_kpi_m09_burn\n  n_q_restate -->|ANSWERS| n_kpi_m08_cash\n  n_q_burn -->|RAISED_IN| n_process\n  n_q_restate -->|RAISED_IN| n_process\n  n_q_pipeline -.->|RAISED_IN| n_process\n  n_ask_intro -->|ASKS| n_investor\n  n_ask_hire -->|ASKS| n_investor\n  n_ask_help -->|ASKS| n_investor\n  n_ms_soc2 -->|OCCURRED_IN| n_period_m09\n  n_ms_pilot -->|OCCURRED_IN| n_period_m09\n  n_narrative -.->|CITES| n_kpi_m09_mrr\n  n_narrative -.->|CITES| n_kpi_m09_arr\n  n_narrative -.->|CITES| n_kpi_m09_growth\n  n_narrative -.->|CITES| n_kpi_m09_cash\n  n_narrative -.->|CITES| n_kpi_m09_runway\n  n_kpi_m09_revenue -->|ROLLS_UP| n_lp_rollup\n  n_kpi_m09_arr -->|ROLLS_UP| n_lp_rollup\n  n_kpi_m09_cash -->|ROLLS_UP| n_lp_rollup\n  n_kpi_m09_burn -->|ROLLS_UP| n_lp_rollup\n  n_kpi_m09_runway -->|ROLLS_UP| n_lp_rollup\n  n_kpi_m09_headcount -->|ROLLS_UP| n_lp_rollup\n  n_lp_rollup -->|REPORTS_TO| n_investor\n",
+    "node_count": 54,
+    "spine_not_edges": [],
+    "topo_order": [
+      "n.ask.help",
+      "n.ask.hire",
+      "n.ask.intro",
+      "n.ev.draft",
+      "n.ev.notes",
+      "n.investor.cobalt",
+      "n.investor.harbor",
+      "n.kpi.m09.nrr",
+      "n.ms.pilot",
+      "n.ms.soc2",
+      "n.narrative",
+      "n.pk.m08",
+      "n.pk.vdr",
+      "n.q.burn",
+      "n.q.pipeline",
+      "n.q.restate",
+      "n.st.arr",
+      "n.st.burn",
+      "n.st.cash",
+      "n.st.customers",
+      "n.st.growth",
+      "n.st.headcount",
+      "n.st.mrr",
+      "n.st.revenue",
+      "n.st.runway",
+      "n.pv.m08.cash",
+      "n.pv.m08.mrr",
+      "n.pv.m08.runway",
+      "n.pv.vdr.arr",
+      "n.pv.vdr.cash",
+      "n.pv.vdr.headcount",
+      "n.kpi.m09.arr",
+      "n.kpi.m09.customers",
+      "n.kpi.m09.growth",
+      "n.kpi.m09.headcount",
+      "n.kpi.m09.revenue",
+      "n.kpi.m09.runway",
+      "n.kpi.m08.runway",
+      "n.kpi.m03.arr",
+      "n.kpi.m03.cash",
+      "n.kpi.m03.headcount",
+      "n.kpi.m08.mrr",
+      "n.kpi.m09.mrr",
+      "n.kpi.m09.burn",
+      "n.kpi.m09.cash",
+      "n.kpi.m08.cash",
+      "n.lp.rollup",
+      "n.ev.ledger",
+      "n.investor",
+      "n.company",
+      "n.period.m03",
+      "n.period.m08",
+      "n.period.m09",
+      "n.process"
+    ],
+    "trust": {
+      "Absence": 2,
+      "Draft": 27,
+      "Saved": 106
+    },
+    "verbs": {
+      "ANSWERS": 2,
+      "ASKS": 3,
+      "CITES": 5,
+      "CONTAINS": 6,
+      "COVERS": 2,
+      "DERIVED_FROM": 6,
+      "GATES": 1,
+      "HOLDS": 3,
+      "MEASURED_IN": 10,
+      "OCCURRED_IN": 2,
+      "RAISED_IN": 3,
+      "RECONCILES": 7,
+      "REPORTS": 3,
+      "REPORTS_TO": 1,
+      "ROLLS_FORWARD": 1,
+      "ROLLS_UP": 6,
+      "SOURCED_FROM": 11,
+      "STATES": 9
+    }
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-G1",
+      "holds": true,
+      "proof_status": "lean_stated",
+      "detail": "0 dangling edge(s)"
+    },
+    {
+      "constraint_id": "C-G2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "0 duplicate id(s)"
+    },
+    {
+      "constraint_id": "C-G3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "forbidden verbs {\"AVERAGE\", \"ESTIMATE\", \"RESTATE_SILENT\", \"WRITE_PUBLIC\"}: 0 hit(s)"
+    },
+    {
+      "constraint_id": "C-G4",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "0 unresolved lineup id(s)"
+    },
+    {
+      "constraint_id": "C-G5",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "0 Draft id(s) in spine/support"
+    },
+    {
+      "constraint_id": "C-G6",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "0 spine id(s) are not edges"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "concepts/bin-concept-update/inputs/scenarios/monthly/erd.graph.json: 54 nodes, 81 edges; all six structural constraints hold.",
+    "next_actions": [
+      "Graph is structurally sound; collapse-key semantics are not checked by this circuit (see roadmap m2.graph.collapse)."
+    ],
+    "read_first": [
+      "docs/ARCHITECTURE_MODES.md#mode-2",
+      "proofs/CONSTRAINTS.json"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2-graph-05b9722c7bcb",
+    "latency_class": "local-compute",
+    "wall_time_us": 4177,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "parsed",
+        "at_us": 2174,
+        "detail": "graph json parsed"
+      },
+      {
+        "seq": 1,
+        "from": "parsed",
+        "to": "checked",
+        "at_us": 2700,
+        "detail": "structural checks done"
+      },
+      {
+        "seq": 2,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 4177,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {
+      "edges": 81.0,
+      "nodes": 54.0
+    },
+    "notes": []
+  },
+  "content_hash": "sha256:c8ec90abfa4180fbb031eafc543fb078389bfbbace43684ac1cb20faf709a386"
+}

@@ -1,0 +1,89 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-2d56d184a7dd31d0",
+  "claim": {
+    "claim_id": "update.c72.collapse-holds",
+    "text": "Every Update node carries its collapse key and no two nodes share one (sealed prior cash and VDR cash stay two nodes)",
+    "kind": "rule_holds"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/gap/erd.graph.json",
+    "graph_sha256": "sha256:ec1693d90295147b315890f4da712f492733672e9743e6b5ead6e49bfd76b4dc",
+    "entity_ids": [
+      "n.pv.q2.cash",
+      "n.pv.vdr.cash"
+    ],
+    "relation_ids": []
+  },
+  "intake": {
+    "intake_id": "update-intake-gap-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:f7994881f27e14504d8a6c6a6e97a73ac35cf68b8c7c263e842260028a500658"
+  },
+  "source": {
+    "kind": "system",
+    "id": "app-definition:update",
+    "uri": "../../../docs",
+    "version": "canonical",
+    "sha256": "sha256:c8b7e1ff3ad16126e29b0b7d5beaeed1ffd21d11d946cae1fb52fde13ed455c6"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "6781c32c1bd958fb006c43f2afb3d344b3ddb978-dirty",
+    "content_hash": "sha256:6a219f2d348a1d51d7b2ae618da356cd1c58e4810dbd1acfe9273e0e37b50e52"
+  },
+  "method": {
+    "id": "rule_holds.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "2 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "mode2.call",
+        "detail": "m2.graph.collapse 0.1.0 -> Pass sha256:72f6b89a49086e025281f6ae700bbb2d6af949bfc7701a23c6f1a4e4a20fcf8a",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "verdict.compare",
+        "detail": "m2.graph.collapse gave PASS, expected PASS",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "constraint.compare",
+        "detail": "expected holding {\"C-CO1\", \"C-CO2\", \"C-CO3\"}; failing {}",
+        "ok": true
+      }
+    ],
+    "mode2_calls": [
+      {
+        "circuit_id": "m2.graph.collapse",
+        "circuit_version": "0.1.0",
+        "envelope_hash": "sha256:72f6b89a49086e025281f6ae700bbb2d6af949bfc7701a23c6f1a4e4a20fcf8a"
+      }
+    ]
+  },
+  "result": {
+    "circuit": "m2.graph.collapse",
+    "expect": "PASS",
+    "failing": [],
+    "findings": 0,
+    "verdict": "PASS"
+  },
+  "verdict": "certified",
+  "provenance": "core",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": ""
+  },
+  "certificate_sha256": "sha256:834da2b7b9331413b7429b8a012e423f732a0f4b850bef25a3341021ffb777ea"
+}

@@ -1,0 +1,398 @@
+{
+  "allPass": true,
+  "kind": "tracn.update.smoke",
+  "now": "2026-10-03T20:00:00-07:00",
+  "results": [
+    {
+      "acknowledged": 0,
+      "blockers": [],
+      "certificates": {
+        "certified": 78
+      },
+      "contradictions": 0,
+      "deterministic": true,
+      "expect": "sealed, 0 contradictions, no Needs evidence",
+      "files": [
+        {
+          "path": "packet/update-packet.json",
+          "sha256": "sha256:32d708c2c1a45cea3c2e6cdd5bc3b92e43cea156012a6e127da406196a699663"
+        },
+        {
+          "path": "packet/update-packet.csv",
+          "sha256": "sha256:7d928ca2c7bca8e194a6293275a9c4c682ef29a3b7dec26b523dd8dd5da74741"
+        },
+        {
+          "path": "packet/update-packet.pdf",
+          "sha256": "sha256:c6c6931b55439ec7fa294efc9ea622d6eea4ae834f55bd7697409be97da812a3"
+        },
+        {
+          "path": "packet/lp-rollup.json",
+          "sha256": "sha256:e2c4bc98f84015e3b73dd044fdad3c658140fc912e2c548240a91c5882489218"
+        },
+        {
+          "path": "packet/lp-rollup.csv",
+          "sha256": "sha256:5138cafd73c7dd16f369426c3e09992aedbd94a9161a9045aae2de9bed0071fd"
+        },
+        {
+          "path": "packet/views/founder.json",
+          "sha256": "sha256:1be179da11d289e129b0162c2f763082080ad97ea66c8bfab8a85b31ef045def"
+        },
+        {
+          "path": "packet/views/observer.json",
+          "sha256": "sha256:e85f4c2d46a2c226bb93763f7db63c9e2b1c57a9fa44291b3fa99913aa4d27cc"
+        },
+        {
+          "path": "packet/views/investor.cobalt-ridge-ventures-ii.json",
+          "sha256": "sha256:dc0a063975fb59ba297c9aaccd6faf668e0fc38172e65b9a33113331607d0688"
+        },
+        {
+          "path": "packet/views/lp.cobalt-ridge-ventures-ii.json",
+          "sha256": "sha256:bfbbf690aab4c6b7064ffd40c0cd7af0539fcf98df622fafefc336a377724d24"
+        },
+        {
+          "path": "packet/views/investor.harbor-angels-2026.json",
+          "sha256": "sha256:73e54d4bc46d1f8be1803275b0ab50f6282108765a8b8fd9502321908f8f00ab"
+        },
+        {
+          "path": "packet/views/investor.larkspur-seed-fund-i.json",
+          "sha256": "sha256:0f245bfb5a197554267c01ac0a5575d4b16e683984bfaaaa69b77107c251d085"
+        },
+        {
+          "path": "packet/views/lp.larkspur-seed-fund-i.json",
+          "sha256": "sha256:e5d78342e221126e677a9b0ae983659ea65bcff658a2497bf7cdcae7eb860c25"
+        }
+      ],
+      "inputs": "inputs/scenarios/happy",
+      "needsEvidence": [],
+      "packetContentHash": "sha256:0d0b80bab654371c5039b26bf66a2fa8c1918e1885e31dcd1c809c9b1db772a9",
+      "pass": true,
+      "readiness": {
+        "required": 17,
+        "requiredResolved": 17
+      },
+      "scenario": "happy",
+      "status": "sealed",
+      "store": "out/smoke/happy"
+    },
+    {
+      "acknowledged": 4,
+      "blockers": [],
+      "certificates": {
+        "certified": 81,
+        "inconclusive": 1,
+        "refuted": 1
+      },
+      "contradictions": 4,
+      "deterministic": true,
+      "expect": "sealed, 4 CONTRADICTS kept and acknowledged, customers Needs evidence",
+      "files": [
+        {
+          "path": "packet/update-packet.json",
+          "sha256": "sha256:3d94be58ab9785927b096902703a9adac7929805adf480bbbed0492a17e4fe01"
+        },
+        {
+          "path": "packet/update-packet.csv",
+          "sha256": "sha256:55c05d0601a54b3bed23037ef64dfd9b9dbb9a22000dec80e3d0679fa8d78dc4"
+        },
+        {
+          "path": "packet/update-packet.pdf",
+          "sha256": "sha256:79758bffe3feee50952d91dd11b2b41c67685cbe9bf376b8e2e224140a9b1162"
+        },
+        {
+          "path": "packet/lp-rollup.json",
+          "sha256": "sha256:66aded11c888898b36aa06e228d3be523c53d75f935c0c640b86812217e90351"
+        },
+        {
+          "path": "packet/lp-rollup.csv",
+          "sha256": "sha256:6a6f4dac7b888a7b590b4d63b6b88fd5b9f0e88c87919d3a075668b57356a155"
+        },
+        {
+          "path": "packet/views/founder.json",
+          "sha256": "sha256:38ee8c1fedfe32d4477d7089f8b69d925ba080ac800505bc162dca869e187b5b"
+        },
+        {
+          "path": "packet/views/observer.json",
+          "sha256": "sha256:82533eba90b9fadc82b5dad8433ef134f9790532eac446fe06fab4420cdf8365"
+        },
+        {
+          "path": "packet/views/investor.cobalt-ridge-ventures-ii.json",
+          "sha256": "sha256:3ed4a3ce092753f048eb3b864605303beb6985092fe96996f71ada7c3920e2e0"
+        },
+        {
+          "path": "packet/views/lp.cobalt-ridge-ventures-ii.json",
+          "sha256": "sha256:06b4d577f38655e2b3bfad940b11d390f8da2362807785f199542c94f8b7f315"
+        },
+        {
+          "path": "packet/views/investor.harbor-angels-2026.json",
+          "sha256": "sha256:36a52b1fc8a220db82fc4728324e01b556b01ea81440cec72870702a73ffc01e"
+        },
+        {
+          "path": "packet/views/investor.larkspur-seed-fund-i.json",
+          "sha256": "sha256:aea6605e3f36a291a39ea7e4688f627b7d296e07086c560ffce191da18a8717a"
+        },
+        {
+          "path": "packet/views/lp.larkspur-seed-fund-i.json",
+          "sha256": "sha256:7709601e6eee49dd391bc8f4e6aafce3b6ea5460792507f8b2ba7d023caf77ff"
+        }
+      ],
+      "inputs": "inputs",
+      "needsEvidence": [
+        "n.kpi.q3.customers",
+        "n.gap.customers"
+      ],
+      "packetContentHash": "sha256:834c2297dd4b4b730b2e222b0a1165c15d393bc55c9ce4ef244c49e1b1643149",
+      "pass": true,
+      "readiness": {
+        "required": 17,
+        "requiredResolved": 17
+      },
+      "scenario": "contradiction",
+      "status": "sealed",
+      "store": "out/smoke/contradiction"
+    },
+    {
+      "acknowledged": 0,
+      "blockers": [
+        "slot.19_conflicts.acknowledged: e.c.q2.cash is not acknowledged by the owner",
+        "slot.19_conflicts.acknowledged: e.c.q2.runway is not acknowledged by the owner",
+        "slot.19_conflicts.acknowledged: e.c.st.runway is not acknowledged by the owner",
+        "slot.19_conflicts.acknowledged: e.c.vdr.arr is not acknowledged by the owner"
+      ],
+      "certificates": {
+        "certified": 77,
+        "inconclusive": 5,
+        "refuted": 1
+      },
+      "contradictions": 4,
+      "deterministic": true,
+      "expect": "STOP: 4 unacknowledged contradictions",
+      "files": [
+        {
+          "path": "packet/STOP.json",
+          "sha256": "sha256:0fa8d9aaae663c8f3a0bdb237f039efa3fc2a238575298722c4db3e672246dfe"
+        }
+      ],
+      "inputs": "inputs/scenarios/unacked",
+      "needsEvidence": [
+        "n.kpi.q3.customers",
+        "n.gap.customers"
+      ],
+      "packetContentHash": "sha256:0c1fa16c95b1844e93a83236a9f08c1a357ea0fa752cbd78f4b9d523e3485d2e",
+      "pass": true,
+      "readiness": {
+        "required": 17,
+        "requiredResolved": 16
+      },
+      "scenario": "unacked",
+      "status": "stopped",
+      "store": "out/smoke/unacked"
+    },
+    {
+      "acknowledged": 0,
+      "blockers": [
+        "slot.10_cash.cash: n.kpi.q3.cash is Needs evidence (inconclusive cert-803cd8895f851564)",
+        "slot.12_runway.runway: n.kpi.q3.runway is Needs evidence (inconclusive cert-b43e8075465b3bfb)",
+        "slot.13_rollforward.rollforward: e.rf.q3 is Needs evidence (refuted cert-91e4f9a967295d16)"
+      ],
+      "certificates": {
+        "certified": 73,
+        "inconclusive": 4,
+        "refuted": 2
+      },
+      "contradictions": 0,
+      "deterministic": true,
+      "expect": "STOP: bank cash missing -> cash, runway and roll-forward blocked",
+      "files": [
+        {
+          "path": "packet/STOP.json",
+          "sha256": "sha256:89284f8ee6d0846b29f612a9c6249d20f06c02587245362138280da5bf52ed04"
+        }
+      ],
+      "inputs": "inputs/scenarios/gap",
+      "needsEvidence": [
+        "n.kpi.q3.cash",
+        "n.kpi.q3.runway",
+        "n.gap.cash"
+      ],
+      "packetContentHash": "sha256:11f47f0bf1ef5e43c2b85339f2f1c5c6516411500ed67e72549778021acdda55",
+      "pass": true,
+      "readiness": {
+        "required": 17,
+        "requiredResolved": 14
+      },
+      "scenario": "gap",
+      "status": "stopped",
+      "store": "out/smoke/gap"
+    },
+    {
+      "acknowledged": 0,
+      "blockers": [],
+      "certificates": {
+        "certified": 78
+      },
+      "contradictions": 0,
+      "deterministic": true,
+      "expect": "sealed monthly room 2026-09: buckets are months, growth is MoM, 0 contradictions",
+      "files": [
+        {
+          "path": "packet/update-packet.json",
+          "sha256": "sha256:0a213ee771b3974e975aaa86db35a5122b7708493068b1bdfc8856e82d1ad712"
+        },
+        {
+          "path": "packet/update-packet.csv",
+          "sha256": "sha256:d255c35588f1e4cf7798cbefc7a7f101aa64744177fb6a02db1f847b1a8a7c22"
+        },
+        {
+          "path": "packet/update-packet.pdf",
+          "sha256": "sha256:97d58b87132e5a2685e7e9557ae5bd2a7c856dfa769a4dfb570612773a0f7d0e"
+        },
+        {
+          "path": "packet/lp-rollup.json",
+          "sha256": "sha256:02ff372e92108d0edb7c3acfa21d9509a9ecdb53c55d4b31033435532e8cb879"
+        },
+        {
+          "path": "packet/lp-rollup.csv",
+          "sha256": "sha256:b30c11135240e85959c1012f1a2951d9adc6ed5e2cd7ea97f3f5b1d606e1430f"
+        },
+        {
+          "path": "packet/views/founder.json",
+          "sha256": "sha256:33a0404abea5e697ff5598078f97384423067316ca94cb5168ace139ea277ce1"
+        },
+        {
+          "path": "packet/views/observer.json",
+          "sha256": "sha256:af7e6c6691c40377929525dcba51d068e097d40154eb00dc0bd03b193b97a876"
+        },
+        {
+          "path": "packet/views/investor.cobalt-ridge-ventures-ii.json",
+          "sha256": "sha256:ced44f8cc796ad2f357b13bc1b7e650e8ad178df8980d34893b7144b02409cc3"
+        },
+        {
+          "path": "packet/views/lp.cobalt-ridge-ventures-ii.json",
+          "sha256": "sha256:bca7c47cdb923b28efca5efab472f85a8c10f1482449b1dc693b14480561adfc"
+        },
+        {
+          "path": "packet/views/investor.harbor-angels-2026.json",
+          "sha256": "sha256:78ae62ecbdd78d686d9e26e3bd7ccc33500ff923fd682260ff6e3d54a46fba69"
+        },
+        {
+          "path": "packet/views/investor.larkspur-seed-fund-i.json",
+          "sha256": "sha256:1d22e6f1798d62e71fbf7f556b09d09eada12a83bd49711e4a12b133ccc1ac9e"
+        },
+        {
+          "path": "packet/views/lp.larkspur-seed-fund-i.json",
+          "sha256": "sha256:f444fa0a38947155ef67e2bef4d84587993f2802222992f36a4db8bfe6cdd303"
+        }
+      ],
+      "inputs": "inputs/scenarios/monthly",
+      "needsEvidence": [],
+      "packetContentHash": "sha256:fcfccd7d3e8ca45d2d82de9a903e9991ec29f8cfa58febc8f9fe28914c6f3fbf",
+      "pass": true,
+      "readiness": {
+        "required": 17,
+        "requiredResolved": 17
+      },
+      "scenario": "monthly",
+      "status": "sealed",
+      "store": "out/smoke/monthly"
+    },
+    {
+      "acknowledged": 0,
+      "blockers": [],
+      "certificates": {
+        "certified": 81
+      },
+      "contradictions": 0,
+      "deterministic": true,
+      "expect": "sealed version 2 superseding the sealed Q3 v1: 2 restatements, both acknowledged",
+      "files": [
+        {
+          "path": "packet/update-packet.json",
+          "sha256": "sha256:5b185e0b06c1398f2be64978d7dc6193af6d81a8f67f306e68d693e6a3e3f1b1"
+        },
+        {
+          "path": "packet/update-packet.csv",
+          "sha256": "sha256:797a0fdd0a39bbaa26b6d8c3515237af82bc8647939255afc842a1358cefd985"
+        },
+        {
+          "path": "packet/update-packet.pdf",
+          "sha256": "sha256:8d340e036d98b10b1154471b6a3e798a3a01939ff6d260d5f5ebb521c5c7606f"
+        },
+        {
+          "path": "packet/lp-rollup.json",
+          "sha256": "sha256:aa4b900a97fa68c042a40a337249e4e06f051307272794bc9466a421797f0e7d"
+        },
+        {
+          "path": "packet/lp-rollup.csv",
+          "sha256": "sha256:6fddf0125038931179212fc0652c9ed332032a3e3779229a2da294a83ced8d35"
+        },
+        {
+          "path": "packet/views/founder.json",
+          "sha256": "sha256:a67592907e2cede0ebba78b96ca73aba0ca7716b828861f6ba66ef49b739e4d0"
+        },
+        {
+          "path": "packet/views/observer.json",
+          "sha256": "sha256:469e073f5cab18e00a8a8defa85ba0901ae4854b4d58d6cf1ad38ef800fa5a49"
+        },
+        {
+          "path": "packet/views/investor.cobalt-ridge-ventures-ii.json",
+          "sha256": "sha256:593d2234aa95a90db954bd97fc26784a27addcd38651611d2bdd774cba83cc79"
+        },
+        {
+          "path": "packet/views/lp.cobalt-ridge-ventures-ii.json",
+          "sha256": "sha256:1a594bd9188834188650d8c5fb11aa25031468ce1d2cc073e7f0747e8ada27ee"
+        },
+        {
+          "path": "packet/views/investor.harbor-angels-2026.json",
+          "sha256": "sha256:4f08ea4764bc4ca27386249118607c353776b988eb6bd8984b6e9d36bd4c360c"
+        },
+        {
+          "path": "packet/views/investor.larkspur-seed-fund-i.json",
+          "sha256": "sha256:a0012204ac0d61a6d771219da8b70b11c22a89ff26f380340aafc7f655a0285c"
+        },
+        {
+          "path": "packet/views/lp.larkspur-seed-fund-i.json",
+          "sha256": "sha256:c340b3d27f0d0d3080170275ec5039e5fb74b77bf9fb87ae8852266dc01f32fe"
+        }
+      ],
+      "inputs": "inputs/scenarios/restated",
+      "needsEvidence": [],
+      "packetContentHash": "sha256:9fb7d4bd3b2bb0c88cd1220a8fd2c902528c8059492d19728cacacab8e732853",
+      "pass": true,
+      "readiness": {
+        "required": 17,
+        "requiredResolved": 17
+      },
+      "scenario": "restated",
+      "status": "sealed",
+      "store": "out/smoke/restated"
+    },
+    {
+      "blockers": [
+        "crosscheck: n.kpi.q3.cash shows 4803900.0 USD on the canvas but 4802900 (graph value differs from the certified value)",
+        "slot.06_mrr.mrr: n.kpi.q3.mrr is Needs evidence (refuted cert-34e7d390097a3870)"
+      ],
+      "deterministic": true,
+      "expect": "STOP: crosscheck blocker on n.kpi.q3.cash (c75 letter-numerals is also refuted: defense in depth); no inconclusive certificate",
+      "inputs": "inputs/scenarios/happy (copied; erd p.value edited in a scratch dir)",
+      "mutation": "n.kpi.q3.cash p.value -> 4803900",
+      "pass": true,
+      "scenario": "drift",
+      "status": "stopped",
+      "store": null
+    },
+    {
+      "blockers": [
+        "permissions: restate.cash was written by `investor_relations`; only full_owner may acknowledge, restate, supersede or lock"
+      ],
+      "deterministic": true,
+      "expect": "STOP: permissions blocker on restate.cash; no inconclusive certificate",
+      "inputs": "inputs/scenarios/restated (copied; restate.cash note source changed to investor_relations and the notes feed re-pinned, in a scratch dir)",
+      "mutation": "restate.cash source full_owner -> investor_relations",
+      "pass": true,
+      "scenario": "forged",
+      "status": "stopped",
+      "store": null
+    }
+  ],
+  "synthetic": "SYNTHETIC Ferrow Systems Inc. data"
+}

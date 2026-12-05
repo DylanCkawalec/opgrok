@@ -1,0 +1,224 @@
+{
+  "kind": "tracn.desk.graph",
+  "specVersion": 2,
+  "appId": "tracn.desk",
+  "roomId": "915dfae7-6e7c-53ca-a65d-4dcf0893db8b",
+  "profileId": "p-owner",
+  "ccv": 1,
+  "cutoff": "2026-09-30",
+  "packetSchemaId": "tracn.desk.face",
+  "packetSchemaHash": "sha256:1b99bbdbab7ae02b180308c263db6015cecdc2c15fdc37cee4bb425270c653ed",
+  "probesCatalogHash": "sha256:0b46e6c6f4c645f4b32f5d398f6a841dd8705f0a150016f3ec2d9b5cf79e0160",
+  "graphSchemaHash": "sha256:59ac18e50f0369e94c3d5545ad80d1e2fcbf479ae1bee7b85df54b05a8f2dd8e",
+  "completion": {
+    "requiredResolved": 1,
+    "required": 1,
+    "ratio": 1
+  },
+  "pcvc": {
+    "coverage": "proposal",
+    "savedWrites": 0
+  },
+  "provenance": {
+    "sources": {
+      "owner": 1,
+      "tracn": 1
+    },
+    "findings": {
+      "owner": 0,
+      "tracn": 24,
+      "none": 4
+    }
+  },
+  "nodes": [
+    {
+      "id": "n.company",
+      "kind": "company",
+      "trust": "Saved",
+      "fam": "pointer",
+      "share": "workspace",
+      "key": "company issuerId desk-company",
+      "collapse": "company issuerId desk-company",
+      "name": "n.company",
+      "p": {
+        "issuerId": "company issuerId desk-company",
+        "legalName": "desk-company company",
+        "workingName": "desk-company company"
+      }
+    },
+    {
+      "id": "n.claim",
+      "kind": "claim",
+      "trust": "Saved",
+      "fam": "fact",
+      "share": "workspace",
+      "key": "claim claimRole desk-claim",
+      "collapse": "claim claimRole desk-claim",
+      "name": "n.claim",
+      "p": {
+        "claimRole": "claim claimRole desk-claim",
+        "wordingNorm": "claim wordingNorm desk-claim",
+        "numberRefs": [
+          "n.measure"
+        ]
+      }
+    },
+    {
+      "id": "n.measure",
+      "kind": "measure",
+      "trust": "Saved",
+      "fam": "measurement",
+      "share": "workspace",
+      "key": "measure measureRole desk-measure~desk-measure measure~year ended 2026-09-30~USD",
+      "collapse": "measure measureRole desk-measure~desk-measure measure~year ended 2026-09-30~USD",
+      "name": "n.measure",
+      "p": {
+        "measureRole": "measure measureRole desk-measure",
+        "name": "desk-measure measure",
+        "period": "year ended 2026-09-30",
+        "unit": "USD",
+        "value": "measure value desk-measure",
+        "absenceCode": "not_seen",
+        "lockId": "measure lockId desk-measure",
+        "modelId": "measure modelId desk-measure"
+      }
+    },
+    {
+      "id": "n.model",
+      "kind": "model",
+      "trust": "Saved",
+      "fam": "evidence",
+      "share": "profile-only",
+      "key": "3a9a33dfacb6bd7702015dcd0ead12a7ece8ebf5a36f1bb0a810ee11fc6b0f20",
+      "collapse": "3a9a33dfacb6bd7702015dcd0ead12a7ece8ebf5a36f1bb0a810ee11fc6b0f20",
+      "name": "n.model",
+      "p": {
+        "sha256": "3a9a33dfacb6bd7702015dcd0ead12a7ece8ebf5a36f1bb0a810ee11fc6b0f20",
+        "version": "model version desk-model",
+        "locksPrice": "model locksPrice desk-model"
+      }
+    },
+    {
+      "id": "n.evidence",
+      "kind": "evidence",
+      "trust": "Saved",
+      "fam": "pointer",
+      "share": "pointer",
+      "key": "filingUri:desk-evidence",
+      "collapse": "filingUri:desk-evidence",
+      "name": "n.evidence",
+      "p": {
+        "filingUri": "filingUri:desk-evidence",
+        "filingDate": "2026-10-15",
+        "coverage": "proposal",
+        "fetchedAt": "2026-09-30",
+        "sha256": "afc8ad872494ea277c1945496b307b9669de78ee7d8a88ae2bf030844e5a4dbf",
+        "page": "3",
+        "sourceId": "bcd33b403fd0efb68e2f2782",
+        "origin": "tracn",
+        "url": "https://example.org/desk/record"
+      }
+    },
+    {
+      "id": "n.person",
+      "kind": "person",
+      "trust": "Saved",
+      "fam": "fact",
+      "share": "profile-only",
+      "key": "desk-person person",
+      "collapse": "desk-person person",
+      "name": "n.person",
+      "p": {
+        "displayName": "desk-person person",
+        "channelLock": "person channelLock desk-person"
+      }
+    },
+    {
+      "id": "n.process",
+      "kind": "process",
+      "trust": "Saved",
+      "fam": "fact",
+      "share": "workspace",
+      "key": "room-desk-process",
+      "collapse": "915dfae7-6e7c-53ca-a65d-4dcf0893db8b",
+      "name": "n.process",
+      "p": {
+        "asOf": "2026-09-30",
+        "cutoff": "2026-09-30",
+        "audience": "the owner",
+        "sourceRegister": [
+          "process sourceRegister 1"
+        ]
+      }
+    },
+    {
+      "id": "n.gap",
+      "kind": "gap",
+      "trust": "Absence",
+      "fam": "gap",
+      "share": "workspace",
+      "key": "not_seen",
+      "collapse": "not_seen",
+      "name": "n.gap",
+      "p": {
+        "absenceCode": "not_seen",
+        "items": [
+          "gap items 1"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e.states",
+      "v": "STATES",
+      "from": "n.company",
+      "to": "n.claim",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.gates",
+      "v": "GATES",
+      "from": "n.company",
+      "to": "n.measure",
+      "fam": "gate",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.sourced",
+      "v": "SOURCED_FROM",
+      "from": "n.evidence",
+      "to": "n.company",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    }
+  ],
+  "events": [
+    "CutoffSet",
+    "Compiled",
+    "Committed"
+  ],
+  "lineup": {
+    "spine": [
+      "e.states"
+    ],
+    "support": [
+      "e.sourced"
+    ],
+    "gaps": [
+      "n.gap"
+    ],
+    "bans": [],
+    "omit": [
+      "n.model",
+      "n.person"
+    ]
+  },
+  "forbidden": "AVERAGE,WRITE_PUBLIC",
+  "app": "tracn.desk",
+  "roomName": "desk fixture"
+}

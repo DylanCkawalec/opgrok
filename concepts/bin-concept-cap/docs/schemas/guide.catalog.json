@@ -1,0 +1,101 @@
+{
+  "cards": [
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a share count, a percentage, a price or a conversion",
+      "ownerTypes": "asOf on company, every Saved figure dated on or before it",
+      "prompt": "As-of date",
+      "slot": "slot.00_root.as_of"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a share count, a percentage, a price or a conversion",
+      "ownerTypes": "cutoff on the room; no locked element dated after it",
+      "prompt": "Evidence cutoff",
+      "slot": "slot.00_root.cutoff"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a share count, a percentage, a price or a conversion",
+      "ownerTypes": "every holding row SOURCED_FROM an owner document with sha256",
+      "prompt": "Ledger holdings",
+      "slot": "slot.01_ledger.holdings"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a share count, a percentage, a price or a conversion",
+      "ownerTypes": "a row that disagrees with its signed notice is superseded by the owner, dated",
+      "prompt": "Exercise rows",
+      "slot": "slot.01_ledger.exercise"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a share count, a percentage, a price or a conversion",
+      "ownerTypes": "reserved = outstanding + exercised + available (cap.pool.identity)",
+      "prompt": "Equity plan pool",
+      "slot": "slot.02_plan.pool"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a share count, a percentage, a price or a conversion",
+      "ownerTypes": "every grant APPROVED_BY a board consent, or a typed Absence",
+      "prompt": "Grants and approvals",
+      "slot": "slot.02_plan.grants"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a share count, a percentage, a price or a conversion",
+      "ownerTypes": "every grant PRICED_UNDER the 409A in effect on its grant date",
+      "prompt": "409A in effect",
+      "slot": "slot.02_plan.valuation"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a share count, a percentage, a price or a conversion",
+      "ownerTypes": "purchase amount, cap, discount and status from the instrument documents",
+      "prompt": "SAFEs and notes",
+      "slot": "slot.03_instruments.safes_notes"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a share count, a percentage, a price or a conversion",
+      "ownerTypes": "each class's preference from the charter, or Needs evidence",
+      "prompt": "Preference stack",
+      "slot": "slot.03_instruments.preferences"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a share count, a percentage, a price or a conversion",
+      "ownerTypes": "FD = issued + outstanding options + unissued pool; only cap.fd.compute writes it",
+      "prompt": "Fully diluted count",
+      "slot": "slot.04_fd.fully_diluted"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a share count, a percentage, a price or a conversion",
+      "ownerTypes": "any uploaded FD that disagrees is shown as CONTRADICTS, never averaged",
+      "prompt": "Uploaded cap table",
+      "slot": "slot.04_fd.statements"
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "helperMay": "none",
+      "helperMayNot": "write a share count, a percentage, a price or a conversion",
+      "ownerTypes": "Draft until the owner locks it; profile-only; nothing converts silently",
+      "prompt": "Conversion scenario",
+      "slot": "slot.05_scenario.conversion"
+    }
+  ],
+  "kind": "tracn.cap.guide"
+}

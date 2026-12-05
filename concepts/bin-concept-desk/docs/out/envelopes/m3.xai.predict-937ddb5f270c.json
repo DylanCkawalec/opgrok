@@ -1,0 +1,162 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m3.xai.predict",
+  "circuit_version": "0.1.0",
+  "mode": "mode3",
+  "input_schema": {
+    "id": "m3.xai.predict.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "request_id",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "concept",
+        "type": "string",
+        "required": true,
+        "doc": "bin-concept staging folder under concepts/"
+      },
+      {
+        "name": "graph_source",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "targets",
+        "type": "array",
+        "required": true,
+        "doc": "ERD ids predicted for"
+      },
+      {
+        "name": "question",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "request_sha256",
+        "type": "string",
+        "required": true,
+        "doc": "sha256 of the canonical chat body"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": true,
+        "doc": "dry-run | replay | live"
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m3.xai.predict.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "prediction_id",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "target_ids",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "predicted",
+        "type": "object",
+        "required": true,
+        "doc": "GENERATED, not a fact"
+      },
+      {
+        "name": "rationale",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "confidence",
+        "type": "number",
+        "required": true,
+        "doc": "model self-report"
+      },
+      {
+        "name": "testable_by",
+        "type": "string",
+        "required": false,
+        "doc": "Mode 1 claim kind that could certify it"
+      },
+      {
+        "name": "provenance",
+        "type": "string",
+        "required": true,
+        "doc": "always generated"
+      },
+      {
+        "name": "status",
+        "type": "string",
+        "required": true,
+        "doc": "always uncertified"
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "concept": "bin-concept-desk",
+    "graph_sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
+    "graph_source": "concepts/bin-concept-desk/inputs/erd.graph.json",
+    "question": "For the desk fixture room: which items are most likely on the owner's not_seen list, and is the model file likely to lock a price target?",
+    "request_id": "desk-not-seen-001",
+    "request_sha256": "sha256:f20782ace97317c582e6e3da1283f8ae8981f0feefff943d3677b7e3383c4c18",
+    "targets": [
+      "n.gap",
+      "n.model"
+    ],
+    "transport": "dry-run"
+  },
+  "output": null,
+  "verdict": "DRY",
+  "constraints": [],
+  "staging": {
+    "concept": "bin-concept-desk",
+    "status": "staged"
+  },
+  "guidance": {
+    "summary": "DRY: no xAI call. Body for desk-not-seen-001 is 2120 bytes (key never included).",
+    "next_actions": [
+      "Live generation runs only in the macOS build (--features http, owner key). On Linux use --replay with a recorded fixture."
+    ],
+    "read_first": [
+      "concepts/bin-concept-desk/docs/schemas/BINARY.md"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m3-desk-not-seen-001",
+    "latency_class": "external-xai",
+    "wall_time_us": 0,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "idle",
+        "to": "request_validated",
+        "at_us": 155,
+        "detail": "2 target(s)"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:937ddb5f270c0e998ddbc4423b60d55943bb1452856b2f8850ffd7ecfcf2a4dd"
+}

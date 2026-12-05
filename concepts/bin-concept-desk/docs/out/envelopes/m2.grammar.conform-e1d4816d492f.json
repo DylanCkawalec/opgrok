@@ -1,0 +1,419 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.grammar.conform",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.grammar.conform.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app_definition",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.grammar.conform.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "declared_kinds",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "declared_relations",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "direction_checkable",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "edge_count",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "node_count",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app_definition": {
+      "app": "desk",
+      "definition_sha256": "sha256:8e033b449ce7cf6e9c9418caeed2ba35b20dc7a9d387c1b705f213b415358bff",
+      "files": {
+        "api requirement.txt": "sha256:c4ca7e2732e2243cc222d684478648e726207b6e0eb87bb1cb4107706e29bdf7",
+        "schemas/bans.json": "sha256:601ec42ac969564a587b158a8df698d61269045f442d6d8101e8b90b85d2306f",
+        "schemas/entities.csv": "sha256:6a8f7c2fba8fc085222bd9b7f20740bc3dd8aed408005270bc00bb77a28d0d78",
+        "schemas/graph.schema.json": "sha256:980e13c14e9eb7d00f48652f8e9060fcdab0546e779d679f90edd7779079417a",
+        "schemas/guide.catalog.json": "sha256:9316bbfafe386eae1a07bd5bb455b4fc08d23f71eba49d709877b2e7aeaf38e9",
+        "schemas/packet-schema.json": "sha256:073954e8d6bafacfd86f921737ec02e888ad13b9302d5a84d7fc01a75cecbfa6",
+        "schemas/probes.catalog.json": "sha256:d708685b67b11c1719178d70c98643cf53ece07678c027c1afab70d50e074d52",
+        "schemas/relations.catalog.csv": "sha256:3c92f0a2a7b921c509df636a3fe181dce35bedf3f2dce82c71310b2becc6dfd7",
+        "schemas/slots.catalog.csv": "sha256:c856d5edd96c4b4a4668bbe19290d2aa3dcbac8e04051acc62dbfe870ff3d098"
+      },
+      "kinds": 8,
+      "probes": 28,
+      "profile": "canonical",
+      "relations": 8,
+      "slots": 24
+    },
+    "graph": {
+      "sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
+      "source": "concepts/bin-concept-desk/inputs/erd.graph.json"
+    }
+  },
+  "output": {
+    "app": "desk",
+    "declared_kinds": 8,
+    "declared_relations": 8,
+    "direction_checkable": {
+      "SOURCED_FROM": {
+        "from": [
+          "measure"
+        ],
+        "to": null
+      },
+      "STATES": {
+        "from": [
+          "claim",
+          "measure"
+        ],
+        "to": null
+      }
+    },
+    "edge_count": 3,
+    "findings": [
+      {
+        "enforced": false,
+        "item": "n.gap: kind `gap` is declared only in graph.schema.json nodeProperties",
+        "rule": "C-GR1.D2"
+      },
+      {
+        "enforced": true,
+        "item": "e.states: STATES from `company`, ends allow from {\"claim\", \"measure\"}",
+        "rule": "C-GR3"
+      },
+      {
+        "enforced": true,
+        "item": "e.sourced: SOURCED_FROM from `evidence`, ends allow from {\"measure\"}",
+        "rule": "C-GR3"
+      },
+      {
+        "enforced": true,
+        "item": "n.company: kind carried by `kind`, record declares `k`",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.company: record key `collapse` is not in record.node",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.company: record key `name` is not in record.node",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.claim: kind carried by `kind`, record declares `k`",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.claim: record key `collapse` is not in record.node",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.claim: record key `name` is not in record.node",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.measure: kind carried by `kind`, record declares `k`",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.measure: record key `collapse` is not in record.node",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.measure: record key `name` is not in record.node",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.model: kind carried by `kind`, record declares `k`",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.model: record key `collapse` is not in record.node",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.model: record key `name` is not in record.node",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.evidence: kind carried by `kind`, record declares `k`",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.evidence: record key `collapse` is not in record.node",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.evidence: record key `name` is not in record.node",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.person: kind carried by `kind`, record declares `k`",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.person: record key `collapse` is not in record.node",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.person: record key `name` is not in record.node",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.process: kind carried by `kind`, record declares `k`",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.process: record key `collapse` is not in record.node",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.process: record key `name` is not in record.node",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.gap: kind carried by `kind`, record declares `k`",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.gap: record key `collapse` is not in record.node",
+        "rule": "C-GR5"
+      },
+      {
+        "enforced": true,
+        "item": "n.gap: record key `name` is not in record.node",
+        "rule": "C-GR5"
+      }
+    ],
+    "node_count": 8,
+    "rules": [
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-GR1",
+        "items": [],
+        "what": "every node kind is declared by the app definition"
+      },
+      {
+        "enforced": false,
+        "holds": false,
+        "id": "C-GR1.D2",
+        "items": [
+          "n.gap: kind `gap` is declared only in graph.schema.json nodeProperties"
+        ],
+        "what": "kinds declared only in graph.schema.json nodeProperties (D-2)"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-GR2",
+        "items": [],
+        "what": "every edge verb is a declared relation"
+      },
+      {
+        "enforced": true,
+        "holds": false,
+        "id": "C-GR3",
+        "items": [
+          "e.states: STATES from `company`, ends allow from {\"claim\", \"measure\"}",
+          "e.sourced: SOURCED_FROM from `evidence`, ends allow from {\"measure\"}"
+        ],
+        "what": "edge direction obeys the relation's declared ends (D-5)"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-GR4",
+        "items": [],
+        "what": "node and edge property names are declared"
+      },
+      {
+        "enforced": true,
+        "holds": false,
+        "id": "C-GR5",
+        "items": [
+          "n.company: kind carried by `kind`, record declares `k`",
+          "n.company: record key `collapse` is not in record.node",
+          "n.company: record key `name` is not in record.node",
+          "n.claim: kind carried by `kind`, record declares `k`",
+          "n.claim: record key `collapse` is not in record.node",
+          "n.claim: record key `name` is not in record.node",
+          "n.measure: kind carried by `kind`, record declares `k`",
+          "n.measure: record key `collapse` is not in record.node",
+          "n.measure: record key `name` is not in record.node",
+          "n.model: kind carried by `kind`, record declares `k`",
+          "n.model: record key `collapse` is not in record.node",
+          "n.model: record key `name` is not in record.node",
+          "n.evidence: kind carried by `kind`, record declares `k`",
+          "n.evidence: record key `collapse` is not in record.node",
+          "n.evidence: record key `name` is not in record.node",
+          "n.person: kind carried by `kind`, record declares `k`",
+          "n.person: record key `collapse` is not in record.node",
+          "n.person: record key `name` is not in record.node",
+          "n.process: kind carried by `kind`, record declares `k`",
+          "n.process: record key `collapse` is not in record.node",
+          "n.process: record key `name` is not in record.node",
+          "n.gap: kind carried by `kind`, record declares `k`",
+          "n.gap: record key `collapse` is not in record.node",
+          "n.gap: record key `name` is not in record.node"
+        ],
+        "what": "record keys follow graph.schema.json record (D-1)"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-GR6",
+        "items": [],
+        "what": "fam / trust / share values are in the declared vocabularies"
+      }
+    ]
+  },
+  "verdict": "FAIL",
+  "constraints": [
+    {
+      "constraint_id": "C-GR1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every node kind is declared by the app definition"
+    },
+    {
+      "constraint_id": "C-GR2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every edge verb is a declared relation"
+    },
+    {
+      "constraint_id": "C-GR3",
+      "holds": false,
+      "proof_status": "runtime_checked",
+      "detail": "edge direction obeys the relation's declared ends (D-5): 2 offending"
+    },
+    {
+      "constraint_id": "C-GR4",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "node and edge property names are declared"
+    },
+    {
+      "constraint_id": "C-GR5",
+      "holds": false,
+      "proof_status": "runtime_checked",
+      "detail": "record keys follow graph.schema.json record (D-1): 24 offending"
+    },
+    {
+      "constraint_id": "C-GR6",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "fam / trust / share values are in the declared vocabularies"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "concepts/bin-concept-desk/inputs/erd.graph.json: grammar of desk (8 nodes, 3 edges). FAILED: C-GR3, C-GR5",
+    "next_actions": [
+      "Fix the app definition or the graph at the listed ids; the baseline is never edited."
+    ],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2grammarconform"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.grammar.conform-58c871ecc44e",
+    "latency_class": "local-compute",
+    "wall_time_us": 67,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 64,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 67,
+        "detail": "verdict Fail"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:e1d4816d492f2b75e99aab792ed32694a236852c340cfba8d3f487542d9fb298"
+}

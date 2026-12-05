@@ -1,0 +1,1728 @@
+{
+  "spec": "supergrok-tracn.intake.v1",
+  "intake_id": "update-intake-contradiction-2026-Q3",
+  "observed_at": "2026-10-03T03:00:00Z",
+  "graph": "erd.graph.json",
+  "claims": [
+    {
+      "claim_id": "update.c01.mrr-q3",
+      "text": "MRR at 2026-09-30 is 163,400 USD (billing export)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.kpi.q3.mrr"
+      ],
+      "relation_ids": [
+        "e.mi.q3.mrr",
+        "e.src.q3.mrr"
+      ],
+      "feed": "ferrow-ledger",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "mrr",
+          "period": "2026-09"
+        },
+        "field": "value",
+        "expected": 163400,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c02.cash-q3",
+      "text": "Bank cash at 2026-09-30 is 4802900 USD (bank statement)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.kpi.q3.cash"
+      ],
+      "relation_ids": [
+        "e.mi.q3.cash",
+        "e.src.q3.cash"
+      ],
+      "feed": "ferrow-ledger",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "cash.end",
+          "period": "2026-09"
+        },
+        "field": "value",
+        "expected": 4802900,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c03.headcount-q3",
+      "text": "Headcount at 2026-09-30 is 22",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.kpi.q3.headcount"
+      ],
+      "relation_ids": [
+        "e.mi.q3.headcount",
+        "e.src.q3.headcount"
+      ],
+      "feed": "ferrow-ledger",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "headcount",
+          "period": "2026-09"
+        },
+        "field": "value",
+        "expected": 22,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c04.customers-q3",
+      "text": "Customers at 2026-09-30: the draft says 67",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.kpi.q3.customers",
+        "n.st.customers"
+      ],
+      "relation_ids": [
+        "e.mi.q3.customers",
+        "e.src.q3.customers",
+        "e.st.customers",
+        "e.blk.customers"
+      ],
+      "feed": "ferrow-ledger",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "customers",
+          "period": "2026-09"
+        },
+        "field": "value",
+        "expected": 67,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c05.mrr-q2",
+      "text": "MRR at 2026-06-30 is 141900 USD",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.kpi.q2.mrr"
+      ],
+      "relation_ids": [
+        "e.src.q2.mrr"
+      ],
+      "feed": "ferrow-ledger",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "mrr",
+          "period": "2026-06"
+        },
+        "field": "value",
+        "expected": 141900,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c06.cash-q2",
+      "text": "Bank cash at 2026-06-30 is 5712000 USD (June statement)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.kpi.q2.cash"
+      ],
+      "relation_ids": [
+        "e.src.q2.cash"
+      ],
+      "feed": "ferrow-ledger",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "cash.end",
+          "period": "2026-06"
+        },
+        "field": "value",
+        "expected": 5712000,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c07.cash-q1",
+      "text": "Bank cash at 2026-03-31 is 6541700 USD",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.kpi.q1.cash"
+      ],
+      "relation_ids": [
+        "e.src.q1.cash"
+      ],
+      "feed": "ferrow-ledger",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "cash.end",
+          "period": "2026-03"
+        },
+        "field": "value",
+        "expected": 6541700,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c08.headcount-q1",
+      "text": "Headcount at 2026-03-31 is 14",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.kpi.q1.headcount"
+      ],
+      "relation_ids": [
+        "e.src.q1.headcount"
+      ],
+      "feed": "ferrow-ledger",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "headcount",
+          "period": "2026-03"
+        },
+        "field": "value",
+        "expected": 14,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c10.revenue-q3",
+      "text": "Q3 2026 revenue is 479400 USD (sum of monthly GL revenue)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.kpi.q3.revenue"
+      ],
+      "relation_ids": [
+        "e.mi.q3.revenue",
+        "e.src.q3.revenue"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "revenue.total",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": 479400,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c11.arr-q3",
+      "text": "ARR at Q3 2026 is 1960800 USD (12 x live MRR)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.kpi.q3.arr"
+      ],
+      "relation_ids": [
+        "e.mi.q3.arr",
+        "e.der.q3.arr.q3.mrr"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "arr.end",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": 1960800,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c12.growth-q3",
+      "text": "MRR grew 15.2% QoQ in Q3 2026",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.kpi.q3.growth"
+      ],
+      "relation_ids": [
+        "e.mi.q3.growth",
+        "e.der.q3.growth.q3.mrr",
+        "e.der.q3.growth.q2.mrr"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "growth.mrr_qoq",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": 15.2,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c13.burn-q3",
+      "text": "Q3 2026 operating net burn (T3M mean) is 303033.33 USD per month",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.kpi.q3.burn"
+      ],
+      "relation_ids": [
+        "e.mi.q3.burn",
+        "e.src.q3.burn"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "burn.t3m",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": 303033.33,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c14.runway-q3",
+      "text": "Runway at Q3 2026 is 15.8 months (bank cash / T3M burn, floored)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.kpi.q3.runway"
+      ],
+      "relation_ids": [
+        "e.mi.q3.runway",
+        "e.der.q3.runway.q3.cash",
+        "e.der.q3.runway.q3.burn"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "runway.months",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": 15.8,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c15.rollforward-q3",
+      "text": "Q3 2026 bank cash rolls forward from Q2 2026 with zero residual",
+      "kind": "dataset_equals",
+      "entity_ids": [],
+      "relation_ids": [
+        "e.rf.q3"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "rollforward.status",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": "ties"
+      }
+    },
+    {
+      "claim_id": "update.c16.arr-q1",
+      "text": "ARR at 2026-03-31 is 1488000 USD (12 x live MRR)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.kpi.q1.arr"
+      ],
+      "relation_ids": [
+        "e.src.q1.arr"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "arr.end",
+          "period": "2026-Q1"
+        },
+        "field": "value",
+        "expected": 1488000,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c17.runway-q2",
+      "text": "Restated Q2 2026 runway is 20.6 months",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.kpi.q2.runway"
+      ],
+      "relation_ids": [
+        "e.der.q2.runway.q2.cash"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "runway.months",
+          "period": "2026-Q2"
+        },
+        "field": "value",
+        "expected": 20.6,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c20.stated-mrr",
+      "text": "The draft states Q3 mrr as 163400 USD",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.st.mrr",
+        "n.ev.draft"
+      ],
+      "relation_ids": [
+        "e.st.mrr"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "mrr.end",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": 163400,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c21.stated-arr",
+      "text": "The draft states Q3 arr as 1960800 USD",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.st.arr"
+      ],
+      "relation_ids": [
+        "e.st.arr"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "arr.end",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": 1960800,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c22.stated-revenue",
+      "text": "The draft states Q3 revenue as 479400 USD",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.st.revenue"
+      ],
+      "relation_ids": [
+        "e.st.revenue"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "revenue.total",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": 479400,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c23.stated-growth",
+      "text": "The draft states Q3 growth as 15.2 pct",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.st.growth"
+      ],
+      "relation_ids": [
+        "e.st.growth"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "growth.mrr_qoq",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": 15.2,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c24.stated-cash",
+      "text": "The draft states Q3 cash as 4802900 USD",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.st.cash"
+      ],
+      "relation_ids": [
+        "e.st.cash"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "cash.end",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": 4802900,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c25.stated-burn",
+      "text": "The draft states Q3 burn as 303033 USD",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.st.burn"
+      ],
+      "relation_ids": [
+        "e.st.burn"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "burn.t3m",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": 303033,
+        "tolerance": 0.5
+      }
+    },
+    {
+      "claim_id": "update.c26.stated-runway",
+      "text": "The draft states Q3 runway as 18.0 months",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.st.runway"
+      ],
+      "relation_ids": [
+        "e.st.runway"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "runway.months",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": 18.0,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c27.stated-headcount",
+      "text": "The draft states Q3 headcount as 22 count",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.st.headcount"
+      ],
+      "relation_ids": [
+        "e.st.headcount"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "headcount.end",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": 22,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c30.check-stated-runway",
+      "text": "The draft's Q3 runway vs the computed runway: mismatch",
+      "kind": "dataset_equals",
+      "entity_ids": [],
+      "relation_ids": [
+        "e.c.st.runway"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "check.stated.runway",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": "mismatch"
+      }
+    },
+    {
+      "claim_id": "update.c31.check-prior-cash",
+      "text": "Sealed Q2 2026 cash vs the June bank statement: mismatch",
+      "kind": "dataset_equals",
+      "entity_ids": [],
+      "relation_ids": [
+        "e.c.q2.cash"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "check.prior.cash",
+          "period": "2026-Q2"
+        },
+        "field": "value",
+        "expected": "mismatch"
+      }
+    },
+    {
+      "claim_id": "update.c32.check-prior-runway",
+      "text": "Sealed Q2 2026 runway vs restated Q2 2026 runway: mismatch",
+      "kind": "dataset_equals",
+      "entity_ids": [],
+      "relation_ids": [
+        "e.c.q2.runway"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "check.prior.runway",
+          "period": "2026-Q2"
+        },
+        "field": "value",
+        "expected": "mismatch"
+      }
+    },
+    {
+      "claim_id": "update.c33.check-vdr-arr",
+      "text": "VDR ARR vs ledger ARR at 2026-03-31: mismatch",
+      "kind": "dataset_equals",
+      "entity_ids": [],
+      "relation_ids": [
+        "e.c.vdr.arr"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "check.vdr.arr",
+          "period": "2026-Q1"
+        },
+        "field": "value",
+        "expected": "mismatch"
+      }
+    },
+    {
+      "claim_id": "update.c34.check-prior-mrr",
+      "text": "Sealed Q2 2026 MRR vs ledger MRR: match",
+      "kind": "dataset_equals",
+      "entity_ids": [],
+      "relation_ids": [
+        "e.r.q2.mrr"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "check.prior.mrr",
+          "period": "2026-Q2"
+        },
+        "field": "value",
+        "expected": "match"
+      }
+    },
+    {
+      "claim_id": "update.c35.check-vdr-cash",
+      "text": "VDR cash vs ledger cash at 2026-03-31: match",
+      "kind": "dataset_equals",
+      "entity_ids": [],
+      "relation_ids": [
+        "e.r.vdr.cash"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "check.vdr.cash",
+          "period": "2026-Q1"
+        },
+        "field": "value",
+        "expected": "match"
+      }
+    },
+    {
+      "claim_id": "update.c36.check-vdr-headcount",
+      "text": "VDR headcount vs ledger headcount at 2026-03-31: match",
+      "kind": "dataset_equals",
+      "entity_ids": [],
+      "relation_ids": [
+        "e.r.vdr.headcount"
+      ],
+      "feed": "update-kpi-derived",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "check.vdr.headcount",
+          "period": "2026-Q1"
+        },
+        "field": "value",
+        "expected": "match"
+      }
+    },
+    {
+      "claim_id": "update.c40.vdr-arr",
+      "text": "The sealed VDR packet printed ARR 1560000 USD",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.pv.vdr.arr"
+      ],
+      "relation_ids": [
+        "e.in.vdr.arr"
+      ],
+      "feed": "ferrow-vdr-packet",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "vdr.arr",
+          "period": "2026-03-31"
+        },
+        "field": "value",
+        "expected": 1560000,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c41.vdr-cash",
+      "text": "The sealed VDR packet printed cash 6541700 USD",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.pv.vdr.cash"
+      ],
+      "relation_ids": [
+        "e.in.vdr.cash"
+      ],
+      "feed": "ferrow-vdr-packet",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "vdr.cash",
+          "period": "2026-03-31"
+        },
+        "field": "value",
+        "expected": 6541700,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c42.vdr-headcount",
+      "text": "The sealed VDR packet printed headcount 14",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.pv.vdr.headcount"
+      ],
+      "relation_ids": [
+        "e.in.vdr.headcount"
+      ],
+      "feed": "ferrow-vdr-packet",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "vdr.headcount",
+          "period": "2026-03-31"
+        },
+        "field": "value",
+        "expected": 14,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c43.vdr-hash",
+      "text": "The VDR deal artifact on file hashes to the pinned packet sha256",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.pk.vdr"
+      ],
+      "relation_ids": [
+        "e.cov.vdr"
+      ],
+      "feed": "ferrow-vdr-packet",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "vdr.packet_sha256",
+          "period": "2026-03-31"
+        },
+        "field": "value",
+        "expected": "sha256:739959bd0396beead800da797e59f995248d954c41b6cdbca52884d31d81bdd6"
+      }
+    },
+    {
+      "claim_id": "update.c44.holding-larkspur-seed-fund-i",
+      "text": "Larkspur Seed Fund I invested 1,500,000 USD at the seed (VDR holding)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.investor"
+      ],
+      "relation_ids": [
+        "e.holds"
+      ],
+      "feed": "ferrow-vdr-packet",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "vdr.holding.larkspur-seed-fund-i.invested_capital",
+          "period": "2026-03-31"
+        },
+        "field": "value",
+        "expected": 1500000,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c65.ownership-larkspur-seed-fund-i",
+      "text": "Larkspur Seed Fund I owns 8.5% fully diluted (VDR holding)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.investor"
+      ],
+      "relation_ids": [
+        "e.holds"
+      ],
+      "feed": "ferrow-vdr-packet",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "vdr.holding.larkspur-seed-fund-i.ownership_fd",
+          "period": "2026-03-31"
+        },
+        "field": "value",
+        "expected": 8.5,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c44b.holding-cobalt-ridge-ventures-ii",
+      "text": "Cobalt Ridge Ventures II invested 3,000,000 USD at the seed (VDR holding)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.investor.cobalt"
+      ],
+      "relation_ids": [
+        "e.holds.cobalt"
+      ],
+      "feed": "ferrow-vdr-packet",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "vdr.holding.cobalt-ridge-ventures-ii.invested_capital",
+          "period": "2026-03-31"
+        },
+        "field": "value",
+        "expected": 3000000,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c65b.ownership-cobalt-ridge-ventures-ii",
+      "text": "Cobalt Ridge Ventures II owns 17.0% fully diluted (VDR holding)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.investor.cobalt"
+      ],
+      "relation_ids": [
+        "e.holds.cobalt"
+      ],
+      "feed": "ferrow-vdr-packet",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "vdr.holding.cobalt-ridge-ventures-ii.ownership_fd",
+          "period": "2026-03-31"
+        },
+        "field": "value",
+        "expected": 17.0,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c44c.holding-harbor-angels-2026",
+      "text": "Harbor Angels 2026 syndicate invested 400,000 USD at the seed (VDR holding)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.investor.harbor"
+      ],
+      "relation_ids": [
+        "e.holds.harbor"
+      ],
+      "feed": "ferrow-vdr-packet",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "vdr.holding.harbor-angels-2026.invested_capital",
+          "period": "2026-03-31"
+        },
+        "field": "value",
+        "expected": 400000,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c65c.ownership-harbor-angels-2026",
+      "text": "Harbor Angels 2026 syndicate owns 2.3% fully diluted (VDR holding)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.investor.harbor"
+      ],
+      "relation_ids": [
+        "e.holds.harbor"
+      ],
+      "feed": "ferrow-vdr-packet",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "vdr.holding.harbor-angels-2026.ownership_fd",
+          "period": "2026-03-31"
+        },
+        "field": "value",
+        "expected": 2.3,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c45.sealed-q2-cash",
+      "text": "The sealed Q2 packet printed cash 5762000 USD",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.pv.q2.cash"
+      ],
+      "relation_ids": [
+        "e.in.q2.cash"
+      ],
+      "feed": "ferrow-sealed-update-q2",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "sealed.cash",
+          "period": "2026-Q2"
+        },
+        "field": "value",
+        "expected": 5762000,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c46.sealed-q2-mrr",
+      "text": "The sealed Q2 packet printed MRR 141900 USD",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.pv.q2.mrr"
+      ],
+      "relation_ids": [
+        "e.in.q2.mrr"
+      ],
+      "feed": "ferrow-sealed-update-q2",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "sealed.mrr",
+          "period": "2026-Q2"
+        },
+        "field": "value",
+        "expected": 141900,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c47.sealed-q2-runway",
+      "text": "The sealed Q2 packet printed runway 20.8 months",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.pv.q2.runway"
+      ],
+      "relation_ids": [
+        "e.in.q2.runway"
+      ],
+      "feed": "ferrow-sealed-update-q2",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "sealed.runway",
+          "period": "2026-Q2"
+        },
+        "field": "value",
+        "expected": 20.8,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "update.c48.sealed-q2-hash",
+      "text": "The sealed Q2 packet on file hashes to the pinned sha256",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.pk.q2"
+      ],
+      "relation_ids": [
+        "e.cov.q2"
+      ],
+      "feed": "ferrow-sealed-update-q2",
+      "params": {
+        "match": {
+          "subject": "ferrow-systems",
+          "attribute": "sealed.packet_sha256",
+          "period": "2026-Q2"
+        },
+        "field": "value",
+        "expected": "sha256:e4ce1d0509412cd62a3a017c98e228c514df94ec3b54dabfac9d0600025090cc"
+      }
+    },
+    {
+      "claim_id": "update.c50.cutoff",
+      "text": "The room cut-off is 2026-10-02",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.process",
+        "n.period.q3"
+      ],
+      "relation_ids": [
+        "e.gates"
+      ],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "room",
+          "attribute": "cutoff"
+        },
+        "field": "value",
+        "expected": "2026-10-02"
+      }
+    },
+    {
+      "claim_id": "update.c51.issuer",
+      "text": "The issuer is ferrow-systems",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.company",
+        "n.period.q1",
+        "n.period.q2"
+      ],
+      "relation_ids": [
+        "e.rep.q1",
+        "e.rep.q2",
+        "e.rep.q3"
+      ],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "room",
+          "attribute": "issuer_id"
+        },
+        "field": "value",
+        "expected": "ferrow-systems"
+      }
+    },
+    {
+      "claim_id": "update.c52.ledger-lock",
+      "text": "The owner locked the ledger export by its sha256",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.ev.ledger",
+        "n.ev.notes"
+      ],
+      "relation_ids": [],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "lock",
+          "attribute": "ledger"
+        },
+        "field": "value",
+        "expected": "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691"
+      }
+    },
+    {
+      "claim_id": "update.c53.q-burn",
+      "text": "Investor question q.burn is answered",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.q.burn"
+      ],
+      "relation_ids": [
+        "e.ans.burn",
+        "e.raised.burn"
+      ],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "q.burn",
+          "attribute": "status"
+        },
+        "field": "value",
+        "expected": "answered"
+      }
+    },
+    {
+      "claim_id": "update.c54.q-restate",
+      "text": "Investor question q.restate is answered",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.q.restate"
+      ],
+      "relation_ids": [
+        "e.ans.restate",
+        "e.raised.restate"
+      ],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "q.restate",
+          "attribute": "status"
+        },
+        "field": "value",
+        "expected": "answered"
+      }
+    },
+    {
+      "claim_id": "update.c55.q-pipeline",
+      "text": "Investor question q.pipeline is open",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.q.pipeline"
+      ],
+      "relation_ids": [
+        "e.raised.pipeline"
+      ],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "q.pipeline",
+          "attribute": "status"
+        },
+        "field": "value",
+        "expected": "open"
+      }
+    },
+    {
+      "claim_id": "update.c56.ask-intro",
+      "text": "Ask ask.intro is typed intro",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.ask.intro"
+      ],
+      "relation_ids": [
+        "e.ask.intro"
+      ],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "ask.intro",
+          "attribute": "type"
+        },
+        "field": "value",
+        "expected": "intro"
+      }
+    },
+    {
+      "claim_id": "update.c57.ask-intro-status",
+      "text": "Ask ask.intro is carried in its lifecycle",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.ask.intro"
+      ],
+      "relation_ids": [],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "ask.intro",
+          "attribute": "status"
+        },
+        "field": "value",
+        "expected": "carried"
+      }
+    },
+    {
+      "claim_id": "update.c56.ask-hire",
+      "text": "Ask ask.hire is typed hire",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.ask.hire"
+      ],
+      "relation_ids": [
+        "e.ask.hire"
+      ],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "ask.hire",
+          "attribute": "type"
+        },
+        "field": "value",
+        "expected": "hire"
+      }
+    },
+    {
+      "claim_id": "update.c57.ask-hire-status",
+      "text": "Ask ask.hire is open in its lifecycle",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.ask.hire"
+      ],
+      "relation_ids": [],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "ask.hire",
+          "attribute": "status"
+        },
+        "field": "value",
+        "expected": "open"
+      }
+    },
+    {
+      "claim_id": "update.c56.ask-help",
+      "text": "Ask ask.help is typed help",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.ask.help"
+      ],
+      "relation_ids": [
+        "e.ask.help"
+      ],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "ask.help",
+          "attribute": "type"
+        },
+        "field": "value",
+        "expected": "help"
+      }
+    },
+    {
+      "claim_id": "update.c57.ask-help-status",
+      "text": "Ask ask.help is in_progress in its lifecycle",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.ask.help"
+      ],
+      "relation_ids": [],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "ask.help",
+          "attribute": "status"
+        },
+        "field": "value",
+        "expected": "in_progress"
+      }
+    },
+    {
+      "claim_id": "update.c57.ms-soc2",
+      "text": "SOC 2 Type I report issued 2026-08-14",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.ms.soc2"
+      ],
+      "relation_ids": [
+        "e.occ.soc2"
+      ],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "ms.soc2",
+          "attribute": "date"
+        },
+        "field": "value",
+        "expected": "2026-08-14"
+      }
+    },
+    {
+      "claim_id": "update.c58.ms-pilot",
+      "text": "Paid pilot signed 2026-09-22",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.ms.pilot"
+      ],
+      "relation_ids": [
+        "e.occ.pilot"
+      ],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "ms.pilot",
+          "attribute": "date"
+        },
+        "field": "value",
+        "expected": "2026-09-22"
+      }
+    },
+    {
+      "claim_id": "update.c59.nrr-absence",
+      "text": "NRR is a typed Absence: not_tracked",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.kpi.q3.nrr"
+      ],
+      "relation_ids": [
+        "e.mi.q3.nrr"
+      ],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "absence.nrr",
+          "attribute": "code",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": "not_tracked"
+      }
+    },
+    {
+      "claim_id": "update.c60.gap-customers",
+      "text": "The owner recorded the customers gap: September CRM export not attached",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.gap.customers"
+      ],
+      "relation_ids": [],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "gap.customers",
+          "attribute": "reason",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": "September CRM export not attached"
+      }
+    },
+    {
+      "claim_id": "update.c61.ack-st-runway",
+      "text": "The owner acknowledged contradiction e.c.st.runway (both figures print)",
+      "kind": "dataset_equals",
+      "entity_ids": [],
+      "relation_ids": [
+        "e.c.st.runway"
+      ],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "ack",
+          "attribute": "e.c.st.runway",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": "acknowledged"
+      }
+    },
+    {
+      "claim_id": "update.c61.ack-q2-cash",
+      "text": "The owner acknowledged contradiction e.c.q2.cash (both figures print)",
+      "kind": "dataset_equals",
+      "entity_ids": [],
+      "relation_ids": [
+        "e.c.q2.cash"
+      ],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "ack",
+          "attribute": "e.c.q2.cash",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": "acknowledged"
+      }
+    },
+    {
+      "claim_id": "update.c61.ack-q2-runway",
+      "text": "The owner acknowledged contradiction e.c.q2.runway (both figures print)",
+      "kind": "dataset_equals",
+      "entity_ids": [],
+      "relation_ids": [
+        "e.c.q2.runway"
+      ],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "ack",
+          "attribute": "e.c.q2.runway",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": "acknowledged"
+      }
+    },
+    {
+      "claim_id": "update.c61.ack-vdr-arr",
+      "text": "The owner acknowledged contradiction e.c.vdr.arr (both figures print)",
+      "kind": "dataset_equals",
+      "entity_ids": [],
+      "relation_ids": [
+        "e.c.vdr.arr"
+      ],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "ack",
+          "attribute": "e.c.vdr.arr",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": "acknowledged"
+      }
+    },
+    {
+      "claim_id": "update.c62.cadence",
+      "text": "The update cadence is quarterly",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "room",
+          "attribute": "cadence"
+        },
+        "field": "value",
+        "expected": "quarterly"
+      }
+    },
+    {
+      "claim_id": "update.c63.audience",
+      "text": "The audience is the investors of record",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "room",
+          "attribute": "audience"
+        },
+        "field": "value",
+        "expected": "investors_of_record"
+      }
+    },
+    {
+      "claim_id": "update.c64.burn-definition",
+      "text": "Burn is operating net burn (financing excluded)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.kpi.q3.burn"
+      ],
+      "relation_ids": [],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "room",
+          "attribute": "burn_definition"
+        },
+        "field": "value",
+        "expected": "operating_net_burn"
+      }
+    },
+    {
+      "claim_id": "update.c66.fair-value-absence",
+      "text": "The GP mark is a typed Absence: not_marked",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.lp.rollup"
+      ],
+      "relation_ids": [
+        "e.lp.to"
+      ],
+      "feed": "ferrow-room-notes",
+      "params": {
+        "match": {
+          "subject": "lp",
+          "attribute": "fair_value",
+          "period": "2026-Q3"
+        },
+        "field": "value",
+        "expected": "not_marked"
+      }
+    },
+    {
+      "claim_id": "update.c71.cutoff-holds",
+      "text": "No locked Update element is dated or sourced after the 2026-10-02 cut-off",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.ev.ledger"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.cutoff.gate",
+        "docs": "../docs",
+        "app": "update",
+        "expect": "PASS",
+        "constraints": [
+          "C-CU1",
+          "C-CU2",
+          "C-CU3"
+        ]
+      }
+    },
+    {
+      "claim_id": "update.c72.collapse-holds",
+      "text": "Every Update node carries its collapse key and no two nodes share one (sealed prior cash and VDR cash stay two nodes)",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.pv.q2.cash",
+        "n.pv.vdr.cash"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.graph.collapse",
+        "docs": "../docs",
+        "app": "update",
+        "expect": "PASS",
+        "constraints": [
+          "C-CO1",
+          "C-CO2",
+          "C-CO3"
+        ]
+      }
+    },
+    {
+      "claim_id": "update.c73.lineup-projects",
+      "text": "The Update lineup projects: no Draft id prints, the spine is edges with Saved endpoints, printed nodes are shared",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.period.q3"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.lineup.project",
+        "docs": "../docs",
+        "app": "update",
+        "expect": "PASS",
+        "constraints": []
+      }
+    },
+    {
+      "claim_id": "update.c74.letter-subset",
+      "text": "Every packet letter line names only printed nodes and edges",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.letter.subset",
+        "docs": "../docs",
+        "app": "update",
+        "expect": "PASS",
+        "constraints": [
+          "C-LS1",
+          "C-LS2",
+          "C-LS3"
+        ],
+        "letter": "letter.lines.json"
+      }
+    },
+    {
+      "claim_id": "update.c75.letter-numerals-bound",
+      "text": "Every figure in the packet letter lines is the value of a Saved node the line names",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.kpi.q3.mrr"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.numerals.scan",
+        "docs": "../docs",
+        "app": "update",
+        "expect": "PASS",
+        "constraints": [
+          "C-NU1",
+          "C-NU2",
+          "C-NU3"
+        ],
+        "letter": "letter.lines.json"
+      }
+    },
+    {
+      "claim_id": "update.c76.answers-quote-notes",
+      "text": "Each remembered investor answer is a verbatim quote of the pinned room-notes bytes",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.q.burn",
+        "n.q.restate"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.quote.in_bytes",
+        "docs": "../docs",
+        "app": "update",
+        "expect": "PASS",
+        "constraints": [
+          "C-QB1",
+          "C-QB2"
+        ],
+        "sources": "sources"
+      }
+    },
+    {
+      "claim_id": "update.c77.average-refused",
+      "text": "The Update ban scan refuses an AVERAGE edge that blends the sealed and the ledger prior cash",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.pv.q2.cash"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.ban.scan",
+        "docs": "../docs",
+        "app": "update",
+        "expect": "FAIL",
+        "constraints": [
+          "C-BN1"
+        ],
+        "graph": "fixtures/average-edge.graph.json"
+      }
+    },
+    {
+      "claim_id": "update.c78.restate-refused",
+      "text": "The Update ban scan refuses a RESTATE_SILENT edge (a sealed figure is never edited)",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.pv.q2.cash"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.ban.scan",
+        "docs": "../docs",
+        "app": "update",
+        "expect": "FAIL",
+        "constraints": [
+          "C-BN1"
+        ],
+        "graph": "fixtures/restate-silent.graph.json"
+      }
+    },
+    {
+      "claim_id": "update.c79.forecast-refused",
+      "text": "The Update ban scan refuses a helper-made forecast node and a pcvc-origin figure",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.ban.scan",
+        "docs": "../docs",
+        "app": "update",
+        "expect": "FAIL",
+        "constraints": [
+          "C-BN2",
+          "C-BN4",
+          "C-BN5"
+        ],
+        "graph": "fixtures/pcvc-forecast.graph.json"
+      }
+    },
+    {
+      "claim_id": "update.c80.roughly-refused",
+      "text": "A letter line that says runway is roughly 18 months is refused twice: an unbound numeral and a banned hedge token",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.numerals.scan",
+        "docs": "../docs",
+        "app": "update",
+        "expect": "FAIL",
+        "constraints": [
+          "C-NU3"
+        ],
+        "letter": "fixtures/roughly.letter.json"
+      }
+    },
+    {
+      "claim_id": "update.c81.hedge-token-refused",
+      "text": "The Update ban scan refuses the hedge token in that letter line",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.ban.scan",
+        "docs": "../docs",
+        "app": "update",
+        "expect": "FAIL",
+        "constraints": [
+          "C-BN6"
+        ],
+        "letter": "fixtures/roughly.letter.json"
+      }
+    },
+    {
+      "claim_id": "update.c82.after-cutoff-refused",
+      "text": "The cutoff gate refuses a ledger export observed after the cut-off",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.ev.ledger"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.cutoff.gate",
+        "docs": "../docs",
+        "app": "update",
+        "expect": "FAIL",
+        "constraints": [
+          "C-CU2"
+        ],
+        "graph": "fixtures/after-cutoff.graph.json"
+      }
+    },
+    {
+      "claim_id": "update.c83.grammar-full",
+      "kind": "grammar_conforms",
+      "text": "The Update ERD conforms to the full Update grammar (kinds, verbs, endpoints, record shapes, property names, vocabularies)",
+      "entity_ids": [],
+      "relation_ids": [
+        "e.src.q3.mrr"
+      ],
+      "params": {
+        "docs": "../docs",
+        "app": "update",
+        "require": []
+      }
+    },
+    {
+      "claim_id": "update.c70.graph-sound",
+      "kind": "graph_structure",
+      "text": "The update room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC/RESTATE_SILENT/ESTIMATE, lineup resolves, spine is edges, no Draft in the lineup",
+      "entity_ids": [
+        "n.lp.rollup"
+      ],
+      "relation_ids": [
+        "e.up.revenue",
+        "e.up.arr",
+        "e.up.cash",
+        "e.up.burn",
+        "e.up.runway",
+        "e.up.headcount",
+        "e.lp.to"
+      ],
+      "params": {
+        "require": []
+      }
+    }
+  ]
+}

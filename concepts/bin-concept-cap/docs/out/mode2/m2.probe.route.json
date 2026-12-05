@@ -1,0 +1,632 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.probe.route",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.probe.route.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app_definition",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.probe.route.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "names_api",
+        "type": "any",
+        "required": false,
+        "doc": "null in this run"
+      },
+      {
+        "name": "probes",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "routing",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rung_counts",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app_definition": {
+      "app": "cap",
+      "definition_sha256": "sha256:59b512b6ded3885d0c34db5e107feb1214e0247ad7c68fd02ac71aa583962199",
+      "files": {
+        "api requirement.txt": "sha256:f9416f4457072ecf68e05cbeeeebede09f42515ff796bfd5d6a05a660126738c",
+        "schemas/bans.json": "sha256:e7cb4d3da55fbffe7961a43b5bc3b02abf8f43f1aea436076da57af189c3aa51",
+        "schemas/entities.csv": "sha256:90f9a4d72faddc7bbfbef05d82e54e8cbb7eaacf8d738a654b47ab524beb9786",
+        "schemas/graph.schema.json": "sha256:8bb4a1752c8a7409f2285130f27e563e33b27b65696fad220b68c5cad818a93c",
+        "schemas/guide.catalog.json": "sha256:d56f6e29b26d8005a267436b45ea8546cff9f91514884e56e2b2aec550f9f1e5",
+        "schemas/packet-schema.json": "sha256:6e5e867b0008004d621f2cc6f61576da0acc4b95353a5b932d8b86d26e35e95c",
+        "schemas/probes.catalog.json": "sha256:c135b9f89c155246a423a625bcd707ba7a5a3ead90ab887c0eaf16e89108d8fa",
+        "schemas/relations.catalog.csv": "sha256:3053330a70435c23f4c4c39b6fd8123d71f2db124d0cb516399f08c0294e6407",
+        "schemas/slots.catalog.csv": "sha256:f77e8cf71ba5f286e6deb3445523814392be790648c9634fa8832f33765df3ad"
+      },
+      "kinds": 16,
+      "probes": 18,
+      "profile": "canonical",
+      "relations": 24,
+      "slots": 12
+    }
+  },
+  "output": {
+    "app": "cap",
+    "findings": [
+      {
+        "enforced": false,
+        "item": "p.02.cutoff: property `cutoff`",
+        "rule": "C-PR.D7"
+      },
+      {
+        "enforced": false,
+        "item": "p.11.fully_diluted: property `fdShares`",
+        "rule": "C-PR.D7"
+      }
+    ],
+    "names_api": null,
+    "probes": 18,
+    "routing": {
+      "app": "cap",
+      "definition_sha256": "sha256:59b512b6ded3885d0c34db5e107feb1214e0247ad7c68fd02ac71aa583962199",
+      "generated_by": "m2.probe.route 0.1.0",
+      "ladder": [
+        "R0 core-memory",
+        "R1 m2-compute",
+        "R2 external-source",
+        "R3 owner-note",
+        "R4 m3-generation (never Saved)"
+      ],
+      "routes": [
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.01.as_of",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R3"
+          ],
+          "slot_id": "slot.00_root.as_of",
+          "value_type": "date",
+          "why": [
+            "R0 always first",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.02.cutoff",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R3"
+          ],
+          "slot_id": "slot.00_root.cutoff",
+          "value_type": "date",
+          "why": [
+            "R0 always first",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.03.holdings",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R3"
+          ],
+          "slot_id": "slot.01_ledger.holdings",
+          "value_type": "measure",
+          "why": [
+            "R0 always first",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.04.exercise_row",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R3"
+          ],
+          "slot_id": "slot.01_ledger.exercise",
+          "value_type": "measure",
+          "why": [
+            "R0 always first",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.05.pool",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R3"
+          ],
+          "slot_id": "slot.02_plan.pool",
+          "value_type": "measure",
+          "why": [
+            "R0 always first",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.06.grant_approval",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R3"
+          ],
+          "slot_id": "slot.02_plan.grants",
+          "value_type": "id",
+          "why": [
+            "R0 always first",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.07.grant_outstanding",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R3"
+          ],
+          "slot_id": "slot.02_plan.grants",
+          "value_type": "measure",
+          "why": [
+            "R0 always first",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.08.fmv",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R3"
+          ],
+          "slot_id": "slot.02_plan.valuation",
+          "value_type": "measure",
+          "why": [
+            "R0 always first",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.09.instruments",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R3"
+          ],
+          "slot_id": "slot.03_instruments.safes_notes",
+          "value_type": "measure",
+          "why": [
+            "R0 always first",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.10.preference",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R3"
+          ],
+          "slot_id": "slot.03_instruments.preferences",
+          "value_type": "measure",
+          "why": [
+            "R0 always first",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.11.fully_diluted",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R3"
+          ],
+          "slot_id": "slot.04_fd.fully_diluted",
+          "value_type": "measure",
+          "why": [
+            "R0 always first",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.12.ownership",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R3"
+          ],
+          "slot_id": "slot.04_fd.fully_diluted",
+          "value_type": "measure",
+          "why": [
+            "R0 always first",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.13.sheet_fd",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R3"
+          ],
+          "slot_id": "slot.04_fd.statements",
+          "value_type": "measure",
+          "why": [
+            "R0 always first",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.14.scenario",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R3"
+          ],
+          "slot_id": "slot.05_scenario.conversion",
+          "value_type": "id",
+          "why": [
+            "R0 always first",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.16.ledger_supersede",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R3"
+          ],
+          "slot_id": "slot.01_ledger.exercise",
+          "value_type": "measure",
+          "why": [
+            "R0 always first",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "m2-compute",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.17.board_consent",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R1",
+            "R3"
+          ],
+          "slot_id": "slot.02_plan.grants",
+          "value_type": "sha256",
+          "why": [
+            "R0 always first",
+            "valueType `sha256` is derived",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "m2-compute",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.18.contradiction_ack",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R1",
+            "R3"
+          ],
+          "slot_id": "slot.04_fd.statements",
+          "value_type": "bool",
+          "why": [
+            "R0 always first",
+            "valueType `bool` is derived",
+            "origin owner: R3 only"
+          ]
+        },
+        {
+          "generated_may_save": false,
+          "order": [
+            "core-memory",
+            "owner-note"
+          ],
+          "origin": "owner",
+          "owner_only": true,
+          "probe_id": "p.15.vdr",
+          "r2_pinned_only": false,
+          "rungs": [
+            "R0",
+            "R3"
+          ],
+          "slot_id": "slot.04_fd.statements",
+          "value_type": "measure",
+          "why": [
+            "R0 always first",
+            "origin owner: R3 only"
+          ]
+        }
+      ],
+      "spec": "supergrok-tracn.probe-routing.v2"
+    },
+    "rules": [
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-PR1",
+        "items": [],
+        "what": "every probe id is routed exactly once"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-PR2",
+        "items": [],
+        "what": "every probe's slot is in the slot catalog"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-PR3",
+        "items": [],
+        "what": "no owner-origin or owner-only probe reaches R2 or R4"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-PR4",
+        "items": [],
+        "what": "R4 only where default_pcvc=draft, helperMay≠none and no R2"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-PR5",
+        "items": [],
+        "what": "every route can reach Saved (R0, R1 or R3)"
+      },
+      {
+        "enforced": false,
+        "holds": false,
+        "id": "C-PR.D7",
+        "items": [
+          "p.02.cutoff: property `cutoff`",
+          "p.11.fully_diluted: property `fdShares`"
+        ],
+        "what": "probe property is an ERD property (D-7)"
+      },
+      {
+        "enforced": false,
+        "holds": true,
+        "id": "C-PR.D8",
+        "items": [],
+        "what": "every slot has a probe (D-8; resolved by a pure function or an owner lock)"
+      }
+    ],
+    "rung_counts": {
+      "R0": 18,
+      "R1": 2,
+      "R2": 0,
+      "R3": 18,
+      "R4": 0
+    }
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-PR1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every probe id is routed exactly once"
+    },
+    {
+      "constraint_id": "C-PR2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every probe's slot is in the slot catalog"
+    },
+    {
+      "constraint_id": "C-PR3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no owner-origin or owner-only probe reaches R2 or R4"
+    },
+    {
+      "constraint_id": "C-PR4",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "R4 only where default_pcvc=draft, helperMay≠none and no R2"
+    },
+    {
+      "constraint_id": "C-PR5",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every route can reach Saved (R0, R1 or R3)"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "cap: 18 probes routed.",
+    "next_actions": [],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2proberoute"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.probe.route-2ad8feff0555",
+    "latency_class": "local-compute",
+    "wall_time_us": 0,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 0,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 0,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:65b8e9f8290448d25fb5a160d62fd325f52d75ee5585ab28a91f2470890bbfd3"
+}

@@ -1,0 +1,98 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-4e30877024dc32a3",
+  "claim": {
+    "claim_id": "update.c23.stated-growth",
+    "text": "The draft states Q3 growth as 15.2 pct",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/happy/erd.graph.json",
+    "graph_sha256": "sha256:b6ee0b9493eca5279e63bd10aa3a73e47a085404cd0e8566f85a312a6bcd0f39",
+    "entity_ids": [
+      "n.st.growth"
+    ],
+    "relation_ids": [
+      "e.st.growth"
+    ]
+  },
+  "intake": {
+    "intake_id": "update-intake-happy-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:a9888e159b77f3008c7df872360013c1f42429ca1f822fc90ecad9fbd3180e02"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "update-kpi-derived",
+    "uri": "datasets/update-kpi-derived.v1.csv",
+    "version": "1",
+    "sha256": "sha256:b8cfb6d1c65f6c4d6f0ec77c65a72ff9def095aa1177d1748a0e1825e2af827b"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "6781c32c1bd958fb006c43f2afb3d344b3ddb978-dirty",
+    "content_hash": "sha256:6a219f2d348a1d51d7b2ae618da356cd1c58e4810dbd1acfe9273e0e37b50e52"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "2 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "update-kpi-derived 9868 bytes, pin sha256:b8cfb6d1c65f6c4d6f0ec77c65a72ff9def095aa1177d1748a0e1825e2af827b verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "101 rows typed against update-kpi-derived.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "1 row(s) match {\"attribute\": \"growth.mrr_qoq\", \"period\": \"2026-Q3\", \"subject\": \"ferrow-systems\"}",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "compare",
+        "detail": "field `value`: expected 15.2 observed \"15.2\" (tolerance 0)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "expected": 15.2,
+    "field": "value",
+    "observed": "15.2",
+    "row": {
+      "as_of": "2026-09-30",
+      "attribute": "growth.mrr_qoq",
+      "note": null,
+      "period": "2026-Q3",
+      "source": "update.kpi.growth@7992003eeb64",
+      "subject": "ferrow-systems",
+      "unit": "pct",
+      "value": "15.2"
+    }
+  },
+  "verdict": "certified",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": "2026-10-02"
+  },
+  "certificate_sha256": "sha256:b41a1304e55c7345db5d9c5d2dc6214691cb0317e6379fade8f666c7988bcfa8"
+}

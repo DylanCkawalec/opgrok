@@ -1,0 +1,33 @@
+[package]
+name = "opgrok-concept-update"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "bin-concept-update: app 7 Update as a predictable Mode 1 binary (owner ledger -> Mode 2 KPI circuits -> certificates -> sealed update packet + LP roll-up)"
+publish = false
+
+[package.metadata.supergrok]
+# A bin-concept binary is a Mode 1 binary: it issues certificates. It links the Mode 1
+# library and Mode 2 pure compute (the shared runtime and its own KPI circuits), never Mode 3.
+mode = "mode1"
+concept = "bin-concept-update"
+
+[dependencies]
+opgrok-circuit-artifact = { path = "../../../modes/artifact" }
+opgrok-mode1-feeds = { path = "../../../modes/mode1-feeds" }
+opgrok-mode2-runtime = { path = "../../../modes/mode2-runtime" }
+opgrok-concept-update-kpi = { path = "../kpi" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+
+[lib]
+name = "opgrok_concept_update"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bin-concept-update"
+path = "src/main.rs"

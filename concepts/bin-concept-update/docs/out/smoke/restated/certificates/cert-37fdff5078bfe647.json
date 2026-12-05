@@ -1,0 +1,98 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-37fdff5078bfe647",
+  "claim": {
+    "claim_id": "update.c56.ask-help",
+    "text": "Ask ask.help is typed help",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/restated/erd.graph.json",
+    "graph_sha256": "sha256:613677f74f5116b942601d1f4016c084f3e94e1b6632c1c82339510d59d535c5",
+    "entity_ids": [
+      "n.ask.help"
+    ],
+    "relation_ids": [
+      "e.ask.help"
+    ]
+  },
+  "intake": {
+    "intake_id": "update-intake-restated-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:af42632d0848d0b45ea2d120b74ed08b554f927ea534559090fe5e343279ce69"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "ferrow-room-notes",
+    "uri": "datasets/ferrow-room-notes.v1.csv",
+    "version": "1",
+    "sha256": "sha256:5497a4f2ba227109197ffbde19e8d1c04b34d511da952db814b9caa90f14434c"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "6781c32c1bd958fb006c43f2afb3d344b3ddb978-dirty",
+    "content_hash": "sha256:6a219f2d348a1d51d7b2ae618da356cd1c58e4810dbd1acfe9273e0e37b50e52"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "2 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "ferrow-room-notes 4290 bytes, pin sha256:5497a4f2ba227109197ffbde19e8d1c04b34d511da952db814b9caa90f14434c verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "47 rows typed against ferrow-room-notes.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "1 row(s) match {\"attribute\": \"type\", \"subject\": \"ask.help\"}",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "compare",
+        "detail": "field `value`: expected \"help\" observed \"help\" (tolerance 0)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "expected": "help",
+    "field": "value",
+    "observed": "help",
+    "row": {
+      "as_of": "2026-10-02",
+      "attribute": "type",
+      "note": null,
+      "period": null,
+      "source": "owner-note",
+      "subject": "ask.help",
+      "unit": "text",
+      "value": "help"
+    }
+  },
+  "verdict": "certified",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": "2026-10-02"
+  },
+  "certificate_sha256": "sha256:8d556fc7e0d57fdc2abffd656f61c5376e0a7b809dad1994bfcf39a59f0e4cf2"
+}

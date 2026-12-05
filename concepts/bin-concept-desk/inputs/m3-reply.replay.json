@@ -1,0 +1,12 @@
+{
+  "_note": "HAND-WRITTEN REPLAY FIXTURE for the end-to-end demo. This is NOT an xAI output; no API call was made. It exercises the Mode 3 contract parser and the generated/uncertified labelling.",
+  "model": "replay-fixture",
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "{\"target_ids\":[\"n.gap\",\"n.model\"],\"predicted\":{\"likely_not_seen\":[\"management guidance for the next period\",\"segment-level split of desk-measure\"],\"model_locks_price\":false},\"rationale\":\"The ERD slice shows a price rule that defaults to Absence and a gap node with one placeholder item; nothing in the slice indicates a price lock.\",\"confidence\":0.35,\"testable_by\":\"dataset_equals\"}"
+      }
+    }
+  ]
+}

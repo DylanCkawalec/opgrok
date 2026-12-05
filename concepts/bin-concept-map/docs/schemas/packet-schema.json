@@ -1,0 +1,244 @@
+{
+  "coreQuestion": "Which companies sit in which lane of this market on the cut-off date, from which source, and what changed?",
+  "note": "The binary reads this file as the gate: a required slot resolves when every element is Saved or a typed Absence. Same inputs and same schema hash give the same map bytes.",
+  "packetSchemaId": "tracn.map.face",
+  "questionCount": 15,
+  "requiredQuestionCount": 12,
+  "room": "Map",
+  "mapType": "market_landscape",
+  "slots": [
+    {
+      "completeWhen": "marketId on market; every lane PART_OF it",
+      "elements": [
+        "n.market"
+      ],
+      "entities": "market",
+      "id": "slot.01_market.market",
+      "module": "01_market",
+      "n": 1,
+      "name": "Market",
+      "property": "marketId on market; every lane PART_OF it",
+      "relation": "PART_OF",
+      "required": true
+    },
+    {
+      "completeWhen": "cutoff on process via GATES; nothing fetched after it can place a company",
+      "elements": [
+        "n.process"
+      ],
+      "entities": "process",
+      "id": "slot.02_cutoff.cutoff",
+      "module": "02_room",
+      "n": 2,
+      "name": "Cut-off",
+      "property": "cutoff on process via GATES; nothing fetched after it can place a company",
+      "relation": "GATES",
+      "required": true
+    },
+    {
+      "completeWhen": "audience on process (market_intel_subscribers | investment_committee)",
+      "elements": [
+        "n.process"
+      ],
+      "entities": "process",
+      "id": "slot.03_audience.audience",
+      "module": "02_room",
+      "n": 3,
+      "name": "Audience",
+      "property": "audience on process (market_intel_subscribers | investment_committee)",
+      "relation": "GATES",
+      "required": true
+    },
+    {
+      "completeWhen": "every lane owner-locked with laneId, label and order",
+      "elements": [
+        "n.lane.routing",
+        "n.lane.visibility",
+        "n.lane.driver",
+        "n.lane.returns",
+        "n.lane.compliance"
+      ],
+      "entities": "lane",
+      "id": "slot.04_taxonomy.lanes",
+      "module": "03_lanes",
+      "n": 4,
+      "name": "Lane taxonomy",
+      "property": "every lane owner-locked with laneId, label and order",
+      "relation": "PART_OF",
+      "required": true
+    },
+    {
+      "completeWhen": "a placement is Saved only with sourceSha256 + fetchedAt <= cutoff; otherwise Draft, drawn hollow",
+      "elements": [
+        "n.pl.arlo",
+        "n.pl.bexley",
+        "n.pl.tessel",
+        "n.pl.cindra",
+        "n.pl.quillon",
+        "n.pl.dovetail",
+        "n.pl.fennick",
+        "n.pl.gorse"
+      ],
+      "entities": "placement",
+      "id": "slot.05_placements.placements",
+      "module": "04_placements",
+      "n": 5,
+      "name": "Placements",
+      "property": "a placement is Saved only with sourceSha256 + fetchedAt <= cutoff; otherwise Draft, drawn hollow",
+      "relation": "IN_LANE|SOURCED_FROM",
+      "required": true
+    },
+    {
+      "completeWhen": "every source pinned by sha256 with url and fetchedAt",
+      "elements": [
+        "n.src.arlo",
+        "n.src.bexley",
+        "n.src.tessel",
+        "n.src.cindra",
+        "n.src.dovetail",
+        "n.src.fennick",
+        "n.src.gorse"
+      ],
+      "entities": "source",
+      "id": "slot.06_sources.register",
+      "module": "04_placements",
+      "n": 6,
+      "name": "Source register",
+      "property": "every source pinned by sha256 with url and fetchedAt",
+      "relation": "SOURCED_FROM",
+      "required": true
+    },
+    {
+      "completeWhen": "a lane with no Saved placement prints as a typed Absence gap row",
+      "elements": [
+        "n.gap.compliance"
+      ],
+      "entities": "gap",
+      "id": "slot.07_gaps.gaps",
+      "module": "05_gaps",
+      "n": 7,
+      "name": "Empty lanes",
+      "property": "a lane with no Saved placement prints as a typed Absence gap row",
+      "relation": "GAP_IN",
+      "required": true
+    },
+    {
+      "completeWhen": "added, moved and removed against the previous sealed map, pinned by contentHash",
+      "elements": [
+        "n.prev",
+        "n.chg.tessel",
+        "n.chg.fennick",
+        "n.chg.orbin"
+      ],
+      "entities": "change",
+      "id": "slot.08_diff.diff",
+      "module": "06_diff",
+      "n": 8,
+      "name": "Diff against the previous sealed map",
+      "property": "added, moved and removed against the previous sealed map, pinned by contentHash",
+      "relation": "CHANGED_SINCE",
+      "required": true
+    },
+    {
+      "completeWhen": "every imported row lands Draft; a conflict with a Saved placement prints both",
+      "elements": [
+        "n.imp.01",
+        "n.imp.02",
+        "n.imp.03"
+      ],
+      "entities": "import",
+      "id": "slot.09_imports.imports",
+      "module": "07_imports",
+      "n": 9,
+      "name": "Vendor list imports",
+      "property": "every imported row lands Draft; a conflict with a Saved placement prints both",
+      "relation": "PROPOSES|RECONCILES|CONTRADICTS",
+      "required": false
+    },
+    {
+      "completeWhen": "each Desk lock and Dispute finding on a placed company RECONCILES or CONTRADICTS it",
+      "elements": [
+        "n.x.desk.cindra",
+        "n.x.dispute.dovetail"
+      ],
+      "entities": "crossref",
+      "id": "slot.10_reconcile.crossapp",
+      "module": "08_reconcile",
+      "n": 10,
+      "name": "Cross-app reconciliation",
+      "property": "each Desk lock and Dispute finding on a placed company RECONCILES or CONTRADICTS it",
+      "relation": "RECONCILES|CONTRADICTS",
+      "required": true
+    },
+    {
+      "completeWhen": "every CONTRADICTS edge to a Saved placement carries an owner acknowledgement",
+      "elements": [
+        "n.pl.cindra"
+      ],
+      "entities": "placement",
+      "id": "slot.11_ack.acknowledged",
+      "module": "08_reconcile",
+      "n": 11,
+      "name": "Every contradiction acknowledged",
+      "property": "every CONTRADICTS edge to a Saved placement carries an owner acknowledgement",
+      "relation": "CONTRADICTS",
+      "required": true
+    },
+    {
+      "completeWhen": "one slide per lane plus a gaps slide; byte-identical on rebuild",
+      "elements": [
+        "n.process"
+      ],
+      "entities": "process",
+      "id": "slot.12_export.pptx",
+      "module": "09_export",
+      "n": 12,
+      "name": "PPTX export",
+      "property": "one slide per lane plus a gaps slide; byte-identical on rebuild",
+      "relation": "GATES",
+      "required": true
+    },
+    {
+      "completeWhen": "the shared map bytes are equal with and without the overlay; no overlay id or field in the pack",
+      "elements": [
+        "n.process"
+      ],
+      "entities": "process",
+      "id": "slot.13_overlay.isolation",
+      "module": "10_overlay",
+      "n": 13,
+      "name": "Private overlay isolation",
+      "property": "the shared map bytes are equal with and without the overlay; no overlay id or field in the pack",
+      "relation": "GATES",
+      "required": true
+    },
+    {
+      "completeWhen": "one sentence per lane that names only Saved placements; never a figure",
+      "elements": [
+        "n.lane.routing"
+      ],
+      "entities": "lane",
+      "id": "slot.14_lane_notes.prose",
+      "module": "03_lanes",
+      "n": 14,
+      "name": "Lane descriptions (prose)",
+      "property": "one sentence per lane that names only Saved placements; never a figure",
+      "relation": "PART_OF",
+      "required": false
+    },
+    {
+      "completeWhen": "a public page pointer is Draft until a pinned snapshot hashes to sourceSha256",
+      "elements": [
+        "n.co.ivo"
+      ],
+      "entities": "company",
+      "id": "slot.15_company_page.pointer",
+      "module": "04_placements",
+      "n": 15,
+      "name": "Company public page",
+      "property": "a public page pointer is Draft until a pinned snapshot hashes to sourceSha256",
+      "relation": "PLACES",
+      "required": false
+    }
+  ]
+}

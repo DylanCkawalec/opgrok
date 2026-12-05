@@ -1,0 +1,253 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.graph.collapse",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.graph.collapse.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app_definition",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.graph.collapse.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "distinct_keys",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "keys",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "merges",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app_definition": {
+      "app": "cap",
+      "definition_sha256": "sha256:59b512b6ded3885d0c34db5e107feb1214e0247ad7c68fd02ac71aa583962199",
+      "files": {
+        "api requirement.txt": "sha256:f9416f4457072ecf68e05cbeeeebede09f42515ff796bfd5d6a05a660126738c",
+        "schemas/bans.json": "sha256:e7cb4d3da55fbffe7961a43b5bc3b02abf8f43f1aea436076da57af189c3aa51",
+        "schemas/entities.csv": "sha256:90f9a4d72faddc7bbfbef05d82e54e8cbb7eaacf8d738a654b47ab524beb9786",
+        "schemas/graph.schema.json": "sha256:8bb4a1752c8a7409f2285130f27e563e33b27b65696fad220b68c5cad818a93c",
+        "schemas/guide.catalog.json": "sha256:d56f6e29b26d8005a267436b45ea8546cff9f91514884e56e2b2aec550f9f1e5",
+        "schemas/packet-schema.json": "sha256:6e5e867b0008004d621f2cc6f61576da0acc4b95353a5b932d8b86d26e35e95c",
+        "schemas/probes.catalog.json": "sha256:c135b9f89c155246a423a625bcd707ba7a5a3ead90ab887c0eaf16e89108d8fa",
+        "schemas/relations.catalog.csv": "sha256:3053330a70435c23f4c4c39b6fd8123d71f2db124d0cb516399f08c0294e6407",
+        "schemas/slots.catalog.csv": "sha256:f77e8cf71ba5f286e6deb3445523814392be790648c9634fa8832f33765df3ad"
+      },
+      "kinds": 16,
+      "probes": 18,
+      "profile": "canonical",
+      "relations": 24,
+      "slots": 12
+    },
+    "graph": {
+      "sha256": "sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242",
+      "source": "../inputs/erd.graph.json"
+    }
+  },
+  "output": {
+    "app": "cap",
+    "distinct_keys": 68,
+    "findings": [],
+    "keys": {
+      "n.bc.2026-02-01": "[\"cap\",\"approval\",[[\"approvalId\",\"bc.2026-02-01\"]]]",
+      "n.bc.2026-05-12": "[\"cap\",\"approval\",[[\"approvalId\",\"bc.2026-05-12\"]]]",
+      "n.bc.2026-07-20": "[\"cap\",\"approval\",[[\"approvalId\",\"bc.2026-07-20\"]]]",
+      "n.class.common": "[\"cap\",\"security_class\",[[\"classId\",\"common\"]]]",
+      "n.class.seed": "[\"cap\",\"security_class\",[[\"classId\",\"seed\"]]]",
+      "n.class.seed1": "[\"cap\",\"security_class\",[[\"classId\",\"seed1\"]]]",
+      "n.company": "[\"cap\",\"company\",[[\"issuerId\",\"ferrow-systems\"]]]",
+      "n.ev.409a": "[\"cap\",\"evidence\",[[\"sha256\",\"f5e161cc90e25c1b2caae56143ec93772fe0d76be5cc80b13dab0d931ee3d659\"]]]",
+      "n.ev.cap-table-v7": "[\"cap\",\"evidence\",[[\"sha256\",\"bb564bc1020131870e0d645886e7db6c44c151f51af41211a93bb6c3be45c631\"]]]",
+      "n.ev.charter": "[\"cap\",\"evidence\",[[\"sha256\",\"c0e2beda1b1e1c4daba79c6462509eba71f8c09e71866679e151a061acd1494a\"]]]",
+      "n.ev.consents": "[\"cap\",\"evidence\",[[\"sha256\",\"6302713242603e91acef1eafaea65e55b2a46f93c7aecdaf0836e21ce0ca6a09\"]]]",
+      "n.ev.exercise-notice-g2": "[\"cap\",\"evidence\",[[\"sha256\",\"543da31ca54d075970f244203b3ad72271ff792d154b2d95fd8757264783735d\"]]]",
+      "n.ev.instruments": "[\"cap\",\"evidence\",[[\"sha256\",\"f08ed5441bf41c351e1f0ca1f79e59243169720833bcb32ae52dd93147cd8e49\"]]]",
+      "n.ev.ledger-export": "[\"cap\",\"evidence\",[[\"sha256\",\"b0dab69f17971748468e843f7f25ab8f52b4d47f6a3506ee76d423412d93f061\"]]]",
+      "n.ev.owner-note": "[\"cap\",\"evidence\",[[\"sha256\",\"3378034673b7fa3738ebf4b8bee6bbba5b48cb255df8338da6c67fae26907739\"]]]",
+      "n.ev.plan": "[\"cap\",\"evidence\",[[\"sha256\",\"ae42ce8ca5a490b566b359ee6ddd791925a1c8aa0262879bdb3f8a31ba9d8538\"]]]",
+      "n.ev.seed-closing": "[\"cap\",\"evidence\",[[\"sha256\",\"d4a57c02bf0a527fc9f923ec7f34320617d647e9c7c4813abb8d8771e366772d\"]]]",
+      "n.ev.vdr-artifact": "[\"cap\",\"evidence\",[[\"sha256\",\"4783841767efebc8e005e4a75c5bb1119c32664db945ad8f9b9e6f7ddb1254d8\"]]]",
+      "n.g.1": "[\"cap\",\"grant\",[[\"grantId\",\"g.1\"]]]",
+      "n.g.2": "[\"cap\",\"grant\",[[\"grantId\",\"g.2\"]]]",
+      "n.g.3": "[\"cap\",\"grant\",[[\"grantId\",\"g.3\"]]]",
+      "n.g.4": "[\"cap\",\"grant\",[[\"grantId\",\"g.4\"]]]",
+      "n.g.5": "[\"cap\",\"grant\",[[\"grantId\",\"g.5\"]]]",
+      "n.gap.g5-approval": "[\"cap\",\"gap\",[[\"gapId\",\"gap.g5-approval\"]]]",
+      "n.gap.seed1-pref": "[\"cap\",\"gap\",[[\"gapId\",\"gap.seed1-pref\"]]]",
+      "n.h.calder-micro": "[\"cap\",\"holder\",[[\"holderId\",\"h.calder-micro\"]]]",
+      "n.h.cobalt-ridge-ii": "[\"cap\",\"holder\",[[\"holderId\",\"h.cobalt-ridge-ii\"]]]",
+      "n.h.emp-1": "[\"cap\",\"holder\",[[\"holderId\",\"h.emp-1\"]]]",
+      "n.h.emp-2": "[\"cap\",\"holder\",[[\"holderId\",\"h.emp-2\"]]]",
+      "n.h.emp-3": "[\"cap\",\"holder\",[[\"holderId\",\"h.emp-3\"]]]",
+      "n.h.emp-4": "[\"cap\",\"holder\",[[\"holderId\",\"h.emp-4\"]]]",
+      "n.h.emp-5": "[\"cap\",\"holder\",[[\"holderId\",\"h.emp-5\"]]]",
+      "n.h.founder-a": "[\"cap\",\"holder\",[[\"holderId\",\"h.founder-a\"]]]",
+      "n.h.founder-b": "[\"cap\",\"holder\",[[\"holderId\",\"h.founder-b\"]]]",
+      "n.h.harbor-angels-2026": "[\"cap\",\"holder\",[[\"holderId\",\"h.harbor-angels-2026\"]]]",
+      "n.h.juniper-lane": "[\"cap\",\"holder\",[[\"holderId\",\"h.juniper-lane\"]]]",
+      "n.h.larkspur-seed-i": "[\"cap\",\"holder\",[[\"holderId\",\"h.larkspur-seed-i\"]]]",
+      "n.h.oriel-strategic": "[\"cap\",\"holder\",[[\"holderId\",\"h.oriel-strategic\"]]]",
+      "n.hd.calder-micro.seed1": "[\"cap\",\"holding\",[[\"holdingId\",\"hd.calder-micro.seed1\"]]]",
+      "n.hd.cobalt-ridge-ii.seed": "[\"cap\",\"holding\",[[\"holdingId\",\"hd.cobalt-ridge-ii.seed\"]]]",
+      "n.hd.emp-2.common": "[\"cap\",\"holding\",[[\"holdingId\",\"hd.emp-2.common\"]]]",
+      "n.hd.founder-a.common": "[\"cap\",\"holding\",[[\"holdingId\",\"hd.founder-a.common\"]]]",
+      "n.hd.founder-b.common": "[\"cap\",\"holding\",[[\"holdingId\",\"hd.founder-b.common\"]]]",
+      "n.hd.harbor-angels-2026.seed": "[\"cap\",\"holding\",[[\"holdingId\",\"hd.harbor-angels-2026.seed\"]]]",
+      "n.hd.juniper-lane.seed1": "[\"cap\",\"holding\",[[\"holdingId\",\"hd.juniper-lane.seed1\"]]]",
+      "n.hd.larkspur-seed-i.seed": "[\"cap\",\"holding\",[[\"holdingId\",\"hd.larkspur-seed-i.seed\"]]]",
+      "n.hd.oriel-strategic.seed": "[\"cap\",\"holding\",[[\"holdingId\",\"hd.oriel-strategic.seed\"]]]",
+      "n.i.bridge-safe-cobalt": "[\"cap\",\"instrument\",[[\"instrumentId\",\"i.bridge-safe-cobalt\"]]]",
+      "n.i.note-harbor": "[\"cap\",\"instrument\",[[\"instrumentId\",\"i.note-harbor\"]]]",
+      "n.i.safe-calder": "[\"cap\",\"instrument\",[[\"instrumentId\",\"i.safe-calder\"]]]",
+      "n.i.safe-juniper": "[\"cap\",\"instrument\",[[\"instrumentId\",\"i.safe-juniper\"]]]",
+      "n.pk.cap": "[\"cap\",\"packet\",[[\"packetId\",\"cap.ferrow.2026-09-30\"]]]",
+      "n.pk.vdr": "[\"cap\",\"packet\",[[\"packetId\",\"vdr.ferrow.2026-03-31\"]]]",
+      "n.pool": "[\"cap\",\"pool\",[[\"poolId\",\"pool.2025-plan\"]]]",
+      "n.q.board_approval": "[\"cap\",\"question\",[[\"qid\",\"cap.q.board_approval\"],[\"ccv\",1]]]",
+      "n.q.contradiction_ack": "[\"cap\",\"question\",[[\"qid\",\"cap.q.contradiction_ack\"],[\"ccv\",1]]]",
+      "n.q.conversion_scenario": "[\"cap\",\"question\",[[\"qid\",\"cap.q.conversion_scenario\"],[\"ccv\",1]]]",
+      "n.q.instrument_terms": "[\"cap\",\"question\",[[\"qid\",\"cap.q.instrument_terms\"],[\"ccv\",1]]]",
+      "n.q.issuer": "[\"cap\",\"question\",[[\"qid\",\"cap.q.issuer\"],[\"ccv\",1]]]",
+      "n.q.ledger_lock": "[\"cap\",\"question\",[[\"qid\",\"cap.q.ledger_lock\"],[\"ccv\",1]]]",
+      "n.q.pool": "[\"cap\",\"question\",[[\"qid\",\"cap.q.pool\"],[\"ccv\",1]]]",
+      "n.q.valuation_409a": "[\"cap\",\"question\",[[\"qid\",\"cap.q.valuation_409a\"],[\"ccv\",1]]]",
+      "n.r.seed": "[\"cap\",\"round\",[[\"roundId\",\"r.seed\"]]]",
+      "n.sc.series-a": "[\"cap\",\"scenario\",[[\"scenarioId\",\"sc.series-a-2027-01-31\"]]]",
+      "n.st.cap-table-v7": "[\"cap\",\"statement\",[[\"statementId\",\"st.cap-table-v7\"]]]",
+      "n.st.ledger-row-emp2": "[\"cap\",\"statement\",[[\"statementId\",\"st.ledger-row.hd.emp-2.common\"]]]",
+      "n.v.409a-1": "[\"cap\",\"valuation\",[[\"valuationId\",\"v.409a-1\"]]]",
+      "n.v.409a-2": "[\"cap\",\"valuation\",[[\"valuationId\",\"v.409a-2\"]]]"
+    },
+    "merges": [],
+    "rules": [
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-CO1",
+        "items": [],
+        "what": "every node carries its declared collapse fields"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-CO2",
+        "items": [],
+        "what": "no two nodes share a collapse key (they would be one node)"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-CO3",
+        "items": [],
+        "what": "collapse keys are namespaced by app"
+      },
+      {
+        "enforced": false,
+        "holds": true,
+        "id": "C-CO.KEY",
+        "items": [],
+        "what": "recorded `key` equals the collapse values joined by `~`"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-CO1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every node carries its declared collapse fields"
+    },
+    {
+      "constraint_id": "C-CO2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no two nodes share a collapse key (they would be one node)"
+    },
+    {
+      "constraint_id": "C-CO3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "collapse keys are namespaced by app"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "../inputs/erd.graph.json: 68 nodes, 68 distinct collapse keys.",
+    "next_actions": [],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2graphcollapse"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.graph.collapse-c34215c36bb9",
+    "latency_class": "local-compute",
+    "wall_time_us": 0,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 0,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 0,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:479c5a6b046a7db1062ae1e89af3760c2f51ed5cd97636dfc158deb73329f85a"
+}

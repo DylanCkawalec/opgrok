@@ -1,0 +1,212 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.quote.in_bytes",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.quote.in_bytes.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app_definition",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "local_bytes",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "source_pack_items_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.quote.in_bytes.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "local_sources",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "quotes",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app_definition": {
+      "app": "cap",
+      "definition_sha256": "sha256:59b512b6ded3885d0c34db5e107feb1214e0247ad7c68fd02ac71aa583962199",
+      "files": {
+        "api requirement.txt": "sha256:f9416f4457072ecf68e05cbeeeebede09f42515ff796bfd5d6a05a660126738c",
+        "schemas/bans.json": "sha256:e7cb4d3da55fbffe7961a43b5bc3b02abf8f43f1aea436076da57af189c3aa51",
+        "schemas/entities.csv": "sha256:90f9a4d72faddc7bbfbef05d82e54e8cbb7eaacf8d738a654b47ab524beb9786",
+        "schemas/graph.schema.json": "sha256:8bb4a1752c8a7409f2285130f27e563e33b27b65696fad220b68c5cad818a93c",
+        "schemas/guide.catalog.json": "sha256:d56f6e29b26d8005a267436b45ea8546cff9f91514884e56e2b2aec550f9f1e5",
+        "schemas/packet-schema.json": "sha256:6e5e867b0008004d621f2cc6f61576da0acc4b95353a5b932d8b86d26e35e95c",
+        "schemas/probes.catalog.json": "sha256:c135b9f89c155246a423a625bcd707ba7a5a3ead90ab887c0eaf16e89108d8fa",
+        "schemas/relations.catalog.csv": "sha256:3053330a70435c23f4c4c39b6fd8123d71f2db124d0cb516399f08c0294e6407",
+        "schemas/slots.catalog.csv": "sha256:f77e8cf71ba5f286e6deb3445523814392be790648c9634fa8832f33765df3ad"
+      },
+      "kinds": 16,
+      "probes": 18,
+      "profile": "canonical",
+      "relations": 24,
+      "slots": 12
+    },
+    "graph": {
+      "sha256": "sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242",
+      "source": "../inputs/erd.graph.json"
+    },
+    "local_bytes": [
+      "sha256:2fab2802da2103131c59b2a4e05cb6021559949727558b31bbc639168c329f2d",
+      "sha256:3378034673b7fa3738ebf4b8bee6bbba5b48cb255df8338da6c67fae26907739",
+      "sha256:4783841767efebc8e005e4a75c5bb1119c32664db945ad8f9b9e6f7ddb1254d8",
+      "sha256:543da31ca54d075970f244203b3ad72271ff792d154b2d95fd8757264783735d",
+      "sha256:6302713242603e91acef1eafaea65e55b2a46f93c7aecdaf0836e21ce0ca6a09",
+      "sha256:ae42ce8ca5a490b566b359ee6ddd791925a1c8aa0262879bdb3f8a31ba9d8538",
+      "sha256:b0dab69f17971748468e843f7f25ab8f52b4d47f6a3506ee76d423412d93f061",
+      "sha256:bb564bc1020131870e0d645886e7db6c44c151f51af41211a93bb6c3be45c631",
+      "sha256:c0e2beda1b1e1c4daba79c6462509eba71f8c09e71866679e151a061acd1494a",
+      "sha256:d4a57c02bf0a527fc9f923ec7f34320617d647e9c7c4813abb8d8771e366772d",
+      "sha256:f08ed5441bf41c351e1f0ca1f79e59243169720833bcb32ae52dd93147cd8e49",
+      "sha256:f5e161cc90e25c1b2caae56143ec93772fe0d76be5cc80b13dab0d931ee3d659"
+    ],
+    "source_pack_items_sha256": "sha256:ec39126e0fe94f12a30d285df92b4c4c2063b2056302cf6c67420f132af9f6a0"
+  },
+  "output": {
+    "app": "cap",
+    "findings": [
+      {
+        "enforced": false,
+        "item": "erd (erd.graph.json): preview is not the file bytes (83 vs 60040 bytes recorded)",
+        "rule": "C-QB.PACK"
+      }
+    ],
+    "local_sources": 12,
+    "quotes": 0,
+    "rules": [
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-QB1",
+        "items": [],
+        "what": "every quote's cited bytes are local and match their pin"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-QB2",
+        "items": [],
+        "what": "every quote occurs verbatim in its cited bytes"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-QB3",
+        "items": [],
+        "what": "quoteHash = sha256(quote UTF-8 bytes)"
+      },
+      {
+        "enforced": false,
+        "holds": false,
+        "id": "C-QB.PACK",
+        "items": [
+          "erd (erd.graph.json): preview is not the file bytes (83 vs 60040 bytes recorded)"
+        ],
+        "what": "source-pack items reproducible from local bytes"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-QB1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every quote's cited bytes are local and match their pin"
+    },
+    {
+      "constraint_id": "C-QB2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every quote occurs verbatim in its cited bytes"
+    },
+    {
+      "constraint_id": "C-QB3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "quoteHash = sha256(quote UTF-8 bytes)"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "../inputs/erd.graph.json: 0 quotes against 12 local byte sources.",
+    "next_actions": [],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2quoteinbytes"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.quote.in_bytes-2bdce6a5c5b7",
+    "latency_class": "local-compute",
+    "wall_time_us": 0,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 0,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 0,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:e8bd8f316fc87f35a8c093969d18e035d4a4b04d781fe170890f7a8e905e515e"
+}

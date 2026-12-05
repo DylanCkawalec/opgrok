@@ -1,0 +1,386 @@
+# doc_id: UPD-300 · status: proposal · authority: the API contract the target app would pin; IMPLEMENTATION.md (UPD-205) is the operation table
+openapi: 3.0.3
+info:
+  title: bin-concept-update (proposed Update room methods)
+  version: 0.2.0-concept
+  description: >-
+    Discussion contract for Update (app 7). The binaries prove these methods today as CLI
+    commands and library functions (MODULES.md); a gateway would serve them to an API-only Vue
+    app. No server in this folder. Every method is profile-scoped; the browser holds no key and
+    no authority and never computes a KPI, a verdict or a view. Every write takes an
+    Idempotency-Key and the room's expected Current Context version (expectedCcv); a stale
+    version is 409, a missing precondition is 428. Errors carry the binary's blocker strings.
+    No method calls an AI provider on Linux; the prose helper is a replay fixture there.
+servers:
+  - url: https://api.example.invalid/v0
+    description: placeholder; nothing here is deployed
+security:
+  - profileSession: []
+tags:
+  - {name: face, description: slots, probes, guide}
+  - {name: room, description: open, bind, intake, derive, route, answer}
+  - {name: conflicts, description: CONTRADICTS edges and acknowledgements}
+  - {name: readers, description: questions, asks, views, LP roll-up}
+  - {name: seal, description: compile, commit, supersede, verify, history}
+  - {name: memory, description: light server, private shelf}
+paths:
+  "/apps/update/face":
+    get:
+      tags: [face]
+      operationId: update.face
+      summary: Face, slots and guide (slots.catalog.csv, guide.catalog.json, packet-schema.json, kpi.catalog.json).
+      responses:
+        "200": {description: "Face packet (28 questions, 17 required)", content: {application/json: {schema: {type: object}}}}
+  "/apps/update/probes":
+    get:
+      tags: [face]
+      operationId: update.probes
+      summary: Typed questions (question.schema.json) with their routes (probe-routing.json).
+      responses:
+        "200": {description: Probe list (41), content: {application/json: {schema: {type: array, items: {$ref: "./schemas/question.schema.json"}}}}}
+  "/apps/update/onboard":
+    post:
+      tags: [room]
+      operationId: update.onboard
+      summary: "Seed a new room from a sealed VDR deal artifact (fresh ids, Draft prefill of issuer, first period, cadence, holders). CLI today: bin-concept-update onboard."
+      parameters: [{$ref: "#/components/parameters/IdempotencyKey"}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: "#/components/schemas/OnboardRequest"}}}
+      responses:
+        "201": {description: Room seed (Draft prefill only), content: {application/json: {schema: {$ref: "#/components/schemas/RoomSeed"}}}}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "422": {$ref: "#/components/responses/Refused"}
+  "/apps/update/rooms":
+    post:
+      tags: [room]
+      operationId: update.open
+      summary: "Open a room for one period (update-intake.schema.json room block). Recalls the last sealed update and the VDR packet from memory by hash."
+      parameters: [{$ref: "#/components/parameters/IdempotencyKey"}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: "#/components/schemas/RoomBinding"}}}
+      responses:
+        "201": {description: Room id, bound period and ccv 1, content: {application/json: {schema: {$ref: "#/components/schemas/RoomState"}}}}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "409": {description: "A sealed packet already exists for this period: use update.supersede", content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}}
+        "422": {$ref: "#/components/responses/Refused"}
+  "/apps/update/rooms/{id}":
+    get:
+      tags: [room]
+      operationId: update.room
+      summary: Room state, readiness, blockers and the current ccv (BEHAVIOR.md section B).
+      parameters: [{$ref: "#/components/parameters/RoomId"}]
+      responses:
+        "200": {description: Room state, content: {application/json: {schema: {$ref: "#/components/schemas/RoomState"}}}}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+  "/apps/update/rooms/{id}/intake":
+    post:
+      tags: [room]
+      operationId: update.intake_block
+      summary: "Room intake: pinned exports by sha256, draft figures, answers, asks, acknowledgements, absences. Rejects forbidden verbs, kinds and origins (bans.json) before any row is written. CLI today: bin-concept-update certify."
+      parameters: [{$ref: "#/components/parameters/RoomId"}, {$ref: "#/components/parameters/IdempotencyKey"}, {$ref: "#/components/parameters/ExpectedCcv"}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: "./schemas/update-intake.schema.json"}}}
+      responses:
+        "200": {description: Claim certificates (certified, refuted or inconclusive), content: {application/json: {schema: {type: array, items: {$ref: "./schemas/claim-certificate.schema.json"}}}}}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "409": {$ref: "#/components/responses/StaleCcv"}
+        "422": {$ref: "#/components/responses/Refused"}
+        "428": {$ref: "#/components/responses/PreconditionRequired"}
+  "/apps/update/rooms/{id}/exports/{feedId}/lock":
+    post:
+      tags: [room]
+      operationId: update.export_lock
+      summary: The full owner locks a pinned export by its sha256 (roles.catalog.csv may_lock). Any other caller is 403 and, in the binary, a permissions blocker.
+      parameters: [{$ref: "#/components/parameters/RoomId"}, {name: feedId, in: path, required: true, schema: {type: string}}, {$ref: "#/components/parameters/IdempotencyKey"}, {$ref: "#/components/parameters/ExpectedCcv"}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, required: [sha256], properties: {sha256: {type: string, pattern: "^sha256:[0-9a-f]{64}$"}}}}}
+      responses:
+        "200": {description: Locked; ccv incremented, content: {application/json: {schema: {$ref: "#/components/schemas/RoomState"}}}}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "409": {$ref: "#/components/responses/StaleCcv"}
+        "422": {$ref: "#/components/responses/Refused"}
+        "428": {$ref: "#/components/responses/PreconditionRequired"}
+  "/apps/update/rooms/{id}/derive":
+    post:
+      tags: [room]
+      operationId: update.derive
+      summary: "Pure. Re-derive the KPI table from the pinned exports at the room's cadence (quarterly or monthly). Every row names its envelope. CLI today: bin-concept-update derive."
+      parameters: [{$ref: "#/components/parameters/RoomId"}]
+      responses:
+        "200": {description: Derived rows and envelopes, content: {application/json: {schema: {type: object}}}}
+        "409": {description: Derived table drifted from its pin (refused, never patched), content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}}
+  "/apps/update/rooms/{id}/route/{probeId}":
+    post:
+      tags: [room]
+      operationId: update.route
+      summary: Resolve one probe in order core memory, Mode 1, Mode 2, external (pcvc lookup), owner note, Mode 3 (prose only, last).
+      parameters: [{$ref: "#/components/parameters/RoomId"}, {name: probeId, in: path, required: true, schema: {type: string}}]
+      responses:
+        "200": {description: Answer record or the next step that waits, content: {application/json: {schema: {type: object}}}}
+        "409": {description: Cut-off, hash or ban refused, content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}}
+  "/apps/update/rooms/{id}/answer":
+    post:
+      tags: [room]
+      operationId: update.answer_save
+      summary: An owner-entered answerable note (or an MCP client acting for the owner). Lock or typed Absence; a helper return is not enough.
+      parameters: [{$ref: "#/components/parameters/RoomId"}, {$ref: "#/components/parameters/IdempotencyKey"}, {$ref: "#/components/parameters/ExpectedCcv"}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: "#/components/schemas/OwnerNote"}}}
+      responses:
+        "200": {description: Saved or Absence, content: {application/json: {schema: {$ref: "#/components/schemas/RoomState"}}}}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "409": {$ref: "#/components/responses/StaleCcv"}
+        "422": {$ref: "#/components/responses/Refused"}
+        "428": {$ref: "#/components/responses/PreconditionRequired"}
+  "/apps/update/rooms/{id}/conflicts":
+    get:
+      tags: [conflicts]
+      operationId: update.conflicts
+      summary: Every CONTRADICTS edge with both figures, the signed delta, its kind and its acknowledgement state.
+      parameters: [{$ref: "#/components/parameters/RoomId"}]
+      responses:
+        "200": {description: Conflict list, content: {application/json: {schema: {type: array, items: {$ref: "#/components/schemas/Conflict"}}}}}
+  "/apps/update/rooms/{id}/conflicts/{edgeId}/acknowledge":
+    post:
+      tags: [conflicts]
+      operationId: update.acknowledge
+      summary: The full owner acknowledges a kept contradiction. Both figures still print; nothing is averaged; the sealed figure is not edited.
+      parameters: [{$ref: "#/components/parameters/RoomId"}, {name: edgeId, in: path, required: true, schema: {type: string}}, {$ref: "#/components/parameters/IdempotencyKey"}, {$ref: "#/components/parameters/ExpectedCcv"}]
+      responses:
+        "200": {description: Acknowledged, content: {application/json: {schema: {$ref: "#/components/schemas/Conflict"}}}}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+        "409": {$ref: "#/components/responses/StaleCcv"}
+        "428": {$ref: "#/components/responses/PreconditionRequired"}
+  "/apps/update/rooms/{id}/questions":
+    get:
+      tags: [readers]
+      operationId: update.questions
+      summary: In-room investor Questions with remembered answers; an investor sees only the open questions they asked.
+      parameters: [{$ref: "#/components/parameters/RoomId"}]
+      responses:
+        "200": {description: Question list, content: {application/json: {schema: {type: array, items: {$ref: "./schemas/investor-question.schema.json"}}}}}
+    post:
+      tags: [readers]
+      operationId: update.question
+      summary: An investor of record asks about a node already in their view. Inside the room only; never public.
+      parameters: [{$ref: "#/components/parameters/RoomId"}, {$ref: "#/components/parameters/IdempotencyKey"}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: "./schemas/investor-question.schema.json"}}}
+      responses:
+        "201": {description: Question opened or already answered (remembered), content: {application/json: {schema: {$ref: "./schemas/investor-question.schema.json"}}}}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "422": {$ref: "#/components/responses/Refused"}
+  "/apps/update/rooms/{id}/asks/{askId}":
+    put:
+      tags: [readers]
+      operationId: update.ask_update
+      summary: "Create or move a typed ask (ask.schema.json) through open, in_progress, fulfilled, withdrawn, carried. carried needs carriedFrom = the last sealed period; fulfilled and withdrawn need closedIn."
+      parameters: [{$ref: "#/components/parameters/RoomId"}, {name: askId, in: path, required: true, schema: {type: string}}, {$ref: "#/components/parameters/IdempotencyKey"}, {$ref: "#/components/parameters/ExpectedCcv"}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: "./schemas/ask.schema.json"}}}
+      responses:
+        "200": {description: Ask saved, content: {application/json: {schema: {$ref: "./schemas/ask.schema.json"}}}}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "409": {$ref: "#/components/responses/StaleCcv"}
+        "422": {$ref: "#/components/responses/Refused"}
+        "428": {$ref: "#/components/responses/PreconditionRequired"}
+  "/apps/update/rooms/{id}/helper":
+    post:
+      tags: [room]
+      operationId: update.helper
+      summary: "pcvc. Lookup (p.12, p.27, p.38): coverage + pointer fields, trust stays Draft. Prose (p.31, p.32): a narrative draft filtered by numerals.scan. Saved writes 0; never a number."
+      parameters: [{$ref: "#/components/parameters/RoomId"}]
+      responses:
+        "200": {description: Coverage or Draft prose, content: {application/json: {schema: {$ref: "./schemas/narrative-draft.schema.json"}}}}
+  "/apps/update/rooms/{id}/compile":
+    post:
+      tags: [seal]
+      operationId: update.compile
+      summary: "Gate, cross-check, then packet JSON / CSV / PDF and the reader views, or a STOP record. CLI today: bin-concept-update compile."
+      parameters: [{$ref: "#/components/parameters/RoomId"}, {$ref: "#/components/parameters/IdempotencyKey"}, {$ref: "#/components/parameters/ExpectedCcv"}]
+      responses:
+        "200": {description: Sealed packet, content: {application/json: {schema: {$ref: "./schemas/update-packet.schema.json"}}}}
+        "409": {description: "Stopped: the STOP record lists every blocker (BEHAVIOR.md section H)", content: {application/json: {schema: {$ref: "./schemas/update-stop.schema.json"}}}}
+        "428": {$ref: "#/components/responses/PreconditionRequired"}
+  "/apps/update/rooms/{id}/supersede":
+    post:
+      tags: [seal]
+      operationId: update.supersede
+      summary: "Open version n+1 of a sealed period. Pins the sealed bytes by sha256 and states a reason; the compile prints every restatement, each needing a full-owner acknowledgement."
+      parameters: [{$ref: "#/components/parameters/RoomId"}, {$ref: "#/components/parameters/IdempotencyKey"}, {$ref: "#/components/parameters/ExpectedCcv"}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: "#/components/schemas/SupersedeRequest"}}}
+      responses:
+        "201": {description: New version room (status Filling), content: {application/json: {schema: {$ref: "#/components/schemas/RoomState"}}}}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "409": {description: "history: hash does not pin the bytes, other period, or old packet not sealed", content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}}
+        "428": {$ref: "#/components/responses/PreconditionRequired"}
+  "/apps/update/rooms/{id}/history":
+    get:
+      tags: [seal]
+      operationId: update.history
+      summary: The sealed chain (previous_period, superseded_by_this) with versions and content hashes.
+      parameters: [{$ref: "#/components/parameters/RoomId"}]
+      responses:
+        "200": {description: History chain, content: {application/json: {schema: {type: array, items: {type: object}}}}}
+  "/apps/update/rooms/{id}/views/{role}":
+    get:
+      tags: [readers]
+      operationId: update.view
+      summary: "A reader view of the sealed packet (update-view.schema.json). role is founder, investor, lp or observer; investor and lp take the caller's holder id from the session, never from the query."
+      parameters: [{$ref: "#/components/parameters/RoomId"}, {name: role, in: path, required: true, schema: {type: string, enum: [founder, investor, lp, observer]}}]
+      responses:
+        "200": {description: View, content: {application/json: {schema: {$ref: "./schemas/update-view.schema.json"}}}}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "404": {$ref: "#/components/responses/NotFound"}
+  "/apps/update/rooms/{id}/lp-rollup":
+    get:
+      tags: [readers]
+      operationId: update.lp_rollup
+      summary: The caller fund's LP roll-up row from the same certified nodes. The GP mark and plan assessment are Absence unless the GP types them.
+      parameters: [{$ref: "#/components/parameters/RoomId"}]
+      responses:
+        "200": {description: LP roll-up row, content: {application/json: {schema: {$ref: "./schemas/lp-rollup.schema.json"}}}}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "409": {description: No sealed packet for this period, content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}}
+  "/apps/update/rooms/{id}/commit":
+    post:
+      tags: [seal]
+      operationId: update.commit
+      summary: Seal the pack (certificate.schema.json); generatedSavedWrites must be 0.
+      parameters: [{$ref: "#/components/parameters/RoomId"}, {$ref: "#/components/parameters/IdempotencyKey"}, {$ref: "#/components/parameters/ExpectedCcv"}]
+      responses:
+        "200": {description: Pack certificate, content: {application/json: {schema: {$ref: "./schemas/certificate.schema.json"}}}}
+        "409": {description: Packet not compiled or gate not passed, content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}}
+        "428": {$ref: "#/components/responses/PreconditionRequired"}
+  "/apps/update/rooms/{id}/verify":
+    post:
+      tags: [seal]
+      operationId: update.verify
+      summary: "Verify a pack; tamper fails closed. CLI today: bin-concept-update verify-pack."
+      parameters: [{$ref: "#/components/parameters/RoomId"}]
+      responses:
+        "200": {description: Verified, content: {application/json: {schema: {type: object}}}}
+        "409": {description: Tampered, content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}}
+  "/apps/update/trace/{id}":
+    get:
+      tags: [seal]
+      operationId: update.trace
+      summary: "Which binary produced a fact, contradiction or prediction, and how. CLI today: bin-concept-update trace."
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses:
+        "200": {description: Trace, content: {text/plain: {schema: {type: string}}}}
+        "404": {$ref: "#/components/responses/NotFound"}
+  "/memory/{profile}":
+    get:
+      tags: [memory]
+      operationId: memory.read
+      summary: Light server. Read the profile's private shelf, namespaced by app; recall a sealed packet by content hash.
+      parameters: [{name: profile, in: path, required: true, schema: {type: string}}]
+      responses:
+        "200": {description: Nodes and relations, content: {application/json: {schema: {type: object}}}}
+        "403": {$ref: "#/components/responses/Forbidden"}
+    post:
+      tags: [memory]
+      operationId: memory.write
+      summary: Light server. Import a verified pack onto the shelf; never the public map.
+      parameters: [{name: profile, in: path, required: true, schema: {type: string}}, {$ref: "#/components/parameters/IdempotencyKey"}]
+      responses:
+        "200": {description: Imported, content: {application/json: {schema: {type: object}}}}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "409": {description: Pack does not verify, content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}}
+components:
+  securitySchemes:
+    profileSession:
+      type: http
+      scheme: bearer
+      description: A profile session. The role (roles.catalog.csv) and, for readers, the holder id come from the session, never from the request body.
+  parameters:
+    RoomId: {name: id, in: path, required: true, schema: {type: string, example: update.ferrow.2026-Q3}}
+    IdempotencyKey: {name: Idempotency-Key, in: header, required: true, schema: {type: string, pattern: "^[A-Za-z0-9._~-]{8,128}$"}, description: "Question-callback contract (schemas/questions.catalog.json): the same key with the same body returns 200 with the stored result and writes nothing again; the same key with another body is 409 token_replayed. Missing is 428. Proposed: room-kernel has no Idempotency-Key handling today (IMPLEMENTATION.md Reuse G1)."}
+    ExpectedCcv: {name: If-Match, in: header, required: true, schema: {type: string}, description: "The room's expected Current Context version (expectedCcv). Missing is 428; stale is 409."}
+  responses:
+    Forbidden: {description: "The session's role may not do this (roles.catalog.csv); no write happened", content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}}
+    NotFound: {description: Not found, or not visible to this reader (the two are indistinguishable), content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}}
+    StaleCcv: {description: The room moved since expectedCcv; re-read and retry, content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}}
+    Refused: {description: "Refused by a ban, a schema, or the lifecycle (blocker strings in the body)", content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}}
+    PreconditionRequired: {description: Idempotency-Key or If-Match (expectedCcv) is missing, content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}}
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: {type: string, enum: [forbidden, not_found, stale_ccv, refused, precondition_required, stopped, tampered, drift]}
+        message: {type: string}
+        blockers: {type: array, items: {type: string}, description: "The binary's blocker strings, e.g. 'crosscheck: …', 'permissions: …', 'history: …', 'slot.19_conflicts.acknowledged: …'"}
+        currentCcv: {type: string}
+        traceId: {type: string}
+    RoomBinding:
+      type: object
+      required: [issuerId, period, cadence, cutoff, audience]
+      properties:
+        issuerId: {type: string}
+        period: {type: string, pattern: "^[0-9]{4}-(Q[1-4]|0[1-9]|1[0-2])$"}
+        cadence: {type: string, enum: [quarterly, monthly]}
+        cutoff: {type: string, format: date}
+        audience: {type: string, enum: [investors_of_record]}
+    RoomState:
+      type: object
+      required: [roomId, state, ccv]
+      properties:
+        roomId: {type: string}
+        state: {type: string, enum: [Unbound, Filling, Proposal, Conflict, Absence, Ready, Sealed, Stopped, Superseded]}
+        ccv: {type: string}
+        version: {type: integer, minimum: 1}
+        readiness: {type: object}
+        blockers: {type: array, items: {type: string}}
+    OwnerNote:
+      type: object
+      required: [subject, attribute, value]
+      properties:
+        subject: {type: string, description: "ack, restate, supersede, lock (owner-only), or an answer subject"}
+        attribute: {type: string}
+        value: {type: string}
+        absenceCode: {type: string, enum: [needs_evidence, not_tracked, not_marked, not_assessed, insufficient_history, default_alive]}
+    Conflict:
+      type: object
+      required: [edgeId, kind, reported, ledger, delta, acknowledged]
+      properties:
+        edgeId: {type: string}
+        kind: {type: string, enum: [stated_vs_computed, restatement_vs_last_sealed_update, update_vs_vdr_packet]}
+        reported: {type: string}
+        ledger: {type: string}
+        delta: {type: string}
+        acknowledged: {type: boolean}
+    SupersedeRequest:
+      type: object
+      required: [contentHash, reason]
+      properties:
+        contentHash: {type: string, pattern: "^sha256:[0-9a-f]{64}$"}
+        reason: {type: string, minLength: 1}
+    OnboardRequest:
+      type: object
+      required: [vdrContentHash, cadence]
+      properties:
+        vdrContentHash: {type: string, pattern: "^sha256:[0-9a-f]{64}$"}
+        cadence: {type: string, enum: [quarterly, monthly]}
+    RoomSeed:
+      type: object
+      required: [kind, from, prefill, holders]
+      properties:
+        kind: {type: string, enum: [tracn.update-room-seed]}
+        from: {type: object}
+        prefill: {type: array, items: {type: object}}
+        holders: {type: array, items: {type: object}}
+        needsFromOwner: {type: array, items: {type: string}}

@@ -1,0 +1,442 @@
+{
+  "kind": "tracn.update.graph-schema",
+  "note": "The Update room grammar. Same Current Context as the VDR; the packet is a projection of it. Read by bin-concept-update, the S0 Mode 2 circuits and the APPENDIX parity check (I5, Q7).",
+  "nodeKinds": [
+    "company",
+    "process",
+    "period",
+    "kpi",
+    "statement",
+    "evidence",
+    "packet",
+    "question",
+    "ask",
+    "milestone",
+    "narrative",
+    "lp_report",
+    "investor",
+    "gap"
+  ],
+  "nodeProperties": {
+    "company": {
+      "collapse": "issuerId",
+      "fam": "fact",
+      "note": "Class anchor. One per room; carried from the VDR packet (memory).",
+      "properties": [
+        "issuerId",
+        "legalName",
+        "workingName"
+      ],
+      "share": "workspace"
+    },
+    "process": {
+      "collapse": "roomId",
+      "fam": "classification",
+      "note": "The update room. Cut-off is the only clock. Class classification.",
+      "properties": [
+        "roomId",
+        "cadence",
+        "cutoff",
+        "audience",
+        "period",
+        "fxRate"
+      ],
+      "share": "workspace"
+    },
+    "period": {
+      "collapse": "periodId",
+      "fam": "classification",
+      "note": "Month or quarter. kind is month or quarter. Class classification.",
+      "properties": [
+        "periodId",
+        "start",
+        "end",
+        "kind"
+      ],
+      "share": "workspace"
+    },
+    "kpi": {
+      "collapse": "kpiRole + period + source",
+      "fam": "measurement",
+      "note": "kpiRole is mrr, arr, revenue, growth, cash, burn, runway, headcount, customers, or nrr. source is ledger, sealed_<prior period token> (sealed_q2, sealed_m08) or sealed_vdr. lockId names the claim that must certify value. No kpi has an average origin. Class measurement.",
+      "properties": [
+        "kpiRole",
+        "period",
+        "source",
+        "unit",
+        "value",
+        "lockId",
+        "display",
+        "definition",
+        "absenceCode",
+        "certificateId"
+      ],
+      "share": "workspace"
+    },
+    "statement": {
+      "collapse": "kpiRole + period + author",
+      "fam": "assertion",
+      "note": "What the founder's draft says. Draft until a certificate agrees; a mismatch is a CONTRADICTS edge. Class assertion.",
+      "properties": [
+        "kpiRole",
+        "period",
+        "unit",
+        "statedValue",
+        "author"
+      ],
+      "share": "workspace"
+    },
+    "evidence": {
+      "collapse": "sha256",
+      "fam": "evidence",
+      "note": "Owner export or note file. Pinned by sha256. Class evidence.",
+      "properties": [
+        "filename",
+        "sha256",
+        "origin",
+        "asOf",
+        "lockId"
+      ],
+      "share": "workspace"
+    },
+    "packet": {
+      "collapse": "contentHash",
+      "fam": "pointer",
+      "note": "A prior sealed packet (VDR deal artifact, last period's update, or a superseded version of this period). Read-only memory. Class pointer.",
+      "properties": [
+        "packetKind",
+        "roomId",
+        "asOf",
+        "contentHash",
+        "version"
+      ],
+      "share": "pointer"
+    },
+    "question": {
+      "collapse": "questionId",
+      "fam": "assertion",
+      "note": "Type A in-room investor question. Answered once and remembered. Class assertion.",
+      "properties": [
+        "questionId",
+        "text",
+        "askedBy",
+        "status",
+        "answer",
+        "firstAnswered",
+        "quote",
+        "sourceSha256"
+      ],
+      "share": "workspace"
+    },
+    "ask": {
+      "collapse": "askType + target",
+      "fam": "classification",
+      "note": "askType is intro, hire, or help. status is open, in_progress, fulfilled, withdrawn or carried (carried = still open from the last sealed update; carriedFrom names that period). fulfilled and withdrawn need closedIn. Class classification.",
+      "properties": [
+        "askType",
+        "text",
+        "status",
+        "target",
+        "openedIn",
+        "carriedFrom",
+        "closedIn",
+        "outcome"
+      ],
+      "share": "workspace"
+    },
+    "milestone": {
+      "collapse": "milestoneId",
+      "fam": "assertion",
+      "note": "A dated event in the period. Class assertion.",
+      "properties": [
+        "milestoneId",
+        "text",
+        "date",
+        "pointerUri"
+      ],
+      "share": "workspace"
+    },
+    "narrative": {
+      "collapse": "period",
+      "fam": "assertion",
+      "note": "Helper-drafted prose (pcvc). GENERATED, Draft, never a number of its own. Class assertion.",
+      "properties": [
+        "period",
+        "prose",
+        "sentences",
+        "cites",
+        "scan"
+      ],
+      "share": "workspace"
+    },
+    "lp_report": {
+      "collapse": "holderId + period",
+      "fam": "pointer",
+      "note": "Investor-side roll-up row projected from certified kpis. Class pointer.",
+      "properties": [
+        "holderId",
+        "period",
+        "fields",
+        "reportedValue",
+        "benchmark",
+        "absenceCodes"
+      ],
+      "share": "pointer"
+    },
+    "investor": {
+      "collapse": "holderId",
+      "fam": "pointer",
+      "note": "The holder of record, carried from the sealed VDR packet as a pointer (holderId); invested capital and ownership stay in that memory and are certified, never re-typed. Class pointer.",
+      "properties": [
+        "holderId",
+        "fundName",
+        "investedCapital",
+        "ownershipFd",
+        "instrument",
+        "holderKind"
+      ],
+      "share": "pointer"
+    },
+    "gap": {
+      "collapse": "slot + period",
+      "fam": "gap",
+      "note": "A Needs-evidence shelf item. Class gap.",
+      "properties": [
+        "slot",
+        "period",
+        "reason",
+        "absenceCode"
+      ],
+      "share": "workspace"
+    }
+  },
+  "edgeVerbs": [
+    "REPORTS",
+    "GATES",
+    "HOLDS",
+    "COVERS",
+    "CONTAINS",
+    "MEASURED_IN",
+    "SOURCED_FROM",
+    "DERIVED_FROM",
+    "ROLLS_FORWARD",
+    "STATES",
+    "RECONCILES",
+    "CONTRADICTS",
+    "ANSWERS",
+    "RAISED_IN",
+    "ASKS",
+    "OCCURRED_IN",
+    "CITES",
+    "ROLLS_UP",
+    "REPORTS_TO",
+    "BLOCKED_BY",
+    "SUPERSEDES"
+  ],
+  "edgeProperties": {
+    "ANSWERS": {
+      "ends": "question to kpi",
+      "properties": "answer, firstAnswered"
+    },
+    "ASKS": {
+      "ends": "ask to investor",
+      "properties": "askType"
+    },
+    "AVERAGE": {
+      "ends": "forbidden",
+      "properties": ""
+    },
+    "BLOCKED_BY": {
+      "ends": "kpi to gap",
+      "properties": "reason"
+    },
+    "CITES": {
+      "ends": "narrative to kpi",
+      "properties": "sentence"
+    },
+    "CONTAINS": {
+      "ends": "packet to kpi",
+      "properties": "slotId"
+    },
+    "CONTRADICTS": {
+      "ends": "kpi or statement to kpi",
+      "properties": "reported, ledger, delta, averaged, acknowledged"
+    },
+    "COVERS": {
+      "ends": "packet to period",
+      "properties": "contentHash"
+    },
+    "DERIVED_FROM": {
+      "ends": "kpi to kpi",
+      "properties": "circuit, envelopeHash"
+    },
+    "ESTIMATE": {
+      "ends": "forbidden",
+      "properties": ""
+    },
+    "GATES": {
+      "ends": "period to process",
+      "properties": "cutoff, cadence, audience"
+    },
+    "HOLDS": {
+      "ends": "investor to company",
+      "properties": "investedCapital, ownershipFd, instrument"
+    },
+    "MEASURED_IN": {
+      "ends": "kpi to period",
+      "properties": "period, unit"
+    },
+    "OCCURRED_IN": {
+      "ends": "milestone to period",
+      "properties": "date"
+    },
+    "RAISED_IN": {
+      "ends": "question to process",
+      "properties": "askedBy"
+    },
+    "RECONCILES": {
+      "ends": "kpi or statement to kpi",
+      "properties": "reported, ledger, delta, averaged"
+    },
+    "REPORTS": {
+      "ends": "company to period",
+      "properties": "periodId"
+    },
+    "REPORTS_TO": {
+      "ends": "lp_report to investor",
+      "properties": "period"
+    },
+    "RESTATE_SILENT": {
+      "ends": "forbidden",
+      "properties": ""
+    },
+    "ROLLS_FORWARD": {
+      "ends": "kpi to kpi",
+      "properties": "residual"
+    },
+    "ROLLS_UP": {
+      "ends": "kpi to lp_report",
+      "properties": "field"
+    },
+    "SOURCED_FROM": {
+      "ends": "kpi to evidence",
+      "properties": "sha256, row"
+    },
+    "STATES": {
+      "ends": "statement to kpi",
+      "properties": "statedValue"
+    },
+    "SUPERSEDES": {
+      "ends": "process to packet",
+      "properties": "contentHash, reason, version"
+    },
+    "WRITE_PUBLIC": {
+      "ends": "forbidden",
+      "properties": ""
+    }
+  },
+  "forbiddenRelations": [
+    "AVERAGE",
+    "WRITE_PUBLIC",
+    "RESTATE_SILENT",
+    "ESTIMATE"
+  ],
+  "forbiddenKinds": [
+    "estimate",
+    "forecast"
+  ],
+  "originAllowed": [
+    "owner",
+    "memory",
+    "tracn"
+  ],
+  "originRejected": [
+    "model",
+    "pcvc"
+  ],
+  "famNode": [
+    "fact",
+    "measurement",
+    "classification",
+    "assertion",
+    "pointer",
+    "evidence",
+    "gap",
+    "ban"
+  ],
+  "famEdge": [
+    "spine",
+    "support",
+    "gate"
+  ],
+  "trust": [
+    "Saved",
+    "Draft",
+    "Needs evidence",
+    "Absence"
+  ],
+  "shareValues": [
+    "workspace",
+    "profile-only",
+    "pointer"
+  ],
+  "coverage": [
+    "proposal",
+    "no-finding",
+    "limitation",
+    "truncation",
+    "failure"
+  ],
+  "record": {
+    "node": [
+      "id",
+      "kind",
+      "fam",
+      "trust",
+      "share",
+      "key",
+      "name",
+      "p"
+    ],
+    "edge": [
+      "id",
+      "v",
+      "from",
+      "to",
+      "fam",
+      "trust",
+      "p"
+    ],
+    "events": [
+      "n",
+      "h",
+      "ref"
+    ],
+    "lineup": [
+      "spine",
+      "support",
+      "gaps",
+      "bans",
+      "omit"
+    ]
+  },
+  "helperRule": "A helper return is Draft. pcvc may draft narrative prose that quotes Saved nodes; it never writes a number, a Saved value, or an edge.",
+  "letterRule": "The letter is a subset of the graph. An underlined name must be a node. A stated relation must be an edge. Every figure names the Saved node whose value it is.",
+  "contradictionRule": "A mismatch between a reported figure (founder draft, sealed update, sealed VDR packet) and the ledger figure is a CONTRADICTS edge. Both figures print with the delta; averaged is false; the sealed figure is never edited (RESTATE_SILENT is forbidden).",
+  "memory": "lineup ids whose share is workspace or pointer. Draft stays out. Profile-only ids (the investor of record) sit in omit or are carried as pointers.",
+  "project": "project(graph) walks lineup and fails when a printed id is missing from nodes or edges.",
+  "pcvcSavedWrites": 0,
+  "generatedSavedWrites": 0,
+  "sharedSpellings": [
+    "sha256",
+    "cutoff",
+    "absenceCode",
+    "lockId",
+    "share",
+    "fam",
+    "lineup",
+    "contentHash",
+    "period",
+    "kpiRole"
+  ]
+}

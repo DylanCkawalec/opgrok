@@ -1,0 +1,927 @@
+{
+  "constraints": [
+    {
+      "circuit": "m2.graph.validate",
+      "id": "C-G1",
+      "lean": {
+        "file": "proofs/SupergrokTracn/Graph.lean",
+        "theorem": "SupergrokTracn.edgesClosed_sound"
+      },
+      "rust": "opgrok_mode2_runtime::graph::validate (dangling)",
+      "statement": "If the validator reports no dangling edges, every edge endpoint is a node id.",
+      "status": "lean_verified",
+      "tests": [
+        "graph::tests::defects_are_caught"
+      ]
+    },
+    {
+      "circuit": "m2.graph.validate",
+      "id": "C-G2",
+      "lean": null,
+      "rust": "graph::validate (duplicate_ids)",
+      "statement": "Node and edge ids are unique.",
+      "status": "runtime_checked",
+      "tests": [
+        "graph::tests::defects_are_caught"
+      ]
+    },
+    {
+      "circuit": "m2.graph.validate",
+      "id": "C-G3",
+      "lean": null,
+      "rust": "graph::validate (forbidden_present)",
+      "statement": "No edge uses a forbidden verb.",
+      "status": "runtime_checked",
+      "tests": [
+        "graph::tests::defects_are_caught"
+      ]
+    },
+    {
+      "circuit": "m2.graph.validate",
+      "id": "C-G4",
+      "lean": null,
+      "rust": "graph::validate (lineup_unresolved)",
+      "statement": "Every lineup id resolves to a node or edge.",
+      "status": "runtime_checked",
+      "tests": [
+        "graph::tests::defects_are_caught"
+      ]
+    },
+    {
+      "circuit": "m2.graph.validate",
+      "id": "C-G5",
+      "lean": null,
+      "rust": "graph::validate (draft_in_lineup)",
+      "statement": "No Draft id sits in lineup.spine or lineup.support.",
+      "status": "runtime_checked",
+      "tests": [
+        "graph::tests::defects_are_caught"
+      ]
+    },
+    {
+      "circuit": "m2.graph.validate",
+      "id": "C-G6",
+      "lean": null,
+      "rust": "graph::validate (spine_not_edges)",
+      "statement": "lineup.spine contains edge ids only (SCHEMA-ERD-FRONTIER-PLAN defect 2).",
+      "status": "runtime_checked",
+      "tests": [
+        "graph::tests::defects_are_caught"
+      ]
+    },
+    {
+      "circuit": "m2.sim.oscillator",
+      "id": "C-S1",
+      "lean": null,
+      "rust": "sim::simulate",
+      "statement": "Discrete energy is non-increasing step to step (tolerance 1e-12\u00b7E0); continuous dE/dt = -c v^2 <= 0.",
+      "status": "runtime_checked",
+      "tests": [
+        "sim::tests::default_run_passes_and_is_deterministic"
+      ]
+    },
+    {
+      "circuit": "m2.sim.oscillator",
+      "id": "C-S2",
+      "lean": null,
+      "rust": "sim::simulate",
+      "statement": "max |x_rk4 - x_exact| <= error_bound over the run.",
+      "status": "runtime_checked",
+      "tests": [
+        "sim::tests::coarse_step_violates_error_bound"
+      ]
+    },
+    {
+      "circuit": "m2.erd.usefulness",
+      "id": "C-U1",
+      "lean": null,
+      "rust": "usefulness::evaluate",
+      "statement": "An element counts as backed only via a verified, current-graph, certified, non-generated certificate.",
+      "status": "runtime_checked",
+      "tests": [
+        "usefulness::tests::refuted_and_tampered_never_back"
+      ]
+    },
+    {
+      "circuit": "m1.intake.certify",
+      "id": "C-M1",
+      "lean": null,
+      "rust": "store::certify",
+      "statement": "Each intake claim yields exactly one sealed certificate (certified, refuted, or inconclusive).",
+      "status": "runtime_checked",
+      "tests": [
+        "e2e::desk_intake_certifies_refutes_and_traces"
+      ]
+    },
+    {
+      "circuit": "m1.intake.certify",
+      "id": "C-M2",
+      "lean": null,
+      "rust": "cert::Certificate::seal",
+      "statement": "No certificate carries provenance=generated with verdict certified.",
+      "status": "runtime_checked",
+      "tests": [
+        "cert::tests::generated_never_certifies_and_mode_is_mode1"
+      ]
+    },
+    {
+      "circuit": "m1.intake.certify",
+      "id": "C-F1",
+      "lean": null,
+      "rust": "feed::LocalFileFeed::fetch",
+      "statement": "Feed bytes must match the manifest sha256 pin; a mismatch can never certify.",
+      "status": "runtime_checked",
+      "tests": [
+        "feed::tests::pin_mismatch_fails_closed",
+        "e2e::tampered_dataset_pin_is_inconclusive_not_certified"
+      ]
+    },
+    {
+      "circuit": "m1.trace",
+      "id": "C-C1",
+      "lean": null,
+      "rust": "Certificate::verify",
+      "statement": "A certificate's id is re-derived and its sha256 recomputed before it is explained.",
+      "status": "runtime_checked",
+      "tests": [
+        "cert::tests::seal_verify_and_tamper"
+      ]
+    },
+    {
+      "circuit": "m3.xai.predict",
+      "id": "C-TB1",
+      "lean": {
+        "file": "proofs/SupergrokTracn/RateLimit.lean",
+        "theorem": "SupergrokTracn.refill_le_cap"
+      },
+      "rust": "opgrok_mode3_xai::limiter::refill (TokenBucket::advance calls refill(tokens, cap, 1, whole_milli_tokens))",
+      "statement": "Token bucket never exceeds capacity: refill(t, cap, r, dt) <= cap.",
+      "status": "lean_verified",
+      "tests": [
+        "limiter::tests::refill_never_exceeds_cap"
+      ]
+    },
+    {
+      "circuit": "m3.xai.predict",
+      "id": "C-TB2",
+      "lean": null,
+      "rust": "opgrok_mode3_xai::limiter::TokenBucket::{per_minute, advance, try_take}; config::XaiConfig::from_lookup",
+      "statement": "Over any window of W ms the token bucket admits at most burst + floor(rpm * W / 60000) requests; rpm is honoured exactly for every rpm in 1..=MAX_RPM (600) and burst in 1..=MAX_BURST (20). The refill rate is the exact rational rpm*1000/60000 milli-tokens per ms with the remainder carried; env values outside the bounds are clamped (never wrapped by `as u32`).",
+      "status": "runtime_checked",
+      "tests": [
+        "limiter::tests::sub_60_rpm_is_honoured_not_rounded_to_60",
+        "limiter::tests::window_bound_holds_for_many_rates",
+        "limiter::tests::rpm_and_burst_are_clamped",
+        "config::tests::rpm_and_burst_from_env_are_bounded"
+      ]
+    },
+    {
+      "circuit": "m3.xai.predict",
+      "id": "C-BO1",
+      "lean": {
+        "file": "proofs/SupergrokTracn/RateLimit.lean",
+        "theorem": "SupergrokTracn.backoff_le_cap"
+      },
+      "rust": "opgrok_mode3_xai::limiter::backoff_delay",
+      "statement": "Backoff delay is capped: min(cap, base*2^n) <= cap.",
+      "status": "lean_verified",
+      "tests": [
+        "limiter::tests::backoff_is_capped_and_jitter_bounded"
+      ]
+    },
+    {
+      "circuit": "m3.xai.predict",
+      "id": "C-P1",
+      "lean": null,
+      "rust": "cert::Prediction::check_rules",
+      "statement": "A prediction is provenance=generated, status=uncertified, targets ERD ids, and names the bin-concept it is staged in (concepts/<concept>/).",
+      "status": "runtime_checked",
+      "tests": [
+        "contract::tests::strict_reply_parsing"
+      ]
+    },
+    {
+      "circuit": "concept.desk.build",
+      "id": "C-PK1",
+      "lean": null,
+      "rust": "opgrok_circuit_artifact::pack::PackCertificate::verify_with; bin-concept-desk verify-pack",
+      "statement": "The concept pack certificate verifies over its four members, tamper/graph.json fails closed, and the docs/ root copies equal docs/out/.",
+      "status": "runtime_checked",
+      "tests": [
+        "pack::tests (artifact)",
+        "mode4 I4 on the real concept"
+      ]
+    },
+    {
+      "circuit": "concept.desk.build",
+      "id": "C-PK2",
+      "lean": null,
+      "rust": "pack::generated_saved_writes; PackCertificate::seal",
+      "statement": "No generated-only element is marked as fact (generatedSavedWrites = 0, the concept form of pcvcSavedWrites = 0); sealing refuses otherwise.",
+      "status": "runtime_checked",
+      "tests": [
+        "pack::tests (artifact)"
+      ]
+    },
+    {
+      "circuit": "m4.concept.verify",
+      "id": "C-M4-P",
+      "lean": null,
+      "rust": "opgrok_mode4_verify::verify (P1-P3)",
+      "statement": "Parity: the concept's docs/ holds every file and folder of the matching (or nearest) APPENDIX app, and the CONCEPT.json baseline pin equals the baseline tree hash.",
+      "status": "runtime_checked",
+      "tests": [
+        "mode4 tests::synthetic_concept_*"
+      ]
+    },
+    {
+      "circuit": "m4.concept.verify",
+      "id": "C-M4-I",
+      "lean": null,
+      "rust": "opgrok_mode4_verify::verify (I1-I5)",
+      "statement": "Integrity: sha256 manifest of every doc/output/input/crate file; every certificate, prediction, envelope and the pack verify; schemas validate their instances; probe routing is complete, ordered, lawful and pcvc-tagged.",
+      "status": "runtime_checked",
+      "tests": [
+        "mode4 tests::synthetic_concept_*"
+      ]
+    },
+    {
+      "circuit": "m4.concept.verify",
+      "id": "C-M4-Q",
+      "lean": null,
+      "rust": "opgrok_mode4_verify::verify (Q1-Q6)",
+      "statement": "Quality: binary docs present, usefulness recorded and reproducible, no generated-only claim presented as fact, local links resolve, traces recorded, no scaffold stubs left.",
+      "status": "runtime_checked",
+      "tests": [
+        "mode4 tests::synthetic_concept_*"
+      ]
+    },
+    {
+      "circuit": "m4.concept.verify",
+      "id": "C-M4-RO",
+      "lean": null,
+      "rust": "opgrok_mode4_verify::{inside, write_report}; M4-RO check",
+      "statement": "Mode 4 never writes to the baseline: writes inside it are refused and the baseline tree hash is equal before and after the run.",
+      "status": "runtime_checked",
+      "tests": [
+        "mode4 tests::refuses_to_write_inside_baseline"
+      ]
+    },
+    {
+      "circuit": "m3.xai.predict",
+      "id": "C-X1",
+      "lean": null,
+      "rust": "opgrok_mode3_xai::mac_live; compile_error! in lib.rs; gate R15",
+      "statement": "No Linux build or run path names the xAI endpoint or reads the xAI key: they exist only in macOS-only modules (#![cfg(target_os = \"macos\")] / sys.platform guard); `--features http` is a compile error off macOS.",
+      "status": "runtime_checked",
+      "tests": [
+        "gate tests::xai_outside_mac_only_modules_is_caught",
+        "config::tests::linux_build_reads_no_key_and_has_no_endpoint"
+      ]
+    },
+    {
+      "circuit": "m2.ban.scan",
+      "id": "C-BN1",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::bans::run",
+      "statement": "No edge uses a banned verb.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_bn1_to_bn6_bans"
+      ]
+    },
+    {
+      "circuit": "m2.ban.scan",
+      "id": "C-BN2",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::bans::run",
+      "statement": "No node has a banned kind.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_bn1_to_bn6_bans"
+      ]
+    },
+    {
+      "circuit": "m2.ban.scan",
+      "id": "C-BN3",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::bans::run",
+      "statement": "No property carries a banned name.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_bn1_to_bn6_bans"
+      ]
+    },
+    {
+      "circuit": "m2.ban.scan",
+      "id": "C-BN4",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::bans::run",
+      "statement": "No origin value is banned.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_bn1_to_bn6_bans"
+      ]
+    },
+    {
+      "circuit": "m2.ban.scan",
+      "id": "C-BN5",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::bans::run",
+      "statement": "Origin values are in originAllowed (where declared).",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_bn1_to_bn6_bans"
+      ]
+    },
+    {
+      "circuit": "m2.ban.scan",
+      "id": "C-BN6",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::bans::run",
+      "statement": "No letter line contains a banned token.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::prop_c_bn6_banned_token_whole_word",
+        "s0_circuits::prop_c_gr2_unknown_verbs_fail",
+        "s0_circuits::tamper_c_bn1_to_bn6_bans"
+      ]
+    },
+    {
+      "circuit": "m2.graph.collapse",
+      "id": "C-CO1",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::collapse::run",
+      "statement": "Every node carries its declared collapse fields.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_co1_missing_collapse_field"
+      ]
+    },
+    {
+      "circuit": "m2.graph.collapse",
+      "id": "C-CO2",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::collapse::run",
+      "statement": "No two nodes share a collapse key (they would be one node).",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_co2_two_nodes_one_identity"
+      ]
+    },
+    {
+      "circuit": "m2.graph.collapse",
+      "id": "C-CO3",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::collapse::run",
+      "statement": "Collapse keys are namespaced by app.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::prop_c_co3_keys_never_merge_across_apps"
+      ]
+    },
+    {
+      "circuit": "m2.cutoff.gate",
+      "id": "C-CU1",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::cutoff::run",
+      "statement": "The graph has an ISO-8601 evidence cutoff.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_cu1_c_cu2_cutoff"
+      ]
+    },
+    {
+      "circuit": "m2.cutoff.gate",
+      "id": "C-CU2",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::cutoff::run",
+      "statement": "No locked element is dated after the cutoff.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::prop_c_bn6_banned_token_whole_word",
+        "s0_circuits::prop_c_cu2_locked_dates_after_cutoff_fail",
+        "s0_circuits::tamper_c_cu1_c_cu2_cutoff"
+      ]
+    },
+    {
+      "circuit": "m2.cutoff.gate",
+      "id": "C-CU3",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::cutoff::run",
+      "statement": "No locked node cites a source observed after the cutoff.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_cu3_source_after_cutoff"
+      ]
+    },
+    {
+      "circuit": "m2.grammar.conform",
+      "id": "C-GR1",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::grammar::run",
+      "statement": "Every node kind is declared by the app definition.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_gr1_undeclared_kind"
+      ]
+    },
+    {
+      "circuit": "m2.grammar.conform",
+      "id": "C-GR2",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::grammar::run",
+      "statement": "Every edge verb is a declared relation.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::prop_c_co3_keys_never_merge_across_apps",
+        "s0_circuits::prop_c_gr2_unknown_verbs_fail",
+        "s0_circuits::tamper_c_gr2_undeclared_verb"
+      ]
+    },
+    {
+      "circuit": "m2.grammar.conform",
+      "id": "C-GR3",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::grammar::run",
+      "statement": "Edge direction obeys the relation's declared ends (D-5).",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_gr3_backwards_edge"
+      ]
+    },
+    {
+      "circuit": "m2.grammar.conform",
+      "id": "C-GR4",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::grammar::run",
+      "statement": "Node and edge property names are declared.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_gr4_undeclared_property"
+      ]
+    },
+    {
+      "circuit": "m2.grammar.conform",
+      "id": "C-GR5",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::grammar::run",
+      "statement": "Record keys follow graph.schema.json record (D-1).",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_gr5_record_uses_kind_not_k"
+      ]
+    },
+    {
+      "circuit": "m2.grammar.conform",
+      "id": "C-GR6",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::grammar::run",
+      "statement": "Fam / trust / share values are in the declared vocabularies.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_gr6_bad_vocabulary"
+      ]
+    },
+    {
+      "circuit": "m2.lineup.project",
+      "id": "C-LP1",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::lineup::run",
+      "statement": "Every lineup id resolves to a node or edge.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_lp_rules"
+      ]
+    },
+    {
+      "circuit": "m2.lineup.project",
+      "id": "C-LP2",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::lineup::run",
+      "statement": "No Draft id is in the lineup.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::prop_c_cu2_locked_dates_after_cutoff_fail",
+        "s0_circuits::prop_c_lp_printed_excludes_omit",
+        "s0_circuits::tamper_c_lp_rules"
+      ]
+    },
+    {
+      "circuit": "m2.lineup.project",
+      "id": "C-LP3",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::lineup::run",
+      "statement": "Spine ids are edge ids.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_lp_rules"
+      ]
+    },
+    {
+      "circuit": "m2.lineup.project",
+      "id": "C-LP4",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::lineup::run",
+      "statement": "Omit is disjoint from spine and support.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::prop_c_cu2_locked_dates_after_cutoff_fail",
+        "s0_circuits::tamper_c_lp_rules"
+      ]
+    },
+    {
+      "circuit": "m2.lineup.project",
+      "id": "C-LP5",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::lineup::run",
+      "statement": "Spine endpoints resolve, are not Draft and not omitted.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_lp_rules"
+      ]
+    },
+    {
+      "circuit": "m2.lineup.project",
+      "id": "C-LP6",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::lineup::run",
+      "statement": "Printed nodes are shared workspace or pointer.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_lp_rules"
+      ]
+    },
+    {
+      "circuit": "m2.lineup.project",
+      "id": "C-LP7",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::lineup::run",
+      "statement": "Printed edge hash pointers name an evidence node.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_lp_rules"
+      ]
+    },
+    {
+      "circuit": "m2.letter.subset",
+      "id": "C-LS1",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::letter::run",
+      "statement": "Every underlined name is a node.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::prop_c_lp_printed_excludes_omit",
+        "s0_circuits::prop_c_ls1_unknown_names_fail",
+        "s0_circuits::tamper_c_ls_rules"
+      ]
+    },
+    {
+      "circuit": "m2.letter.subset",
+      "id": "C-LS2",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::letter::run",
+      "statement": "Every stated relation is an edge.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_ls_rules"
+      ]
+    },
+    {
+      "circuit": "m2.letter.subset",
+      "id": "C-LS3",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::letter::run",
+      "statement": "Every referenced id is printed by the lineup projection.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_ls_rules"
+      ]
+    },
+    {
+      "circuit": "m2.numerals.scan",
+      "id": "C-NU1",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::numerals::run",
+      "statement": "Every numeral in a node text property binds to a locked value.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::prop_c_ls1_unknown_names_fail",
+        "s0_circuits::prop_c_nu1_numerals_bind_only_to_their_lock",
+        "s0_circuits::tamper_c_nu_rules"
+      ]
+    },
+    {
+      "circuit": "m2.numerals.scan",
+      "id": "C-NU2",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::numerals::run",
+      "statement": "Every number ref resolves to a node.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_nu_rules"
+      ]
+    },
+    {
+      "circuit": "m2.numerals.scan",
+      "id": "C-NU3",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::numerals::run",
+      "statement": "Every numeral in a letter line binds to a locked value it names.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_nu_rules"
+      ]
+    },
+    {
+      "circuit": "m2.probe.route",
+      "id": "C-PR1",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::route::run",
+      "statement": "Every probe id is routed exactly once.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_pr_rules"
+      ]
+    },
+    {
+      "circuit": "m2.probe.route",
+      "id": "C-PR2",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::route::run",
+      "statement": "Every probe's slot is in the slot catalog.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_pr_rules"
+      ]
+    },
+    {
+      "circuit": "m2.probe.route",
+      "id": "C-PR3",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::route::run",
+      "statement": "No owner-origin or owner-only probe reaches R2 or R4.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::prop_c_pr3_owner_never_external_or_generated",
+        "s0_circuits::prop_c_qb2_quotes_are_byte_substrings"
+      ]
+    },
+    {
+      "circuit": "m2.probe.route",
+      "id": "C-PR4",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::route::run",
+      "statement": "R4 only where default_pcvc=draft, helperMay\u2260none and no R2.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::prop_c_qb2_quotes_are_byte_substrings"
+      ]
+    },
+    {
+      "circuit": "m2.probe.route",
+      "id": "C-PR5",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::route::run",
+      "statement": "Every route can reach Saved (R0, R1 or R3).",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::c_pr5_every_route_reaches_saved_by_construction"
+      ]
+    },
+    {
+      "circuit": "m2.pack.verify",
+      "id": "C-PV1",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::pack::run",
+      "statement": "Self hash reproduces under a known canonical form.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::prop_c_pr3_owner_never_external_or_generated",
+        "s0_circuits::prop_c_pv1_canonical_form_is_stable",
+        "s0_circuits::tamper_c_pv_rules"
+      ]
+    },
+    {
+      "circuit": "m2.pack.verify",
+      "id": "C-PV2",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::pack::run",
+      "statement": "Every member present and hash-equal.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::prop_c_pv1_canonical_form_is_stable",
+        "s0_circuits::prop_c_pv2_any_member_byte_flip_fails",
+        "s0_circuits::tamper_c_pv_rules"
+      ]
+    },
+    {
+      "circuit": "m2.pack.verify",
+      "id": "C-PV3",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::pack::run",
+      "statement": "Record hashes match the graph member.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_pv3_record_hash_and_c_pv6_generated_saved_writes"
+      ]
+    },
+    {
+      "circuit": "m2.pack.verify",
+      "id": "C-PV4",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::pack::run",
+      "statement": "The tamper copy fails closed.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_pv_rules"
+      ]
+    },
+    {
+      "circuit": "m2.pack.verify",
+      "id": "C-PV5",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::pack::run",
+      "statement": "Pack.zip directory agrees with the members.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_pv5_zip_directory_disagrees"
+      ]
+    },
+    {
+      "circuit": "m2.pack.verify",
+      "id": "C-PV6",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::pack::run",
+      "statement": "No generated Saved writes.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_pv3_record_hash_and_c_pv6_generated_saved_writes"
+      ]
+    },
+    {
+      "circuit": "m2.quote.in_bytes",
+      "id": "C-QB1",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::quote::run",
+      "statement": "Every quote's cited bytes are local and match their pin.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_qb_rules"
+      ]
+    },
+    {
+      "circuit": "m2.quote.in_bytes",
+      "id": "C-QB2",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::quote::run",
+      "statement": "Every quote occurs verbatim in its cited bytes.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::prop_c_nu1_numerals_bind_only_to_their_lock",
+        "s0_circuits::prop_c_qb2_quotes_are_byte_substrings",
+        "s0_circuits::tamper_c_qb_rules"
+      ]
+    },
+    {
+      "circuit": "m2.quote.in_bytes",
+      "id": "C-QB3",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::s0::quote::run",
+      "statement": "QuoteHash = sha256(quote UTF-8 bytes).",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_circuits::tamper_c_qb_rules"
+      ]
+    },
+    {
+      "circuit": "m1.intake.certify",
+      "id": "C-M1-S0a",
+      "lean": null,
+      "rust": "opgrok_mode1_feeds::verify",
+      "statement": "rule_holds certifies only when the S0 circuit gives the expected verdict (and exact failing set for FAIL); an unreadable definition is inconclusive.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_claims::rule_holds_certifies_matching_verdicts_and_refutes_mismatches",
+        "s0_claims::missing_definition_is_inconclusive_not_an_abort"
+      ]
+    },
+    {
+      "circuit": "m1.intake.certify",
+      "id": "C-M1-S0b",
+      "lean": null,
+      "rust": "opgrok_mode1_feeds::verify",
+      "statement": "pack_verifies certifies only a pack whose members hash-equal its certificate; an edited member is refuted.",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_claims::pack_verifies_on_the_desk_pack_and_refutes_an_edited_copy"
+      ]
+    },
+    {
+      "circuit": "m1.intake.certify",
+      "id": "C-M1-S0c",
+      "lean": null,
+      "rust": "opgrok_mode1_feeds::verify",
+      "statement": "feed_record_equals is never certified without m1.feed.http (no fetch is made).",
+      "status": "runtime_checked",
+      "tests": [
+        "s0_claims::feed_record_equals_is_inconclusive_without_a_fetch"
+      ]
+    },
+    {
+      "circuit": "m2.question.conform",
+      "id": "C-QC1",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::question::conform",
+      "statement": "Every question id carries the app prefix and is unique; root, deliverable from, parent and spawns name existing questions.",
+      "status": "runtime_checked",
+      "tests": [
+        "question_conform::id_wrong_prefix",
+        "question_conform::id_unknown_spawn"
+      ]
+    },
+    {
+      "circuit": "m2.question.conform",
+      "id": "C-QC2",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::question::conform",
+      "statement": "Axiom 1: every deliverable field names existing questions and every question fills a field.",
+      "status": "runtime_checked",
+      "tests": [
+        "question_conform::a1_orphan_question",
+        "question_conform::a1_unknown_question_in_field"
+      ]
+    },
+    {
+      "circuit": "m2.question.conform",
+      "id": "C-QC3",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::question::conform",
+      "statement": "Axiom 2: every question is reachable from root; a parent spawns its children; a parentless question is a root.",
+      "status": "runtime_checked",
+      "tests": [
+        "question_conform::a2_parent_does_not_spawn",
+        "question_conform::a2_parentless_non_root"
+      ]
+    },
+    {
+      "circuit": "m2.question.conform",
+      "id": "C-QC4",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::question::conform",
+      "statement": "Axiom 3: nothing reaches Saved except on evidence certified or owner confirmed (owner lock only for a non-generated user question); Saved moves only to Saved on supersedes.",
+      "status": "runtime_checked",
+      "tests": [
+        "question_conform::a3_generated_saved_on_owner_lock",
+        "question_conform::a3_saved_moves_back"
+      ]
+    },
+    {
+      "circuit": "m2.question.conform",
+      "id": "C-QC5",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::question::conform",
+      "statement": "Axiom 4: every callback token and its context values recompute byte for byte from the token fixture and the graph, with room-kernel canonical JSON.",
+      "status": "runtime_checked",
+      "tests": [
+        "question_conform::tokens_match_golden",
+        "question_conform::a4_context_in_edited",
+        "question_conform::a4_graph_changed_after_fixture",
+        "question_conform::a4_missing_fixture",
+        "question_conform::a4_moved_ccv_changes_tokens"
+      ]
+    },
+    {
+      "circuit": "m2.question.conform",
+      "id": "C-QC6",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::question::conform",
+      "statement": "Axiom 5: a user-visible question states a reason and every routing order linked to it is the owner alone; an owner-only question is never hidden.",
+      "status": "runtime_checked",
+      "tests": [
+        "question_conform::a5_owner_only_question_hidden",
+        "question_conform::a5_visible_with_non_user_source",
+        "question_conform::a5_visible_without_routing_link"
+      ]
+    },
+    {
+      "circuit": "m2.question.conform",
+      "id": "C-QC7",
+      "lean": null,
+      "rust": "opgrok_mode2_runtime::question::conform",
+      "statement": "Every route is in the concept's openapi.yaml; every response entity, written node and context node is a nodeKind and every written relation an allowed edgeVerb; answer schemas, fixtures and smoke names exist.",
+      "status": "runtime_checked",
+      "tests": [
+        "question_conform::r_unknown_operation",
+        "question_conform::kernel_and_openapi_path_params_are_equal",
+        "question_conform::e_unknown_entity",
+        "question_conform::e_forbidden_relation",
+        "question_conform::e_write_to_unknown_kind",
+        "question_conform::s_missing_answer_schema",
+        "question_conform::s_unknown_smoke_path"
+      ]
+    }
+  ],
+  "description": "Every bound a circuit claims. `lean_stated` means a Lean theorem is written in proofs/SupergrokTracn/*.lean about a Nat/List model of the Rust function and has NOT been machine-checked. `lean_verified` is computed, never typed: gate rule R9 accepts it only if proofs/PROOF_RECEIPT.json (written by ops/ci/lean-receipt.sh) records `lake build --wfail` exit 0, an axiom audit with exit 0 that lists the theorem as kernel-checked with no sorryAx and only permitted axioms, and sha256 hashes of the proof file (plus lean.imports) and the build inputs that equal the files on disk. Any edit demotes it (`opgrok-mode-gate proofs status --write`).",
+  "spec": "supergrok-tracn.constraints.v1"
+}

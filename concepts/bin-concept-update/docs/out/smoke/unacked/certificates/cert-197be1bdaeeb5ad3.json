@@ -1,0 +1,92 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-197be1bdaeeb5ad3",
+  "claim": {
+    "claim_id": "update.c79.forecast-refused",
+    "text": "The Update ban scan refuses a helper-made forecast node and a pcvc-origin figure",
+    "kind": "rule_holds"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/unacked/erd.graph.json",
+    "graph_sha256": "sha256:9d5a5e620d071e7222d2a24344ef94932b00a7409ae7f94dab73a8741aa6d2bf",
+    "entity_ids": [
+      "n.process"
+    ],
+    "relation_ids": []
+  },
+  "intake": {
+    "intake_id": "update-intake-unacked-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:966fd229fa8acc302ddef8429bbe2e8083e67d7e003e93356031ccf51e6c0b8c"
+  },
+  "source": {
+    "kind": "system",
+    "id": "app-definition:update",
+    "uri": "../../../docs",
+    "version": "canonical",
+    "sha256": "sha256:c8b7e1ff3ad16126e29b0b7d5beaeed1ffd21d11d946cae1fb52fde13ed455c6"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "6781c32c1bd958fb006c43f2afb3d344b3ddb978-dirty",
+    "content_hash": "sha256:6a219f2d348a1d51d7b2ae618da356cd1c58e4810dbd1acfe9273e0e37b50e52"
+  },
+  "method": {
+    "id": "rule_holds.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "1 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "mode2.call",
+        "detail": "m2.ban.scan 0.1.0 -> Fail sha256:15f8623c35e167df858dbe6717c98d9b04b35e02c0792b71d31d2a69a78c6d20",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "verdict.compare",
+        "detail": "m2.ban.scan gave FAIL, expected FAIL",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "constraint.compare",
+        "detail": "expected failing {\"C-BN2\", \"C-BN4\", \"C-BN5\"}; failing {\"C-BN2\", \"C-BN4\", \"C-BN5\"}",
+        "ok": true
+      }
+    ],
+    "mode2_calls": [
+      {
+        "circuit_id": "m2.ban.scan",
+        "circuit_version": "0.1.0",
+        "envelope_hash": "sha256:15f8623c35e167df858dbe6717c98d9b04b35e02c0792b71d31d2a69a78c6d20"
+      }
+    ]
+  },
+  "result": {
+    "circuit": "m2.ban.scan",
+    "expect": "FAIL",
+    "failing": [
+      "C-BN2",
+      "C-BN4",
+      "C-BN5"
+    ],
+    "findings": 3,
+    "verdict": "FAIL"
+  },
+  "verdict": "certified",
+  "provenance": "core",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": ""
+  },
+  "certificate_sha256": "sha256:0cc3d6a7ffb7b37071f2b6759020260900d9f3275b238dacdf18aaa506d1ff25"
+}

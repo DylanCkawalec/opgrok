@@ -1,0 +1,26 @@
+rel,status,lock,note,properties,ends
+REPORTS,allowed,owner note,Both ends must exist.,periodId,company to period
+GATES,allowed,owner note,Cut-off gates the room.,"cutoff, cadence, audience",period to process
+HOLDS,allowed,sealed VDR memory,Carried from the VDR packet; never re-typed.,"investedCapital, ownershipFd, instrument",investor to company
+COVERS,allowed,sealed packet hash,A sealed packet covers one period.,contentHash,packet to period
+CONTAINS,allowed,sealed packet hash,A sealed figure as it was sealed.,slotId,packet to kpi
+MEASURED_IN,allowed,certificate,Both ends must exist.,"period, unit",kpi to period
+SOURCED_FROM,allowed,certificate over a pinned export,The export is pinned by sha256.,"sha256, row",kpi to evidence
+DERIVED_FROM,allowed,Mode 2 envelope + certificate,The circuit is named on the row.,"circuit, envelopeHash",kpi to kpi
+ROLLS_FORWARD,allowed,Mode 2 envelope + certificate,Zero residual or the residual prints.,residual,kpi to kpi
+STATES,allowed,founder draft,Draft until a certificate agrees.,statedValue,statement to kpi
+RECONCILES,allowed,Mode 2 envelope + certificate,Reported and ledger figures agree (delta 0).,"reported, ledger, delta, averaged",kpi or statement to kpi
+CONTRADICTS,allowed,Mode 2 envelope + certificate; owner acknowledgement,Both figures print with the delta. averaged false. Never silently edited.,"reported, ledger, delta, averaged, acknowledged",kpi or statement to kpi
+ANSWERS,allowed,owner note,Answered once; remembered.,"answer, firstAnswered",question to kpi
+RAISED_IN,allowed,owner note,Both ends must exist.,askedBy,question to process
+ASKS,allowed,owner note,Typed ask.,askType,ask to investor
+OCCURRED_IN,allowed,owner note,Dated inside the period.,date,milestone to period
+CITES,allowed,numerals.scan,Draft prose cites Saved nodes only.,sentence,narrative to kpi
+ROLLS_UP,allowed,certificate,Certified kpis only.,field,kpi to lp_report
+REPORTS_TO,allowed,owner note,Both ends must exist.,period,lp_report to investor
+BLOCKED_BY,allowed,owner note,A gap blocks a slot until evidence lands.,reason,kpi to gap
+SUPERSEDES,allowed,owner note (full_owner) + pinned packet hash,A new version of the same period supersedes a sealed packet; both stay on the record; every restatement prints with the delta and needs an acknowledgement.,"contentHash, reason, version",process to packet
+AVERAGE,forbidden,none,Two figures are never blended.,,
+WRITE_PUBLIC,forbidden,none,The room never writes to a public source.,,
+RESTATE_SILENT,forbidden,none,A sealed figure is never edited; a restatement is a CONTRADICTS edge.,,
+ESTIMATE,forbidden,none,No helper-made figure enters the graph.,,

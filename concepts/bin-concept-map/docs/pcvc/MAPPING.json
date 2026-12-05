@@ -1,0 +1,784 @@
+{
+  "bans": [
+    "WRITE_PUBLIC"
+  ],
+  "catalogue": {
+    "catalogueHash": "69f276081911ae5eda7b68fb9af48f040a684ac40b7a4cdacfbadea673eb3450",
+    "catalogueId": "entity-intelligence-standard",
+    "definitionCount": 167,
+    "source": "tracn-api/contracts/pcvc/entity-intelligence-configuration.v1.json",
+    "version": 1
+  },
+  "concept": {
+    "appId": "tracn.map",
+    "conceptId": "bin-concept-map",
+    "mappedAt": "2026-10-04",
+    "notes": "TODO-judgment: concept notes. Skeleton by tools/mapping_skeleton.py from graph.schema.json + entities.csv.",
+    "typeSource": "<repo>/concepts/bin-concept-map/docs/schemas/graph.schema.json"
+  },
+  "nodes": [
+    {
+      "collapse": "subjectId",
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "kind": "subject",
+      "must_not_cross_boundary": {
+        "reason": "TODO-judgment: fail-closed default: private memory never crosses unless a human opens this row.",
+        "value": true
+      },
+      "notes": "hints: fam=pointer; share=workspace",
+      "pcvc_impact": {
+        "dev_branch": "not-started",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none"
+      },
+      "pg18_target": {
+        "key": "(user_id, app, 'subject', subjectId)",
+        "status": "future",
+        "table": "app.privacy_memory_node"
+      },
+      "status": "TODO-judgment",
+      "structural_class": null,
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "collapse": "claimRole",
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "kind": "claim",
+      "must_not_cross_boundary": {
+        "reason": "Carried from tracn.desk node claim: The desk's private view: question, recommendation, channel note, filing contradiction, catalyst, kill and falsifier wording (claimRole, entities.csv).",
+        "value": true
+      },
+      "notes": "generator:carry-forward: carried from tracn.desk node claim; source note: hand: No Entity Intelligence definition covers an analyst's own view; owner-typed (thesis_steward, roles.catalog.csv).",
+      "pcvc_impact": {
+        "dev_branch": "not-started",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none"
+      },
+      "pg18_target": {
+        "key": "(user_id, app, 'claim', claimRole)",
+        "status": "future",
+        "table": "app.privacy_memory_node"
+      },
+      "structural_class": null,
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "collapse": "measureRole + period + unit",
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "kind": "measure",
+      "must_not_cross_boundary": {
+        "reason": "TODO-judgment: fail-closed default: private memory never crosses unless a human opens this row.",
+        "value": true
+      },
+      "notes": "hints: fam=measurement; share=workspace",
+      "pcvc_impact": {
+        "dev_branch": "not-started",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none"
+      },
+      "pg18_target": {
+        "key": "(user_id, app, 'measure', measureRole|period|unit)",
+        "status": "future",
+        "table": "app.privacy_memory_node"
+      },
+      "status": "TODO-judgment",
+      "structural_class": null,
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "collapse": "sha256",
+      "definition_body_hash": "934fdf3afd2aee36d6988fc3f04e7bb5469f8b1ed370583a84c585dd24d3c590",
+      "definition_version": 1,
+      "entity_intelligence_definition": "entity-intelligence.universal.024.sources-and-evidence",
+      "feeds": [
+        "none"
+      ],
+      "kind": "evidence",
+      "must_not_cross_boundary": {
+        "reason": "Evidence-fam node: source records of a private room. fail-closed default: private memory never crosses unless a human opens this row.",
+        "value": true
+      },
+      "notes": "generator:evidence-kind: fam evidence -> the only universal evidence definition",
+      "pcvc_impact": {
+        "dev_branch": "not-started",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none"
+      },
+      "pg18_target": {
+        "key": "(user_id, app, 'evidence', sha256)",
+        "status": "future",
+        "table": "app.privacy_memory_node"
+      },
+      "structural_class": null,
+      "target_fields": [
+        "proposal-batch source records (URI + rights); future app.privacy_app_source origin,url,sha256"
+      ]
+    },
+    {
+      "collapse": "cutoff",
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "kind": "process",
+      "must_not_cross_boundary": {
+        "reason": "TODO-judgment: fail-closed default: private memory never crosses unless a human opens this row.",
+        "value": true
+      },
+      "notes": "hints: fam=fact; share=workspace",
+      "pcvc_impact": {
+        "dev_branch": "not-started",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none"
+      },
+      "pg18_target": {
+        "key": "(user_id, app, 'process', cutoff)",
+        "status": "future",
+        "table": "app.privacy_memory_node"
+      },
+      "status": "TODO-judgment",
+      "structural_class": null,
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "collapse": "absenceCode",
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "kind": "gap",
+      "must_not_cross_boundary": {
+        "reason": "TODO-judgment: fail-closed default: private memory never crosses unless a human opens this row.",
+        "value": true
+      },
+      "notes": "hints: fam=gap; share=workspace",
+      "pcvc_impact": {
+        "dev_branch": "not-started",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none"
+      },
+      "pg18_target": {
+        "key": "(user_id, app, 'gap', absenceCode)",
+        "status": "future",
+        "table": "app.privacy_memory_node"
+      },
+      "status": "TODO-judgment",
+      "structural_class": null,
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    }
+  ],
+  "pcvc_impact": {
+    "dev_branch": "not-started",
+    "expectations": "TODO-judgment: gapState, no-finding, rights, caps, or none",
+    "memory_schema": "TODO-judgment: PCVC memory schema change, or none",
+    "possible_memory_return_shape": "TODO-judgment: candidate family / coverage outcome, or none"
+  },
+  "properties": [
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "TODO-judgment: fail-closed default: private memory never crosses unless a human opens this row.",
+        "value": true
+      },
+      "name": "subjectId",
+      "notes": "hints: probes: p.02.subject_id:public",
+      "owner": "node:subject",
+      "pg18_target": {
+        "key": "(subject key, 'subjectId')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)",
+        "status": "future",
+        "table": "app.privacy_memory_property"
+      },
+      "status": "TODO-judgment",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "Carried from tracn.desk node:measure.name (all 2 'name' rows private-only): Owner's revenue-definition name (p.05).",
+        "value": true
+      },
+      "name": "name",
+      "notes": "generator:carry-forward (name): carried from tracn.desk node:measure.name (all 2 'name' rows private-only); source note: hand: Owner label, no definition (as LABELS_AS.name).",
+      "owner": "node:subject",
+      "pg18_target": {
+        "key": "(subject key, 'name')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)",
+        "status": "future",
+        "table": "app.privacy_memory_property"
+      },
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "Carried from tracn.desk node:claim.claimRole: Role code of a private claim.",
+        "value": true
+      },
+      "name": "claimRole",
+      "notes": "generator:carry-forward (exact): carried from tracn.desk node:claim.claimRole; source note: hand: claimRole of the private view (p.04, p.21-p.23).",
+      "owner": "node:claim",
+      "pg18_target": {
+        "key": "(claim key, 'claimRole')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)",
+        "status": "future",
+        "table": "app.privacy_memory_property"
+      },
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "Carried from tracn.desk node:claim.wordingNorm: Normalized wording of the private view; no free text on the Product Research wire.",
+        "value": true
+      },
+      "name": "wordingNorm",
+      "notes": "generator:carry-forward (exact): carried from tracn.desk node:claim.wordingNorm; source note: hand: View wording; scanNumerals needs a lock id for every numeral.",
+      "owner": "node:claim",
+      "pg18_target": {
+        "key": "(claim key, 'wordingNorm')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)",
+        "status": "future",
+        "table": "app.privacy_memory_property"
+      },
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "Room-local slug or id of node claim ('Refs' suffix), not an API-owned id: the API owns entityId/runId/definitionId and internal ids are left out of facts; private memory only; never crosses, feeds none.",
+        "value": true
+      },
+      "name": "numberRefs",
+      "notes": "generator:room-id: numberRefs ('Refs' suffix)",
+      "owner": "node:claim",
+      "pg18_target": {
+        "notes": "gateway memory.schema.json: internal ids are left out of facts; a collapse key lives in the node key",
+        "status": "future",
+        "table": "not-stored"
+      },
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "Carried from tracn.desk node:measure.measureRole: Role code of a private measure; the type alignment lives in the node value_map.",
+        "value": true
+      },
+      "name": "measureRole",
+      "notes": "generator:carry-forward (exact): carried from tracn.desk node:measure.measureRole; source note: hand: measureRole is a room code (metric, price_target, scenarios, consensus, position, blotter).",
+      "owner": "node:measure",
+      "pg18_target": {
+        "key": "(measure key, 'measureRole')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)",
+        "status": "future",
+        "table": "app.privacy_memory_property"
+      },
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "TODO-judgment: fail-closed default: private memory never crosses unless a human opens this row.",
+        "value": true
+      },
+      "name": "period",
+      "notes": "hints: none",
+      "owner": "node:measure",
+      "pg18_target": {
+        "key": "(measure key, 'period')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)",
+        "status": "future",
+        "table": "app.privacy_memory_property"
+      },
+      "status": "TODO-judgment",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "TODO-judgment: fail-closed default: private memory never crosses unless a human opens this row.",
+        "value": true
+      },
+      "name": "unit",
+      "notes": "hints: none",
+      "owner": "node:measure",
+      "pg18_target": {
+        "key": "(measure key, 'unit')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)",
+        "status": "future",
+        "table": "app.privacy_memory_property"
+      },
+      "status": "TODO-judgment",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "TODO-judgment: fail-closed default: private memory never crosses unless a human opens this row.",
+        "value": true
+      },
+      "name": "value",
+      "notes": "hints: none",
+      "owner": "node:measure",
+      "pg18_target": {
+        "key": "(measure key, 'value')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)",
+        "status": "future",
+        "table": "app.privacy_memory_property"
+      },
+      "status": "TODO-judgment",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "Room-local slug or id of node measure ('Id' suffix), not an API-owned id: the API owns entityId/runId/definitionId and internal ids are left out of facts; private memory only; never crosses, feeds none.",
+        "value": true
+      },
+      "name": "lockId",
+      "notes": "generator:room-id: lockId ('Id' suffix)",
+      "owner": "node:measure",
+      "pg18_target": {
+        "notes": "gateway memory.schema.json: internal ids are left out of facts; a collapse key lives in the node key",
+        "status": "future",
+        "table": "not-stored"
+      },
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "definition_body_hash": "cb1c2efeee549468c8a9ccc10dfd14d5f626f5ad2c215bc60c874e46929e05a1",
+      "definition_version": 1,
+      "entity_intelligence_definition": "entity-intelligence.universal.028.limitations-and-applicable-gaps",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "Production contract field (room-kernel SlotState.absenceCode (typed Absence)). fail-closed default: private memory never crosses unless a human opens this row.",
+        "value": true
+      },
+      "name": "absenceCode",
+      "notes": "generator:contract-field: absenceCode",
+      "owner": "node:measure",
+      "pg18_target": {
+        "key": "(measure key, 'absenceCode')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)",
+        "status": "future",
+        "table": "app.privacy_memory_property"
+      },
+      "target_fields": [
+        "product-research-v2 dispatch $.plan.requirements[].gapState (missing|stale|inaccessible|contradictory|unresolved)"
+      ]
+    },
+    {
+      "definition_body_hash": "934fdf3afd2aee36d6988fc3f04e7bb5469f8b1ed370583a84c585dd24d3c590",
+      "definition_version": 1,
+      "entity_intelligence_definition": "entity-intelligence.universal.024.sources-and-evidence",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "room-kernel SourceState.sha256 of a private room source. fail-closed default: private memory never crosses unless a human opens this row.",
+        "value": true
+      },
+      "name": "sha256",
+      "notes": "generator:source-record: room-kernel SourceState field on an evidence-fam node",
+      "owner": "node:evidence",
+      "pg18_target": {
+        "column": "sha256",
+        "notes": "shelf.sql shelf.app_source column; future app.privacy_app_source",
+        "status": "future",
+        "table": "app.privacy_app_source"
+      },
+      "target_fields": [
+        "proposal-batch source records (URI + rights); future app.privacy_app_source origin,url,sha256"
+      ]
+    },
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "Carried from tracn.desk node:evidence.sourceId: Room-local derived source id (pack.ts: derived so a verifier rebuilds the same id from room, filename and hash), not an API-owned id; never crosses, feeds none.",
+        "value": true
+      },
+      "name": "sourceId",
+      "notes": "generator:carry-forward (exact): carried from tracn.desk node:evidence.sourceId; source note: hand: room-local id of the source the evidence came from (as generator:room-id).",
+      "owner": "node:evidence",
+      "pg18_target": {
+        "key": "(evidence key, 'sourceId')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)",
+        "status": "future",
+        "table": "app.privacy_memory_property"
+      },
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "Free text (quote) of node evidence: no free text on the Product Research wire (ARCHITECTURE Q7 rule 6; PCVC-AHEAD §5); private memory only; never crosses, feeds none.",
+        "value": true
+      },
+      "name": "quote",
+      "notes": "generator:free-text: quote",
+      "owner": "node:evidence",
+      "pg18_target": {
+        "key": "(evidence key, 'quote')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)",
+        "status": "future",
+        "table": "app.privacy_memory_property"
+      },
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "definition_body_hash": "934fdf3afd2aee36d6988fc3f04e7bb5469f8b1ed370583a84c585dd24d3c590",
+      "definition_version": 1,
+      "entity_intelligence_definition": "entity-intelligence.universal.024.sources-and-evidence",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "room-kernel SourceState.observedOn of a private room source. fail-closed default: private memory never crosses unless a human opens this row.",
+        "value": true
+      },
+      "name": "observedOn",
+      "notes": "generator:source-record: room-kernel SourceState field on an evidence-fam node",
+      "owner": "node:evidence",
+      "pg18_target": {
+        "column": "observed_on",
+        "notes": "shelf.sql shelf.app_source column; future app.privacy_app_source",
+        "status": "future",
+        "table": "app.privacy_app_source"
+      },
+      "target_fields": [
+        "proposal-batch source records (URI + rights); future app.privacy_app_source origin,url,sha256"
+      ]
+    },
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "Carried from tracn.desk node:process (every property private-only): As-of of the private note (clock rule asOf <= cutoff).",
+        "value": true
+      },
+      "name": "cutoff",
+      "notes": "generator:carry-forward (owner): carried from tracn.desk node:process (every property private-only); source note: hand: Room configuration, like process.cutoff and audience (p.03).",
+      "owner": "node:process",
+      "pg18_target": {
+        "key": "(process key, 'cutoff')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)",
+        "status": "future",
+        "table": "app.privacy_memory_property"
+      },
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "Carried from tracn.desk node:process (every property private-only): As-of of the private note (clock rule asOf <= cutoff).",
+        "value": true
+      },
+      "name": "audience",
+      "notes": "generator:carry-forward (owner): carried from tracn.desk node:process (every property private-only); source note: hand: Room configuration, like process.cutoff and audience (p.03).",
+      "owner": "node:process",
+      "pg18_target": {
+        "key": "(process key, 'audience')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)",
+        "status": "future",
+        "table": "app.privacy_memory_property"
+      },
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "definition_body_hash": "cb1c2efeee549468c8a9ccc10dfd14d5f626f5ad2c215bc60c874e46929e05a1",
+      "definition_version": 1,
+      "entity_intelligence_definition": "entity-intelligence.universal.028.limitations-and-applicable-gaps",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "Production contract field (room-kernel SlotState.absenceCode (typed Absence)). fail-closed default: private memory never crosses unless a human opens this row.",
+        "value": true
+      },
+      "name": "absenceCode",
+      "notes": "generator:contract-field: absenceCode",
+      "owner": "node:gap",
+      "pg18_target": {
+        "key": "(gap key, 'absenceCode')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)",
+        "status": "future",
+        "table": "app.privacy_memory_property"
+      },
+      "target_fields": [
+        "product-research-v2 dispatch $.plan.requirements[].gapState (missing|stale|inaccessible|contradictory|unresolved)"
+      ]
+    },
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "Carried from tracn.desk node:gap.items: Owner's not-seen items (p.24 owner-origin); never on the wire.",
+        "value": true
+      },
+      "name": "items",
+      "notes": "generator:carry-forward (exact): carried from tracn.desk node:gap.items; source note: hand: Owner list; an empty items[] does not compile.",
+      "owner": "node:gap",
+      "pg18_target": {
+        "key": "(gap key, 'items')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)",
+        "status": "future",
+        "table": "app.privacy_memory_property"
+      },
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "Room-local slug or id of relation STATES ('Refs' suffix), not an API-owned id: the API owns entityId/runId/definitionId and internal ids are left out of facts; private memory only; never crosses, feeds none.",
+        "value": true
+      },
+      "name": "numberRefs",
+      "notes": "generator:room-id: numberRefs ('Refs' suffix)",
+      "owner": "relation:STATES",
+      "pg18_target": {
+        "notes": "gateway memory.schema.json: internal ids are left out of facts; a collapse key lives in the node key",
+        "status": "future",
+        "table": "not-stored"
+      },
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "Hash of relation SOURCED_FROM: a pin, never a fact; hashes are left out of memory facts.",
+        "value": true
+      },
+      "name": "sha256",
+      "notes": "generator:hash: hash-named property",
+      "owner": "relation:SOURCED_FROM",
+      "pg18_target": {
+        "notes": "gateway memory.schema.json: hashes and internal ids are left out of facts; sha256 lives on app.privacy_app_source",
+        "status": "future",
+        "table": "not-stored"
+      },
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    },
+    {
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "TODO-judgment: fail-closed default: private memory never crosses unless a human opens this row.",
+        "value": true
+      },
+      "name": "cutoff",
+      "notes": "hints: none",
+      "owner": "relation:GATES",
+      "pg18_target": {
+        "key": "(GATES key, 'cutoff')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)",
+        "status": "future",
+        "table": "app.privacy_memory_property"
+      },
+      "status": "TODO-judgment",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "ends": "subject to claim",
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "TODO-judgment: fail-closed default: private memory never crosses unless a human opens this row.",
+        "value": true
+      },
+      "notes": "hints: ends=subject to claim",
+      "pcvc_impact": {
+        "dev_branch": "not-started",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none"
+      },
+      "pg18_target": {
+        "key": "(user_id, app, from_key, 'STATES' phrase, to_key)",
+        "status": "future",
+        "table": "app.privacy_memory_relation"
+      },
+      "status": "TODO-judgment",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "verb": "STATES"
+    },
+    {
+      "definition_body_hash": "934fdf3afd2aee36d6988fc3f04e7bb5469f8b1ed370583a84c585dd24d3c590",
+      "definition_version": 1,
+      "ends": "measure or claim to evidence",
+      "entity_intelligence_definition": "entity-intelligence.universal.024.sources-and-evidence",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "Edge to an evidence-fam node (measure or claim to evidence). fail-closed default: private memory never crosses unless a human opens this row.",
+        "value": true
+      },
+      "notes": "generator:evidence-edge: ends on an evidence-fam node -> universal evidence definition",
+      "pcvc_impact": {
+        "dev_branch": "not-started",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none"
+      },
+      "pg18_target": {
+        "key": "(user_id, app, from_key, 'SOURCED_FROM' phrase, to_key)",
+        "status": "future",
+        "table": "app.privacy_memory_relation"
+      },
+      "target_fields": [
+        "proposal-batch source records (URI + rights); future app.privacy_app_source origin,url,sha256"
+      ],
+      "verb": "SOURCED_FROM"
+    },
+    {
+      "ends": "process to claim",
+      "entity_intelligence_definition": "private-only",
+      "feeds": [
+        "none"
+      ],
+      "must_not_cross_boundary": {
+        "reason": "TODO-judgment: fail-closed default: private memory never crosses unless a human opens this row.",
+        "value": true
+      },
+      "notes": "hints: ends=process to claim",
+      "pcvc_impact": {
+        "dev_branch": "not-started",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none"
+      },
+      "pg18_target": {
+        "key": "(user_id, app, from_key, 'GATES' phrase, to_key)",
+        "status": "future",
+        "table": "app.privacy_memory_relation"
+      },
+      "status": "TODO-judgment",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "verb": "GATES"
+    }
+  ],
+  "schemaVersion": "tracn.supervision.pcvc-mapping.v1"
+}

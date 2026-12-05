@@ -1,5 +1,9 @@
 # OPGROK
 
+> **On the supergrok-tracn Linux box:** xAI is never called and `XAI_API_KEY` is never set or read.
+> The live-run and API-key steps below belong to the upstream opgrok v1 factory on a macOS checkout
+> the owner runs; they do not apply here. Current rules and state: [`STATE.md`](STATE.md).
+
 <p align="center">
   <img src="assets/brand/logo-lockup-h.svg" alt="OPGROK" width="320" />
 </p>
@@ -210,6 +214,8 @@ Foreman rules: [`core/skills/opgrok/SKILL.md`](core/skills/opgrok/SKILL.md).
 ---
 
 ## More
+
+- [SUPERGROK_TRACN.md](SUPERGROK_TRACN.md) — supergrok-tracn research harness: Mode 1/2/3 circuits, certificates, roadmap board
 
 - [core/README.md](core/README.md) — kernel layout
 - [core/toolkit/README.md](core/toolkit/README.md) — runtime modules

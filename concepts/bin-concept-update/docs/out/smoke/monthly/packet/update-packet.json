@@ -1,0 +1,1429 @@
+{
+  "appId": "tracn.update",
+  "asks": [
+    {
+      "carriedFrom": null,
+      "closedIn": null,
+      "id": "ask.help",
+      "node": "n.ask.help",
+      "openedIn": "2026-09",
+      "outcome": null,
+      "status": "in_progress",
+      "text": "A reference for a SOC 2 Type II auditor",
+      "trustState": "Saved",
+      "type": "help"
+    },
+    {
+      "carriedFrom": null,
+      "closedIn": null,
+      "id": "ask.hire",
+      "node": "n.ask.hire",
+      "openedIn": "2026-09",
+      "outcome": null,
+      "status": "open",
+      "text": "VP Sales with mid-market logistics experience",
+      "trustState": "Saved",
+      "type": "hire"
+    },
+    {
+      "carriedFrom": "2026-08",
+      "closedIn": null,
+      "id": "ask.intro",
+      "node": "n.ask.intro",
+      "openedIn": "2026-08",
+      "outcome": null,
+      "status": "carried",
+      "text": "Intros to heads of operations at regional grocery cold-chain fleets",
+      "trustState": "Saved",
+      "type": "intro"
+    }
+  ],
+  "audience": "investors_of_record",
+  "cadence": "monthly",
+  "company": {
+    "issuerId": "ferrow-systems",
+    "legalName": "Ferrow Systems Inc. (SYNTHETIC)",
+    "node": "n.company",
+    "trustState": "Saved"
+  },
+  "comparatives": [
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c05.mrr-m08",
+          "id": "cert-55df68d88e61127e",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": "$155,100",
+      "kpiRole": "mrr",
+      "label": "MRR at 2026-08-31",
+      "node": "n.kpi.m08.mrr",
+      "period": "2026-08",
+      "source": {
+        "feed": "ferrow-ledger",
+        "row": "billing-export-2026-08"
+      },
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "155100",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c06.cash-m08",
+          "id": "cert-80fc910ef3338ea7",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": "$5,088,600",
+      "kpiRole": "cash",
+      "label": "Bank cash at 2026-08-31",
+      "node": "n.kpi.m08.cash",
+      "period": "2026-08",
+      "source": {
+        "feed": "ferrow-ledger",
+        "row": "bank-export-2026-08"
+      },
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "5088600",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c17.runway-m08",
+          "id": "cert-6e4eb28dc4daf428",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [
+        "n.kpi.m08.cash"
+      ],
+      "display": "16.7 months",
+      "kpiRole": "runway",
+      "label": "Runway at 2026-08 (restated)",
+      "node": "n.kpi.m08.runway",
+      "period": "2026-08",
+      "source": {
+        "feed": "update-kpi-derived",
+        "row": "update.kpi.runway@d0aff136bc96"
+      },
+      "trustState": "Saved",
+      "unit": "months",
+      "value": "16.7",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c16.arr-m03",
+          "id": "cert-2de28e21f7503826",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": "$1,488,000",
+      "kpiRole": "arr",
+      "label": "ARR at 2026-03-31 (live MRR x 12)",
+      "node": "n.kpi.m03.arr",
+      "period": "2026-03",
+      "source": {
+        "feed": "update-kpi-derived",
+        "row": "update.kpi.growth@bc3dc6f0943a"
+      },
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "1488000",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c07.cash-m03",
+          "id": "cert-ab28d6625e2fcbfd",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": "$6,541,700",
+      "kpiRole": "cash",
+      "label": "Bank cash at 2026-03-31",
+      "node": "n.kpi.m03.cash",
+      "period": "2026-03",
+      "source": {
+        "feed": "ferrow-ledger",
+        "row": "bank-export-2026-03"
+      },
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "6541700",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c08.headcount-m03",
+          "id": "cert-16a6159e32828a70",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": "14",
+      "kpiRole": "headcount",
+      "label": "Headcount at 2026-03-31",
+      "node": "n.kpi.m03.headcount",
+      "period": "2026-03",
+      "source": {
+        "feed": "ferrow-ledger",
+        "row": "hris-export-2026-03"
+      },
+      "trustState": "Saved",
+      "unit": "count",
+      "value": "14",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c46.sealed-m08-mrr",
+          "id": "cert-e8ee334ea06fc5d1",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": "$155,100",
+      "kpiRole": "mrr",
+      "label": "Sealed 2026-08 MRR",
+      "node": "n.pv.m08.mrr",
+      "period": "2026-08",
+      "source": {
+        "feed": "ferrow-sealed-update-m08",
+        "row": "update-packet-2026-08"
+      },
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "155100",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c45.sealed-m08-cash",
+          "id": "cert-bf6d48f0617c5cd3",
+          "verdict": "certified"
+        },
+        {
+          "claim": "update.c72.collapse-holds",
+          "id": "cert-7b23b7d9b412e872",
+          "verdict": "certified"
+        },
+        {
+          "claim": "update.c77.average-refused",
+          "id": "cert-43efae968a26fc81",
+          "verdict": "certified"
+        },
+        {
+          "claim": "update.c78.restate-refused",
+          "id": "cert-fb0389cb08d978da",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": "$5,088,600",
+      "kpiRole": "cash",
+      "label": "Sealed 2026-08 cash",
+      "node": "n.pv.m08.cash",
+      "period": "2026-08",
+      "source": {
+        "feed": "ferrow-sealed-update-m08",
+        "row": "update-packet-2026-08"
+      },
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "5088600",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c47.sealed-m08-runway",
+          "id": "cert-44a1e18633b2cc3b",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": "16.7 months",
+      "kpiRole": "runway",
+      "label": "Sealed 2026-08 runway",
+      "node": "n.pv.m08.runway",
+      "period": "2026-08",
+      "source": {
+        "feed": "ferrow-sealed-update-m08",
+        "row": "update-packet-2026-08"
+      },
+      "trustState": "Saved",
+      "unit": "months",
+      "value": "16.7",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c40.vdr-arr",
+          "id": "cert-cbd9f307cd2f7469",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": "$1,488,000",
+      "kpiRole": "arr",
+      "label": "VDR ARR",
+      "node": "n.pv.vdr.arr",
+      "period": "2026-03",
+      "source": {
+        "feed": "ferrow-vdr-packet",
+        "row": "vdr-deal-artifact"
+      },
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "1488000",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c41.vdr-cash",
+          "id": "cert-c2d329017caea627",
+          "verdict": "certified"
+        },
+        {
+          "claim": "update.c72.collapse-holds",
+          "id": "cert-7b23b7d9b412e872",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": "$6,541,700",
+      "kpiRole": "cash",
+      "label": "VDR cash",
+      "node": "n.pv.vdr.cash",
+      "period": "2026-03",
+      "source": {
+        "feed": "ferrow-vdr-packet",
+        "row": "vdr-deal-artifact"
+      },
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "6541700",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c42.vdr-headcount",
+          "id": "cert-1abcc4fc8e39f918",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": "14",
+      "kpiRole": "headcount",
+      "label": "VDR headcount",
+      "node": "n.pv.vdr.headcount",
+      "period": "2026-03",
+      "source": {
+        "feed": "ferrow-vdr-packet",
+        "row": "vdr-deal-artifact"
+      },
+      "trustState": "Saved",
+      "unit": "count",
+      "value": "14",
+      "why": "every covering certificate is certified"
+    }
+  ],
+  "conflicts": [],
+  "contentHash": "sha256:fcfccd7d3e8ca45d2d82de9a903e9991ec29f8cfa58febc8f9fe28914c6f3fbf",
+  "currentContext": {
+    "erdSha256": "sha256:05b9722c7bcbe885046e87ee90d4806c8cb0496944133721695f920664d33de3",
+    "feedsManifestSha256": "sha256:6e74d04ab9d5df71f28af6008837abb969d771376afb755bd21e23cf4440332a",
+    "intakeDigest": "sha256:c029327b0f50b7599fcbbaaab0ee9e3a5f4d824e4e745b831aa9fa88c169f8a0",
+    "ledgerSha256": "sha256:56cbaf1575fbf43a92dab6776fe0ceb7d4fe3e7d36d51680532ee3ce54596e7a",
+    "mode2Envelopes": [
+      {
+        "circuit": "update.kpi.burn",
+        "contentHash": "sha256:ff134215aae51e476bdf3bb6b4e10fec20fd64370fe5cd769fd7266e5b56e910"
+      },
+      {
+        "circuit": "update.kpi.rollforward",
+        "contentHash": "sha256:dd7b0b17a51b062436d310e84f454ccc4d2f771b488444e1c7286761884f1cc7"
+      },
+      {
+        "circuit": "update.kpi.growth",
+        "contentHash": "sha256:bc3dc6f0943ac3cf9d22995ec6e60e957a1a21977df690783de9fd31243a756a"
+      },
+      {
+        "circuit": "update.kpi.runway",
+        "contentHash": "sha256:d0aff136bc9664f76522b2cfe196ff63234460a8b59e0c47409e3f8f7264d868"
+      },
+      {
+        "circuit": "update.kpi.reconcile",
+        "contentHash": "sha256:1b7b1831414f1106205b5cd164a34a0f00c1256c32cf82276767dbe3d38d4f32"
+      },
+      {
+        "circuit": "update.kpi.vdr_check",
+        "contentHash": "sha256:78a663a9fe159e228d9572bf232356e2a3c0cb3a46cdd7f13ee1de9c8922ef29"
+      },
+      {
+        "circuit": "update.kpi.stated_check",
+        "contentHash": "sha256:0434e0d49d5a0c089fd47e6812862031d246ac8823084540b4a5d05ded934bd7"
+      }
+    ],
+    "packetSchemaSha256": "sha256:62f9e863b349939bd5f490e7077e66f0c73db0ffe821f64fdb3790cfd3f36b93"
+  },
+  "cutoff": "2026-10-02",
+  "definitions": {
+    "arr": "12x_live_mrr",
+    "burn": "operating_net_burn",
+    "currency": "USD",
+    "runway": "bank cash / T3M operating net burn, floored to 0.1 month"
+  },
+  "gaps": [
+    {
+      "absenceCode": "not_tracked",
+      "id": "n.kpi.m09.nrr",
+      "name": "Net revenue retention",
+      "reason": "typed Absence recorded by the owner (certified)",
+      "trustState": "Absence"
+    },
+    {
+      "absenceCode": null,
+      "id": "e.mi.m09.nrr",
+      "name": null,
+      "reason": "typed Absence recorded by the owner (certified)",
+      "trustState": "Absence"
+    }
+  ],
+  "history": [
+    {
+      "contentHash": "sha256:67c64f1778cab590e61ccad683a9fe574d2222847fd1251e21695a1b2298d7e3",
+      "period": "2026-08",
+      "relation": "previous_period",
+      "version": 1
+    }
+  ],
+  "holders": [
+    {
+      "fields": {
+        "instrument": {
+          "certificate": "cert-76bb1e586c476425",
+          "display": "Series Seed Preferred",
+          "unit": "text",
+          "value": "Series Seed Preferred"
+        },
+        "investedCapital": {
+          "certificate": "cert-76bb1e586c476425",
+          "display": "$3,000,000",
+          "unit": "USD",
+          "value": "3000000"
+        },
+        "ownershipFd": {
+          "certificate": "cert-b95878f37fdf5133",
+          "display": "17.0%",
+          "unit": "pct",
+          "value": "17.0"
+        }
+      },
+      "holderId": "cobalt-ridge-ventures-ii",
+      "kind": "fund",
+      "name": "Cobalt Ridge Ventures II (SYNTHETIC)",
+      "node": "n.investor.cobalt",
+      "trustState": "Saved"
+    },
+    {
+      "fields": {
+        "instrument": {
+          "certificate": "cert-ab424239a28fec6e",
+          "display": "Series Seed Preferred",
+          "unit": "text",
+          "value": "Series Seed Preferred"
+        },
+        "investedCapital": {
+          "certificate": "cert-ab424239a28fec6e",
+          "display": "$400,000",
+          "unit": "USD",
+          "value": "400000"
+        },
+        "ownershipFd": {
+          "certificate": "cert-27a7ef37fcd0fdb1",
+          "display": "2.3%",
+          "unit": "pct",
+          "value": "2.3"
+        }
+      },
+      "holderId": "harbor-angels-2026",
+      "kind": "angel",
+      "name": "Harbor Angels 2026 syndicate (SYNTHETIC)",
+      "node": "n.investor.harbor",
+      "trustState": "Saved"
+    },
+    {
+      "fields": {
+        "instrument": {
+          "certificate": "cert-eb4ade37d2dadd10",
+          "display": "Series Seed Preferred",
+          "unit": "text",
+          "value": "Series Seed Preferred"
+        },
+        "investedCapital": {
+          "certificate": "cert-eb4ade37d2dadd10",
+          "display": "$1,500,000",
+          "unit": "USD",
+          "value": "1500000"
+        },
+        "ownershipFd": {
+          "certificate": "cert-daa456550e720cf1",
+          "display": "8.5%",
+          "unit": "pct",
+          "value": "8.5"
+        }
+      },
+      "holderId": "larkspur-seed-fund-i",
+      "kind": "fund",
+      "name": "Larkspur Seed Fund I (SYNTHETIC)",
+      "node": "n.investor",
+      "trustState": "Saved"
+    }
+  ],
+  "kind": "tracn.update-packet",
+  "kpis": [
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c01.mrr-m09",
+          "id": "cert-503646dc5ab95a2e",
+          "verdict": "certified"
+        },
+        {
+          "claim": "update.c75.letter-numerals-bound",
+          "id": "cert-0fb27395ad7f8731",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": "$163,400",
+      "kpiRole": "mrr",
+      "label": "MRR at period end",
+      "node": "n.kpi.m09.mrr",
+      "period": "2026-09",
+      "source": {
+        "feed": "ferrow-ledger",
+        "row": "billing-export-2026-09"
+      },
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "163400",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c11.arr-m09",
+          "id": "cert-5be52d461747fe7e",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [
+        "n.kpi.m09.mrr"
+      ],
+      "display": "$1,960,800",
+      "kpiRole": "arr",
+      "label": "ARR (12 x MRR)",
+      "node": "n.kpi.m09.arr",
+      "period": "2026-09",
+      "source": {
+        "feed": "update-kpi-derived",
+        "row": "update.kpi.growth@bc3dc6f0943a"
+      },
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "1960800",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c10.revenue-m09",
+          "id": "cert-03e6eb76e8fc881e",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": "$167,300",
+      "kpiRole": "revenue",
+      "label": "Revenue (month)",
+      "node": "n.kpi.m09.revenue",
+      "period": "2026-09",
+      "source": {
+        "feed": "update-kpi-derived",
+        "row": "update.kpi.growth@bc3dc6f0943a"
+      },
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "167300",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c12.growth-m09",
+          "id": "cert-eee52b6e3d2ed228",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [
+        "n.kpi.m09.mrr",
+        "n.kpi.m08.mrr"
+      ],
+      "display": "5.4%",
+      "kpiRole": "growth",
+      "label": "MRR growth MoM",
+      "node": "n.kpi.m09.growth",
+      "period": "2026-09",
+      "source": {
+        "feed": "update-kpi-derived",
+        "row": "update.kpi.growth@bc3dc6f0943a"
+      },
+      "trustState": "Saved",
+      "unit": "pct",
+      "value": "5.4",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c02.cash-m09",
+          "id": "cert-ec8eba52df3462a4",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": "$4,802,900",
+      "kpiRole": "cash",
+      "label": "Bank cash at period end",
+      "node": "n.kpi.m09.cash",
+      "period": "2026-09",
+      "source": {
+        "feed": "ferrow-ledger",
+        "row": "bank-export-2026-09"
+      },
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "4802900",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c13.burn-m09",
+          "id": "cert-f68002e0833c7309",
+          "verdict": "certified"
+        },
+        {
+          "claim": "update.c64.burn-definition",
+          "id": "cert-396aeb891aa3c30e",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": "$303,033",
+      "kpiRole": "burn",
+      "label": "Net burn (T3M mean)",
+      "node": "n.kpi.m09.burn",
+      "period": "2026-09",
+      "source": {
+        "feed": "update-kpi-derived",
+        "row": "update.kpi.burn@ff134215aae5"
+      },
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "303033.33",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c14.runway-m09",
+          "id": "cert-9b9be808c95340b1",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [
+        "n.kpi.m09.cash",
+        "n.kpi.m09.burn"
+      ],
+      "display": "15.8 months",
+      "kpiRole": "runway",
+      "label": "Runway (months)",
+      "node": "n.kpi.m09.runway",
+      "period": "2026-09",
+      "source": {
+        "feed": "update-kpi-derived",
+        "row": "update.kpi.runway@d0aff136bc96"
+      },
+      "trustState": "Saved",
+      "unit": "months",
+      "value": "15.8",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c03.headcount-m09",
+          "id": "cert-60cfb11fd38db5eb",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": "22",
+      "kpiRole": "headcount",
+      "label": "Headcount",
+      "node": "n.kpi.m09.headcount",
+      "period": "2026-09",
+      "source": {
+        "feed": "ferrow-ledger",
+        "row": "hris-export-2026-09"
+      },
+      "trustState": "Saved",
+      "unit": "count",
+      "value": "22",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": null,
+      "certificates": [
+        {
+          "claim": "update.c04.customers-m09",
+          "id": "cert-05aa09119634872f",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": "67",
+      "kpiRole": "customers",
+      "label": "Customers",
+      "node": "n.kpi.m09.customers",
+      "period": "2026-09",
+      "source": {
+        "feed": "ferrow-ledger",
+        "row": "crm-export-2026-09"
+      },
+      "trustState": "Saved",
+      "unit": "count",
+      "value": "67",
+      "why": "every covering certificate is certified"
+    },
+    {
+      "absenceCode": "not_tracked",
+      "certificates": [
+        {
+          "claim": "update.c59.nrr-absence",
+          "id": "cert-84fed525ebd95243",
+          "verdict": "certified"
+        }
+      ],
+      "derivedFrom": [],
+      "display": null,
+      "kpiRole": "nrr",
+      "label": "Net revenue retention",
+      "node": "n.kpi.m09.nrr",
+      "period": "2026-09",
+      "source": {
+        "feed": "ferrow-room-notes",
+        "row": "owner-note"
+      },
+      "trustState": "Absence",
+      "unit": null,
+      "value": null,
+      "why": "typed Absence recorded by the owner (certified)"
+    }
+  ],
+  "milestones": [
+    {
+      "certificates": [
+        "cert-636e0a57e87d8fda"
+      ],
+      "date": "2026-09-22",
+      "id": "ms.pilot",
+      "node": "n.ms.pilot",
+      "text": "Paid pilot signed with a regional cold-chain fleet operator",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        "cert-0476e7e83a2b46dd"
+      ],
+      "date": "2026-08-14",
+      "id": "ms.soc2",
+      "node": "n.ms.soc2",
+      "text": "SOC 2 Type I report issued",
+      "trustState": "Saved"
+    }
+  ],
+  "narrative": {
+    "label": "GENERATED prose (helper, PCVC-tagged; uncertified prediction). It cites certified nodes; it is not itself a fact.",
+    "model": "replay-fixture",
+    "prediction": "pred-a78192df1c50f9d2",
+    "provenance": "generated",
+    "rejected": [
+      {
+        "reason": "cites a node that is not Saved: [\"n.kpi.q3.mrr\", \"n.kpi.q3.arr\"]",
+        "section": "highlights",
+        "text": "MRR closed the quarter at $163,400 [n.kpi.q3.mrr], an ARR run-rate of $1,960,800 [n.kpi.q3.arr]."
+      },
+      {
+        "reason": "cites a node that is not Saved: [\"n.kpi.q3.growth\"]",
+        "section": "highlights",
+        "text": "MRR grew 15.2% quarter over quarter [n.kpi.q3.growth]."
+      },
+      {
+        "reason": "cites a node that is not Saved: [\"n.kpi.q3.cash\", \"n.kpi.q3.runway\"]",
+        "section": "highlights",
+        "text": "We ended September with $4,802,900 in the bank [n.kpi.q3.cash] and 15.8 months of runway at the trailing three-month burn [n.kpi.q3.runway]."
+      },
+      {
+        "reason": "figure(s) [\"$3,000,000\", \"2027\"] with no certified citation",
+        "section": "highlights",
+        "text": "We expect ARR to pass $3,000,000 by mid-2027."
+      },
+      {
+        "reason": "cites a node that is not Saved: [\"n.kpi.q3.burn\"]",
+        "section": "lowlights",
+        "text": "Burn stepped up in August with two senior hires and the annual insurance prepayment [n.kpi.q3.burn]."
+      },
+      {
+        "reason": "cites a node that is not Saved: [\"n.kpi.q3.runway\"]",
+        "section": "lowlights",
+        "text": "Runway is roughly 18 months [n.kpi.q3.runway]."
+      },
+      {
+        "reason": "cites a node that is not Saved: [\"n.kpi.q3.customers\"]",
+        "section": "lowlights",
+        "text": "We added 67 paying customers [n.kpi.q3.customers]."
+      }
+    ],
+    "replay": true,
+    "scanEnvelope": "sha256:c056af00858937dce26ed6408dda0d131dbd1949f7f7a31f7dab0e45d1907e84",
+    "sentences": [
+      {
+        "cites": [
+          "n.ms.soc2"
+        ],
+        "numerals": [
+          "2",
+          "2026-08-14"
+        ],
+        "section": "highlights",
+        "text": "Our SOC 2 Type I report was issued on 2026-08-14 [n.ms.soc2]."
+      },
+      {
+        "cites": [
+          "n.ms.pilot"
+        ],
+        "numerals": [],
+        "section": "highlights",
+        "text": "We signed our first paid pilot with a regional cold-chain fleet operator [n.ms.pilot]."
+      },
+      {
+        "cites": [],
+        "numerals": [],
+        "section": "lowlights",
+        "text": "The June cash figure in our Q2 update was restated against the bank statement; both figures stay on the record."
+      }
+    ],
+    "status": "Draft"
+  },
+  "pcvcSavedWrites": 0,
+  "period": {
+    "end": "2026-09-30",
+    "id": "2026-09",
+    "prior": "2026-08",
+    "start": "2026-09-01",
+    "token": "m09"
+  },
+  "questions": [
+    {
+      "answer": "Two senior hires started in August and the annual insurance premium was prepaid [n.kpi.m09.burn].",
+      "askedBy": "investor:larkspur-seed-fund-i",
+      "cites": [
+        "n.kpi.m09.burn"
+      ],
+      "citesResolve": true,
+      "firstAnswered": "2026-09",
+      "id": "q.burn",
+      "node": "n.q.burn",
+      "remembered": true,
+      "status": "answered",
+      "text": "What drove the August burn step-up?",
+      "trustState": "Saved"
+    },
+    {
+      "answer": null,
+      "askedBy": "investor:larkspur-seed-fund-i",
+      "cites": [],
+      "citesResolve": true,
+      "firstAnswered": null,
+      "id": "q.pipeline",
+      "node": "n.q.pipeline",
+      "remembered": false,
+      "status": "open",
+      "text": "When does the fleet pilot convert to a paid annual contract?",
+      "trustState": "Draft"
+    },
+    {
+      "answer": "Yes. The August bank statement is the figure of record [n.kpi.m08.cash] and it matches the sealed August update [n.pv.m08.cash].",
+      "askedBy": "investor:cobalt-ridge-ventures-ii",
+      "cites": [
+        "n.kpi.m08.cash",
+        "n.pv.m08.cash"
+      ],
+      "citesResolve": true,
+      "firstAnswered": "2026-09",
+      "id": "q.restate",
+      "node": "n.q.restate",
+      "remembered": true,
+      "status": "answered",
+      "text": "Is the August cash balance final?",
+      "trustState": "Saved"
+    }
+  ],
+  "readiness": {
+    "blockers": [],
+    "crossCheck": {
+      "checked": 20,
+      "matched": 20,
+      "mismatches": [],
+      "rule": "every canvas p.value equals the value its p.lockId claim certified (exact cents, tenths, counts)"
+    },
+    "downgraded": [],
+    "gate": "passed",
+    "ratio": 1.0,
+    "required": 17,
+    "requiredResolved": 17,
+    "unverifiableChecks": []
+  },
+  "restatements": [],
+  "roomId": "update.ferrow.2026-09",
+  "scenario": "monthly",
+  "series": {
+    "cash": [
+      {
+        "display": "$961,000",
+        "month": "2026-01",
+        "value": "961000"
+      },
+      {
+        "display": "$752,500",
+        "month": "2026-02",
+        "value": "752500"
+      },
+      {
+        "display": "$6,541,700",
+        "month": "2026-03",
+        "value": "6541700"
+      },
+      {
+        "display": "$6,273,100",
+        "month": "2026-04",
+        "value": "6273100"
+      },
+      {
+        "display": "$6,001,900",
+        "month": "2026-05",
+        "value": "6001900"
+      },
+      {
+        "display": "$5,712,000",
+        "month": "2026-06",
+        "value": "5712000"
+      },
+      {
+        "display": "$5,427,900",
+        "month": "2026-07",
+        "value": "5427900"
+      },
+      {
+        "display": "$5,088,600",
+        "month": "2026-08",
+        "value": "5088600"
+      },
+      {
+        "display": "$4,802,900",
+        "month": "2026-09",
+        "value": "4802900"
+      }
+    ],
+    "endMatchesCertified": {
+      "cash": true,
+      "mrr": true
+    },
+    "months": [
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09"
+    ],
+    "mrr": [
+      {
+        "display": "$112,000",
+        "month": "2026-01",
+        "value": "112000"
+      },
+      {
+        "display": "$116,500",
+        "month": "2026-02",
+        "value": "116500"
+      },
+      {
+        "display": "$124,000",
+        "month": "2026-03",
+        "value": "124000"
+      },
+      {
+        "display": "$129,800",
+        "month": "2026-04",
+        "value": "129800"
+      },
+      {
+        "display": "$136,200",
+        "month": "2026-05",
+        "value": "136200"
+      },
+      {
+        "display": "$141,900",
+        "month": "2026-06",
+        "value": "141900"
+      },
+      {
+        "display": "$149,300",
+        "month": "2026-07",
+        "value": "149300"
+      },
+      {
+        "display": "$155,100",
+        "month": "2026-08",
+        "value": "155100"
+      },
+      {
+        "display": "$163,400",
+        "month": "2026-09",
+        "value": "163400"
+      }
+    ],
+    "source": {
+      "feed": "ferrow-ledger",
+      "sha256": "sha256:56cbaf1575fbf43a92dab6776fe0ceb7d4fe3e7d36d51680532ee3ce54596e7a"
+    }
+  },
+  "slots": [
+    {
+      "elements": [
+        "n.company"
+      ],
+      "id": "slot.01_company.issuer",
+      "n": 1,
+      "name": "Company",
+      "required": true,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.period.m09"
+      ],
+      "id": "slot.02_period.period",
+      "n": 2,
+      "name": "Period",
+      "required": true,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.process"
+      ],
+      "id": "slot.03_cadence.cadence",
+      "n": 3,
+      "name": "Cadence",
+      "required": true,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.process"
+      ],
+      "id": "slot.04_cutoff.cutoff",
+      "n": 4,
+      "name": "Cut-off",
+      "required": true,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.process"
+      ],
+      "id": "slot.05_audience.audience",
+      "n": 5,
+      "name": "Audience",
+      "required": true,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.kpi.m09.mrr"
+      ],
+      "id": "slot.06_mrr.mrr",
+      "n": 6,
+      "name": "MRR at period end",
+      "required": true,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.kpi.m09.arr"
+      ],
+      "id": "slot.07_arr.arr",
+      "n": 7,
+      "name": "ARR (12 x MRR)",
+      "required": true,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.kpi.m09.revenue"
+      ],
+      "id": "slot.08_revenue.revenue",
+      "n": 8,
+      "name": "Revenue for the period",
+      "required": true,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.kpi.m09.growth"
+      ],
+      "id": "slot.09_growth.growth",
+      "n": 9,
+      "name": "MRR growth (QoQ, or MoM in a monthly room)",
+      "required": false,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.kpi.m09.cash"
+      ],
+      "id": "slot.10_cash.cash",
+      "n": 10,
+      "name": "Bank cash at period end",
+      "required": true,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.kpi.m09.burn"
+      ],
+      "id": "slot.11_burn.burn",
+      "n": 11,
+      "name": "Net burn (T3M mean)",
+      "required": true,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.kpi.m09.runway"
+      ],
+      "id": "slot.12_runway.runway",
+      "n": 12,
+      "name": "Runway (months)",
+      "required": true,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "e.rf.m09"
+      ],
+      "id": "slot.13_rollforward.rollforward",
+      "n": 13,
+      "name": "Cash roll-forward ties",
+      "required": true,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.kpi.m09.headcount"
+      ],
+      "id": "slot.14_headcount.headcount",
+      "n": 14,
+      "name": "Headcount",
+      "required": true,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.kpi.m09.customers"
+      ],
+      "id": "slot.15_customers.customers",
+      "n": 15,
+      "name": "Customers",
+      "required": false,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.kpi.m09.nrr"
+      ],
+      "id": "slot.16_nrr.nrr",
+      "n": 16,
+      "name": "Net revenue retention",
+      "required": false,
+      "resolved": true,
+      "trustState": "Absence"
+    },
+    {
+      "elements": [
+        "n.pk.m08",
+        "n.pv.m08.mrr",
+        "n.pv.m08.cash",
+        "n.pv.m08.runway"
+      ],
+      "id": "slot.17_prior.reconcile",
+      "n": 17,
+      "name": "Reconciliation to the last sealed update",
+      "required": true,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.pk.vdr",
+        "n.pv.vdr.arr",
+        "n.pv.vdr.cash",
+        "n.pv.vdr.headcount"
+      ],
+      "id": "slot.18_vdr.reconcile",
+      "n": 18,
+      "name": "Reconciliation to the VDR packet",
+      "required": true,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [],
+      "id": "slot.19_conflicts.acknowledged",
+      "n": 19,
+      "name": "Every contradiction acknowledged",
+      "required": true,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.ms.soc2",
+        "n.ms.pilot"
+      ],
+      "id": "slot.20_milestones.milestones",
+      "n": 20,
+      "name": "Key milestones",
+      "required": false,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.ask.intro"
+      ],
+      "id": "slot.21_asks.intro",
+      "n": 21,
+      "name": "Ask: introductions",
+      "required": false,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.ask.hire"
+      ],
+      "id": "slot.22_asks.hire",
+      "n": 22,
+      "name": "Ask: hires",
+      "required": false,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.ask.help"
+      ],
+      "id": "slot.23_asks.help",
+      "n": 23,
+      "name": "Ask: help",
+      "required": false,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.narrative"
+      ],
+      "id": "slot.24_narrative.highlights",
+      "n": 24,
+      "name": "Highlights (prose)",
+      "required": false,
+      "resolved": false,
+      "trustState": "Draft"
+    },
+    {
+      "elements": [
+        "n.narrative"
+      ],
+      "id": "slot.25_narrative.lowlights",
+      "n": 25,
+      "name": "Lowlights (prose)",
+      "required": false,
+      "resolved": false,
+      "trustState": "Draft"
+    },
+    {
+      "elements": [
+        "n.q.burn",
+        "n.q.restate"
+      ],
+      "id": "slot.26_questions.questions",
+      "n": 26,
+      "name": "Investor questions",
+      "required": false,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.lp.rollup"
+      ],
+      "id": "slot.27_lp.rollup",
+      "n": 27,
+      "name": "LP roll-up row",
+      "required": false,
+      "resolved": true,
+      "trustState": "Saved"
+    },
+    {
+      "elements": [
+        "n.ev.ledger"
+      ],
+      "id": "slot.28_sources.register",
+      "n": 28,
+      "name": "Source register",
+      "required": true,
+      "resolved": true,
+      "trustState": "Saved"
+    }
+  ],
+  "sourceRegister": [
+    {
+      "asOf": "2026-10-02",
+      "id": "ferrow-ledger",
+      "lockedBy": "full_owner",
+      "origin": "owner",
+      "sha256": "sha256:56cbaf1575fbf43a92dab6776fe0ceb7d4fe3e7d36d51680532ee3ce54596e7a",
+      "uri": "datasets/ferrow-ledger.v1.csv"
+    },
+    {
+      "asOf": "2026-10-02",
+      "id": "ferrow-update-draft",
+      "lockedBy": null,
+      "origin": "owner",
+      "sha256": "sha256:0be129ebbce1c84c201c88072d10c1165e229f9f29096cc95f0de8177c296f41",
+      "uri": "datasets/ferrow-update-draft-2026-09.v1.csv"
+    },
+    {
+      "asOf": "2026-10-02",
+      "id": "ferrow-sealed-update-m08",
+      "lockedBy": null,
+      "origin": "memory",
+      "sha256": "sha256:65102e164fe29cfc31e2a2f53a5f9fa313d8cbc615434dd7ce105f20de9fe11f",
+      "uri": "datasets/ferrow-sealed-update-2026-08.v1.csv"
+    },
+    {
+      "asOf": "2026-10-02",
+      "id": "ferrow-vdr-packet",
+      "lockedBy": null,
+      "origin": "memory",
+      "sha256": "sha256:2c536bd8b301020e11bb616a45e5d8ec9e3255f53cc994f86c7c61de899bfa50",
+      "uri": "datasets/ferrow-vdr-packet-2026-03-31.v1.csv"
+    },
+    {
+      "asOf": "2026-10-02",
+      "id": "ferrow-room-notes",
+      "lockedBy": null,
+      "origin": "owner",
+      "sha256": "sha256:2f437bffe6d83e168b3b4e521ceb0209f3d35a64a98b0bd8fe664fcf19b64093",
+      "uri": "datasets/ferrow-room-notes.v1.csv"
+    },
+    {
+      "asOf": "2026-10-02",
+      "id": "update-kpi-derived",
+      "lockedBy": null,
+      "origin": "tracn-mode2",
+      "sha256": "sha256:bbe2b0ee4813df44bee53e33ffcb84f6c296d73b06f067ab6d3b9618488c657c",
+      "uri": "datasets/update-kpi-derived.v1.csv"
+    }
+  ],
+  "specVersion": 1,
+  "status": "sealed",
+  "supersedes": null,
+  "synthetic": "SYNTHETIC - fictional company Ferrow Systems Inc.; every figure is invented for bin-concept-update smoke paths.",
+  "trustRule": "Saved = every covering certificate certified; Draft = founder text or helper prose; Needs evidence = refuted, inconclusive, or uncertified; Absence = a typed owner code. Only Saved figures print as values.",
+  "version": 1
+}

@@ -1,0 +1,41 @@
+{
+  "spec": "supergrok-tracn.m3-request.v1",
+  "request_id": "desk-not-seen-001",
+  "graph": "erd.graph.json",
+  "entity_ids": [
+    "n.gap",
+    "n.model"
+  ],
+  "relation_ids": [],
+  "question": "For the desk fixture room: which items are most likely on the owner's not_seen list, and is the model file likely to lock a price target?",
+  "context_frames": [
+    {
+      "id": "desk.ERD.price-rule",
+      "text": "The price row prints Absence unless a model file locks it. LookupFiling has no price field."
+    },
+    {
+      "id": "desk.ERD.gap",
+      "text": "not_seen is a gap node; items[] is the list of what the analyst did not see."
+    }
+  ],
+  "predicted_schema": {
+    "id": "desk-not-seen.predicted",
+    "version": 1,
+    "closed": true,
+    "fields": [
+      {
+        "name": "likely_not_seen",
+        "type": "array",
+        "required": true,
+        "doc": "predicted not_seen items (GENERATED)"
+      },
+      {
+        "name": "model_locks_price",
+        "type": "bool",
+        "required": true,
+        "doc": "predicted: will n.model lock a price target (GENERATED)"
+      }
+    ]
+  },
+  "concept": "bin-concept-desk"
+}

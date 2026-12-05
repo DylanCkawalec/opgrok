@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "supergrok-tracn.intake.v1",
+  "title": "supergrok-tracn intake digest (Mode 1 input)",
+  "description": "digest = sha256 over canonical JSON of the whole document. Unknown fields are refused.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec",
+    "intake_id",
+    "observed_at",
+    "graph",
+    "claims"
+  ],
+  "properties": {
+    "spec": {
+      "const": "supergrok-tracn.intake.v1"
+    },
+    "intake_id": {
+      "type": "string"
+    },
+    "observed_at": {
+      "type": "string"
+    },
+    "graph": {
+      "type": "string",
+      "description": "ERD graph.json relative to this file"
+    },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim_id",
+          "text",
+          "kind",
+          "params"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "dataset_equals",
+              "graph_structure",
+              "sim_prediction",
+              "rule_holds",
+              "pack_verifies",
+              "grammar_conforms",
+              "feed_record_equals"
+            ]
+          },
+          "entity_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "relation_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "feed": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

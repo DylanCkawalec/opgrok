@@ -1,0 +1,324 @@
+{
+  "appId": "tracn.update",
+  "ccv": 1,
+  "cutoff": "2026-10-02",
+  "derived": [
+    {
+      "by": "opgrok-concept-update-kpi (Mode 2; re-derived every build, drift refused)",
+      "derivedFrom": [
+        "ferrow-ledger"
+      ],
+      "filename": "update-kpi-derived.v1.csv",
+      "id": "update-kpi-derived",
+      "mime": "text/csv",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "SYNTHETIC. SYNTHETIC. Mode 2 derived KPI table (opgrok-concept-update-kpi). Re-derived on every build; drift is refused.",
+      "sha256": "sha256:dbe94410fc696dcb073cb7dffa77cf302efbf1ad48b86f9153c73f0810a526da",
+      "size": 9799
+    },
+    {
+      "by": "bin-concept-update compile (Mode 2 projection of the Current Context)",
+      "derivedFrom": [
+        "ferrow-ledger",
+        "ferrow-update-draft",
+        "ferrow-sealed-update-q2",
+        "ferrow-vdr-packet",
+        "ferrow-room-notes",
+        "update-kpi-derived"
+      ],
+      "filename": "packet/update-packet.json",
+      "id": "packet/update-packet.json",
+      "mime": "application/json",
+      "preview": "Built by bin-concept-update compile: a deterministic projection of the Current Context above.",
+      "sha256": "sha256:3d94be58ab9785927b096902703a9adac7929805adf480bbbed0492a17e4fe01"
+    },
+    {
+      "by": "bin-concept-update compile (Mode 2 projection of the Current Context)",
+      "derivedFrom": [
+        "ferrow-ledger",
+        "ferrow-update-draft",
+        "ferrow-sealed-update-q2",
+        "ferrow-vdr-packet",
+        "ferrow-room-notes",
+        "update-kpi-derived"
+      ],
+      "filename": "packet/update-packet.csv",
+      "id": "packet/update-packet.csv",
+      "mime": "text/csv",
+      "preview": "Built by bin-concept-update compile: a deterministic projection of the Current Context above.",
+      "sha256": "sha256:55c05d0601a54b3bed23037ef64dfd9b9dbb9a22000dec80e3d0679fa8d78dc4"
+    },
+    {
+      "by": "bin-concept-update compile (Mode 2 projection of the Current Context)",
+      "derivedFrom": [
+        "ferrow-ledger",
+        "ferrow-update-draft",
+        "ferrow-sealed-update-q2",
+        "ferrow-vdr-packet",
+        "ferrow-room-notes",
+        "update-kpi-derived"
+      ],
+      "filename": "packet/update-packet.pdf",
+      "id": "packet/update-packet.pdf",
+      "mime": "application/pdf",
+      "preview": "Built by bin-concept-update compile: a deterministic projection of the Current Context above.",
+      "sha256": "sha256:79758bffe3feee50952d91dd11b2b41c67685cbe9bf376b8e2e224140a9b1162"
+    },
+    {
+      "by": "bin-concept-update compile (Mode 2 projection of the Current Context)",
+      "derivedFrom": [
+        "ferrow-ledger",
+        "ferrow-update-draft",
+        "ferrow-sealed-update-q2",
+        "ferrow-vdr-packet",
+        "ferrow-room-notes",
+        "update-kpi-derived"
+      ],
+      "filename": "packet/lp-rollup.json",
+      "id": "packet/lp-rollup.json",
+      "mime": "application/json",
+      "preview": "Built by bin-concept-update compile: a deterministic projection of the Current Context above.",
+      "sha256": "sha256:66aded11c888898b36aa06e228d3be523c53d75f935c0c640b86812217e90351"
+    },
+    {
+      "by": "bin-concept-update compile (Mode 2 projection of the Current Context)",
+      "derivedFrom": [
+        "ferrow-ledger",
+        "ferrow-update-draft",
+        "ferrow-sealed-update-q2",
+        "ferrow-vdr-packet",
+        "ferrow-room-notes",
+        "update-kpi-derived"
+      ],
+      "filename": "packet/lp-rollup.csv",
+      "id": "packet/lp-rollup.csv",
+      "mime": "text/csv",
+      "preview": "Built by bin-concept-update compile: a deterministic projection of the Current Context above.",
+      "sha256": "sha256:6a6f4dac7b888a7b590b4d63b6b88fd5b9f0e88c87919d3a075668b57356a155"
+    },
+    {
+      "by": "bin-concept-update compile (Mode 2 projection of the Current Context)",
+      "derivedFrom": [
+        "ferrow-ledger",
+        "ferrow-update-draft",
+        "ferrow-sealed-update-q2",
+        "ferrow-vdr-packet",
+        "ferrow-room-notes",
+        "update-kpi-derived"
+      ],
+      "filename": "packet/views/founder.json",
+      "id": "packet/views/founder.json",
+      "mime": "application/json",
+      "preview": "Built by bin-concept-update compile: a deterministic projection of the Current Context above.",
+      "sha256": "sha256:38ee8c1fedfe32d4477d7089f8b69d925ba080ac800505bc162dca869e187b5b"
+    },
+    {
+      "by": "bin-concept-update compile (Mode 2 projection of the Current Context)",
+      "derivedFrom": [
+        "ferrow-ledger",
+        "ferrow-update-draft",
+        "ferrow-sealed-update-q2",
+        "ferrow-vdr-packet",
+        "ferrow-room-notes",
+        "update-kpi-derived"
+      ],
+      "filename": "packet/views/observer.json",
+      "id": "packet/views/observer.json",
+      "mime": "application/json",
+      "preview": "Built by bin-concept-update compile: a deterministic projection of the Current Context above.",
+      "sha256": "sha256:82533eba90b9fadc82b5dad8433ef134f9790532eac446fe06fab4420cdf8365"
+    },
+    {
+      "by": "bin-concept-update compile (Mode 2 projection of the Current Context)",
+      "derivedFrom": [
+        "ferrow-ledger",
+        "ferrow-update-draft",
+        "ferrow-sealed-update-q2",
+        "ferrow-vdr-packet",
+        "ferrow-room-notes",
+        "update-kpi-derived"
+      ],
+      "filename": "packet/views/investor.cobalt-ridge-ventures-ii.json",
+      "id": "packet/views/investor.cobalt-ridge-ventures-ii.json",
+      "mime": "application/json",
+      "preview": "Built by bin-concept-update compile: a deterministic projection of the Current Context above.",
+      "sha256": "sha256:3ed4a3ce092753f048eb3b864605303beb6985092fe96996f71ada7c3920e2e0"
+    },
+    {
+      "by": "bin-concept-update compile (Mode 2 projection of the Current Context)",
+      "derivedFrom": [
+        "ferrow-ledger",
+        "ferrow-update-draft",
+        "ferrow-sealed-update-q2",
+        "ferrow-vdr-packet",
+        "ferrow-room-notes",
+        "update-kpi-derived"
+      ],
+      "filename": "packet/views/lp.cobalt-ridge-ventures-ii.json",
+      "id": "packet/views/lp.cobalt-ridge-ventures-ii.json",
+      "mime": "application/json",
+      "preview": "Built by bin-concept-update compile: a deterministic projection of the Current Context above.",
+      "sha256": "sha256:06b4d577f38655e2b3bfad940b11d390f8da2362807785f199542c94f8b7f315"
+    },
+    {
+      "by": "bin-concept-update compile (Mode 2 projection of the Current Context)",
+      "derivedFrom": [
+        "ferrow-ledger",
+        "ferrow-update-draft",
+        "ferrow-sealed-update-q2",
+        "ferrow-vdr-packet",
+        "ferrow-room-notes",
+        "update-kpi-derived"
+      ],
+      "filename": "packet/views/investor.harbor-angels-2026.json",
+      "id": "packet/views/investor.harbor-angels-2026.json",
+      "mime": "application/json",
+      "preview": "Built by bin-concept-update compile: a deterministic projection of the Current Context above.",
+      "sha256": "sha256:36a52b1fc8a220db82fc4728324e01b556b01ea81440cec72870702a73ffc01e"
+    },
+    {
+      "by": "bin-concept-update compile (Mode 2 projection of the Current Context)",
+      "derivedFrom": [
+        "ferrow-ledger",
+        "ferrow-update-draft",
+        "ferrow-sealed-update-q2",
+        "ferrow-vdr-packet",
+        "ferrow-room-notes",
+        "update-kpi-derived"
+      ],
+      "filename": "packet/views/investor.larkspur-seed-fund-i.json",
+      "id": "packet/views/investor.larkspur-seed-fund-i.json",
+      "mime": "application/json",
+      "preview": "Built by bin-concept-update compile: a deterministic projection of the Current Context above.",
+      "sha256": "sha256:aea6605e3f36a291a39ea7e4688f627b7d296e07086c560ffce191da18a8717a"
+    },
+    {
+      "by": "bin-concept-update compile (Mode 2 projection of the Current Context)",
+      "derivedFrom": [
+        "ferrow-ledger",
+        "ferrow-update-draft",
+        "ferrow-sealed-update-q2",
+        "ferrow-vdr-packet",
+        "ferrow-room-notes",
+        "update-kpi-derived"
+      ],
+      "filename": "packet/views/lp.larkspur-seed-fund-i.json",
+      "id": "packet/views/lp.larkspur-seed-fund-i.json",
+      "mime": "application/json",
+      "preview": "Built by bin-concept-update compile: a deterministic projection of the Current Context above.",
+      "sha256": "sha256:7709601e6eee49dd391bc8f4e6aafce3b6ea5460792507f8b2ba7d023caf77ff"
+    }
+  ],
+  "derivedRule": "items are sources: origin owner (the owner's bytes, no URL) or tracn (fetched by TRACN, URL required). derived lists files bin-concept-update computed deterministically from the owner items; they are outputs bound by sha256, not sources, and are not counted in originCounts.",
+  "graphSha256": "sha256:9cda184a07139716203c63e1a06b831b968b4707e9285326e5f84a2faf620dd7",
+  "items": [
+    {
+      "filename": "ferrow-ledger.v1.csv",
+      "id": "ferrow-ledger",
+      "mime": "text/csv",
+      "observedOn": "2026-10-02",
+      "origin": "owner",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "SYNTHETIC. SYNTHETIC. Owner ledger export: bank flows and balances, billing MRR, GL revenue, HRIS headcount, CRM customers (monthly).",
+      "sha256": "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691",
+      "size": 7155,
+      "url": null
+    },
+    {
+      "filename": "ferrow-update-draft-2026-Q3.v1.csv",
+      "id": "ferrow-update-draft",
+      "mime": "text/csv",
+      "observedOn": "2026-10-02",
+      "origin": "owner",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "SYNTHETIC. SYNTHETIC. The founder's typed draft figures for the 2026-Q3 update (owner Draft; checked, never trusted).",
+      "sha256": "sha256:15d8ab5589a529f0792050168484bd3eb7bcee38aa199ae9494a348d78dce6c7",
+      "size": 1045,
+      "url": null
+    },
+    {
+      "filename": "ferrow-sealed-update-2026-Q2.v1.csv",
+      "id": "ferrow-sealed-update-q2",
+      "mime": "text/csv",
+      "observedOn": "2026-10-02",
+      "origin": "owner",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "SYNTHETIC. SYNTHETIC. Memory: the KPI table of the sealed 2026-Q2 update packet as sealed.",
+      "sha256": "sha256:c5e6f680d09279c58516c5add75f5c90c5f759e3ab4a3c97e97f5e41cfd2e0b3",
+      "size": 997,
+      "url": null
+    },
+    {
+      "filename": "ferrow-vdr-packet-2026-03-31.v1.csv",
+      "id": "ferrow-vdr-packet",
+      "mime": "text/csv",
+      "observedOn": "2026-10-02",
+      "origin": "owner",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "SYNTHETIC. SYNTHETIC. Memory: the slots and holders of record of the sealed VDR deal artifact (round close 2026-03-31) as sealed.",
+      "sha256": "sha256:c34e7cde8e0ed491b83eb7b26962aa029b1237a8907438bc5a84464a0a3e76fb",
+      "size": 2673,
+      "url": null
+    },
+    {
+      "filename": "ferrow-room-notes.v1.csv",
+      "id": "ferrow-room-notes",
+      "mime": "text/csv",
+      "observedOn": "2026-10-02",
+      "origin": "owner",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "SYNTHETIC. SYNTHETIC. Owner answerable notes: room binding, locks, investor questions and answers, asks and their lifecycle, milestones, absences, acknowledgements, supersession.",
+      "sha256": "sha256:14e4d63722815af0e8e54730cec3b631cd2d3296bc5bcbcf2a093a64297d9d43",
+      "size": 4261,
+      "url": null
+    },
+    {
+      "filename": "ferrow-vdr-deal-artifact.json",
+      "id": "ferrow-vdr-deal-artifact",
+      "mime": "application/json",
+      "origin": "owner",
+      "preview": "Memory: the sealed VDR deal artifact the VDR room produced at round close (synthetic).",
+      "sha256": "sha256:739959bd0396beead800da797e59f995248d954c41b6cdbca52884d31d81bdd6",
+      "size": 1689,
+      "url": null
+    },
+    {
+      "filename": "ferrow-update-packet-2026-Q2.json",
+      "id": "ferrow-update-packet-2026-Q2",
+      "mime": "application/json",
+      "origin": "owner",
+      "preview": "Memory: the sealed Q2 2026 update packet (synthetic).",
+      "sha256": "sha256:e4ce1d0509412cd62a3a017c98e228c514df94ec3b54dabfac9d0600025090cc",
+      "size": 694,
+      "url": null
+    },
+    {
+      "filename": "owner-note.md",
+      "id": "owner-note",
+      "mime": "text/markdown",
+      "origin": "owner",
+      "preview": "How the owner's answerable notes (route d) enter the room.",
+      "sha256": "sha256:d8611f7738b5ffee2a0bd9de38ababbe6ba032a0300658875af875cb709a9be0",
+      "size": 1072,
+      "url": null
+    },
+    {
+      "filename": "erd.graph.json",
+      "id": "erd",
+      "mime": "application/json",
+      "origin": "owner",
+      "preview": "The room graph the claims are about (authored for app 7; synthetic).",
+      "sha256": "sha256:1d66330c3b4d4150f5039b376e164448fc4521312d3779a70320c06c0abf8e88",
+      "size": 40292,
+      "url": null
+    }
+  ],
+  "kind": "tracn.source-pack",
+  "originCounts": {
+    "owner": 9,
+    "tracn": 0
+  },
+  "profileId": "local-dev-owner",
+  "roomId": "update.ferrow.2026-Q3",
+  "specVersion": 2
+}

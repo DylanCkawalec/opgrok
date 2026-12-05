@@ -1,0 +1,608 @@
+{
+  "appId": "tracn.desk",
+  "baselineReference": "APPENDIX/desk/docs/graph.json (read-only; copied once into inputs/erd.graph.json)",
+  "binary": {
+    "content_hash": "sha256:aad7a0f4900bcdf90053610d350b0d89629123b2f317c4fdd54c479cc94fcde8",
+    "git_commit": "a100e78262f3d66f908e8f66eba32de6db362c27-dirty",
+    "mode": "mode1",
+    "name": "bin-concept-desk",
+    "version": "0.1.0"
+  },
+  "ccv": 1,
+  "claimCertificates": [
+    {
+      "certificateSha256": "sha256:ba7d3d462532f2d9f4ebafdfe0a135231817c818d9d4fd1d07336a1f61990a5c",
+      "id": "cert-0372c0460ff0744a",
+      "verdict": "certified"
+    },
+    {
+      "certificateSha256": "sha256:e9fcc2f8cc52367482daeb96768b15efaff47cdff3ad0e76a975f4b9f1ed77ec",
+      "id": "cert-10b0135a8a9155fa",
+      "verdict": "certified"
+    },
+    {
+      "certificateSha256": "sha256:62fd00fca4cf147de0d7881d11a8c98a0fc584d0b89718b2a869d18d58b8b410",
+      "id": "cert-14dd15437f032d66",
+      "verdict": "refuted"
+    },
+    {
+      "certificateSha256": "sha256:b21e88f8decd016305b54a97f92d19bdd533439a5e1b7d7c4a21d6a4817407da",
+      "id": "cert-2b125698c102f046",
+      "verdict": "certified"
+    },
+    {
+      "certificateSha256": "sha256:d52906f97d6256f9e3c25922f219e75a679ac6b32456337e89ad08b965960a7a",
+      "id": "cert-4bf171a91e0a0fd6",
+      "verdict": "refuted"
+    },
+    {
+      "certificateSha256": "sha256:8c96cdec5bbb5dddeee532d9965869a6c86707408721a6eb15226f99e65c1847",
+      "id": "cert-50d9be067026b67c",
+      "verdict": "certified"
+    },
+    {
+      "certificateSha256": "sha256:272c08bb0c01a56c45e440945add1b2a609361b8470c2d2668517b38136987b0",
+      "id": "cert-52ab4c156f54d8e4",
+      "verdict": "certified"
+    },
+    {
+      "certificateSha256": "sha256:5ae9bf580c70483575cede865ac497d7eb47d1fac4de11f4c649efac2d9dac41",
+      "id": "cert-5c93bf81f0f9edc6",
+      "verdict": "certified"
+    },
+    {
+      "certificateSha256": "sha256:9716e710568c6d4cdc056294d94bccb033ec3d566c1e444c5d628763a24cc4a4",
+      "id": "cert-69e562edae1137aa",
+      "verdict": "certified"
+    },
+    {
+      "certificateSha256": "sha256:26f1f7f60a18712b095de9378b3dd7328663f3f0ad186f3d3a2ecd136181b260",
+      "id": "cert-7b80b56839c4f188",
+      "verdict": "certified"
+    },
+    {
+      "certificateSha256": "sha256:167f4a05eb4accb78ce1464821c2d86707efa31866d8d37e3ebc7b4948ebfd7a",
+      "id": "cert-8c4c4d0b0167018b",
+      "verdict": "inconclusive"
+    },
+    {
+      "certificateSha256": "sha256:3b5ce28cd7c511e77256d66c6ef90aa176d77e3602ec36e743adc2f51558fe91",
+      "id": "cert-c9ce3cd18d39fc01",
+      "verdict": "certified"
+    }
+  ],
+  "conceptId": "bin-concept-desk",
+  "cutoff": "2026-09-30",
+  "edges": [
+    {
+      "certificates": [
+        {
+          "id": "cert-50d9be067026b67c",
+          "path": "certificates/cert-50d9be067026b67c.json",
+          "provenance": "core",
+          "verdict": "certified"
+        },
+        {
+          "id": "cert-52ab4c156f54d8e4",
+          "path": "certificates/cert-52ab4c156f54d8e4.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "contract": {
+        "extraction": {
+          "agent": "bin-concept-desk",
+          "model": null,
+          "tool": "mode1.certify"
+        },
+        "firstPartyAttestation": true,
+        "origin_kind": "first-party-attestation",
+        "privateInfluenced": true,
+        "trust_state": "supported"
+      },
+      "fact": true,
+      "fam": "spine",
+      "from": "n.company",
+      "id": "e.states",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.claim",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "STATES"
+    },
+    {
+      "certificates": [
+        {
+          "id": "cert-10b0135a8a9155fa",
+          "path": "certificates/cert-10b0135a8a9155fa.json",
+          "provenance": "core",
+          "verdict": "certified"
+        },
+        {
+          "id": "cert-2b125698c102f046",
+          "path": "certificates/cert-2b125698c102f046.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "contract": {
+        "extraction": {
+          "agent": "bin-concept-desk",
+          "model": null,
+          "tool": "mode1.certify"
+        },
+        "firstPartyAttestation": true,
+        "origin_kind": "first-party-attestation",
+        "privateInfluenced": true,
+        "trust_state": "supported"
+      },
+      "fact": true,
+      "fam": "gate",
+      "from": "n.company",
+      "id": "e.gates",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.measure",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "GATES"
+    },
+    {
+      "certificates": [
+        {
+          "id": "cert-14dd15437f032d66",
+          "path": "certificates/cert-14dd15437f032d66.json",
+          "provenance": "core",
+          "verdict": "refuted"
+        },
+        {
+          "id": "cert-c9ce3cd18d39fc01",
+          "path": "certificates/cert-c9ce3cd18d39fc01.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "contract": {
+        "extraction": {
+          "agent": "bin-concept-desk",
+          "model": null,
+          "tool": "mode1.certify"
+        },
+        "firstPartyAttestation": true,
+        "origin_kind": "first-party-attestation",
+        "privateInfluenced": true,
+        "trust_state": "supported"
+      },
+      "fact": true,
+      "fam": "support",
+      "from": "n.evidence",
+      "id": "e.sourced",
+      "p": {},
+      "predictions": [],
+      "status": "certified",
+      "to": "n.company",
+      "trust": "Saved",
+      "trustState": "Saved",
+      "v": "SOURCED_FROM"
+    }
+  ],
+  "erdSha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
+  "erdSource": "concepts/bin-concept-desk/inputs/erd.graph.json",
+  "events": [
+    "CutoffSet",
+    "Compiled",
+    "Committed"
+  ],
+  "forbidden": "AVERAGE,WRITE_PUBLIC",
+  "graphSchemaHash": "sha256:2acbb2069350ca991f1e8629cace9db92424fa843d30ef8f0721fe7e825f774e",
+  "kind": "tracn.desk.graph",
+  "lineup": {
+    "bans": [],
+    "gaps": [
+      "n.gap"
+    ],
+    "omit": [
+      "n.model",
+      "n.person"
+    ],
+    "spine": [
+      "e.states"
+    ],
+    "support": [
+      "e.sourced"
+    ]
+  },
+  "nodes": [
+    {
+      "certificates": [
+        {
+          "id": "cert-50d9be067026b67c",
+          "path": "certificates/cert-50d9be067026b67c.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "collapse": "company issuerId desk-company",
+      "contract": {
+        "extraction": {
+          "agent": "bin-concept-desk",
+          "model": null,
+          "tool": "mode1.certify"
+        },
+        "firstPartyAttestation": true,
+        "origin_kind": "first-party-attestation",
+        "privateInfluenced": true,
+        "trust_state": "supported"
+      },
+      "fact": true,
+      "fam": "pointer",
+      "id": "n.company",
+      "key": "company issuerId desk-company",
+      "kind": "company",
+      "name": "n.company",
+      "p": {
+        "issuerId": "company issuerId desk-company",
+        "legalName": "desk-company company",
+        "workingName": "desk-company company"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "id": "cert-4bf171a91e0a0fd6",
+          "path": "certificates/cert-4bf171a91e0a0fd6.json",
+          "provenance": "source",
+          "verdict": "refuted"
+        }
+      ],
+      "collapse": "claim claimRole desk-claim",
+      "contract": {
+        "extraction": {
+          "agent": "bin-concept-desk",
+          "model": null,
+          "tool": "mode1.certify"
+        },
+        "firstPartyAttestation": true,
+        "origin_kind": "first-party-attestation",
+        "privateInfluenced": true,
+        "trust_state": "disputed"
+      },
+      "fact": true,
+      "fam": "fact",
+      "id": "n.claim",
+      "key": "claim claimRole desk-claim",
+      "kind": "claim",
+      "name": "n.claim",
+      "p": {
+        "claimRole": "claim claimRole desk-claim",
+        "numberRefs": [
+          "claim numberRefs 1"
+        ],
+        "wordingNorm": "claim wordingNorm desk-claim"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "id": "cert-2b125698c102f046",
+          "path": "certificates/cert-2b125698c102f046.json",
+          "provenance": "source",
+          "verdict": "certified"
+        },
+        {
+          "id": "cert-5c93bf81f0f9edc6",
+          "path": "certificates/cert-5c93bf81f0f9edc6.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "collapse": "measure measureRole desk-measure~desk-measure measure~year ended 2026-09-30~USD",
+      "contract": {
+        "extraction": {
+          "agent": "bin-concept-desk",
+          "model": null,
+          "tool": "mode1.certify"
+        },
+        "firstPartyAttestation": true,
+        "origin_kind": "first-party-attestation",
+        "privateInfluenced": true,
+        "trust_state": "supported"
+      },
+      "fact": true,
+      "fam": "measurement",
+      "id": "n.measure",
+      "key": "measure measureRole desk-measure~desk-measure measure~year ended 2026-09-30~USD",
+      "kind": "measure",
+      "name": "n.measure",
+      "p": {
+        "absenceCode": "not_seen",
+        "lockId": "measure lockId desk-measure",
+        "measureRole": "measure measureRole desk-measure",
+        "modelId": "measure modelId desk-measure",
+        "name": "desk-measure measure",
+        "period": "year ended 2026-09-30",
+        "unit": "USD",
+        "value": "measure value desk-measure"
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "id": "cert-0372c0460ff0744a",
+          "path": "certificates/cert-0372c0460ff0744a.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "collapse": "3a9a33dfacb6bd7702015dcd0ead12a7ece8ebf5a36f1bb0a810ee11fc6b0f20",
+      "contract": {
+        "extraction": {
+          "agent": "bin-concept-desk",
+          "model": null,
+          "tool": "mode1.certify"
+        },
+        "firstPartyAttestation": true,
+        "origin_kind": "first-party-attestation",
+        "privateInfluenced": true,
+        "trust_state": "supported"
+      },
+      "fact": true,
+      "fam": "evidence",
+      "id": "n.model",
+      "key": "3a9a33dfacb6bd7702015dcd0ead12a7ece8ebf5a36f1bb0a810ee11fc6b0f20",
+      "kind": "model",
+      "name": "n.model",
+      "p": {
+        "locksPrice": "model locksPrice desk-model",
+        "sha256": "3a9a33dfacb6bd7702015dcd0ead12a7ece8ebf5a36f1bb0a810ee11fc6b0f20",
+        "version": "model version desk-model"
+      },
+      "predictions": [
+        {
+          "id": "pred-831b5d20f875bd7e",
+          "path": "predictions/pred-831b5d20f875bd7e.json",
+          "status": "uncertified"
+        }
+      ],
+      "share": "profile-only",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "id": "cert-69e562edae1137aa",
+          "path": "certificates/cert-69e562edae1137aa.json",
+          "provenance": "core",
+          "verdict": "certified"
+        },
+        {
+          "id": "cert-c9ce3cd18d39fc01",
+          "path": "certificates/cert-c9ce3cd18d39fc01.json",
+          "provenance": "source",
+          "verdict": "certified"
+        }
+      ],
+      "collapse": "filingUri:desk-evidence",
+      "contract": {
+        "extraction": {
+          "agent": "bin-concept-desk",
+          "model": null,
+          "tool": "mode1.certify"
+        },
+        "firstPartyAttestation": true,
+        "origin_kind": "first-party-attestation",
+        "privateInfluenced": true,
+        "trust_state": "supported"
+      },
+      "fact": true,
+      "fam": "pointer",
+      "id": "n.evidence",
+      "key": "filingUri:desk-evidence",
+      "kind": "evidence",
+      "name": "n.evidence",
+      "p": {
+        "coverage": "proposal",
+        "fetchedAt": "2026-09-30",
+        "filingDate": "2026-09-30",
+        "filingUri": "filingUri:desk-evidence",
+        "origin": "tracn",
+        "page": "3",
+        "sha256": "afc8ad872494ea277c1945496b307b9669de78ee7d8a88ae2bf030844e5a4dbf",
+        "sourceId": "bcd33b403fd0efb68e2f2782",
+        "url": "https://example.org/desk/record"
+      },
+      "predictions": [],
+      "share": "pointer",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "id": "cert-8c4c4d0b0167018b",
+          "path": "certificates/cert-8c4c4d0b0167018b.json",
+          "provenance": "source",
+          "verdict": "inconclusive"
+        }
+      ],
+      "collapse": "desk-person person",
+      "contract": {
+        "extraction": {
+          "agent": "bin-concept-desk",
+          "model": null,
+          "tool": "mode1.certify"
+        },
+        "firstPartyAttestation": true,
+        "origin_kind": "first-party-attestation",
+        "privateInfluenced": true,
+        "trust_state": "open"
+      },
+      "fact": false,
+      "fam": "fact",
+      "id": "n.person",
+      "key": "desk-person person",
+      "kind": "person",
+      "name": "n.person",
+      "p": {
+        "channelLock": "person channelLock desk-person",
+        "displayName": "desk-person person"
+      },
+      "predictions": [],
+      "share": "profile-only",
+      "status": "inconclusive",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "id": "cert-7b80b56839c4f188",
+          "path": "certificates/cert-7b80b56839c4f188.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "collapse": "915dfae7-6e7c-53ca-a65d-4dcf0893db8b",
+      "contract": {
+        "extraction": {
+          "agent": "bin-concept-desk",
+          "model": null,
+          "tool": "mode1.certify"
+        },
+        "firstPartyAttestation": true,
+        "origin_kind": "first-party-attestation",
+        "privateInfluenced": true,
+        "trust_state": "supported"
+      },
+      "fact": true,
+      "fam": "fact",
+      "id": "n.process",
+      "key": "room-desk-process",
+      "kind": "process",
+      "name": "n.process",
+      "p": {
+        "asOf": "2026-09-30",
+        "audience": "the owner",
+        "cutoff": "2026-09-30",
+        "sourceRegister": [
+          "process sourceRegister 1"
+        ]
+      },
+      "predictions": [],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Saved",
+      "trustState": "Saved"
+    },
+    {
+      "certificates": [
+        {
+          "id": "cert-52ab4c156f54d8e4",
+          "path": "certificates/cert-52ab4c156f54d8e4.json",
+          "provenance": "core",
+          "verdict": "certified"
+        }
+      ],
+      "collapse": "not_seen",
+      "contract": {
+        "extraction": {
+          "agent": "bin-concept-desk",
+          "model": null,
+          "tool": "mode1.certify"
+        },
+        "firstPartyAttestation": true,
+        "origin_kind": "first-party-attestation",
+        "privateInfluenced": true,
+        "trust_state": "open"
+      },
+      "fact": true,
+      "fam": "gap",
+      "id": "n.gap",
+      "key": "not_seen",
+      "kind": "gap",
+      "name": "n.gap",
+      "p": {
+        "absenceCode": "not_seen",
+        "items": [
+          "gap items 1"
+        ]
+      },
+      "predictions": [
+        {
+          "id": "pred-831b5d20f875bd7e",
+          "path": "predictions/pred-831b5d20f875bd7e.json",
+          "status": "uncertified"
+        }
+      ],
+      "share": "workspace",
+      "status": "certified",
+      "trust": "Absence",
+      "trustState": "Absence"
+    }
+  ],
+  "packetSchemaHash": "sha256:e75154fb5e4e23a5a0d7c27167bcebfcc0a17c7990aebd89728bc0245bc766a3",
+  "packetSchemaId": "tracn.desk.face",
+  "pcvc": {
+    "coverage": "proposal",
+    "savedWrites": 0
+  },
+  "probesCatalogHash": "sha256:f85442e233cc3efebf08eaeafede2cb89b698a5a1b6f67e72763138d7e040b92",
+  "profileId": "p-owner",
+  "provenance": {
+    "findings": {
+      "none": 28,
+      "owner": 0,
+      "tracn": 0
+    },
+    "sources": {
+      "owner": 3,
+      "tracn": 0
+    }
+  },
+  "roomId": "915dfae7-6e7c-53ca-a65d-4dcf0893db8b",
+  "rule": "fact is true only for status certified or simulated (a verified, current-graph Mode 1 certificate). generated is never a fact. trustState is the fixture room's compiled trust (Saved | Draft | Needs evidence | Absence). contract carries the production fields (origin_kind, trust_state, firstPartyAttestation, extraction, privateInfluenced); see docs/pcvc/PROVENANCE-REMAP.md.",
+  "specVersion": 2,
+  "usefulness": {
+    "backed": 9,
+    "backed_vs_generated": 1.0,
+    "certificates_used": 12,
+    "counts": {
+      "certified": 9,
+      "generated": 0,
+      "inconclusive": 1,
+      "none": 0,
+      "refuted": 1,
+      "simulated": 0
+    },
+    "edges": 3,
+    "generated_only": 0,
+    "generated_share": 0.0,
+    "ignored_other_app": 0,
+    "nodes": 8,
+    "predictions_used": 1,
+    "rejected": 0,
+    "total_elements": 11,
+    "usefulness": 0.8181818181818182
+  }
+}

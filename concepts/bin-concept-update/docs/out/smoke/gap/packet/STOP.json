@@ -1,0 +1,39 @@
+{
+  "contentHash": "sha256:11f47f0bf1ef5e43c2b85339f2f1c5c6516411500ed67e72549778021acdda55",
+  "kind": "tracn.update-stop",
+  "period": "2026-Q3",
+  "readiness": {
+    "blockers": [
+      "slot.10_cash.cash: n.kpi.q3.cash is Needs evidence (inconclusive cert-803cd8895f851564)",
+      "slot.12_runway.runway: n.kpi.q3.runway is Needs evidence (inconclusive cert-b43e8075465b3bfb)",
+      "slot.13_rollforward.rollforward: e.rf.q3 is Needs evidence (refuted cert-91e4f9a967295d16)"
+    ],
+    "crossCheck": {
+      "checked": 18,
+      "matched": 18,
+      "mismatches": [],
+      "rule": "every canvas p.value equals the value its p.lockId claim certified (exact cents, tenths, counts)"
+    },
+    "downgraded": [
+      "n.kpi.q3.cash",
+      "n.kpi.q3.runway",
+      "e.mi.q3.cash",
+      "e.mi.q3.runway",
+      "e.src.q3.cash",
+      "e.der.q3.runway.q3.cash",
+      "e.der.q3.runway.q3.burn",
+      "e.rf.q3",
+      "e.r.st.runway"
+    ],
+    "gate": "blocked",
+    "ratio": 0.824,
+    "required": 17,
+    "requiredResolved": 14,
+    "unverifiableChecks": [
+      "check.stated.cash (2026-Q3)",
+      "check.stated.runway (2026-Q3)"
+    ]
+  },
+  "rule": "No packet is sealed while a required slot is not Saved or Absence, or a contradiction is unacknowledged. Nothing is averaged or guessed to get past the gate.",
+  "status": "stopped"
+}

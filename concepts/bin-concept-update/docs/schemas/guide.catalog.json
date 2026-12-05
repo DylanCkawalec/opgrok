@@ -1,0 +1,599 @@
+{
+  "kind": "tracn.update.guide",
+  "cards": [
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "issuerId (slug) + legal name",
+      "example": "ferrow-systems / Ferrow Systems Inc.",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "Which company is this update about?",
+      "ownerTypes": "issuerId on company via REPORTS",
+      "pitfalls": [
+        "re-typing the legal name differently from the VDR artifact"
+      ],
+      "prompt": "Company",
+      "required": true,
+      "rules": [
+        "one issuer per room",
+        "carried from memory, confirmed by the owner"
+      ],
+      "slot": "slot.01_company.issuer",
+      "whoMoves": "owner",
+      "doneWhen": "issuerId on company via REPORTS",
+      "why": "Everything else hangs off the issuer; it is carried from the sealed VDR room."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "YYYY-QN or YYYY-MM",
+      "example": "2026-Q3 (quarterly) or 2026-09 (monthly)",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "Which period does this update cover?",
+      "ownerTypes": "periodId on period via REPORTS",
+      "pitfalls": [
+        "reporting a quarter whose last month is still open"
+      ],
+      "prompt": "Period",
+      "required": true,
+      "rules": [
+        "the period's months must be closed in the ledger",
+        "the prior period is the last sealed update"
+      ],
+      "slot": "slot.02_period.period",
+      "whoMoves": "owner",
+      "doneWhen": "periodId on period via REPORTS",
+      "why": "Every KPI is measured in exactly one period; the gate reads the period's closed months."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "monthly | quarterly",
+      "example": "monthly while the seed is fresh",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "How often do you update investors?",
+      "ownerTypes": "cadence on process via GATES (monthly | quarterly)",
+      "pitfalls": [
+        "mixing a monthly prior with a quarterly current"
+      ],
+      "prompt": "Cadence",
+      "required": true,
+      "rules": [
+        "changing cadence opens a new room; sealed packets are never re-bucketed"
+      ],
+      "slot": "slot.03_cadence.cadence",
+      "whoMoves": "owner",
+      "doneWhen": "cadence on process via GATES (monthly | quarterly)",
+      "why": "Cadence decides the buckets (quarter or month) and the growth metric (QoQ or MoM)."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "YYYY-MM-DD",
+      "example": "2026-10-02",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "What is the cut-off date?",
+      "ownerTypes": "cutoff on process via GATES",
+      "pitfalls": [
+        "attaching a late bank export and expecting it to count"
+      ],
+      "prompt": "Cut-off",
+      "required": true,
+      "rules": [
+        "one cut-off per room; it is the only clock"
+      ],
+      "slot": "slot.04_cutoff.cutoff",
+      "whoMoves": "owner",
+      "doneWhen": "cutoff on process via GATES",
+      "why": "Nothing dated or observed after the cut-off may lock a figure (m2.cutoff.gate)."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "investors_of_record | lp_rollup",
+      "example": "investors_of_record",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "Who receives the packet?",
+      "ownerTypes": "audience on process (investors_of_record | lp_rollup)",
+      "pitfalls": [
+        "sending founder-only blockers to investors"
+      ],
+      "prompt": "Audience",
+      "required": true,
+      "rules": [
+        "views are derived from role x section; there is no share toggle"
+      ],
+      "slot": "slot.05_audience.audience",
+      "whoMoves": "owner",
+      "doneWhen": "audience on process (investors_of_record | lp_rollup)",
+      "why": "The audience decides which role views are written."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "USD from the billing export",
+      "example": "$163,400",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "What was MRR at period end?",
+      "ownerTypes": "kpi mrr Saved via SOURCED_FROM billing export",
+      "pitfalls": [
+        "counting signed-not-live contracts"
+      ],
+      "prompt": "MRR at period end",
+      "required": true,
+      "rules": [
+        "live contracts only",
+        "one row per month in the ledger"
+      ],
+      "slot": "slot.06_mrr.mrr",
+      "whoMoves": "owner",
+      "doneWhen": "kpi mrr Saved via SOURCED_FROM billing export",
+      "why": "MRR is the base of ARR and growth."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "USD, derived",
+      "example": "$1,960,800",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "What is ARR?",
+      "ownerTypes": "kpi arr Saved via DERIVED_FROM mrr",
+      "pitfalls": [
+        "contracted ARR printed as ARR (the VDR contradiction)"
+      ],
+      "prompt": "ARR (12 x MRR)",
+      "required": true,
+      "rules": [
+        "derived by update.kpi.growth (C-UK3)"
+      ],
+      "slot": "slot.07_arr.arr",
+      "whoMoves": "owner",
+      "doneWhen": "kpi arr Saved via DERIVED_FROM mrr",
+      "why": "One definition across rooms: 12 x live MRR."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "USD, sum of monthly GL revenue",
+      "example": "$498,800",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "What revenue did you recognise this period?",
+      "ownerTypes": "kpi revenue Saved via SOURCED_FROM GL close",
+      "pitfalls": [
+        "using bookings or cash collected"
+      ],
+      "prompt": "Revenue for the period",
+      "required": true,
+      "rules": [
+        "sum of the period's months"
+      ],
+      "slot": "slot.08_revenue.revenue",
+      "whoMoves": "owner",
+      "doneWhen": "kpi revenue Saved via SOURCED_FROM GL close",
+      "why": "Revenue is the GL figure, not MRR."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "percent, tenths, half away from zero",
+      "example": "15.2% QoQ",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "How fast did MRR grow?",
+      "ownerTypes": "kpi growth Saved via DERIVED_FROM mrr (two periods) or absenceCode no_prior_period",
+      "pitfalls": [
+        "annualising a monthly rate"
+      ],
+      "prompt": "MRR growth (QoQ, or MoM in a monthly room)",
+      "required": false,
+      "rules": [
+        "needs the prior period's MRR, else absenceCode no_prior_period"
+      ],
+      "slot": "slot.09_growth.growth",
+      "whoMoves": "owner",
+      "doneWhen": "kpi growth Saved via DERIVED_FROM mrr (two periods) or absenceCode no_prior_period",
+      "why": "Growth is the headline investors compare across updates."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "USD from the bank statement",
+      "example": "$4,802,900",
+      "helperMay": "return a public pointer as Draft",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "How much cash is in the bank at period end?",
+      "ownerTypes": "kpi cash Saved via SOURCED_FROM bank statement",
+      "pitfalls": [
+        "using implied cash from flows"
+      ],
+      "prompt": "Bank cash at period end",
+      "required": true,
+      "rules": [
+        "bank closing balance only",
+        "missing statement -> Needs evidence (gap shelf)"
+      ],
+      "slot": "slot.10_cash.cash",
+      "whoMoves": "owner",
+      "doneWhen": "kpi cash Saved via SOURCED_FROM bank statement",
+      "why": "Cash and burn give runway; the bank statement is the figure of record."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "USD per month, T3M mean",
+      "example": "$289,033.33",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "What is net burn?",
+      "ownerTypes": "kpi burn Saved via SOURCED_FROM bank flows; definition printed",
+      "pitfalls": [
+        "including the round wire as negative burn"
+      ],
+      "prompt": "Net burn (T3M mean)",
+      "required": true,
+      "rules": [
+        "operating net burn: disbursements minus collections, financing excluded"
+      ],
+      "slot": "slot.11_burn.burn",
+      "whoMoves": "owner",
+      "doneWhen": "kpi burn Saved via SOURCED_FROM bank flows; definition printed",
+      "why": "Burn is the denominator of runway."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "months, floored to a tenth",
+      "example": "16.6 months",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "How many months of runway?",
+      "ownerTypes": "kpi runway Saved via DERIVED_FROM cash and burn, or absenceCode default_alive",
+      "pitfalls": [
+        "a founder estimate ('about 18 months')"
+      ],
+      "prompt": "Runway (months)",
+      "required": true,
+      "rules": [
+        "bank cash / T3M burn",
+        "burn <= 0 -> absenceCode default_alive"
+      ],
+      "slot": "slot.12_runway.runway",
+      "whoMoves": "owner",
+      "doneWhen": "kpi runway Saved via DERIVED_FROM cash and burn, or absenceCode default_alive",
+      "why": "The number investors ask about first."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "ties | residual | unverifiable",
+      "example": "ties",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "Does cash roll forward from the last period?",
+      "ownerTypes": "ROLLS_FORWARD current cash -> prior cash with zero residual",
+      "pitfalls": [
+        "plugging a residual"
+      ],
+      "prompt": "Cash roll-forward ties",
+      "required": true,
+      "rules": [
+        "close = open + collections - disbursements + financing"
+      ],
+      "slot": "slot.13_rollforward.rollforward",
+      "whoMoves": "owner",
+      "doneWhen": "ROLLS_FORWARD current cash -> prior cash with zero residual",
+      "why": "A zero residual proves the flows and balances agree."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "count from the HRIS export",
+      "example": "22",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "How many people at period end?",
+      "ownerTypes": "kpi headcount Saved via SOURCED_FROM HRIS export",
+      "pitfalls": [
+        "counting signed offers"
+      ],
+      "prompt": "Headcount",
+      "required": true,
+      "rules": [
+        "FTE at the last day of the period"
+      ],
+      "slot": "slot.14_headcount.headcount",
+      "whoMoves": "owner",
+      "doneWhen": "kpi headcount Saved via SOURCED_FROM HRIS export",
+      "why": "Headcount explains burn."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "count from the CRM export",
+      "example": "67",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "How many paying customers?",
+      "ownerTypes": "kpi customers Saved via SOURCED_FROM CRM export, or Needs evidence on the gap shelf",
+      "pitfalls": [
+        "counting pilots as customers"
+      ],
+      "prompt": "Customers",
+      "required": false,
+      "rules": [
+        "missing export -> Needs evidence on the gap shelf"
+      ],
+      "slot": "slot.15_customers.customers",
+      "whoMoves": "owner",
+      "doneWhen": "kpi customers Saved via SOURCED_FROM CRM export, or Needs evidence on the gap shelf",
+      "why": "Logo count backs the growth story."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "percent or absenceCode not_tracked",
+      "example": "Absence not_tracked",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "What is net revenue retention?",
+      "ownerTypes": "kpi nrr Saved or absenceCode not_tracked",
+      "pitfalls": [
+        "inventing a cohort number"
+      ],
+      "prompt": "Net revenue retention",
+      "required": false,
+      "rules": [
+        "a typed Absence is a complete answer"
+      ],
+      "slot": "slot.16_nrr.nrr",
+      "whoMoves": "owner",
+      "doneWhen": "kpi nrr Saved or absenceCode not_tracked",
+      "why": "NRR shows expansion; many seed companies do not track it yet."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "RECONCILES or CONTRADICTS per sealed KPI",
+      "example": "sealed Q2 cash $5,762,000 vs bank $5,749,500 (CONTRADICTS, acknowledged)",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "Do the figures in your last sealed update still hold?",
+      "ownerTypes": "every sealed prior KPI RECONCILES or CONTRADICTS its restated ledger figure",
+      "pitfalls": [
+        "silently correcting the old number"
+      ],
+      "prompt": "Reconciliation to the last sealed update",
+      "required": true,
+      "rules": [
+        "a sealed figure is never edited",
+        "a restatement prints both figures and the delta"
+      ],
+      "slot": "slot.17_prior.reconcile",
+      "whoMoves": "owner",
+      "doneWhen": "every sealed prior KPI RECONCILES or CONTRADICTS its restated ledger figure",
+      "why": "Investors remember the last packet; a changed figure must show both values."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "RECONCILES or CONTRADICTS per VDR KPI",
+      "example": "VDR ARR $1,560,000 vs ledger $1,488,000 (CONTRADICTS)",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "Do the figures still match the sealed VDR room?",
+      "ownerTypes": "every VDR KPI RECONCILES or CONTRADICTS the ledger at the VDR as-of",
+      "pitfalls": [
+        "comparing different definitions without saying so"
+      ],
+      "prompt": "Reconciliation to the VDR packet",
+      "required": true,
+      "rules": [
+        "compare at the VDR as-of date"
+      ],
+      "slot": "slot.18_vdr.reconcile",
+      "whoMoves": "owner",
+      "doneWhen": "every VDR KPI RECONCILES or CONTRADICTS the ledger at the VDR as-of",
+      "why": "The round was priced on the VDR figures."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "one owner acknowledgement per CONTRADICTS edge",
+      "example": "4 of 4 acknowledged",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "Have you acknowledged every contradiction?",
+      "ownerTypes": "every CONTRADICTS edge carries an owner acknowledgement; both figures print",
+      "pitfalls": [
+        "averaging the two figures to make it go away"
+      ],
+      "prompt": "Every contradiction acknowledged",
+      "required": true,
+      "rules": [
+        "only full_owner may acknowledge"
+      ],
+      "slot": "slot.19_conflicts.acknowledged",
+      "whoMoves": "owner",
+      "doneWhen": "every CONTRADICTS edge carries an owner acknowledgement; both figures print",
+      "why": "An unacknowledged contradiction stops the packet."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "dated list",
+      "example": "2026-08-14 SOC 2 Type I report issued",
+      "helperMay": "return a public pointer as Draft",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "What happened this period?",
+      "ownerTypes": "milestone date on milestone via OCCURRED_IN",
+      "pitfalls": [
+        "future plans written as milestones"
+      ],
+      "prompt": "Key milestones",
+      "required": false,
+      "rules": [
+        "dated inside the period"
+      ],
+      "slot": "slot.20_milestones.milestones",
+      "whoMoves": "owner",
+      "doneWhen": "milestone date on milestone via OCCURRED_IN",
+      "why": "Milestones give the figures context."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "typed ask with lifecycle",
+      "example": "heads of ops at regional grocery fleets (carried from 2026-Q2)",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "Who should investors introduce you to?",
+      "ownerTypes": "ask type intro via ASKS",
+      "pitfalls": [
+        "an ask with no target"
+      ],
+      "prompt": "Ask: introductions",
+      "required": false,
+      "rules": [
+        "lifecycle open | in_progress | fulfilled | withdrawn | carried"
+      ],
+      "slot": "slot.21_asks.intro",
+      "whoMoves": "owner",
+      "doneWhen": "ask type intro via ASKS",
+      "why": "Intros are the most-used investor help."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "typed ask with lifecycle",
+      "example": "VP Sales, mid-market logistics",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "Which hire can investors help with?",
+      "ownerTypes": "ask type hire via ASKS",
+      "pitfalls": [
+        "re-asking a fulfilled ask"
+      ],
+      "prompt": "Ask: hires",
+      "required": false,
+      "rules": [
+        "close with closed_in and an outcome"
+      ],
+      "slot": "slot.22_asks.hire",
+      "whoMoves": "owner",
+      "doneWhen": "ask type hire via ASKS",
+      "why": "Investors' networks fill senior roles."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "typed ask with lifecycle",
+      "example": "SOC 2 Type II auditor reference (in progress)",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "What other help do you need?",
+      "ownerTypes": "ask type help via ASKS",
+      "pitfalls": [
+        "vague asks ('any help welcome')"
+      ],
+      "prompt": "Ask: help",
+      "required": false,
+      "rules": [
+        "one ask per need"
+      ],
+      "slot": "slot.23_asks.help",
+      "whoMoves": "owner",
+      "doneWhen": "ask type help via ASKS",
+      "why": "A specific ask gets a specific answer."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "sentences that cite Saved nodes",
+      "example": "MRR reached $163,400 [n.kpi.q3.mrr].",
+      "helperMay": "draft prose that quotes certified nodes",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "What went well?",
+      "ownerTypes": "sentences pass numerals.scan: every figure quotes a cited Saved node",
+      "pitfalls": [
+        "a figure in prose with no citation"
+      ],
+      "prompt": "Highlights (prose)",
+      "required": false,
+      "rules": [
+        "a helper may draft; numerals.scan keeps only sentences whose figures quote a cited Saved node"
+      ],
+      "slot": "slot.24_narrative.highlights",
+      "whoMoves": "helper drafts, owner keeps",
+      "doneWhen": "sentences pass numerals.scan: every figure quotes a cited Saved node",
+      "why": "Prose makes the figures readable."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "sentences that cite Saved nodes",
+      "example": "Burn rose with two senior hires [n.kpi.q3.burn].",
+      "helperMay": "draft prose that quotes certified nodes",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "What went badly?",
+      "ownerTypes": "sentences pass numerals.scan: every figure quotes a cited Saved node",
+      "pitfalls": [
+        "hedge words such as roughly or approximately"
+      ],
+      "prompt": "Lowlights (prose)",
+      "required": false,
+      "rules": [
+        "same numerals.scan rule"
+      ],
+      "slot": "slot.25_narrative.lowlights",
+      "whoMoves": "helper drafts, owner keeps",
+      "doneWhen": "sentences pass numerals.scan: every figure quotes a cited Saved node",
+      "why": "Investors trust founders who report lowlights."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "question + answer quoting room-notes bytes",
+      "example": "q.burn answered 2026-Q3",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "What did investors ask, and what did you answer?",
+      "ownerTypes": "each question answered once via ANSWERS, or open",
+      "pitfalls": [
+        "answering the same question again in a later update"
+      ],
+      "prompt": "Investor questions",
+      "required": false,
+      "rules": [
+        "Type A questions are in-room; answers cite nodes"
+      ],
+      "slot": "slot.26_questions.questions",
+      "whoMoves": "owner",
+      "doneWhen": "each question answered once via ANSWERS, or open",
+      "why": "Answer once; the room remembers."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "per-fund roll-up of certified KPIs",
+      "example": "Larkspur Seed Fund I: cash $4,802,900 (Saved), GP mark Absence not_marked",
+      "helperMay": "return a public pointer as Draft",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "What does each LP's report row say?",
+      "ownerTypes": "certified KPIs ROLLS_UP into the LP row; fund marks stay Absence until the GP locks them",
+      "pitfalls": [
+        "deriving a fair value from ARR multiples"
+      ],
+      "prompt": "LP roll-up row",
+      "required": false,
+      "rules": [
+        "fund marks are the GP's, never derived"
+      ],
+      "slot": "slot.27_lp.rollup",
+      "whoMoves": "owner",
+      "doneWhen": "certified KPIs ROLLS_UP into the LP row; fund marks stay Absence until the GP locks them",
+      "why": "Funds report this company to their LPs."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "source id + sha256 + origin",
+      "example": "ferrow-ledger sha256:... locked by full_owner",
+      "helperMay": "none",
+      "helperMayNot": "write a number, a Saved value, or edit a sealed figure",
+      "oneLine": "Where did every figure come from?",
+      "ownerTypes": "every source pinned by sha256; ledger locked by the owner",
+      "pitfalls": [
+        "an unpinned spreadsheet link"
+      ],
+      "prompt": "Source register",
+      "required": true,
+      "rules": [
+        "every source pinned by sha256"
+      ],
+      "slot": "slot.28_sources.register",
+      "whoMoves": "owner",
+      "doneWhen": "every source pinned by sha256; ledger locked by the owner",
+      "why": "A stranger must be able to re-check the packet."
+    }
+  ]
+}

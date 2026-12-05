@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tracn.update.question.v1",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^q\\.[a-z0-9_]+$"
+    },
+    "node": {
+      "type": "string",
+      "pattern": "^n\\.[a-z0-9_.]+$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "askedBy": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "open",
+        "answered"
+      ]
+    },
+    "answer": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "firstAnswered": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "remembered": {
+      "type": "boolean"
+    },
+    "cites": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^n\\.[a-z0-9_.]+$"
+      }
+    },
+    "citesResolve": {
+      "type": "boolean"
+    },
+    "trustState": {
+      "enum": [
+        "Saved",
+        "Draft",
+        "Needs evidence",
+        "Absence"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "node",
+    "status",
+    "text",
+    "trustState"
+  ],
+  "additionalProperties": true,
+  "title": "Investor question (Type A, in-room)",
+  "description": "Asked inside the room about a node already on the canvas. Answered once by the owner (or an MCP client acting for them) and remembered: the next packet carries the answer instead of asking again. A figure in an answer must cite a Saved node.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "answered"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "answer",
+          "firstAnswered"
+        ],
+        "properties": {
+          "answer": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

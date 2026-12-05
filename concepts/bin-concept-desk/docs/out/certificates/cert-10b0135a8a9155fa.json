@@ -1,0 +1,90 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-10b0135a8a9155fa",
+  "claim": {
+    "claim_id": "desk.c10.average-refused",
+    "text": "The desk ban scan refuses an AVERAGE edge (consensus is a sourced measure or Absence, never a blend)",
+    "kind": "rule_holds"
+  },
+  "erd": {
+    "graph": "tracn.desk",
+    "graph_source": "concepts/bin-concept-desk/inputs/erd.graph.json",
+    "graph_sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
+    "entity_ids": [],
+    "relation_ids": [
+      "e.gates"
+    ]
+  },
+  "intake": {
+    "intake_id": "desk-intake-001",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:bc75f678864e50f7aefea50d19e6cc4c71bd633c8520e4216fb8562bc6834799"
+  },
+  "source": {
+    "kind": "system",
+    "id": "app-definition:desk",
+    "uri": "../docs",
+    "version": "canonical",
+    "sha256": "sha256:8e033b449ce7cf6e9c9418caeed2ba35b20dc7a9d387c1b705f213b415358bff"
+  },
+  "binary": {
+    "name": "bin-concept-desk",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "a100e78262f3d66f908e8f66eba32de6db362c27-dirty",
+    "content_hash": "sha256:aad7a0f4900bcdf90053610d350b0d89629123b2f317c4fdd54c479cc94fcde8"
+  },
+  "method": {
+    "id": "rule_holds.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "1 ERD id(s) resolve in tracn.desk",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "mode2.call",
+        "detail": "m2.ban.scan 0.1.0 -> Fail sha256:6c2d4641cea36afe3d751a2e77acc20c41fc1a93ab4217de89b4a77dceb30d9f",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "verdict.compare",
+        "detail": "m2.ban.scan gave FAIL, expected FAIL",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "constraint.compare",
+        "detail": "expected failing {\"C-BN1\"}; failing {\"C-BN1\"}",
+        "ok": true
+      }
+    ],
+    "mode2_calls": [
+      {
+        "circuit_id": "m2.ban.scan",
+        "circuit_version": "0.1.0",
+        "envelope_hash": "sha256:6c2d4641cea36afe3d751a2e77acc20c41fc1a93ab4217de89b4a77dceb30d9f"
+      }
+    ]
+  },
+  "result": {
+    "circuit": "m2.ban.scan",
+    "expect": "FAIL",
+    "failing": [
+      "C-BN1"
+    ],
+    "findings": 1,
+    "verdict": "FAIL"
+  },
+  "verdict": "certified",
+  "provenance": "core",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T20:00:00Z",
+    "source_as_of": ""
+  },
+  "certificate_sha256": "sha256:e9fcc2f8cc52367482daeb96768b15efaff47cdff3ad0e76a975f4b9f1ed77ec"
+}

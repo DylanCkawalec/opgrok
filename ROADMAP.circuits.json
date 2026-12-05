@@ -1,0 +1,803 @@
+{
+  "spec": "supergrok-tracn.roadmap.v1",
+  "title": "supergrok-tracn \u2014 local binary roadmap",
+  "description": "Each row is one binary circuit: a single context tool for agents, held in a measurable view (typed envelope). Facts come only from Mode 1 certificates (system, pinned source, or deterministic simulation). Mode 3 output is labeled `generated` and is never a fact; on Linux Mode 3 is structure only (dry-run bodies and recorded replay fixtures, never a live xAI call). Each app concept lives in `concepts/bin-concept-<app>/`; Mode 4 checks it against the sealed, read-only APPENDIX baseline and ends in a report. Machine-readable source: `ROADMAP.circuits.json`; routing: `modes/ROUTING.json`; constraints: `proofs/CONSTRAINTS.json`.",
+  "legend": {
+    "implemented": "builds, has tests, ran on this box",
+    "skeleton": "builds and is unit-tested; the external path (live xAI, macOS only / HTTP) has not been exercised",
+    "planned": "named and routed, no code yet",
+    "legacy": "v1.0.0 factory binary; not a Mode 1/2/3/4 circuit yet (generated harnesses run dry on Linux; live only in a macOS build)",
+    "runtime_checked": "checked on each run's data only",
+    "lean_stated": "a Lean statement exists in proofs/ but has NOT been machine-checked (Lean is not installed here)",
+    "none": "no formal statement"
+  },
+  "circuits": [
+    {
+      "id": "m1.intake.certify",
+      "mode": "mode1",
+      "status": "implemented",
+      "binary": "opgrok-m1 certify",
+      "inputs": [
+        "intake digest (supergrok-tracn.intake.v1)",
+        "feeds.json (sha256-pinned datasets)",
+        "ERD graph.json"
+      ],
+      "outputs": [
+        "certificates/<cert-id>.json",
+        "envelopes/m1.intake.certify-*.json",
+        "INDEX.json"
+      ],
+      "provenance": [
+        "core",
+        "source",
+        "simulated"
+      ],
+      "proof": [
+        {
+          "constraint": "C-M1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-M2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-F1",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "HTTP feeds (m1.feed.http); claim kinds for collapse keys"
+    },
+    {
+      "id": "m1.trace",
+      "mode": "mode1",
+      "status": "implemented",
+      "binary": "opgrok-m1 trace",
+      "inputs": [
+        "certificate id | prediction id | ERD id",
+        "store"
+      ],
+      "outputs": [
+        "human-readable trace (binary, commit, source hash, steps, Mode 2 calls, reproduce command)"
+      ],
+      "provenance": [],
+      "proof": [
+        {
+          "constraint": "C-C1",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "--json output for the gateway relay"
+    },
+    {
+      "id": "m1.feed.http",
+      "mode": "mode1",
+      "status": "planned",
+      "binary": null,
+      "inputs": [
+        "https URL + expected sha256/ETag"
+      ],
+      "outputs": [
+        "pinned snapshot feeding m1.intake.certify"
+      ],
+      "provenance": [
+        "source"
+      ],
+      "proof": [
+        {
+          "constraint": "C-F1",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "snapshot-then-pin; no AI"
+    },
+    {
+      "id": "m2.graph.validate",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 graph-check",
+      "inputs": [
+        "TRACN room graph.json"
+      ],
+      "outputs": [
+        "envelope: counts, dangling/duplicate/forbidden/lineup arrays, topo order, mermaid"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-G1",
+          "status": "lean_verified"
+        },
+        {
+          "constraint": "C-G2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-G3",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-G4",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-G5",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-G6",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "run over each concept's inputs/erd.graph.json and, read-only, over APPENDIX/<room>/docs/out/graph.json"
+    },
+    {
+      "id": "m2.sim.oscillator",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 simulate",
+      "inputs": [
+        "k, c, x0, v0, dt, steps, error_bound"
+      ],
+      "outputs": [
+        "envelope: regime, samples, max error vs closed form, energy monotonicity"
+      ],
+      "provenance": [
+        "simulated"
+      ],
+      "proof": [
+        {
+          "constraint": "C-S1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-S2",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "template for other simulate-then-bound circuits"
+    },
+    {
+      "id": "m2.erd.usefulness",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 usefulness",
+      "inputs": [
+        "ERD graph.json",
+        "store (certificates + predictions)"
+      ],
+      "outputs": [
+        "envelope: per-element status, usefulness ratios, tagged mermaid ERD"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-U1",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "per-room trend over time"
+    },
+    {
+      "id": "m2.grammar.conform",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: graph vs the app definition (kinds, verbs, ends, record shape, property names, vocabularies)"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-GR1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-GR2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-GR3",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-GR4",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-GR5",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-GR6",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "D-1, D-2, D-5 as rules"
+    },
+    {
+      "id": "m2.graph.collapse",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: nodes missing collapse fields or sharing a collapse key"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-CO1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-CO2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-CO3",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "SCHEMA-ERD-FRONTIER-PLAN defect 7"
+    },
+    {
+      "id": "m2.ban.scan",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: banned verbs/kinds/properties/origins/tokens (catalog + bans.json)"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-BN1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-BN2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-BN3",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-BN4",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-BN5",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-BN6",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "prose-only bans restated in bans.json (A-BANS)"
+    },
+    {
+      "id": "m2.cutoff.gate",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: evidence cutoff present; nothing locked is dated or sourced after it"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-CU1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-CU2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-CU3",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "date-valued properties beyond YYYY-MM-DD strings"
+    },
+    {
+      "id": "m2.lineup.project",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: lineup ids resolve; spine/support/omit/Draft/print rules; printed() projection"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-LP1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-LP2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-LP3",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-LP4",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-LP5",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-LP6",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-LP7",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "D-6 node-vs-edge support"
+    },
+    {
+      "id": "m2.letter.subset",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: pre-render letter lines name only printed nodes/edges"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-LS1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-LS2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-LS3",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "parse letter.pdf text (fixtures ship no line lists)"
+    },
+    {
+      "id": "m2.pack.verify",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: v2 pack: self hash, members, records, tamper fails closed, zip directory, no generated Saved writes; v1 drift as findings"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-PV1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PV2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PV3",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PV4",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PV5",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PV6",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "statementHash normalization once specified"
+    },
+    {
+      "id": "m2.numerals.scan",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: every numeral in node text / letter lines binds to a locked value"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-NU1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-NU2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-NU3",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "A-NUMERAL tokenizer rule"
+    },
+    {
+      "id": "m2.quote.in_bytes",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: quotes occur verbatim in pinned local bytes; quoteHash = sha256(quote)"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-QB1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-QB2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-QB3",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "R1 quote binding for owner files"
+    },
+    {
+      "id": "m2.probe.route",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 suite",
+      "inputs": [
+        "app definition (docs/schemas or docs/10-vdr-tab/contracts, + bans.json)",
+        "graph.json"
+      ],
+      "outputs": [
+        "envelope: \u00a71.8 rung ladder R0-R4 per probe; owner/owner-only probes never reach R2/R4"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-PR1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PR2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PR3",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PR4",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PR5",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "R2 live adapters (S1)"
+    },
+    {
+      "id": "m3.xai.predict",
+      "mode": "mode3",
+      "status": "skeleton",
+      "binary": "opgrok-m3 predict",
+      "inputs": [
+        "m3 request (ERD ids, question, predicted_schema, concept)",
+        "ERD graph.json"
+      ],
+      "outputs": [
+        "concepts/<concept>/docs/out/predictions/<pred-id>.json (generated, uncertified)",
+        "envelope(mode3, staged)"
+      ],
+      "provenance": [
+        "generated"
+      ],
+      "proof": [
+        {
+          "constraint": "C-TB1",
+          "status": "lean_verified"
+        },
+        {
+          "constraint": "C-TB2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-BO1",
+          "status": "lean_verified"
+        },
+        {
+          "constraint": "C-P1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-X1",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "Linux: none (structure only; replay of recorded fixtures). A live run happens only in a macOS build with the owner key, then is compared against a Mode 1 certificate.",
+      "concept": "bin-concept-desk"
+    },
+    {
+      "id": "m3.question-matrix",
+      "mode": "mode3",
+      "status": "planned",
+      "binary": null,
+      "inputs": [
+        "ERD + probe catalog"
+      ],
+      "outputs": [
+        "matrix of generated predictions per (entity, probe)"
+      ],
+      "provenance": [
+        "generated"
+      ],
+      "proof": [],
+      "next": "design inside concepts/bin-concept-desk/docs/schemas/probe-routing.json first (pcvc tags), no code yet",
+      "concept": "bin-concept-desk"
+    },
+    {
+      "id": "concept.desk.build",
+      "mode": "mode1",
+      "status": "implemented",
+      "binary": "bin-concept-desk build",
+      "concept": "bin-concept-desk",
+      "inputs": [
+        "concepts/bin-concept-desk/inputs/{intake.json, feeds.json, datasets/*.csv, erd.graph.json}",
+        "docs/out/predictions/ (Mode 3 replay, if any)"
+      ],
+      "outputs": [
+        "docs/out/{certificates, envelopes, runs, usefulness, INDEX.json, TRACE.txt}",
+        "docs/out pack: graph.json, graph-rag.json, letter.pdf, sources/source.json, CERTIFICATE.json, tamper/graph.json",
+        "docs/{graph.json, letter.pdf, CERTIFICATE.json} root copies"
+      ],
+      "provenance": [
+        "core",
+        "source",
+        "simulated"
+      ],
+      "proof": [
+        {
+          "constraint": "C-M1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PK1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-PK2",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "probe answers -> ERD writes for owner-note routes (route d) as typed records"
+    },
+    {
+      "id": "m4.concept.verify",
+      "mode": "mode4",
+      "status": "implemented",
+      "binary": "opgrok-m4 verify",
+      "concept": null,
+      "inputs": [
+        "concepts/<concept>/ (docs, inputs, crate, CONCEPT.json)",
+        "APPENDIX baseline (read-only)"
+      ],
+      "outputs": [
+        "docs/out/mode4/{READINESS.json, READINESS.md, envelope.json}: per-check pass/fail, doc list with sha256 and APPENDIX target paths, final step 'ready to ask the user'"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-M4-P",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-M4-I",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-M4-Q",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-M4-RO",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "user decides; Mode 4 never copies into APPENDIX"
+    },
+    {
+      "id": "tool.concept.scaffold",
+      "mode": "control-plane",
+      "status": "implemented",
+      "binary": "opgrok-mode-gate concept new|pin|layout",
+      "concept": null,
+      "inputs": [
+        "APPENDIX baseline layout (read-only)",
+        "concepts/bin-concept-template/"
+      ],
+      "outputs": [
+        "concepts/bin-concept-<app>/ with marked stubs + SCAFFOLD-TODO.md"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [],
+      "next": "scaffold the next four rooms (correction, dispute, preprint, prior)"
+    },
+    {
+      "id": "cp.opgrok-sg",
+      "mode": "control-plane",
+      "status": "legacy",
+      "binary": "opgrok-sg",
+      "inputs": [
+        "goal / intent text",
+        "core/skills registry"
+      ],
+      "outputs": [
+        "harness package under core/binaries/<slug>"
+      ],
+      "provenance": [],
+      "proof": [],
+      "next": "split: route/craft are Mode 2-like (local); `run` shells to Python that calls xAI (Mode 3)"
+    },
+    {
+      "id": "cp.opgrok-sg-mcp",
+      "mode": "control-plane",
+      "status": "legacy",
+      "binary": "opgrok-sg-mcp",
+      "inputs": [
+        "registry"
+      ],
+      "outputs": [
+        "skill JSON / tools manifest"
+      ],
+      "provenance": [],
+      "proof": [],
+      "next": "candidate Mode 2 (pure local read)"
+    },
+    {
+      "id": "cp.opgrok-sg-harness",
+      "mode": "control-plane",
+      "status": "legacy",
+      "binary": "opgrok-sg-harness",
+      "inputs": [
+        "goal"
+      ],
+      "outputs": [
+        "generated harness crate (live xAI call only in src/mac_live.rs, macOS only; dry on Linux)"
+      ],
+      "provenance": [],
+      "proof": [],
+      "next": "generated harnesses are Mode 3 in shape; stage them as bin-concepts before promotion"
+    },
+    {
+      "id": "m2.question.conform",
+      "mode": "mode2",
+      "status": "implemented",
+      "binary": "opgrok-m2 question-conform",
+      "inputs": [
+        "docs/schemas/questions.catalog.json (question-callback v1 or v1.1)",
+        "docs/openapi.yaml",
+        "docs/schemas/graph.schema.json",
+        "docs/schemas/probe-routing.json",
+        "inputs/erd.graph.json + inputs/fixtures/questions.tokens.json",
+        "smoke registry (--smoke or inputs/fixtures/smoke.paths.json)"
+      ],
+      "outputs": [
+        "per-check PASS/FAIL (ID, A1-A5, R, E, S), findings, recomputed callback tokens; canonical-JSON report (--out)"
+      ],
+      "provenance": [
+        "core"
+      ],
+      "proof": [
+        {
+          "constraint": "C-QC1",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-QC2",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-QC3",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-QC4",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-QC5",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-QC6",
+          "status": "runtime_checked"
+        },
+        {
+          "constraint": "C-QC7",
+          "status": "runtime_checked"
+        }
+      ],
+      "next": "wrap the report in a Mode 2 envelope and add it to `opgrok-m2 suite`; gate-board column; Cap token fixture, routing links and answer schemas"
+    }
+  ]
+}

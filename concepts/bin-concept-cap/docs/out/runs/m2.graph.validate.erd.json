@@ -1,0 +1,296 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.graph.validate",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.graph.validate.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "source",
+        "type": "string",
+        "required": true,
+        "doc": "path or label of the graph file"
+      },
+      {
+        "name": "source_sha256",
+        "type": "string",
+        "required": true,
+        "doc": "sha256 of the exact bytes validated"
+      },
+      {
+        "name": "bytes",
+        "type": "integer",
+        "required": true,
+        "doc": "size of the input"
+      },
+      {
+        "name": "forbidden_verbs",
+        "type": "array",
+        "required": true,
+        "doc": "verbs that must not appear"
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.graph.validate.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": false,
+        "doc": "graph app id"
+      },
+      {
+        "name": "graph_kind",
+        "type": "string",
+        "required": false,
+        "doc": "graph kind tag"
+      },
+      {
+        "name": "node_count",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "edge_count",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "kinds",
+        "type": "object",
+        "required": true,
+        "doc": "node kind -> count"
+      },
+      {
+        "name": "verbs",
+        "type": "object",
+        "required": true,
+        "doc": "edge verb -> count"
+      },
+      {
+        "name": "trust",
+        "type": "object",
+        "required": true,
+        "doc": "trust value -> count (nodes+edges)"
+      },
+      {
+        "name": "dangling_edges",
+        "type": "array",
+        "required": true,
+        "doc": "edge ids with a missing endpoint"
+      },
+      {
+        "name": "duplicate_ids",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "forbidden_present",
+        "type": "array",
+        "required": true,
+        "doc": "edge ids using a forbidden verb"
+      },
+      {
+        "name": "lineup_unresolved",
+        "type": "array",
+        "required": true,
+        "doc": "lineup ids not in the graph"
+      },
+      {
+        "name": "draft_in_lineup",
+        "type": "array",
+        "required": true,
+        "doc": "Draft ids in spine/support"
+      },
+      {
+        "name": "spine_not_edges",
+        "type": "array",
+        "required": true,
+        "doc": "spine ids that are not edge ids"
+      },
+      {
+        "name": "acyclic",
+        "type": "bool",
+        "required": true,
+        "doc": "informational: edge graph has no cycle"
+      },
+      {
+        "name": "topo_order",
+        "type": "array",
+        "required": true,
+        "doc": "Kahn order (empty when cyclic)"
+      },
+      {
+        "name": "mermaid",
+        "type": "string",
+        "required": true,
+        "doc": "flowchart rendering for the gateway"
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "bytes": 60040,
+    "forbidden_verbs": [
+      "AVERAGE",
+      "CONVERT_SILENT",
+      "ESTIMATE",
+      "RESTATE_SILENT",
+      "TYPE_FD",
+      "VALUE_OPINION",
+      "WRITE_PUBLIC"
+    ],
+    "source": "concepts/bin-concept-cap/inputs/erd.graph.json",
+    "source_sha256": "sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242"
+  },
+  "output": {
+    "acyclic": false,
+    "app": "tracn.cap",
+    "dangling_edges": [],
+    "draft_in_lineup": [],
+    "duplicate_ids": [],
+    "edge_count": 120,
+    "forbidden_present": [],
+    "graph_kind": "tracn.room-graph",
+    "kinds": {
+      "approval": 3,
+      "company": 1,
+      "evidence": 11,
+      "gap": 2,
+      "grant": 5,
+      "holder": 13,
+      "holding": 9,
+      "instrument": 4,
+      "packet": 2,
+      "pool": 1,
+      "question": 8,
+      "round": 1,
+      "scenario": 1,
+      "security_class": 3,
+      "statement": 2,
+      "valuation": 2
+    },
+    "lineup_unresolved": [],
+    "mermaid": "flowchart LR\n  n_ev_409a[\"n.ev.409a<br/>evidence · Saved\"]\n  n_ev_consents[\"n.ev.consents<br/>evidence · Saved\"]\n  n_ev_cap_table_v7[\"n.ev.cap-table-v7<br/>evidence · Saved\"]\n  n_ev_charter[\"n.ev.charter<br/>evidence · Saved\"]\n  n_ev_plan[\"n.ev.plan<br/>evidence · Saved\"]\n  n_ev_exercise_notice_g2[\"n.ev.exercise-notice-g2<br/>evidence · Saved\"]\n  n_ev_instruments[\"n.ev.instruments<br/>evidence · Saved\"]\n  n_ev_ledger_export[\"n.ev.ledger-export<br/>evidence · Saved\"]\n  n_ev_seed_closing[\"n.ev.seed-closing<br/>evidence · Saved\"]\n  n_ev_vdr_artifact[\"n.ev.vdr-artifact<br/>evidence · Saved\"]\n  n_ev_owner_note[\"n.ev.owner-note<br/>evidence · Saved\"]\n  n_company[\"n.company<br/>company · Saved\"]\n  n_class_common[\"n.class.common<br/>security_class · Saved\"]\n  n_class_seed[\"n.class.seed<br/>security_class · Saved\"]\n  n_class_seed1[\"n.class.seed1<br/>security_class · Needs evidence\"]\n  n_h_calder_micro[\"n.h.calder-micro<br/>holder · Saved\"]\n  n_h_cobalt_ridge_ii[\"n.h.cobalt-ridge-ii<br/>holder · Saved\"]\n  n_h_emp_1[\"n.h.emp-1<br/>holder · Saved\"]\n  n_h_emp_2[\"n.h.emp-2<br/>holder · Saved\"]\n  n_h_emp_3[\"n.h.emp-3<br/>holder · Saved\"]\n  n_h_emp_4[\"n.h.emp-4<br/>holder · Saved\"]\n  n_h_emp_5[\"n.h.emp-5<br/>holder · Saved\"]\n  n_h_founder_a[\"n.h.founder-a<br/>holder · Saved\"]\n  n_h_founder_b[\"n.h.founder-b<br/>holder · Saved\"]\n  n_h_harbor_angels_2026[\"n.h.harbor-angels-2026<br/>holder · Saved\"]\n  n_h_juniper_lane[\"n.h.juniper-lane<br/>holder · Saved\"]\n  n_h_larkspur_seed_i[\"n.h.larkspur-seed-i<br/>holder · Saved\"]\n  n_h_oriel_strategic[\"n.h.oriel-strategic<br/>holder · Saved\"]\n  n_hd_calder_micro_seed1[\"n.hd.calder-micro.seed1<br/>holding · Saved\"]\n  n_hd_cobalt_ridge_ii_seed[\"n.hd.cobalt-ridge-ii.seed<br/>holding · Saved\"]\n  n_hd_emp_2_common[\"n.hd.emp-2.common<br/>holding · Saved\"]\n  n_hd_founder_a_common[\"n.hd.founder-a.common<br/>holding · Saved\"]\n  n_hd_founder_b_common[\"n.hd.founder-b.common<br/>holding · Saved\"]\n  n_hd_harbor_angels_2026_seed[\"n.hd.harbor-angels-2026.seed<br/>holding · Saved\"]\n  n_hd_juniper_lane_seed1[\"n.hd.juniper-lane.seed1<br/>holding · Saved\"]\n  n_hd_larkspur_seed_i_seed[\"n.hd.larkspur-seed-i.seed<br/>holding · Saved\"]\n  n_hd_oriel_strategic_seed[\"n.hd.oriel-strategic.seed<br/>holding · Saved\"]\n  n_r_seed[\"n.r.seed<br/>round · Saved\"]\n  n_i_bridge_safe_cobalt[\"n.i.bridge-safe-cobalt<br/>instrument · Saved\"]\n  n_i_note_harbor[\"n.i.note-harbor<br/>instrument · Saved\"]\n  n_i_safe_calder[\"n.i.safe-calder<br/>instrument · Saved\"]\n  n_i_safe_juniper[\"n.i.safe-juniper<br/>instrument · Saved\"]\n  n_pool[\"n.pool<br/>pool · Saved\"]\n  n_g_1[\"n.g.1<br/>grant · Saved\"]\n  n_g_2[\"n.g.2<br/>grant · Saved\"]\n  n_g_3[\"n.g.3<br/>grant · Saved\"]\n  n_g_4[\"n.g.4<br/>grant · Saved\"]\n  n_g_5[\"n.g.5<br/>grant · Saved\"]\n  n_bc_2026_02_01[\"n.bc.2026-02-01<br/>approval · Saved\"]\n  n_bc_2026_05_12[\"n.bc.2026-05-12<br/>approval · Saved\"]\n  n_bc_2026_07_20[\"n.bc.2026-07-20<br/>approval · Saved\"]\n  n_v_409a_1[\"n.v.409a-1<br/>valuation · Saved\"]\n  n_v_409a_2[\"n.v.409a-2<br/>valuation · Saved\"]\n  n_sc_series_a[\"n.sc.series-a<br/>scenario · Draft · omit\"]\n  n_st_cap_table_v7[\"n.st.cap-table-v7<br/>statement · Saved\"]\n  n_st_ledger_row_emp2[\"n.st.ledger-row-emp2<br/>statement · Saved\"]\n  n_pk_cap[\"n.pk.cap<br/>packet · Saved\"]\n  n_pk_vdr[\"n.pk.vdr<br/>packet · Saved\"]\n  n_gap_g5_approval[\"n.gap.g5-approval<br/>gap · Absence\"]\n  n_gap_seed1_pref[\"n.gap.seed1-pref<br/>gap · Needs evidence\"]\n  n_q_issuer[\"n.q.issuer<br/>question · Saved\"]\n  n_q_ledger_lock[\"n.q.ledger_lock<br/>question · Saved\"]\n  n_q_instrument_terms[\"n.q.instrument_terms<br/>question · Saved\"]\n  n_q_pool[\"n.q.pool<br/>question · Saved\"]\n  n_q_valuation_409a[\"n.q.valuation_409a<br/>question · Saved\"]\n  n_q_board_approval[\"n.q.board_approval<br/>question · Needs evidence\"]\n  n_q_contradiction_ack[\"n.q.contradiction_ack<br/>question · Saved\"]\n  n_q_conversion_scenario[\"n.q.conversion_scenario<br/>question · Draft · omit\"]\n  n_class_common -->|SOURCED_FROM| n_ev_charter\n  n_class_seed -->|SOURCED_FROM| n_ev_charter\n  n_h_calder_micro -->|HOLDS| n_hd_calder_micro_seed1\n  n_hd_calder_micro_seed1 -->|OF_CLASS| n_class_seed1\n  n_hd_calder_micro_seed1 -->|ISSUED_IN| n_r_seed\n  n_hd_calder_micro_seed1 -->|SOURCED_FROM| n_ev_instruments\n  n_h_cobalt_ridge_ii -->|HOLDS| n_hd_cobalt_ridge_ii_seed\n  n_hd_cobalt_ridge_ii_seed -->|OF_CLASS| n_class_seed\n  n_hd_cobalt_ridge_ii_seed -->|ISSUED_IN| n_r_seed\n  n_hd_cobalt_ridge_ii_seed -->|SOURCED_FROM| n_ev_seed_closing\n  n_h_emp_2 -->|HOLDS| n_hd_emp_2_common\n  n_hd_emp_2_common -->|OF_CLASS| n_class_common\n  n_hd_emp_2_common -->|SOURCED_FROM| n_ev_exercise_notice_g2\n  n_h_founder_a -->|HOLDS| n_hd_founder_a_common\n  n_hd_founder_a_common -->|OF_CLASS| n_class_common\n  n_hd_founder_a_common -->|SOURCED_FROM| n_ev_ledger_export\n  n_h_founder_b -->|HOLDS| n_hd_founder_b_common\n  n_hd_founder_b_common -->|OF_CLASS| n_class_common\n  n_hd_founder_b_common -->|SOURCED_FROM| n_ev_ledger_export\n  n_h_harbor_angels_2026 -->|HOLDS| n_hd_harbor_angels_2026_seed\n  n_hd_harbor_angels_2026_seed -->|OF_CLASS| n_class_seed\n  n_hd_harbor_angels_2026_seed -->|ISSUED_IN| n_r_seed\n  n_hd_harbor_angels_2026_seed -->|SOURCED_FROM| n_ev_seed_closing\n  n_h_juniper_lane -->|HOLDS| n_hd_juniper_lane_seed1\n  n_hd_juniper_lane_seed1 -->|OF_CLASS| n_class_seed1\n  n_hd_juniper_lane_seed1 -->|ISSUED_IN| n_r_seed\n  n_hd_juniper_lane_seed1 -->|SOURCED_FROM| n_ev_instruments\n  n_h_larkspur_seed_i -->|HOLDS| n_hd_larkspur_seed_i_seed\n  n_hd_larkspur_seed_i_seed -->|OF_CLASS| n_class_seed\n  n_hd_larkspur_seed_i_seed -->|ISSUED_IN| n_r_seed\n  n_hd_larkspur_seed_i_seed -->|SOURCED_FROM| n_ev_seed_closing\n  n_h_oriel_strategic -->|HOLDS| n_hd_oriel_strategic_seed\n  n_hd_oriel_strategic_seed -->|OF_CLASS| n_class_seed\n  n_hd_oriel_strategic_seed -->|ISSUED_IN| n_r_seed\n  n_hd_oriel_strategic_seed -->|SOURCED_FROM| n_ev_seed_closing\n  n_r_seed -->|SOURCED_FROM| n_ev_seed_closing\n  n_i_bridge_safe_cobalt -->|SOURCED_FROM| n_ev_instruments\n  n_i_note_harbor -->|SOURCED_FROM| n_ev_instruments\n  n_i_safe_calder -->|SOURCED_FROM| n_ev_instruments\n  n_i_safe_calder -->|ISSUED_IN| n_r_seed\n  n_i_safe_juniper -->|SOURCED_FROM| n_ev_instruments\n  n_i_safe_juniper -->|ISSUED_IN| n_r_seed\n  n_i_note_harbor -->|RANKS_ABOVE| n_class_seed\n  n_class_seed -->|RANKS_ABOVE| n_class_common\n  n_class_seed1 -->|RANKS_ABOVE| n_class_common\n  n_i_bridge_safe_cobalt -->|RANKS_ABOVE| n_class_common\n  n_pool -->|SOURCED_FROM| n_ev_plan\n  n_g_1 -->|GRANTED_FROM| n_pool\n  n_g_1 -->|GRANTED_TO| n_h_emp_1\n  n_g_1 -->|PRICED_UNDER| n_v_409a_1\n  n_g_1 -->|SOURCED_FROM| n_ev_plan\n  n_g_1 -->|APPROVED_BY| n_bc_2026_02_01\n  n_g_2 -->|GRANTED_FROM| n_pool\n  n_g_2 -->|GRANTED_TO| n_h_emp_2\n  n_g_2 -->|PRICED_UNDER| n_v_409a_1\n  n_g_2 -->|SOURCED_FROM| n_ev_plan\n  n_g_2 -->|APPROVED_BY| n_bc_2026_02_01\n  n_g_3 -->|GRANTED_FROM| n_pool\n  n_g_3 -->|GRANTED_TO| n_h_emp_3\n  n_g_3 -->|PRICED_UNDER| n_v_409a_1\n  n_g_3 -->|SOURCED_FROM| n_ev_plan\n  n_g_3 -->|APPROVED_BY| n_bc_2026_05_12\n  n_g_4 -->|GRANTED_FROM| n_pool\n  n_g_4 -->|GRANTED_TO| n_h_emp_4\n  n_g_4 -->|PRICED_UNDER| n_v_409a_2\n  n_g_4 -->|SOURCED_FROM| n_ev_plan\n  n_g_4 -->|APPROVED_BY| n_bc_2026_07_20\n  n_g_5 -->|GRANTED_FROM| n_pool\n  n_g_5 -->|GRANTED_TO| n_h_emp_5\n  n_g_5 -->|PRICED_UNDER| n_v_409a_2\n  n_g_5 -->|SOURCED_FROM| n_ev_plan\n  n_bc_2026_02_01 -->|SOURCED_FROM| n_ev_consents\n  n_bc_2026_05_12 -->|SOURCED_FROM| n_ev_consents\n  n_bc_2026_07_20 -->|SOURCED_FROM| n_ev_consents\n  n_v_409a_1 -->|SOURCED_FROM| n_ev_409a\n  n_v_409a_2 -->|SOURCED_FROM| n_ev_409a\n  n_i_bridge_safe_cobalt -->|MODELED_IN| n_sc_series_a\n  n_i_note_harbor -->|MODELED_IN| n_sc_series_a\n  n_st_cap_table_v7 -->|SOURCED_FROM| n_ev_cap_table_v7\n  n_st_cap_table_v7 -->|CONTRADICTS| n_hd_cobalt_ridge_ii_seed\n  n_st_ledger_row_emp2 -->|SOURCED_FROM| n_ev_ledger_export\n  n_st_ledger_row_emp2 -->|CONTRADICTS| n_hd_emp_2_common\n  n_g_4 -->|CONTRADICTS| n_v_409a_2\n  n_pk_cap -->|RECONCILES| n_pk_vdr\n  n_hd_larkspur_seed_i_seed -->|SUPERSEDES| n_pk_vdr\n  n_hd_cobalt_ridge_ii_seed -->|SUPERSEDES| n_pk_vdr\n  n_hd_harbor_angels_2026_seed -->|SUPERSEDES| n_pk_vdr\n  n_hd_emp_2_common -->|SUPERSEDES| n_pk_cap\n  n_g_5 -->|BLOCKED_BY| n_gap_g5_approval\n  n_pk_cap -->|BLOCKED_BY| n_gap_seed1_pref\n  n_pk_cap -->|CONTAINS| n_class_common\n  n_pk_cap -->|CONTAINS| n_class_seed\n  n_pk_cap -->|CONTAINS| n_class_seed1\n  n_pk_cap -->|CONTAINS| n_hd_calder_micro_seed1\n  n_pk_cap -->|CONTAINS| n_hd_cobalt_ridge_ii_seed\n  n_pk_cap -->|CONTAINS| n_hd_emp_2_common\n  n_pk_cap -->|CONTAINS| n_hd_founder_a_common\n  n_pk_cap -->|CONTAINS| n_hd_founder_b_common\n  n_pk_cap -->|CONTAINS| n_hd_harbor_angels_2026_seed\n  n_pk_cap -->|CONTAINS| n_hd_juniper_lane_seed1\n  n_pk_cap -->|CONTAINS| n_hd_larkspur_seed_i_seed\n  n_pk_cap -->|CONTAINS| n_hd_oriel_strategic_seed\n  n_pk_cap -->|CONTAINS| n_i_bridge_safe_cobalt\n  n_pk_cap -->|CONTAINS| n_i_note_harbor\n  n_pk_cap -->|CONTAINS| n_i_safe_calder\n  n_pk_cap -->|CONTAINS| n_i_safe_juniper\n  n_pk_cap -->|CONTAINS| n_pool\n  n_pk_cap -->|CONTAINS| n_g_1\n  n_pk_cap -->|CONTAINS| n_g_2\n  n_pk_cap -->|CONTAINS| n_g_3\n  n_pk_cap -->|CONTAINS| n_g_4\n  n_pk_cap -->|CONTAINS| n_g_5\n  n_pk_cap -->|CONTAINS| n_gap_g5_approval\n  n_pk_cap -->|CONTAINS| n_gap_seed1_pref\n  n_ev_ledger_export -->|ANSWERS| n_q_ledger_lock\n  n_ev_instruments -->|ANSWERS| n_q_instrument_terms\n  n_ev_plan -->|ANSWERS| n_q_pool\n  n_ev_409a -->|ANSWERS| n_q_valuation_409a\n  n_ev_consents -->|ANSWERS| n_q_board_approval\n  n_ev_owner_note -->|ANSWERS| n_q_contradiction_ack\n",
+    "node_count": 68,
+    "spine_not_edges": [],
+    "topo_order": [],
+    "trust": {
+      "(none)": 120,
+      "Absence": 1,
+      "Draft": 2,
+      "Needs evidence": 3,
+      "Saved": 62
+    },
+    "verbs": {
+      "ANSWERS": 6,
+      "APPROVED_BY": 4,
+      "BLOCKED_BY": 2,
+      "CONTAINS": 24,
+      "CONTRADICTS": 3,
+      "GRANTED_FROM": 5,
+      "GRANTED_TO": 5,
+      "HOLDS": 9,
+      "ISSUED_IN": 8,
+      "MODELED_IN": 2,
+      "OF_CLASS": 9,
+      "PRICED_UNDER": 5,
+      "RANKS_ABOVE": 4,
+      "RECONCILES": 1,
+      "SOURCED_FROM": 29,
+      "SUPERSEDES": 4
+    }
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-G1",
+      "holds": true,
+      "proof_status": "lean_stated",
+      "detail": "0 dangling edge(s)"
+    },
+    {
+      "constraint_id": "C-G2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "0 duplicate id(s)"
+    },
+    {
+      "constraint_id": "C-G3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "forbidden verbs {\"AVERAGE\", \"CONVERT_SILENT\", \"ESTIMATE\", \"RESTATE_SILENT\", \"TYPE_FD\", \"VALUE_OPINION\", \"WRITE_PUBLIC\"}: 0 hit(s)"
+    },
+    {
+      "constraint_id": "C-G4",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "0 unresolved lineup id(s)"
+    },
+    {
+      "constraint_id": "C-G5",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "0 Draft id(s) in spine/support"
+    },
+    {
+      "constraint_id": "C-G6",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "0 spine id(s) are not edges"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "concepts/bin-concept-cap/inputs/erd.graph.json: 68 nodes, 120 edges; all six structural constraints hold.",
+    "next_actions": [
+      "Graph is structurally sound; collapse-key semantics are not checked by this circuit (see roadmap m2.graph.collapse)."
+    ],
+    "read_first": [
+      "docs/ARCHITECTURE_MODES.md#mode-2",
+      "proofs/CONSTRAINTS.json"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2-graph-401fed2879e6",
+    "latency_class": "local-compute",
+    "wall_time_us": 0,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "parsed",
+        "at_us": 0,
+        "detail": "graph json parsed"
+      },
+      {
+        "seq": 1,
+        "from": "parsed",
+        "to": "checked",
+        "at_us": 0,
+        "detail": "structural checks done"
+      },
+      {
+        "seq": 2,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 0,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {
+      "edges": 120.0,
+      "nodes": 68.0
+    },
+    "notes": []
+  },
+  "content_hash": "sha256:12a23d2b96e3e4e53b324c6549dbe72d9aed9e1ed14a756d5ad56ee3a3316397"
+}

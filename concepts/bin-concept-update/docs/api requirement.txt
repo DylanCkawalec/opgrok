@@ -1,0 +1,20 @@
+bin-concept-update — API requirements
+Aside from PCVC / Grok.
+
+Every KPI comes from the owner's own exports (bank statement, billing, GL, HRIS, CRM) and the room's own memory (the last sealed update and the sealed VDR packet). The binary reads them as sha256-pinned local files.
+
+Required
+None.
+
+Not required
+- A bank, billing or accounting API. The owner exports; the room pins the bytes. A live connector would be a Mode 1 feed with its own pin, not a new trust path.
+- An AI API for any saved answer or any number. Mode 3 is structure only on Linux; a live prose draft exists only in a macOS build, and numerals.scan gates every sentence.
+- A valuation or mark source. The GP mark in the LP roll-up is the GP's typed answer or Absence (not_marked); the app never derives it.
+
+Optional, for the browser app later (pcvc lookup: coverage only, trust stays Draft, saved writes 0)
+- A central-bank FX reference rate (for example the ECB euro foreign exchange reference rates). Free. No key. Only when a balance is not in USD; the owner still locks which rate converts it. Probe p.12.
+- A public page for a milestone (a press release or a registry entry). Pointer only; the owner locks the milestone. Probe p.27.
+- A published SaaS benchmark table. Context only, never a KPI, never in the FACTS section. Probe p.38.
+
+On Linux today
+- None. The binary reads sha256-pinned fixtures (inputs/feeds.json). No network, no xAI.

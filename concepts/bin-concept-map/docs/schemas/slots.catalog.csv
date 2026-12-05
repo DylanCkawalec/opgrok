@@ -1,0 +1,16 @@
+n,slot_id,module,prompt,input_kind,required_entities,sufficient_relations,default_pcvc,required,complete_when
+1,slot.01_market.market,01_market,Market,text,market,PART_OF,never,true,marketId on market; every lane PART_OF it
+2,slot.02_cutoff.cutoff,02_room,Cut-off,date,process,GATES,never,true,cutoff on process via GATES; nothing fetched after it can place a company
+3,slot.03_audience.audience,02_room,Audience,enum,process,GATES,never,true,audience on process (market_intel_subscribers | investment_committee)
+4,slot.04_taxonomy.lanes,03_lanes,Lane taxonomy,list,lane,PART_OF,never,true,"every lane owner-locked with laneId, label and order"
+5,slot.05_placements.placements,04_placements,Placements,list,placement,IN_LANE|SOURCED_FROM,never,true,"a placement is Saved only with sourceSha256 + fetchedAt <= cutoff; otherwise Draft, drawn hollow"
+6,slot.06_sources.register,04_placements,Source register,list,source,SOURCED_FROM,never,true,every source pinned by sha256 with url and fetchedAt
+7,slot.07_gaps.gaps,05_gaps,Empty lanes,list,gap,GAP_IN,never,true,a lane with no Saved placement prints as a typed Absence gap row
+8,slot.08_diff.diff,06_diff,Diff against the previous sealed map,list,change,CHANGED_SINCE,never,true,"added, moved and removed against the previous sealed map, pinned by contentHash"
+9,slot.09_imports.imports,07_imports,Vendor list imports,list,import,PROPOSES|RECONCILES|CONTRADICTS,never,false,every imported row lands Draft; a conflict with a Saved placement prints both
+10,slot.10_reconcile.crossapp,08_reconcile,Cross-app reconciliation,check,crossref,RECONCILES|CONTRADICTS,never,true,each Desk lock and Dispute finding on a placed company RECONCILES or CONTRADICTS it
+11,slot.11_ack.acknowledged,08_reconcile,Every contradiction acknowledged,check,placement,CONTRADICTS,never,true,every CONTRADICTS edge to a Saved placement carries an owner acknowledgement
+12,slot.12_export.pptx,09_export,PPTX export,file,process,GATES,never,true,one slide per lane plus a gaps slide; byte-identical on rebuild
+13,slot.13_overlay.isolation,10_overlay,Private overlay isolation,check,process,GATES,never,true,the shared map bytes are equal with and without the overlay; no overlay id or field in the pack
+14,slot.14_lane_notes.prose,03_lanes,Lane descriptions (prose),prose,lane,PART_OF,pcvc_generative,false,one sentence per lane that names only Saved placements; never a figure
+15,slot.15_company_page.pointer,04_placements,Company public page,uri,company,PLACES,pcvc_lookup,false,a public page pointer is Draft until a pinned snapshot hashes to sourceSha256

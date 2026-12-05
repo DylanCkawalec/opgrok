@@ -1,0 +1,159 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "update.kpi.runway",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "update.kpi.runway.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "subject",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "current",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rows",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "update.kpi.runway.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "rows",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "current": "2026-Q3",
+    "rows": [
+      [
+        "burn.t3m",
+        "2026-Q1",
+        "USD",
+        "202766.67"
+      ],
+      [
+        "burn.t3m",
+        "2026-Q2",
+        "USD",
+        "276566.67"
+      ],
+      [
+        "burn.t3m",
+        "2026-Q3",
+        "USD",
+        "303033.33"
+      ],
+      [
+        "cash.end",
+        "2026-Q1",
+        "USD",
+        "6541700"
+      ],
+      [
+        "cash.end",
+        "2026-Q2",
+        "USD",
+        "5712000"
+      ],
+      [
+        "cash.end",
+        "2026-Q3",
+        "USD",
+        "4802900"
+      ]
+    ],
+    "subject": "ferrow-systems"
+  },
+  "output": {
+    "findings": [],
+    "rows": [
+      [
+        "runway.months",
+        "2026-Q1",
+        "months",
+        "32.2"
+      ],
+      [
+        "runway.status",
+        "2026-Q1",
+        "status",
+        "computed"
+      ],
+      [
+        "runway.months",
+        "2026-Q2",
+        "months",
+        "20.6"
+      ],
+      [
+        "runway.status",
+        "2026-Q2",
+        "status",
+        "computed"
+      ],
+      [
+        "runway.months",
+        "2026-Q3",
+        "months",
+        "15.8"
+      ],
+      [
+        "runway.status",
+        "2026-Q3",
+        "status",
+        "computed"
+      ]
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-UK4",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "runway t satisfies t*burn <= 10*cash < (t+1)*burn (floor to a tenth)"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "Runway = bank cash / T3M net burn, floored to a tenth of a month. Burn <= 0 is DefaultAlive (typed). Missing bank cash stops the number.",
+    "next_actions": [],
+    "read_first": [
+      "concepts/bin-concept-update/docs/schemas/BINARY.md"
+    ]
+  },
+  "telemetry": {
+    "run_id": "update.kpi.runway-ferrow-systems-2026-Q3",
+    "latency_class": "local-compute",
+    "wall_time_us": 0,
+    "transitions": [],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:ae80e1a703f155ebd8f7cde72714ecf1df5faebae3a40f305d47fabb5e2a305a"
+}

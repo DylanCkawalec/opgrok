@@ -1,0 +1,494 @@
+{
+  "attempt": 1,
+  "ccv": 1,
+  "graph": "inputs/erd.graph.json",
+  "graph_sha256": "937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
+  "kind": "desk.questions.tokens",
+  "questions": {
+    "desk.q.00_root_audience": {
+      "context_in_values": {
+        "n.company.claimRole": [],
+        "n.company.issuerId": [
+          [
+            "n.company",
+            "company issuerId desk-company"
+          ]
+        ],
+        "n.company.legalName": [
+          [
+            "n.company",
+            "desk-company company"
+          ]
+        ],
+        "n.company.measureRole": []
+      },
+      "ctx16": "dca86641a6fb05c7",
+      "nonce8": "f4bd7ef0",
+      "token": "desk:desk.q.00_root_audience:dca86641a6fb05c7:f4bd7ef0"
+    },
+    "desk.q.00_root_cut_off": {
+      "context_in_values": {
+        "n.company.claimRole": [],
+        "n.company.issuerId": [
+          [
+            "n.company",
+            "company issuerId desk-company"
+          ]
+        ],
+        "n.company.legalName": [
+          [
+            "n.company",
+            "desk-company company"
+          ]
+        ],
+        "n.company.measureRole": []
+      },
+      "ctx16": "dca86641a6fb05c7",
+      "nonce8": "9fbcf2c6",
+      "token": "desk:desk.q.00_root_cut_off:dca86641a6fb05c7:9fbcf2c6"
+    },
+    "desk.q.00_root_open_item": {
+      "context_in_values": {
+        "n.process.cutoff": [
+          [
+            "n.process",
+            "2026-09-30"
+          ]
+        ]
+      },
+      "ctx16": "34411bee37d28c69",
+      "nonce8": "0fbe7159",
+      "token": "desk:desk.q.00_root_open_item:34411bee37d28c69:0fbe7159"
+    },
+    "desk.q.00_root_source_register": {
+      "context_in_values": {
+        "n.company.claimRole": [],
+        "n.company.issuerId": [
+          [
+            "n.company",
+            "company issuerId desk-company"
+          ]
+        ],
+        "n.company.legalName": [
+          [
+            "n.company",
+            "desk-company company"
+          ]
+        ],
+        "n.company.measureRole": []
+      },
+      "ctx16": "dca86641a6fb05c7",
+      "nonce8": "8cb1d1e2",
+      "token": "desk:desk.q.00_root_source_register:dca86641a6fb05c7:8cb1d1e2"
+    },
+    "desk.q.01_issuer_as_of": {
+      "context_in_values": {
+        "n.company.claimRole": [],
+        "n.company.issuerId": [
+          [
+            "n.company",
+            "company issuerId desk-company"
+          ]
+        ],
+        "n.company.legalName": [
+          [
+            "n.company",
+            "desk-company company"
+          ]
+        ],
+        "n.company.measureRole": []
+      },
+      "ctx16": "dca86641a6fb05c7",
+      "nonce8": "0744f3cc",
+      "token": "desk:desk.q.01_issuer_as_of:dca86641a6fb05c7:0744f3cc"
+    },
+    "desk.q.01_issuer_issuer": {
+      "context_in_values": {},
+      "ctx16": "243e31358f3d5fdc",
+      "nonce8": "7c9095dc",
+      "token": "desk:desk.q.01_issuer_issuer:243e31358f3d5fdc:7c9095dc"
+    },
+    "desk.q.02_question_question_the_note_answers": {
+      "context_in_values": {
+        "n.company.claimRole": [],
+        "n.company.issuerId": [
+          [
+            "n.company",
+            "company issuerId desk-company"
+          ]
+        ],
+        "n.company.legalName": [
+          [
+            "n.company",
+            "desk-company company"
+          ]
+        ],
+        "n.company.measureRole": []
+      },
+      "ctx16": "dca86641a6fb05c7",
+      "nonce8": "d696fc69",
+      "token": "desk:desk.q.02_question_question_the_note_answers:dca86641a6fb05c7:d696fc69"
+    },
+    "desk.q.03_measures_base_vs_downside": {
+      "context_in_values": {
+        "n.measure.lockId": [
+          [
+            "n.measure",
+            "measure lockId desk-measure"
+          ]
+        ]
+      },
+      "ctx16": "fb28761a981ed172",
+      "nonce8": "ccd73218",
+      "token": "desk:desk.q.03_measures_base_vs_downside:fb28761a981ed172:ccd73218"
+    },
+    "desk.q.03_measures_metric": {
+      "context_in_values": {
+        "n.evidence.filingUri": [
+          [
+            "n.evidence",
+            "filingUri:desk-evidence"
+          ]
+        ],
+        "n.evidence.sha256": [
+          [
+            "n.evidence",
+            "afc8ad872494ea277c1945496b307b9669de78ee7d8a88ae2bf030844e5a4dbf"
+          ]
+        ],
+        "n.process.sourceRegister": [
+          [
+            "n.process",
+            [
+              "process sourceRegister 1"
+            ]
+          ]
+        ]
+      },
+      "ctx16": "5781aa5737f16cc9",
+      "nonce8": "7f29a2c3",
+      "token": "desk:desk.q.03_measures_metric:5781aa5737f16cc9:7f29a2c3"
+    },
+    "desk.q.03_measures_model_lock": {
+      "context_in_values": {
+        "n.evidence.filingUri": [
+          [
+            "n.evidence",
+            "filingUri:desk-evidence"
+          ]
+        ],
+        "n.evidence.sha256": [
+          [
+            "n.evidence",
+            "afc8ad872494ea277c1945496b307b9669de78ee7d8a88ae2bf030844e5a4dbf"
+          ]
+        ],
+        "n.process.sourceRegister": [
+          [
+            "n.process",
+            [
+              "process sourceRegister 1"
+            ]
+          ]
+        ]
+      },
+      "ctx16": "5781aa5737f16cc9",
+      "nonce8": "32a5ec03",
+      "token": "desk:desk.q.03_measures_model_lock:5781aa5737f16cc9:32a5ec03"
+    },
+    "desk.q.03_measures_period_of_metric": {
+      "context_in_values": {
+        "n.measure.lockId": [
+          [
+            "n.measure",
+            "measure lockId desk-measure"
+          ]
+        ]
+      },
+      "ctx16": "fb28761a981ed172",
+      "nonce8": "8ff88d98",
+      "token": "desk:desk.q.03_measures_period_of_metric:fb28761a981ed172:8ff88d98"
+    },
+    "desk.q.03_measures_position_size": {
+      "context_in_values": {
+        "n.measure.measureRole": [
+          [
+            "n.measure",
+            "measure measureRole desk-measure"
+          ]
+        ]
+      },
+      "ctx16": "19f3011138b6fc15",
+      "nonce8": "d7c315e3",
+      "token": "desk:desk.q.03_measures_position_size:19f3011138b6fc15:d7c315e3"
+    },
+    "desk.q.03_measures_price_target": {
+      "context_in_values": {
+        "n.model.sha256": [
+          [
+            "n.model",
+            "3a9a33dfacb6bd7702015dcd0ead12a7ece8ebf5a36f1bb0a810ee11fc6b0f20"
+          ]
+        ],
+        "n.model.version": [
+          [
+            "n.model",
+            "model version desk-model"
+          ]
+        ]
+      },
+      "ctx16": "43d6493709def8e6",
+      "nonce8": "d2958c8d",
+      "token": "desk:desk.q.03_measures_price_target:43d6493709def8e6:d2958c8d"
+    },
+    "desk.q.03_measures_public_filing_via_pcvc": {
+      "context_in_values": {
+        "n.evidence.filingUri": [
+          [
+            "n.evidence",
+            "filingUri:desk-evidence"
+          ]
+        ],
+        "n.evidence.sha256": [
+          [
+            "n.evidence",
+            "afc8ad872494ea277c1945496b307b9669de78ee7d8a88ae2bf030844e5a4dbf"
+          ]
+        ],
+        "n.process.sourceRegister": [
+          [
+            "n.process",
+            [
+              "process sourceRegister 1"
+            ]
+          ]
+        ]
+      },
+      "ctx16": "5781aa5737f16cc9",
+      "nonce8": "b165476a",
+      "token": "desk:desk.q.03_measures_public_filing_via_pcvc:5781aa5737f16cc9:b165476a"
+    },
+    "desk.q.03_measures_subsection_blotter_line": {
+      "context_in_values": {
+        "n.evidence.filingUri": [
+          [
+            "n.evidence",
+            "filingUri:desk-evidence"
+          ]
+        ],
+        "n.evidence.sha256": [
+          [
+            "n.evidence",
+            "afc8ad872494ea277c1945496b307b9669de78ee7d8a88ae2bf030844e5a4dbf"
+          ]
+        ],
+        "n.process.sourceRegister": [
+          [
+            "n.process",
+            [
+              "process sourceRegister 1"
+            ]
+          ]
+        ]
+      },
+      "ctx16": "5781aa5737f16cc9",
+      "nonce8": "39da3ee1",
+      "token": "desk:desk.q.03_measures_subsection_blotter_line:5781aa5737f16cc9:39da3ee1"
+    },
+    "desk.q.03_measures_subsection_consensus_source": {
+      "context_in_values": {
+        "n.evidence.filingUri": [
+          [
+            "n.evidence",
+            "filingUri:desk-evidence"
+          ]
+        ],
+        "n.evidence.sha256": [
+          [
+            "n.evidence",
+            "afc8ad872494ea277c1945496b307b9669de78ee7d8a88ae2bf030844e5a4dbf"
+          ]
+        ],
+        "n.process.sourceRegister": [
+          [
+            "n.process",
+            [
+              "process sourceRegister 1"
+            ]
+          ]
+        ]
+      },
+      "ctx16": "5781aa5737f16cc9",
+      "nonce8": "e540ef17",
+      "token": "desk:desk.q.03_measures_subsection_consensus_source:5781aa5737f16cc9:e540ef17"
+    },
+    "desk.q.03_measures_subsection_revenue_definition": {
+      "context_in_values": {
+        "n.measure.lockId": [
+          [
+            "n.measure",
+            "measure lockId desk-measure"
+          ]
+        ]
+      },
+      "ctx16": "fb28761a981ed172",
+      "nonce8": "fede2f19",
+      "token": "desk:desk.q.03_measures_subsection_revenue_definition:fb28761a981ed172:fede2f19"
+    },
+    "desk.q.04_view_catalyst": {
+      "context_in_values": {
+        "n.claim.claimRole": [
+          [
+            "n.claim",
+            "claim claimRole desk-claim"
+          ]
+        ],
+        "n.claim.numberRefs": [
+          [
+            "n.claim",
+            [
+              "claim numberRefs 1"
+            ]
+          ]
+        ],
+        "n.claim.wordingNorm": [
+          [
+            "n.claim",
+            "claim wordingNorm desk-claim"
+          ]
+        ]
+      },
+      "ctx16": "82565fc330b566ca",
+      "nonce8": "d6b7d09a",
+      "token": "desk:desk.q.04_view_catalyst:82565fc330b566ca:d6b7d09a"
+    },
+    "desk.q.04_view_channel_check": {
+      "context_in_values": {
+        "n.claim.claimRole": [
+          [
+            "n.claim",
+            "claim claimRole desk-claim"
+          ]
+        ],
+        "n.claim.numberRefs": [
+          [
+            "n.claim",
+            [
+              "claim numberRefs 1"
+            ]
+          ]
+        ],
+        "n.claim.wordingNorm": [
+          [
+            "n.claim",
+            "claim wordingNorm desk-claim"
+          ]
+        ]
+      },
+      "ctx16": "82565fc330b566ca",
+      "nonce8": "76d95389",
+      "token": "desk:desk.q.04_view_channel_check:82565fc330b566ca:76d95389"
+    },
+    "desk.q.04_view_contradiction_with_filing": {
+      "context_in_values": {
+        "n.evidence.filingDate": [
+          [
+            "n.evidence",
+            "2026-09-30"
+          ]
+        ],
+        "n.evidence.filingUri": [
+          [
+            "n.evidence",
+            "filingUri:desk-evidence"
+          ]
+        ]
+      },
+      "ctx16": "80e3f6b85e459b48",
+      "nonce8": "59b9d646",
+      "token": "desk:desk.q.04_view_contradiction_with_filing:80e3f6b85e459b48:59b9d646"
+    },
+    "desk.q.04_view_kill_criterion": {
+      "context_in_values": {
+        "n.claim.claimRole": [
+          [
+            "n.claim",
+            "claim claimRole desk-claim"
+          ]
+        ],
+        "n.claim.numberRefs": [
+          [
+            "n.claim",
+            [
+              "claim numberRefs 1"
+            ]
+          ]
+        ],
+        "n.claim.wordingNorm": [
+          [
+            "n.claim",
+            "claim wordingNorm desk-claim"
+          ]
+        ]
+      },
+      "ctx16": "82565fc330b566ca",
+      "nonce8": "b48a80d4",
+      "token": "desk:desk.q.04_view_kill_criterion:82565fc330b566ca:b48a80d4"
+    },
+    "desk.q.04_view_recommendation": {
+      "context_in_values": {
+        "n.claim.claimRole": [
+          [
+            "n.claim",
+            "claim claimRole desk-claim"
+          ]
+        ]
+      },
+      "ctx16": "2887cd3ef57c7a84",
+      "nonce8": "89a97218",
+      "token": "desk:desk.q.04_view_recommendation:2887cd3ef57c7a84:89a97218"
+    },
+    "desk.q.05_absence_subsection_what_would_falsify": {
+      "context_in_values": {
+        "n.claim.claimRole": [
+          [
+            "n.claim",
+            "claim claimRole desk-claim"
+          ]
+        ],
+        "n.claim.numberRefs": [
+          [
+            "n.claim",
+            [
+              "claim numberRefs 1"
+            ]
+          ]
+        ],
+        "n.claim.wordingNorm": [
+          [
+            "n.claim",
+            "claim wordingNorm desk-claim"
+          ]
+        ]
+      },
+      "ctx16": "82565fc330b566ca",
+      "nonce8": "82065713",
+      "token": "desk:desk.q.05_absence_subsection_what_would_falsify:82565fc330b566ca:82065713"
+    },
+    "desk.q.05_absence_what_was_not_seen": {
+      "context_in_values": {
+        "n.claim.claimRole": [
+          [
+            "n.claim",
+            "claim claimRole desk-claim"
+          ]
+        ]
+      },
+      "ctx16": "2887cd3ef57c7a84",
+      "nonce8": "7ee8c9bb",
+      "token": "desk:desk.q.05_absence_what_was_not_seen:2887cd3ef57c7a84:7ee8c9bb"
+    }
+  },
+  "room_id": "915dfae7-6e7c-53ca-a65d-4dcf0893db8b",
+  "synthetic": true
+}

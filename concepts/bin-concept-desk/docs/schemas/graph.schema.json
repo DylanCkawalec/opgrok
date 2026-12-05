@@ -1,0 +1,387 @@
+{
+  "coverage": [
+    "proposal",
+    "no-finding",
+    "limitation",
+    "truncation",
+    "failure"
+  ],
+  "edgeProperties": {
+    "AVERAGE": {
+      "ends": "forbidden; consensus is a sourced measure or Absence, never a blend property",
+      "properties": ""
+    },
+    "CONTRADICTS": {
+      "ends": "view to the filing extract; both ends remain; kept true; off the spine until locked",
+      "properties": "kept"
+    },
+    "CORRELATES_TO_PUBLIC": {
+      "ends": "filing pointer; Draft until the owner locks the extract",
+      "properties": "filingUri, filingDate, coverage, fetchedAt"
+    },
+    "GATES": {
+      "ends": "period is required when the metric trust is Saved; audience and cutoff gate the note",
+      "properties": "period, audience, cutoff"
+    },
+    "LABELS_AS": {
+      "ends": "revenue definition on the measure",
+      "properties": "name, unit"
+    },
+    "SOURCED_FROM": {
+      "ends": "measure to model, measure to filing, or measure to owner file; the price edge exists only when modelId is set",
+      "properties": "sha256 or filingUri"
+    },
+    "STATES": {
+      "ends": "recommendation to issuer, or measure to its role",
+      "properties": "numberRefs on the recommendation; measureRole, unit, period on a measure"
+    },
+    "WRITE_PUBLIC": {
+      "ends": "forbidden",
+      "properties": ""
+    }
+  },
+  "edgeVerbs": [
+    "STATES",
+    "GATES",
+    "SOURCED_FROM",
+    "CORRELATES_TO_PUBLIC",
+    "CONTRADICTS",
+    "LABELS_AS"
+  ],
+  "example": {
+    "edges": [
+      {
+        "fam": "spine",
+        "from": "n.view",
+        "id": "e.view",
+        "p": {
+          "numberRefs": []
+        },
+        "to": "n.co",
+        "v": "STATES"
+      },
+      {
+        "fam": "gate",
+        "from": "n.price",
+        "id": "e.price",
+        "p": {
+          "absenceCode": "price_unlocked"
+        },
+        "to": "n.proc",
+        "v": "GATES"
+      }
+    ],
+    "events": [
+      {
+        "h": "price_unlocked",
+        "n": "PriceAbsent",
+        "ref": "n.price"
+      }
+    ],
+    "lineup": {
+      "bans": [
+        "n.proc"
+      ],
+      "gaps": [
+        "n.price",
+        "n.gap"
+      ],
+      "omit": [],
+      "spine": [
+        "e.view"
+      ],
+      "support": []
+    },
+    "nodes": [
+      {
+        "fam": "pointer",
+        "id": "n.co",
+        "k": "company",
+        "key": [
+          "issuerId"
+        ],
+        "p": {
+          "issuerId": "I"
+        },
+        "share": "workspace",
+        "trust": "Saved"
+      },
+      {
+        "fam": "fact",
+        "id": "n.q",
+        "k": "claim",
+        "key": [
+          "question"
+        ],
+        "p": {
+          "claimRole": "question",
+          "wordingNorm": "Q"
+        },
+        "share": "workspace",
+        "trust": "Saved"
+      },
+      {
+        "fam": "fact",
+        "id": "n.view",
+        "k": "claim",
+        "key": [
+          "recommendation"
+        ],
+        "p": {
+          "claimRole": "recommendation",
+          "numberRefs": [],
+          "wordingNorm": "V"
+        },
+        "share": "workspace",
+        "trust": "Saved"
+      },
+      {
+        "fam": "gap",
+        "id": "n.price",
+        "k": "measure",
+        "key": [
+          "price_target"
+        ],
+        "p": {
+          "absenceCode": "price_unlocked",
+          "measureRole": "price_target",
+          "modelId": null,
+          "value": null
+        },
+        "share": "workspace",
+        "trust": "Saved"
+      },
+      {
+        "fam": "gap",
+        "id": "n.gap",
+        "k": "process",
+        "key": [
+          "not_seen"
+        ],
+        "p": {
+          "absenceCode": "not_seen",
+          "items": [
+            "none"
+          ]
+        },
+        "share": "workspace",
+        "trust": "Saved"
+      },
+      {
+        "fam": "ban",
+        "id": "n.proc",
+        "k": "process",
+        "key": [
+          "process"
+        ],
+        "p": {
+          "asOf": "D",
+          "audience": "owner_desk",
+          "cutoff": "D",
+          "sourceRegister": []
+        },
+        "share": "workspace",
+        "trust": "Saved"
+      }
+    ]
+  },
+  "famEdge": [
+    "spine",
+    "support",
+    "gate"
+  ],
+  "famNode": [
+    "fact",
+    "measurement",
+    "classification",
+    "pointer",
+    "evidence",
+    "gap",
+    "ban"
+  ],
+  "forbiddenKinds": [],
+  "forbiddenRelations": [
+    "AVERAGE",
+    "WRITE_PUBLIC"
+  ],
+  "helperRule": "A helper return is Draft. It is not an edge until the owner locks it.",
+  "helperSeed": [
+    "issuerId"
+  ],
+  "kind": "tracn.desk.graph",
+  "letterRule": "The letter is a subset of the graph. An underlined name must be a node. A stated relation must be an edge.",
+  "memory": "lineup ids whose share is workspace or pointer. Draft stays out. Profile-only ids sit in omit.",
+  "memory.class": "fam of the lineup node. Classifications live on the spine edge, not as extra nodes.",
+  "memory.share": "share",
+  "nodeKinds": [
+    "company",
+    "claim",
+    "measure",
+    "model",
+    "evidence",
+    "person",
+    "process",
+    "gap"
+  ],
+  "nodeProperties": {
+    "claim": {
+      "collapse": "claimRole",
+      "fam": "fact",
+      "note": "claimRole is question, recommendation, channel_note, filing_contradiction, catalyst, kill, or falsifier. recommendation.numberRefs is a list of measure ids. A numeral in wordingNorm without a ref fails compile. Class assertion. recommendation.numberRefs[] lists measure ids.",
+      "properties": [
+        "claimRole",
+        "wordingNorm",
+        "numberRefs"
+      ],
+      "share": "workspace; channel_note is profile-only"
+    },
+    "company": {
+      "collapse": "issuerId",
+      "fam": "pointer",
+      "note": "Class anchor. fam is pointer. Share stays workspace.",
+      "properties": [
+        "issuerId",
+        "legalName",
+        "workingName"
+      ],
+      "share": "workspace"
+    },
+    "evidence": {
+      "collapse": "filingUri or sha256",
+      "fam": "pointer or evidence",
+      "note": "Filing pointer or owner file. origin, url, page and sourceId are the room-kernel SourceInput/SourceState fields (_source/room-kernel-src/pack.ts SourceInput: origin owner|tracn, url required when origin is tracn, page; sourceId is the derived source id) carried on the evidence record so a pointer names the source it came from; see docs/pcvc/PROVENANCE-REMAP.md.",
+      "properties": [
+        "filingUri",
+        "filingDate",
+        "coverage",
+        "fetchedAt",
+        "sha256",
+        "origin",
+        "url",
+        "page",
+        "sourceId"
+      ],
+      "share": "pointer for a filing; workspace for an owner-file hash"
+    },
+    "gap": {
+      "collapse": "absenceCode",
+      "fam": "gap",
+      "note": "The not-seen gap stores absenceCode not_seen and items[]. An empty items[] does not compile.",
+      "properties": [
+        "absenceCode",
+        "items"
+      ],
+      "share": "workspace"
+    },
+    "measure": {
+      "collapse": "measureRole + name + period + unit",
+      "fam": "measurement",
+      "note": "measureRole is metric, price_target, base, downside, upside, consensus, position, or blotter. price_target.value is null unless modelId is set. No measure has an average origin. origin is observed only.",
+      "properties": [
+        "measureRole",
+        "name",
+        "period",
+        "unit",
+        "value",
+        "absenceCode",
+        "lockId",
+        "modelId"
+      ],
+      "share": "workspace for locked measures and a price Absence; position and blotter are profile-only"
+    },
+    "model": {
+      "collapse": "sha256",
+      "fam": "evidence",
+      "note": "Class evidence.",
+      "properties": [
+        "sha256",
+        "version",
+        "locksPrice"
+      ],
+      "share": "profile-only for the file; workspace for the fact that a hash exists"
+    },
+    "person": {
+      "collapse": "displayName inside this room",
+      "fam": "fact",
+      "note": "Trust stays Needs evidence while channelLock is null. The node is not a public profile.",
+      "properties": [
+        "displayName",
+        "channelLock"
+      ],
+      "share": "profile-only"
+    },
+    "process": {
+      "collapse": "room id",
+      "fam": "fact",
+      "note": "audience is fixed owner_desk. sourceRegister is a list of lock ids, not of blobs. Class anchor for as-of and audience. as-of is process.asOf. sourceRegister[] is the list of lock ids.",
+      "properties": [
+        "asOf",
+        "cutoff",
+        "audience",
+        "sourceRegister"
+      ],
+      "share": "workspace for as-of, audience, and the register of ids"
+    }
+  },
+  "originRule": "origin observed only. An average origin cannot be stored.",
+  "pcvcSavedWrites": 0,
+  "priceRule": "price_target.value is null unless modelId is set. The common path is absenceCode price_unlocked.",
+  "project": "project(graph) walks lineup and fails when a printed id is missing from nodes or edges.",
+  "record": {
+    "edge": [
+      "id",
+      "v",
+      "from",
+      "to",
+      "fam",
+      "p"
+    ],
+    "events": [
+      "n",
+      "h",
+      "ref"
+    ],
+    "lineup": [
+      "spine",
+      "support",
+      "gaps",
+      "bans",
+      "omit"
+    ],
+    "node": [
+      "id",
+      "k",
+      "fam",
+      "trust",
+      "share",
+      "key",
+      "p"
+    ]
+  },
+  "shareValues": [
+    "workspace",
+    "profile-only",
+    "pointer"
+  ],
+  "sharedSpellings": [
+    "sha256",
+    "fetchedAt",
+    "coverage",
+    "cutoff",
+    "absenceCode",
+    "wordingNorm",
+    "share",
+    "lockId",
+    "publicId",
+    "fam",
+    "lineup",
+    "memory.class",
+    "memory.share"
+  ],
+  "trust": [
+    "Saved",
+    "Draft",
+    "Needs evidence",
+    "Absence"
+  ]
+}

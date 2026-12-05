@@ -1,0 +1,98 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-523a07e18b2c2fb6",
+  "claim": {
+    "claim_id": "update.c66.fair-value-absence",
+    "text": "The GP mark is a typed Absence: not_marked",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/gap/erd.graph.json",
+    "graph_sha256": "sha256:ec1693d90295147b315890f4da712f492733672e9743e6b5ead6e49bfd76b4dc",
+    "entity_ids": [
+      "n.lp.rollup"
+    ],
+    "relation_ids": [
+      "e.lp.to"
+    ]
+  },
+  "intake": {
+    "intake_id": "update-intake-gap-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:f7994881f27e14504d8a6c6a6e97a73ac35cf68b8c7c263e842260028a500658"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "ferrow-room-notes",
+    "uri": "datasets/ferrow-room-notes.v1.csv",
+    "version": "1",
+    "sha256": "sha256:08984e436c3a8bd14c1ec4d3e01d06970c61a86520aa9a7fb3815bc28e3a16a8"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "6781c32c1bd958fb006c43f2afb3d344b3ddb978-dirty",
+    "content_hash": "sha256:6a219f2d348a1d51d7b2ae618da356cd1c58e4810dbd1acfe9273e0e37b50e52"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "2 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "ferrow-room-notes 3847 bytes, pin sha256:08984e436c3a8bd14c1ec4d3e01d06970c61a86520aa9a7fb3815bc28e3a16a8 verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "44 rows typed against ferrow-room-notes.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "1 row(s) match {\"attribute\": \"fair_value\", \"period\": \"2026-Q3\", \"subject\": \"lp\"}",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "compare",
+        "detail": "field `value`: expected \"not_marked\" observed \"not_marked\" (tolerance 0)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "expected": "not_marked",
+    "field": "value",
+    "observed": "not_marked",
+    "row": {
+      "as_of": "2026-10-02",
+      "attribute": "fair_value",
+      "note": "the GP's mark; never derived by the app",
+      "period": "2026-Q3",
+      "source": "owner-note",
+      "subject": "lp",
+      "unit": "text",
+      "value": "not_marked"
+    }
+  },
+  "verdict": "certified",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": "2026-10-02"
+  },
+  "certificate_sha256": "sha256:15e01e82581c334e2abe751fb9683e91588268b73378c30acbd6080544be27d1"
+}

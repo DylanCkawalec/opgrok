@@ -1,0 +1,1185 @@
+{
+  "spec": "supergrok-tracn.question-callback.v1.1",
+  "app": "cap",
+  "catalog_version": "1.0.0",
+  "$comment": "Cap (TRACN app 8) question catalog, built by inputs/make_questions.py from the accepted brief plans/research/cap/cap.question-callback.json. Fixture Ferrow Systems Inc. is SYNTHETIC. Routes are the room-kernel's own (schema v1.1, decision D2): POST /api/cap/rooms/:id/answer, operationId answerSave (packages/room-kernel/src/interfaces.ts:46, app.ts:423 at tracn-private-apps 3863cca). idempotency_key and 428-on-missing-ccv stay contract requirements; room-kernel does not enforce them today (modes/schemas/VALIDATION-v1.1.md).",
+  "root": [
+    "cap.q.issuer"
+  ],
+  "deliverable_fields": [
+    {
+      "field": "/company/entityId",
+      "from": [
+        "cap.q.issuer"
+      ]
+    },
+    {
+      "field": "/ledger/holdings",
+      "from": [
+        "cap.q.ledger_lock",
+        "cap.q.contradiction_ack"
+      ]
+    },
+    {
+      "field": "/fd/table",
+      "from": [
+        "cap.q.ledger_lock",
+        "cap.q.pool"
+      ]
+    },
+    {
+      "field": "/instruments",
+      "from": [
+        "cap.q.instrument_terms"
+      ]
+    },
+    {
+      "field": "/pref_stack",
+      "from": [
+        "cap.q.instrument_terms"
+      ]
+    },
+    {
+      "field": "/pool",
+      "from": [
+        "cap.q.pool"
+      ]
+    },
+    {
+      "field": "/grants/approvals",
+      "from": [
+        "cap.q.board_approval"
+      ]
+    },
+    {
+      "field": "/grants/valuation_409a",
+      "from": [
+        "cap.q.valuation_409a"
+      ]
+    },
+    {
+      "field": "/contradictions",
+      "from": [
+        "cap.q.contradiction_ack"
+      ]
+    },
+    {
+      "field": "/scenario",
+      "from": [
+        "cap.q.conversion_scenario"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cap.q.issuer",
+      "parent": null,
+      "intent": "Pins which company (API-owned entityId) and which as-of date the cap table is for, so every row has one issuer.",
+      "callback": {
+        "token_format": "<app>:<qid>:<ctx16>:<nonce8>",
+        "ctx16": "first 16 hex of sha256(canonical JSON of {context_in values, ccv})",
+        "nonce8": "first 8 hex of sha256(room_id|qid|ccv|attempt)",
+        "lifetime": "until the context version (ccv) changes or the room seals",
+        "replay": {
+          "same_key_same_body": "200 with the stored result, no second write",
+          "same_key_other_body": "409 token_replayed",
+          "moved_ccv": "409 stale_ccv"
+        }
+      },
+      "context_in": [],
+      "route": {
+        "method": "POST",
+        "path": "/api/cap/rooms/:id/answer",
+        "operationId": "answerSave",
+        "idempotency_key": {
+          "required": true,
+          "pattern": "^[A-Za-z0-9._~-]{8,128}$"
+        },
+        "expected_ccv": {
+          "required": true,
+          "mismatch_status": 409,
+          "missing_status": 428
+        }
+      },
+      "response": {
+        "entity": "company",
+        "schema": "schemas/answers/cap.q.issuer.schema.json",
+        "writes": {
+          "nodes": [
+            "n.company"
+          ],
+          "relations": [],
+          "properties": [
+            "n.company.entityId",
+            "n.company.asOf"
+          ]
+        }
+      },
+      "source_class": "existing-memory",
+      "who_answers": "system",
+      "user_visible": false,
+      "enrichment": {
+        "allowed": true,
+        "precedence": [
+          "owner-lock",
+          "certified",
+          "existing-memory",
+          "external-driver",
+          "generated"
+        ]
+      },
+      "trust": {
+        "states": [
+          "Draft",
+          "Needs evidence",
+          "Saved"
+        ],
+        "absence_code": "issuer_unresolved",
+        "transitions": [
+          {
+            "from": "Draft",
+            "to": "Saved",
+            "on": "evidence certified"
+          },
+          {
+            "from": "Draft",
+            "to": "Needs evidence",
+            "on": "no source"
+          },
+          {
+            "from": "Saved",
+            "to": "Saved",
+            "on": "supersedes"
+          }
+        ],
+        "seal_blockers": [
+          "required and not Saved or a typed Absence",
+          "generated value without owner confirmation"
+        ]
+      },
+      "spawns": [
+        {
+          "id": "cap.q.ledger_lock",
+          "when": "n.company.entityId is Saved"
+        }
+      ],
+      "failure": [
+        {
+          "code": "stale_ccv",
+          "status": 409,
+          "copy": "The cap table changed since you opened this. Reload, then answer again.",
+          "retry": "after re-read"
+        },
+        {
+          "code": "token_replayed",
+          "status": 409,
+          "copy": "This answer was already saved with a different body. Reload to see the saved answer.",
+          "retry": "never"
+        },
+        {
+          "code": "entity_unresolved",
+          "status": 422,
+          "copy": "The API could not resolve this company to one entity id. Link the room to its company first.",
+          "retry": "after user fix"
+        }
+      ],
+      "tests": {
+        "mode2_fixture": "inputs/fixtures/cap-ferrow-q3.json",
+        "smoke": [
+          "happy",
+          "drift",
+          "unresolved"
+        ]
+      }
+    },
+    {
+      "id": "cap.q.ledger_lock",
+      "parent": "cap.q.issuer",
+      "intent": "Owner pins the ledger export and the signed-document set of record for the as-of date, so every holder row can be certified against them.",
+      "callback": {
+        "token_format": "<app>:<qid>:<ctx16>:<nonce8>",
+        "ctx16": "first 16 hex of sha256(canonical JSON of {context_in values, ccv})",
+        "nonce8": "first 8 hex of sha256(room_id|qid|ccv|attempt)",
+        "lifetime": "until the context version (ccv) changes or the room seals",
+        "replay": {
+          "same_key_same_body": "200 with the stored result, no second write",
+          "same_key_other_body": "409 token_replayed",
+          "moved_ccv": "409 stale_ccv"
+        }
+      },
+      "context_in": [
+        {
+          "node": "n.company",
+          "properties": [
+            "entityId",
+            "asOf"
+          ]
+        },
+        {
+          "node": "n.evidence",
+          "properties": [
+            "sha256",
+            "filename"
+          ]
+        }
+      ],
+      "route": {
+        "method": "POST",
+        "path": "/api/cap/rooms/:id/answer",
+        "operationId": "answerSave",
+        "idempotency_key": {
+          "required": true,
+          "pattern": "^[A-Za-z0-9._~-]{8,128}$"
+        },
+        "expected_ccv": {
+          "required": true,
+          "mismatch_status": 409,
+          "missing_status": 428
+        }
+      },
+      "response": {
+        "entity": "holding",
+        "schema": "schemas/answers/cap.q.ledger_lock.schema.json",
+        "writes": {
+          "nodes": [
+            "n.holding",
+            "n.evidence"
+          ],
+          "relations": [
+            "HOLDS",
+            "OF_CLASS",
+            "SOURCED_FROM"
+          ],
+          "properties": [
+            "n.holding.shares",
+            "n.evidence.sha256"
+          ]
+        }
+      },
+      "source_class": "first-party-core",
+      "who_answers": "user",
+      "user_visible": true,
+      "enrichment": {
+        "allowed": true,
+        "precedence": [
+          "owner-lock",
+          "certified",
+          "existing-memory",
+          "external-driver",
+          "generated"
+        ]
+      },
+      "trust": {
+        "states": [
+          "Draft",
+          "Needs evidence",
+          "Saved"
+        ],
+        "absence_code": "ledger_unpinned",
+        "transitions": [
+          {
+            "from": "Draft",
+            "to": "Saved",
+            "on": "owner lock"
+          },
+          {
+            "from": "Draft",
+            "to": "Needs evidence",
+            "on": "no source"
+          },
+          {
+            "from": "Saved",
+            "to": "Saved",
+            "on": "supersedes"
+          }
+        ],
+        "seal_blockers": [
+          "required and not Saved or a typed Absence",
+          "generated value without owner confirmation"
+        ]
+      },
+      "spawns": [
+        {
+          "id": "cap.q.instrument_terms",
+          "when": "n.holding.shares is Saved"
+        },
+        {
+          "id": "cap.q.pool",
+          "when": "n.holding.shares is Saved"
+        },
+        {
+          "id": "cap.q.valuation_409a",
+          "when": "n.holding.shares is Saved"
+        },
+        {
+          "id": "cap.q.contradiction_ack",
+          "when": "cap.ledger.reconcile reports a delta"
+        },
+        {
+          "id": "cap.q.board_approval",
+          "when": "cap.approval.cover finds an issuance or grant without an approval hash"
+        }
+      ],
+      "failure": [
+        {
+          "code": "stale_ccv",
+          "status": 409,
+          "copy": "The cap table changed since you opened this. Reload, then answer again.",
+          "retry": "after re-read"
+        },
+        {
+          "code": "token_replayed",
+          "status": 409,
+          "copy": "This answer was already saved with a different body. Reload to see the saved answer.",
+          "retry": "never"
+        },
+        {
+          "code": "export_unparsed",
+          "status": 422,
+          "copy": "This export could not be read as a holder ledger. Upload the CSV or XLSX export from your cap-table tool.",
+          "retry": "after user fix"
+        }
+      ],
+      "tests": {
+        "mode2_fixture": "inputs/fixtures/cap-ferrow-q3.json",
+        "smoke": [
+          "happy",
+          "drift",
+          "two_exports"
+        ]
+      },
+      "user_visible_reason": "Only the owner can say which export and document set is the ledger of record. Cap never picks one silently."
+    },
+    {
+      "id": "cap.q.instrument_terms",
+      "parent": "cap.q.ledger_lock",
+      "intent": "Extracts each SAFE, note and preferred series' terms from the owner-locked documents so conversion and preference math has certified inputs.",
+      "callback": {
+        "token_format": "<app>:<qid>:<ctx16>:<nonce8>",
+        "ctx16": "first 16 hex of sha256(canonical JSON of {context_in values, ccv})",
+        "nonce8": "first 8 hex of sha256(room_id|qid|ccv|attempt)",
+        "lifetime": "until the context version (ccv) changes or the room seals",
+        "replay": {
+          "same_key_same_body": "200 with the stored result, no second write",
+          "same_key_other_body": "409 token_replayed",
+          "moved_ccv": "409 stale_ccv"
+        }
+      },
+      "context_in": [
+        {
+          "node": "n.instrument",
+          "properties": [
+            "kind",
+            "purchaseAmount"
+          ]
+        },
+        {
+          "node": "n.evidence",
+          "properties": [
+            "sha256",
+            "page"
+          ]
+        }
+      ],
+      "route": {
+        "method": "POST",
+        "path": "/api/cap/rooms/:id/answer",
+        "operationId": "answerSave",
+        "idempotency_key": {
+          "required": true,
+          "pattern": "^[A-Za-z0-9._~-]{8,128}$"
+        },
+        "expected_ccv": {
+          "required": true,
+          "mismatch_status": 409,
+          "missing_status": 428
+        }
+      },
+      "response": {
+        "entity": "instrument",
+        "schema": "schemas/answers/cap.q.instrument_terms.schema.json",
+        "writes": {
+          "nodes": [
+            "n.instrument",
+            "n.security_class"
+          ],
+          "relations": [
+            "SOURCED_FROM",
+            "RANKS_ABOVE"
+          ],
+          "properties": [
+            "n.instrument.valuationCap",
+            "n.instrument.capBasis",
+            "n.instrument.discount",
+            "n.instrument.interestRate",
+            "n.security_class.liqPrefMultiple"
+          ]
+        }
+      },
+      "source_class": "external-driver",
+      "who_answers": "connector",
+      "user_visible": false,
+      "enrichment": {
+        "allowed": true,
+        "precedence": [
+          "owner-lock",
+          "certified",
+          "existing-memory",
+          "external-driver",
+          "generated"
+        ]
+      },
+      "trust": {
+        "states": [
+          "Draft",
+          "Needs evidence",
+          "Saved"
+        ],
+        "absence_code": "terms_extract_missing",
+        "transitions": [
+          {
+            "from": "Draft",
+            "to": "Saved",
+            "on": "evidence certified"
+          },
+          {
+            "from": "Draft",
+            "to": "Needs evidence",
+            "on": "no source"
+          },
+          {
+            "from": "Saved",
+            "to": "Saved",
+            "on": "supersedes"
+          }
+        ],
+        "seal_blockers": [
+          "required and not Saved or a typed Absence",
+          "generated value without owner confirmation"
+        ]
+      },
+      "spawns": [
+        {
+          "id": "cap.q.contradiction_ack",
+          "when": "an extracted term disagrees with the ledger export"
+        },
+        {
+          "id": "cap.q.conversion_scenario",
+          "when": "an unconverted SAFE or note is Saved and the owner asks for a pro forma"
+        }
+      ],
+      "failure": [
+        {
+          "code": "stale_ccv",
+          "status": 409,
+          "copy": "The cap table changed since you opened this. Reload, then answer again.",
+          "retry": "after re-read"
+        },
+        {
+          "code": "token_replayed",
+          "status": 409,
+          "copy": "This answer was already saved with a different body. Reload to see the saved answer.",
+          "retry": "never"
+        },
+        {
+          "code": "quote_not_in_bytes",
+          "status": 422,
+          "copy": "The quoted term is not in the uploaded document. Upload the signed page that states it.",
+          "retry": "after user fix"
+        }
+      ],
+      "tests": {
+        "mode2_fixture": "inputs/fixtures/cap-ferrow-q3.json",
+        "smoke": [
+          "happy",
+          "drift",
+          "missing_page"
+        ]
+      }
+    },
+    {
+      "id": "cap.q.pool",
+      "parent": "cap.q.ledger_lock",
+      "intent": "Computes the option pool identity (reserved = outstanding + exercised + available) from the plan and the grant rows.",
+      "callback": {
+        "token_format": "<app>:<qid>:<ctx16>:<nonce8>",
+        "ctx16": "first 16 hex of sha256(canonical JSON of {context_in values, ccv})",
+        "nonce8": "first 8 hex of sha256(room_id|qid|ccv|attempt)",
+        "lifetime": "until the context version (ccv) changes or the room seals",
+        "replay": {
+          "same_key_same_body": "200 with the stored result, no second write",
+          "same_key_other_body": "409 token_replayed",
+          "moved_ccv": "409 stale_ccv"
+        }
+      },
+      "context_in": [
+        {
+          "node": "n.pool",
+          "properties": [
+            "reserved"
+          ]
+        },
+        {
+          "node": "n.grant",
+          "properties": [
+            "shares",
+            "forfeited",
+            "exercised"
+          ]
+        }
+      ],
+      "route": {
+        "method": "POST",
+        "path": "/api/cap/rooms/:id/answer",
+        "operationId": "answerSave",
+        "idempotency_key": {
+          "required": true,
+          "pattern": "^[A-Za-z0-9._~-]{8,128}$"
+        },
+        "expected_ccv": {
+          "required": true,
+          "mismatch_status": 409,
+          "missing_status": 428
+        }
+      },
+      "response": {
+        "entity": "pool",
+        "schema": "schemas/answers/cap.q.pool.schema.json",
+        "writes": {
+          "nodes": [
+            "n.pool"
+          ],
+          "relations": [
+            "GRANTED_FROM"
+          ],
+          "properties": [
+            "n.pool.outstanding",
+            "n.pool.available"
+          ]
+        }
+      },
+      "source_class": "deterministic",
+      "who_answers": "system",
+      "user_visible": false,
+      "enrichment": {
+        "allowed": true,
+        "precedence": [
+          "owner-lock",
+          "certified",
+          "existing-memory",
+          "external-driver",
+          "generated"
+        ]
+      },
+      "trust": {
+        "states": [
+          "Draft",
+          "Needs evidence",
+          "Saved"
+        ],
+        "absence_code": "pool_plan_missing",
+        "transitions": [
+          {
+            "from": "Draft",
+            "to": "Saved",
+            "on": "evidence certified"
+          },
+          {
+            "from": "Draft",
+            "to": "Needs evidence",
+            "on": "no source"
+          },
+          {
+            "from": "Saved",
+            "to": "Saved",
+            "on": "supersedes"
+          }
+        ],
+        "seal_blockers": [
+          "required and not Saved or a typed Absence",
+          "generated value without owner confirmation"
+        ]
+      },
+      "spawns": [
+        {
+          "id": "cap.q.contradiction_ack",
+          "when": "the pool identity does not hold"
+        }
+      ],
+      "failure": [
+        {
+          "code": "stale_ccv",
+          "status": 409,
+          "copy": "The cap table changed since you opened this. Reload, then answer again.",
+          "retry": "after re-read"
+        },
+        {
+          "code": "token_replayed",
+          "status": 409,
+          "copy": "This answer was already saved with a different body. Reload to see the saved answer.",
+          "retry": "never"
+        },
+        {
+          "code": "pool_identity_broken",
+          "status": 422,
+          "copy": "The pool does not balance against the grant rows. Check the grant and forfeiture rows named in the finding.",
+          "retry": "after user fix"
+        }
+      ],
+      "tests": {
+        "mode2_fixture": "inputs/fixtures/cap-ferrow-q3.json",
+        "smoke": [
+          "happy",
+          "drift"
+        ]
+      }
+    },
+    {
+      "id": "cap.q.valuation_409a",
+      "parent": "cap.q.ledger_lock",
+      "intent": "Binds each grant to the 409A FMV in effect on its grant date, so strike alignment and freshness can be checked.",
+      "callback": {
+        "token_format": "<app>:<qid>:<ctx16>:<nonce8>",
+        "ctx16": "first 16 hex of sha256(canonical JSON of {context_in values, ccv})",
+        "nonce8": "first 8 hex of sha256(room_id|qid|ccv|attempt)",
+        "lifetime": "until the context version (ccv) changes or the room seals",
+        "replay": {
+          "same_key_same_body": "200 with the stored result, no second write",
+          "same_key_other_body": "409 token_replayed",
+          "moved_ccv": "409 stale_ccv"
+        }
+      },
+      "context_in": [
+        {
+          "node": "n.grant",
+          "properties": [
+            "grantDate",
+            "strike"
+          ]
+        },
+        {
+          "node": "n.valuation",
+          "properties": [
+            "valuationDate",
+            "fmvPerCommon"
+          ]
+        }
+      ],
+      "route": {
+        "method": "POST",
+        "path": "/api/cap/rooms/:id/answer",
+        "operationId": "answerSave",
+        "idempotency_key": {
+          "required": true,
+          "pattern": "^[A-Za-z0-9._~-]{8,128}$"
+        },
+        "expected_ccv": {
+          "required": true,
+          "mismatch_status": 409,
+          "missing_status": 428
+        }
+      },
+      "response": {
+        "entity": "valuation",
+        "schema": "schemas/answers/cap.q.valuation_409a.schema.json",
+        "writes": {
+          "nodes": [
+            "n.valuation"
+          ],
+          "relations": [
+            "PRICED_UNDER",
+            "SOURCED_FROM"
+          ],
+          "properties": [
+            "n.valuation.fmvPerCommon"
+          ]
+        }
+      },
+      "source_class": "external-driver",
+      "who_answers": "connector",
+      "user_visible": false,
+      "enrichment": {
+        "allowed": true,
+        "precedence": [
+          "owner-lock",
+          "certified",
+          "existing-memory",
+          "external-driver",
+          "generated"
+        ]
+      },
+      "trust": {
+        "states": [
+          "Draft",
+          "Needs evidence",
+          "Saved"
+        ],
+        "absence_code": "valuation_409a_absent",
+        "transitions": [
+          {
+            "from": "Draft",
+            "to": "Saved",
+            "on": "evidence certified"
+          },
+          {
+            "from": "Draft",
+            "to": "Needs evidence",
+            "on": "no source"
+          },
+          {
+            "from": "Saved",
+            "to": "Saved",
+            "on": "supersedes"
+          }
+        ],
+        "seal_blockers": [
+          "required and not Saved or a typed Absence",
+          "generated value without owner confirmation"
+        ]
+      },
+      "spawns": [
+        {
+          "id": "cap.q.contradiction_ack",
+          "when": "cap.strike.vs_409a finds a strike below the FMV in effect"
+        }
+      ],
+      "failure": [
+        {
+          "code": "stale_ccv",
+          "status": 409,
+          "copy": "The cap table changed since you opened this. Reload, then answer again.",
+          "retry": "after re-read"
+        },
+        {
+          "code": "token_replayed",
+          "status": 409,
+          "copy": "This answer was already saved with a different body. Reload to see the saved answer.",
+          "retry": "never"
+        },
+        {
+          "code": "report_unreadable",
+          "status": 422,
+          "copy": "The 409A report's valuation date or FMV per common share could not be found. Upload the summary page.",
+          "retry": "after user fix"
+        }
+      ],
+      "tests": {
+        "mode2_fixture": "inputs/fixtures/cap-ferrow-q3.json",
+        "smoke": [
+          "happy",
+          "drift",
+          "stale"
+        ]
+      }
+    },
+    {
+      "id": "cap.q.board_approval",
+      "parent": "cap.q.ledger_lock",
+      "intent": "Owner attaches the consent covering one grant or issuance, or types it Absent, so the packet prints approval as a hash or a typed Absence.",
+      "callback": {
+        "token_format": "<app>:<qid>:<ctx16>:<nonce8>",
+        "ctx16": "first 16 hex of sha256(canonical JSON of {context_in values, ccv})",
+        "nonce8": "first 8 hex of sha256(room_id|qid|ccv|attempt)",
+        "lifetime": "until the context version (ccv) changes or the room seals",
+        "replay": {
+          "same_key_same_body": "200 with the stored result, no second write",
+          "same_key_other_body": "409 token_replayed",
+          "moved_ccv": "409 stale_ccv"
+        }
+      },
+      "context_in": [
+        {
+          "node": "n.grant",
+          "properties": [
+            "grantDate",
+            "shares"
+          ]
+        },
+        {
+          "node": "n.approval",
+          "properties": [
+            "approvalHash"
+          ]
+        }
+      ],
+      "route": {
+        "method": "POST",
+        "path": "/api/cap/rooms/:id/answer",
+        "operationId": "answerSave",
+        "idempotency_key": {
+          "required": true,
+          "pattern": "^[A-Za-z0-9._~-]{8,128}$"
+        },
+        "expected_ccv": {
+          "required": true,
+          "mismatch_status": 409,
+          "missing_status": 428
+        }
+      },
+      "response": {
+        "entity": "approval",
+        "schema": "schemas/answers/cap.q.board_approval.schema.json",
+        "writes": {
+          "nodes": [
+            "n.approval"
+          ],
+          "relations": [
+            "APPROVED_BY",
+            "SOURCED_FROM"
+          ],
+          "properties": [
+            "n.approval.approvalHash",
+            "n.approval.approvedOn"
+          ]
+        }
+      },
+      "source_class": "first-party-core",
+      "who_answers": "user",
+      "user_visible": true,
+      "enrichment": {
+        "allowed": true,
+        "precedence": [
+          "owner-lock",
+          "certified",
+          "existing-memory",
+          "external-driver",
+          "generated"
+        ]
+      },
+      "trust": {
+        "states": [
+          "Draft",
+          "Needs evidence",
+          "Saved"
+        ],
+        "absence_code": "board_approval_absent",
+        "transitions": [
+          {
+            "from": "Draft",
+            "to": "Saved",
+            "on": "owner confirmed"
+          },
+          {
+            "from": "Draft",
+            "to": "Saved",
+            "on": "evidence certified"
+          },
+          {
+            "from": "Draft",
+            "to": "Needs evidence",
+            "on": "no source"
+          },
+          {
+            "from": "Saved",
+            "to": "Saved",
+            "on": "supersedes"
+          }
+        ],
+        "seal_blockers": [
+          "required and not Saved or a typed Absence",
+          "generated value without owner confirmation"
+        ]
+      },
+      "spawns": [],
+      "failure": [
+        {
+          "code": "stale_ccv",
+          "status": 409,
+          "copy": "The cap table changed since you opened this. Reload, then answer again.",
+          "retry": "after re-read"
+        },
+        {
+          "code": "token_replayed",
+          "status": 409,
+          "copy": "This answer was already saved with a different body. Reload to see the saved answer.",
+          "retry": "never"
+        },
+        {
+          "code": "consent_not_covering",
+          "status": 422,
+          "copy": "The attached consent does not name this grant. Attach the consent that does, or mark the approval Absent.",
+          "retry": "after user fix"
+        }
+      ],
+      "tests": {
+        "mode2_fixture": "inputs/fixtures/cap-ferrow-q3.json",
+        "smoke": [
+          "happy",
+          "drift",
+          "absent"
+        ]
+      },
+      "user_visible_reason": "No document in the room covers this grant. Only the owner or counsel can attach the consent or record that none exists."
+    },
+    {
+      "id": "cap.q.contradiction_ack",
+      "parent": "cap.q.ledger_lock",
+      "intent": "Owner resolves one contradiction between the ledger of record and a signed document, either by superseding with evidence or acknowledging it on the packet.",
+      "callback": {
+        "token_format": "<app>:<qid>:<ctx16>:<nonce8>",
+        "ctx16": "first 16 hex of sha256(canonical JSON of {context_in values, ccv})",
+        "nonce8": "first 8 hex of sha256(room_id|qid|ccv|attempt)",
+        "lifetime": "until the context version (ccv) changes or the room seals",
+        "replay": {
+          "same_key_same_body": "200 with the stored result, no second write",
+          "same_key_other_body": "409 token_replayed",
+          "moved_ccv": "409 stale_ccv"
+        }
+      },
+      "context_in": [
+        {
+          "node": "n.statement",
+          "properties": [
+            "reported",
+            "ledger",
+            "delta"
+          ]
+        },
+        {
+          "node": "n.evidence",
+          "properties": [
+            "sha256"
+          ]
+        }
+      ],
+      "route": {
+        "method": "POST",
+        "path": "/api/cap/rooms/:id/answer",
+        "operationId": "answerSave",
+        "idempotency_key": {
+          "required": true,
+          "pattern": "^[A-Za-z0-9._~-]{8,128}$"
+        },
+        "expected_ccv": {
+          "required": true,
+          "mismatch_status": 409,
+          "missing_status": 428
+        }
+      },
+      "response": {
+        "entity": "statement",
+        "schema": "schemas/answers/cap.q.contradiction_ack.schema.json",
+        "writes": {
+          "nodes": [
+            "n.statement"
+          ],
+          "relations": [
+            "CONTRADICTS",
+            "SUPERSEDES"
+          ],
+          "properties": [
+            "n.statement.acknowledged"
+          ]
+        }
+      },
+      "source_class": "first-party-core",
+      "who_answers": "user",
+      "user_visible": true,
+      "enrichment": {
+        "allowed": true,
+        "precedence": [
+          "owner-lock",
+          "certified",
+          "existing-memory",
+          "external-driver",
+          "generated"
+        ]
+      },
+      "trust": {
+        "states": [
+          "Draft",
+          "Needs evidence",
+          "Saved"
+        ],
+        "absence_code": "contradiction_open",
+        "transitions": [
+          {
+            "from": "Draft",
+            "to": "Saved",
+            "on": "owner confirmed"
+          },
+          {
+            "from": "Draft",
+            "to": "Saved",
+            "on": "evidence certified"
+          },
+          {
+            "from": "Draft",
+            "to": "Needs evidence",
+            "on": "evidence refuted"
+          },
+          {
+            "from": "Saved",
+            "to": "Saved",
+            "on": "supersedes"
+          }
+        ],
+        "seal_blockers": [
+          "required and not Saved or a typed Absence",
+          "generated value without owner confirmation"
+        ]
+      },
+      "spawns": [],
+      "failure": [
+        {
+          "code": "stale_ccv",
+          "status": 409,
+          "copy": "The cap table changed since you opened this. Reload, then answer again.",
+          "retry": "after re-read"
+        },
+        {
+          "code": "token_replayed",
+          "status": 409,
+          "copy": "This answer was already saved with a different body. Reload to see the saved answer.",
+          "retry": "never"
+        },
+        {
+          "code": "average_refused",
+          "status": 422,
+          "copy": "Cap does not split the difference. Pick the document that is right, or acknowledge the contradiction as it stands.",
+          "retry": "after user fix"
+        }
+      ],
+      "tests": {
+        "mode2_fixture": "inputs/fixtures/cap-ferrow-q3.json",
+        "smoke": [
+          "happy",
+          "drift",
+          "acknowledge",
+          "supersede"
+        ]
+      },
+      "user_visible_reason": "Two records of the same legal fact disagree. Only the owner can say which one is the record, and Cap never averages them."
+    },
+    {
+      "id": "cap.q.conversion_scenario",
+      "parent": "cap.q.instrument_terms",
+      "intent": "Owner locks one hypothetical financing (price, date, new money) so SAFEs and notes can be shown converted, labelled as a scenario.",
+      "callback": {
+        "token_format": "<app>:<qid>:<ctx16>:<nonce8>",
+        "ctx16": "first 16 hex of sha256(canonical JSON of {context_in values, ccv})",
+        "nonce8": "first 8 hex of sha256(room_id|qid|ccv|attempt)",
+        "lifetime": "until the context version (ccv) changes or the room seals",
+        "replay": {
+          "same_key_same_body": "200 with the stored result, no second write",
+          "same_key_other_body": "409 token_replayed",
+          "moved_ccv": "409 stale_ccv"
+        }
+      },
+      "context_in": [
+        {
+          "node": "n.instrument",
+          "properties": [
+            "valuationCap",
+            "capBasis",
+            "discount",
+            "interestRate"
+          ]
+        },
+        {
+          "node": "n.holding",
+          "properties": [
+            "shares"
+          ]
+        }
+      ],
+      "route": {
+        "method": "POST",
+        "path": "/api/cap/rooms/:id/answer",
+        "operationId": "answerSave",
+        "idempotency_key": {
+          "required": true,
+          "pattern": "^[A-Za-z0-9._~-]{8,128}$"
+        },
+        "expected_ccv": {
+          "required": true,
+          "mismatch_status": 409,
+          "missing_status": 428
+        }
+      },
+      "response": {
+        "entity": "scenario",
+        "schema": "schemas/answers/cap.q.conversion_scenario.schema.json",
+        "writes": {
+          "nodes": [
+            "n.scenario"
+          ],
+          "relations": [
+            "MODELED_IN",
+            "CONVERTS_INTO"
+          ],
+          "properties": [
+            "n.scenario.assumptions",
+            "n.scenario.lockedAt"
+          ]
+        }
+      },
+      "source_class": "first-party-core",
+      "who_answers": "user",
+      "user_visible": true,
+      "enrichment": {
+        "allowed": true,
+        "precedence": [
+          "owner-lock",
+          "certified",
+          "existing-memory",
+          "external-driver",
+          "generated"
+        ]
+      },
+      "trust": {
+        "states": [
+          "Draft",
+          "Needs evidence",
+          "Saved"
+        ],
+        "absence_code": "no_scenario_locked",
+        "transitions": [
+          {
+            "from": "Draft",
+            "to": "Saved",
+            "on": "owner lock"
+          },
+          {
+            "from": "Saved",
+            "to": "Saved",
+            "on": "supersedes"
+          }
+        ],
+        "seal_blockers": [
+          "generated value without owner confirmation"
+        ]
+      },
+      "spawns": [],
+      "failure": [
+        {
+          "code": "stale_ccv",
+          "status": 409,
+          "copy": "The cap table changed since you opened this. Reload, then answer again.",
+          "retry": "after re-read"
+        },
+        {
+          "code": "token_replayed",
+          "status": 409,
+          "copy": "This answer was already saved with a different body. Reload to see the saved answer.",
+          "retry": "never"
+        },
+        {
+          "code": "terms_not_certified",
+          "status": 422,
+          "copy": "A converting instrument still needs evidence for its terms. Lock its document extract before modeling the conversion.",
+          "retry": "after user fix"
+        }
+      ],
+      "tests": {
+        "mode2_fixture": "inputs/fixtures/cap-ferrow-q3.json",
+        "smoke": [
+          "happy",
+          "drift",
+          "no_scenario"
+        ]
+      },
+      "user_visible_reason": "A conversion is a hypothetical only the owner can choose. Without one, the packet lists every SAFE and note unconverted."
+    }
+  ]
+}

@@ -1,0 +1,1573 @@
+{
+  "schemaVersion": "tracn.supervision.pcvc-mapping.v1",
+  "concept": {
+    "appId": "tracn.desk",
+    "conceptId": "bin-concept-desk",
+    "typeSource": "<repo>/concepts/bin-concept-desk/docs/schemas/graph.schema.json",
+    "mappedAt": "2026-10-04",
+    "notes": "Authored for bin-concept-desk: tools/mapping_skeleton.py v2 (--carry concepts/bin-concept-update/docs/pcvc/MAPPING.json) pre-filled the 'generator:' rows; 'hand:' rows are judgments from graph.schema.json, entities.csv, design/ERD.md, probes.catalog.json, slots.catalog.csv, guide.catalog.json, schemas/BINARY.md and api requirement.txt. Every row is fail-closed: nothing feeds research. Divergences from standards/examples/desk.MAPPING.json (same grammar): issuerId is a room id (private-only, not universal.003); company names and filing pointers do not feed research_search (entities are never identified by name; lookupFiling is a room-helper Draft pointer); gap does not feed enrichment_gap (p.24 is owner-origin; owner probes are never searched); consensus is private-only, not 'new' (the helper does not fill it, so no catalogue delta is proposed); model is universal.024 (evidence-fam, generator) rather than private-only. No 'new' rows: no proposed PCVC deltas."
+  },
+  "catalogue": {
+    "source": "tracn-api/contracts/pcvc/entity-intelligence-configuration.v1.json",
+    "catalogueId": "entity-intelligence-standard",
+    "version": 1,
+    "definitionCount": 167,
+    "catalogueHash": "69f276081911ae5eda7b68fb9af48f040a684ac40b7a4cdacfbadea673eb3450"
+  },
+  "pcvc_impact": {
+    "memory_schema": "none: Desk adds no PCVC memory kind; every row is private memory (future app.privacy_memory_*), nothing reaches pcvc.* tables or PCVCEligibleMemory.",
+    "possible_memory_return_shape": "none: Desk dispatches no requirement. Its one public lookup (lookupFiling on SEC EDGAR, p.09/p.10) is a room-helper Draft pointer with saved writes 0, not a PCVC proposal; the Mode 3 not-seen hint answers no probe.",
+    "expectations": "No view wording, recommendation, price target, scenario, position, blotter line, channel-check person or not-seen item in any dispatch or in Neo4j; pcvcSavedWrites 0 (graph.schema.json). A price target without a model file stays Absence price_unlocked.",
+    "dev_branch": "not-started (no catalogue delta proposed)"
+  },
+  "nodes": [
+    {
+      "kind": "company",
+      "collapse": "issuerId",
+      "structural_class": "organization",
+      "entity_intelligence_definition": "entity-intelligence.universal.001.official-or-legal-name",
+      "definition_version": 1,
+      "definition_body_hash": "f49f1947cc173a6cd82b0489fa5ff8268cfe5826b1b66d22f66b185dac37efcd",
+      "target_fields": [
+        "product-research-v2 dispatch $.plan.requirements[].subjectIds (API-owned entityId, never a name)",
+        "entity-identity-candidate-v1 entityClass, displayName, externalIdentifiers, candidateEntityIds"
+      ],
+      "must_not_cross_boundary": {
+        "value": false,
+        "reason": "Only the API-owned entityId of the issuer may ever cross (subjectIds); never its name or the room issuerId."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_node",
+        "key": "(user_id, app, 'company', issuerId)"
+      },
+      "pcvc_impact": {
+        "memory_schema": "none (organization entity already in the catalogue)",
+        "possible_memory_return_shape": "none (Desk dispatches no requirement)",
+        "expectations": "identity only via the API entityId; a PCVC candidateId is not an Entity id; never matched by name or domain",
+        "dev_branch": "not-started"
+      },
+      "notes": "hand: Issuer class anchor (entities.csv 'Class anchor', slot 1 Issuer); universal.001 is the identity definition. Desk dispatches nothing today, so feeds none."
+    },
+    {
+      "kind": "claim",
+      "collapse": "claimRole",
+      "structural_class": null,
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "The desk's private view: question, recommendation, channel note, filing contradiction, catalyst, kill and falsifier wording (claimRole, entities.csv)."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_node",
+        "key": "(user_id, app, 'claim', claimRole)"
+      },
+      "pcvc_impact": {
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "dev_branch": "not-started"
+      },
+      "notes": "hand: No Entity Intelligence definition covers an analyst's own view; owner-typed (thesis_steward, roles.catalog.csv)."
+    },
+    {
+      "kind": "measure",
+      "collapse": "measureRole + name + period + unit",
+      "structural_class": "organization",
+      "entity_intelligence_definition": "entity-intelligence.organization.030.revenue-recurring-revenue-and-growth",
+      "definition_version": 1,
+      "definition_body_hash": "dfd9ec90d4fa05e57bb641b00e527987c5cb5eded26a411db4882e8e38727e3e",
+      "target_fields": [
+        "measurement-candidate-v1 metricCode, value, currency, period, observedOn"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Owner-locked figures, scenarios, positions and price targets are private; a price target is null unless a model file is locked (priceRule)."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_node",
+        "key": "(user_id, app, 'measure', measureRole|name|period|unit)"
+      },
+      "pcvc_impact": {
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "dev_branch": "not-started"
+      },
+      "value_map": {
+        "metric": "entity-intelligence.organization.030.revenue-recurring-revenue-and-growth",
+        "price_target": "private-only",
+        "base": "private-only",
+        "downside": "private-only",
+        "upside": "private-only",
+        "consensus": "private-only",
+        "position": "private-only",
+        "blotter": "private-only"
+      },
+      "notes": "hand: Type alignment per measureRole (value_map): only the metric, a revenue definition (LABELS_AS, p.05), has a definition; consensus has none and no lookup is planned (helper does not fill value, slot 22), so no delta."
+    },
+    {
+      "kind": "model",
+      "collapse": "sha256",
+      "structural_class": null,
+      "entity_intelligence_definition": "entity-intelligence.universal.024.sources-and-evidence",
+      "definition_version": 1,
+      "definition_body_hash": "934fdf3afd2aee36d6988fc3f04e7bb5469f8b1ed370583a84c585dd24d3c590",
+      "target_fields": [
+        "proposal-batch source records (URI + rights); future app.privacy_app_source origin,url,sha256"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Evidence-fam node: source records of a private room. fail-closed default: private memory never crosses unless a human opens this row."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_node",
+        "key": "(user_id, app, 'model', sha256)"
+      },
+      "pcvc_impact": {
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "dev_branch": "not-started"
+      },
+      "notes": "generator:evidence-kind: fam evidence -> the only universal evidence definition"
+    },
+    {
+      "kind": "evidence",
+      "collapse": "filingUri or sha256",
+      "structural_class": null,
+      "entity_intelligence_definition": "entity-intelligence.universal.024.sources-and-evidence",
+      "definition_version": 1,
+      "definition_body_hash": "934fdf3afd2aee36d6988fc3f04e7bb5469f8b1ed370583a84c585dd24d3c590",
+      "target_fields": [
+        "proposal-batch source records (URI + rights); future app.privacy_app_source origin,url,sha256"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Owner files never cross; a public EDGAR filing is only a Draft pointer until the owner locks it (p.09/p.10, saved writes 0)."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_node",
+        "key": "(user_id, app, 'evidence', filingUri or sha256)"
+      },
+      "pcvc_impact": {
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "dev_branch": "not-started"
+      },
+      "notes": "hand: Filing pointer or owner file (entities.csv) = sources and evidence."
+    },
+    {
+      "kind": "person",
+      "collapse": "displayName inside this room",
+      "structural_class": "person",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "share profile-only (graph.schema.json): kept in the owner's profile and omitted from the lineup; private memory only; never crosses, feeds none."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_node",
+        "key": "(user_id, app, 'person', displayName inside this room)"
+      },
+      "pcvc_impact": {
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "dev_branch": "not-started"
+      },
+      "notes": "generator:profile-only: grammar share is exactly profile-only"
+    },
+    {
+      "kind": "process",
+      "collapse": "room id",
+      "structural_class": null,
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Carried from tracn.update node process: Room configuration (cadence, cut-off, audience, period, fxRate) of a private update room."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_node",
+        "key": "(user_id, app, 'process', room id)"
+      },
+      "pcvc_impact": {
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "dev_branch": "not-started"
+      },
+      "notes": "generator:carry-forward: carried from tracn.update node process; source note: hand: process is the update room itself (graph.schema.json note); no Entity Intelligence subject."
+    },
+    {
+      "kind": "gap",
+      "collapse": "absenceCode",
+      "structural_class": null,
+      "entity_intelligence_definition": "entity-intelligence.universal.028.limitations-and-applicable-gaps",
+      "definition_version": 1,
+      "definition_body_hash": "cb1c2efeee549468c8a9ccc10dfd14d5f626f5ad2c215bc60c874e46929e05a1",
+      "target_fields": [
+        "product-research-v2 dispatch $.plan.requirements[].gapState (missing|stale|inaccessible|contradictory|unresolved)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "The not-seen list is the owner's (p.24 owner-origin; owner probes are never searched); nothing is dispatched for it."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_node",
+        "key": "(user_id, app, 'gap', absenceCode)"
+      },
+      "pcvc_impact": {
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "dev_branch": "not-started"
+      },
+      "notes": "hand: Typed Absence shelf item = limitation. Same boundary as Update's gap (does not feed enrichment_gap)."
+    }
+  ],
+  "relations": [
+    {
+      "verb": "STATES",
+      "ends": "recommendation to issuer, or measure to its role",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Carried from tracn.update relation STATES (statement to kpi): Founder draft states a value (Draft). Private room structure."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_relation",
+        "key": "(user_id, app, from_key, 'STATES' phrase, to_key)"
+      },
+      "pcvc_impact": {
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "dev_branch": "not-started"
+      },
+      "notes": "generator:carry-forward: carried from tracn.update relation STATES (statement to kpi); source note: hand: STATES (statement to kpi) has no Entity Intelligence home; stays in private memory."
+    },
+    {
+      "verb": "GATES",
+      "ends": "period is required when the metric trust is Saved; audience and cutoff gate the note",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Carried from tracn.update relation GATES (period to process): Cut-off gating of the private room. Private room structure."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_relation",
+        "key": "(user_id, app, from_key, 'GATES' phrase, to_key)"
+      },
+      "pcvc_impact": {
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "dev_branch": "not-started"
+      },
+      "notes": "generator:carry-forward: carried from tracn.update relation GATES (period to process); source note: hand: GATES (period to process) has no Entity Intelligence home; stays in private memory."
+    },
+    {
+      "verb": "SOURCED_FROM",
+      "ends": "measure to model, measure to filing, or measure to owner file; the price edge exists only when modelId is set",
+      "entity_intelligence_definition": "entity-intelligence.universal.024.sources-and-evidence",
+      "definition_version": 1,
+      "definition_body_hash": "934fdf3afd2aee36d6988fc3f04e7bb5469f8b1ed370583a84c585dd24d3c590",
+      "target_fields": [
+        "proposal-batch source records (URI + rights); future app.privacy_app_source origin,url,sha256"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Measure to model, filing or owner file: provenance of a private figure."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_relation",
+        "key": "(user_id, app, from_key, 'SOURCED_FROM' phrase, to_key)"
+      },
+      "pcvc_impact": {
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "dev_branch": "not-started"
+      },
+      "notes": "hand: Source edge = sources and evidence."
+    },
+    {
+      "verb": "CORRELATES_TO_PUBLIC",
+      "ends": "filing pointer; Draft until the owner locks the extract",
+      "entity_intelligence_definition": "entity-intelligence.universal.024.sources-and-evidence",
+      "definition_version": 1,
+      "definition_body_hash": "934fdf3afd2aee36d6988fc3f04e7bb5469f8b1ed370583a84c585dd24d3c590",
+      "target_fields": [
+        "proposal-batch source records (URI + rights); future app.privacy_app_source origin,url,sha256"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Pointer to a public filing only (no copy of the public neighbourhood); Draft until the owner locks the extract."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_relation",
+        "key": "(user_id, app, from_key, 'CORRELATES_TO_PUBLIC' phrase, to_key)"
+      },
+      "pcvc_impact": {
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "dev_branch": "not-started"
+      },
+      "notes": "hand: A public filing cited as evidence (as Update milestone.pointerUri); CORRELATES_TO_PUBLIC is a pointer only (ARCHITECTURE Q7 rule 13)."
+    },
+    {
+      "verb": "CONTRADICTS",
+      "ends": "view to the filing extract; both ends remain; kept true; off the spine until locked",
+      "entity_intelligence_definition": "entity-intelligence.universal.027.contradictions-and-ambiguity",
+      "definition_version": 1,
+      "definition_body_hash": "ff385e78981bf863511937a751b989ee7d2dc9192ef04eaea6b9dd0e600b0ecc",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Private desk view vs filing extract; both ends remain, kept true, off the spine until locked."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_relation",
+        "key": "(user_id, app, from_key, 'CONTRADICTS' phrase, to_key)"
+      },
+      "pcvc_impact": {
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "dev_branch": "not-started"
+      },
+      "notes": "hand: A CONTRADICTS edge is a contradiction in the catalogue's sense (as Update)."
+    },
+    {
+      "verb": "LABELS_AS",
+      "ends": "revenue definition on the measure",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Owner's revenue-definition label on a private measure."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_relation",
+        "key": "(user_id, app, from_key, 'LABELS_AS' phrase, to_key)"
+      },
+      "pcvc_impact": {
+        "memory_schema": "none",
+        "possible_memory_return_shape": "none",
+        "expectations": "none: private-only, must never reach pcvc.* tables, PCVCEligibleMemory or a dispatch",
+        "dev_branch": "not-started"
+      },
+      "notes": "hand: No definition for an owner's metric label (as Update kpi.definition)."
+    }
+  ],
+  "properties": [
+    {
+      "owner": "node:company",
+      "name": "issuerId",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Room-local slug or id of node company ('Id' suffix), not an API-owned id: the API owns entityId/runId/definitionId and internal ids are left out of facts; private memory only; never crosses, feeds none."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "not-stored",
+        "notes": "gateway memory.schema.json: internal ids are left out of facts; a collapse key lives in the node key"
+      },
+      "notes": "generator:room-id: issuerId ('Id' suffix)"
+    },
+    {
+      "owner": "node:company",
+      "name": "legalName",
+      "entity_intelligence_definition": "entity-intelligence.organization.001.legal-name-and-legal-form",
+      "definition_version": 1,
+      "definition_body_hash": "ace2d1f24c9bc394f6b6b57e2bbb22e6cf13edcdd37da0cf97ad77da41e68d91",
+      "target_fields": [
+        "fact-candidate-v1 fieldId, value"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Entities are never identified by name; the issuer crosses only as the API entityId."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(company key, 'legalName')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Legal name definition; p.01 origin either."
+    },
+    {
+      "owner": "node:company",
+      "name": "workingName",
+      "entity_intelligence_definition": "entity-intelligence.universal.002.trading-names-former-names-aliases-and-abbreviations",
+      "definition_version": 1,
+      "definition_body_hash": "0c162402d47864392dd8ad74c0001eac0d63a606b1beb0679b5d291411e15974",
+      "target_fields": [
+        "fact-candidate-v1 fieldId, value"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Never an identity key; stays in the room."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(company key, 'workingName')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Working (trading) name definition (as Update)."
+    },
+    {
+      "owner": "node:claim",
+      "name": "claimRole",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Role code of a private claim."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(claim key, 'claimRole')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: claimRole of the private view (p.04, p.21-p.23)."
+    },
+    {
+      "owner": "node:claim",
+      "name": "wordingNorm",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Normalized wording of the private view; no free text on the Product Research wire."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(claim key, 'wordingNorm')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: View wording; scanNumerals needs a lock id for every numeral."
+    },
+    {
+      "owner": "node:claim",
+      "name": "numberRefs",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Room-local slug or id of node claim ('Refs' suffix), not an API-owned id: the API owns entityId/runId/definitionId and internal ids are left out of facts; private memory only; never crosses, feeds none."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "not-stored",
+        "notes": "gateway memory.schema.json: internal ids are left out of facts; a collapse key lives in the node key"
+      },
+      "notes": "generator:room-id: numberRefs ('Refs' suffix)"
+    },
+    {
+      "owner": "node:measure",
+      "name": "measureRole",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Role code of a private measure; the type alignment lives in the node value_map."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(measure key, 'measureRole')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: measureRole is a room code (metric, price_target, scenarios, consensus, position, blotter)."
+    },
+    {
+      "owner": "node:measure",
+      "name": "name",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Owner's revenue-definition name (p.05)."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(measure key, 'name')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Owner label, no definition (as LABELS_AS.name)."
+    },
+    {
+      "owner": "node:measure",
+      "name": "period",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Carried from tracn.update node:process.period (all 8 'period' rows private-only): Room-private value of a private update room; private context crosses only as an HMAC opaqueBinding, never as a value."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(measure key, 'period')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "generator:carry-forward (name): carried from tracn.update node:process.period (all 8 'period' rows private-only); source note: hand: process.period is owner room configuration (probes p.04-p.06 owner-origin); no definition."
+    },
+    {
+      "owner": "node:measure",
+      "name": "unit",
+      "entity_intelligence_definition": "entity-intelligence.organization.029.reporting-currency-and-fiscal-year",
+      "definition_version": 1,
+      "definition_body_hash": "de80f40b784e130f8096a2df86d4d414842f4c7effda724749939b2d3d4a7350",
+      "target_fields": [
+        "measurement-candidate-v1 metricCode, value, currency, period, observedOn"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Unit as locked by the owner with the private value."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(measure key, 'unit')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Same as Update kpi.unit."
+    },
+    {
+      "owner": "node:measure",
+      "name": "value",
+      "entity_intelligence_definition": "entity-intelligence.organization.030.revenue-recurring-revenue-and-growth",
+      "definition_version": 1,
+      "definition_body_hash": "dfd9ec90d4fa05e57bb641b00e527987c5cb5eded26a411db4882e8e38727e3e",
+      "target_fields": [
+        "measurement-candidate-v1 metricCode, value, currency, period, observedOn"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Owner-locked value; price_target.value is null unless modelId is set (priceRule)."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(measure key, 'value')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Per-role definition in value_map (as Update kpi.value)."
+    },
+    {
+      "owner": "node:measure",
+      "name": "absenceCode",
+      "entity_intelligence_definition": "entity-intelligence.universal.028.limitations-and-applicable-gaps",
+      "definition_version": 1,
+      "definition_body_hash": "cb1c2efeee549468c8a9ccc10dfd14d5f626f5ad2c215bc60c874e46929e05a1",
+      "target_fields": [
+        "product-research-v2 dispatch $.plan.requirements[].gapState (missing|stale|inaccessible|contradictory|unresolved)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Production contract field (room-kernel SlotState.absenceCode (typed Absence)). fail-closed default: private memory never crosses unless a human opens this row."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(measure key, 'absenceCode')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "generator:contract-field: absenceCode"
+    },
+    {
+      "owner": "node:measure",
+      "name": "lockId",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Room-local slug or id of node measure ('Id' suffix), not an API-owned id: the API owns entityId/runId/definitionId and internal ids are left out of facts; private memory only; never crosses, feeds none."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "not-stored",
+        "notes": "gateway memory.schema.json: internal ids are left out of facts; a collapse key lives in the node key"
+      },
+      "notes": "generator:room-id: lockId ('Id' suffix)"
+    },
+    {
+      "owner": "node:measure",
+      "name": "modelId",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Room-local slug or id of node measure ('Id' suffix), not an API-owned id: the API owns entityId/runId/definitionId and internal ids are left out of facts; private memory only; never crosses, feeds none."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "not-stored",
+        "notes": "gateway memory.schema.json: internal ids are left out of facts; a collapse key lives in the node key"
+      },
+      "notes": "generator:room-id: modelId ('Id' suffix)"
+    },
+    {
+      "owner": "node:model",
+      "name": "sha256",
+      "entity_intelligence_definition": "entity-intelligence.universal.024.sources-and-evidence",
+      "definition_version": 1,
+      "definition_body_hash": "934fdf3afd2aee36d6988fc3f04e7bb5469f8b1ed370583a84c585dd24d3c590",
+      "target_fields": [
+        "proposal-batch source records (URI + rights); future app.privacy_app_source origin,url,sha256"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "room-kernel SourceState.sha256 of a private room source. fail-closed default: private memory never crosses unless a human opens this row."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_app_source",
+        "column": "sha256",
+        "notes": "shelf.sql shelf.app_source column; future app.privacy_app_source"
+      },
+      "notes": "generator:source-record: room-kernel SourceState field on an evidence-fam node"
+    },
+    {
+      "owner": "node:model",
+      "name": "version",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Carried from tracn.update node:packet.version (all 2 'version' rows private-only): Room-private value of a private update room; private context crosses only as an HMAC opaqueBinding, never as a value."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(model key, 'version')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "generator:carry-forward (name): carried from tracn.update node:packet.version (all 2 'version' rows private-only); source note: hand: packet.version describes a sealed private packet (read-only memory)."
+    },
+    {
+      "owner": "node:model",
+      "name": "locksPrice",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Flag of the owner's profile-only model file."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(model key, 'locksPrice')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Owner model file flag; no definition."
+    },
+    {
+      "owner": "node:evidence",
+      "name": "filingUri",
+      "entity_intelligence_definition": "entity-intelligence.universal.024.sources-and-evidence",
+      "definition_version": 1,
+      "definition_body_hash": "934fdf3afd2aee36d6988fc3f04e7bb5469f8b1ed370583a84c585dd24d3c590",
+      "target_fields": [
+        "proposal-batch source records (URI + rights); future app.privacy_app_source origin,url,sha256"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Public EDGAR filing URL, a Draft pointer until the owner locks it (p.09 public lookup, saved writes 0)."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(evidence key, 'filingUri')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: A public page cited as evidence."
+    },
+    {
+      "owner": "node:evidence",
+      "name": "filingDate",
+      "entity_intelligence_definition": "entity-intelligence.universal.025.observation-and-effective-dates",
+      "definition_version": 1,
+      "definition_body_hash": "946698033b87a317508a953b3ad9f1c0f3597123890b8f6f1fabb7dc048fc633",
+      "target_fields": [
+        "measurement-candidate-v1 / fact-candidate-v1 observedOn"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Public filing date, Draft until locked (p.10, certified by desk.c2)."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(evidence key, 'filingDate')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Filing date = observation/effective date."
+    },
+    {
+      "owner": "node:evidence",
+      "name": "coverage",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Coverage outcome of a Draft helper return; coverage never paints Saved."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(evidence key, 'coverage')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Room coverage state (proposal, no-finding, limitation, truncation, failure), not an entity fact."
+    },
+    {
+      "owner": "node:evidence",
+      "name": "fetchedAt",
+      "entity_intelligence_definition": "entity-intelligence.universal.025.observation-and-effective-dates",
+      "definition_version": 1,
+      "definition_body_hash": "946698033b87a317508a953b3ad9f1c0f3597123890b8f6f1fabb7dc048fc633",
+      "target_fields": [
+        "measurement-candidate-v1 / fact-candidate-v1 observedOn"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "When the helper fetched the filing; the desk helper pins it (ARCHITECTURE Q7 rule 21)."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(evidence key, 'fetchedAt')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Retrieval time = observation date (as Update evidence.asOf)."
+    },
+    {
+      "owner": "node:evidence",
+      "name": "sha256",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Hash of node evidence: a pin, never a fact; hashes are left out of memory facts."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "not-stored",
+        "notes": "gateway memory.schema.json: hashes and internal ids are left out of facts; sha256 lives on app.privacy_app_source"
+      },
+      "notes": "generator:hash: hash-named property"
+    },
+    {
+      "owner": "node:evidence",
+      "name": "origin",
+      "entity_intelligence_definition": "entity-intelligence.universal.024.sources-and-evidence",
+      "definition_version": 1,
+      "definition_body_hash": "934fdf3afd2aee36d6988fc3f04e7bb5469f8b1ed370583a84c585dd24d3c590",
+      "target_fields": [
+        "proposal-batch source records (URI + rights); future app.privacy_app_source origin,url,sha256"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Production contract field (room-kernel SourceState.origin owner|tracn). fail-closed default: private memory never crosses unless a human opens this row."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(evidence key, 'origin')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "generator:contract-field: origin"
+    },
+    {
+      "owner": "node:evidence",
+      "name": "url",
+      "entity_intelligence_definition": "entity-intelligence.universal.024.sources-and-evidence",
+      "definition_version": 1,
+      "definition_body_hash": "934fdf3afd2aee36d6988fc3f04e7bb5469f8b1ed370583a84c585dd24d3c590",
+      "target_fields": [
+        "proposal-batch source records (URI + rights); future app.privacy_app_source origin,url,sha256"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "room-kernel SourceState.url (types.ts:75): the fetch URL of a tracn-origin source, null for owner. Private room memory; never crosses, feeds none."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_app_source",
+        "column": "url",
+        "notes": "future app.privacy_app_source origin,url,sha256 (target_fields)"
+      },
+      "notes": "hand: room-kernel SourceState field on an evidence record (the fetched page's URL); same definition as filingUri."
+    },
+    {
+      "owner": "node:evidence",
+      "name": "page",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "room-kernel SourceState.page (types.ts:77): a location inside a source, not an entity fact; private memory only."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(evidence key, 'page')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: page within the cited source; no production contract field."
+    },
+    {
+      "owner": "node:evidence",
+      "name": "sourceId",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Room-local derived source id (pack.ts: derived so a verifier rebuilds the same id from room, filename and hash), not an API-owned id; never crosses, feeds none."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "not-stored",
+        "notes": "gateway memory.schema.json: internal ids are left out of facts; the source row is app.privacy_app_source"
+      },
+      "notes": "hand: room-local id of the source the evidence came from (as generator:room-id)."
+    },
+    {
+      "owner": "node:person",
+      "name": "displayName",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Property of node person, which rule profile-only made private-only; private memory only; never crosses, feeds none."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(person key, 'displayName')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "generator:private-owner: owner person is profile-only"
+    },
+    {
+      "owner": "node:person",
+      "name": "channelLock",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Property of node person, which rule profile-only made private-only; private memory only; never crosses, feeds none."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(person key, 'channelLock')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "generator:private-owner: owner person is profile-only"
+    },
+    {
+      "owner": "node:process",
+      "name": "asOf",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "As-of of the private note (clock rule asOf <= cutoff)."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(process key, 'asOf')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Room configuration, like process.cutoff and audience (p.03)."
+    },
+    {
+      "owner": "node:process",
+      "name": "cutoff",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Carried from tracn.update node:process.cutoff: Room-private value of a private update room; private context crosses only as an HMAC opaqueBinding, never as a value."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(process key, 'cutoff')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "generator:carry-forward (exact): carried from tracn.update node:process.cutoff; source note: hand: process.cutoff is owner room configuration (probes p.04-p.06 owner-origin); no definition."
+    },
+    {
+      "owner": "node:process",
+      "name": "audience",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Carried from tracn.update node:process.audience: Room-private value of a private update room; private context crosses only as an HMAC opaqueBinding, never as a value."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(process key, 'audience')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "generator:carry-forward (exact): carried from tracn.update node:process.audience; source note: hand: process.audience is owner room configuration (probes p.04-p.06 owner-origin); no definition."
+    },
+    {
+      "owner": "node:process",
+      "name": "sourceRegister",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Room-local slug or id of node process (the grammar note calls it a list of ids), not an API-owned id: the API owns entityId/runId/definitionId and internal ids are left out of facts; private memory only; never crosses, feeds none."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "not-stored",
+        "notes": "gateway memory.schema.json: internal ids are left out of facts; a collapse key lives in the node key"
+      },
+      "notes": "generator:room-id: sourceRegister (the grammar note calls it a list of ids)"
+    },
+    {
+      "owner": "node:gap",
+      "name": "absenceCode",
+      "entity_intelligence_definition": "entity-intelligence.universal.028.limitations-and-applicable-gaps",
+      "definition_version": 1,
+      "definition_body_hash": "cb1c2efeee549468c8a9ccc10dfd14d5f626f5ad2c215bc60c874e46929e05a1",
+      "target_fields": [
+        "product-research-v2 dispatch $.plan.requirements[].gapState (missing|stale|inaccessible|contradictory|unresolved)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Production contract field (room-kernel SlotState.absenceCode (typed Absence)). fail-closed default: private memory never crosses unless a human opens this row."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(gap key, 'absenceCode')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "generator:contract-field: absenceCode"
+    },
+    {
+      "owner": "node:gap",
+      "name": "items",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Owner's not-seen items (p.24 owner-origin); never on the wire."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(gap key, 'items')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Owner list; an empty items[] does not compile."
+    },
+    {
+      "owner": "relation:STATES",
+      "name": "numberRefs",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Room-local slug or id of relation STATES ('Refs' suffix), not an API-owned id: the API owns entityId/runId/definitionId and internal ids are left out of facts; private memory only; never crosses, feeds none."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "not-stored",
+        "notes": "gateway memory.schema.json: internal ids are left out of facts; a collapse key lives in the node key"
+      },
+      "notes": "generator:room-id: numberRefs ('Refs' suffix)"
+    },
+    {
+      "owner": "relation:STATES",
+      "name": "measureRole",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Carried from tracn.update relation:STATES (every property private-only): Room-private value of a private update room; private context crosses only as an HMAC opaqueBinding, never as a value."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(STATES key, 'measureRole')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "generator:carry-forward (owner): carried from tracn.update relation:STATES (every property private-only); source note: hand: Founder draft value (Draft)."
+    },
+    {
+      "owner": "relation:STATES",
+      "name": "unit",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Carried from tracn.update relation:STATES (every property private-only): Room-private value of a private update room; private context crosses only as an HMAC opaqueBinding, never as a value."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(STATES key, 'unit')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "generator:carry-forward (owner): carried from tracn.update relation:STATES (every property private-only); source note: hand: Founder draft value (Draft)."
+    },
+    {
+      "owner": "relation:STATES",
+      "name": "period",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Carried from tracn.update relation:STATES (every property private-only): Room-private value of a private update room; private context crosses only as an HMAC opaqueBinding, never as a value."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(STATES key, 'period')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "generator:carry-forward (owner): carried from tracn.update relation:STATES (every property private-only); source note: hand: Founder draft value (Draft)."
+    },
+    {
+      "owner": "relation:GATES",
+      "name": "period",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Carried from tracn.update relation:GATES (every property private-only): Room-private value of a private update room; private context crosses only as an HMAC opaqueBinding, never as a value."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(GATES key, 'period')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "generator:carry-forward (owner): carried from tracn.update relation:GATES (every property private-only); source note: hand: GATES.cutoff: room configuration."
+    },
+    {
+      "owner": "relation:GATES",
+      "name": "audience",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Carried from tracn.update relation:GATES.audience: Room-private value of a private update room; private context crosses only as an HMAC opaqueBinding, never as a value."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(GATES key, 'audience')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "generator:carry-forward (exact): carried from tracn.update relation:GATES.audience; source note: hand: GATES.audience: room configuration."
+    },
+    {
+      "owner": "relation:GATES",
+      "name": "cutoff",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Carried from tracn.update relation:GATES.cutoff: Room-private value of a private update room; private context crosses only as an HMAC opaqueBinding, never as a value."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(GATES key, 'cutoff')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "generator:carry-forward (exact): carried from tracn.update relation:GATES.cutoff; source note: hand: GATES.cutoff: room configuration."
+    },
+    {
+      "owner": "relation:SOURCED_FROM",
+      "name": "sha256",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Hash of relation SOURCED_FROM: a pin, never a fact; hashes are left out of memory facts."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "not-stored",
+        "notes": "gateway memory.schema.json: hashes and internal ids are left out of facts; sha256 lives on app.privacy_app_source"
+      },
+      "notes": "generator:hash: hash-named property"
+    },
+    {
+      "owner": "relation:SOURCED_FROM",
+      "name": "filingUri",
+      "entity_intelligence_definition": "entity-intelligence.universal.024.sources-and-evidence",
+      "definition_version": 1,
+      "definition_body_hash": "934fdf3afd2aee36d6988fc3f04e7bb5469f8b1ed370583a84c585dd24d3c590",
+      "target_fields": [
+        "proposal-batch source records (URI + rights); future app.privacy_app_source origin,url,sha256"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Filing pointer of a private figure's source."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(SOURCED_FROM key, 'filingUri')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Same as evidence.filingUri."
+    },
+    {
+      "owner": "relation:CORRELATES_TO_PUBLIC",
+      "name": "filingUri",
+      "entity_intelligence_definition": "entity-intelligence.universal.024.sources-and-evidence",
+      "definition_version": 1,
+      "definition_body_hash": "934fdf3afd2aee36d6988fc3f04e7bb5469f8b1ed370583a84c585dd24d3c590",
+      "target_fields": [
+        "proposal-batch source records (URI + rights); future app.privacy_app_source origin,url,sha256"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Public filing pointer, Draft until locked."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(CORRELATES_TO_PUBLIC key, 'filingUri')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Same as evidence.filingUri."
+    },
+    {
+      "owner": "relation:CORRELATES_TO_PUBLIC",
+      "name": "filingDate",
+      "entity_intelligence_definition": "entity-intelligence.universal.025.observation-and-effective-dates",
+      "definition_version": 1,
+      "definition_body_hash": "946698033b87a317508a953b3ad9f1c0f3597123890b8f6f1fabb7dc048fc633",
+      "target_fields": [
+        "measurement-candidate-v1 / fact-candidate-v1 observedOn"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Public filing date, Draft until locked."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(CORRELATES_TO_PUBLIC key, 'filingDate')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Same as evidence.filingDate."
+    },
+    {
+      "owner": "relation:CORRELATES_TO_PUBLIC",
+      "name": "coverage",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Coverage outcome of a Draft helper return; coverage never paints Saved."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(CORRELATES_TO_PUBLIC key, 'coverage')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Same as evidence.coverage."
+    },
+    {
+      "owner": "relation:CORRELATES_TO_PUBLIC",
+      "name": "fetchedAt",
+      "entity_intelligence_definition": "entity-intelligence.universal.025.observation-and-effective-dates",
+      "definition_version": 1,
+      "definition_body_hash": "946698033b87a317508a953b3ad9f1c0f3597123890b8f6f1fabb7dc048fc633",
+      "target_fields": [
+        "measurement-candidate-v1 / fact-candidate-v1 observedOn"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "When the room fetched the extract (pinned helper time)."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(CORRELATES_TO_PUBLIC key, 'fetchedAt')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Same as evidence.fetchedAt."
+    },
+    {
+      "owner": "relation:CONTRADICTS",
+      "name": "kept",
+      "entity_intelligence_definition": "entity-intelligence.universal.027.contradictions-and-ambiguity",
+      "definition_version": 1,
+      "definition_body_hash": "ff385e78981bf863511937a751b989ee7d2dc9192ef04eaea6b9dd0e600b0ecc",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Typed field of a private contradiction (kept true; both ends remain)."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(CONTRADICTS key, 'kept')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Part of the contradiction record (as Update CONTRADICTS.acknowledged)."
+    },
+    {
+      "owner": "relation:LABELS_AS",
+      "name": "name",
+      "entity_intelligence_definition": "private-only",
+      "target_fields": [
+        "none (no production contract field; private memory only)"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Owner's revenue-definition label."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(LABELS_AS key, 'name')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Owner label, no definition."
+    },
+    {
+      "owner": "relation:LABELS_AS",
+      "name": "unit",
+      "entity_intelligence_definition": "entity-intelligence.organization.029.reporting-currency-and-fiscal-year",
+      "definition_version": 1,
+      "definition_body_hash": "de80f40b784e130f8096a2df86d4d414842f4c7effda724749939b2d3d4a7350",
+      "target_fields": [
+        "measurement-candidate-v1 metricCode, value, currency, period, observedOn"
+      ],
+      "must_not_cross_boundary": {
+        "value": true,
+        "reason": "Unit of the owner's revenue definition."
+      },
+      "feeds": [
+        "none"
+      ],
+      "pg18_target": {
+        "status": "future",
+        "table": "app.privacy_memory_property",
+        "key": "(LABELS_AS key, 'unit')",
+        "notes": "dev today: facts[name] on the node (gateway/schema/memory.schema.json)"
+      },
+      "notes": "hand: Same as measure.unit."
+    }
+  ],
+  "bans": [
+    "AVERAGE",
+    "WRITE_PUBLIC"
+  ]
+}

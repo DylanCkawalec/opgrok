@@ -1,0 +1,34 @@
+{
+  "contentHash": "sha256:0c1fa16c95b1844e93a83236a9f08c1a357ea0fa752cbd78f4b9d523e3485d2e",
+  "kind": "tracn.update-stop",
+  "period": "2026-Q3",
+  "readiness": {
+    "blockers": [
+      "slot.19_conflicts.acknowledged: e.c.q2.cash is not acknowledged by the owner",
+      "slot.19_conflicts.acknowledged: e.c.q2.runway is not acknowledged by the owner",
+      "slot.19_conflicts.acknowledged: e.c.st.runway is not acknowledged by the owner",
+      "slot.19_conflicts.acknowledged: e.c.vdr.arr is not acknowledged by the owner"
+    ],
+    "crossCheck": {
+      "checked": 20,
+      "matched": 20,
+      "mismatches": [],
+      "rule": "every canvas p.value equals the value its p.lockId claim certified (exact cents, tenths, counts)"
+    },
+    "downgraded": [
+      "e.c.st.runway",
+      "e.c.q2.cash",
+      "e.c.q2.runway",
+      "e.c.vdr.arr"
+    ],
+    "gate": "blocked",
+    "ratio": 0.941,
+    "required": 17,
+    "requiredResolved": 16,
+    "unverifiableChecks": [
+      "check.stated.customers (2026-Q3)"
+    ]
+  },
+  "rule": "No packet is sealed while a required slot is not Saved or Absence, or a contradiction is unacknowledged. Nothing is averaged or guessed to get past the gate.",
+  "status": "stopped"
+}

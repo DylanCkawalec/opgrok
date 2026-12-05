@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "supergrok-tracn.question-callback.v1.1",
+  "title": "supergrok-tracn QUESTION CALLBACK CONTRACT v1.1 (one questions catalog per app)",
+  "description": "Every question and sub-question of a context-tool app is its own subsystem with an axiomatic callback spec. A concept's docs/schemas/questions.catalog.json validates against this schema. This schema checks shape and the per-question rules JSON Schema can express; the Mode 2 conformance circuit m2.question.conform checks the cross-record rules: axiom 1 (every deliverable field is reached by an existing question), axiom 2 (every question is reachable from root through parent and spawns links), axiom 3 (no generated answer reaches Saved without certified evidence or owner confirmation), axiom 4 (tokens and projection recompute byte for byte from the fixtures), axiom 5 (user_visible only with a stated reason and no non-user source in the routing), plus id/app prefixes, route and operationId presence in the concept's openapi.yaml, and response.entity presence in graph.schema.json nodeKinds. Canonical JSON for hashing = sorted keys, no whitespace, UTF-8. v1.1 (2026-10-04 PT, additive, decision D2 in plans/research/cap/DECISIONS.md): route.path may also be a real room-kernel route POST /api/<slug>/rooms/:id/(answer|enrich|helper|acknowledge|tools/:name|probes/:probeId/search), paired with its interfaceTable operationId; spec v1 is still accepted, and every v1 rule is unchanged. The Idempotency-Key and 428-on-missing-ccv rules stay contract requirements; room-kernel does not enforce them today (modes/schemas/VALIDATION-v1.1.md).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["spec", "app", "catalog_version", "root", "deliverable_fields", "questions"],
+  "properties": {
+    "spec": { "enum": ["supergrok-tracn.question-callback.v1", "supergrok-tracn.question-callback.v1.1"] },
+    "app": { "$ref": "#/$defs/app" },
+    "catalog_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "$comment": { "type": "string" },
+    "root": {
+      "description": "Entry points of the root chain. Axiom 2: every question is reachable from one of these.",
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": { "$ref": "#/$defs/qid" }
+    },
+    "deliverable_fields": {
+      "description": "Axiom 1: every field of the deliverable names at least one question that fills it.",
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["field", "from"],
+        "properties": {
+          "field": { "type": "string", "pattern": "^/[A-Za-z0-9_./\\[\\]-]+$", "description": "JSON pointer into the deliverable" },
+          "from": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/qid" } }
+        }
+      }
+    },
+    "questions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/question" } }
+  },
+  "$defs": {
+    "app": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,31}$" },
+    "qid": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,31}\\.q\\.[a-z0-9_]{2,64}$" },
+    "trust_state": { "enum": ["Draft", "Needs evidence", "Saved"] },
+    "apps_route": {"description": "v1 form, unchanged: a harness path under /apps/<app>/.", "pattern": "^/apps/[a-z][a-z0-9-]*/[A-Za-z0-9_{}/.-]+$"},
+    "kernel_route": {"description": "v1.1: a real room-kernel question route, exactly as tracn-private-apps registers it (packages/room-kernel/src/app.ts createRoomApp: answer at app.ts:423, enrich at app.ts:616; declared in packages/room-kernel/src/interfaces.ts interfaceTable lines 46-54, commit 3863cca). Only routes that act on one question or one of its checks: answer, enrich, helper, acknowledge, tools/:name, probes/:probeId/search. Path parameters may be written :id (kernel) or {id} (OpenAPI).", "pattern": "^/api/[a-z][a-z0-9-]*/rooms/(:id|\\{id\\})/(answer|enrich|helper|acknowledge|tools/(:name|\\{name\\}|[a-z][A-Za-z0-9_-]*)|probes/(:probeId|\\{probeId\\}|[a-z0-9][a-z0-9_.-]*)/search)$"},
+    "kernel_operation_id": {"description": "v1.1: an interfaceTable operation id (packages/room-kernel/src/interfaces.ts:33-64). Allowed only with a kernel_route path; question.allOf pairs each route with its id.", "pattern": "^[a-z][A-Za-z0-9]*$"},
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "parent", "intent", "callback", "context_in", "route", "response", "source_class", "who_answers", "user_visible", "enrichment", "trust", "spawns", "failure", "tests"],
+      "properties": {
+        "id": { "$ref": "#/$defs/qid" },
+        "parent": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/qid" }] },
+        "intent": { "type": "string", "minLength": 12, "description": "One sentence: what the answer unlocks in the deliverable." },
+        "callback": {
+          "type": "object", "additionalProperties": false,
+          "required": ["token_format", "ctx16", "nonce8", "lifetime", "replay"],
+          "properties": {
+            "token_format": { "const": "<app>:<qid>:<ctx16>:<nonce8>" },
+            "ctx16": { "const": "first 16 hex of sha256(canonical JSON of {context_in values, ccv})" },
+            "nonce8": { "const": "first 8 hex of sha256(room_id|qid|ccv|attempt)" },
+            "lifetime": { "const": "until the context version (ccv) changes or the room seals" },
+            "replay": {
+              "type": "object", "additionalProperties": false,
+              "required": ["same_key_same_body", "same_key_other_body", "moved_ccv"],
+              "properties": {
+                "same_key_same_body": { "const": "200 with the stored result, no second write" },
+                "same_key_other_body": { "const": "409 token_replayed" },
+                "moved_ccv": { "const": "409 stale_ccv" }
+              }
+            }
+          }
+        },
+        "context_in": {
+          "description": "The exact Current Context nodes and properties the question reads (hashed into ctx16). May be empty only for a root question.",
+          "type": "array", "uniqueItems": true,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["node", "properties"],
+            "properties": {
+              "node": { "type": "string", "pattern": "^n\\.[a-z][a-z0-9_]*$" },
+              "properties": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][A-Za-z0-9_]*$" } }
+            }
+          }
+        },
+        "route": {
+          "type": "object", "additionalProperties": false,
+          "required": ["method", "path", "operationId", "idempotency_key", "expected_ccv"],
+          "properties": {
+            "method": { "enum": ["POST", "PUT", "PATCH"] },
+            "path": { "type": "string", "anyOf": [{ "$ref": "#/$defs/apps_route" }, { "$ref": "#/$defs/kernel_route" }] },
+            "operationId": { "type": "string", "anyOf": [{ "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9_]*$" }, { "$ref": "#/$defs/kernel_operation_id" }] },
+            "idempotency_key": {
+              "type": "object", "additionalProperties": false,
+              "required": ["required", "pattern"],
+              "properties": {
+                "required": { "const": true },
+                "pattern": { "const": "^[A-Za-z0-9._~-]{8,128}$" }
+              }
+            },
+            "expected_ccv": {
+              "type": "object", "additionalProperties": false,
+              "required": ["required", "mismatch_status", "missing_status"],
+              "properties": {
+                "required": { "const": true },
+                "mismatch_status": { "const": 409 },
+                "missing_status": { "const": 428 }
+              }
+            }
+          }
+        },
+        "response": {
+          "type": "object", "additionalProperties": false,
+          "required": ["entity", "schema", "writes"],
+          "properties": {
+            "entity": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "Must be a nodeKind of the concept's graph.schema.json" },
+            "schema": { "type": "string", "pattern": "^schemas/answers/[a-z0-9_.-]+\\.schema\\.json$" },
+            "writes": {
+              "type": "object", "additionalProperties": false,
+              "required": ["nodes", "relations", "properties"],
+              "properties": {
+                "nodes": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^n\\.[a-z][a-z0-9_]*$" } },
+                "relations": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" } },
+                "properties": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^n\\.[a-z][a-z0-9_]*\\.[a-z][A-Za-z0-9_]*$" } }
+              },
+              "anyOf": [
+                { "properties": { "nodes": { "minItems": 1 } } },
+                { "properties": { "relations": { "minItems": 1 } } },
+                { "properties": { "properties": { "minItems": 1 } } }
+              ]
+            }
+          }
+        },
+        "source_class": { "enum": ["first-party-core", "external-driver", "deterministic", "existing-memory", "generated"] },
+        "who_answers": { "enum": ["user", "connector", "system"] },
+        "user_visible": { "type": "boolean" },
+        "user_visible_reason": { "type": "string", "minLength": 12, "description": "Axiom 5: why no non-user source can satisfy this question. Required when user_visible is true." },
+        "enrichment": {
+          "type": "object", "additionalProperties": false,
+          "required": ["allowed", "precedence"],
+          "properties": {
+            "allowed": { "const": true, "description": "The user can always enrich an answer, even one a generated source could supply." },
+            "precedence": { "const": ["owner-lock", "certified", "existing-memory", "external-driver", "generated"] }
+          }
+        },
+        "trust": {
+          "type": "object", "additionalProperties": false,
+          "required": ["states", "absence_code", "transitions", "seal_blockers"],
+          "properties": {
+            "states": { "const": ["Draft", "Needs evidence", "Saved"] },
+            "absence_code": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "Typed absence, never a default value." },
+            "transitions": {
+              "type": "array", "minItems": 1,
+              "items": {
+                "type": "object", "additionalProperties": false,
+                "required": ["from", "to", "on"],
+                "properties": {
+                  "from": { "$ref": "#/$defs/trust_state" },
+                  "to": { "$ref": "#/$defs/trust_state" },
+                  "on": { "enum": ["owner lock", "owner confirmed", "evidence certified", "no source", "evidence refuted", "supersedes"] }
+                },
+                "allOf": [
+                  { "if": { "properties": { "from": { "const": "Saved" } } }, "then": { "properties": { "to": { "const": "Saved" }, "on": { "const": "supersedes" } } } },
+                  { "if": { "properties": { "on": { "const": "supersedes" } } }, "then": { "properties": { "from": { "const": "Saved" }, "to": { "const": "Saved" } } } }
+                ]
+              }
+            },
+            "seal_blockers": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 8 } }
+          }
+        },
+        "spawns": {
+          "type": "array", "uniqueItems": true,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "when"],
+            "properties": { "id": { "$ref": "#/$defs/qid" }, "when": { "type": "string", "minLength": 6 } }
+          }
+        },
+        "failure": {
+          "type": "array", "minItems": 2,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["code", "status", "copy", "retry"],
+            "properties": {
+              "code": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+              "status": { "type": "integer", "minimum": 400, "maximum": 599 },
+              "copy": { "type": "string", "minLength": 20, "description": "Helpful copy that names the next step." },
+              "retry": { "enum": ["after re-read", "with backoff", "after user fix", "never"] }
+            }
+          },
+          "allOf": [
+            { "contains": { "properties": { "code": { "const": "stale_ccv" }, "status": { "const": 409 } } } },
+            { "contains": { "properties": { "code": { "const": "token_replayed" }, "status": { "const": 409 } } } }
+          ]
+        },
+        "tests": {
+          "type": "object", "additionalProperties": false,
+          "required": ["mode2_fixture", "smoke"],
+          "properties": {
+            "mode2_fixture": { "type": "string", "pattern": "^inputs/fixtures/[a-z0-9_.-]+\\.json$" },
+            "smoke": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*$" } }
+          }
+        }
+      },
+      "allOf": [
+        { "if": { "properties": { "user_visible": { "const": true } } }, "then": { "required": ["user_visible_reason"], "properties": { "who_answers": { "const": "user" } } } },
+        { "if": { "properties": { "who_answers": { "const": "user" } } }, "then": { "properties": { "user_visible": { "const": true } } } },
+        { "if": { "properties": { "source_class": { "const": "generated" } } }, "then": {
+            "properties": { "user_visible": { "const": false }, "trust": { "properties": { "transitions": { "items": {
+              "if": { "properties": { "to": { "const": "Saved" }, "from": { "not": { "const": "Saved" } } } },
+              "then": { "properties": { "on": { "enum": ["owner confirmed", "evidence certified"] } } } } } } } } } },
+        { "if": { "properties": { "parent": { "type": "null" } } }, "else": { "properties": { "context_in": { "minItems": 1 } } } },
+        { "if": { "properties": { "route": { "properties": { "path": { "$ref": "#/$defs/apps_route" } } } } }, "then": { "properties": { "route": { "properties": { "operationId": { "pattern": "^[a-z][a-z0-9-]*\\.[a-z][a-z0-9_]*$" } } } } } },
+        { "if": { "properties": { "route": { "properties": { "path": { "pattern": "^/api/[a-z][a-z0-9-]*/rooms/[^/]+/answer$" } } } } }, "then": { "properties": { "route": { "properties": { "operationId": { "const": "answerSave" } } } } } },
+        { "if": { "properties": { "route": { "properties": { "path": { "pattern": "^/api/[a-z][a-z0-9-]*/rooms/[^/]+/enrich$" } } } } }, "then": { "properties": { "route": { "properties": { "operationId": { "const": "questionEnrich" } } } } } },
+        { "if": { "properties": { "route": { "properties": { "path": { "pattern": "^/api/[a-z][a-z0-9-]*/rooms/[^/]+/acknowledge$" } } } } }, "then": { "properties": { "route": { "properties": { "operationId": { "const": "acknowledge" } } } } } },
+        { "if": { "properties": { "route": { "properties": { "path": { "pattern": "^/api/[a-z][a-z0-9-]*/rooms/[^/]+/tools/[^/]+$" } } } } }, "then": { "properties": { "route": { "properties": { "operationId": { "const": "toolRun" } } } } } },
+        { "if": { "properties": { "route": { "properties": { "path": { "pattern": "^/api/[a-z][a-z0-9-]*/rooms/[^/]+/probes/[^/]+/search$" } } } } }, "then": { "properties": { "route": { "properties": { "operationId": { "const": "probeSearch" } } } } } },
+        { "if": { "properties": { "route": { "properties": { "path": { "pattern": "^/api/[a-z][a-z0-9-]*/rooms/[^/]+/helper$" } } } } }, "then": { "properties": { "route": { "properties": { "operationId": { "$ref": "#/$defs/kernel_operation_id" } } } } } }
+      ]
+    }
+  }
+}

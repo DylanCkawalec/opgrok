@@ -1,0 +1,134 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-23c17c5e09e2fc81",
+  "claim": {
+    "claim_id": "update.c83.grammar-full",
+    "text": "The Update ERD conforms to the full Update grammar (kinds, verbs, endpoints, record shapes, property names, vocabularies)",
+    "kind": "grammar_conforms"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/happy/erd.graph.json",
+    "graph_sha256": "sha256:b6ee0b9493eca5279e63bd10aa3a73e47a085404cd0e8566f85a312a6bcd0f39",
+    "entity_ids": [],
+    "relation_ids": [
+      "e.src.q3.mrr"
+    ]
+  },
+  "intake": {
+    "intake_id": "update-intake-happy-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:a9888e159b77f3008c7df872360013c1f42429ca1f822fc90ecad9fbd3180e02"
+  },
+  "source": {
+    "kind": "system",
+    "id": "app-definition:update",
+    "uri": "../../../docs",
+    "version": "canonical",
+    "sha256": "sha256:c8b7e1ff3ad16126e29b0b7d5beaeed1ffd21d11d946cae1fb52fde13ed455c6"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "6781c32c1bd958fb006c43f2afb3d344b3ddb978-dirty",
+    "content_hash": "sha256:6a219f2d348a1d51d7b2ae618da356cd1c58e4810dbd1acfe9273e0e37b50e52"
+  },
+  "method": {
+    "id": "grammar_conforms.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "1 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "mode2.call",
+        "detail": "m2.grammar.conform 0.1.0 -> Pass sha256:11ec9eca69fe62b2ad924b257f003beec571f7e7d01a4daa1079161e572a85be",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "constraint.check",
+        "detail": "C-GR1: holds",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "constraint.check",
+        "detail": "C-GR2: holds",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "constraint.check",
+        "detail": "C-GR3: holds",
+        "ok": true
+      },
+      {
+        "seq": 6,
+        "op": "constraint.check",
+        "detail": "C-GR4: holds",
+        "ok": true
+      },
+      {
+        "seq": 7,
+        "op": "constraint.check",
+        "detail": "C-GR5: holds",
+        "ok": true
+      },
+      {
+        "seq": 8,
+        "op": "constraint.check",
+        "detail": "C-GR6: holds",
+        "ok": true
+      }
+    ],
+    "mode2_calls": [
+      {
+        "circuit_id": "m2.grammar.conform",
+        "circuit_version": "0.1.0",
+        "envelope_hash": "sha256:11ec9eca69fe62b2ad924b257f003beec571f7e7d01a4daa1079161e572a85be"
+      }
+    ]
+  },
+  "result": {
+    "constraints": [
+      {
+        "constraint": "C-GR1",
+        "holds": true
+      },
+      {
+        "constraint": "C-GR2",
+        "holds": true
+      },
+      {
+        "constraint": "C-GR3",
+        "holds": true
+      },
+      {
+        "constraint": "C-GR4",
+        "holds": true
+      },
+      {
+        "constraint": "C-GR5",
+        "holds": true
+      },
+      {
+        "constraint": "C-GR6",
+        "holds": true
+      }
+    ],
+    "findings": 0
+  },
+  "verdict": "certified",
+  "provenance": "core",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": ""
+  },
+  "certificate_sha256": "sha256:4be3a336d294f4f8321d54da144868b59394b53d7542d6a3c91f418ae12367d8"
+}

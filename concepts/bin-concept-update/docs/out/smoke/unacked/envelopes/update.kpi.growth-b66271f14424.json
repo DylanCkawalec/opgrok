@@ -1,0 +1,482 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "update.kpi.growth",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "update.kpi.growth.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "subject",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "current",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rows",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "update.kpi.growth.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "rows",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "current": "2026-Q3",
+    "rows": [
+      [
+        "customers",
+        "2026-01",
+        "count",
+        "41"
+      ],
+      [
+        "customers",
+        "2026-02",
+        "count",
+        "44"
+      ],
+      [
+        "customers",
+        "2026-03",
+        "count",
+        "46"
+      ],
+      [
+        "customers",
+        "2026-04",
+        "count",
+        "49"
+      ],
+      [
+        "customers",
+        "2026-05",
+        "count",
+        "52"
+      ],
+      [
+        "customers",
+        "2026-06",
+        "count",
+        "55"
+      ],
+      [
+        "customers",
+        "2026-07",
+        "count",
+        "58"
+      ],
+      [
+        "customers",
+        "2026-08",
+        "count",
+        "63"
+      ],
+      [
+        "headcount",
+        "2026-01",
+        "count",
+        "12"
+      ],
+      [
+        "headcount",
+        "2026-02",
+        "count",
+        "13"
+      ],
+      [
+        "headcount",
+        "2026-03",
+        "count",
+        "14"
+      ],
+      [
+        "headcount",
+        "2026-04",
+        "count",
+        "16"
+      ],
+      [
+        "headcount",
+        "2026-05",
+        "count",
+        "17"
+      ],
+      [
+        "headcount",
+        "2026-06",
+        "count",
+        "18"
+      ],
+      [
+        "headcount",
+        "2026-07",
+        "count",
+        "19"
+      ],
+      [
+        "headcount",
+        "2026-08",
+        "count",
+        "21"
+      ],
+      [
+        "headcount",
+        "2026-09",
+        "count",
+        "22"
+      ],
+      [
+        "mrr",
+        "2026-01",
+        "USD",
+        "112000"
+      ],
+      [
+        "mrr",
+        "2026-02",
+        "USD",
+        "116500"
+      ],
+      [
+        "mrr",
+        "2026-03",
+        "USD",
+        "124000"
+      ],
+      [
+        "mrr",
+        "2026-04",
+        "USD",
+        "129800"
+      ],
+      [
+        "mrr",
+        "2026-05",
+        "USD",
+        "136200"
+      ],
+      [
+        "mrr",
+        "2026-06",
+        "USD",
+        "141900"
+      ],
+      [
+        "mrr",
+        "2026-07",
+        "USD",
+        "149300"
+      ],
+      [
+        "mrr",
+        "2026-08",
+        "USD",
+        "155100"
+      ],
+      [
+        "mrr",
+        "2026-09",
+        "USD",
+        "163400"
+      ],
+      [
+        "revenue",
+        "2026-01",
+        "USD",
+        "116200"
+      ],
+      [
+        "revenue",
+        "2026-02",
+        "USD",
+        "116500"
+      ],
+      [
+        "revenue",
+        "2026-03",
+        "USD",
+        "130500"
+      ],
+      [
+        "revenue",
+        "2026-04",
+        "USD",
+        "132900"
+      ],
+      [
+        "revenue",
+        "2026-05",
+        "USD",
+        "136200"
+      ],
+      [
+        "revenue",
+        "2026-06",
+        "USD",
+        "150300"
+      ],
+      [
+        "revenue",
+        "2026-07",
+        "USD",
+        "152000"
+      ],
+      [
+        "revenue",
+        "2026-08",
+        "USD",
+        "160100"
+      ],
+      [
+        "revenue",
+        "2026-09",
+        "USD",
+        "167300"
+      ]
+    ],
+    "subject": "ferrow-systems"
+  },
+  "output": {
+    "findings": [
+      {
+        "missing": "mrr",
+        "period": "2025-Q4"
+      },
+      {
+        "missing": "headcount",
+        "period": "2025-Q4"
+      },
+      {
+        "missing": "customers",
+        "period": "2025-Q4"
+      },
+      {
+        "missing": "customers",
+        "period": "2026-Q3"
+      }
+    ],
+    "rows": [
+      [
+        "mrr.status",
+        "2025-Q4",
+        "status",
+        "missing"
+      ],
+      [
+        "headcount.status",
+        "2025-Q4",
+        "status",
+        "missing"
+      ],
+      [
+        "customers.status",
+        "2025-Q4",
+        "status",
+        "missing"
+      ],
+      [
+        "mrr.end",
+        "2026-Q1",
+        "USD",
+        "124000"
+      ],
+      [
+        "arr.end",
+        "2026-Q1",
+        "USD",
+        "1488000"
+      ],
+      [
+        "revenue.total",
+        "2026-Q1",
+        "USD",
+        "363200"
+      ],
+      [
+        "headcount.end",
+        "2026-Q1",
+        "count",
+        "14"
+      ],
+      [
+        "customers.end",
+        "2026-Q1",
+        "count",
+        "46"
+      ],
+      [
+        "mrr.end",
+        "2026-Q2",
+        "USD",
+        "141900"
+      ],
+      [
+        "arr.end",
+        "2026-Q2",
+        "USD",
+        "1702800"
+      ],
+      [
+        "revenue.total",
+        "2026-Q2",
+        "USD",
+        "419400"
+      ],
+      [
+        "headcount.end",
+        "2026-Q2",
+        "count",
+        "18"
+      ],
+      [
+        "customers.end",
+        "2026-Q2",
+        "count",
+        "55"
+      ],
+      [
+        "mrr.end",
+        "2026-Q3",
+        "USD",
+        "163400"
+      ],
+      [
+        "arr.end",
+        "2026-Q3",
+        "USD",
+        "1960800"
+      ],
+      [
+        "revenue.total",
+        "2026-Q3",
+        "USD",
+        "479400"
+      ],
+      [
+        "headcount.end",
+        "2026-Q3",
+        "count",
+        "22"
+      ],
+      [
+        "customers.status",
+        "2026-Q3",
+        "status",
+        "missing"
+      ],
+      [
+        "growth.mrr_qoq",
+        "2026-Q2",
+        "pct",
+        "14.4"
+      ],
+      [
+        "growth.mrr_qoq",
+        "2026-Q3",
+        "pct",
+        "15.2"
+      ],
+      [
+        "growth.mrr_mom",
+        "2026-02",
+        "pct",
+        "4.0"
+      ],
+      [
+        "growth.mrr_mom",
+        "2026-03",
+        "pct",
+        "6.4"
+      ],
+      [
+        "growth.mrr_mom",
+        "2026-04",
+        "pct",
+        "4.7"
+      ],
+      [
+        "growth.mrr_mom",
+        "2026-05",
+        "pct",
+        "4.9"
+      ],
+      [
+        "growth.mrr_mom",
+        "2026-06",
+        "pct",
+        "4.2"
+      ],
+      [
+        "growth.mrr_mom",
+        "2026-07",
+        "pct",
+        "5.2"
+      ],
+      [
+        "growth.mrr_mom",
+        "2026-08",
+        "pct",
+        "3.9"
+      ],
+      [
+        "growth.mrr_mom",
+        "2026-09",
+        "pct",
+        "5.4"
+      ]
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-UK3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "ARR = 12 x end-of-quarter MRR for every quarter"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "MRR at quarter end, ARR = 12 x MRR (one definition), growth in tenths of a percent, revenue summed, headcount and customers at quarter end; a missing month is a typed `missing`, never interpolated.",
+    "next_actions": [],
+    "read_first": [
+      "concepts/bin-concept-update/docs/schemas/BINARY.md"
+    ]
+  },
+  "telemetry": {
+    "run_id": "update.kpi.growth-ferrow-systems-2026-Q3",
+    "latency_class": "local-compute",
+    "wall_time_us": 0,
+    "transitions": [],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:b66271f144243204b1b484d00777004c4edcc243b1825882bd8e194324194127"
+}

@@ -1,0 +1,1737 @@
+{
+  "kind": "tracn.room-graph",
+  "specVersion": 2,
+  "appId": "tracn.update",
+  "roomId": "update.ferrow.2026-Q3",
+  "synthetic": "SYNTHETIC - fictional company Ferrow Systems Inc.; every figure is invented for bin-concept-update smoke paths.",
+  "scenario": "unacked",
+  "cutoff": "2026-10-02",
+  "completion": "projection of Current Context; trust is recomputed from certificates at compile",
+  "pcvc": {
+    "savedWrites": 0,
+    "may": "draft narrative prose only",
+    "mayNot": "write a number or a Saved value"
+  },
+  "provenance": "inputs/make_inputs.py (synthetic generator; deterministic)",
+  "nodes": [
+    {
+      "id": "n.company",
+      "kind": "company",
+      "fam": "fact",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "ferrow-systems",
+      "name": "Ferrow Systems Inc. (SYNTHETIC)",
+      "p": {
+        "issuerId": "ferrow-systems",
+        "legalName": "Ferrow Systems Inc. (SYNTHETIC)"
+      }
+    },
+    {
+      "id": "n.process",
+      "kind": "process",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "update.ferrow.2026-Q3",
+      "name": "Q3 2026 update room",
+      "p": {
+        "roomId": "update.ferrow.2026-Q3",
+        "cadence": "quarterly",
+        "cutoff": "2026-10-02",
+        "audience": "investors_of_record",
+        "period": "2026-Q3"
+      }
+    },
+    {
+      "id": "n.investor",
+      "kind": "investor",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "larkspur-seed-fund-i",
+      "name": "Larkspur Seed Fund I (SYNTHETIC)",
+      "p": {
+        "holderId": "larkspur-seed-fund-i",
+        "fundName": "Larkspur Seed Fund I (SYNTHETIC)",
+        "instrument": "series_seed_preferred"
+      }
+    },
+    {
+      "id": "n.investor.cobalt",
+      "kind": "investor",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "cobalt-ridge-ventures-ii",
+      "name": "Cobalt Ridge Ventures II (SYNTHETIC)",
+      "p": {
+        "holderId": "cobalt-ridge-ventures-ii",
+        "fundName": "Cobalt Ridge Ventures II (SYNTHETIC)",
+        "instrument": "series_seed_preferred"
+      }
+    },
+    {
+      "id": "n.investor.harbor",
+      "kind": "investor",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "harbor-angels-2026",
+      "name": "Harbor Angels 2026 syndicate (SYNTHETIC)",
+      "p": {
+        "holderId": "harbor-angels-2026",
+        "fundName": "Harbor Angels 2026 syndicate (SYNTHETIC)",
+        "instrument": "series_seed_preferred"
+      }
+    },
+    {
+      "id": "n.period.q1",
+      "kind": "period",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "2026-Q1",
+      "name": "2026-Q1",
+      "p": {
+        "periodId": "2026-Q1",
+        "start": "2026-01-01",
+        "end": "2026-03-31",
+        "kind": "quarter"
+      }
+    },
+    {
+      "id": "n.period.q2",
+      "kind": "period",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "2026-Q2",
+      "name": "2026-Q2",
+      "p": {
+        "periodId": "2026-Q2",
+        "start": "2026-04-01",
+        "end": "2026-06-30",
+        "kind": "quarter"
+      }
+    },
+    {
+      "id": "n.period.q3",
+      "kind": "period",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "2026-Q3",
+      "name": "2026-Q3",
+      "p": {
+        "periodId": "2026-Q3",
+        "start": "2026-07-01",
+        "end": "2026-09-30",
+        "kind": "quarter"
+      }
+    },
+    {
+      "id": "n.ev.ledger",
+      "kind": "evidence",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691",
+      "name": "Owner ledger export (bank, billing, GL, HRIS, CRM)",
+      "p": {
+        "filename": "ferrow-ledger.v1.csv",
+        "sha256": "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691",
+        "origin": "owner",
+        "asOf": "2026-10-02"
+      }
+    },
+    {
+      "id": "n.ev.notes",
+      "kind": "evidence",
+      "fam": "evidence",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "sha256:78fe907e9d5486fcf0ab51b831c6f269385a11e5e5a6df695c287769692a0d71",
+      "name": "Owner room notes (answers, asks, locks)",
+      "p": {
+        "filename": "ferrow-room-notes.v1.csv",
+        "sha256": "sha256:78fe907e9d5486fcf0ab51b831c6f269385a11e5e5a6df695c287769692a0d71",
+        "origin": "owner",
+        "asOf": "2026-10-02"
+      }
+    },
+    {
+      "id": "n.ev.draft",
+      "kind": "evidence",
+      "fam": "evidence",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "sha256:15d8ab5589a529f0792050168484bd3eb7bcee38aa199ae9494a348d78dce6c7",
+      "name": "Founder's draft figures",
+      "p": {
+        "filename": "ferrow-update-draft-2026-Q3.v1.csv",
+        "sha256": "sha256:15d8ab5589a529f0792050168484bd3eb7bcee38aa199ae9494a348d78dce6c7",
+        "origin": "owner",
+        "asOf": "2026-10-01"
+      }
+    },
+    {
+      "id": "n.pk.vdr",
+      "kind": "packet",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "sha256:739959bd0396beead800da797e59f995248d954c41b6cdbca52884d31d81bdd6",
+      "name": "Sealed VDR deal artifact (2026-03-31)",
+      "p": {
+        "packetKind": "vdr_deal_artifact",
+        "roomId": "vdr.ferrow-seed-2026",
+        "asOf": "2026-03-31",
+        "contentHash": "sha256:739959bd0396beead800da797e59f995248d954c41b6cdbca52884d31d81bdd6"
+      }
+    },
+    {
+      "id": "n.pk.q2",
+      "kind": "packet",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "sha256:e4ce1d0509412cd62a3a017c98e228c514df94ec3b54dabfac9d0600025090cc",
+      "name": "Sealed Q2 2026 update packet",
+      "p": {
+        "packetKind": "update_packet",
+        "roomId": "update.ferrow.2026-Q2",
+        "asOf": "2026-07-02",
+        "contentHash": "sha256:e4ce1d0509412cd62a3a017c98e228c514df94ec3b54dabfac9d0600025090cc"
+      }
+    },
+    {
+      "id": "n.kpi.q3.mrr",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "mrr~2026-Q3~ledger",
+      "name": "MRR at period end",
+      "p": {
+        "kpiRole": "mrr",
+        "period": "2026-Q3",
+        "source": "ledger",
+        "value": 163400,
+        "unit": "USD",
+        "lockId": "update.c01.mrr-q3"
+      }
+    },
+    {
+      "id": "n.kpi.q3.arr",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "arr~2026-Q3~ledger",
+      "name": "ARR (12 x MRR)",
+      "p": {
+        "kpiRole": "arr",
+        "period": "2026-Q3",
+        "source": "ledger",
+        "value": 1960800,
+        "unit": "USD",
+        "lockId": "update.c11.arr-q3"
+      }
+    },
+    {
+      "id": "n.kpi.q3.revenue",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "revenue~2026-Q3~ledger",
+      "name": "Revenue (quarter)",
+      "p": {
+        "kpiRole": "revenue",
+        "period": "2026-Q3",
+        "source": "ledger",
+        "value": 479400,
+        "unit": "USD",
+        "lockId": "update.c10.revenue-q3"
+      }
+    },
+    {
+      "id": "n.kpi.q3.growth",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "growth~2026-Q3~ledger",
+      "name": "MRR growth QoQ",
+      "p": {
+        "kpiRole": "growth",
+        "period": "2026-Q3",
+        "source": "ledger",
+        "value": 15.2,
+        "unit": "pct",
+        "lockId": "update.c12.growth-q3"
+      }
+    },
+    {
+      "id": "n.kpi.q3.cash",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "cash~2026-Q3~ledger",
+      "name": "Bank cash at period end",
+      "p": {
+        "kpiRole": "cash",
+        "period": "2026-Q3",
+        "source": "ledger",
+        "value": 4802900,
+        "unit": "USD",
+        "lockId": "update.c02.cash-q3"
+      }
+    },
+    {
+      "id": "n.kpi.q3.burn",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "burn~2026-Q3~ledger",
+      "name": "Net burn (T3M mean)",
+      "p": {
+        "kpiRole": "burn",
+        "period": "2026-Q3",
+        "source": "ledger",
+        "value": 303033.33,
+        "unit": "USD",
+        "lockId": "update.c13.burn-q3"
+      }
+    },
+    {
+      "id": "n.kpi.q3.runway",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "runway~2026-Q3~ledger",
+      "name": "Runway (months)",
+      "p": {
+        "kpiRole": "runway",
+        "period": "2026-Q3",
+        "source": "ledger",
+        "value": 15.8,
+        "unit": "months",
+        "lockId": "update.c14.runway-q3"
+      }
+    },
+    {
+      "id": "n.kpi.q3.headcount",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "headcount~2026-Q3~ledger",
+      "name": "Headcount",
+      "p": {
+        "kpiRole": "headcount",
+        "period": "2026-Q3",
+        "source": "ledger",
+        "value": 22,
+        "unit": "count",
+        "lockId": "update.c03.headcount-q3"
+      }
+    },
+    {
+      "id": "n.kpi.q3.customers",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Needs evidence",
+      "share": "workspace",
+      "key": "customers~2026-Q3~ledger",
+      "name": "Customers",
+      "p": {
+        "kpiRole": "customers",
+        "period": "2026-Q3",
+        "source": "ledger"
+      }
+    },
+    {
+      "id": "n.kpi.q3.nrr",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Absence",
+      "share": "workspace",
+      "key": "nrr~2026-Q3~ledger",
+      "name": "Net revenue retention",
+      "p": {
+        "kpiRole": "nrr",
+        "period": "2026-Q3",
+        "source": "ledger",
+        "absenceCode": "not_tracked"
+      }
+    },
+    {
+      "id": "n.kpi.q2.mrr",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "mrr~2026-Q2~ledger",
+      "name": "MRR at 2026-06-30",
+      "p": {
+        "kpiRole": "mrr",
+        "period": "2026-Q2",
+        "source": "ledger",
+        "value": 141900,
+        "unit": "USD",
+        "lockId": "update.c05.mrr-q2"
+      }
+    },
+    {
+      "id": "n.kpi.q2.cash",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "cash~2026-Q2~ledger",
+      "name": "Bank cash at 2026-06-30",
+      "p": {
+        "kpiRole": "cash",
+        "period": "2026-Q2",
+        "source": "ledger",
+        "value": 5712000,
+        "unit": "USD",
+        "lockId": "update.c06.cash-q2"
+      }
+    },
+    {
+      "id": "n.kpi.q2.runway",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "runway~2026-Q2~ledger",
+      "name": "Runway at 2026-Q2 (restated)",
+      "p": {
+        "kpiRole": "runway",
+        "period": "2026-Q2",
+        "source": "ledger",
+        "value": 20.6,
+        "unit": "months",
+        "lockId": "update.c17.runway-q2"
+      }
+    },
+    {
+      "id": "n.kpi.q1.arr",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "arr~2026-Q1~ledger",
+      "name": "ARR at 2026-03-31 (live MRR x 12)",
+      "p": {
+        "kpiRole": "arr",
+        "period": "2026-Q1",
+        "source": "ledger",
+        "value": 1488000,
+        "unit": "USD",
+        "lockId": "update.c16.arr-q1"
+      }
+    },
+    {
+      "id": "n.kpi.q1.cash",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "cash~2026-Q1~ledger",
+      "name": "Bank cash at 2026-03-31",
+      "p": {
+        "kpiRole": "cash",
+        "period": "2026-Q1",
+        "source": "ledger",
+        "value": 6541700,
+        "unit": "USD",
+        "lockId": "update.c07.cash-q1"
+      }
+    },
+    {
+      "id": "n.kpi.q1.headcount",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "headcount~2026-Q1~ledger",
+      "name": "Headcount at 2026-03-31",
+      "p": {
+        "kpiRole": "headcount",
+        "period": "2026-Q1",
+        "source": "ledger",
+        "value": 14,
+        "unit": "count",
+        "lockId": "update.c08.headcount-q1"
+      }
+    },
+    {
+      "id": "n.pv.q2.mrr",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "mrr~2026-Q2~sealed_q2",
+      "name": "Sealed Q2 MRR",
+      "p": {
+        "kpiRole": "mrr",
+        "period": "2026-Q2",
+        "source": "sealed_q2",
+        "value": 141900,
+        "unit": "USD",
+        "lockId": "update.c46.sealed-q2-mrr"
+      }
+    },
+    {
+      "id": "n.pv.q2.cash",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "cash~2026-Q2~sealed_q2",
+      "name": "Sealed Q2 cash",
+      "p": {
+        "kpiRole": "cash",
+        "period": "2026-Q2",
+        "source": "sealed_q2",
+        "value": 5762000,
+        "unit": "USD",
+        "lockId": "update.c45.sealed-q2-cash"
+      }
+    },
+    {
+      "id": "n.pv.q2.runway",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "runway~2026-Q2~sealed_q2",
+      "name": "Sealed Q2 runway",
+      "p": {
+        "kpiRole": "runway",
+        "period": "2026-Q2",
+        "source": "sealed_q2",
+        "value": 20.8,
+        "unit": "months",
+        "lockId": "update.c47.sealed-q2-runway"
+      }
+    },
+    {
+      "id": "n.pv.vdr.arr",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "arr~2026-Q1~sealed_vdr",
+      "name": "VDR ARR",
+      "p": {
+        "kpiRole": "arr",
+        "period": "2026-Q1",
+        "source": "sealed_vdr",
+        "value": 1560000,
+        "unit": "USD",
+        "lockId": "update.c40.vdr-arr"
+      }
+    },
+    {
+      "id": "n.pv.vdr.cash",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "cash~2026-Q1~sealed_vdr",
+      "name": "VDR cash",
+      "p": {
+        "kpiRole": "cash",
+        "period": "2026-Q1",
+        "source": "sealed_vdr",
+        "value": 6541700,
+        "unit": "USD",
+        "lockId": "update.c41.vdr-cash"
+      }
+    },
+    {
+      "id": "n.pv.vdr.headcount",
+      "kind": "kpi",
+      "fam": "measurement",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "headcount~2026-Q1~sealed_vdr",
+      "name": "VDR headcount",
+      "p": {
+        "kpiRole": "headcount",
+        "period": "2026-Q1",
+        "source": "sealed_vdr",
+        "value": 14,
+        "unit": "count",
+        "lockId": "update.c42.vdr-headcount"
+      }
+    },
+    {
+      "id": "n.st.mrr",
+      "kind": "statement",
+      "fam": "assertion",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "mrr~2026-Q3~founder",
+      "name": "Founder states mrr",
+      "p": {
+        "kpiRole": "mrr",
+        "period": "2026-Q3",
+        "author": "founder"
+      }
+    },
+    {
+      "id": "n.st.arr",
+      "kind": "statement",
+      "fam": "assertion",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "arr~2026-Q3~founder",
+      "name": "Founder states arr",
+      "p": {
+        "kpiRole": "arr",
+        "period": "2026-Q3",
+        "author": "founder"
+      }
+    },
+    {
+      "id": "n.st.revenue",
+      "kind": "statement",
+      "fam": "assertion",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "revenue~2026-Q3~founder",
+      "name": "Founder states revenue",
+      "p": {
+        "kpiRole": "revenue",
+        "period": "2026-Q3",
+        "author": "founder"
+      }
+    },
+    {
+      "id": "n.st.growth",
+      "kind": "statement",
+      "fam": "assertion",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "growth~2026-Q3~founder",
+      "name": "Founder states growth",
+      "p": {
+        "kpiRole": "growth",
+        "period": "2026-Q3",
+        "author": "founder"
+      }
+    },
+    {
+      "id": "n.st.cash",
+      "kind": "statement",
+      "fam": "assertion",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "cash~2026-Q3~founder",
+      "name": "Founder states cash",
+      "p": {
+        "kpiRole": "cash",
+        "period": "2026-Q3",
+        "author": "founder"
+      }
+    },
+    {
+      "id": "n.st.burn",
+      "kind": "statement",
+      "fam": "assertion",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "burn~2026-Q3~founder",
+      "name": "Founder states burn",
+      "p": {
+        "kpiRole": "burn",
+        "period": "2026-Q3",
+        "author": "founder"
+      }
+    },
+    {
+      "id": "n.st.runway",
+      "kind": "statement",
+      "fam": "assertion",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "runway~2026-Q3~founder",
+      "name": "Founder states runway",
+      "p": {
+        "kpiRole": "runway",
+        "period": "2026-Q3",
+        "author": "founder"
+      }
+    },
+    {
+      "id": "n.st.headcount",
+      "kind": "statement",
+      "fam": "assertion",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "headcount~2026-Q3~founder",
+      "name": "Founder states headcount",
+      "p": {
+        "kpiRole": "headcount",
+        "period": "2026-Q3",
+        "author": "founder"
+      }
+    },
+    {
+      "id": "n.st.customers",
+      "kind": "statement",
+      "fam": "assertion",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "customers~2026-Q3~founder",
+      "name": "Founder states customers",
+      "p": {
+        "kpiRole": "customers",
+        "period": "2026-Q3",
+        "author": "founder"
+      }
+    },
+    {
+      "id": "n.q.burn",
+      "kind": "question",
+      "fam": "assertion",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "q.burn",
+      "name": "What drove the August burn step-up?",
+      "p": {
+        "questionId": "q.burn",
+        "status": "answered",
+        "askedBy": "investor",
+        "answer": "Two senior hires started in August and the annual insurance premium was prepaid [n.kpi.q3.burn].",
+        "quote": "Two senior hires started in August and the annual insurance premium was prepaid [n.kpi.q3.burn].",
+        "sourceSha256": "sha256:78fe907e9d5486fcf0ab51b831c6f269385a11e5e5a6df695c287769692a0d71",
+        "firstAnswered": "2026-Q3"
+      }
+    },
+    {
+      "id": "n.q.restate",
+      "kind": "question",
+      "fam": "assertion",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "q.restate",
+      "name": "Is the restated June cash balance final?",
+      "p": {
+        "questionId": "q.restate",
+        "status": "answered",
+        "askedBy": "investor",
+        "answer": "Yes. The June bank statement is the figure of record [n.kpi.q2.cash]; the sealed Q2 figure [n.pv.q2.cash] counted an uncleared deposit. Both stay on the record.",
+        "quote": "Yes. The June bank statement is the figure of record [n.kpi.q2.cash]; the sealed Q2 figure [n.pv.q2.cash] counted an uncleared deposit. Both stay on the record.",
+        "sourceSha256": "sha256:78fe907e9d5486fcf0ab51b831c6f269385a11e5e5a6df695c287769692a0d71",
+        "firstAnswered": "2026-Q3"
+      }
+    },
+    {
+      "id": "n.q.pipeline",
+      "kind": "question",
+      "fam": "assertion",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "q.pipeline",
+      "name": "When does the fleet pilot convert?",
+      "p": {
+        "questionId": "q.pipeline",
+        "status": "open",
+        "askedBy": "investor"
+      }
+    },
+    {
+      "id": "n.ask.intro",
+      "kind": "ask",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "intro~heads-of-ops-regional-grocery-fleets",
+      "name": "Ask: intro",
+      "p": {
+        "askType": "intro",
+        "target": "heads-of-ops-regional-grocery-fleets",
+        "status": "carried"
+      }
+    },
+    {
+      "id": "n.ask.hire",
+      "kind": "ask",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "hire~vp-sales-mid-market-logistics",
+      "name": "Ask: hire",
+      "p": {
+        "askType": "hire",
+        "target": "vp-sales-mid-market-logistics",
+        "status": "open"
+      }
+    },
+    {
+      "id": "n.ask.help",
+      "kind": "ask",
+      "fam": "classification",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "help~soc2-type2-auditor-reference",
+      "name": "Ask: help",
+      "p": {
+        "askType": "help",
+        "target": "soc2-type2-auditor-reference",
+        "status": "in_progress"
+      }
+    },
+    {
+      "id": "n.ms.soc2",
+      "kind": "milestone",
+      "fam": "assertion",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "ms.soc2",
+      "name": "SOC 2 Type I report issued",
+      "p": {
+        "milestoneId": "ms.soc2",
+        "date": "2026-08-14"
+      }
+    },
+    {
+      "id": "n.ms.pilot",
+      "kind": "milestone",
+      "fam": "assertion",
+      "trust": "Saved",
+      "share": "workspace",
+      "key": "ms.pilot",
+      "name": "Paid pilot signed",
+      "p": {
+        "milestoneId": "ms.pilot",
+        "date": "2026-09-22"
+      }
+    },
+    {
+      "id": "n.narrative",
+      "kind": "narrative",
+      "fam": "assertion",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "2026-Q3",
+      "name": "Highlights and lowlights prose (helper Draft)",
+      "p": {
+        "period": "2026-Q3",
+        "scan": "numerals.scan"
+      }
+    },
+    {
+      "id": "n.lp.rollup",
+      "kind": "lp_report",
+      "fam": "pointer",
+      "trust": "Saved",
+      "share": "pointer",
+      "key": "larkspur-seed-fund-i~2026-Q3",
+      "name": "LP portfolio roll-up row",
+      "p": {
+        "holderId": "larkspur-seed-fund-i",
+        "period": "2026-Q3"
+      }
+    },
+    {
+      "id": "n.gap.customers",
+      "kind": "gap",
+      "fam": "gap",
+      "trust": "Needs evidence",
+      "share": "workspace",
+      "key": "09_customers~2026-Q3",
+      "name": "September customers not evidenced",
+      "p": {
+        "slot": "09_customers",
+        "period": "2026-Q3",
+        "reason": "September CRM export not attached",
+        "absenceCode": "needs_evidence"
+      }
+    },
+    {
+      "id": "n.fc.arr",
+      "kind": "forecast",
+      "fam": "measurement",
+      "trust": "Draft",
+      "share": "workspace",
+      "key": "arr~2027-H1",
+      "name": "Helper ARR forecast",
+      "p": {
+        "kpiRole": "arr",
+        "period": "2027-H1",
+        "origin": "pcvc",
+        "value": 3000000
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e.rep.q1",
+      "v": "REPORTS",
+      "from": "n.company",
+      "to": "n.period.q1",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.rep.q2",
+      "v": "REPORTS",
+      "from": "n.company",
+      "to": "n.period.q2",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.rep.q3",
+      "v": "REPORTS",
+      "from": "n.company",
+      "to": "n.period.q3",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.gates",
+      "v": "GATES",
+      "from": "n.period.q3",
+      "to": "n.process",
+      "fam": "gate",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.holds",
+      "v": "HOLDS",
+      "from": "n.investor",
+      "to": "n.company",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.holds.cobalt",
+      "v": "HOLDS",
+      "from": "n.investor.cobalt",
+      "to": "n.company",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.holds.harbor",
+      "v": "HOLDS",
+      "from": "n.investor.harbor",
+      "to": "n.company",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.cov.vdr",
+      "v": "COVERS",
+      "from": "n.pk.vdr",
+      "to": "n.period.q1",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.cov.q2",
+      "v": "COVERS",
+      "from": "n.pk.q2",
+      "to": "n.period.q2",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.mi.q3.mrr",
+      "v": "MEASURED_IN",
+      "from": "n.kpi.q3.mrr",
+      "to": "n.period.q3",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.mi.q3.arr",
+      "v": "MEASURED_IN",
+      "from": "n.kpi.q3.arr",
+      "to": "n.period.q3",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.mi.q3.revenue",
+      "v": "MEASURED_IN",
+      "from": "n.kpi.q3.revenue",
+      "to": "n.period.q3",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.mi.q3.growth",
+      "v": "MEASURED_IN",
+      "from": "n.kpi.q3.growth",
+      "to": "n.period.q3",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.mi.q3.cash",
+      "v": "MEASURED_IN",
+      "from": "n.kpi.q3.cash",
+      "to": "n.period.q3",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.mi.q3.burn",
+      "v": "MEASURED_IN",
+      "from": "n.kpi.q3.burn",
+      "to": "n.period.q3",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.mi.q3.runway",
+      "v": "MEASURED_IN",
+      "from": "n.kpi.q3.runway",
+      "to": "n.period.q3",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.mi.q3.headcount",
+      "v": "MEASURED_IN",
+      "from": "n.kpi.q3.headcount",
+      "to": "n.period.q3",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.mi.q3.customers",
+      "v": "MEASURED_IN",
+      "from": "n.kpi.q3.customers",
+      "to": "n.period.q3",
+      "fam": "support",
+      "trust": "Needs evidence",
+      "p": {}
+    },
+    {
+      "id": "e.mi.q3.nrr",
+      "v": "MEASURED_IN",
+      "from": "n.kpi.q3.nrr",
+      "to": "n.period.q3",
+      "fam": "support",
+      "trust": "Absence",
+      "p": {}
+    },
+    {
+      "id": "e.src.q3.mrr",
+      "v": "SOURCED_FROM",
+      "from": "n.kpi.q3.mrr",
+      "to": "n.ev.ledger",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.src.q3.revenue",
+      "v": "SOURCED_FROM",
+      "from": "n.kpi.q3.revenue",
+      "to": "n.ev.ledger",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.src.q3.cash",
+      "v": "SOURCED_FROM",
+      "from": "n.kpi.q3.cash",
+      "to": "n.ev.ledger",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.src.q3.burn",
+      "v": "SOURCED_FROM",
+      "from": "n.kpi.q3.burn",
+      "to": "n.ev.ledger",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.src.q3.headcount",
+      "v": "SOURCED_FROM",
+      "from": "n.kpi.q3.headcount",
+      "to": "n.ev.ledger",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.src.q3.customers",
+      "v": "SOURCED_FROM",
+      "from": "n.kpi.q3.customers",
+      "to": "n.ev.ledger",
+      "fam": "spine",
+      "trust": "Needs evidence",
+      "p": {}
+    },
+    {
+      "id": "e.src.q2.mrr",
+      "v": "SOURCED_FROM",
+      "from": "n.kpi.q2.mrr",
+      "to": "n.ev.ledger",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.src.q2.cash",
+      "v": "SOURCED_FROM",
+      "from": "n.kpi.q2.cash",
+      "to": "n.ev.ledger",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.src.q1.arr",
+      "v": "SOURCED_FROM",
+      "from": "n.kpi.q1.arr",
+      "to": "n.ev.ledger",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.src.q1.cash",
+      "v": "SOURCED_FROM",
+      "from": "n.kpi.q1.cash",
+      "to": "n.ev.ledger",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.src.q1.headcount",
+      "v": "SOURCED_FROM",
+      "from": "n.kpi.q1.headcount",
+      "to": "n.ev.ledger",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.der.q3.arr.q3.mrr",
+      "v": "DERIVED_FROM",
+      "from": "n.kpi.q3.arr",
+      "to": "n.kpi.q3.mrr",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.der.q3.growth.q3.mrr",
+      "v": "DERIVED_FROM",
+      "from": "n.kpi.q3.growth",
+      "to": "n.kpi.q3.mrr",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.der.q3.growth.q2.mrr",
+      "v": "DERIVED_FROM",
+      "from": "n.kpi.q3.growth",
+      "to": "n.kpi.q2.mrr",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.der.q3.runway.q3.cash",
+      "v": "DERIVED_FROM",
+      "from": "n.kpi.q3.runway",
+      "to": "n.kpi.q3.cash",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.der.q3.runway.q3.burn",
+      "v": "DERIVED_FROM",
+      "from": "n.kpi.q3.runway",
+      "to": "n.kpi.q3.burn",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.der.q2.runway.q2.cash",
+      "v": "DERIVED_FROM",
+      "from": "n.kpi.q2.runway",
+      "to": "n.kpi.q2.cash",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.rf.q3",
+      "v": "ROLLS_FORWARD",
+      "from": "n.kpi.q3.cash",
+      "to": "n.kpi.q2.cash",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.st.mrr",
+      "v": "STATES",
+      "from": "n.st.mrr",
+      "to": "n.kpi.q3.mrr",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {}
+    },
+    {
+      "id": "e.st.arr",
+      "v": "STATES",
+      "from": "n.st.arr",
+      "to": "n.kpi.q3.arr",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {}
+    },
+    {
+      "id": "e.st.revenue",
+      "v": "STATES",
+      "from": "n.st.revenue",
+      "to": "n.kpi.q3.revenue",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {}
+    },
+    {
+      "id": "e.st.growth",
+      "v": "STATES",
+      "from": "n.st.growth",
+      "to": "n.kpi.q3.growth",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {}
+    },
+    {
+      "id": "e.st.cash",
+      "v": "STATES",
+      "from": "n.st.cash",
+      "to": "n.kpi.q3.cash",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {}
+    },
+    {
+      "id": "e.st.burn",
+      "v": "STATES",
+      "from": "n.st.burn",
+      "to": "n.kpi.q3.burn",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {}
+    },
+    {
+      "id": "e.st.runway",
+      "v": "STATES",
+      "from": "n.st.runway",
+      "to": "n.kpi.q3.runway",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {}
+    },
+    {
+      "id": "e.st.headcount",
+      "v": "STATES",
+      "from": "n.st.headcount",
+      "to": "n.kpi.q3.headcount",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {}
+    },
+    {
+      "id": "e.st.customers",
+      "v": "STATES",
+      "from": "n.st.customers",
+      "to": "n.kpi.q3.customers",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {}
+    },
+    {
+      "id": "e.c.st.runway",
+      "v": "CONTRADICTS",
+      "from": "n.st.runway",
+      "to": "n.kpi.q3.runway",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {
+        "averaged": false
+      }
+    },
+    {
+      "id": "e.c.q2.cash",
+      "v": "CONTRADICTS",
+      "from": "n.pv.q2.cash",
+      "to": "n.kpi.q2.cash",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {
+        "averaged": false
+      }
+    },
+    {
+      "id": "e.c.q2.runway",
+      "v": "CONTRADICTS",
+      "from": "n.pv.q2.runway",
+      "to": "n.kpi.q2.runway",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {
+        "averaged": false
+      }
+    },
+    {
+      "id": "e.c.vdr.arr",
+      "v": "CONTRADICTS",
+      "from": "n.pv.vdr.arr",
+      "to": "n.kpi.q1.arr",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {
+        "averaged": false
+      }
+    },
+    {
+      "id": "e.r.q2.mrr",
+      "v": "RECONCILES",
+      "from": "n.pv.q2.mrr",
+      "to": "n.kpi.q2.mrr",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.r.vdr.cash",
+      "v": "RECONCILES",
+      "from": "n.pv.vdr.cash",
+      "to": "n.kpi.q1.cash",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.r.vdr.headcount",
+      "v": "RECONCILES",
+      "from": "n.pv.vdr.headcount",
+      "to": "n.kpi.q1.headcount",
+      "fam": "spine",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.in.q2.mrr",
+      "v": "CONTAINS",
+      "from": "n.pk.q2",
+      "to": "n.pv.q2.mrr",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.in.q2.cash",
+      "v": "CONTAINS",
+      "from": "n.pk.q2",
+      "to": "n.pv.q2.cash",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.in.q2.runway",
+      "v": "CONTAINS",
+      "from": "n.pk.q2",
+      "to": "n.pv.q2.runway",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.in.vdr.arr",
+      "v": "CONTAINS",
+      "from": "n.pk.vdr",
+      "to": "n.pv.vdr.arr",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.in.vdr.cash",
+      "v": "CONTAINS",
+      "from": "n.pk.vdr",
+      "to": "n.pv.vdr.cash",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.in.vdr.headcount",
+      "v": "CONTAINS",
+      "from": "n.pk.vdr",
+      "to": "n.pv.vdr.headcount",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.ans.burn",
+      "v": "ANSWERS",
+      "from": "n.q.burn",
+      "to": "n.kpi.q3.burn",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.ans.restate",
+      "v": "ANSWERS",
+      "from": "n.q.restate",
+      "to": "n.kpi.q2.cash",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.raised.burn",
+      "v": "RAISED_IN",
+      "from": "n.q.burn",
+      "to": "n.process",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.raised.restate",
+      "v": "RAISED_IN",
+      "from": "n.q.restate",
+      "to": "n.process",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.raised.pipeline",
+      "v": "RAISED_IN",
+      "from": "n.q.pipeline",
+      "to": "n.process",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {}
+    },
+    {
+      "id": "e.ask.intro",
+      "v": "ASKS",
+      "from": "n.ask.intro",
+      "to": "n.investor",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.ask.hire",
+      "v": "ASKS",
+      "from": "n.ask.hire",
+      "to": "n.investor",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.ask.help",
+      "v": "ASKS",
+      "from": "n.ask.help",
+      "to": "n.investor",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.occ.soc2",
+      "v": "OCCURRED_IN",
+      "from": "n.ms.soc2",
+      "to": "n.period.q3",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.occ.pilot",
+      "v": "OCCURRED_IN",
+      "from": "n.ms.pilot",
+      "to": "n.period.q3",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.cite.mrr",
+      "v": "CITES",
+      "from": "n.narrative",
+      "to": "n.kpi.q3.mrr",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {}
+    },
+    {
+      "id": "e.cite.arr",
+      "v": "CITES",
+      "from": "n.narrative",
+      "to": "n.kpi.q3.arr",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {}
+    },
+    {
+      "id": "e.cite.growth",
+      "v": "CITES",
+      "from": "n.narrative",
+      "to": "n.kpi.q3.growth",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {}
+    },
+    {
+      "id": "e.cite.cash",
+      "v": "CITES",
+      "from": "n.narrative",
+      "to": "n.kpi.q3.cash",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {}
+    },
+    {
+      "id": "e.cite.runway",
+      "v": "CITES",
+      "from": "n.narrative",
+      "to": "n.kpi.q3.runway",
+      "fam": "support",
+      "trust": "Draft",
+      "p": {}
+    },
+    {
+      "id": "e.up.revenue",
+      "v": "ROLLS_UP",
+      "from": "n.kpi.q3.revenue",
+      "to": "n.lp.rollup",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.up.arr",
+      "v": "ROLLS_UP",
+      "from": "n.kpi.q3.arr",
+      "to": "n.lp.rollup",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.up.cash",
+      "v": "ROLLS_UP",
+      "from": "n.kpi.q3.cash",
+      "to": "n.lp.rollup",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.up.burn",
+      "v": "ROLLS_UP",
+      "from": "n.kpi.q3.burn",
+      "to": "n.lp.rollup",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.up.runway",
+      "v": "ROLLS_UP",
+      "from": "n.kpi.q3.runway",
+      "to": "n.lp.rollup",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.up.headcount",
+      "v": "ROLLS_UP",
+      "from": "n.kpi.q3.headcount",
+      "to": "n.lp.rollup",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.lp.to",
+      "v": "REPORTS_TO",
+      "from": "n.lp.rollup",
+      "to": "n.investor",
+      "fam": "support",
+      "trust": "Saved",
+      "p": {}
+    },
+    {
+      "id": "e.blk.customers",
+      "v": "BLOCKED_BY",
+      "from": "n.kpi.q3.customers",
+      "to": "n.gap.customers",
+      "fam": "gate",
+      "trust": "Needs evidence",
+      "p": {}
+    }
+  ],
+  "events": [
+    {
+      "n": 1,
+      "h": "cutoff 2026-10-02",
+      "ref": "n.process"
+    }
+  ],
+  "lineup": {
+    "spine": [
+      "e.src.q3.mrr",
+      "e.src.q3.revenue",
+      "e.src.q3.cash",
+      "e.src.q3.burn",
+      "e.src.q3.headcount",
+      "e.src.q2.mrr",
+      "e.src.q2.cash",
+      "e.src.q1.arr",
+      "e.src.q1.cash",
+      "e.src.q1.headcount",
+      "e.der.q3.arr.q3.mrr",
+      "e.der.q3.growth.q3.mrr",
+      "e.der.q3.growth.q2.mrr",
+      "e.der.q3.runway.q3.cash",
+      "e.der.q3.runway.q3.burn",
+      "e.der.q2.runway.q2.cash",
+      "e.rf.q3",
+      "e.c.q2.cash",
+      "e.c.q2.runway",
+      "e.c.vdr.arr",
+      "e.r.q2.mrr",
+      "e.r.vdr.cash",
+      "e.r.vdr.headcount"
+    ],
+    "support": [
+      "e.rep.q1",
+      "e.rep.q2",
+      "e.rep.q3",
+      "e.holds",
+      "e.holds.cobalt",
+      "e.holds.harbor",
+      "e.cov.vdr",
+      "e.cov.q2",
+      "e.mi.q3.mrr",
+      "e.mi.q3.arr",
+      "e.mi.q3.revenue",
+      "e.mi.q3.growth",
+      "e.mi.q3.cash",
+      "e.mi.q3.burn",
+      "e.mi.q3.runway",
+      "e.mi.q3.headcount",
+      "e.c.st.runway",
+      "e.in.q2.mrr",
+      "e.in.q2.cash",
+      "e.in.q2.runway",
+      "e.in.vdr.arr",
+      "e.in.vdr.cash",
+      "e.in.vdr.headcount",
+      "e.ans.burn",
+      "e.ans.restate",
+      "e.raised.burn",
+      "e.raised.restate",
+      "e.ask.intro",
+      "e.ask.hire",
+      "e.ask.help",
+      "e.occ.soc2",
+      "e.occ.pilot",
+      "e.up.revenue",
+      "e.up.arr",
+      "e.up.cash",
+      "e.up.burn",
+      "e.up.runway",
+      "e.up.headcount",
+      "e.lp.to"
+    ],
+    "gaps": [
+      "n.gap.customers"
+    ],
+    "bans": [],
+    "omit": [
+      "e.cite.arr",
+      "e.cite.cash",
+      "e.cite.growth",
+      "e.cite.mrr",
+      "e.cite.runway",
+      "e.raised.pipeline",
+      "e.st.arr",
+      "e.st.burn",
+      "e.st.cash",
+      "e.st.customers",
+      "e.st.growth",
+      "e.st.headcount",
+      "e.st.mrr",
+      "e.st.revenue",
+      "e.st.runway",
+      "n.ev.draft",
+      "n.narrative",
+      "n.q.pipeline",
+      "n.st.arr",
+      "n.st.burn",
+      "n.st.cash",
+      "n.st.customers",
+      "n.st.growth",
+      "n.st.headcount",
+      "n.st.mrr",
+      "n.st.revenue",
+      "n.st.runway"
+    ]
+  },
+  "forbidden": "AVERAGE,WRITE_PUBLIC,RESTATE_SILENT,ESTIMATE",
+  "app": "update",
+  "$comment": "SYNTHETIC refusal fixture: a helper-made forecast node with origin pcvc"
+}

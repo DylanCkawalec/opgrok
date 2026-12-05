@@ -1,0 +1,401 @@
+{
+  "$comment": "Synthetic example (fictional company Northwind Kettle Co.). Not an app; used as the positive fixture for the schema and for m2.question.conform.",
+  "app": "demo",
+  "catalog_version": "1.0.0",
+  "deliverable_fields": [
+    {
+      "field": "/company/legalName",
+      "from": [
+        "demo.q.company"
+      ]
+    },
+    {
+      "field": "/period/revenue",
+      "from": [
+        "demo.q.revenue"
+      ]
+    },
+    {
+      "field": "/narrative/summary",
+      "from": [
+        "demo.q.summary"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "callback": {
+        "ctx16": "first 16 hex of sha256(canonical JSON of {context_in values, ccv})",
+        "lifetime": "until the context version (ccv) changes or the room seals",
+        "nonce8": "first 8 hex of sha256(room_id|qid|ccv|attempt)",
+        "replay": {
+          "moved_ccv": "409 stale_ccv",
+          "same_key_other_body": "409 token_replayed",
+          "same_key_same_body": "200 with the stored result, no second write"
+        },
+        "token_format": "<app>:<qid>:<ctx16>:<nonce8>"
+      },
+      "context_in": [],
+      "enrichment": {
+        "allowed": true,
+        "precedence": [
+          "owner-lock",
+          "certified",
+          "existing-memory",
+          "external-driver",
+          "generated"
+        ]
+      },
+      "failure": [
+        {
+          "code": "stale_ccv",
+          "copy": "The room changed since you opened it. Reload, then answer again.",
+          "retry": "after re-read",
+          "status": 409
+        },
+        {
+          "code": "token_replayed",
+          "copy": "This answer was already saved with a different body. Reload to see the saved answer.",
+          "retry": "never",
+          "status": 409
+        }
+      ],
+      "id": "demo.q.company",
+      "intent": "Pins which company the deliverable is about, so every later figure has an issuer.",
+      "parent": null,
+      "response": {
+        "entity": "company",
+        "schema": "schemas/answers/demo.q.company.schema.json",
+        "writes": {
+          "nodes": [
+            "n.company"
+          ],
+          "properties": [
+            "n.company.legalName"
+          ],
+          "relations": []
+        }
+      },
+      "route": {
+        "expected_ccv": {
+          "mismatch_status": 409,
+          "missing_status": 428,
+          "required": true
+        },
+        "idempotency_key": {
+          "pattern": "^[A-Za-z0-9._~-]{8,128}$",
+          "required": true
+        },
+        "method": "POST",
+        "operationId": "demo.answer_save",
+        "path": "/apps/demo/rooms/{id}/questions/company/answer"
+      },
+      "source_class": "existing-memory",
+      "spawns": [
+        {
+          "id": "demo.q.revenue",
+          "when": "n.company.legalName is Saved"
+        },
+        {
+          "id": "demo.q.summary",
+          "when": "n.company.legalName is Saved"
+        }
+      ],
+      "tests": {
+        "mode2_fixture": "inputs/fixtures/company.json",
+        "smoke": [
+          "happy",
+          "drift"
+        ]
+      },
+      "trust": {
+        "absence_code": "waits",
+        "seal_blockers": [
+          "required and not Saved or a typed Absence",
+          "generated value without owner confirmation"
+        ],
+        "states": [
+          "Draft",
+          "Needs evidence",
+          "Saved"
+        ],
+        "transitions": [
+          {
+            "from": "Draft",
+            "on": "evidence certified",
+            "to": "Saved"
+          },
+          {
+            "from": "Draft",
+            "on": "no source",
+            "to": "Needs evidence"
+          },
+          {
+            "from": "Saved",
+            "on": "supersedes",
+            "to": "Saved"
+          }
+        ]
+      },
+      "user_visible": false,
+      "who_answers": "system"
+    },
+    {
+      "callback": {
+        "ctx16": "first 16 hex of sha256(canonical JSON of {context_in values, ccv})",
+        "lifetime": "until the context version (ccv) changes or the room seals",
+        "nonce8": "first 8 hex of sha256(room_id|qid|ccv|attempt)",
+        "replay": {
+          "moved_ccv": "409 stale_ccv",
+          "same_key_other_body": "409 token_replayed",
+          "same_key_same_body": "200 with the stored result, no second write"
+        },
+        "token_format": "<app>:<qid>:<ctx16>:<nonce8>"
+      },
+      "context_in": [
+        {
+          "node": "n.company",
+          "properties": [
+            "legalName"
+          ]
+        },
+        {
+          "node": "n.period",
+          "properties": [
+            "periodId"
+          ]
+        }
+      ],
+      "enrichment": {
+        "allowed": true,
+        "precedence": [
+          "owner-lock",
+          "certified",
+          "existing-memory",
+          "external-driver",
+          "generated"
+        ]
+      },
+      "failure": [
+        {
+          "code": "stale_ccv",
+          "copy": "The room changed since you opened it. Reload, then answer again.",
+          "retry": "after re-read",
+          "status": 409
+        },
+        {
+          "code": "token_replayed",
+          "copy": "This answer was already saved with a different body. Reload to see the saved answer.",
+          "retry": "never",
+          "status": 409
+        }
+      ],
+      "id": "demo.q.revenue",
+      "intent": "Fills the period revenue figure, which only the owner's books can certify.",
+      "parent": "demo.q.company",
+      "response": {
+        "entity": "measurement",
+        "schema": "schemas/answers/demo.q.revenue.schema.json",
+        "writes": {
+          "nodes": [
+            "n.measurement"
+          ],
+          "properties": [
+            "n.measurement.value"
+          ],
+          "relations": [
+            "MEASURES"
+          ]
+        }
+      },
+      "route": {
+        "expected_ccv": {
+          "mismatch_status": 409,
+          "missing_status": 428,
+          "required": true
+        },
+        "idempotency_key": {
+          "pattern": "^[A-Za-z0-9._~-]{8,128}$",
+          "required": true
+        },
+        "method": "POST",
+        "operationId": "demo.answer_save",
+        "path": "/apps/demo/rooms/{id}/questions/revenue/answer"
+      },
+      "source_class": "first-party-core",
+      "spawns": [],
+      "tests": {
+        "mode2_fixture": "inputs/fixtures/revenue.json",
+        "smoke": [
+          "happy",
+          "contradiction",
+          "gap"
+        ]
+      },
+      "trust": {
+        "absence_code": "waits",
+        "seal_blockers": [
+          "required and not Saved or a typed Absence",
+          "generated value without owner confirmation"
+        ],
+        "states": [
+          "Draft",
+          "Needs evidence",
+          "Saved"
+        ],
+        "transitions": [
+          {
+            "from": "Draft",
+            "on": "owner lock",
+            "to": "Saved"
+          },
+          {
+            "from": "Draft",
+            "on": "no source",
+            "to": "Needs evidence"
+          },
+          {
+            "from": "Needs evidence",
+            "on": "evidence certified",
+            "to": "Saved"
+          },
+          {
+            "from": "Saved",
+            "on": "supersedes",
+            "to": "Saved"
+          }
+        ]
+      },
+      "user_visible": true,
+      "user_visible_reason": "No connector holds the owner's closed books for this period; only the owner can lock the figure.",
+      "who_answers": "user"
+    },
+    {
+      "callback": {
+        "ctx16": "first 16 hex of sha256(canonical JSON of {context_in values, ccv})",
+        "lifetime": "until the context version (ccv) changes or the room seals",
+        "nonce8": "first 8 hex of sha256(room_id|qid|ccv|attempt)",
+        "replay": {
+          "moved_ccv": "409 stale_ccv",
+          "same_key_other_body": "409 token_replayed",
+          "same_key_same_body": "200 with the stored result, no second write"
+        },
+        "token_format": "<app>:<qid>:<ctx16>:<nonce8>"
+      },
+      "context_in": [
+        {
+          "node": "n.company",
+          "properties": [
+            "legalName"
+          ]
+        },
+        {
+          "node": "n.measurement",
+          "properties": [
+            "value"
+          ]
+        }
+      ],
+      "enrichment": {
+        "allowed": true,
+        "precedence": [
+          "owner-lock",
+          "certified",
+          "existing-memory",
+          "external-driver",
+          "generated"
+        ]
+      },
+      "failure": [
+        {
+          "code": "stale_ccv",
+          "copy": "The room changed since you opened it. Reload, then answer again.",
+          "retry": "after re-read",
+          "status": 409
+        },
+        {
+          "code": "token_replayed",
+          "copy": "This answer was already saved with a different body. Reload to see the saved answer.",
+          "retry": "never",
+          "status": 409
+        }
+      ],
+      "id": "demo.q.summary",
+      "intent": "Drafts the narrative summary line, labeled generated until the owner confirms it.",
+      "parent": "demo.q.company",
+      "response": {
+        "entity": "narrative",
+        "schema": "schemas/answers/demo.q.summary.schema.json",
+        "writes": {
+          "nodes": [
+            "n.narrative"
+          ],
+          "properties": [
+            "n.narrative.text"
+          ],
+          "relations": [
+            "DESCRIBES"
+          ]
+        }
+      },
+      "route": {
+        "expected_ccv": {
+          "mismatch_status": 409,
+          "missing_status": 428,
+          "required": true
+        },
+        "idempotency_key": {
+          "pattern": "^[A-Za-z0-9._~-]{8,128}$",
+          "required": true
+        },
+        "method": "POST",
+        "operationId": "demo.answer_save",
+        "path": "/apps/demo/rooms/{id}/questions/summary/answer"
+      },
+      "source_class": "generated",
+      "spawns": [],
+      "tests": {
+        "mode2_fixture": "inputs/fixtures/summary.json",
+        "smoke": [
+          "happy",
+          "unacknowledged"
+        ]
+      },
+      "trust": {
+        "absence_code": "not_drafted",
+        "seal_blockers": [
+          "required and not Saved or a typed Absence",
+          "generated value without owner confirmation"
+        ],
+        "states": [
+          "Draft",
+          "Needs evidence",
+          "Saved"
+        ],
+        "transitions": [
+          {
+            "from": "Draft",
+            "on": "owner confirmed",
+            "to": "Saved"
+          },
+          {
+            "from": "Draft",
+            "on": "no source",
+            "to": "Needs evidence"
+          },
+          {
+            "from": "Saved",
+            "on": "supersedes",
+            "to": "Saved"
+          }
+        ]
+      },
+      "user_visible": false,
+      "who_answers": "system"
+    }
+  ],
+  "root": [
+    "demo.q.company"
+  ],
+  "spec": "supergrok-tracn.question-callback.v1"
+}

@@ -1,0 +1,213 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "update.kpi.reconcile",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "update.kpi.reconcile.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "subject",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "current",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rows",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "update.kpi.reconcile.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "rows",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "current": "2026-09",
+    "rows": [
+      [
+        "sealed.arr",
+        "2026-08",
+        "USD",
+        "1861200"
+      ],
+      [
+        "sealed.burn",
+        "2026-08",
+        "USD",
+        "304433.33"
+      ],
+      [
+        "sealed.cash",
+        "2026-08",
+        "USD",
+        "5088600"
+      ],
+      [
+        "sealed.customers",
+        "2026-08",
+        "count",
+        "63"
+      ],
+      [
+        "sealed.headcount",
+        "2026-08",
+        "count",
+        "21"
+      ],
+      [
+        "sealed.mrr",
+        "2026-08",
+        "USD",
+        "155100"
+      ],
+      [
+        "sealed.runway",
+        "2026-08",
+        "months",
+        "16.7"
+      ]
+    ],
+    "subject": "ferrow-systems"
+  },
+  "output": {
+    "findings": [],
+    "rows": [
+      [
+        "check.prior.arr",
+        "2026-08",
+        "status",
+        "match"
+      ],
+      [
+        "check.prior.arr.delta",
+        "2026-08",
+        "USD",
+        "0"
+      ],
+      [
+        "check.prior.burn",
+        "2026-08",
+        "status",
+        "match"
+      ],
+      [
+        "check.prior.burn.delta",
+        "2026-08",
+        "USD",
+        "0"
+      ],
+      [
+        "check.prior.cash",
+        "2026-08",
+        "status",
+        "match"
+      ],
+      [
+        "check.prior.cash.delta",
+        "2026-08",
+        "USD",
+        "0"
+      ],
+      [
+        "check.prior.customers",
+        "2026-08",
+        "status",
+        "match"
+      ],
+      [
+        "check.prior.customers.delta",
+        "2026-08",
+        "count",
+        "0"
+      ],
+      [
+        "check.prior.headcount",
+        "2026-08",
+        "status",
+        "match"
+      ],
+      [
+        "check.prior.headcount.delta",
+        "2026-08",
+        "count",
+        "0"
+      ],
+      [
+        "check.prior.mrr",
+        "2026-08",
+        "status",
+        "match"
+      ],
+      [
+        "check.prior.mrr.delta",
+        "2026-08",
+        "USD",
+        "0"
+      ],
+      [
+        "check.prior.runway",
+        "2026-08",
+        "status",
+        "match"
+      ],
+      [
+        "check.prior.runway.delta",
+        "2026-08",
+        "months",
+        "0.0"
+      ]
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-UK5",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "reported and ledger figures both kept; delta = ledger - reported exactly; no averaged value"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "prior figures vs the ledger-derived figure for the same period: 0 finding(s). A mismatch becomes a CONTRADICTS edge; it is never silently edited.",
+    "next_actions": [],
+    "read_first": [
+      "concepts/bin-concept-update/docs/schemas/BINARY.md"
+    ]
+  },
+  "telemetry": {
+    "run_id": "update.kpi.reconcile-ferrow-systems-2026-09",
+    "latency_class": "local-compute",
+    "wall_time_us": 0,
+    "transitions": [],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:1b7b1831414f1106205b5cd164a34a0f00c1256c32cf82276767dbe3d38d4f32"
+}

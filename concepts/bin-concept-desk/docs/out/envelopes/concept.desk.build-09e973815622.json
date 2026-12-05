@@ -1,0 +1,119 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "concept.desk.build",
+  "circuit_version": "0.1.0",
+  "mode": "mode1",
+  "input_schema": {
+    "id": "concept.build.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "concept",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "intake_digest",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "erd_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "concept.build.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "pack_certificate_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "members",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "certificates",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "predictions",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "usefulness",
+        "type": "number",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "concept": "bin-concept-desk",
+    "erd_sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
+    "intake_digest": "sha256:bc75f678864e50f7aefea50d19e6cc4c71bd633c8520e4216fb8562bc6834799"
+  },
+  "output": {
+    "certificates": 12,
+    "members": {
+      "graph-rag.json": "sha256:e28fdf17723aff706f5799d24c8f1103b94e67de6d79953249639c7458f39875",
+      "graph.json": "sha256:902ef55fecaecf5a8eaa804453b63d76ffaff352a480cc3832dcb2c76c436f54",
+      "letter.pdf": "sha256:3f53252b7aeb3e028206d97cb77d77acea9a1ddf94edcae9fa0fc39489e77a22",
+      "sources/source.json": "sha256:61ce53bb9bde5a7cb678121ef5dfd23944f9937079d480dedeee77839f7127a6"
+    },
+    "pack_certificate_sha256": "sha256:54fa71eb08fcb0fed0a331aac9356a54355fc05c5d809ae9b0cac53ee170a4d4",
+    "predictions": 1,
+    "usefulness": 0.8181818181818182
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-PK1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "pack certificate verifies, tamper/ fails closed, root copies equal out/"
+    },
+    {
+      "constraint_id": "C-PK2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "pcvcSavedWrites is 0: no generated-only element is marked as fact"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "bin-concept-desk: 12 certificates, 1 predictions, usefulness 0.8181818181818182",
+    "next_actions": [
+      "Run `opgrok-m4 verify concepts/bin-concept-desk --baseline <APPENDIX>` for the APPENDIX parity readiness report."
+    ],
+    "read_first": [
+      "concepts/bin-concept-desk/docs/schemas/BINARY.md"
+    ]
+  },
+  "telemetry": {
+    "run_id": "concept-desk-54fa71eb08fc",
+    "latency_class": "external-feed-io",
+    "wall_time_us": 0,
+    "transitions": [],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:09e973815622c00073ad828f81ec9117b67b41cf51b494fc880594e1ec1715de"
+}

@@ -51,6 +51,7 @@ from toolkit.product import (  # noqa: E402
     pick_repair_node,
 )
 from toolkit.tools import redact  # noqa: E402
+from toolkit import xai_mac_only  # noqa: E402  (live xAI only on macOS)
 
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 
@@ -392,7 +393,7 @@ def call_grok(
     timeout = timeout_s or int(os.environ.get("OPGROK_HTTP_TIMEOUT", "600"))
     req_id = ""
     req = urllib.request.Request(
-        "https://api.x.ai/v1/chat/completions",
+        xai_mac_only.chat_url(),
         data=json.dumps(body).encode("utf-8"),
         headers={
             "Authorization": f"Bearer {api_key}",
@@ -658,7 +659,7 @@ def run_harness(
     edges = graph.get("edges") or []
     by_id = {n["id"]: n for n in nodes}
 
-    api_key = (os.environ.get("XAI_API_KEY") or os.environ.get("xai_api_key") or "").strip()
+    api_key = xai_mac_only.read_key()
     require_live = os.environ.get("OPGROK_REQUIRE_LIVE", "").strip().lower() in {
         "1",
         "true",
@@ -668,7 +669,8 @@ def run_harness(
     dry = dry_run or not api_key
     if dry and not dry_run and not api_key:
         print(
-            "WARN: API key missing/empty after load_repo_env — forcing dry-run. "
+            ("WARN: live xAI is macOS-only — forcing dry-run on this OS. " if not xai_mac_only.LIVE_ALLOWED else
+             "WARN: API key missing/empty after load_repo_env — forcing dry-run. ")+
             "Set a live key in monorepo .env. "
             "Use OPGROK_REQUIRE_LIVE=1 to fail instead of silent dry.",
             file=sys.stderr,
@@ -1139,7 +1141,7 @@ def main() -> int:
     except KeyboardInterrupt:
         print("OPGROK cancelled", file=sys.stderr, flush=True)
         return 130
-    key = (os.environ.get("XAI_API_KEY") or os.environ.get("xai_api_key") or "").strip()
+    key = xai_mac_only.read_key()
     print(json.dumps(redact(payload, key or None), indent=2))
     return 0 if payload.get("win") in {"PASS", "DRY"} else 1
 

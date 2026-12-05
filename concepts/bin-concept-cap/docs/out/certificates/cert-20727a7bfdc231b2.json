@@ -1,0 +1,95 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-20727a7bfdc231b2",
+  "claim": {
+    "claim_id": "cap.c26.fdx-larkspur-seed-i",
+    "text": "Larkspur Seed Fund I's exact FD fraction is 10000000/1177037",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "tracn.cap",
+    "graph_source": "concepts/bin-concept-cap/inputs/erd.graph.json",
+    "graph_sha256": "sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242",
+    "entity_ids": [
+      "n.hd.larkspur-seed-i.seed"
+    ],
+    "relation_ids": []
+  },
+  "intake": {
+    "intake_id": "cap-intake-ferrow-2026-09-30",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:dbe74d9d8ecf288864d3e6880c9273a817630d4307dfcbfd62a8aa9362dc7fa6"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "cap-ferrow-derived",
+    "uri": "datasets/cap-ferrow-derived.v1.csv",
+    "version": "1",
+    "sha256": "sha256:4ff399f097e570e559c115f79f3da8f89862a48fb2f2cdfecf2f33e2f4e2cffe"
+  },
+  "binary": {
+    "name": "bin-concept-cap",
+    "version": "0.0.1",
+    "mode": "mode1",
+    "git_commit": "dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585",
+    "content_hash": "sha256:d58e84f3fcd056f3b523e8ceb05da425dc0bdef497222ebca81d3ba5ae5b6d7e"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "1 ERD id(s) resolve in tracn.cap",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "cap-ferrow-derived 25561 bytes, pin sha256:4ff399f097e570e559c115f79f3da8f89862a48fb2f2cdfecf2f33e2f4e2cffe verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "309 rows typed against cap-ferrow-derived.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "1 row(s) match {\"attribute\": \"ownershipFd\", \"circuit\": \"cap.fd.compute\", \"run\": \"after-q7\", \"subject\": \"h.larkspur-seed-i\"}",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "compare",
+        "detail": "field `value`: expected \"10000000/1177037\" observed \"10000000/1177037\" (tolerance 0)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "expected": "10000000/1177037",
+    "field": "value",
+    "observed": "10000000/1177037",
+    "row": {
+      "attribute": "ownershipFd",
+      "circuit": "cap.fd.compute",
+      "code": "ownershipFd",
+      "run": "after-q7",
+      "subject": "h.larkspur-seed-i",
+      "value": "10000000/1177037",
+      "verdict": "pass"
+    }
+  },
+  "verdict": "certified",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T20:00:00Z",
+    "source_as_of": "2026-09-30"
+  },
+  "certificate_sha256": "sha256:4d707393328782e065e8fbc13ff1c786b55553a6446a7daa1c8d237769a4b589"
+}

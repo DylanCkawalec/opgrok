@@ -1,0 +1,98 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-1ce320b6249f1317",
+  "claim": {
+    "claim_id": "update.c44c.holding-harbor-angels-2026",
+    "text": "Harbor Angels 2026 syndicate invested 400,000 USD at the seed (VDR holding)",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/unacked/erd.graph.json",
+    "graph_sha256": "sha256:9d5a5e620d071e7222d2a24344ef94932b00a7409ae7f94dab73a8741aa6d2bf",
+    "entity_ids": [
+      "n.investor.harbor"
+    ],
+    "relation_ids": [
+      "e.holds.harbor"
+    ]
+  },
+  "intake": {
+    "intake_id": "update-intake-unacked-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:966fd229fa8acc302ddef8429bbe2e8083e67d7e003e93356031ccf51e6c0b8c"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "ferrow-vdr-packet",
+    "uri": "datasets/ferrow-vdr-packet-2026-03-31.v1.csv",
+    "version": "1",
+    "sha256": "sha256:c34e7cde8e0ed491b83eb7b26962aa029b1237a8907438bc5a84464a0a3e76fb"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "6781c32c1bd958fb006c43f2afb3d344b3ddb978-dirty",
+    "content_hash": "sha256:6a219f2d348a1d51d7b2ae618da356cd1c58e4810dbd1acfe9273e0e37b50e52"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "2 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "ferrow-vdr-packet 2673 bytes, pin sha256:c34e7cde8e0ed491b83eb7b26962aa029b1237a8907438bc5a84464a0a3e76fb verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "19 rows typed against ferrow-vdr-packet.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "1 row(s) match {\"attribute\": \"vdr.holding.harbor-angels-2026.invested_capital\", \"period\": \"2026-03-31\", \"subject\": \"ferrow-systems\"}",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "compare",
+        "detail": "field `value`: expected 400000 observed \"400000\" (tolerance 0)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "expected": 400000,
+    "field": "value",
+    "observed": "400000",
+    "row": {
+      "as_of": "2026-03-31",
+      "attribute": "vdr.holding.harbor-angels-2026.invested_capital",
+      "note": "seed round",
+      "period": "2026-03-31",
+      "source": "vdr-deal-artifact",
+      "subject": "ferrow-systems",
+      "unit": "USD",
+      "value": "400000"
+    }
+  },
+  "verdict": "certified",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": "2026-10-02"
+  },
+  "certificate_sha256": "sha256:4a521d479ed62587d2f4c59dbd9104d14b709c3121ea476d526b86bda2df0e9d"
+}

@@ -1,0 +1,114 @@
+{
+  "$comment": "SCAFFOLD-STUB: question callback catalog stub (modes/schemas/question-callback.schema.json v1.1). TODO-fill every question per the question-callback-contract skill, validate with modes/schemas/tools/validate_question_callback.py, then delete this comment.",
+  "app": "map",
+  "catalog_version": "0.0.1",
+  "deliverable_fields": [
+    {
+      "field": "/TODO-fill",
+      "from": [
+        "map.q.root"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "callback": {
+        "ctx16": "first 16 hex of sha256(canonical JSON of {context_in values, ccv})",
+        "lifetime": "until the context version (ccv) changes or the room seals",
+        "nonce8": "first 8 hex of sha256(room_id|qid|ccv|attempt)",
+        "replay": {
+          "moved_ccv": "409 stale_ccv",
+          "same_key_other_body": "409 token_replayed",
+          "same_key_same_body": "200 with the stored result, no second write"
+        },
+        "token_format": "<app>:<qid>:<ctx16>:<nonce8>"
+      },
+      "context_in": [],
+      "enrichment": {
+        "allowed": true,
+        "precedence": [
+          "owner-lock",
+          "certified",
+          "existing-memory",
+          "external-driver",
+          "generated"
+        ]
+      },
+      "failure": [
+        {
+          "code": "stale_ccv",
+          "copy": "TODO-fill: The record changed since you opened this. Reload, then answer again.",
+          "retry": "after re-read",
+          "status": 409
+        },
+        {
+          "code": "token_replayed",
+          "copy": "TODO-fill: This answer was already saved with a different body. Reload to see it.",
+          "retry": "never",
+          "status": 409
+        }
+      ],
+      "id": "map.q.root",
+      "intent": "TODO-fill: one sentence on what the answer unlocks in the deliverable.",
+      "parent": null,
+      "response": {
+        "entity": "todo_fill",
+        "schema": "schemas/answers/map.q.root.schema.json",
+        "writes": {
+          "nodes": [
+            "n.todo_fill"
+          ],
+          "properties": [],
+          "relations": []
+        }
+      },
+      "route": {
+        "expected_ccv": {
+          "mismatch_status": 409,
+          "missing_status": 428,
+          "required": true
+        },
+        "idempotency_key": {
+          "pattern": "^[A-Za-z0-9._~-]{8,128}$",
+          "required": true
+        },
+        "method": "POST",
+        "operationId": "answerSave",
+        "path": "/api/map/rooms/:id/answer"
+      },
+      "source_class": "existing-memory",
+      "spawns": [],
+      "tests": {
+        "mode2_fixture": "inputs/fixtures/map-todo-fill.json",
+        "smoke": [
+          "happy",
+          "drift"
+        ]
+      },
+      "trust": {
+        "absence_code": "todo_fill",
+        "seal_blockers": [
+          "TODO-fill: required and not Saved or a typed Absence"
+        ],
+        "states": [
+          "Draft",
+          "Needs evidence",
+          "Saved"
+        ],
+        "transitions": [
+          {
+            "from": "Draft",
+            "on": "evidence certified",
+            "to": "Saved"
+          }
+        ]
+      },
+      "user_visible": false,
+      "who_answers": "system"
+    }
+  ],
+  "root": [
+    "map.q.root"
+  ],
+  "spec": "supergrok-tracn.question-callback.v1.1"
+}

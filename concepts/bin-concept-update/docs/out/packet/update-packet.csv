@@ -1,0 +1,41 @@
+section,id,label,period,unit,value,display,trust_state,certificates,note
+kpi,n.kpi.q3.mrr,MRR at period end,2026-Q3,USD,163400,"$163,400",Saved,cert-3aeedf9d2fe14151 cert-b2109116cd66c07f,
+kpi,n.kpi.q3.arr,ARR (12 x MRR),2026-Q3,USD,1960800,"$1,960,800",Saved,cert-f5c38632e5866980,
+kpi,n.kpi.q3.revenue,Revenue (quarter),2026-Q3,USD,479400,"$479,400",Saved,cert-21ca11b8a2cda56e,
+kpi,n.kpi.q3.growth,MRR growth QoQ,2026-Q3,pct,15.2,15.2%,Saved,cert-fbc397c47cbe86c9,
+kpi,n.kpi.q3.cash,Bank cash at period end,2026-Q3,USD,4802900,"$4,802,900",Saved,cert-62655350a2789507,
+kpi,n.kpi.q3.burn,Net burn (T3M mean),2026-Q3,USD,303033.33,"$303,033",Saved,cert-ac887e3a4b804437 cert-53f9cd161a79d63d,
+kpi,n.kpi.q3.runway,Runway (months),2026-Q3,months,15.8,15.8 months,Saved,cert-62b4f6300f588b46,
+kpi,n.kpi.q3.headcount,Headcount,2026-Q3,count,22,22,Saved,cert-c5b2d46f93b7051c,
+kpi,n.kpi.q3.customers,Customers,2026-Q3,,,,Needs evidence,cert-477effd84eaece45,needs_evidence
+kpi,n.kpi.q3.nrr,Net revenue retention,2026-Q3,,,,Absence,cert-5a612630d35fa954,not_tracked
+comparative,n.kpi.q2.mrr,MRR at 2026-06-30,2026-Q2,USD,141900,"$141,900",Saved,cert-0f526bb3bce3f0a4,
+comparative,n.kpi.q2.cash,Bank cash at 2026-06-30,2026-Q2,USD,5712000,"$5,712,000",Saved,cert-d345b36dfd934af1,
+comparative,n.kpi.q2.runway,Runway at 2026-Q2 (restated),2026-Q2,months,20.6,20.6 months,Saved,cert-d29b4cbdf839dd96,
+comparative,n.kpi.q1.arr,ARR at 2026-03-31 (live MRR x 12),2026-Q1,USD,1488000,"$1,488,000",Saved,cert-682f2d3792c2d767,
+comparative,n.kpi.q1.cash,Bank cash at 2026-03-31,2026-Q1,USD,6541700,"$6,541,700",Saved,cert-4f64e042fd50dde0,
+comparative,n.kpi.q1.headcount,Headcount at 2026-03-31,2026-Q1,count,14,14,Saved,cert-679d8a25a4249a62,
+comparative,n.pv.q2.mrr,Sealed Q2 MRR,2026-Q2,USD,141900,"$141,900",Saved,cert-5ab482e87ef651dd,
+comparative,n.pv.q2.cash,Sealed Q2 cash,2026-Q2,USD,5762000,"$5,762,000",Saved,cert-9645007253e2f0eb cert-7aabdb41f4330759 cert-85841914309289eb cert-1f08ba4727ffbdc7,
+comparative,n.pv.q2.runway,Sealed Q2 runway,2026-Q2,months,20.8,20.8 months,Saved,cert-268c1858dc20db00,
+comparative,n.pv.vdr.arr,VDR ARR,2026-Q1,USD,1560000,"$1,560,000",Saved,cert-d52279874b0014c2,
+comparative,n.pv.vdr.cash,VDR cash,2026-Q1,USD,6541700,"$6,541,700",Saved,cert-d593f2957c64e0cc cert-7aabdb41f4330759,
+comparative,n.pv.vdr.headcount,VDR headcount,2026-Q1,count,14,14,Saved,cert-6a2fb56949609e4e,
+contradiction,e.c.q2.cash,restatement_vs_last_sealed_update,2026-Q2,USD,reported 5762000 | ledger 5712000 | delta -50000,"-$50,000",acknowledged,cert-b3d6a5f4e0c02d50 cert-d17a99f1f7243bfb,averaged false
+contradiction,e.c.q2.runway,restatement_vs_last_sealed_update,2026-Q2,months,reported 20.8 | ledger 20.6 | delta -0.2,-0.2 months,acknowledged,cert-5ccbb52e7859c573 cert-7b9c638060570200,averaged false
+contradiction,e.c.st.runway,stated_vs_computed,2026-Q3,months,reported 18.0 | ledger 15.8 | delta -2.2,-2.2 months,acknowledged,cert-9249982fa8238d10 cert-aaf47f7b87c19bba,averaged false
+contradiction,e.c.vdr.arr,update_vs_vdr_packet,2026-Q1,USD,reported 1560000 | ledger 1488000 | delta -72000,"-$72,000",acknowledged,cert-b0697387dd6e042f cert-3a477c98b30a0c1d,averaged false
+gap,n.kpi.q3.customers,Customers,,,,,Needs evidence,,needs_evidence
+gap,n.kpi.q3.nrr,Net revenue retention,,,,,Absence,,not_tracked
+gap,n.gap.customers,September customers not evidenced,,,,,Needs evidence,,needs_evidence
+gap,e.mi.q3.customers,,,,,,Needs evidence,,needs_evidence
+gap,e.mi.q3.nrr,,,,,,Absence,,
+gap,e.src.q3.customers,,,,,,Needs evidence,,needs_evidence
+gap,e.blk.customers,,,,,,Needs evidence,,needs_evidence
+ask,ask.help,A reference for a SOC 2 Type II auditor,,,help,,Saved,,in_progress
+ask,ask.hire,VP Sales with mid-market logistics experience,,,hire,,Saved,,open
+ask,ask.intro,Intros to heads of operations at regional grocery cold-chain fleets,,,intro,,Saved,,carried
+question,q.burn,What drove the August burn step-up?,,,answered,,Saved,,Two senior hires started in August and the annual insurance premium was prepaid [n.kpi.q3.burn].
+question,q.pipeline,When does the fleet pilot convert to a paid annual contract?,,,open,,Draft,,
+question,q.restate,Is the restated June cash balance final?,,,answered,,Saved,,Yes. The June bank statement is the figure of record [n.kpi.q2.cash]; the sealed Q2 figure [n.pv.q2.cash] counted an uncleared deposit. Both stay on the record.
+packet,contentHash,sealed,2026-Q3,,sha256:834c2297dd4b4b730b2e222b0a1165c15d393bc55c9ce4ef244c49e1b1643149,,,,same Current Context + same schema hash -> same bytes

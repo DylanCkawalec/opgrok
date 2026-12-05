@@ -16,7 +16,10 @@ use serde_json::json;
 use std::path::PathBuf;
 
 #[derive(Parser, Debug)]
-#[command(name = "opgrok-sg-mcp", about = "SuperGrok MCP tool surface (prototype)")]
+#[command(
+    name = "opgrok-sg-mcp",
+    about = "SuperGrok MCP tool surface (prototype)"
+)]
 struct Cli {
     /// Repo root containing core/skills/
     #[arg(long, default_value = ".")]

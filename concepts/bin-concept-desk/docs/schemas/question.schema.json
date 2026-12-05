@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "supergrok-tracn.question.v1",
+  "title": "Typed question / probe record of a bin-concept",
+  "description": "One probe of schemas/probes.catalog.json. Field set and value vocabularies are derived read-only from the five APPENDIX room catalogs (APPENDIX/{correction,desk,dispute,preprint,prior}/docs/schemas/probes.catalog.json); every probe there validates against this schema. How each probe is resolved (core memory, Mode 1, Mode 2, external source, owner note, Mode 3) lives in schemas/probe-routing.json, not here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "slot_id",
+    "text",
+    "property",
+    "valueType",
+    "origin",
+    "memoryClass",
+    "memoryShare",
+    "savedNeeds",
+    "absenceCode"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^p\\.[0-9]{2}\\.[a-z0-9_]+$"
+    },
+    "slot_id": {
+      "type": "string",
+      "pattern": "^slot\\.[0-9]{2}_[a-z0-9_]+\\.[a-z0-9_]+$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "property": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ERD node property the answer writes"
+    },
+    "valueType": {
+      "type": "string",
+      "minLength": 1,
+      "description": "typed value: string, id, date, datetime, period, measure, sha256, uri, list, enum, claimRole, bool, ... (room-specific vocabularies)"
+    },
+    "origin": {
+      "enum": [
+        "owner",
+        "public",
+        "either"
+      ],
+      "description": "owner probes are never searched or generated"
+    },
+    "memoryClass": {
+      "enum": [
+        "anchor",
+        "assertion",
+        "measurement",
+        "pointer",
+        "evidence",
+        "gap",
+        "ban",
+        "classification"
+      ]
+    },
+    "memoryShare": {
+      "enum": [
+        "workspace",
+        "pointer",
+        "profile-only"
+      ]
+    },
+    "savedNeeds": {
+      "type": "string",
+      "minLength": 1,
+      "description": "what turns the answer into a Saved write (a lock or an explicit Absence; a helper return is not enough)"
+    },
+    "absenceCode": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

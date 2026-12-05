@@ -1,0 +1,308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tracn.update.room-intake.v1",
+  "title": "Update room intake (founder side)",
+  "description": "What the owner gives the room for one period, as the API would receive it: the binding, the pinned exports, the draft figures (checked, never trusted), the answers, asks, acknowledgements and typed absences. The binary turns it into Mode 1 claims (inputs/intake.json) and Mode 2 inputs.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "tracn.update-room-intake"
+    },
+    "synthetic": {
+      "type": "string"
+    },
+    "room": {
+      "type": "object",
+      "properties": {
+        "roomId": {
+          "type": "string"
+        },
+        "issuerId": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+        },
+        "cadence": {
+          "enum": [
+            "monthly",
+            "quarterly"
+          ]
+        },
+        "cutoff": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "audience": {
+          "type": "string"
+        },
+        "currency": {
+          "const": "USD"
+        }
+      },
+      "required": [
+        "audience",
+        "cadence",
+        "currency",
+        "cutoff",
+        "issuerId",
+        "period",
+        "roomId"
+      ],
+      "additionalProperties": false
+    },
+    "definitions": {
+      "type": "object",
+      "properties": {
+        "burn": {
+          "enum": [
+            "operating_net_burn",
+            "net_burn_incl_financing"
+          ]
+        },
+        "arr": {
+          "enum": [
+            "12x_live_mrr",
+            "contracted"
+          ]
+        }
+      },
+      "required": [
+        "arr",
+        "burn"
+      ],
+      "additionalProperties": false
+    },
+    "exports": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "feed": {
+            "type": "string"
+          },
+          "uri": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "origin": {
+            "enum": [
+              "owner",
+              "memory"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          }
+        },
+        "required": [
+          "asOf",
+          "feed",
+          "origin",
+          "sha256",
+          "uri"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "memory": {
+      "type": "object",
+      "properties": {
+        "lastSealedUpdate": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "vdrPacket": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "lastSealedUpdate",
+        "vdrPacket"
+      ],
+      "additionalProperties": false
+    },
+    "draft": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kpiRole": {
+            "type": "string"
+          },
+          "unit": {
+            "enum": [
+              "USD",
+              "count",
+              "pct",
+              "months",
+              "text",
+              "date",
+              "status",
+              "sha256"
+            ]
+          },
+          "statedValue": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+            "description": "exact decimal as a string (integer cents or tenths upstream; never a float)"
+          }
+        },
+        "required": [
+          "kpiRole",
+          "statedValue",
+          "unit"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "questionId": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "questionId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "asks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "intro",
+              "hire",
+              "help"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "in_progress",
+              "fulfilled",
+              "withdrawn",
+              "carried"
+            ]
+          },
+          "carriedFrom": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "text",
+          "type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "supersedes": {
+      "type": "object",
+      "properties": {
+        "contentHash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "acknowledgedRestatements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "acknowledgedRestatements",
+        "contentHash",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "acknowledgements": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^e\\.[a-z0-9_.]+$"
+      }
+    },
+    "absences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slot": {
+            "type": "string"
+          },
+          "absenceCode": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "absenceCode",
+          "slot"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "absences",
+    "acknowledgements",
+    "answers",
+    "asks",
+    "definitions",
+    "draft",
+    "exports",
+    "kind",
+    "memory",
+    "room"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,359 @@
+{
+  "spec": "supergrok-tracn.feeds.v1",
+  "feeds": [
+    {
+      "id": "map-placements",
+      "kind": "dataset",
+      "uri": "datasets/map-placements-2026-09-30.v1.csv",
+      "version": "1",
+      "sha256": "sha256:231662cb673cc96a2c1ca87516ba7342529bedaafa702d58b8732d2429e04daf",
+      "as_of": "2026-09-30",
+      "description": "Placements proposed for the 2026-09-30 map with their pinned sources (SYNTHETIC).",
+      "record_schema": {
+        "id": "map-placements.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "subject",
+            "type": "string",
+            "required": true,
+            "doc": "company id, lane id, import id or map"
+          },
+          {
+            "name": "attribute",
+            "type": "string",
+            "required": true,
+            "doc": "attribute path"
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "required": false,
+            "doc": "the map the row belongs to"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": true,
+            "doc": "text | date | url | sha256 | count | bool"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "doc": "typed by unit"
+          },
+          {
+            "name": "as_of",
+            "type": "string",
+            "required": true,
+            "doc": "date the row was true or fetched"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "map-sealed-prev",
+      "kind": "dataset",
+      "uri": "datasets/map-sealed-2026-06-30.v1.csv",
+      "version": "1",
+      "sha256": "sha256:f9958f2c8c9c45b3d9c650b5990ff6a79e308adc8b7887f20062c221827f8a8d",
+      "as_of": "2026-06-30",
+      "description": "The previous sealed map, exported at seal (SYNTHETIC). Its sha256 is the prior map's contentHash.",
+      "record_schema": {
+        "id": "map-sealed-prev.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "subject",
+            "type": "string",
+            "required": true,
+            "doc": "company id, lane id, import id or map"
+          },
+          {
+            "name": "attribute",
+            "type": "string",
+            "required": true,
+            "doc": "attribute path"
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "required": false,
+            "doc": "the map the row belongs to"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": true,
+            "doc": "text | date | url | sha256 | count | bool"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "doc": "typed by unit"
+          },
+          {
+            "name": "as_of",
+            "type": "string",
+            "required": true,
+            "doc": "date the row was true or fetched"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "map-imports",
+      "kind": "dataset",
+      "uri": "datasets/map-imports.v1.csv",
+      "version": "1",
+      "sha256": "sha256:a99b677d84fc9a79dee57ed20bd9569c7b812a7ece6bf90236c8ad22a85ccd4d",
+      "as_of": "2026-09-25",
+      "description": "CB Insights, PitchBook and Affinity list rows, normalised (SYNTHETIC). Draft leads.",
+      "record_schema": {
+        "id": "map-imports.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "subject",
+            "type": "string",
+            "required": true,
+            "doc": "company id, lane id, import id or map"
+          },
+          {
+            "name": "attribute",
+            "type": "string",
+            "required": true,
+            "doc": "attribute path"
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "required": false,
+            "doc": "the map the row belongs to"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": true,
+            "doc": "text | date | url | sha256 | count | bool"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "doc": "typed by unit"
+          },
+          {
+            "name": "as_of",
+            "type": "string",
+            "required": true,
+            "doc": "date the row was true or fetched"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "map-crossapp",
+      "kind": "dataset",
+      "uri": "datasets/map-crossapp.v1.csv",
+      "version": "1",
+      "sha256": "sha256:f13c1620b05fc1e4210ed58dadeaa6ef663fe05a7d616fac2d546040eaad6dd3",
+      "as_of": "2026-09-28",
+      "description": "A Desk lock and a Dispute finding about placed companies (SYNTHETIC pointers).",
+      "record_schema": {
+        "id": "map-crossapp.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "subject",
+            "type": "string",
+            "required": true,
+            "doc": "company id, lane id, import id or map"
+          },
+          {
+            "name": "attribute",
+            "type": "string",
+            "required": true,
+            "doc": "attribute path"
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "required": false,
+            "doc": "the map the row belongs to"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": true,
+            "doc": "text | date | url | sha256 | count | bool"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "doc": "typed by unit"
+          },
+          {
+            "name": "as_of",
+            "type": "string",
+            "required": true,
+            "doc": "date the row was true or fetched"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "map-room-notes",
+      "kind": "dataset",
+      "uri": "datasets/map-room-notes.v1.csv",
+      "version": "1",
+      "sha256": "sha256:0196f7336b7d7dc443bbf0f0942d83d26108c283c3690f21a69b0e6634f7fc2d",
+      "as_of": "2026-09-29",
+      "description": "The owner's room notes: taxonomy lock, audience, acknowledgement, absence reason (SYNTHETIC).",
+      "record_schema": {
+        "id": "map-room-notes.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "subject",
+            "type": "string",
+            "required": true,
+            "doc": "company id, lane id, import id or map"
+          },
+          {
+            "name": "attribute",
+            "type": "string",
+            "required": true,
+            "doc": "attribute path"
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "required": false,
+            "doc": "the map the row belongs to"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": true,
+            "doc": "text | date | url | sha256 | count | bool"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "doc": "typed by unit"
+          },
+          {
+            "name": "as_of",
+            "type": "string",
+            "required": true,
+            "doc": "date the row was true or fetched"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "map-derived",
+      "kind": "dataset",
+      "uri": "datasets/map-derived.v1.csv",
+      "version": "1",
+      "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "as_of": "2026-09-30",
+      "description": "Mode 2 derived table: every row names the envelope that produced it. Re-pinned by `bin-concept-map derive --write`.",
+      "record_schema": {
+        "id": "map-derived.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "subject",
+            "type": "string",
+            "required": true,
+            "doc": "company id, lane id, import id or map"
+          },
+          {
+            "name": "attribute",
+            "type": "string",
+            "required": true,
+            "doc": "attribute path"
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "required": false,
+            "doc": "the map the row belongs to"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": true,
+            "doc": "text | date | url | sha256 | count | bool"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "doc": "typed by unit"
+          },
+          {
+            "name": "as_of",
+            "type": "string",
+            "required": true,
+            "doc": "date the row was true or fetched"
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "required": true,
+            "doc": "circuit@hash12 of the Mode 2 envelope that produced the row"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "required": false,
+            "doc": ""
+          }
+        ]
+      }
+    }
+  ]
+}

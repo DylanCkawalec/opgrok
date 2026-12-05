@@ -105,7 +105,9 @@ fn main() -> Result<()> {
             if *dry_run {
                 cmd.arg("--dry-run");
             }
-            let status = cmd.status().with_context(|| format!("exec {}", bin.display()))?;
+            let status = cmd
+                .status()
+                .with_context(|| format!("exec {}", bin.display()))?;
             if !status.success() {
                 anyhow::bail!("harness exited {}", status);
             }
@@ -113,9 +115,8 @@ fn main() -> Result<()> {
         }
         Cmd::Harnesses => {
             let reg_path = cli.repo.join("core/binaries/registry.json");
-            let raw = std::fs::read_to_string(&reg_path).unwrap_or_else(|_| {
-                r#"{"harnesses":[]}"#.into()
-            });
+            let raw =
+                std::fs::read_to_string(&reg_path).unwrap_or_else(|_| r#"{"harnesses":[]}"#.into());
             println!("{raw}");
             return Ok(());
         }
@@ -214,7 +215,9 @@ fn main() -> Result<()> {
             }
         }
         Cmd::Show { name } => {
-            let sk = idx.get(&name).with_context(|| format!("not found: {name}"))?;
+            let sk = idx
+                .get(&name)
+                .with_context(|| format!("not found: {name}"))?;
             println!("name:      {}", sk.name);
             println!("sg_id:     {}", sk.sg_id);
             println!("call:      {}", sk.call);

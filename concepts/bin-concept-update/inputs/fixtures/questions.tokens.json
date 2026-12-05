@@ -1,0 +1,1221 @@
+{
+  "attempt": 1,
+  "ccv": 1,
+  "graph": "inputs/erd.graph.json",
+  "graph_sha256": "1d66330c3b4d4150f5039b376e164448fc4521312d3779a70320c06c0abf8e88",
+  "kind": "update.questions.tokens",
+  "questions": {
+    "update.q.01_company_issuer": {
+      "context_in_values": {},
+      "ctx16": "243e31358f3d5fdc",
+      "nonce8": "3dbe78f2",
+      "token": "update:update.q.01_company_issuer:243e31358f3d5fdc:3dbe78f2"
+    },
+    "update.q.02_period_period": {
+      "context_in_values": {
+        "n.company.issuerId": [
+          [
+            "n.company",
+            "ferrow-systems"
+          ]
+        ],
+        "n.company.legalName": [
+          [
+            "n.company",
+            "Ferrow Systems Inc. (SYNTHETIC)"
+          ]
+        ]
+      },
+      "ctx16": "65abb30e51d208af",
+      "nonce8": "08d5e1b2",
+      "token": "update:update.q.02_period_period:65abb30e51d208af:08d5e1b2"
+    },
+    "update.q.03_cadence_cadence": {
+      "context_in_values": {
+        "n.period.periodId": [
+          [
+            "n.period.q1",
+            "2026-Q1"
+          ],
+          [
+            "n.period.q2",
+            "2026-Q2"
+          ],
+          [
+            "n.period.q3",
+            "2026-Q3"
+          ]
+        ]
+      },
+      "ctx16": "d3eb5430900e8888",
+      "nonce8": "0a2dabdf",
+      "token": "update:update.q.03_cadence_cadence:d3eb5430900e8888:0a2dabdf"
+    },
+    "update.q.04_cutoff_cutoff": {
+      "context_in_values": {
+        "n.period.periodId": [
+          [
+            "n.period.q1",
+            "2026-Q1"
+          ],
+          [
+            "n.period.q2",
+            "2026-Q2"
+          ],
+          [
+            "n.period.q3",
+            "2026-Q3"
+          ]
+        ]
+      },
+      "ctx16": "d3eb5430900e8888",
+      "nonce8": "93abdcd6",
+      "token": "update:update.q.04_cutoff_cutoff:d3eb5430900e8888:93abdcd6"
+    },
+    "update.q.05_audience_audience": {
+      "context_in_values": {
+        "n.period.periodId": [
+          [
+            "n.period.q1",
+            "2026-Q1"
+          ],
+          [
+            "n.period.q2",
+            "2026-Q2"
+          ],
+          [
+            "n.period.q3",
+            "2026-Q3"
+          ]
+        ]
+      },
+      "ctx16": "d3eb5430900e8888",
+      "nonce8": "2e91ba4a",
+      "token": "update:update.q.05_audience_audience:d3eb5430900e8888:2e91ba4a"
+    },
+    "update.q.06_mrr_mrr": {
+      "context_in_values": {
+        "n.evidence.lockId": [],
+        "n.evidence.sha256": [
+          [
+            "n.ev.draft",
+            "sha256:15d8ab5589a529f0792050168484bd3eb7bcee38aa199ae9494a348d78dce6c7"
+          ],
+          [
+            "n.ev.ledger",
+            "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691"
+          ],
+          [
+            "n.ev.notes",
+            "sha256:14e4d63722815af0e8e54730cec3b631cd2d3296bc5bcbcf2a093a64297d9d43"
+          ]
+        ]
+      },
+      "ctx16": "4a6b960bfc28fa08",
+      "nonce8": "a9b889e1",
+      "token": "update:update.q.06_mrr_mrr:4a6b960bfc28fa08:a9b889e1"
+    },
+    "update.q.07_arr_arr": {
+      "context_in_values": {
+        "n.kpi.value": [
+          [
+            "n.kpi.q1.arr",
+            1488000
+          ],
+          [
+            "n.kpi.q1.cash",
+            6541700
+          ],
+          [
+            "n.kpi.q1.headcount",
+            14
+          ],
+          [
+            "n.kpi.q2.cash",
+            5712000
+          ],
+          [
+            "n.kpi.q2.mrr",
+            141900
+          ],
+          [
+            "n.kpi.q2.runway",
+            20.6
+          ],
+          [
+            "n.kpi.q3.arr",
+            1960800
+          ],
+          [
+            "n.kpi.q3.burn",
+            303033.33
+          ],
+          [
+            "n.kpi.q3.cash",
+            4802900
+          ],
+          [
+            "n.kpi.q3.growth",
+            15.2
+          ],
+          [
+            "n.kpi.q3.headcount",
+            22
+          ],
+          [
+            "n.kpi.q3.mrr",
+            163400
+          ],
+          [
+            "n.kpi.q3.revenue",
+            479400
+          ],
+          [
+            "n.kpi.q3.runway",
+            15.8
+          ],
+          [
+            "n.pv.q2.cash",
+            5762000
+          ],
+          [
+            "n.pv.q2.mrr",
+            141900
+          ],
+          [
+            "n.pv.q2.runway",
+            20.8
+          ],
+          [
+            "n.pv.vdr.arr",
+            1560000
+          ],
+          [
+            "n.pv.vdr.cash",
+            6541700
+          ],
+          [
+            "n.pv.vdr.headcount",
+            14
+          ]
+        ]
+      },
+      "ctx16": "eb18878ccaab5a21",
+      "nonce8": "d1e7cc71",
+      "token": "update:update.q.07_arr_arr:eb18878ccaab5a21:d1e7cc71"
+    },
+    "update.q.08_revenue_revenue": {
+      "context_in_values": {
+        "n.evidence.lockId": [],
+        "n.evidence.sha256": [
+          [
+            "n.ev.draft",
+            "sha256:15d8ab5589a529f0792050168484bd3eb7bcee38aa199ae9494a348d78dce6c7"
+          ],
+          [
+            "n.ev.ledger",
+            "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691"
+          ],
+          [
+            "n.ev.notes",
+            "sha256:14e4d63722815af0e8e54730cec3b631cd2d3296bc5bcbcf2a093a64297d9d43"
+          ]
+        ]
+      },
+      "ctx16": "4a6b960bfc28fa08",
+      "nonce8": "9f185955",
+      "token": "update:update.q.08_revenue_revenue:4a6b960bfc28fa08:9f185955"
+    },
+    "update.q.09_growth_growth": {
+      "context_in_values": {
+        "n.kpi.value": [
+          [
+            "n.kpi.q1.arr",
+            1488000
+          ],
+          [
+            "n.kpi.q1.cash",
+            6541700
+          ],
+          [
+            "n.kpi.q1.headcount",
+            14
+          ],
+          [
+            "n.kpi.q2.cash",
+            5712000
+          ],
+          [
+            "n.kpi.q2.mrr",
+            141900
+          ],
+          [
+            "n.kpi.q2.runway",
+            20.6
+          ],
+          [
+            "n.kpi.q3.arr",
+            1960800
+          ],
+          [
+            "n.kpi.q3.burn",
+            303033.33
+          ],
+          [
+            "n.kpi.q3.cash",
+            4802900
+          ],
+          [
+            "n.kpi.q3.growth",
+            15.2
+          ],
+          [
+            "n.kpi.q3.headcount",
+            22
+          ],
+          [
+            "n.kpi.q3.mrr",
+            163400
+          ],
+          [
+            "n.kpi.q3.revenue",
+            479400
+          ],
+          [
+            "n.kpi.q3.runway",
+            15.8
+          ],
+          [
+            "n.pv.q2.cash",
+            5762000
+          ],
+          [
+            "n.pv.q2.mrr",
+            141900
+          ],
+          [
+            "n.pv.q2.runway",
+            20.8
+          ],
+          [
+            "n.pv.vdr.arr",
+            1560000
+          ],
+          [
+            "n.pv.vdr.cash",
+            6541700
+          ],
+          [
+            "n.pv.vdr.headcount",
+            14
+          ]
+        ]
+      },
+      "ctx16": "eb18878ccaab5a21",
+      "nonce8": "667de896",
+      "token": "update:update.q.09_growth_growth:eb18878ccaab5a21:667de896"
+    },
+    "update.q.10_cash_cash": {
+      "context_in_values": {
+        "n.evidence.lockId": [],
+        "n.evidence.sha256": [
+          [
+            "n.ev.draft",
+            "sha256:15d8ab5589a529f0792050168484bd3eb7bcee38aa199ae9494a348d78dce6c7"
+          ],
+          [
+            "n.ev.ledger",
+            "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691"
+          ],
+          [
+            "n.ev.notes",
+            "sha256:14e4d63722815af0e8e54730cec3b631cd2d3296bc5bcbcf2a093a64297d9d43"
+          ]
+        ]
+      },
+      "ctx16": "4a6b960bfc28fa08",
+      "nonce8": "38603080",
+      "token": "update:update.q.10_cash_cash:4a6b960bfc28fa08:38603080"
+    },
+    "update.q.11_burn_burn": {
+      "context_in_values": {
+        "n.evidence.lockId": [],
+        "n.evidence.sha256": [
+          [
+            "n.ev.draft",
+            "sha256:15d8ab5589a529f0792050168484bd3eb7bcee38aa199ae9494a348d78dce6c7"
+          ],
+          [
+            "n.ev.ledger",
+            "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691"
+          ],
+          [
+            "n.ev.notes",
+            "sha256:14e4d63722815af0e8e54730cec3b631cd2d3296bc5bcbcf2a093a64297d9d43"
+          ]
+        ]
+      },
+      "ctx16": "4a6b960bfc28fa08",
+      "nonce8": "cc07e8e8",
+      "token": "update:update.q.11_burn_burn:4a6b960bfc28fa08:cc07e8e8"
+    },
+    "update.q.12_runway_runway": {
+      "context_in_values": {
+        "n.kpi.fxRate": [],
+        "n.kpi.value": [
+          [
+            "n.kpi.q1.arr",
+            1488000
+          ],
+          [
+            "n.kpi.q1.cash",
+            6541700
+          ],
+          [
+            "n.kpi.q1.headcount",
+            14
+          ],
+          [
+            "n.kpi.q2.cash",
+            5712000
+          ],
+          [
+            "n.kpi.q2.mrr",
+            141900
+          ],
+          [
+            "n.kpi.q2.runway",
+            20.6
+          ],
+          [
+            "n.kpi.q3.arr",
+            1960800
+          ],
+          [
+            "n.kpi.q3.burn",
+            303033.33
+          ],
+          [
+            "n.kpi.q3.cash",
+            4802900
+          ],
+          [
+            "n.kpi.q3.growth",
+            15.2
+          ],
+          [
+            "n.kpi.q3.headcount",
+            22
+          ],
+          [
+            "n.kpi.q3.mrr",
+            163400
+          ],
+          [
+            "n.kpi.q3.revenue",
+            479400
+          ],
+          [
+            "n.kpi.q3.runway",
+            15.8
+          ],
+          [
+            "n.pv.q2.cash",
+            5762000
+          ],
+          [
+            "n.pv.q2.mrr",
+            141900
+          ],
+          [
+            "n.pv.q2.runway",
+            20.8
+          ],
+          [
+            "n.pv.vdr.arr",
+            1560000
+          ],
+          [
+            "n.pv.vdr.cash",
+            6541700
+          ],
+          [
+            "n.pv.vdr.headcount",
+            14
+          ]
+        ]
+      },
+      "ctx16": "064d718b8e064e6c",
+      "nonce8": "875dfb32",
+      "token": "update:update.q.12_runway_runway:064d718b8e064e6c:875dfb32"
+    },
+    "update.q.13_rollforward_rollforward": {
+      "context_in_values": {
+        "n.kpi.fxRate": [],
+        "n.kpi.value": [
+          [
+            "n.kpi.q1.arr",
+            1488000
+          ],
+          [
+            "n.kpi.q1.cash",
+            6541700
+          ],
+          [
+            "n.kpi.q1.headcount",
+            14
+          ],
+          [
+            "n.kpi.q2.cash",
+            5712000
+          ],
+          [
+            "n.kpi.q2.mrr",
+            141900
+          ],
+          [
+            "n.kpi.q2.runway",
+            20.6
+          ],
+          [
+            "n.kpi.q3.arr",
+            1960800
+          ],
+          [
+            "n.kpi.q3.burn",
+            303033.33
+          ],
+          [
+            "n.kpi.q3.cash",
+            4802900
+          ],
+          [
+            "n.kpi.q3.growth",
+            15.2
+          ],
+          [
+            "n.kpi.q3.headcount",
+            22
+          ],
+          [
+            "n.kpi.q3.mrr",
+            163400
+          ],
+          [
+            "n.kpi.q3.revenue",
+            479400
+          ],
+          [
+            "n.kpi.q3.runway",
+            15.8
+          ],
+          [
+            "n.pv.q2.cash",
+            5762000
+          ],
+          [
+            "n.pv.q2.mrr",
+            141900
+          ],
+          [
+            "n.pv.q2.runway",
+            20.8
+          ],
+          [
+            "n.pv.vdr.arr",
+            1560000
+          ],
+          [
+            "n.pv.vdr.cash",
+            6541700
+          ],
+          [
+            "n.pv.vdr.headcount",
+            14
+          ]
+        ]
+      },
+      "ctx16": "064d718b8e064e6c",
+      "nonce8": "a30965e5",
+      "token": "update:update.q.13_rollforward_rollforward:064d718b8e064e6c:a30965e5"
+    },
+    "update.q.14_headcount_headcount": {
+      "context_in_values": {
+        "n.evidence.lockId": [],
+        "n.evidence.sha256": [
+          [
+            "n.ev.draft",
+            "sha256:15d8ab5589a529f0792050168484bd3eb7bcee38aa199ae9494a348d78dce6c7"
+          ],
+          [
+            "n.ev.ledger",
+            "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691"
+          ],
+          [
+            "n.ev.notes",
+            "sha256:14e4d63722815af0e8e54730cec3b631cd2d3296bc5bcbcf2a093a64297d9d43"
+          ]
+        ]
+      },
+      "ctx16": "4a6b960bfc28fa08",
+      "nonce8": "9da743c0",
+      "token": "update:update.q.14_headcount_headcount:4a6b960bfc28fa08:9da743c0"
+    },
+    "update.q.15_customers_customers": {
+      "context_in_values": {
+        "n.evidence.lockId": [],
+        "n.evidence.sha256": [
+          [
+            "n.ev.draft",
+            "sha256:15d8ab5589a529f0792050168484bd3eb7bcee38aa199ae9494a348d78dce6c7"
+          ],
+          [
+            "n.ev.ledger",
+            "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691"
+          ],
+          [
+            "n.ev.notes",
+            "sha256:14e4d63722815af0e8e54730cec3b631cd2d3296bc5bcbcf2a093a64297d9d43"
+          ]
+        ]
+      },
+      "ctx16": "4a6b960bfc28fa08",
+      "nonce8": "9c0b4269",
+      "token": "update:update.q.15_customers_customers:4a6b960bfc28fa08:9c0b4269"
+    },
+    "update.q.16_nrr_nrr": {
+      "context_in_values": {
+        "n.kpi.value": [
+          [
+            "n.kpi.q1.arr",
+            1488000
+          ],
+          [
+            "n.kpi.q1.cash",
+            6541700
+          ],
+          [
+            "n.kpi.q1.headcount",
+            14
+          ],
+          [
+            "n.kpi.q2.cash",
+            5712000
+          ],
+          [
+            "n.kpi.q2.mrr",
+            141900
+          ],
+          [
+            "n.kpi.q2.runway",
+            20.6
+          ],
+          [
+            "n.kpi.q3.arr",
+            1960800
+          ],
+          [
+            "n.kpi.q3.burn",
+            303033.33
+          ],
+          [
+            "n.kpi.q3.cash",
+            4802900
+          ],
+          [
+            "n.kpi.q3.growth",
+            15.2
+          ],
+          [
+            "n.kpi.q3.headcount",
+            22
+          ],
+          [
+            "n.kpi.q3.mrr",
+            163400
+          ],
+          [
+            "n.kpi.q3.revenue",
+            479400
+          ],
+          [
+            "n.kpi.q3.runway",
+            15.8
+          ],
+          [
+            "n.pv.q2.cash",
+            5762000
+          ],
+          [
+            "n.pv.q2.mrr",
+            141900
+          ],
+          [
+            "n.pv.q2.runway",
+            20.8
+          ],
+          [
+            "n.pv.vdr.arr",
+            1560000
+          ],
+          [
+            "n.pv.vdr.cash",
+            6541700
+          ],
+          [
+            "n.pv.vdr.headcount",
+            14
+          ]
+        ]
+      },
+      "ctx16": "eb18878ccaab5a21",
+      "nonce8": "cd15ff28",
+      "token": "update:update.q.16_nrr_nrr:eb18878ccaab5a21:cd15ff28"
+    },
+    "update.q.17_prior_reconcile": {
+      "context_in_values": {
+        "n.period.periodId": [
+          [
+            "n.period.q1",
+            "2026-Q1"
+          ],
+          [
+            "n.period.q2",
+            "2026-Q2"
+          ],
+          [
+            "n.period.q3",
+            "2026-Q3"
+          ]
+        ]
+      },
+      "ctx16": "d3eb5430900e8888",
+      "nonce8": "bf80d0bc",
+      "token": "update:update.q.17_prior_reconcile:d3eb5430900e8888:bf80d0bc"
+    },
+    "update.q.18_vdr_reconcile": {
+      "context_in_values": {
+        "n.company.issuerId": [
+          [
+            "n.company",
+            "ferrow-systems"
+          ]
+        ],
+        "n.company.legalName": [
+          [
+            "n.company",
+            "Ferrow Systems Inc. (SYNTHETIC)"
+          ]
+        ]
+      },
+      "ctx16": "65abb30e51d208af",
+      "nonce8": "fcbb9e38",
+      "token": "update:update.q.18_vdr_reconcile:65abb30e51d208af:fcbb9e38"
+    },
+    "update.q.19_conflicts_acknowledged": {
+      "context_in_values": {
+        "n.kpi.delta": [],
+        "n.packet.contentHash": [
+          [
+            "n.pk.q2",
+            "sha256:e4ce1d0509412cd62a3a017c98e228c514df94ec3b54dabfac9d0600025090cc"
+          ],
+          [
+            "n.pk.vdr",
+            "sha256:739959bd0396beead800da797e59f995248d954c41b6cdbca52884d31d81bdd6"
+          ]
+        ]
+      },
+      "ctx16": "120daea5f4a0835a",
+      "nonce8": "5f32ac2f",
+      "token": "update:update.q.19_conflicts_acknowledged:120daea5f4a0835a:5f32ac2f"
+    },
+    "update.q.20_milestones_milestones": {
+      "context_in_values": {
+        "n.period.periodId": [
+          [
+            "n.period.q1",
+            "2026-Q1"
+          ],
+          [
+            "n.period.q2",
+            "2026-Q2"
+          ],
+          [
+            "n.period.q3",
+            "2026-Q3"
+          ]
+        ]
+      },
+      "ctx16": "d3eb5430900e8888",
+      "nonce8": "ed4504ee",
+      "token": "update:update.q.20_milestones_milestones:d3eb5430900e8888:ed4504ee"
+    },
+    "update.q.21_asks_intro": {
+      "context_in_values": {
+        "n.period.periodId": [
+          [
+            "n.period.q1",
+            "2026-Q1"
+          ],
+          [
+            "n.period.q2",
+            "2026-Q2"
+          ],
+          [
+            "n.period.q3",
+            "2026-Q3"
+          ]
+        ]
+      },
+      "ctx16": "d3eb5430900e8888",
+      "nonce8": "3e4adde3",
+      "token": "update:update.q.21_asks_intro:d3eb5430900e8888:3e4adde3"
+    },
+    "update.q.22_asks_hire": {
+      "context_in_values": {
+        "n.period.periodId": [
+          [
+            "n.period.q1",
+            "2026-Q1"
+          ],
+          [
+            "n.period.q2",
+            "2026-Q2"
+          ],
+          [
+            "n.period.q3",
+            "2026-Q3"
+          ]
+        ]
+      },
+      "ctx16": "d3eb5430900e8888",
+      "nonce8": "7eb6d2d1",
+      "token": "update:update.q.22_asks_hire:d3eb5430900e8888:7eb6d2d1"
+    },
+    "update.q.23_asks_help": {
+      "context_in_values": {
+        "n.period.periodId": [
+          [
+            "n.period.q1",
+            "2026-Q1"
+          ],
+          [
+            "n.period.q2",
+            "2026-Q2"
+          ],
+          [
+            "n.period.q3",
+            "2026-Q3"
+          ]
+        ]
+      },
+      "ctx16": "d3eb5430900e8888",
+      "nonce8": "a3b180c6",
+      "token": "update:update.q.23_asks_help:d3eb5430900e8888:a3b180c6"
+    },
+    "update.q.24_narrative_highlights": {
+      "context_in_values": {
+        "n.kpi.absenceCode": [
+          [
+            "n.kpi.q3.nrr",
+            "not_tracked"
+          ]
+        ],
+        "n.kpi.lockId": [
+          [
+            "n.kpi.q1.arr",
+            "update.c16.arr-q1"
+          ],
+          [
+            "n.kpi.q1.cash",
+            "update.c07.cash-q1"
+          ],
+          [
+            "n.kpi.q1.headcount",
+            "update.c08.headcount-q1"
+          ],
+          [
+            "n.kpi.q2.cash",
+            "update.c06.cash-q2"
+          ],
+          [
+            "n.kpi.q2.mrr",
+            "update.c05.mrr-q2"
+          ],
+          [
+            "n.kpi.q2.runway",
+            "update.c17.runway-q2"
+          ],
+          [
+            "n.kpi.q3.arr",
+            "update.c11.arr-q3"
+          ],
+          [
+            "n.kpi.q3.burn",
+            "update.c13.burn-q3"
+          ],
+          [
+            "n.kpi.q3.cash",
+            "update.c02.cash-q3"
+          ],
+          [
+            "n.kpi.q3.growth",
+            "update.c12.growth-q3"
+          ],
+          [
+            "n.kpi.q3.headcount",
+            "update.c03.headcount-q3"
+          ],
+          [
+            "n.kpi.q3.mrr",
+            "update.c01.mrr-q3"
+          ],
+          [
+            "n.kpi.q3.revenue",
+            "update.c10.revenue-q3"
+          ],
+          [
+            "n.kpi.q3.runway",
+            "update.c14.runway-q3"
+          ],
+          [
+            "n.pv.q2.cash",
+            "update.c45.sealed-q2-cash"
+          ],
+          [
+            "n.pv.q2.mrr",
+            "update.c46.sealed-q2-mrr"
+          ],
+          [
+            "n.pv.q2.runway",
+            "update.c47.sealed-q2-runway"
+          ],
+          [
+            "n.pv.vdr.arr",
+            "update.c40.vdr-arr"
+          ],
+          [
+            "n.pv.vdr.cash",
+            "update.c41.vdr-cash"
+          ],
+          [
+            "n.pv.vdr.headcount",
+            "update.c42.vdr-headcount"
+          ]
+        ],
+        "n.kpi.value": [
+          [
+            "n.kpi.q1.arr",
+            1488000
+          ],
+          [
+            "n.kpi.q1.cash",
+            6541700
+          ],
+          [
+            "n.kpi.q1.headcount",
+            14
+          ],
+          [
+            "n.kpi.q2.cash",
+            5712000
+          ],
+          [
+            "n.kpi.q2.mrr",
+            141900
+          ],
+          [
+            "n.kpi.q2.runway",
+            20.6
+          ],
+          [
+            "n.kpi.q3.arr",
+            1960800
+          ],
+          [
+            "n.kpi.q3.burn",
+            303033.33
+          ],
+          [
+            "n.kpi.q3.cash",
+            4802900
+          ],
+          [
+            "n.kpi.q3.growth",
+            15.2
+          ],
+          [
+            "n.kpi.q3.headcount",
+            22
+          ],
+          [
+            "n.kpi.q3.mrr",
+            163400
+          ],
+          [
+            "n.kpi.q3.revenue",
+            479400
+          ],
+          [
+            "n.kpi.q3.runway",
+            15.8
+          ],
+          [
+            "n.pv.q2.cash",
+            5762000
+          ],
+          [
+            "n.pv.q2.mrr",
+            141900
+          ],
+          [
+            "n.pv.q2.runway",
+            20.8
+          ],
+          [
+            "n.pv.vdr.arr",
+            1560000
+          ],
+          [
+            "n.pv.vdr.cash",
+            6541700
+          ],
+          [
+            "n.pv.vdr.headcount",
+            14
+          ]
+        ]
+      },
+      "ctx16": "81c5a8ef5d927bc5",
+      "nonce8": "2a297e84",
+      "token": "update:update.q.24_narrative_highlights:81c5a8ef5d927bc5:2a297e84"
+    },
+    "update.q.25_narrative_lowlights": {
+      "context_in_values": {
+        "n.kpi.absenceCode": [
+          [
+            "n.kpi.q3.nrr",
+            "not_tracked"
+          ]
+        ],
+        "n.kpi.lockId": [
+          [
+            "n.kpi.q1.arr",
+            "update.c16.arr-q1"
+          ],
+          [
+            "n.kpi.q1.cash",
+            "update.c07.cash-q1"
+          ],
+          [
+            "n.kpi.q1.headcount",
+            "update.c08.headcount-q1"
+          ],
+          [
+            "n.kpi.q2.cash",
+            "update.c06.cash-q2"
+          ],
+          [
+            "n.kpi.q2.mrr",
+            "update.c05.mrr-q2"
+          ],
+          [
+            "n.kpi.q2.runway",
+            "update.c17.runway-q2"
+          ],
+          [
+            "n.kpi.q3.arr",
+            "update.c11.arr-q3"
+          ],
+          [
+            "n.kpi.q3.burn",
+            "update.c13.burn-q3"
+          ],
+          [
+            "n.kpi.q3.cash",
+            "update.c02.cash-q3"
+          ],
+          [
+            "n.kpi.q3.growth",
+            "update.c12.growth-q3"
+          ],
+          [
+            "n.kpi.q3.headcount",
+            "update.c03.headcount-q3"
+          ],
+          [
+            "n.kpi.q3.mrr",
+            "update.c01.mrr-q3"
+          ],
+          [
+            "n.kpi.q3.revenue",
+            "update.c10.revenue-q3"
+          ],
+          [
+            "n.kpi.q3.runway",
+            "update.c14.runway-q3"
+          ],
+          [
+            "n.pv.q2.cash",
+            "update.c45.sealed-q2-cash"
+          ],
+          [
+            "n.pv.q2.mrr",
+            "update.c46.sealed-q2-mrr"
+          ],
+          [
+            "n.pv.q2.runway",
+            "update.c47.sealed-q2-runway"
+          ],
+          [
+            "n.pv.vdr.arr",
+            "update.c40.vdr-arr"
+          ],
+          [
+            "n.pv.vdr.cash",
+            "update.c41.vdr-cash"
+          ],
+          [
+            "n.pv.vdr.headcount",
+            "update.c42.vdr-headcount"
+          ]
+        ],
+        "n.kpi.value": [
+          [
+            "n.kpi.q1.arr",
+            1488000
+          ],
+          [
+            "n.kpi.q1.cash",
+            6541700
+          ],
+          [
+            "n.kpi.q1.headcount",
+            14
+          ],
+          [
+            "n.kpi.q2.cash",
+            5712000
+          ],
+          [
+            "n.kpi.q2.mrr",
+            141900
+          ],
+          [
+            "n.kpi.q2.runway",
+            20.6
+          ],
+          [
+            "n.kpi.q3.arr",
+            1960800
+          ],
+          [
+            "n.kpi.q3.burn",
+            303033.33
+          ],
+          [
+            "n.kpi.q3.cash",
+            4802900
+          ],
+          [
+            "n.kpi.q3.growth",
+            15.2
+          ],
+          [
+            "n.kpi.q3.headcount",
+            22
+          ],
+          [
+            "n.kpi.q3.mrr",
+            163400
+          ],
+          [
+            "n.kpi.q3.revenue",
+            479400
+          ],
+          [
+            "n.kpi.q3.runway",
+            15.8
+          ],
+          [
+            "n.pv.q2.cash",
+            5762000
+          ],
+          [
+            "n.pv.q2.mrr",
+            141900
+          ],
+          [
+            "n.pv.q2.runway",
+            20.8
+          ],
+          [
+            "n.pv.vdr.arr",
+            1560000
+          ],
+          [
+            "n.pv.vdr.cash",
+            6541700
+          ],
+          [
+            "n.pv.vdr.headcount",
+            14
+          ]
+        ]
+      },
+      "ctx16": "81c5a8ef5d927bc5",
+      "nonce8": "3e8a9931",
+      "token": "update:update.q.25_narrative_lowlights:81c5a8ef5d927bc5:3e8a9931"
+    },
+    "update.q.26_questions_questions": {
+      "context_in_values": {
+        "n.process.audience": [
+          [
+            "n.process",
+            "investors_of_record"
+          ]
+        ]
+      },
+      "ctx16": "ab63d588c3275b90",
+      "nonce8": "5c596228",
+      "token": "update:update.q.26_questions_questions:ab63d588c3275b90:5c596228"
+    },
+    "update.q.27_lp_rollup": {
+      "context_in_values": {
+        "n.process.audience": [
+          [
+            "n.process",
+            "investors_of_record"
+          ]
+        ]
+      },
+      "ctx16": "ab63d588c3275b90",
+      "nonce8": "ab4328fe",
+      "token": "update:update.q.27_lp_rollup:ab63d588c3275b90:ab4328fe"
+    },
+    "update.q.28_sources_register": {
+      "context_in_values": {
+        "n.period.periodId": [
+          [
+            "n.period.q1",
+            "2026-Q1"
+          ],
+          [
+            "n.period.q2",
+            "2026-Q2"
+          ],
+          [
+            "n.period.q3",
+            "2026-Q3"
+          ]
+        ]
+      },
+      "ctx16": "d3eb5430900e8888",
+      "nonce8": "c48871c8",
+      "token": "update:update.q.28_sources_register:d3eb5430900e8888:c48871c8"
+    }
+  },
+  "room_id": "update.ferrow.2026-Q3",
+  "synthetic": true
+}

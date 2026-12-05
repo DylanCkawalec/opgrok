@@ -1,0 +1,3571 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.erd.usefulness",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.erd.usefulness.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "graph_source",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "certificates",
+        "type": "array",
+        "required": true,
+        "doc": "[{id, path, certificate_sha256}]"
+      },
+      {
+        "name": "predictions",
+        "type": "array",
+        "required": true,
+        "doc": "[{id, path, prediction_sha256}]"
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.erd.usefulness.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "graph",
+        "type": "string",
+        "required": true,
+        "doc": "app graph id"
+      },
+      {
+        "name": "metrics",
+        "type": "object",
+        "required": true,
+        "doc": "counts + usefulness ratios"
+      },
+      {
+        "name": "elements",
+        "type": "array",
+        "required": true,
+        "doc": "per node/edge status with certificate links"
+      },
+      {
+        "name": "rejected",
+        "type": "array",
+        "required": true,
+        "doc": "artifacts that failed verification or are stale"
+      },
+      {
+        "name": "mermaid",
+        "type": "string",
+        "required": true,
+        "doc": "ERD tagged certified/simulated/generated"
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "certificates": [
+      {
+        "certificate_sha256": "sha256:e56aa1be06854769b36e2353a205ca978bf2b860984ad6dbb137916b28729460",
+        "id": "cert-0263cf923c30e97d",
+        "path": "certificates/cert-0263cf923c30e97d.json"
+      },
+      {
+        "certificate_sha256": "sha256:54b91a71713ca6d89307963ea58f56c7102beb10e5c0426453e51483b7bf2123",
+        "id": "cert-0335202ac49d7ea2",
+        "path": "certificates/cert-0335202ac49d7ea2.json"
+      },
+      {
+        "certificate_sha256": "sha256:dffa0fa70ccd619ea1c733b316bef1a78b754ddd7a17cbac8333fe17fd37cd41",
+        "id": "cert-04585820c719e033",
+        "path": "certificates/cert-04585820c719e033.json"
+      },
+      {
+        "certificate_sha256": "sha256:c37df63beef6a34b4be7e06f25a45b95920ff1acc40d77a04e389df91c2de3de",
+        "id": "cert-0627591567d76a93",
+        "path": "certificates/cert-0627591567d76a93.json"
+      },
+      {
+        "certificate_sha256": "sha256:3260b80ecff9bd836d64a7765a1733d6b90ebc37c13100d0519517542b006b9a",
+        "id": "cert-0644c092095e89dc",
+        "path": "certificates/cert-0644c092095e89dc.json"
+      },
+      {
+        "certificate_sha256": "sha256:ea7641a3870989d3a3bee4a364dd580532cad2954218725e95fdbaa3f3d81886",
+        "id": "cert-0859fb6b1b8af02e",
+        "path": "certificates/cert-0859fb6b1b8af02e.json"
+      },
+      {
+        "certificate_sha256": "sha256:625a9a19d8a8a82c461f2ac8d183854dc398e92cb0f6b99dc77cda3522f52b8b",
+        "id": "cert-08d16728a483a43a",
+        "path": "certificates/cert-08d16728a483a43a.json"
+      },
+      {
+        "certificate_sha256": "sha256:a5b18721a39cb0a1a2aefcf30269cfd3e4fe143860918fd242a7a01e26b69387",
+        "id": "cert-106ae18f1d9927ca",
+        "path": "certificates/cert-106ae18f1d9927ca.json"
+      },
+      {
+        "certificate_sha256": "sha256:8d5d5d98260f28fc1748569197bc18db76bb3c905775240329b146c5f5a59f2a",
+        "id": "cert-1094e378cc52f86b",
+        "path": "certificates/cert-1094e378cc52f86b.json"
+      },
+      {
+        "certificate_sha256": "sha256:021a11391b33ccced40f1c2cbfb71b1df779824b235047326aceb42840c22d26",
+        "id": "cert-119cee03557416b1",
+        "path": "certificates/cert-119cee03557416b1.json"
+      },
+      {
+        "certificate_sha256": "sha256:73355eeb2df8ab4331f48d8a106f67d92a463a6c20eb0322e4926d45c22692ed",
+        "id": "cert-11ad75e03046115d",
+        "path": "certificates/cert-11ad75e03046115d.json"
+      },
+      {
+        "certificate_sha256": "sha256:4c80727c47e3a14aecd18ade7b73987ab9623f7a51468877df7063619bf9511e",
+        "id": "cert-17425705ceeba2c5",
+        "path": "certificates/cert-17425705ceeba2c5.json"
+      },
+      {
+        "certificate_sha256": "sha256:e6e22edd29b3fb038d6474e7117b07ae63c0629ffe44efc67aef2b3ae9a1d4fe",
+        "id": "cert-1b461094ee3dbda3",
+        "path": "certificates/cert-1b461094ee3dbda3.json"
+      },
+      {
+        "certificate_sha256": "sha256:8c72f1cf09c99566b36601458ad857071c0404e60d5f6f0da86cb94dbab41bac",
+        "id": "cert-1d9dd6b18c9ff1e4",
+        "path": "certificates/cert-1d9dd6b18c9ff1e4.json"
+      },
+      {
+        "certificate_sha256": "sha256:d056474bcb9c18425f2b1e13daa6059c7dc98bef758d59e46ba25bda7186bec7",
+        "id": "cert-20409df50c3598c2",
+        "path": "certificates/cert-20409df50c3598c2.json"
+      },
+      {
+        "certificate_sha256": "sha256:4d707393328782e065e8fbc13ff1c786b55553a6446a7daa1c8d237769a4b589",
+        "id": "cert-20727a7bfdc231b2",
+        "path": "certificates/cert-20727a7bfdc231b2.json"
+      },
+      {
+        "certificate_sha256": "sha256:944a4eb59f287b2f5422e72ad259dd1c23685562fb1b8cef40f213a7355f27a4",
+        "id": "cert-235d05235f6d1981",
+        "path": "certificates/cert-235d05235f6d1981.json"
+      },
+      {
+        "certificate_sha256": "sha256:8a51f98b5bcefb439e7579920d8874acf7d783c6ac50b3d931f544758523de58",
+        "id": "cert-282e9f97284e16a5",
+        "path": "certificates/cert-282e9f97284e16a5.json"
+      },
+      {
+        "certificate_sha256": "sha256:80ba94d6892c6049daae767c55c3ea603f3b76019def9a5856004aa961f9797d",
+        "id": "cert-2e2e09036a02ab63",
+        "path": "certificates/cert-2e2e09036a02ab63.json"
+      },
+      {
+        "certificate_sha256": "sha256:a13536813047c1e5517fb02f1f5193aabf917c23e393cc3b2796a32efaea9de8",
+        "id": "cert-307a8cbfa08cfbe0",
+        "path": "certificates/cert-307a8cbfa08cfbe0.json"
+      },
+      {
+        "certificate_sha256": "sha256:38f646875ad82806f20487e0756296991101aa6b0244c7e9e027b61c32e5bb5a",
+        "id": "cert-339b66729bbbb05c",
+        "path": "certificates/cert-339b66729bbbb05c.json"
+      },
+      {
+        "certificate_sha256": "sha256:336571664f94976c4cc0548c2d69a05d1d78f7636b0fbf9f1c94537369b09488",
+        "id": "cert-345d6a7d61e82697",
+        "path": "certificates/cert-345d6a7d61e82697.json"
+      },
+      {
+        "certificate_sha256": "sha256:20736c17a56496990c5a1239b10d4589271fa228419ed170d8d885830b2dad89",
+        "id": "cert-34d474128c76d79f",
+        "path": "certificates/cert-34d474128c76d79f.json"
+      },
+      {
+        "certificate_sha256": "sha256:d1b0ccf6d67bde9b1d8f795e1d9b23d9cc5438636836a768c975bcea8b221efb",
+        "id": "cert-37c7fc709d460b96",
+        "path": "certificates/cert-37c7fc709d460b96.json"
+      },
+      {
+        "certificate_sha256": "sha256:707568173fe09dba8f745ca0893ef8457dc0f4fa0480cbc3c020bcae125f94e8",
+        "id": "cert-3cc02d561fa2d24a",
+        "path": "certificates/cert-3cc02d561fa2d24a.json"
+      },
+      {
+        "certificate_sha256": "sha256:11ecbf0a14d4501e712ff399ab8c9fd2f53162f9cdb694ecc6de2aceed34aeb8",
+        "id": "cert-3fa0006508cdc193",
+        "path": "certificates/cert-3fa0006508cdc193.json"
+      },
+      {
+        "certificate_sha256": "sha256:8646b2892da712c58599276e8f4a0c1ce9a235e070d6dfb85210b656ec4714da",
+        "id": "cert-42b08f8d310594a5",
+        "path": "certificates/cert-42b08f8d310594a5.json"
+      },
+      {
+        "certificate_sha256": "sha256:ee779efa2b1ff57cc6272d4daaca6a57d457f7d3dc85490cc75f9e9837847b51",
+        "id": "cert-4c608ae6964600ec",
+        "path": "certificates/cert-4c608ae6964600ec.json"
+      },
+      {
+        "certificate_sha256": "sha256:36c32f92c1f93ffc2c62b883d3fec986affb9804d45bd263698412373b47523f",
+        "id": "cert-4f77d7b9acf05099",
+        "path": "certificates/cert-4f77d7b9acf05099.json"
+      },
+      {
+        "certificate_sha256": "sha256:36d4c4e7e6a460f61099d3b0762b597034087b2d64445002924eeed28c80db9d",
+        "id": "cert-50f71554bafce063",
+        "path": "certificates/cert-50f71554bafce063.json"
+      },
+      {
+        "certificate_sha256": "sha256:449a1f33dab2c5edb34029121c4666a9dffe21d03f0c03766c6f6a88d1c5d0d9",
+        "id": "cert-5253fe709c088e33",
+        "path": "certificates/cert-5253fe709c088e33.json"
+      },
+      {
+        "certificate_sha256": "sha256:d9f2b0cbd0c85ec01eee7f560e86c0822827a7481aefdf41b7e0b4505eb5601f",
+        "id": "cert-5285041bb39fe68e",
+        "path": "certificates/cert-5285041bb39fe68e.json"
+      },
+      {
+        "certificate_sha256": "sha256:bfd0faf55901d4cf3425b0c1304add608b9f2f96e1a330b5300649b31694ceb9",
+        "id": "cert-56f284ada5453d5f",
+        "path": "certificates/cert-56f284ada5453d5f.json"
+      },
+      {
+        "certificate_sha256": "sha256:f5cf8ca03c2e0e34118eb9559415cdeaeb3e75f436179398471dbfd502040bec",
+        "id": "cert-62a87b8c28341d9a",
+        "path": "certificates/cert-62a87b8c28341d9a.json"
+      },
+      {
+        "certificate_sha256": "sha256:7978590528eb176a9c14e604d3582ef7cccd272e4fe3ecb9d4cb246732a77e55",
+        "id": "cert-6912d93752fb9eb5",
+        "path": "certificates/cert-6912d93752fb9eb5.json"
+      },
+      {
+        "certificate_sha256": "sha256:20dfbe7313ae157a5dfee50cd82bd27a10e8f17f6c2ed92fd5456900122d4a67",
+        "id": "cert-697c2e494aeb4910",
+        "path": "certificates/cert-697c2e494aeb4910.json"
+      },
+      {
+        "certificate_sha256": "sha256:589d58f79b33b0d196a1cc7ccf87a8e1220b0916ea280bbbcbe53622ce8c8965",
+        "id": "cert-69dd179ce23b7e1c",
+        "path": "certificates/cert-69dd179ce23b7e1c.json"
+      },
+      {
+        "certificate_sha256": "sha256:2221d6aa651d21379cb0642547b26abc518bbf06e5ca053d48e569bfff5ce252",
+        "id": "cert-6c7026ed8b0f8780",
+        "path": "certificates/cert-6c7026ed8b0f8780.json"
+      },
+      {
+        "certificate_sha256": "sha256:ab22987a7db5e902a27cd32a0e807593c551600ae14649b6dc76c108795ac82d",
+        "id": "cert-6f38e74b23e8e877",
+        "path": "certificates/cert-6f38e74b23e8e877.json"
+      },
+      {
+        "certificate_sha256": "sha256:db7961d8a22b4b1a23c3c2badb47e50566f2e6bbfd30fd11048f2bf2874a2b8c",
+        "id": "cert-73b22bcbf606a3f2",
+        "path": "certificates/cert-73b22bcbf606a3f2.json"
+      },
+      {
+        "certificate_sha256": "sha256:ee2eb550dc2be299cc575616ad8265e16032ce38892295090ceff4aa9b43f728",
+        "id": "cert-7470b166a9ef549b",
+        "path": "certificates/cert-7470b166a9ef549b.json"
+      },
+      {
+        "certificate_sha256": "sha256:e0512a8994f3787e5bfcd4aefef4763ff45b18e87ed487aea9e53eb25d72c62f",
+        "id": "cert-74c77aa81e90f78e",
+        "path": "certificates/cert-74c77aa81e90f78e.json"
+      },
+      {
+        "certificate_sha256": "sha256:f73967cefd3bb88d333b6d0ccf5980331f11437a96dcf2829185a8b4ff6723b8",
+        "id": "cert-8484a85a094ab252",
+        "path": "certificates/cert-8484a85a094ab252.json"
+      },
+      {
+        "certificate_sha256": "sha256:0a9f3dab98c8555c430ebda0f61e183f785a5bba35056fe6ff9d0790dd880329",
+        "id": "cert-8cb1225f256520ab",
+        "path": "certificates/cert-8cb1225f256520ab.json"
+      },
+      {
+        "certificate_sha256": "sha256:2167da7852c791f81f619dd36a34c416b6ed40aa3dca2d6355b54382ee4ca65f",
+        "id": "cert-94632a014ead6002",
+        "path": "certificates/cert-94632a014ead6002.json"
+      },
+      {
+        "certificate_sha256": "sha256:45aa8822d86832a7a643ccc16472c2f63c572d93140ddd0f3c2af6605e64d2bd",
+        "id": "cert-9a17daf6462ac6df",
+        "path": "certificates/cert-9a17daf6462ac6df.json"
+      },
+      {
+        "certificate_sha256": "sha256:8dd693843ad89529c8f2de114ca262096feafac733c3331a743c7c12fe78bc42",
+        "id": "cert-9c83810074f82d67",
+        "path": "certificates/cert-9c83810074f82d67.json"
+      },
+      {
+        "certificate_sha256": "sha256:5c414da8b461d57ca3cba337dd7997d1a72e0b625004013cc4f49c35f0c2e390",
+        "id": "cert-a1b1250f3ea801c2",
+        "path": "certificates/cert-a1b1250f3ea801c2.json"
+      },
+      {
+        "certificate_sha256": "sha256:3960ffd165928a08acdfafa393b6d50ffa545a64b4666c873e1f59d61f48a1a7",
+        "id": "cert-a4afb7e0ac172329",
+        "path": "certificates/cert-a4afb7e0ac172329.json"
+      },
+      {
+        "certificate_sha256": "sha256:2adbd3148a4f1acf671c97dea8840e3640708619eadb91a5dea2ee605b4e4ca0",
+        "id": "cert-aa238f547adf0035",
+        "path": "certificates/cert-aa238f547adf0035.json"
+      },
+      {
+        "certificate_sha256": "sha256:cd518e57c1ffe9cded0206671914c6b4120b00e7ec0e2184fa80b2261336707c",
+        "id": "cert-aa53b7b336ab70b0",
+        "path": "certificates/cert-aa53b7b336ab70b0.json"
+      },
+      {
+        "certificate_sha256": "sha256:9709723c5fda32dea7ccc73dc21e8a0fb734ac758ac097dcbf285297f805e6d0",
+        "id": "cert-b7553821f1e7b62d",
+        "path": "certificates/cert-b7553821f1e7b62d.json"
+      },
+      {
+        "certificate_sha256": "sha256:d791b4caef9b77ef563853c0f8451d3a2d98aacc2c743f89b9dba42100cc8404",
+        "id": "cert-b922e5bced869156",
+        "path": "certificates/cert-b922e5bced869156.json"
+      },
+      {
+        "certificate_sha256": "sha256:e75f4d8bbdd17ce71e29b87ad835a07081b2aa6b867780c624ef83625d2eb50f",
+        "id": "cert-c9fa927395af10ec",
+        "path": "certificates/cert-c9fa927395af10ec.json"
+      },
+      {
+        "certificate_sha256": "sha256:3e26ff95b2db19f49372501449bbb76614a1fd8cf5e6cb03945261a03b7ba622",
+        "id": "cert-cab2b74bbb93a1e0",
+        "path": "certificates/cert-cab2b74bbb93a1e0.json"
+      },
+      {
+        "certificate_sha256": "sha256:52337c94cc82d33b3f5ad20d02d4bd15dadf89a64a18f0f89809c05389e51021",
+        "id": "cert-cc6ed90c7c330e56",
+        "path": "certificates/cert-cc6ed90c7c330e56.json"
+      },
+      {
+        "certificate_sha256": "sha256:4553a95a3393cbb836709d81372937afc2afd53ce7f2120f30d8c7673738f306",
+        "id": "cert-cf80845edebb9bce",
+        "path": "certificates/cert-cf80845edebb9bce.json"
+      },
+      {
+        "certificate_sha256": "sha256:527d56f3e4dd4dd952cbfe239d54a49e20ec5df0487c5466ea848d180432c6c5",
+        "id": "cert-dc41115ad4ac17ca",
+        "path": "certificates/cert-dc41115ad4ac17ca.json"
+      },
+      {
+        "certificate_sha256": "sha256:5144baccd10a329a873ee6e3aec740d5a5e18c54a369ea137ea7d2acdd6b810a",
+        "id": "cert-dcdc70814a785e8a",
+        "path": "certificates/cert-dcdc70814a785e8a.json"
+      },
+      {
+        "certificate_sha256": "sha256:63cc363a51c4f2058d29c2ba35f5726da614642b1c603c9d0bf4f14732fbb1e9",
+        "id": "cert-deac96f5a9b314ad",
+        "path": "certificates/cert-deac96f5a9b314ad.json"
+      },
+      {
+        "certificate_sha256": "sha256:586967b013f18cc69d47c0725082664d48fa8c87631965c8cc5326cf851bf95f",
+        "id": "cert-df4f17882a5dfd60",
+        "path": "certificates/cert-df4f17882a5dfd60.json"
+      },
+      {
+        "certificate_sha256": "sha256:9c0ef5b16478c40c677994fdb52e37553254029498e4da231820ec1b7fcd341a",
+        "id": "cert-e78575962911954b",
+        "path": "certificates/cert-e78575962911954b.json"
+      },
+      {
+        "certificate_sha256": "sha256:fe06c5ea0dd7b22cc6919421527fcec4a62d752c91afebb7ce934f2233691f36",
+        "id": "cert-e87eb1816a585841",
+        "path": "certificates/cert-e87eb1816a585841.json"
+      },
+      {
+        "certificate_sha256": "sha256:74b2bdee07b7610f16fe5865ec54ff4a807734bfe505b8519e9cec2d73f554b3",
+        "id": "cert-ea6a9e3397c8826b",
+        "path": "certificates/cert-ea6a9e3397c8826b.json"
+      },
+      {
+        "certificate_sha256": "sha256:85d6b04992abe0e9e4420b455d62a4bad6f18ecabc81b12cb438942a104e9724",
+        "id": "cert-eefd79a2dd57664b",
+        "path": "certificates/cert-eefd79a2dd57664b.json"
+      },
+      {
+        "certificate_sha256": "sha256:cdd45d889dfa7bfeb22854ddee54a8ffe2e9657c0eb8f202f0dcf0e88593af96",
+        "id": "cert-ef952289c0dad90e",
+        "path": "certificates/cert-ef952289c0dad90e.json"
+      },
+      {
+        "certificate_sha256": "sha256:60738280130725503712d1cd4975acbe31367556901ea4e0a1f1aae10a692f2b",
+        "id": "cert-efb1c90d212c7e72",
+        "path": "certificates/cert-efb1c90d212c7e72.json"
+      },
+      {
+        "certificate_sha256": "sha256:ad5eb10e0689fa6fd24589d7fe1ba0013940140fa5a861a776e274213e1c8356",
+        "id": "cert-f3e054f14a69067c",
+        "path": "certificates/cert-f3e054f14a69067c.json"
+      },
+      {
+        "certificate_sha256": "sha256:556b45a2b40ef8106a62809ce6012d79cf9be79910ab71512ca9121bd6a9137f",
+        "id": "cert-f88dfa2c83cf405b",
+        "path": "certificates/cert-f88dfa2c83cf405b.json"
+      },
+      {
+        "certificate_sha256": "sha256:9409d44a001e7e3bd04ab7ab2b9f80cd13acc923473ce03e24d7c8fb171707b6",
+        "id": "cert-fd54af3a5f41343b",
+        "path": "certificates/cert-fd54af3a5f41343b.json"
+      }
+    ],
+    "graph_sha256": "sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242",
+    "graph_source": "concepts/bin-concept-cap/inputs/erd.graph.json",
+    "predictions": []
+  },
+  "output": {
+    "elements": [
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.ev.409a",
+        "kind": "evidence",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.ev.consents",
+        "kind": "evidence",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.ev.cap-table-v7",
+        "kind": "evidence",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.ev.charter",
+        "kind": "evidence",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.ev.plan",
+        "kind": "evidence",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The signed exercise notice for g.2 is for 60,000 shares",
+            "id": "cert-282e9f97284e16a5",
+            "path": "certificates/cert-282e9f97284e16a5.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.ev.exercise-notice-g2",
+        "kind": "evidence",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.ev.instruments",
+        "kind": "evidence",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.ev.ledger-export",
+        "kind": "evidence",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.ev.seed-closing",
+        "kind": "evidence",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.ev.vdr-artifact",
+        "kind": "evidence",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.ev.owner-note",
+        "kind": "evidence",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Issued capital stock at 2026-09-30 is 15,115,555 shares",
+            "id": "cert-04585820c719e033",
+            "path": "certificates/cert-04585820c719e033.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Fully diluted shares at 2026-09-30 are 17,655,555 (issued + outstanding options + unissued pool; SAFEs and the note unconverted)",
+            "id": "cert-69dd179ce23b7e1c",
+            "path": "certificates/cert-69dd179ce23b7e1c.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Authorized common (25,000,000) covers issued common, the unissued pool and as-converted preferred with 7,344,445 shares of headroom",
+            "id": "cert-94632a014ead6002",
+            "path": "certificates/cert-94632a014ead6002.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The spreadsheet's FD equals Cap's fully diluted count (17,655,555)",
+            "id": "cert-f88dfa2c83cf405b",
+            "path": "certificates/cert-f88dfa2c83cf405b.json",
+            "provenance": "source",
+            "verdict": "refuted"
+          }
+        ],
+        "from": "",
+        "id": "n.company",
+        "kind": "company",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "After the owner's q7 answer the common rows sum to the ledger total",
+            "id": "cert-106ae18f1d9927ca",
+            "path": "certificates/cert-106ae18f1d9927ca.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Authorized common (25,000,000) covers issued common, the unissued pool and as-converted preferred with 7,344,445 shares of headroom",
+            "id": "cert-94632a014ead6002",
+            "path": "certificates/cert-94632a014ead6002.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.class.common",
+        "kind": "security_class",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Authorized Series Seed Preferred covers every issued Seed share",
+            "id": "cert-50f71554bafce063",
+            "path": "certificates/cert-50f71554bafce063.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Series Seed Preferred's 1x non-participating preference is $6,000,000.00 (charter extract)",
+            "id": "cert-9a17daf6462ac6df",
+            "path": "certificates/cert-9a17daf6462ac6df.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.class.seed",
+        "kind": "security_class",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Authorized Series Seed-1 Preferred covers every issued Seed-1 share",
+            "id": "cert-a1b1250f3ea801c2",
+            "path": "certificates/cert-a1b1250f3ea801c2.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The charter extract states Series Seed-1 Preferred's liquidation preference multiple",
+            "id": "cert-f3e054f14a69067c",
+            "path": "certificates/cert-f3e054f14a69067c.json",
+            "provenance": "source",
+            "verdict": "inconclusive"
+          }
+        ],
+        "from": "",
+        "id": "n.class.seed1",
+        "kind": "security_class",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Calder Micro Fund owns 2.24% of Ferrow fully diluted at 2026-09-30 (exact 7916660/3531111 percent)",
+            "id": "cert-8484a85a094ab252",
+            "path": "certificates/cert-8484a85a094ab252.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Calder Micro Fund holds 395,833 Series Seed-1 Preferred shares at 2026-09-30",
+            "id": "cert-df4f17882a5dfd60",
+            "path": "certificates/cert-df4f17882a5dfd60.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.h.calder-micro",
+        "kind": "holder",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Cobalt Ridge Ventures II holds 3,000,000 Series Seed Preferred shares at 2026-09-30",
+            "id": "cert-08d16728a483a43a",
+            "path": "certificates/cert-08d16728a483a43a.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Cobalt Ridge Ventures II's FD % reconciles with the sealed VDR artifact of 2026-03-31 (printed 17.0%, delta 9629/1177037 pp, under the 1/20 pp tolerance)",
+            "id": "cert-17425705ceeba2c5",
+            "path": "certificates/cert-17425705ceeba2c5.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Cobalt Ridge Ventures II owns 19.76% fully diluted, as the spreadsheet says",
+            "id": "cert-339b66729bbbb05c",
+            "path": "certificates/cert-339b66729bbbb05c.json",
+            "provenance": "source",
+            "verdict": "refuted"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Cobalt Ridge Ventures II owns 16.99% of Ferrow fully diluted at 2026-09-30 (exact 20000000/1177037 percent)",
+            "id": "cert-345d6a7d61e82697",
+            "path": "certificates/cert-345d6a7d61e82697.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.h.cobalt-ridge-ii",
+        "kind": "holder",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.h.emp-1",
+        "kind": "holder",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Employee emp-2 owns 0.34% of Ferrow fully diluted at 2026-09-30 (exact 400000/1177037 percent)",
+            "id": "cert-37c7fc709d460b96",
+            "path": "certificates/cert-37c7fc709d460b96.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Employee emp-2 holds 60,000 Common shares at 2026-09-30",
+            "id": "cert-6c7026ed8b0f8780",
+            "path": "certificates/cert-6c7026ed8b0f8780.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.h.emp-2",
+        "kind": "holder",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.h.emp-3",
+        "kind": "holder",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.h.emp-4",
+        "kind": "holder",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.h.emp-5",
+        "kind": "holder",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Founder A holds 5,000,000 Common shares at 2026-09-30",
+            "id": "cert-34d474128c76d79f",
+            "path": "certificates/cert-34d474128c76d79f.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Founder A owns 28.32% of Ferrow fully diluted at 2026-09-30 (exact 100000000/3531111 percent)",
+            "id": "cert-5285041bb39fe68e",
+            "path": "certificates/cert-5285041bb39fe68e.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.h.founder-a",
+        "kind": "holder",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Founder B holds 3,000,000 Common shares at 2026-09-30",
+            "id": "cert-2e2e09036a02ab63",
+            "path": "certificates/cert-2e2e09036a02ab63.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Founder B owns 16.99% of Ferrow fully diluted at 2026-09-30 (exact 20000000/1177037 percent)",
+            "id": "cert-6f38e74b23e8e877",
+            "path": "certificates/cert-6f38e74b23e8e877.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.h.founder-b",
+        "kind": "holder",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Harbor Angels's FD % reconciles with the sealed VDR artifact of 2026-03-31 (printed 2.3%, delta 1215553/35311110 pp, under the 1/20 pp tolerance)",
+            "id": "cert-1b461094ee3dbda3",
+            "path": "certificates/cert-1b461094ee3dbda3.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Harbor Angels holds 400,000 Series Seed Preferred shares at 2026-09-30",
+            "id": "cert-1d9dd6b18c9ff1e4",
+            "path": "certificates/cert-1d9dd6b18c9ff1e4.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Harbor Angels owns 2.27% of Ferrow fully diluted at 2026-09-30 (exact 8000000/3531111 percent)",
+            "id": "cert-e87eb1816a585841",
+            "path": "certificates/cert-e87eb1816a585841.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.h.harbor-angels-2026",
+        "kind": "holder",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Juniper Lane Angels holds 659,722 Series Seed-1 Preferred shares at 2026-09-30",
+            "id": "cert-20409df50c3598c2",
+            "path": "certificates/cert-20409df50c3598c2.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Juniper Lane Angels owns 3.74% of Ferrow fully diluted at 2026-09-30 (exact 13194440/3531111 percent)",
+            "id": "cert-73b22bcbf606a3f2",
+            "path": "certificates/cert-73b22bcbf606a3f2.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.h.juniper-lane",
+        "kind": "holder",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Larkspur Seed Fund I holds 1,500,000 Series Seed Preferred shares at 2026-09-30",
+            "id": "cert-119cee03557416b1",
+            "path": "certificates/cert-119cee03557416b1.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Larkspur Seed Fund I owns 8.50% of Ferrow fully diluted at 2026-09-30 (exact 10000000/1177037 percent)",
+            "id": "cert-aa238f547adf0035",
+            "path": "certificates/cert-aa238f547adf0035.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Larkspur Seed Fund I's FD % reconciles with the sealed VDR artifact of 2026-03-31 (printed 8.5%, delta 9629/2354074 pp, under the 1/20 pp tolerance)",
+            "id": "cert-aa53b7b336ab70b0",
+            "path": "certificates/cert-aa53b7b336ab70b0.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.h.larkspur-seed-i",
+        "kind": "holder",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Oriel Strategic owns 6.23% of Ferrow fully diluted at 2026-09-30 (exact 22000000/3531111 percent)",
+            "id": "cert-6912d93752fb9eb5",
+            "path": "certificates/cert-6912d93752fb9eb5.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Oriel Strategic holds 1,100,000 Series Seed Preferred shares at 2026-09-30",
+            "id": "cert-8cb1225f256520ab",
+            "path": "certificates/cert-8cb1225f256520ab.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.h.oriel-strategic",
+        "kind": "holder",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Calder Micro Fund's exact FD fraction is 7916660/3531111",
+            "id": "cert-0263cf923c30e97d",
+            "path": "certificates/cert-0263cf923c30e97d.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Calder Micro Fund's SAFE converted at the seed close into 395,833 Series Seed-1 shares at the Safe Price 72/95",
+            "id": "cert-11ad75e03046115d",
+            "path": "certificates/cert-11ad75e03046115d.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Calder Micro Fund owns 2.24% of Ferrow fully diluted at 2026-09-30 (exact 7916660/3531111 percent)",
+            "id": "cert-8484a85a094ab252",
+            "path": "certificates/cert-8484a85a094ab252.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Calder Micro Fund holds 395,833 Series Seed-1 Preferred shares at 2026-09-30",
+            "id": "cert-df4f17882a5dfd60",
+            "path": "certificates/cert-df4f17882a5dfd60.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.hd.calder-micro.seed1",
+        "kind": "holding",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Cobalt Ridge Ventures II holds 3,000,000 Series Seed Preferred shares at 2026-09-30",
+            "id": "cert-08d16728a483a43a",
+            "path": "certificates/cert-08d16728a483a43a.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Cobalt Ridge Ventures II's exact FD fraction is 20000000/1177037",
+            "id": "cert-1094e378cc52f86b",
+            "path": "certificates/cert-1094e378cc52f86b.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Cobalt Ridge Ventures II owns 16.99% of Ferrow fully diluted at 2026-09-30 (exact 20000000/1177037 percent)",
+            "id": "cert-345d6a7d61e82697",
+            "path": "certificates/cert-345d6a7d61e82697.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.hd.cobalt-ridge-ii.seed",
+        "kind": "holding",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The uploaded ledger row hd.emp-2.common equals the signed exercise notice (60,000 shares)",
+            "id": "cert-0859fb6b1b8af02e",
+            "path": "certificates/cert-0859fb6b1b8af02e.json",
+            "provenance": "source",
+            "verdict": "refuted"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The signed exercise notice for g.2 is for 60,000 shares",
+            "id": "cert-282e9f97284e16a5",
+            "path": "certificates/cert-282e9f97284e16a5.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Employee emp-2 owns 0.34% of Ferrow fully diluted at 2026-09-30 (exact 400000/1177037 percent)",
+            "id": "cert-37c7fc709d460b96",
+            "path": "certificates/cert-37c7fc709d460b96.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Employee emp-2 holds 60,000 Common shares at 2026-09-30",
+            "id": "cert-6c7026ed8b0f8780",
+            "path": "certificates/cert-6c7026ed8b0f8780.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Employee emp-2's exact FD fraction is 400000/1177037",
+            "id": "cert-74c77aa81e90f78e",
+            "path": "certificates/cert-74c77aa81e90f78e.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.hd.emp-2.common",
+        "kind": "holding",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Founder A holds 5,000,000 Common shares at 2026-09-30",
+            "id": "cert-34d474128c76d79f",
+            "path": "certificates/cert-34d474128c76d79f.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Founder A's exact FD fraction is 100000000/3531111",
+            "id": "cert-42b08f8d310594a5",
+            "path": "certificates/cert-42b08f8d310594a5.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Founder A owns 28.32% of Ferrow fully diluted at 2026-09-30 (exact 100000000/3531111 percent)",
+            "id": "cert-5285041bb39fe68e",
+            "path": "certificates/cert-5285041bb39fe68e.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.hd.founder-a.common",
+        "kind": "holding",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Founder B holds 3,000,000 Common shares at 2026-09-30",
+            "id": "cert-2e2e09036a02ab63",
+            "path": "certificates/cert-2e2e09036a02ab63.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Founder B's exact FD fraction is 20000000/1177037",
+            "id": "cert-4c608ae6964600ec",
+            "path": "certificates/cert-4c608ae6964600ec.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Founder B owns 16.99% of Ferrow fully diluted at 2026-09-30 (exact 20000000/1177037 percent)",
+            "id": "cert-6f38e74b23e8e877",
+            "path": "certificates/cert-6f38e74b23e8e877.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.hd.founder-b.common",
+        "kind": "holding",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Harbor Angels holds 400,000 Series Seed Preferred shares at 2026-09-30",
+            "id": "cert-1d9dd6b18c9ff1e4",
+            "path": "certificates/cert-1d9dd6b18c9ff1e4.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Harbor Angels's exact FD fraction is 8000000/3531111",
+            "id": "cert-5253fe709c088e33",
+            "path": "certificates/cert-5253fe709c088e33.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Harbor Angels owns 2.27% of Ferrow fully diluted at 2026-09-30 (exact 8000000/3531111 percent)",
+            "id": "cert-e87eb1816a585841",
+            "path": "certificates/cert-e87eb1816a585841.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.hd.harbor-angels-2026.seed",
+        "kind": "holding",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Juniper Lane Angels's SAFE converted at the seed close into 659,722 Series Seed-1 shares at the Safe Price 72/95",
+            "id": "cert-0627591567d76a93",
+            "path": "certificates/cert-0627591567d76a93.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Juniper Lane Angels holds 659,722 Series Seed-1 Preferred shares at 2026-09-30",
+            "id": "cert-20409df50c3598c2",
+            "path": "certificates/cert-20409df50c3598c2.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Juniper Lane Angels owns 3.74% of Ferrow fully diluted at 2026-09-30 (exact 13194440/3531111 percent)",
+            "id": "cert-73b22bcbf606a3f2",
+            "path": "certificates/cert-73b22bcbf606a3f2.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Juniper Lane Angels's exact FD fraction is 13194440/3531111",
+            "id": "cert-ef952289c0dad90e",
+            "path": "certificates/cert-ef952289c0dad90e.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.hd.juniper-lane.seed1",
+        "kind": "holding",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Larkspur Seed Fund I holds 1,500,000 Series Seed Preferred shares at 2026-09-30",
+            "id": "cert-119cee03557416b1",
+            "path": "certificates/cert-119cee03557416b1.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Larkspur Seed Fund I's exact FD fraction is 10000000/1177037",
+            "id": "cert-20727a7bfdc231b2",
+            "path": "certificates/cert-20727a7bfdc231b2.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Larkspur Seed Fund I owns 8.50% of Ferrow fully diluted at 2026-09-30 (exact 10000000/1177037 percent)",
+            "id": "cert-aa238f547adf0035",
+            "path": "certificates/cert-aa238f547adf0035.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.hd.larkspur-seed-i.seed",
+        "kind": "holding",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Oriel Strategic owns 6.23% of Ferrow fully diluted at 2026-09-30 (exact 22000000/3531111 percent)",
+            "id": "cert-6912d93752fb9eb5",
+            "path": "certificates/cert-6912d93752fb9eb5.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Oriel Strategic holds 1,100,000 Series Seed Preferred shares at 2026-09-30",
+            "id": "cert-8cb1225f256520ab",
+            "path": "certificates/cert-8cb1225f256520ab.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Oriel Strategic's exact FD fraction is 22000000/3531111",
+            "id": "cert-cab2b74bbb93a1e0",
+            "path": "certificates/cert-cab2b74bbb93a1e0.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.hd.oriel-strategic.seed",
+        "kind": "holding",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.r.seed",
+        "kind": "round",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Cobalt Ridge Ventures II's post-money SAFE (i.bridge-safe-cobalt) has a purchase amount of $1,000,000 (term extract)",
+            "id": "cert-62a87b8c28341d9a",
+            "path": "certificates/cert-62a87b8c28341d9a.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The bridge SAFE's Cash-Out Amount ranks on par with preferred at $1,000,000.00",
+            "id": "cert-fd54af3a5f41343b",
+            "path": "certificates/cert-fd54af3a5f41343b.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.i.bridge-safe-cobalt",
+        "kind": "instrument",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The note amount is exactly 18481000/73 dollars",
+            "id": "cert-0644c092095e89dc",
+            "path": "certificates/cert-0644c092095e89dc.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The Harbor convertible note stands at $253,164.38 at 2026-09-30: principal plus $3,164.38 simple interest over 77 days (exact 18481000/73)",
+            "id": "cert-235d05235f6d1981",
+            "path": "certificates/cert-235d05235f6d1981.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.i.note-harbor",
+        "kind": "instrument",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Calder Micro Fund's SAFE converted at the seed close into 395,833 Series Seed-1 shares at the Safe Price 72/95",
+            "id": "cert-11ad75e03046115d",
+            "path": "certificates/cert-11ad75e03046115d.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Calder Micro Fund's post-money SAFE (i.safe-calder) has a purchase amount of $300,000 (term extract)",
+            "id": "cert-eefd79a2dd57664b",
+            "path": "certificates/cert-eefd79a2dd57664b.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.i.safe-calder",
+        "kind": "instrument",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Juniper Lane Angels's SAFE converted at the seed close into 659,722 Series Seed-1 shares at the Safe Price 72/95",
+            "id": "cert-0627591567d76a93",
+            "path": "certificates/cert-0627591567d76a93.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Juniper Lane Angels's post-money SAFE (i.safe-juniper) has a purchase amount of $500,000 (term extract)",
+            "id": "cert-b7553821f1e7b62d",
+            "path": "certificates/cert-b7553821f1e7b62d.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.i.safe-juniper",
+        "kind": "instrument",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Options exercised to 2026-09-30 are 60,000",
+            "id": "cert-0335202ac49d7ea2",
+            "path": "certificates/cert-0335202ac49d7ea2.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The pool identity holds: reserved = outstanding + exercised + available",
+            "id": "cert-9c83810074f82d67",
+            "path": "certificates/cert-9c83810074f82d67.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The plan reserve is 2,600,000 shares (plan extract)",
+            "id": "cert-b922e5bced869156",
+            "path": "certificates/cert-b922e5bced869156.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The unissued pool available at 2026-09-30 is 1,860,000 shares",
+            "id": "cert-c9fa927395af10ec",
+            "path": "certificates/cert-c9fa927395af10ec.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Options outstanding at 2026-09-30 are 680,000",
+            "id": "cert-deac96f5a9b314ad",
+            "path": "certificates/cert-deac96f5a9b314ad.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.pool",
+        "kind": "pool",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.g.1",
+        "kind": "grant",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Grant g.2 has 240,000 options granted (plan extract); 180,000 remain outstanding",
+            "id": "cert-e78575962911954b",
+            "path": "certificates/cert-e78575962911954b.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.g.2",
+        "kind": "grant",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Grant g.3 has 250,000 options granted (plan extract); 250,000 remain outstanding",
+            "id": "cert-cc6ed90c7c330e56",
+            "path": "certificates/cert-cc6ed90c7c330e56.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.g.3",
+        "kind": "grant",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Grant g.4 has 150,000 options granted (plan extract); 150,000 remain outstanding",
+            "id": "cert-cf80845edebb9bce",
+            "path": "certificates/cert-cf80845edebb9bce.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Grant g.4's strike is at or above the FMV of the 409A in effect on its grant date",
+            "id": "cert-dc41115ad4ac17ca",
+            "path": "certificates/cert-dc41115ad4ac17ca.json",
+            "provenance": "source",
+            "verdict": "refuted"
+          }
+        ],
+        "from": "",
+        "id": "n.g.4",
+        "kind": "grant",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Grant g.5 has 100,000 options granted (plan extract); 100,000 remain outstanding",
+            "id": "cert-dcdc70814a785e8a",
+            "path": "certificates/cert-dcdc70814a785e8a.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "A board consent names grant g.5",
+            "id": "cert-efb1c90d212c7e72",
+            "path": "certificates/cert-efb1c90d212c7e72.json",
+            "provenance": "source",
+            "verdict": "inconclusive"
+          }
+        ],
+        "from": "",
+        "id": "n.g.5",
+        "kind": "grant",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.bc.2026-02-01",
+        "kind": "approval",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.bc.2026-05-12",
+        "kind": "approval",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.bc.2026-07-20",
+        "kind": "approval",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "409A report v.409a-1 (2026-01-15) states FMV per common share $0.12",
+            "id": "cert-a4afb7e0ac172329",
+            "path": "certificates/cert-a4afb7e0ac172329.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.v.409a-1",
+        "kind": "valuation",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Grant g.4's strike is at or above the FMV of the 409A in effect on its grant date",
+            "id": "cert-dc41115ad4ac17ca",
+            "path": "certificates/cert-dc41115ad4ac17ca.json",
+            "provenance": "source",
+            "verdict": "refuted"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "409A report v.409a-2 (2026-06-30) states FMV per common share $0.31",
+            "id": "cert-ea6a9e3397c8826b",
+            "path": "certificates/cert-ea6a9e3397c8826b.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.v.409a-2",
+        "kind": "valuation",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.sc.series-a",
+        "kind": "scenario",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Cobalt Ridge Ventures II owns 19.76% fully diluted, as the spreadsheet says",
+            "id": "cert-339b66729bbbb05c",
+            "path": "certificates/cert-339b66729bbbb05c.json",
+            "provenance": "source",
+            "verdict": "refuted"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The founder spreadsheet 'cap table v7' reports FD of 18,264,367 shares",
+            "id": "cert-3cc02d561fa2d24a",
+            "path": "certificates/cert-3cc02d561fa2d24a.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The spreadsheet's FD exceeds Cap's by exactly 608,812 shares: the bridge SAFE counted as converted without a locked scenario (CONVERT_SILENT)",
+            "id": "cert-3fa0006508cdc193",
+            "path": "certificates/cert-3fa0006508cdc193.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The spreadsheet's FD equals Cap's fully diluted count (17,655,555)",
+            "id": "cert-f88dfa2c83cf405b",
+            "path": "certificates/cert-f88dfa2c83cf405b.json",
+            "provenance": "source",
+            "verdict": "refuted"
+          }
+        ],
+        "from": "",
+        "id": "n.st.cap-table-v7",
+        "kind": "statement",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The uploaded ledger row hd.emp-2.common equals the signed exercise notice (60,000 shares)",
+            "id": "cert-0859fb6b1b8af02e",
+            "path": "certificates/cert-0859fb6b1b8af02e.json",
+            "provenance": "source",
+            "verdict": "refuted"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "After the owner's q7 answer the common rows sum to the ledger total",
+            "id": "cert-106ae18f1d9927ca",
+            "path": "certificates/cert-106ae18f1d9927ca.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The uploaded ledger export types the hd.emp-2.common row as 50,000 shares",
+            "id": "cert-56f284ada5453d5f",
+            "path": "certificates/cert-56f284ada5453d5f.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.st.ledger-row-emp2",
+        "kind": "statement",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "No locked Cap element is dated after the 2026-10-02 evidence cutoff",
+            "id": "cert-307a8cbfa08cfbe0",
+            "path": "certificates/cert-307a8cbfa08cfbe0.json",
+            "provenance": "core",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The preference stack totals $8,053,163.96 at 2026-09-30 (exact 11169738416/1387), printed with the Series Seed-1 row as Needs evidence",
+            "id": "cert-4f77d7b9acf05099",
+            "path": "certificates/cert-4f77d7b9acf05099.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Every figure in Cap's letter lines binds to a locked node value",
+            "id": "cert-697c2e494aeb4910",
+            "path": "certificates/cert-697c2e494aeb4910.json",
+            "provenance": "core",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "No Cap ban (AVERAGE, WRITE_PUBLIC, RESTATE_SILENT, ESTIMATE, CONVERT_SILENT, TYPE_FD, VALUE_OPINION) appears in the graph or the letter lines",
+            "id": "cert-7470b166a9ef549b",
+            "path": "certificates/cert-7470b166a9ef549b.json",
+            "provenance": "core",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.pk.cap",
+        "kind": "packet",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Cobalt Ridge Ventures II's FD % reconciles with the sealed VDR artifact of 2026-03-31 (printed 17.0%, delta 9629/1177037 pp, under the 1/20 pp tolerance)",
+            "id": "cert-17425705ceeba2c5",
+            "path": "certificates/cert-17425705ceeba2c5.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Harbor Angels's FD % reconciles with the sealed VDR artifact of 2026-03-31 (printed 2.3%, delta 1215553/35311110 pp, under the 1/20 pp tolerance)",
+            "id": "cert-1b461094ee3dbda3",
+            "path": "certificates/cert-1b461094ee3dbda3.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Larkspur Seed Fund I's FD % reconciles with the sealed VDR artifact of 2026-03-31 (printed 8.5%, delta 9629/2354074 pp, under the 1/20 pp tolerance)",
+            "id": "cert-aa53b7b336ab70b0",
+            "path": "certificates/cert-aa53b7b336ab70b0.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.pk.vdr",
+        "kind": "packet",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "A board consent names grant g.5",
+            "id": "cert-efb1c90d212c7e72",
+            "path": "certificates/cert-efb1c90d212c7e72.json",
+            "provenance": "source",
+            "verdict": "inconclusive"
+          }
+        ],
+        "from": "",
+        "id": "n.gap.g5-approval",
+        "kind": "gap",
+        "predictions": [],
+        "status": "inconclusive",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The charter extract states Series Seed-1 Preferred's liquidation preference multiple",
+            "id": "cert-f3e054f14a69067c",
+            "path": "certificates/cert-f3e054f14a69067c.json",
+            "provenance": "source",
+            "verdict": "inconclusive"
+          }
+        ],
+        "from": "",
+        "id": "n.gap.seed1-pref",
+        "kind": "gap",
+        "predictions": [],
+        "status": "inconclusive",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.q.issuer",
+        "kind": "question",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.q.ledger_lock",
+        "kind": "question",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.q.instrument_terms",
+        "kind": "question",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.q.pool",
+        "kind": "question",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.q.valuation_409a",
+        "kind": "question",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.q.board_approval",
+        "kind": "question",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.q.contradiction_ack",
+        "kind": "question",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.q.conversion_scenario",
+        "kind": "question",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "n.class.common",
+        "id": "e.src.class.common",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.ev.charter",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.class.seed",
+        "id": "e.src.class.seed",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.ev.charter",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Calder Micro Fund holds 395,833 Series Seed-1 Preferred shares at 2026-09-30",
+            "id": "cert-df4f17882a5dfd60",
+            "path": "certificates/cert-df4f17882a5dfd60.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.h.calder-micro",
+        "id": "e.holds.calder-micro",
+        "kind": "HOLDS",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.hd.calder-micro.seed1",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.calder-micro.seed1",
+        "id": "e.class.hd.calder-micro.seed1",
+        "kind": "OF_CLASS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.class.seed1",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Calder Micro Fund's SAFE converted at the seed close into 395,833 Series Seed-1 shares at the Safe Price 72/95",
+            "id": "cert-11ad75e03046115d",
+            "path": "certificates/cert-11ad75e03046115d.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.hd.calder-micro.seed1",
+        "id": "e.issued.hd.calder-micro.seed1",
+        "kind": "ISSUED_IN",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.r.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.calder-micro.seed1",
+        "id": "e.src.hd.calder-micro.seed1",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.ev.instruments",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Cobalt Ridge Ventures II holds 3,000,000 Series Seed Preferred shares at 2026-09-30",
+            "id": "cert-08d16728a483a43a",
+            "path": "certificates/cert-08d16728a483a43a.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.h.cobalt-ridge-ii",
+        "id": "e.holds.cobalt-ridge-ii",
+        "kind": "HOLDS",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.hd.cobalt-ridge-ii.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.cobalt-ridge-ii.seed",
+        "id": "e.class.hd.cobalt-ridge-ii.seed",
+        "kind": "OF_CLASS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.class.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.cobalt-ridge-ii.seed",
+        "id": "e.issued.hd.cobalt-ridge-ii.seed",
+        "kind": "ISSUED_IN",
+        "predictions": [],
+        "status": "none",
+        "to": "n.r.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.cobalt-ridge-ii.seed",
+        "id": "e.src.hd.cobalt-ridge-ii.seed",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.ev.seed-closing",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Employee emp-2 holds 60,000 Common shares at 2026-09-30",
+            "id": "cert-6c7026ed8b0f8780",
+            "path": "certificates/cert-6c7026ed8b0f8780.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.h.emp-2",
+        "id": "e.holds.emp-2",
+        "kind": "HOLDS",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.hd.emp-2.common",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.emp-2.common",
+        "id": "e.class.hd.emp-2.common",
+        "kind": "OF_CLASS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.class.common",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The signed exercise notice for g.2 is for 60,000 shares",
+            "id": "cert-282e9f97284e16a5",
+            "path": "certificates/cert-282e9f97284e16a5.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.hd.emp-2.common",
+        "id": "e.src.hd.emp-2.common",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.ev.exercise-notice-g2",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Founder A holds 5,000,000 Common shares at 2026-09-30",
+            "id": "cert-34d474128c76d79f",
+            "path": "certificates/cert-34d474128c76d79f.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.h.founder-a",
+        "id": "e.holds.founder-a",
+        "kind": "HOLDS",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.hd.founder-a.common",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.founder-a.common",
+        "id": "e.class.hd.founder-a.common",
+        "kind": "OF_CLASS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.class.common",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.founder-a.common",
+        "id": "e.src.hd.founder-a.common",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.ev.ledger-export",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Founder B holds 3,000,000 Common shares at 2026-09-30",
+            "id": "cert-2e2e09036a02ab63",
+            "path": "certificates/cert-2e2e09036a02ab63.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.h.founder-b",
+        "id": "e.holds.founder-b",
+        "kind": "HOLDS",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.hd.founder-b.common",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.founder-b.common",
+        "id": "e.class.hd.founder-b.common",
+        "kind": "OF_CLASS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.class.common",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.founder-b.common",
+        "id": "e.src.hd.founder-b.common",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.ev.ledger-export",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Harbor Angels holds 400,000 Series Seed Preferred shares at 2026-09-30",
+            "id": "cert-1d9dd6b18c9ff1e4",
+            "path": "certificates/cert-1d9dd6b18c9ff1e4.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.h.harbor-angels-2026",
+        "id": "e.holds.harbor-angels-2026",
+        "kind": "HOLDS",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.hd.harbor-angels-2026.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.harbor-angels-2026.seed",
+        "id": "e.class.hd.harbor-angels-2026.seed",
+        "kind": "OF_CLASS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.class.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.harbor-angels-2026.seed",
+        "id": "e.issued.hd.harbor-angels-2026.seed",
+        "kind": "ISSUED_IN",
+        "predictions": [],
+        "status": "none",
+        "to": "n.r.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.harbor-angels-2026.seed",
+        "id": "e.src.hd.harbor-angels-2026.seed",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.ev.seed-closing",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Juniper Lane Angels holds 659,722 Series Seed-1 Preferred shares at 2026-09-30",
+            "id": "cert-20409df50c3598c2",
+            "path": "certificates/cert-20409df50c3598c2.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.h.juniper-lane",
+        "id": "e.holds.juniper-lane",
+        "kind": "HOLDS",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.hd.juniper-lane.seed1",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.juniper-lane.seed1",
+        "id": "e.class.hd.juniper-lane.seed1",
+        "kind": "OF_CLASS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.class.seed1",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Juniper Lane Angels's SAFE converted at the seed close into 659,722 Series Seed-1 shares at the Safe Price 72/95",
+            "id": "cert-0627591567d76a93",
+            "path": "certificates/cert-0627591567d76a93.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.hd.juniper-lane.seed1",
+        "id": "e.issued.hd.juniper-lane.seed1",
+        "kind": "ISSUED_IN",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.r.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.juniper-lane.seed1",
+        "id": "e.src.hd.juniper-lane.seed1",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.ev.instruments",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Larkspur Seed Fund I holds 1,500,000 Series Seed Preferred shares at 2026-09-30",
+            "id": "cert-119cee03557416b1",
+            "path": "certificates/cert-119cee03557416b1.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.h.larkspur-seed-i",
+        "id": "e.holds.larkspur-seed-i",
+        "kind": "HOLDS",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.hd.larkspur-seed-i.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.larkspur-seed-i.seed",
+        "id": "e.class.hd.larkspur-seed-i.seed",
+        "kind": "OF_CLASS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.class.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.larkspur-seed-i.seed",
+        "id": "e.issued.hd.larkspur-seed-i.seed",
+        "kind": "ISSUED_IN",
+        "predictions": [],
+        "status": "none",
+        "to": "n.r.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.larkspur-seed-i.seed",
+        "id": "e.src.hd.larkspur-seed-i.seed",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.ev.seed-closing",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Oriel Strategic holds 1,100,000 Series Seed Preferred shares at 2026-09-30",
+            "id": "cert-8cb1225f256520ab",
+            "path": "certificates/cert-8cb1225f256520ab.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.h.oriel-strategic",
+        "id": "e.holds.oriel-strategic",
+        "kind": "HOLDS",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.hd.oriel-strategic.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.oriel-strategic.seed",
+        "id": "e.class.hd.oriel-strategic.seed",
+        "kind": "OF_CLASS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.class.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.oriel-strategic.seed",
+        "id": "e.issued.hd.oriel-strategic.seed",
+        "kind": "ISSUED_IN",
+        "predictions": [],
+        "status": "none",
+        "to": "n.r.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.oriel-strategic.seed",
+        "id": "e.src.hd.oriel-strategic.seed",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.ev.seed-closing",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.r.seed",
+        "id": "e.src.r.seed",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.ev.seed-closing",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Cobalt Ridge Ventures II's post-money SAFE (i.bridge-safe-cobalt) has a purchase amount of $1,000,000 (term extract)",
+            "id": "cert-62a87b8c28341d9a",
+            "path": "certificates/cert-62a87b8c28341d9a.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.i.bridge-safe-cobalt",
+        "id": "e.src.i.bridge-safe-cobalt",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.ev.instruments",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.i.note-harbor",
+        "id": "e.src.i.note-harbor",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.ev.instruments",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Calder Micro Fund's post-money SAFE (i.safe-calder) has a purchase amount of $300,000 (term extract)",
+            "id": "cert-eefd79a2dd57664b",
+            "path": "certificates/cert-eefd79a2dd57664b.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.i.safe-calder",
+        "id": "e.src.i.safe-calder",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.ev.instruments",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.i.safe-calder",
+        "id": "e.issued.i.safe-calder",
+        "kind": "ISSUED_IN",
+        "predictions": [],
+        "status": "none",
+        "to": "n.r.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Juniper Lane Angels's post-money SAFE (i.safe-juniper) has a purchase amount of $500,000 (term extract)",
+            "id": "cert-b7553821f1e7b62d",
+            "path": "certificates/cert-b7553821f1e7b62d.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.i.safe-juniper",
+        "id": "e.src.i.safe-juniper",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.ev.instruments",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.i.safe-juniper",
+        "id": "e.issued.i.safe-juniper",
+        "kind": "ISSUED_IN",
+        "predictions": [],
+        "status": "none",
+        "to": "n.r.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The Harbor convertible note stands at $253,164.38 at 2026-09-30: principal plus $3,164.38 simple interest over 77 days (exact 18481000/73)",
+            "id": "cert-235d05235f6d1981",
+            "path": "certificates/cert-235d05235f6d1981.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.i.note-harbor",
+        "id": "e.rank.note",
+        "kind": "RANKS_ABOVE",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.class.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Series Seed Preferred's 1x non-participating preference is $6,000,000.00 (charter extract)",
+            "id": "cert-9a17daf6462ac6df",
+            "path": "certificates/cert-9a17daf6462ac6df.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.class.seed",
+        "id": "e.rank.seed",
+        "kind": "RANKS_ABOVE",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.class.common",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.class.seed1",
+        "id": "e.rank.seed1",
+        "kind": "RANKS_ABOVE",
+        "predictions": [],
+        "status": "none",
+        "to": "n.class.common",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The bridge SAFE's Cash-Out Amount ranks on par with preferred at $1,000,000.00",
+            "id": "cert-fd54af3a5f41343b",
+            "path": "certificates/cert-fd54af3a5f41343b.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.i.bridge-safe-cobalt",
+        "id": "e.rank.bridge",
+        "kind": "RANKS_ABOVE",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.class.common",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The plan reserve is 2,600,000 shares (plan extract)",
+            "id": "cert-b922e5bced869156",
+            "path": "certificates/cert-b922e5bced869156.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.pool",
+        "id": "e.src.pool",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.ev.plan",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.1",
+        "id": "e.from.g.1",
+        "kind": "GRANTED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.pool",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.1",
+        "id": "e.to.g.1",
+        "kind": "GRANTED_TO",
+        "predictions": [],
+        "status": "none",
+        "to": "n.h.emp-1",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.1",
+        "id": "e.priced.g.1",
+        "kind": "PRICED_UNDER",
+        "predictions": [],
+        "status": "none",
+        "to": "n.v.409a-1",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.1",
+        "id": "e.src.g.1",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.ev.plan",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.1",
+        "id": "e.approved.g.1",
+        "kind": "APPROVED_BY",
+        "predictions": [],
+        "status": "none",
+        "to": "n.bc.2026-02-01",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.2",
+        "id": "e.from.g.2",
+        "kind": "GRANTED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.pool",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.2",
+        "id": "e.to.g.2",
+        "kind": "GRANTED_TO",
+        "predictions": [],
+        "status": "none",
+        "to": "n.h.emp-2",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.2",
+        "id": "e.priced.g.2",
+        "kind": "PRICED_UNDER",
+        "predictions": [],
+        "status": "none",
+        "to": "n.v.409a-1",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Grant g.2 has 240,000 options granted (plan extract); 180,000 remain outstanding",
+            "id": "cert-e78575962911954b",
+            "path": "certificates/cert-e78575962911954b.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.g.2",
+        "id": "e.src.g.2",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.ev.plan",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.2",
+        "id": "e.approved.g.2",
+        "kind": "APPROVED_BY",
+        "predictions": [],
+        "status": "none",
+        "to": "n.bc.2026-02-01",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.3",
+        "id": "e.from.g.3",
+        "kind": "GRANTED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.pool",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.3",
+        "id": "e.to.g.3",
+        "kind": "GRANTED_TO",
+        "predictions": [],
+        "status": "none",
+        "to": "n.h.emp-3",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.3",
+        "id": "e.priced.g.3",
+        "kind": "PRICED_UNDER",
+        "predictions": [],
+        "status": "none",
+        "to": "n.v.409a-1",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Grant g.3 has 250,000 options granted (plan extract); 250,000 remain outstanding",
+            "id": "cert-cc6ed90c7c330e56",
+            "path": "certificates/cert-cc6ed90c7c330e56.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.g.3",
+        "id": "e.src.g.3",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.ev.plan",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.3",
+        "id": "e.approved.g.3",
+        "kind": "APPROVED_BY",
+        "predictions": [],
+        "status": "none",
+        "to": "n.bc.2026-05-12",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.4",
+        "id": "e.from.g.4",
+        "kind": "GRANTED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.pool",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.4",
+        "id": "e.to.g.4",
+        "kind": "GRANTED_TO",
+        "predictions": [],
+        "status": "none",
+        "to": "n.h.emp-4",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.4",
+        "id": "e.priced.g.4",
+        "kind": "PRICED_UNDER",
+        "predictions": [],
+        "status": "none",
+        "to": "n.v.409a-2",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Grant g.4 has 150,000 options granted (plan extract); 150,000 remain outstanding",
+            "id": "cert-cf80845edebb9bce",
+            "path": "certificates/cert-cf80845edebb9bce.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.g.4",
+        "id": "e.src.g.4",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.ev.plan",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.4",
+        "id": "e.approved.g.4",
+        "kind": "APPROVED_BY",
+        "predictions": [],
+        "status": "none",
+        "to": "n.bc.2026-07-20",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.5",
+        "id": "e.from.g.5",
+        "kind": "GRANTED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.pool",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.5",
+        "id": "e.to.g.5",
+        "kind": "GRANTED_TO",
+        "predictions": [],
+        "status": "none",
+        "to": "n.h.emp-5",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.g.5",
+        "id": "e.priced.g.5",
+        "kind": "PRICED_UNDER",
+        "predictions": [],
+        "status": "none",
+        "to": "n.v.409a-2",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Grant g.5 has 100,000 options granted (plan extract); 100,000 remain outstanding",
+            "id": "cert-dcdc70814a785e8a",
+            "path": "certificates/cert-dcdc70814a785e8a.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.g.5",
+        "id": "e.src.g.5",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.ev.plan",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.bc.2026-02-01",
+        "id": "e.src.bc.2026-02-01",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.ev.consents",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.bc.2026-05-12",
+        "id": "e.src.bc.2026-05-12",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.ev.consents",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.bc.2026-07-20",
+        "id": "e.src.bc.2026-07-20",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "none",
+        "to": "n.ev.consents",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "409A report v.409a-1 (2026-01-15) states FMV per common share $0.12",
+            "id": "cert-a4afb7e0ac172329",
+            "path": "certificates/cert-a4afb7e0ac172329.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.v.409a-1",
+        "id": "e.src.v.409a-1",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.ev.409a",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "409A report v.409a-2 (2026-06-30) states FMV per common share $0.31",
+            "id": "cert-ea6a9e3397c8826b",
+            "path": "certificates/cert-ea6a9e3397c8826b.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.v.409a-2",
+        "id": "e.src.v.409a-2",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.ev.409a",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.i.bridge-safe-cobalt",
+        "id": "e.modeled.bridge",
+        "kind": "MODELED_IN",
+        "predictions": [],
+        "status": "none",
+        "to": "n.sc.series-a",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.i.note-harbor",
+        "id": "e.modeled.note",
+        "kind": "MODELED_IN",
+        "predictions": [],
+        "status": "none",
+        "to": "n.sc.series-a",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The founder spreadsheet 'cap table v7' reports FD of 18,264,367 shares",
+            "id": "cert-3cc02d561fa2d24a",
+            "path": "certificates/cert-3cc02d561fa2d24a.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.st.cap-table-v7",
+        "id": "e.src.st.cap-table-v7",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.ev.cap-table-v7",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Cobalt Ridge Ventures II owns 19.76% fully diluted, as the spreadsheet says",
+            "id": "cert-339b66729bbbb05c",
+            "path": "certificates/cert-339b66729bbbb05c.json",
+            "provenance": "source",
+            "verdict": "refuted"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The spreadsheet's FD exceeds Cap's by exactly 608,812 shares: the bridge SAFE counted as converted without a locked scenario (CONVERT_SILENT)",
+            "id": "cert-3fa0006508cdc193",
+            "path": "certificates/cert-3fa0006508cdc193.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The spreadsheet's FD equals Cap's fully diluted count (17,655,555)",
+            "id": "cert-f88dfa2c83cf405b",
+            "path": "certificates/cert-f88dfa2c83cf405b.json",
+            "provenance": "source",
+            "verdict": "refuted"
+          }
+        ],
+        "from": "n.st.cap-table-v7",
+        "id": "e.contradicts.sheet",
+        "kind": "CONTRADICTS",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.hd.cobalt-ridge-ii.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The uploaded ledger export types the hd.emp-2.common row as 50,000 shares",
+            "id": "cert-56f284ada5453d5f",
+            "path": "certificates/cert-56f284ada5453d5f.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.st.ledger-row-emp2",
+        "id": "e.src.st.ledger-row-emp2",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.ev.ledger-export",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "The uploaded ledger row hd.emp-2.common equals the signed exercise notice (60,000 shares)",
+            "id": "cert-0859fb6b1b8af02e",
+            "path": "certificates/cert-0859fb6b1b8af02e.json",
+            "provenance": "source",
+            "verdict": "refuted"
+          }
+        ],
+        "from": "n.st.ledger-row-emp2",
+        "id": "e.contradicts.emp2",
+        "kind": "CONTRADICTS",
+        "predictions": [],
+        "status": "refuted",
+        "to": "n.hd.emp-2.common",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Grant g.4's strike is at or above the FMV of the 409A in effect on its grant date",
+            "id": "cert-dc41115ad4ac17ca",
+            "path": "certificates/cert-dc41115ad4ac17ca.json",
+            "provenance": "source",
+            "verdict": "refuted"
+          }
+        ],
+        "from": "n.g.4",
+        "id": "e.contradicts.g4",
+        "kind": "CONTRADICTS",
+        "predictions": [],
+        "status": "refuted",
+        "to": "n.v.409a-2",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Cobalt Ridge Ventures II's FD % reconciles with the sealed VDR artifact of 2026-03-31 (printed 17.0%, delta 9629/1177037 pp, under the 1/20 pp tolerance)",
+            "id": "cert-17425705ceeba2c5",
+            "path": "certificates/cert-17425705ceeba2c5.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Harbor Angels's FD % reconciles with the sealed VDR artifact of 2026-03-31 (printed 2.3%, delta 1215553/35311110 pp, under the 1/20 pp tolerance)",
+            "id": "cert-1b461094ee3dbda3",
+            "path": "certificates/cert-1b461094ee3dbda3.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "Larkspur Seed Fund I's FD % reconciles with the sealed VDR artifact of 2026-03-31 (printed 8.5%, delta 9629/2354074 pp, under the 1/20 pp tolerance)",
+            "id": "cert-aa53b7b336ab70b0",
+            "path": "certificates/cert-aa53b7b336ab70b0.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.pk.cap",
+        "id": "e.reconciles.vdr",
+        "kind": "RECONCILES",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.pk.vdr",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.larkspur-seed-i.seed",
+        "id": "e.supersedes.larkspur-seed-i",
+        "kind": "SUPERSEDES",
+        "predictions": [],
+        "status": "none",
+        "to": "n.pk.vdr",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.cobalt-ridge-ii.seed",
+        "id": "e.supersedes.cobalt-ridge-ii",
+        "kind": "SUPERSEDES",
+        "predictions": [],
+        "status": "none",
+        "to": "n.pk.vdr",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.hd.harbor-angels-2026.seed",
+        "id": "e.supersedes.harbor-angels-2026",
+        "kind": "SUPERSEDES",
+        "predictions": [],
+        "status": "none",
+        "to": "n.pk.vdr",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "After the owner's q7 answer the common rows sum to the ledger total",
+            "id": "cert-106ae18f1d9927ca",
+            "path": "certificates/cert-106ae18f1d9927ca.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.hd.emp-2.common",
+        "id": "e.supersedes.emp2",
+        "kind": "SUPERSEDES",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.pk.cap",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-cap@0.0.1 (dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585)",
+            "claim": "A board consent names grant g.5",
+            "id": "cert-efb1c90d212c7e72",
+            "path": "certificates/cert-efb1c90d212c7e72.json",
+            "provenance": "source",
+            "verdict": "inconclusive"
+          }
+        ],
+        "from": "n.g.5",
+        "id": "e.blocked.g5",
+        "kind": "BLOCKED_BY",
+        "predictions": [],
+        "status": "inconclusive",
+        "to": "n.gap.g5-approval",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.blocked.seed1",
+        "kind": "BLOCKED_BY",
+        "predictions": [],
+        "status": "none",
+        "to": "n.gap.seed1-pref",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.class.common",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.class.common",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.class.seed",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.class.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.class.seed1",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.class.seed1",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.hd.calder-micro.seed1",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.hd.calder-micro.seed1",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.hd.cobalt-ridge-ii.seed",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.hd.cobalt-ridge-ii.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.hd.emp-2.common",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.hd.emp-2.common",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.hd.founder-a.common",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.hd.founder-a.common",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.hd.founder-b.common",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.hd.founder-b.common",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.hd.harbor-angels-2026.seed",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.hd.harbor-angels-2026.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.hd.juniper-lane.seed1",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.hd.juniper-lane.seed1",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.hd.larkspur-seed-i.seed",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.hd.larkspur-seed-i.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.hd.oriel-strategic.seed",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.hd.oriel-strategic.seed",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.i.bridge-safe-cobalt",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.i.bridge-safe-cobalt",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.i.note-harbor",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.i.note-harbor",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.i.safe-calder",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.i.safe-calder",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.i.safe-juniper",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.i.safe-juniper",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.pool",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.pool",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.g.1",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.g.1",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.g.2",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.g.2",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.g.3",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.g.3",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.g.4",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.g.4",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.g.5",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.g.5",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.gap.g5-approval",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.gap.g5-approval",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.pk.cap",
+        "id": "e.contains.gap.seed1-pref",
+        "kind": "CONTAINS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.gap.seed1-pref",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.ev.ledger-export",
+        "id": "e.answers.ledger_lock",
+        "kind": "ANSWERS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.q.ledger_lock",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.ev.instruments",
+        "id": "e.answers.instrument_terms",
+        "kind": "ANSWERS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.q.instrument_terms",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.ev.plan",
+        "id": "e.answers.pool",
+        "kind": "ANSWERS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.q.pool",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.ev.409a",
+        "id": "e.answers.valuation_409a",
+        "kind": "ANSWERS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.q.valuation_409a",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.ev.consents",
+        "id": "e.answers.board_approval",
+        "kind": "ANSWERS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.q.board_approval",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.ev.owner-note",
+        "id": "e.answers.contradiction_ack",
+        "kind": "ANSWERS",
+        "predictions": [],
+        "status": "none",
+        "to": "n.q.contradiction_ack",
+        "type": "edge"
+      }
+    ],
+    "graph": "tracn.cap",
+    "mermaid": "flowchart LR\n  n_ev_409a[\"n.ev.409a<br/>evidence · none\"]\n  n_ev_consents[\"n.ev.consents<br/>evidence · none\"]\n  n_ev_cap_table_v7[\"n.ev.cap-table-v7<br/>evidence · none\"]\n  n_ev_charter[\"n.ev.charter<br/>evidence · none\"]\n  n_ev_plan[\"n.ev.plan<br/>evidence · none\"]\n  n_ev_exercise_notice_g2[\"n.ev.exercise-notice-g2<br/>evidence · certified\"]\n  n_ev_instruments[\"n.ev.instruments<br/>evidence · none\"]\n  n_ev_ledger_export[\"n.ev.ledger-export<br/>evidence · none\"]\n  n_ev_seed_closing[\"n.ev.seed-closing<br/>evidence · none\"]\n  n_ev_vdr_artifact[\"n.ev.vdr-artifact<br/>evidence · none\"]\n  n_ev_owner_note[\"n.ev.owner-note<br/>evidence · none\"]\n  n_company[\"n.company<br/>company · certified\"]\n  n_class_common[\"n.class.common<br/>security_class · certified\"]\n  n_class_seed[\"n.class.seed<br/>security_class · certified\"]\n  n_class_seed1[\"n.class.seed1<br/>security_class · certified\"]\n  n_h_calder_micro[\"n.h.calder-micro<br/>holder · certified\"]\n  n_h_cobalt_ridge_ii[\"n.h.cobalt-ridge-ii<br/>holder · certified\"]\n  n_h_emp_1[\"n.h.emp-1<br/>holder · none\"]\n  n_h_emp_2[\"n.h.emp-2<br/>holder · certified\"]\n  n_h_emp_3[\"n.h.emp-3<br/>holder · none\"]\n  n_h_emp_4[\"n.h.emp-4<br/>holder · none\"]\n  n_h_emp_5[\"n.h.emp-5<br/>holder · none\"]\n  n_h_founder_a[\"n.h.founder-a<br/>holder · certified\"]\n  n_h_founder_b[\"n.h.founder-b<br/>holder · certified\"]\n  n_h_harbor_angels_2026[\"n.h.harbor-angels-2026<br/>holder · certified\"]\n  n_h_juniper_lane[\"n.h.juniper-lane<br/>holder · certified\"]\n  n_h_larkspur_seed_i[\"n.h.larkspur-seed-i<br/>holder · certified\"]\n  n_h_oriel_strategic[\"n.h.oriel-strategic<br/>holder · certified\"]\n  n_hd_calder_micro_seed1[\"n.hd.calder-micro.seed1<br/>holding · certified\"]\n  n_hd_cobalt_ridge_ii_seed[\"n.hd.cobalt-ridge-ii.seed<br/>holding · certified\"]\n  n_hd_emp_2_common[\"n.hd.emp-2.common<br/>holding · certified\"]\n  n_hd_founder_a_common[\"n.hd.founder-a.common<br/>holding · certified\"]\n  n_hd_founder_b_common[\"n.hd.founder-b.common<br/>holding · certified\"]\n  n_hd_harbor_angels_2026_seed[\"n.hd.harbor-angels-2026.seed<br/>holding · certified\"]\n  n_hd_juniper_lane_seed1[\"n.hd.juniper-lane.seed1<br/>holding · certified\"]\n  n_hd_larkspur_seed_i_seed[\"n.hd.larkspur-seed-i.seed<br/>holding · certified\"]\n  n_hd_oriel_strategic_seed[\"n.hd.oriel-strategic.seed<br/>holding · certified\"]\n  n_r_seed[\"n.r.seed<br/>round · none\"]\n  n_i_bridge_safe_cobalt[\"n.i.bridge-safe-cobalt<br/>instrument · certified\"]\n  n_i_note_harbor[\"n.i.note-harbor<br/>instrument · certified\"]\n  n_i_safe_calder[\"n.i.safe-calder<br/>instrument · certified\"]\n  n_i_safe_juniper[\"n.i.safe-juniper<br/>instrument · certified\"]\n  n_pool[\"n.pool<br/>pool · certified\"]\n  n_g_1[\"n.g.1<br/>grant · none\"]\n  n_g_2[\"n.g.2<br/>grant · certified\"]\n  n_g_3[\"n.g.3<br/>grant · certified\"]\n  n_g_4[\"n.g.4<br/>grant · certified\"]\n  n_g_5[\"n.g.5<br/>grant · certified\"]\n  n_bc_2026_02_01[\"n.bc.2026-02-01<br/>approval · none\"]\n  n_bc_2026_05_12[\"n.bc.2026-05-12<br/>approval · none\"]\n  n_bc_2026_07_20[\"n.bc.2026-07-20<br/>approval · none\"]\n  n_v_409a_1[\"n.v.409a-1<br/>valuation · certified\"]\n  n_v_409a_2[\"n.v.409a-2<br/>valuation · certified\"]\n  n_sc_series_a[\"n.sc.series-a<br/>scenario · none\"]\n  n_st_cap_table_v7[\"n.st.cap-table-v7<br/>statement · certified\"]\n  n_st_ledger_row_emp2[\"n.st.ledger-row-emp2<br/>statement · certified\"]\n  n_pk_cap[\"n.pk.cap<br/>packet · certified\"]\n  n_pk_vdr[\"n.pk.vdr<br/>packet · certified\"]\n  n_gap_g5_approval[\"n.gap.g5-approval<br/>gap · inconclusive\"]\n  n_gap_seed1_pref[\"n.gap.seed1-pref<br/>gap · inconclusive\"]\n  n_q_issuer[\"n.q.issuer<br/>question · none\"]\n  n_q_ledger_lock[\"n.q.ledger_lock<br/>question · none\"]\n  n_q_instrument_terms[\"n.q.instrument_terms<br/>question · none\"]\n  n_q_pool[\"n.q.pool<br/>question · none\"]\n  n_q_valuation_409a[\"n.q.valuation_409a<br/>question · none\"]\n  n_q_board_approval[\"n.q.board_approval<br/>question · none\"]\n  n_q_contradiction_ack[\"n.q.contradiction_ack<br/>question · none\"]\n  n_q_conversion_scenario[\"n.q.conversion_scenario<br/>question · none\"]\n  n_class_common -->|SOURCED_FROM · none| n_ev_charter\n  n_class_seed -->|SOURCED_FROM · none| n_ev_charter\n  n_h_calder_micro -->|HOLDS · certified| n_hd_calder_micro_seed1\n  n_hd_calder_micro_seed1 -->|OF_CLASS · none| n_class_seed1\n  n_hd_calder_micro_seed1 -->|ISSUED_IN · certified| n_r_seed\n  n_hd_calder_micro_seed1 -->|SOURCED_FROM · none| n_ev_instruments\n  n_h_cobalt_ridge_ii -->|HOLDS · certified| n_hd_cobalt_ridge_ii_seed\n  n_hd_cobalt_ridge_ii_seed -->|OF_CLASS · none| n_class_seed\n  n_hd_cobalt_ridge_ii_seed -->|ISSUED_IN · none| n_r_seed\n  n_hd_cobalt_ridge_ii_seed -->|SOURCED_FROM · none| n_ev_seed_closing\n  n_h_emp_2 -->|HOLDS · certified| n_hd_emp_2_common\n  n_hd_emp_2_common -->|OF_CLASS · none| n_class_common\n  n_hd_emp_2_common -->|SOURCED_FROM · certified| n_ev_exercise_notice_g2\n  n_h_founder_a -->|HOLDS · certified| n_hd_founder_a_common\n  n_hd_founder_a_common -->|OF_CLASS · none| n_class_common\n  n_hd_founder_a_common -->|SOURCED_FROM · none| n_ev_ledger_export\n  n_h_founder_b -->|HOLDS · certified| n_hd_founder_b_common\n  n_hd_founder_b_common -->|OF_CLASS · none| n_class_common\n  n_hd_founder_b_common -->|SOURCED_FROM · none| n_ev_ledger_export\n  n_h_harbor_angels_2026 -->|HOLDS · certified| n_hd_harbor_angels_2026_seed\n  n_hd_harbor_angels_2026_seed -->|OF_CLASS · none| n_class_seed\n  n_hd_harbor_angels_2026_seed -->|ISSUED_IN · none| n_r_seed\n  n_hd_harbor_angels_2026_seed -->|SOURCED_FROM · none| n_ev_seed_closing\n  n_h_juniper_lane -->|HOLDS · certified| n_hd_juniper_lane_seed1\n  n_hd_juniper_lane_seed1 -->|OF_CLASS · none| n_class_seed1\n  n_hd_juniper_lane_seed1 -->|ISSUED_IN · certified| n_r_seed\n  n_hd_juniper_lane_seed1 -->|SOURCED_FROM · none| n_ev_instruments\n  n_h_larkspur_seed_i -->|HOLDS · certified| n_hd_larkspur_seed_i_seed\n  n_hd_larkspur_seed_i_seed -->|OF_CLASS · none| n_class_seed\n  n_hd_larkspur_seed_i_seed -->|ISSUED_IN · none| n_r_seed\n  n_hd_larkspur_seed_i_seed -->|SOURCED_FROM · none| n_ev_seed_closing\n  n_h_oriel_strategic -->|HOLDS · certified| n_hd_oriel_strategic_seed\n  n_hd_oriel_strategic_seed -->|OF_CLASS · none| n_class_seed\n  n_hd_oriel_strategic_seed -->|ISSUED_IN · none| n_r_seed\n  n_hd_oriel_strategic_seed -->|SOURCED_FROM · none| n_ev_seed_closing\n  n_r_seed -->|SOURCED_FROM · none| n_ev_seed_closing\n  n_i_bridge_safe_cobalt -->|SOURCED_FROM · certified| n_ev_instruments\n  n_i_note_harbor -->|SOURCED_FROM · none| n_ev_instruments\n  n_i_safe_calder -->|SOURCED_FROM · certified| n_ev_instruments\n  n_i_safe_calder -->|ISSUED_IN · none| n_r_seed\n  n_i_safe_juniper -->|SOURCED_FROM · certified| n_ev_instruments\n  n_i_safe_juniper -->|ISSUED_IN · none| n_r_seed\n  n_i_note_harbor -->|RANKS_ABOVE · certified| n_class_seed\n  n_class_seed -->|RANKS_ABOVE · certified| n_class_common\n  n_class_seed1 -->|RANKS_ABOVE · none| n_class_common\n  n_i_bridge_safe_cobalt -->|RANKS_ABOVE · certified| n_class_common\n  n_pool -->|SOURCED_FROM · certified| n_ev_plan\n  n_g_1 -->|GRANTED_FROM · none| n_pool\n  n_g_1 -->|GRANTED_TO · none| n_h_emp_1\n  n_g_1 -->|PRICED_UNDER · none| n_v_409a_1\n  n_g_1 -->|SOURCED_FROM · none| n_ev_plan\n  n_g_1 -->|APPROVED_BY · none| n_bc_2026_02_01\n  n_g_2 -->|GRANTED_FROM · none| n_pool\n  n_g_2 -->|GRANTED_TO · none| n_h_emp_2\n  n_g_2 -->|PRICED_UNDER · none| n_v_409a_1\n  n_g_2 -->|SOURCED_FROM · certified| n_ev_plan\n  n_g_2 -->|APPROVED_BY · none| n_bc_2026_02_01\n  n_g_3 -->|GRANTED_FROM · none| n_pool\n  n_g_3 -->|GRANTED_TO · none| n_h_emp_3\n  n_g_3 -->|PRICED_UNDER · none| n_v_409a_1\n  n_g_3 -->|SOURCED_FROM · certified| n_ev_plan\n  n_g_3 -->|APPROVED_BY · none| n_bc_2026_05_12\n  n_g_4 -->|GRANTED_FROM · none| n_pool\n  n_g_4 -->|GRANTED_TO · none| n_h_emp_4\n  n_g_4 -->|PRICED_UNDER · none| n_v_409a_2\n  n_g_4 -->|SOURCED_FROM · certified| n_ev_plan\n  n_g_4 -->|APPROVED_BY · none| n_bc_2026_07_20\n  n_g_5 -->|GRANTED_FROM · none| n_pool\n  n_g_5 -->|GRANTED_TO · none| n_h_emp_5\n  n_g_5 -->|PRICED_UNDER · none| n_v_409a_2\n  n_g_5 -->|SOURCED_FROM · certified| n_ev_plan\n  n_bc_2026_02_01 -->|SOURCED_FROM · none| n_ev_consents\n  n_bc_2026_05_12 -->|SOURCED_FROM · none| n_ev_consents\n  n_bc_2026_07_20 -->|SOURCED_FROM · none| n_ev_consents\n  n_v_409a_1 -->|SOURCED_FROM · certified| n_ev_409a\n  n_v_409a_2 -->|SOURCED_FROM · certified| n_ev_409a\n  n_i_bridge_safe_cobalt -->|MODELED_IN · none| n_sc_series_a\n  n_i_note_harbor -->|MODELED_IN · none| n_sc_series_a\n  n_st_cap_table_v7 -->|SOURCED_FROM · certified| n_ev_cap_table_v7\n  n_st_cap_table_v7 -->|CONTRADICTS · certified| n_hd_cobalt_ridge_ii_seed\n  n_st_ledger_row_emp2 -->|SOURCED_FROM · certified| n_ev_ledger_export\n  n_st_ledger_row_emp2 -->|CONTRADICTS · refuted| n_hd_emp_2_common\n  n_g_4 -->|CONTRADICTS · refuted| n_v_409a_2\n  n_pk_cap -->|RECONCILES · certified| n_pk_vdr\n  n_hd_larkspur_seed_i_seed -->|SUPERSEDES · none| n_pk_vdr\n  n_hd_cobalt_ridge_ii_seed -->|SUPERSEDES · none| n_pk_vdr\n  n_hd_harbor_angels_2026_seed -->|SUPERSEDES · none| n_pk_vdr\n  n_hd_emp_2_common -->|SUPERSEDES · certified| n_pk_cap\n  n_g_5 -->|BLOCKED_BY · inconclusive| n_gap_g5_approval\n  n_pk_cap -->|BLOCKED_BY · none| n_gap_seed1_pref\n  n_pk_cap -->|CONTAINS · none| n_class_common\n  n_pk_cap -->|CONTAINS · none| n_class_seed\n  n_pk_cap -->|CONTAINS · none| n_class_seed1\n  n_pk_cap -->|CONTAINS · none| n_hd_calder_micro_seed1\n  n_pk_cap -->|CONTAINS · none| n_hd_cobalt_ridge_ii_seed\n  n_pk_cap -->|CONTAINS · none| n_hd_emp_2_common\n  n_pk_cap -->|CONTAINS · none| n_hd_founder_a_common\n  n_pk_cap -->|CONTAINS · none| n_hd_founder_b_common\n  n_pk_cap -->|CONTAINS · none| n_hd_harbor_angels_2026_seed\n  n_pk_cap -->|CONTAINS · none| n_hd_juniper_lane_seed1\n  n_pk_cap -->|CONTAINS · none| n_hd_larkspur_seed_i_seed\n  n_pk_cap -->|CONTAINS · none| n_hd_oriel_strategic_seed\n  n_pk_cap -->|CONTAINS · none| n_i_bridge_safe_cobalt\n  n_pk_cap -->|CONTAINS · none| n_i_note_harbor\n  n_pk_cap -->|CONTAINS · none| n_i_safe_calder\n  n_pk_cap -->|CONTAINS · none| n_i_safe_juniper\n  n_pk_cap -->|CONTAINS · none| n_pool\n  n_pk_cap -->|CONTAINS · none| n_g_1\n  n_pk_cap -->|CONTAINS · none| n_g_2\n  n_pk_cap -->|CONTAINS · none| n_g_3\n  n_pk_cap -->|CONTAINS · none| n_g_4\n  n_pk_cap -->|CONTAINS · none| n_g_5\n  n_pk_cap -->|CONTAINS · none| n_gap_g5_approval\n  n_pk_cap -->|CONTAINS · none| n_gap_seed1_pref\n  n_ev_ledger_export -->|ANSWERS · none| n_q_ledger_lock\n  n_ev_instruments -->|ANSWERS · none| n_q_instrument_terms\n  n_ev_plan -->|ANSWERS · none| n_q_pool\n  n_ev_409a -->|ANSWERS · none| n_q_valuation_409a\n  n_ev_consents -->|ANSWERS · none| n_q_board_approval\n  n_ev_owner_note -->|ANSWERS · none| n_q_contradiction_ack\n  classDef st_certified fill:#7bc47f,stroke:#333,color:#111\n  classDef st_simulated fill:#7fb2e5,stroke:#333,color:#111\n  classDef st_refuted fill:#e57f7f,stroke:#333,color:#111\n  classDef st_inconclusive fill:#e5c97f,stroke:#333,color:#111\n  classDef st_generated fill:#c9a0e5,stroke:#333,color:#111\n  classDef st_none fill:#dddddd,stroke:#333,color:#111\n  class n_ev_409a st_none\n  class n_ev_consents st_none\n  class n_ev_cap_table_v7 st_none\n  class n_ev_charter st_none\n  class n_ev_plan st_none\n  class n_ev_exercise_notice_g2 st_certified\n  class n_ev_instruments st_none\n  class n_ev_ledger_export st_none\n  class n_ev_seed_closing st_none\n  class n_ev_vdr_artifact st_none\n  class n_ev_owner_note st_none\n  class n_company st_certified\n  class n_class_common st_certified\n  class n_class_seed st_certified\n  class n_class_seed1 st_certified\n  class n_h_calder_micro st_certified\n  class n_h_cobalt_ridge_ii st_certified\n  class n_h_emp_1 st_none\n  class n_h_emp_2 st_certified\n  class n_h_emp_3 st_none\n  class n_h_emp_4 st_none\n  class n_h_emp_5 st_none\n  class n_h_founder_a st_certified\n  class n_h_founder_b st_certified\n  class n_h_harbor_angels_2026 st_certified\n  class n_h_juniper_lane st_certified\n  class n_h_larkspur_seed_i st_certified\n  class n_h_oriel_strategic st_certified\n  class n_hd_calder_micro_seed1 st_certified\n  class n_hd_cobalt_ridge_ii_seed st_certified\n  class n_hd_emp_2_common st_certified\n  class n_hd_founder_a_common st_certified\n  class n_hd_founder_b_common st_certified\n  class n_hd_harbor_angels_2026_seed st_certified\n  class n_hd_juniper_lane_seed1 st_certified\n  class n_hd_larkspur_seed_i_seed st_certified\n  class n_hd_oriel_strategic_seed st_certified\n  class n_r_seed st_none\n  class n_i_bridge_safe_cobalt st_certified\n  class n_i_note_harbor st_certified\n  class n_i_safe_calder st_certified\n  class n_i_safe_juniper st_certified\n  class n_pool st_certified\n  class n_g_1 st_none\n  class n_g_2 st_certified\n  class n_g_3 st_certified\n  class n_g_4 st_certified\n  class n_g_5 st_certified\n  class n_bc_2026_02_01 st_none\n  class n_bc_2026_05_12 st_none\n  class n_bc_2026_07_20 st_none\n  class n_v_409a_1 st_certified\n  class n_v_409a_2 st_certified\n  class n_sc_series_a st_none\n  class n_st_cap_table_v7 st_certified\n  class n_st_ledger_row_emp2 st_certified\n  class n_pk_cap st_certified\n  class n_pk_vdr st_certified\n  class n_gap_g5_approval st_inconclusive\n  class n_gap_seed1_pref st_inconclusive\n  class n_q_issuer st_none\n  class n_q_ledger_lock st_none\n  class n_q_instrument_terms st_none\n  class n_q_pool st_none\n  class n_q_valuation_409a st_none\n  class n_q_board_approval st_none\n  class n_q_contradiction_ack st_none\n  class n_q_conversion_scenario st_none\n  linkStyle 0 stroke:#dddddd\n  linkStyle 1 stroke:#dddddd\n  linkStyle 2 stroke:#7bc47f\n  linkStyle 3 stroke:#dddddd\n  linkStyle 4 stroke:#7bc47f\n  linkStyle 5 stroke:#dddddd\n  linkStyle 6 stroke:#7bc47f\n  linkStyle 7 stroke:#dddddd\n  linkStyle 8 stroke:#dddddd\n  linkStyle 9 stroke:#dddddd\n  linkStyle 10 stroke:#7bc47f\n  linkStyle 11 stroke:#dddddd\n  linkStyle 12 stroke:#7bc47f\n  linkStyle 13 stroke:#7bc47f\n  linkStyle 14 stroke:#dddddd\n  linkStyle 15 stroke:#dddddd\n  linkStyle 16 stroke:#7bc47f\n  linkStyle 17 stroke:#dddddd\n  linkStyle 18 stroke:#dddddd\n  linkStyle 19 stroke:#7bc47f\n  linkStyle 20 stroke:#dddddd\n  linkStyle 21 stroke:#dddddd\n  linkStyle 22 stroke:#dddddd\n  linkStyle 23 stroke:#7bc47f\n  linkStyle 24 stroke:#dddddd\n  linkStyle 25 stroke:#7bc47f\n  linkStyle 26 stroke:#dddddd\n  linkStyle 27 stroke:#7bc47f\n  linkStyle 28 stroke:#dddddd\n  linkStyle 29 stroke:#dddddd\n  linkStyle 30 stroke:#dddddd\n  linkStyle 31 stroke:#7bc47f\n  linkStyle 32 stroke:#dddddd\n  linkStyle 33 stroke:#dddddd\n  linkStyle 34 stroke:#dddddd\n  linkStyle 35 stroke:#dddddd\n  linkStyle 36 stroke:#7bc47f\n  linkStyle 37 stroke:#dddddd\n  linkStyle 38 stroke:#7bc47f\n  linkStyle 39 stroke:#dddddd\n  linkStyle 40 stroke:#7bc47f\n  linkStyle 41 stroke:#dddddd\n  linkStyle 42 stroke:#7bc47f\n  linkStyle 43 stroke:#7bc47f\n  linkStyle 44 stroke:#dddddd\n  linkStyle 45 stroke:#7bc47f\n  linkStyle 46 stroke:#7bc47f\n  linkStyle 47 stroke:#dddddd\n  linkStyle 48 stroke:#dddddd\n  linkStyle 49 stroke:#dddddd\n  linkStyle 50 stroke:#dddddd\n  linkStyle 51 stroke:#dddddd\n  linkStyle 52 stroke:#dddddd\n  linkStyle 53 stroke:#dddddd\n  linkStyle 54 stroke:#dddddd\n  linkStyle 55 stroke:#7bc47f\n  linkStyle 56 stroke:#dddddd\n  linkStyle 57 stroke:#dddddd\n  linkStyle 58 stroke:#dddddd\n  linkStyle 59 stroke:#dddddd\n  linkStyle 60 stroke:#7bc47f\n  linkStyle 61 stroke:#dddddd\n  linkStyle 62 stroke:#dddddd\n  linkStyle 63 stroke:#dddddd\n  linkStyle 64 stroke:#dddddd\n  linkStyle 65 stroke:#7bc47f\n  linkStyle 66 stroke:#dddddd\n  linkStyle 67 stroke:#dddddd\n  linkStyle 68 stroke:#dddddd\n  linkStyle 69 stroke:#dddddd\n  linkStyle 70 stroke:#7bc47f\n  linkStyle 71 stroke:#dddddd\n  linkStyle 72 stroke:#dddddd\n  linkStyle 73 stroke:#dddddd\n  linkStyle 74 stroke:#7bc47f\n  linkStyle 75 stroke:#7bc47f\n  linkStyle 76 stroke:#dddddd\n  linkStyle 77 stroke:#dddddd\n  linkStyle 78 stroke:#7bc47f\n  linkStyle 79 stroke:#7bc47f\n  linkStyle 80 stroke:#7bc47f\n  linkStyle 81 stroke:#e57f7f\n  linkStyle 82 stroke:#e57f7f\n  linkStyle 83 stroke:#7bc47f\n  linkStyle 84 stroke:#dddddd\n  linkStyle 85 stroke:#dddddd\n  linkStyle 86 stroke:#dddddd\n  linkStyle 87 stroke:#7bc47f\n  linkStyle 88 stroke:#e5c97f\n  linkStyle 89 stroke:#dddddd\n  linkStyle 90 stroke:#dddddd\n  linkStyle 91 stroke:#dddddd\n  linkStyle 92 stroke:#dddddd\n  linkStyle 93 stroke:#dddddd\n  linkStyle 94 stroke:#dddddd\n  linkStyle 95 stroke:#dddddd\n  linkStyle 96 stroke:#dddddd\n  linkStyle 97 stroke:#dddddd\n  linkStyle 98 stroke:#dddddd\n  linkStyle 99 stroke:#dddddd\n  linkStyle 100 stroke:#dddddd\n  linkStyle 101 stroke:#dddddd\n  linkStyle 102 stroke:#dddddd\n  linkStyle 103 stroke:#dddddd\n  linkStyle 104 stroke:#dddddd\n  linkStyle 105 stroke:#dddddd\n  linkStyle 106 stroke:#dddddd\n  linkStyle 107 stroke:#dddddd\n  linkStyle 108 stroke:#dddddd\n  linkStyle 109 stroke:#dddddd\n  linkStyle 110 stroke:#dddddd\n  linkStyle 111 stroke:#dddddd\n  linkStyle 112 stroke:#dddddd\n  linkStyle 113 stroke:#dddddd\n  linkStyle 114 stroke:#dddddd\n  linkStyle 115 stroke:#dddddd\n  linkStyle 116 stroke:#dddddd\n  linkStyle 117 stroke:#dddddd\n  linkStyle 118 stroke:#dddddd\n  linkStyle 119 stroke:#dddddd\n",
+    "metrics": {
+      "backed": 68,
+      "backed_vs_generated": 1.0,
+      "certificates_used": 70,
+      "counts": {
+        "certified": 68,
+        "generated": 0,
+        "inconclusive": 3,
+        "none": 115,
+        "refuted": 2,
+        "simulated": 0
+      },
+      "edges": 120,
+      "generated_only": 0,
+      "generated_share": 0.0,
+      "ignored_other_app": 0,
+      "nodes": 68,
+      "predictions_used": 0,
+      "rejected": 0,
+      "total_elements": 188,
+      "usefulness": 0.3617021276595745
+    },
+    "rejected": []
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-U1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every backed element has a verified non-generated certified certificate"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "tracn.cap: 68/188 ERD elements backed by certificates (usefulness 36.2%), 0 generated-only, 115 uncovered.",
+    "next_actions": [
+      "Write an intake claim for each `generated` or `none` element and run `opgrok-m1 certify`.",
+      "A `generated` element is a prediction, not a fact; do not promote it."
+    ],
+    "read_first": [
+      "docs/ARCHITECTURE_MODES.md#certificates"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2-useful-401fed2879e6",
+    "latency_class": "local-compute",
+    "wall_time_us": 0,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "verified",
+        "at_us": 0,
+        "detail": "70 certs ok, 0 preds ok, 0 rejected"
+      },
+      {
+        "seq": 1,
+        "from": "verified",
+        "to": "sealed",
+        "at_us": 0,
+        "detail": "usefulness 0.3617"
+      }
+    ],
+    "counters": {
+      "elements": 188.0
+    },
+    "notes": []
+  },
+  "content_hash": "sha256:2e50a47abcbe336ed5bb9c800880a88ac48c7bc409a03f225c2b8633780597a5"
+}

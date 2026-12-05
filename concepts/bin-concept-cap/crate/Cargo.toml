@@ -1,0 +1,30 @@
+[package]
+name = "opgrok-concept-cap"
+version = "0.0.1"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "bin-concept-cap: the cap app as a predictable Mode 1 binary (scaffolded from bin-concept-template)"
+publish = false
+
+[package.metadata.supergrok]
+mode = "mode1"
+concept = "bin-concept-cap"
+
+[dependencies]
+opgrok-circuit-artifact = { path = "../../../modes/artifact" }
+opgrok-mode1-feeds = { path = "../../../modes/mode1-feeds" }
+opgrok-mode2-runtime = { path = "../../../modes/mode2-runtime" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+
+[lib]
+name = "opgrok_concept_cap"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bin-concept-cap"
+path = "src/main.rs"

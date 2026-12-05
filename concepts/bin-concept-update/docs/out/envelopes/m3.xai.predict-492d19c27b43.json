@@ -1,0 +1,166 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m3.xai.predict",
+  "circuit_version": "0.1.0",
+  "mode": "mode3",
+  "input_schema": {
+    "id": "m3.xai.predict.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "request_id",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "concept",
+        "type": "string",
+        "required": true,
+        "doc": "bin-concept staging folder under concepts/"
+      },
+      {
+        "name": "graph_source",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "targets",
+        "type": "array",
+        "required": true,
+        "doc": "ERD ids predicted for"
+      },
+      {
+        "name": "question",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "request_sha256",
+        "type": "string",
+        "required": true,
+        "doc": "sha256 of the canonical chat body"
+      },
+      {
+        "name": "transport",
+        "type": "string",
+        "required": true,
+        "doc": "dry-run | replay | live"
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m3.xai.predict.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "prediction_id",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "target_ids",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "predicted",
+        "type": "object",
+        "required": true,
+        "doc": "GENERATED, not a fact"
+      },
+      {
+        "name": "rationale",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "confidence",
+        "type": "number",
+        "required": true,
+        "doc": "model self-report"
+      },
+      {
+        "name": "testable_by",
+        "type": "string",
+        "required": false,
+        "doc": "Mode 1 claim kind that could certify it"
+      },
+      {
+        "name": "provenance",
+        "type": "string",
+        "required": true,
+        "doc": "always generated"
+      },
+      {
+        "name": "status",
+        "type": "string",
+        "required": true,
+        "doc": "always uncertified"
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "concept": "bin-concept-update",
+    "graph_sha256": "sha256:1d66330c3b4d4150f5039b376e164448fc4521312d3779a70320c06c0abf8e88",
+    "graph_source": "concepts/bin-concept-update/inputs/erd.graph.json",
+    "question": "Draft the highlights and lowlights prose for the Ferrow Systems (SYNTHETIC) Q3 2026 investor update. Every figure must be quoted from a certified node and cited as [n.id]; do not compute or estimate any number.",
+    "request_id": "update-narrative-2026-Q3",
+    "request_sha256": "sha256:abb1f05a528bcd2d6c845f22f4794f499718c6b8a673f7316415e74f9a6d95a8",
+    "targets": [
+      "n.narrative",
+      "e.cite.mrr",
+      "e.cite.arr",
+      "e.cite.growth",
+      "e.cite.cash",
+      "e.cite.runway"
+    ],
+    "transport": "dry-run"
+  },
+  "output": null,
+  "verdict": "DRY",
+  "constraints": [],
+  "staging": {
+    "concept": "bin-concept-update",
+    "status": "staged"
+  },
+  "guidance": {
+    "summary": "DRY: no xAI call. Body for update-narrative-2026-Q3 is 4330 bytes (key never included).",
+    "next_actions": [
+      "Live generation runs only in the macOS build (--features http, owner key). On Linux use --replay with a recorded fixture."
+    ],
+    "read_first": [
+      "concepts/bin-concept-update/docs/schemas/BINARY.md"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m3-update-narrative-2026-Q3",
+    "latency_class": "external-xai",
+    "wall_time_us": 0,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "idle",
+        "to": "request_validated",
+        "at_us": 2278,
+        "detail": "6 target(s)"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:492d19c27b434b4bcff70b751c31331df35da86db754e7606e0b118ad344a03f"
+}

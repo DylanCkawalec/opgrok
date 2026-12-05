@@ -1,0 +1,691 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.lineup.project",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.lineup.project.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app_definition",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.lineup.project.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "omit",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "printed",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "printed_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "spine",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "support",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app_definition": {
+      "app": "update",
+      "definition_sha256": "sha256:c8b7e1ff3ad16126e29b0b7d5beaeed1ffd21d11d946cae1fb52fde13ed455c6",
+      "files": {
+        "api requirement.txt": "sha256:bb758b5c7997350c53cbb896c923bff5c71f1eb8ac25f91d981f9430b35e2fb4",
+        "schemas/bans.json": "sha256:b5986c13f24ff750295584efba9864c5ddad475acb5b2333672d0b2af27dad3c",
+        "schemas/entities.csv": "sha256:4227a3b3e8eb5b9176e226cb107d2e222efd756ecfb3687607e07cf7e83b57e9",
+        "schemas/graph.schema.json": "sha256:4609f10c65068ebfa499df8ebb378bf04990dd3c8647f0fc9b70366907078cf9",
+        "schemas/guide.catalog.json": "sha256:e0fdada455cdde057af916e7a56a11077e854fe448d918920ecef13ba8126745",
+        "schemas/packet-schema.json": "sha256:62f9e863b349939bd5f490e7077e66f0c73db0ffe821f64fdb3790cfd3f36b93",
+        "schemas/probes.catalog.json": "sha256:ad1c4d5ee986b82afaa679a99419b5181d71abb5f92250553fdcfdb3abe76ec2",
+        "schemas/relations.catalog.csv": "sha256:14da60215d5dd38f05cae8becf2af6c4d5c66128cb0165e49df7cc0947a37aa5",
+        "schemas/slots.catalog.csv": "sha256:26f593c0e589afc675b01bb31d8a72b9f91fcd559716b22a49e0284591e1cd0a"
+      },
+      "kinds": 14,
+      "probes": 41,
+      "profile": "canonical",
+      "relations": 25,
+      "slots": 28
+    },
+    "graph": {
+      "sha256": "sha256:05b9722c7bcbe885046e87ee90d4806c8cb0496944133721695f920664d33de3",
+      "source": "concepts/bin-concept-update/inputs/scenarios/monthly/erd.graph.json"
+    }
+  },
+  "output": {
+    "app": "update",
+    "findings": [
+      {
+        "enforced": false,
+        "item": "support e.rep.m03 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.rep.m08 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.rep.m09 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.holds is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.holds.cobalt is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.holds.harbor is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.cov.vdr is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.cov.m08 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.mi.m09.mrr is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.mi.m09.arr is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.mi.m09.revenue is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.mi.m09.growth is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.mi.m09.cash is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.mi.m09.burn is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.mi.m09.runway is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.mi.m09.headcount is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.mi.m09.customers is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.r.st.runway is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.in.m08.mrr is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.in.m08.cash is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.in.m08.runway is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.in.vdr.arr is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.in.vdr.cash is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.in.vdr.headcount is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.ans.burn is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.ans.restate is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.raised.burn is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.raised.restate is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.ask.intro is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.ask.hire is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.ask.help is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.occ.soc2 is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.occ.pilot is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.up.revenue is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.up.arr is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.up.cash is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.up.burn is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.up.runway is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.up.headcount is an edge id",
+        "rule": "C-LP.D6"
+      },
+      {
+        "enforced": false,
+        "item": "support e.lp.to is an edge id",
+        "rule": "C-LP.D6"
+      }
+    ],
+    "omit": [
+      "e.cite.arr",
+      "e.cite.cash",
+      "e.cite.growth",
+      "e.cite.mrr",
+      "e.cite.runway",
+      "e.raised.pipeline",
+      "e.st.arr",
+      "e.st.burn",
+      "e.st.cash",
+      "e.st.customers",
+      "e.st.growth",
+      "e.st.headcount",
+      "e.st.mrr",
+      "e.st.revenue",
+      "e.st.runway",
+      "n.ev.draft",
+      "n.narrative",
+      "n.q.pipeline",
+      "n.st.arr",
+      "n.st.burn",
+      "n.st.cash",
+      "n.st.customers",
+      "n.st.growth",
+      "n.st.headcount",
+      "n.st.mrr",
+      "n.st.revenue",
+      "n.st.runway"
+    ],
+    "printed": [
+      "e.ans.burn",
+      "e.ans.restate",
+      "e.ask.help",
+      "e.ask.hire",
+      "e.ask.intro",
+      "e.cov.m08",
+      "e.cov.vdr",
+      "e.der.m08.runway.m08.cash",
+      "e.der.m09.arr.m09.mrr",
+      "e.der.m09.growth.m08.mrr",
+      "e.der.m09.growth.m09.mrr",
+      "e.der.m09.runway.m09.burn",
+      "e.der.m09.runway.m09.cash",
+      "e.holds",
+      "e.holds.cobalt",
+      "e.holds.harbor",
+      "e.in.m08.cash",
+      "e.in.m08.mrr",
+      "e.in.m08.runway",
+      "e.in.vdr.arr",
+      "e.in.vdr.cash",
+      "e.in.vdr.headcount",
+      "e.lp.to",
+      "e.mi.m09.arr",
+      "e.mi.m09.burn",
+      "e.mi.m09.cash",
+      "e.mi.m09.customers",
+      "e.mi.m09.growth",
+      "e.mi.m09.headcount",
+      "e.mi.m09.mrr",
+      "e.mi.m09.revenue",
+      "e.mi.m09.runway",
+      "e.occ.pilot",
+      "e.occ.soc2",
+      "e.r.m08.cash",
+      "e.r.m08.mrr",
+      "e.r.m08.runway",
+      "e.r.st.runway",
+      "e.r.vdr.arr",
+      "e.r.vdr.cash",
+      "e.r.vdr.headcount",
+      "e.raised.burn",
+      "e.raised.restate",
+      "e.rep.m03",
+      "e.rep.m08",
+      "e.rep.m09",
+      "e.rf.m09",
+      "e.src.m03.arr",
+      "e.src.m03.cash",
+      "e.src.m03.headcount",
+      "e.src.m08.cash",
+      "e.src.m08.mrr",
+      "e.src.m09.burn",
+      "e.src.m09.cash",
+      "e.src.m09.customers",
+      "e.src.m09.headcount",
+      "e.src.m09.mrr",
+      "e.src.m09.revenue",
+      "e.up.arr",
+      "e.up.burn",
+      "e.up.cash",
+      "e.up.headcount",
+      "e.up.revenue",
+      "e.up.runway",
+      "n.ask.help",
+      "n.ask.hire",
+      "n.ask.intro",
+      "n.company",
+      "n.ev.ledger",
+      "n.investor",
+      "n.investor.cobalt",
+      "n.investor.harbor",
+      "n.kpi.m03.arr",
+      "n.kpi.m03.cash",
+      "n.kpi.m03.headcount",
+      "n.kpi.m08.cash",
+      "n.kpi.m08.mrr",
+      "n.kpi.m08.runway",
+      "n.kpi.m09.arr",
+      "n.kpi.m09.burn",
+      "n.kpi.m09.cash",
+      "n.kpi.m09.customers",
+      "n.kpi.m09.growth",
+      "n.kpi.m09.headcount",
+      "n.kpi.m09.mrr",
+      "n.kpi.m09.revenue",
+      "n.kpi.m09.runway",
+      "n.lp.rollup",
+      "n.ms.pilot",
+      "n.ms.soc2",
+      "n.period.m03",
+      "n.period.m08",
+      "n.period.m09",
+      "n.pk.m08",
+      "n.pk.vdr",
+      "n.process",
+      "n.pv.m08.cash",
+      "n.pv.m08.mrr",
+      "n.pv.m08.runway",
+      "n.pv.vdr.arr",
+      "n.pv.vdr.cash",
+      "n.pv.vdr.headcount",
+      "n.q.burn",
+      "n.q.restate"
+    ],
+    "printed_sha256": "sha256:a6eed675836714f7e5db459d8304df60ae5fbf0593216af87769be878204a5a4",
+    "rules": [
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-LP1",
+        "items": [],
+        "what": "every lineup id resolves to a node or edge"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-LP2",
+        "items": [],
+        "what": "no Draft id is in the lineup"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-LP3",
+        "items": [],
+        "what": "spine ids are edge ids"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-LP4",
+        "items": [],
+        "what": "omit is disjoint from spine and support"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-LP5",
+        "items": [],
+        "what": "spine endpoints resolve, are not Draft and not omitted"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-LP6",
+        "items": [],
+        "what": "printed nodes are shared workspace or pointer"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-LP7",
+        "items": [],
+        "what": "printed edge hash pointers name an evidence node"
+      },
+      {
+        "enforced": false,
+        "holds": false,
+        "id": "C-LP.D6",
+        "items": [
+          "support e.rep.m03 is an edge id",
+          "support e.rep.m08 is an edge id",
+          "support e.rep.m09 is an edge id",
+          "support e.holds is an edge id",
+          "support e.holds.cobalt is an edge id",
+          "support e.holds.harbor is an edge id",
+          "support e.cov.vdr is an edge id",
+          "support e.cov.m08 is an edge id",
+          "support e.mi.m09.mrr is an edge id",
+          "support e.mi.m09.arr is an edge id",
+          "support e.mi.m09.revenue is an edge id",
+          "support e.mi.m09.growth is an edge id",
+          "support e.mi.m09.cash is an edge id",
+          "support e.mi.m09.burn is an edge id",
+          "support e.mi.m09.runway is an edge id",
+          "support e.mi.m09.headcount is an edge id",
+          "support e.mi.m09.customers is an edge id",
+          "support e.r.st.runway is an edge id",
+          "support e.in.m08.mrr is an edge id",
+          "support e.in.m08.cash is an edge id",
+          "support e.in.m08.runway is an edge id",
+          "support e.in.vdr.arr is an edge id",
+          "support e.in.vdr.cash is an edge id",
+          "support e.in.vdr.headcount is an edge id",
+          "support e.ans.burn is an edge id",
+          "support e.ans.restate is an edge id",
+          "support e.raised.burn is an edge id",
+          "support e.raised.restate is an edge id",
+          "support e.ask.intro is an edge id",
+          "support e.ask.hire is an edge id",
+          "support e.ask.help is an edge id",
+          "support e.occ.soc2 is an edge id",
+          "support e.occ.pilot is an edge id",
+          "support e.up.revenue is an edge id",
+          "support e.up.arr is an edge id",
+          "support e.up.cash is an edge id",
+          "support e.up.burn is an edge id",
+          "support e.up.runway is an edge id",
+          "support e.up.headcount is an edge id",
+          "support e.lp.to is an edge id"
+        ],
+        "what": "support holds edge ids (D-6: the matrices list node ids)"
+      }
+    ],
+    "spine": [
+      "e.src.m09.mrr",
+      "e.src.m09.revenue",
+      "e.src.m09.cash",
+      "e.src.m09.burn",
+      "e.src.m09.headcount",
+      "e.src.m09.customers",
+      "e.src.m08.mrr",
+      "e.src.m08.cash",
+      "e.src.m03.arr",
+      "e.src.m03.cash",
+      "e.src.m03.headcount",
+      "e.der.m09.arr.m09.mrr",
+      "e.der.m09.growth.m09.mrr",
+      "e.der.m09.growth.m08.mrr",
+      "e.der.m09.runway.m09.cash",
+      "e.der.m09.runway.m09.burn",
+      "e.der.m08.runway.m08.cash",
+      "e.rf.m09",
+      "e.r.m08.cash",
+      "e.r.m08.runway",
+      "e.r.vdr.arr",
+      "e.r.m08.mrr",
+      "e.r.vdr.cash",
+      "e.r.vdr.headcount"
+    ],
+    "support": [
+      "e.rep.m03",
+      "e.rep.m08",
+      "e.rep.m09",
+      "e.holds",
+      "e.holds.cobalt",
+      "e.holds.harbor",
+      "e.cov.vdr",
+      "e.cov.m08",
+      "e.mi.m09.mrr",
+      "e.mi.m09.arr",
+      "e.mi.m09.revenue",
+      "e.mi.m09.growth",
+      "e.mi.m09.cash",
+      "e.mi.m09.burn",
+      "e.mi.m09.runway",
+      "e.mi.m09.headcount",
+      "e.mi.m09.customers",
+      "e.r.st.runway",
+      "e.in.m08.mrr",
+      "e.in.m08.cash",
+      "e.in.m08.runway",
+      "e.in.vdr.arr",
+      "e.in.vdr.cash",
+      "e.in.vdr.headcount",
+      "e.ans.burn",
+      "e.ans.restate",
+      "e.raised.burn",
+      "e.raised.restate",
+      "e.ask.intro",
+      "e.ask.hire",
+      "e.ask.help",
+      "e.occ.soc2",
+      "e.occ.pilot",
+      "e.up.revenue",
+      "e.up.arr",
+      "e.up.cash",
+      "e.up.burn",
+      "e.up.runway",
+      "e.up.headcount",
+      "e.lp.to"
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-LP1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every lineup id resolves to a node or edge"
+    },
+    {
+      "constraint_id": "C-LP2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no Draft id is in the lineup"
+    },
+    {
+      "constraint_id": "C-LP3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "spine ids are edge ids"
+    },
+    {
+      "constraint_id": "C-LP4",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "omit is disjoint from spine and support"
+    },
+    {
+      "constraint_id": "C-LP5",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "spine endpoints resolve, are not Draft and not omitted"
+    },
+    {
+      "constraint_id": "C-LP6",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "printed nodes are shared workspace or pointer"
+    },
+    {
+      "constraint_id": "C-LP7",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "printed edge hash pointers name an evidence node"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "concepts/bin-concept-update/inputs/scenarios/monthly/erd.graph.json: 104 printed ids.",
+    "next_actions": [],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2lineupproject"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.lineup.project-63bd5ae3bd1c",
+    "latency_class": "local-compute",
+    "wall_time_us": 1250,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 1242,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 1250,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:4add1b35e91445e912523266a693b97f44c334b5772bd20fcabc5310671aa19f"
+}

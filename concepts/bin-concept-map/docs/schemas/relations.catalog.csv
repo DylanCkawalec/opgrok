@@ -1,0 +1,15 @@
+rel,status,lock,note,properties,ends
+PART_OF,allowed,owner note,A lane belongs to the market.,order,lane to market
+GATES,allowed,owner note,The cut-off gates the map.,"cutoff, audience",process to market
+IN_LANE,allowed,certificate + map.placement.gate,Saved only when the placement's source passes the gate.,laneId,placement to lane
+PLACES,allowed,owner note,Both ends must exist.,companyId,placement or import to company
+SOURCED_FROM,allowed,certificate over a pinned snapshot,The snapshot is pinned by sha256.,"sha256, fetchedAt",placement to source
+CHANGED_SINCE,allowed,Mode 2 envelope + certificate,The diff names the previous sealed map by contentHash.,"changeKind, fromLane, toLane",change to prior_map
+GAP_IN,allowed,Mode 2 envelope + certificate,An empty lane prints as a gap.,absenceCode,gap to lane
+PROPOSES,allowed,import row,An import with no match proposes a lane; Draft.,category,import to lane
+RECONCILES,allowed,Mode 2 envelope + certificate,The two views agree.,"left, right",placement or import to crossref or placement
+CONTRADICTS,allowed,Mode 2 envelope + certificate; owner acknowledgement,Both views print; nothing is averaged; neither side is edited.,"left, right, acknowledged",placement or import to crossref or placement
+OVERLAY_WRITE,forbidden,none,The private overlay never writes the shared map.,,
+PLACE_UNSOURCED,forbidden,none,No Saved placement without a pinned source.,,
+AVERAGE,forbidden,none,Two views are never blended.,,
+WRITE_PUBLIC,forbidden,none,The room never writes to a public source.,,

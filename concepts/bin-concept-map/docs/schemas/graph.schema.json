@@ -1,0 +1,336 @@
+{
+  "kind": "tracn.map.graph-schema",
+  "note": "The Map room grammar (market landscape map, D1). Read by bin-concept-map, the S0 Mode 2 circuits and the APPENDIX parity check (I5, Q7). The private overlay has no kind here: it is never a node of the shared map.",
+  "nodeKinds": [
+    "market",
+    "process",
+    "lane",
+    "company",
+    "placement",
+    "source",
+    "prior_map",
+    "change",
+    "import",
+    "crossref",
+    "gap"
+  ],
+  "nodeProperties": {
+    "market": {
+      "collapse": "marketId",
+      "fam": "fact",
+      "note": "Class anchor. One per map room.",
+      "properties": [
+        "marketId",
+        "name"
+      ],
+      "share": "workspace"
+    },
+    "process": {
+      "collapse": "mapId",
+      "fam": "classification",
+      "note": "The map room. Cut-off is the only clock. mapType is market_landscape (D1). Class classification.",
+      "properties": [
+        "mapId",
+        "cutoff",
+        "audience",
+        "mapType",
+        "exportPptx",
+        "overlayIsolated"
+      ],
+      "share": "workspace"
+    },
+    "lane": {
+      "collapse": "laneId",
+      "fam": "classification",
+      "note": "A lane of the owner-locked taxonomy. Class classification.",
+      "properties": [
+        "laneId",
+        "label",
+        "order",
+        "description"
+      ],
+      "share": "workspace"
+    },
+    "company": {
+      "collapse": "companyId",
+      "fam": "pointer",
+      "note": "A company that is placed, imported or changed. Class pointer.",
+      "properties": [
+        "companyId",
+        "name",
+        "url"
+      ],
+      "share": "pointer"
+    },
+    "placement": {
+      "collapse": "companyId + mapId",
+      "fam": "classification",
+      "note": "One company in one lane of one map. Saved only with a pinned source fetched on or before the cut-off; otherwise Draft and drawn hollow. Class classification.",
+      "properties": [
+        "companyId",
+        "laneId",
+        "mapId",
+        "sourceSha256",
+        "fetchedAt",
+        "cutoff",
+        "lockId",
+        "drawn",
+        "draftReason",
+        "acknowledged"
+      ],
+      "share": "workspace"
+    },
+    "source": {
+      "collapse": "sha256",
+      "fam": "evidence",
+      "note": "A pinned snapshot of a public page. Class evidence.",
+      "properties": [
+        "sourceId",
+        "sha256",
+        "url",
+        "fetchedAt",
+        "quote"
+      ],
+      "share": "pointer"
+    },
+    "prior_map": {
+      "collapse": "contentHash",
+      "fam": "pointer",
+      "note": "The previous sealed map of the same type. Read-only memory. Class pointer.",
+      "properties": [
+        "mapId",
+        "cutoff",
+        "contentHash"
+      ],
+      "share": "pointer"
+    },
+    "change": {
+      "collapse": "companyId + mapId",
+      "fam": "assertion",
+      "note": "One row of the diff against the previous sealed map: added, moved or removed. Class assertion.",
+      "properties": [
+        "companyId",
+        "mapId",
+        "changeKind",
+        "fromLane",
+        "toLane"
+      ],
+      "share": "workspace"
+    },
+    "import": {
+      "collapse": "importId",
+      "fam": "assertion",
+      "note": "A row of a CB Insights, PitchBook or Affinity list export. Always Draft. Class assertion.",
+      "properties": [
+        "importId",
+        "vendor",
+        "name",
+        "category",
+        "companyId"
+      ],
+      "share": "workspace"
+    },
+    "crossref": {
+      "collapse": "app + ref",
+      "fam": "pointer",
+      "note": "A sealed fact from another TRACN app about a placed company (Desk lock, Dispute finding). Class pointer.",
+      "properties": [
+        "app",
+        "ref",
+        "value",
+        "companyId"
+      ],
+      "share": "pointer"
+    },
+    "gap": {
+      "collapse": "laneId",
+      "fam": "gap",
+      "note": "An empty lane, printed as a typed Absence. Class gap.",
+      "properties": [
+        "laneId",
+        "absenceCode",
+        "reason"
+      ],
+      "share": "workspace"
+    }
+  },
+  "edgeVerbs": [
+    "PART_OF",
+    "GATES",
+    "IN_LANE",
+    "PLACES",
+    "SOURCED_FROM",
+    "CHANGED_SINCE",
+    "GAP_IN",
+    "PROPOSES",
+    "RECONCILES",
+    "CONTRADICTS"
+  ],
+  "edgeProperties": {
+    "AVERAGE": {
+      "ends": "forbidden",
+      "properties": ""
+    },
+    "CHANGED_SINCE": {
+      "ends": "change to prior_map",
+      "properties": "changeKind, fromLane, toLane"
+    },
+    "CONTRADICTS": {
+      "ends": "placement or import to crossref or placement",
+      "properties": "left, right, acknowledged"
+    },
+    "GAP_IN": {
+      "ends": "gap to lane",
+      "properties": "absenceCode"
+    },
+    "GATES": {
+      "ends": "process to market",
+      "properties": "cutoff, audience"
+    },
+    "IN_LANE": {
+      "ends": "placement to lane",
+      "properties": "laneId"
+    },
+    "OVERLAY_WRITE": {
+      "ends": "forbidden",
+      "properties": ""
+    },
+    "PART_OF": {
+      "ends": "lane to market",
+      "properties": "order"
+    },
+    "PLACES": {
+      "ends": "placement or import to company",
+      "properties": "companyId"
+    },
+    "PLACE_UNSOURCED": {
+      "ends": "forbidden",
+      "properties": ""
+    },
+    "PROPOSES": {
+      "ends": "import to lane",
+      "properties": "category"
+    },
+    "RECONCILES": {
+      "ends": "placement or import to crossref or placement",
+      "properties": "left, right"
+    },
+    "SOURCED_FROM": {
+      "ends": "placement to source",
+      "properties": "sha256, fetchedAt"
+    },
+    "WRITE_PUBLIC": {
+      "ends": "forbidden",
+      "properties": ""
+    }
+  },
+  "forbiddenRelations": [
+    "OVERLAY_WRITE",
+    "PLACE_UNSOURCED",
+    "AVERAGE",
+    "WRITE_PUBLIC"
+  ],
+  "forbiddenKinds": [
+    "holding",
+    "pipeline_deal",
+    "overlay_entry",
+    "estimate"
+  ],
+  "originAllowed": [
+    "owner",
+    "memory",
+    "tracn"
+  ],
+  "originRejected": [
+    "model",
+    "pcvc"
+  ],
+  "famNode": [
+    "fact",
+    "measurement",
+    "classification",
+    "assertion",
+    "pointer",
+    "evidence",
+    "gap",
+    "ban"
+  ],
+  "famEdge": [
+    "spine",
+    "support",
+    "gate"
+  ],
+  "trust": [
+    "Saved",
+    "Draft",
+    "Needs evidence",
+    "Absence"
+  ],
+  "shareValues": [
+    "workspace",
+    "profile-only",
+    "pointer"
+  ],
+  "coverage": [
+    "proposal",
+    "no-finding",
+    "limitation",
+    "truncation",
+    "failure"
+  ],
+  "record": {
+    "node": [
+      "id",
+      "kind",
+      "fam",
+      "trust",
+      "share",
+      "key",
+      "name",
+      "p"
+    ],
+    "edge": [
+      "id",
+      "v",
+      "from",
+      "to",
+      "fam",
+      "trust",
+      "p"
+    ],
+    "events": [
+      "n",
+      "h",
+      "ref"
+    ],
+    "lineup": [
+      "spine",
+      "support",
+      "gaps",
+      "bans",
+      "omit"
+    ]
+  },
+  "helperRule": "A helper return is Draft. PCVC may draft lane prose that names Saved placements; it never places a company, writes a figure, a Saved value, or an edge.",
+  "letterRule": "The letter is a subset of the graph. An underlined name must be a node. A stated relation must be an edge.",
+  "placementRule": "A placement is Saved only when its sourceSha256 matches a pinned snapshot and its fetchedAt is on or before the cut-off. Otherwise it is Draft, drawn hollow, and carries draftReason (no_source | fetched_after_cutoff | source_hash_mismatch).",
+  "overlayRule": "The private holdings and pipeline overlay reads the sealed map by its content hash and is written outside docs/. Its kinds (holding, pipeline_deal, overlay_entry) and fields (fundName, stage, ownership, holdingKind) are forbidden in the shared graph (m2.ban.scan C-BN2, C-BN3); OVERLAY_WRITE is a forbidden relation.",
+  "contradictionRule": "A disagreement between a Saved placement and a vendor import, a Desk lock or a Dispute finding is a CONTRADICTS edge. Both views print; nothing is averaged; neither side is edited.",
+  "memory": "lineup ids whose share is workspace or pointer. Draft stays out.",
+  "project": "project(graph) walks lineup and fails when a printed id is missing from nodes or edges.",
+  "pcvcSavedWrites": 0,
+  "generatedSavedWrites": 0,
+  "sharedSpellings": [
+    "sha256",
+    "cutoff",
+    "absenceCode",
+    "lockId",
+    "share",
+    "fam",
+    "lineup",
+    "contentHash",
+    "mapId",
+    "laneId",
+    "companyId"
+  ]
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- doc_id: UPD-406 · status: supporting · the six frames as one static page; UX-WIRE.md (UPD-402) is the contract -->
+<html lang="en"><head><meta charset="utf-8"><title>Update — wireframe (bin-concept-update)</title>
+<style>
+body{font:14px/1.4 system-ui,sans-serif;margin:0;background:#f6f6f4;color:#222}
+header{padding:10px 16px;background:#1d1d1f;color:#fff}header .tag{background:#444;border-radius:4px;padding:1px 6px;margin-left:6px;font-size:12px}
+main{display:grid;grid-template-columns:260px 1fr 280px;gap:12px;padding:12px}
+.pane{background:#fff;border:1px solid #ddd;border-radius:6px;padding:10px}
+h2{font-size:15px;margin:0 0 8px}h3{font-size:13px;margin:12px 0 6px;color:#555}
+.row{display:flex;justify-content:space-between;border-bottom:1px dashed #eee;padding:3px 0}
+.pill{border-radius:10px;padding:0 8px;font-size:12px;border:1px solid #bbb}
+.Saved{background:#e6f4ea;border-color:#7cb88a}.Draft{background:#fff7e0;border-color:#d9b44a}
+.Needs{background:#fde8e8;border-color:#d77}.Absence{background:#eee;border-color:#999}
+.edge{border-left:4px solid #e8710a;padding:4px 8px;margin:6px 0;background:#fff8f1}
+.card{border:1px dashed #d9b44a;background:#fffdf5;padding:8px;margin:6px 0}
+button{font:inherit;padding:3px 10px;border-radius:4px;border:1px solid #888;background:#fff}
+button.gold{background:#f2c94c;border-color:#b8962e}button[disabled]{opacity:.45}
+footer{padding:8px 16px;color:#666;font-size:12px}
+</style></head>
+<body>
+<header><b>Update</b><span class="tag">profile room, app 7</span><span class="tag">SYNTHETIC: Ferrow Systems Inc. (fictional)</span><span class="tag">2026-Q3, cut-off 2026-10-02</span></header>
+<main>
+<section class="pane"><h2>Face: 17 / 17 required (28 questions, 41 probes)</h2>
+<div class="row"><span>MRR (end)</span><span class="pill Saved">$163,400</span></div>
+<div class="row"><span>ARR</span><span class="pill Saved">$1,960,800</span></div>
+<div class="row"><span>Revenue (quarter)</span><span class="pill Saved">$479,400</span></div>
+<div class="row"><span>Growth QoQ</span><span class="pill Saved">15.2%</span></div>
+<div class="row"><span>Cash (bank)</span><span class="pill Saved">$4,802,900</span></div>
+<div class="row"><span>Net burn (monthly)</span><span class="pill Saved">$303,033</span></div>
+<div class="row"><span>Runway (months)</span><span class="pill Saved">15.8</span></div>
+<div class="row"><span>Headcount</span><span class="pill Saved">22</span></div>
+<div class="row"><span>Customers</span><span class="pill Needs">Needs evidence</span></div>
+<div class="row"><span>NRR</span><span class="pill Absence">not_tracked</span></div>
+<h3>Narrative / asks / questions</h3>
+<div class="row"><span>Highlights</span><span class="pill Draft">Draft (generated)</span></div>
+<div class="row"><span>Asks (intro, hire, help)</span><span class="pill Saved">typed</span></div>
+<div class="row"><span>Investor Questions</span><span class="pill Saved">2 answered, 1 open</span></div>
+</section>
+<section class="pane"><h2>What happened this period, and which figures are certified?</h2>
+<h3>CONTRADICTS (kept, never averaged)</h3>
+<div class="edge">Q2 cash, sealed $5,762,000 vs ledger $5,712,000 (delta −$50,000) <button>Acknowledge</button></div>
+<div class="edge">Q2 runway, sealed 20.8 vs ledger 20.6 <button>Acknowledge</button></div>
+<div class="edge">Stated runway 18.0 vs computed 15.8 (draft refuted) <button>Acknowledge</button></div>
+<div class="edge">VDR ARR $1,560,000 vs ledger $1,488,000 (delta −$72,000) <button>Acknowledge</button></div>
+<p>There is no "average" control and no "edit sealed figure" control.</p>
+<h3>Helper (pcvc, Draft only)</h3>
+<div class="card"><b>Draft prose (GENERATED, prediction, not a fact)</b>: each kept sentence cites Saved nodes. Sentences with a numeral that no Saved node backs are rejected by numerals.scan. <button>Keep as Draft</button> <button>Dismiss</button></div>
+<div class="card"><b>Lookup</b>: FX reference / public milestone / benchmark. Pointer and coverage only. No number field.</div>
+<p><button class="gold" disabled>Compile</button> (opens at 17/17 with every CONTRADICTS acknowledged) <button disabled>Commit</button></p>
+</section>
+<section class="pane"><h2>Private memory</h2>
+<div class="row"><span>Last sealed update 2026-Q2</span><span class="pill Saved">pointer, by hash</span></div>
+<div class="row"><span>VDR deal artifact 2026-03-31</span><span class="pill Saved">pointer, by hash</span></div>
+<div class="row"><span>Investor of record</span><span class="pill Saved">pointer</span></div>
+<div class="row"><span>Invested capital / FD ownership</span><span class="pill Saved">from VDR memory</span></div>
+<h3>LP roll-up (projection)</h3>
+<div class="row"><span>GP mark</span><span class="pill Absence">not_marked</span></div>
+<div class="row"><span>Plan assessment</span><span class="pill Absence">not_assessed</span></div>
+<h3>Shelf</h3><p>A sealed packet goes onto the profile shelf, never the public map.</p>
+</section>
+</main>
+<footer>Static wireframe for discussion. All figures are SYNTHETIC and match docs/out/packet/update-packet.json of this build. The frames in design/frames are rendered from docs/out/preview/index.html, not from this page.</footer>
+</body></html>

@@ -1,0 +1,149 @@
+{
+  "kind": "tracn.update-room-intake",
+  "synthetic": "SYNTHETIC - fictional company Ferrow Systems Inc.; every figure is invented for bin-concept-update smoke paths.",
+  "room": {
+    "roomId": "update.ferrow.2026-Q3",
+    "issuerId": "ferrow-systems",
+    "period": "2026-Q3",
+    "cadence": "quarterly",
+    "cutoff": "2026-10-02",
+    "audience": "investors_of_record",
+    "currency": "USD"
+  },
+  "definitions": {
+    "burn": "operating_net_burn",
+    "arr": "12x_live_mrr"
+  },
+  "exports": [
+    {
+      "feed": "ferrow-ledger",
+      "uri": "datasets/ferrow-ledger.v1.csv",
+      "sha256": "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691",
+      "origin": "owner",
+      "asOf": "2026-10-02"
+    },
+    {
+      "feed": "ferrow-update-draft",
+      "uri": "datasets/ferrow-update-draft-2026-Q3.v1.csv",
+      "sha256": "sha256:15d8ab5589a529f0792050168484bd3eb7bcee38aa199ae9494a348d78dce6c7",
+      "origin": "owner",
+      "asOf": "2026-10-02"
+    },
+    {
+      "feed": "ferrow-sealed-update-q2",
+      "uri": "datasets/ferrow-sealed-update-2026-Q2.v1.csv",
+      "sha256": "sha256:c5e6f680d09279c58516c5add75f5c90c5f759e3ab4a3c97e97f5e41cfd2e0b3",
+      "origin": "memory",
+      "asOf": "2026-10-02"
+    },
+    {
+      "feed": "ferrow-vdr-packet",
+      "uri": "datasets/ferrow-vdr-packet-2026-03-31.v1.csv",
+      "sha256": "sha256:c34e7cde8e0ed491b83eb7b26962aa029b1237a8907438bc5a84464a0a3e76fb",
+      "origin": "memory",
+      "asOf": "2026-10-02"
+    },
+    {
+      "feed": "ferrow-room-notes",
+      "uri": "datasets/ferrow-room-notes.v1.csv",
+      "sha256": "sha256:78fe907e9d5486fcf0ab51b831c6f269385a11e5e5a6df695c287769692a0d71",
+      "origin": "owner",
+      "asOf": "2026-10-02"
+    }
+  ],
+  "memory": {
+    "lastSealedUpdate": "sha256:e4ce1d0509412cd62a3a017c98e228c514df94ec3b54dabfac9d0600025090cc",
+    "vdrPacket": "sha256:739959bd0396beead800da797e59f995248d954c41b6cdbca52884d31d81bdd6"
+  },
+  "draft": [
+    {
+      "kpiRole": "mrr",
+      "unit": "USD",
+      "statedValue": "163400"
+    },
+    {
+      "kpiRole": "arr",
+      "unit": "USD",
+      "statedValue": "1960800"
+    },
+    {
+      "kpiRole": "revenue",
+      "unit": "USD",
+      "statedValue": "479400"
+    },
+    {
+      "kpiRole": "growth",
+      "unit": "pct",
+      "statedValue": "15.2"
+    },
+    {
+      "kpiRole": "cash",
+      "unit": "USD",
+      "statedValue": "4802900"
+    },
+    {
+      "kpiRole": "burn",
+      "unit": "USD",
+      "statedValue": "303033"
+    },
+    {
+      "kpiRole": "runway",
+      "unit": "months",
+      "statedValue": "18.0"
+    },
+    {
+      "kpiRole": "headcount",
+      "unit": "count",
+      "statedValue": "22"
+    },
+    {
+      "kpiRole": "customers",
+      "unit": "count",
+      "statedValue": "67"
+    }
+  ],
+  "answers": [
+    {
+      "questionId": "q.burn",
+      "answer": "Two senior hires started in August and the annual insurance premium was prepaid [n.kpi.q3.burn]."
+    },
+    {
+      "questionId": "q.restate",
+      "answer": "Yes. The June bank statement is the figure of record [n.kpi.q2.cash]; the sealed Q2 figure [n.pv.q2.cash] counted an uncleared deposit. Both stay on the record."
+    }
+  ],
+  "asks": [
+    {
+      "id": "ask.intro",
+      "type": "intro",
+      "text": "Intros to heads of operations at regional grocery cold-chain fleets",
+      "status": "carried",
+      "carriedFrom": "2026-Q2"
+    },
+    {
+      "id": "ask.hire",
+      "type": "hire",
+      "text": "VP Sales with mid-market logistics experience",
+      "status": "open"
+    },
+    {
+      "id": "ask.help",
+      "type": "help",
+      "text": "A reference for a SOC 2 Type II auditor",
+      "status": "in_progress"
+    }
+  ],
+  "acknowledgements": [],
+  "absences": [
+    {
+      "slot": "slot.16_nrr.nrr",
+      "absenceCode": "not_tracked",
+      "reason": "cohort revenue not tracked yet"
+    },
+    {
+      "slot": "slot.15_customers.customers",
+      "absenceCode": "needs_evidence",
+      "reason": "September CRM export not attached"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "appId": "tracn.cap",
+  "derived_from": {
+    "docs/schemas/bans.json": "sha256:e7cb4d3da55fbffe7961a43b5bc3b02abf8f43f1aea436076da57af189c3aa51",
+    "docs/schemas/bans.json verbs": [
+      "AVERAGE",
+      "WRITE_PUBLIC",
+      "RESTATE_SILENT",
+      "ESTIMATE",
+      "CONVERT_SILENT",
+      "TYPE_FD",
+      "VALUE_OPINION"
+    ],
+    "docs/schemas/graph.schema.json forbiddenRelations": [
+      "AVERAGE",
+      "WRITE_PUBLIC",
+      "RESTATE_SILENT",
+      "ESTIMATE",
+      "CONVERT_SILENT",
+      "TYPE_FD",
+      "VALUE_OPINION"
+    ]
+  },
+  "entry": "  'tracn.cap': ['WRITE_PUBLIC', 'AVERAGE', 'RESTATE_SILENT', 'ESTIMATE', 'CONVERT_SILENT', 'TYPE_FD', 'VALUE_OPINION'],",
+  "spec": "supergrok-tracn.shelf-bans-proposal.v1",
+  "status": "proposal: not applied; the tracn-private-apps owner applies it",
+  "target": {
+    "anchor": "memory.ts:117-124 @3863cca",
+    "default_when_unlisted": [
+      "WRITE_PUBLIC"
+    ],
+    "file": "gateway/src/memory.ts",
+    "repo": "tracn-private-apps",
+    "symbol": "shelfBans"
+  },
+  "verbs": [
+    "WRITE_PUBLIC",
+    "AVERAGE",
+    "RESTATE_SILENT",
+    "ESTIMATE",
+    "CONVERT_SILENT",
+    "TYPE_FD",
+    "VALUE_OPINION"
+  ]
+}

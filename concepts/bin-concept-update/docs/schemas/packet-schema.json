@@ -1,0 +1,499 @@
+{
+  "coreQuestion": "What happened this period, and which figures are certified?",
+  "note": "The binary reads this file as the gate: a required slot resolves when every element is Saved or a typed Absence. Same Current Context and same schema hash give the same packet bytes.",
+  "packetSchemaId": "tracn.update.face",
+  "questionCount": 28,
+  "requiredQuestionCount": 17,
+  "room": "Update",
+  "elementTemplateNote": "elementTemplate binds a slot to any room: {cur} and {prior} are period tokens (q3 / m09, q2 / m08). elements is the canonical 2026-Q3 instance.",
+  "slots": [
+    {
+      "completeWhen": "issuerId on company via REPORTS",
+      "elementTemplate": [
+        "n.company"
+      ],
+      "elements": [
+        "n.company"
+      ],
+      "entities": "company",
+      "id": "slot.01_company.issuer",
+      "module": "01_company",
+      "n": 1,
+      "name": "Company",
+      "property": "issuerId on company via REPORTS",
+      "relation": "REPORTS",
+      "required": true
+    },
+    {
+      "completeWhen": "periodId on period via REPORTS",
+      "elementTemplate": [
+        "n.period.{cur}"
+      ],
+      "elements": [
+        "n.period.q3"
+      ],
+      "entities": "period",
+      "id": "slot.02_period.period",
+      "module": "02_period",
+      "n": 2,
+      "name": "Period",
+      "property": "periodId on period via REPORTS",
+      "relation": "REPORTS",
+      "required": true
+    },
+    {
+      "completeWhen": "cadence on process via GATES (monthly | quarterly)",
+      "elementTemplate": [
+        "n.process"
+      ],
+      "elements": [
+        "n.process"
+      ],
+      "entities": "process",
+      "id": "slot.03_cadence.cadence",
+      "module": "03_cadence",
+      "n": 3,
+      "name": "Cadence",
+      "property": "cadence on process via GATES (monthly | quarterly)",
+      "relation": "GATES",
+      "required": true
+    },
+    {
+      "completeWhen": "cutoff on process via GATES",
+      "elementTemplate": [
+        "n.process"
+      ],
+      "elements": [
+        "n.process"
+      ],
+      "entities": "process",
+      "id": "slot.04_cutoff.cutoff",
+      "module": "04_cutoff",
+      "n": 4,
+      "name": "Cut-off",
+      "property": "cutoff on process via GATES",
+      "relation": "GATES",
+      "required": true
+    },
+    {
+      "completeWhen": "audience on process (investors_of_record | lp_rollup)",
+      "elementTemplate": [
+        "n.process"
+      ],
+      "elements": [
+        "n.process"
+      ],
+      "entities": "process",
+      "id": "slot.05_audience.audience",
+      "module": "05_audience",
+      "n": 5,
+      "name": "Audience",
+      "property": "audience on process (investors_of_record | lp_rollup)",
+      "relation": "GATES",
+      "required": true
+    },
+    {
+      "completeWhen": "kpi mrr Saved via SOURCED_FROM billing export",
+      "elementTemplate": [
+        "n.kpi.{cur}.mrr"
+      ],
+      "elements": [
+        "n.kpi.q3.mrr"
+      ],
+      "entities": "kpi",
+      "id": "slot.06_mrr.mrr",
+      "module": "06_kpi_core",
+      "n": 6,
+      "name": "MRR at period end",
+      "property": "kpi mrr Saved via SOURCED_FROM billing export",
+      "relation": "SOURCED_FROM",
+      "required": true
+    },
+    {
+      "completeWhen": "kpi arr Saved via DERIVED_FROM mrr",
+      "elementTemplate": [
+        "n.kpi.{cur}.arr"
+      ],
+      "elements": [
+        "n.kpi.q3.arr"
+      ],
+      "entities": "kpi",
+      "id": "slot.07_arr.arr",
+      "module": "06_kpi_core",
+      "n": 7,
+      "name": "ARR (12 x MRR)",
+      "property": "kpi arr Saved via DERIVED_FROM mrr",
+      "relation": "DERIVED_FROM",
+      "required": true
+    },
+    {
+      "completeWhen": "kpi revenue Saved via SOURCED_FROM GL close",
+      "elementTemplate": [
+        "n.kpi.{cur}.revenue"
+      ],
+      "elements": [
+        "n.kpi.q3.revenue"
+      ],
+      "entities": "kpi",
+      "id": "slot.08_revenue.revenue",
+      "module": "06_kpi_core",
+      "n": 8,
+      "name": "Revenue for the period",
+      "property": "kpi revenue Saved via SOURCED_FROM GL close",
+      "relation": "SOURCED_FROM",
+      "required": true
+    },
+    {
+      "completeWhen": "kpi growth Saved via DERIVED_FROM mrr (two periods) or absenceCode no_prior_period",
+      "elementTemplate": [
+        "n.kpi.{cur}.growth"
+      ],
+      "elements": [
+        "n.kpi.q3.growth"
+      ],
+      "entities": "kpi",
+      "id": "slot.09_growth.growth",
+      "module": "06_kpi_core",
+      "n": 9,
+      "name": "MRR growth (QoQ, or MoM in a monthly room)",
+      "property": "kpi growth Saved via DERIVED_FROM mrr (two periods) or absenceCode no_prior_period",
+      "relation": "DERIVED_FROM",
+      "required": false
+    },
+    {
+      "completeWhen": "kpi cash Saved via SOURCED_FROM bank statement",
+      "elementTemplate": [
+        "n.kpi.{cur}.cash"
+      ],
+      "elements": [
+        "n.kpi.q3.cash"
+      ],
+      "entities": "kpi",
+      "id": "slot.10_cash.cash",
+      "module": "07_cash",
+      "n": 10,
+      "name": "Bank cash at period end",
+      "property": "kpi cash Saved via SOURCED_FROM bank statement",
+      "relation": "SOURCED_FROM",
+      "required": true
+    },
+    {
+      "completeWhen": "kpi burn Saved via SOURCED_FROM bank flows; definition printed",
+      "elementTemplate": [
+        "n.kpi.{cur}.burn"
+      ],
+      "elements": [
+        "n.kpi.q3.burn"
+      ],
+      "entities": "kpi",
+      "id": "slot.11_burn.burn",
+      "module": "07_cash",
+      "n": 11,
+      "name": "Net burn (T3M mean)",
+      "property": "kpi burn Saved via SOURCED_FROM bank flows; definition printed",
+      "relation": "SOURCED_FROM",
+      "required": true
+    },
+    {
+      "completeWhen": "kpi runway Saved via DERIVED_FROM cash and burn, or absenceCode default_alive",
+      "elementTemplate": [
+        "n.kpi.{cur}.runway"
+      ],
+      "elements": [
+        "n.kpi.q3.runway"
+      ],
+      "entities": "kpi",
+      "id": "slot.12_runway.runway",
+      "module": "07_cash",
+      "n": 12,
+      "name": "Runway (months)",
+      "property": "kpi runway Saved via DERIVED_FROM cash and burn, or absenceCode default_alive",
+      "relation": "DERIVED_FROM",
+      "required": true
+    },
+    {
+      "completeWhen": "ROLLS_FORWARD current cash -> prior cash with zero residual",
+      "elementTemplate": [
+        "e.rf.{cur}"
+      ],
+      "elements": [
+        "e.rf.q3"
+      ],
+      "entities": "kpi",
+      "id": "slot.13_rollforward.rollforward",
+      "module": "07_cash",
+      "n": 13,
+      "name": "Cash roll-forward ties",
+      "property": "ROLLS_FORWARD current cash -> prior cash with zero residual",
+      "relation": "ROLLS_FORWARD",
+      "required": true
+    },
+    {
+      "completeWhen": "kpi headcount Saved via SOURCED_FROM HRIS export",
+      "elementTemplate": [
+        "n.kpi.{cur}.headcount"
+      ],
+      "elements": [
+        "n.kpi.q3.headcount"
+      ],
+      "entities": "kpi",
+      "id": "slot.14_headcount.headcount",
+      "module": "08_team",
+      "n": 14,
+      "name": "Headcount",
+      "property": "kpi headcount Saved via SOURCED_FROM HRIS export",
+      "relation": "SOURCED_FROM",
+      "required": true
+    },
+    {
+      "completeWhen": "kpi customers Saved via SOURCED_FROM CRM export, or Needs evidence on the gap shelf",
+      "elementTemplate": [
+        "n.kpi.{cur}.customers"
+      ],
+      "elements": [
+        "n.kpi.q3.customers"
+      ],
+      "entities": "kpi",
+      "id": "slot.15_customers.customers",
+      "module": "08_team",
+      "n": 15,
+      "name": "Customers",
+      "property": "kpi customers Saved via SOURCED_FROM CRM export, or Needs evidence on the gap shelf",
+      "relation": "SOURCED_FROM",
+      "required": false
+    },
+    {
+      "completeWhen": "kpi nrr Saved or absenceCode not_tracked",
+      "elementTemplate": [
+        "n.kpi.{cur}.nrr"
+      ],
+      "elements": [
+        "n.kpi.q3.nrr"
+      ],
+      "entities": "kpi",
+      "id": "slot.16_nrr.nrr",
+      "module": "08_team",
+      "n": 16,
+      "name": "Net revenue retention",
+      "property": "kpi nrr Saved or absenceCode not_tracked",
+      "relation": "MEASURED_IN",
+      "required": false
+    },
+    {
+      "completeWhen": "every sealed prior KPI RECONCILES or CONTRADICTS its restated ledger figure",
+      "elementTemplate": [
+        "n.pk.{prior}",
+        "n.pv.{prior}.mrr",
+        "n.pv.{prior}.cash",
+        "n.pv.{prior}.runway"
+      ],
+      "elements": [
+        "n.pk.q2",
+        "n.pv.q2.mrr",
+        "n.pv.q2.cash",
+        "n.pv.q2.runway"
+      ],
+      "entities": "packet",
+      "id": "slot.17_prior.reconcile",
+      "module": "09_reconcile",
+      "n": 17,
+      "name": "Reconciliation to the last sealed update",
+      "property": "every sealed prior KPI RECONCILES or CONTRADICTS its restated ledger figure",
+      "relation": "RECONCILES|CONTRADICTS",
+      "required": true
+    },
+    {
+      "completeWhen": "every VDR KPI RECONCILES or CONTRADICTS the ledger at the VDR as-of",
+      "elementTemplate": [
+        "n.pk.vdr",
+        "n.pv.vdr.arr",
+        "n.pv.vdr.cash",
+        "n.pv.vdr.headcount"
+      ],
+      "elements": [
+        "n.pk.vdr",
+        "n.pv.vdr.arr",
+        "n.pv.vdr.cash",
+        "n.pv.vdr.headcount"
+      ],
+      "entities": "packet",
+      "id": "slot.18_vdr.reconcile",
+      "module": "09_reconcile",
+      "n": 18,
+      "name": "Reconciliation to the VDR packet",
+      "property": "every VDR KPI RECONCILES or CONTRADICTS the ledger at the VDR as-of",
+      "relation": "RECONCILES|CONTRADICTS",
+      "required": true
+    },
+    {
+      "completeWhen": "every CONTRADICTS edge carries an owner acknowledgement; both figures print",
+      "elementTemplate": [],
+      "elements": [],
+      "entities": "kpi",
+      "id": "slot.19_conflicts.acknowledged",
+      "module": "09_reconcile",
+      "n": 19,
+      "name": "Every contradiction acknowledged",
+      "property": "every CONTRADICTS edge carries an owner acknowledgement; both figures print",
+      "relation": "CONTRADICTS",
+      "required": true
+    },
+    {
+      "completeWhen": "milestone date on milestone via OCCURRED_IN",
+      "elementTemplate": [
+        "n.ms.soc2",
+        "n.ms.pilot"
+      ],
+      "elements": [
+        "n.ms.soc2",
+        "n.ms.pilot"
+      ],
+      "entities": "milestone",
+      "id": "slot.20_milestones.milestones",
+      "module": "10_story",
+      "n": 20,
+      "name": "Key milestones",
+      "property": "milestone date on milestone via OCCURRED_IN",
+      "relation": "OCCURRED_IN",
+      "required": false
+    },
+    {
+      "completeWhen": "ask type intro via ASKS",
+      "elementTemplate": [
+        "n.ask.intro"
+      ],
+      "elements": [
+        "n.ask.intro"
+      ],
+      "entities": "ask",
+      "id": "slot.21_asks.intro",
+      "module": "11_asks",
+      "n": 21,
+      "name": "Ask: introductions",
+      "property": "ask type intro via ASKS",
+      "relation": "ASKS",
+      "required": false
+    },
+    {
+      "completeWhen": "ask type hire via ASKS",
+      "elementTemplate": [
+        "n.ask.hire"
+      ],
+      "elements": [
+        "n.ask.hire"
+      ],
+      "entities": "ask",
+      "id": "slot.22_asks.hire",
+      "module": "11_asks",
+      "n": 22,
+      "name": "Ask: hires",
+      "property": "ask type hire via ASKS",
+      "relation": "ASKS",
+      "required": false
+    },
+    {
+      "completeWhen": "ask type help via ASKS",
+      "elementTemplate": [
+        "n.ask.help"
+      ],
+      "elements": [
+        "n.ask.help"
+      ],
+      "entities": "ask",
+      "id": "slot.23_asks.help",
+      "module": "11_asks",
+      "n": 23,
+      "name": "Ask: help",
+      "property": "ask type help via ASKS",
+      "relation": "ASKS",
+      "required": false
+    },
+    {
+      "completeWhen": "sentences pass numerals.scan: every figure quotes a cited Saved node",
+      "elementTemplate": [
+        "n.narrative"
+      ],
+      "elements": [
+        "n.narrative"
+      ],
+      "entities": "narrative",
+      "id": "slot.24_narrative.highlights",
+      "module": "10_story",
+      "n": 24,
+      "name": "Highlights (prose)",
+      "property": "sentences pass numerals.scan: every figure quotes a cited Saved node",
+      "relation": "CITES",
+      "required": false
+    },
+    {
+      "completeWhen": "sentences pass numerals.scan: every figure quotes a cited Saved node",
+      "elementTemplate": [
+        "n.narrative"
+      ],
+      "elements": [
+        "n.narrative"
+      ],
+      "entities": "narrative",
+      "id": "slot.25_narrative.lowlights",
+      "module": "10_story",
+      "n": 25,
+      "name": "Lowlights (prose)",
+      "property": "sentences pass numerals.scan: every figure quotes a cited Saved node",
+      "relation": "CITES",
+      "required": false
+    },
+    {
+      "completeWhen": "each question answered once via ANSWERS, or open",
+      "elementTemplate": [
+        "n.q.burn",
+        "n.q.restate"
+      ],
+      "elements": [
+        "n.q.burn",
+        "n.q.restate"
+      ],
+      "entities": "question",
+      "id": "slot.26_questions.questions",
+      "module": "12_questions",
+      "n": 26,
+      "name": "Investor questions",
+      "property": "each question answered once via ANSWERS, or open",
+      "relation": "ANSWERS",
+      "required": false
+    },
+    {
+      "completeWhen": "certified KPIs ROLLS_UP into the LP row; fund marks stay Absence until the GP locks them",
+      "elementTemplate": [
+        "n.lp.rollup"
+      ],
+      "elements": [
+        "n.lp.rollup"
+      ],
+      "entities": "lp_report",
+      "id": "slot.27_lp.rollup",
+      "module": "13_lp",
+      "n": 27,
+      "name": "LP roll-up row",
+      "property": "certified KPIs ROLLS_UP into the LP row; fund marks stay Absence until the GP locks them",
+      "relation": "ROLLS_UP",
+      "required": false
+    },
+    {
+      "completeWhen": "every source pinned by sha256; ledger locked by the owner",
+      "elementTemplate": [
+        "n.ev.ledger"
+      ],
+      "elements": [
+        "n.ev.ledger"
+      ],
+      "entities": "evidence",
+      "id": "slot.28_sources.register",
+      "module": "14_sources",
+      "n": 28,
+      "name": "Source register",
+      "property": "every source pinned by sha256; ledger locked by the owner",
+      "relation": "SOURCED_FROM",
+      "required": true
+    }
+  ]
+}

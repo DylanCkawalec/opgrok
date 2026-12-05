@@ -1,0 +1,50 @@
+{
+  "spec": "supergrok-tracn.m3-request.v1",
+  "request_id": "update-narrative-2026-Q3",
+  "graph": "erd.graph.json",
+  "entity_ids": [
+    "n.narrative"
+  ],
+  "relation_ids": [
+    "e.cite.mrr",
+    "e.cite.arr",
+    "e.cite.growth",
+    "e.cite.cash",
+    "e.cite.runway"
+  ],
+  "question": "Draft the highlights and lowlights prose for the Ferrow Systems (SYNTHETIC) Q3 2026 investor update. Every figure must be quoted from a certified node and cited as [n.id]; do not compute or estimate any number.",
+  "context_frames": [
+    {
+      "id": "update.ERD.pcvc-rule",
+      "text": "pcvc may draft narrative prose only. It never writes a number or a Saved value. A sentence with a figure must cite a Saved node whose display text contains that figure byte for byte (numerals.scan + quote.in_bytes)."
+    },
+    {
+      "id": "update.ERD.saved-nodes",
+      "text": "Saved displays: n.kpi.q3.mrr $163,400; n.kpi.q3.arr $1,960,800; n.kpi.q3.growth 15.2%; n.kpi.q3.cash $4,802,900; n.kpi.q3.runway 15.8 months; n.kpi.q3.burn $303,033; n.ms.soc2 SOC 2 Type I report issued 2026-08-14; n.ms.pilot Paid pilot signed with a regional cold-chain fleet operator 2026-09-22."
+    },
+    {
+      "id": "update.ERD.contradictions",
+      "text": "Kept contradictions: the draft's runway vs computed runway; the sealed Q2 June cash vs the June bank statement; the VDR contracted ARR vs live-MRR ARR. Prose may name them; it may not resolve or average them."
+    }
+  ],
+  "predicted_schema": {
+    "id": "update-narrative.predicted",
+    "version": 1,
+    "closed": true,
+    "fields": [
+      {
+        "name": "highlights",
+        "type": "array",
+        "required": true,
+        "doc": "highlight sentences (GENERATED prose; each figure cites a Saved node)"
+      },
+      {
+        "name": "lowlights",
+        "type": "array",
+        "required": true,
+        "doc": "lowlight sentences (GENERATED prose; each figure cites a Saved node)"
+      }
+    ]
+  },
+  "concept": "bin-concept-update"
+}

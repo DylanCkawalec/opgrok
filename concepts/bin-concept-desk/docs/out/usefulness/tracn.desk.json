@@ -1,0 +1,489 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.erd.usefulness",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.erd.usefulness.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "graph_source",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "certificates",
+        "type": "array",
+        "required": true,
+        "doc": "[{id, path, certificate_sha256}]"
+      },
+      {
+        "name": "predictions",
+        "type": "array",
+        "required": true,
+        "doc": "[{id, path, prediction_sha256}]"
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.erd.usefulness.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "graph",
+        "type": "string",
+        "required": true,
+        "doc": "app graph id"
+      },
+      {
+        "name": "metrics",
+        "type": "object",
+        "required": true,
+        "doc": "counts + usefulness ratios"
+      },
+      {
+        "name": "elements",
+        "type": "array",
+        "required": true,
+        "doc": "per node/edge status with certificate links"
+      },
+      {
+        "name": "rejected",
+        "type": "array",
+        "required": true,
+        "doc": "artifacts that failed verification or are stale"
+      },
+      {
+        "name": "mermaid",
+        "type": "string",
+        "required": true,
+        "doc": "ERD tagged certified/simulated/generated"
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "certificates": [
+      {
+        "certificate_sha256": "sha256:ba7d3d462532f2d9f4ebafdfe0a135231817c818d9d4fd1d07336a1f61990a5c",
+        "id": "cert-0372c0460ff0744a",
+        "path": "certificates/cert-0372c0460ff0744a.json"
+      },
+      {
+        "certificate_sha256": "sha256:e9fcc2f8cc52367482daeb96768b15efaff47cdff3ad0e76a975f4b9f1ed77ec",
+        "id": "cert-10b0135a8a9155fa",
+        "path": "certificates/cert-10b0135a8a9155fa.json"
+      },
+      {
+        "certificate_sha256": "sha256:62fd00fca4cf147de0d7881d11a8c98a0fc584d0b89718b2a869d18d58b8b410",
+        "id": "cert-14dd15437f032d66",
+        "path": "certificates/cert-14dd15437f032d66.json"
+      },
+      {
+        "certificate_sha256": "sha256:b21e88f8decd016305b54a97f92d19bdd533439a5e1b7d7c4a21d6a4817407da",
+        "id": "cert-2b125698c102f046",
+        "path": "certificates/cert-2b125698c102f046.json"
+      },
+      {
+        "certificate_sha256": "sha256:d52906f97d6256f9e3c25922f219e75a679ac6b32456337e89ad08b965960a7a",
+        "id": "cert-4bf171a91e0a0fd6",
+        "path": "certificates/cert-4bf171a91e0a0fd6.json"
+      },
+      {
+        "certificate_sha256": "sha256:8c96cdec5bbb5dddeee532d9965869a6c86707408721a6eb15226f99e65c1847",
+        "id": "cert-50d9be067026b67c",
+        "path": "certificates/cert-50d9be067026b67c.json"
+      },
+      {
+        "certificate_sha256": "sha256:272c08bb0c01a56c45e440945add1b2a609361b8470c2d2668517b38136987b0",
+        "id": "cert-52ab4c156f54d8e4",
+        "path": "certificates/cert-52ab4c156f54d8e4.json"
+      },
+      {
+        "certificate_sha256": "sha256:5ae9bf580c70483575cede865ac497d7eb47d1fac4de11f4c649efac2d9dac41",
+        "id": "cert-5c93bf81f0f9edc6",
+        "path": "certificates/cert-5c93bf81f0f9edc6.json"
+      },
+      {
+        "certificate_sha256": "sha256:9716e710568c6d4cdc056294d94bccb033ec3d566c1e444c5d628763a24cc4a4",
+        "id": "cert-69e562edae1137aa",
+        "path": "certificates/cert-69e562edae1137aa.json"
+      },
+      {
+        "certificate_sha256": "sha256:26f1f7f60a18712b095de9378b3dd7328663f3f0ad186f3d3a2ecd136181b260",
+        "id": "cert-7b80b56839c4f188",
+        "path": "certificates/cert-7b80b56839c4f188.json"
+      },
+      {
+        "certificate_sha256": "sha256:167f4a05eb4accb78ce1464821c2d86707efa31866d8d37e3ebc7b4948ebfd7a",
+        "id": "cert-8c4c4d0b0167018b",
+        "path": "certificates/cert-8c4c4d0b0167018b.json"
+      },
+      {
+        "certificate_sha256": "sha256:3b5ce28cd7c511e77256d66c6ef90aa176d77e3602ec36e743adc2f51558fe91",
+        "id": "cert-c9ce3cd18d39fc01",
+        "path": "certificates/cert-c9ce3cd18d39fc01.json"
+      }
+    ],
+    "graph_sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
+    "graph_source": "concepts/bin-concept-desk/inputs/erd.graph.json",
+    "predictions": [
+      {
+        "id": "pred-831b5d20f875bd7e",
+        "path": "predictions/pred-831b5d20f875bd7e.json",
+        "prediction_sha256": "sha256:0ef410a9878221d698ae96c17f50a23bd06626a20743f155eb1b7cda938f1fdd"
+      }
+    ]
+  },
+  "output": {
+    "elements": [
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)",
+            "claim": "The desk room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC, lineup resolves, spine is edges",
+            "id": "cert-50d9be067026b67c",
+            "path": "certificates/cert-50d9be067026b67c.json",
+            "provenance": "core",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.company",
+        "kind": "company",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)",
+            "claim": "The view cites the desk-measure as 1,500,000 USD",
+            "id": "cert-4bf171a91e0a0fd6",
+            "path": "certificates/cert-4bf171a91e0a0fd6.json",
+            "provenance": "source",
+            "verdict": "refuted"
+          }
+        ],
+        "from": "",
+        "id": "n.claim",
+        "kind": "claim",
+        "predictions": [],
+        "status": "refuted",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)",
+            "claim": "desk-company's desk-measure for the year ended 2026-09-30 is 1,250,000 USD",
+            "id": "cert-2b125698c102f046",
+            "path": "certificates/cert-2b125698c102f046.json",
+            "provenance": "source",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)",
+            "claim": "The desk numeral law refuses a bare numeral in claim wording that no locked measure value backs",
+            "id": "cert-5c93bf81f0f9edc6",
+            "path": "certificates/cert-5c93bf81f0f9edc6.json",
+            "provenance": "core",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.measure",
+        "kind": "measure",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)",
+            "claim": "Every desk node, including the price model, carries its collapse key (model collapses by sha256)",
+            "id": "cert-0372c0460ff0744a",
+            "path": "certificates/cert-0372c0460ff0744a.json",
+            "provenance": "core",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.model",
+        "kind": "model",
+        "predictions": [
+          {
+            "binary": "opgrok-m3@0.1.0",
+            "id": "pred-831b5d20f875bd7e",
+            "model": "replay-fixture",
+            "path": "predictions/pred-831b5d20f875bd7e.json",
+            "replay": true,
+            "status": "uncertified"
+          }
+        ],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)",
+            "claim": "The desk cutoff gate refuses a filing dated after the evidence cutoff",
+            "id": "cert-69e562edae1137aa",
+            "path": "certificates/cert-69e562edae1137aa.json",
+            "provenance": "core",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)",
+            "claim": "The desk-evidence filing is dated 2026-09-30",
+            "id": "cert-c9ce3cd18d39fc01",
+            "path": "certificates/cert-c9ce3cd18d39fc01.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.evidence",
+        "kind": "evidence",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)",
+            "claim": "The channel-check person has a channel lock on file",
+            "id": "cert-8c4c4d0b0167018b",
+            "path": "certificates/cert-8c4c4d0b0167018b.json",
+            "provenance": "source",
+            "verdict": "inconclusive"
+          }
+        ],
+        "from": "",
+        "id": "n.person",
+        "kind": "person",
+        "predictions": [],
+        "status": "inconclusive",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)",
+            "claim": "The desk process cutoff (2026-09-30) is ISO-8601 and no locked element is dated or sourced after it",
+            "id": "cert-7b80b56839c4f188",
+            "path": "certificates/cert-7b80b56839c4f188.json",
+            "provenance": "core",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.process",
+        "kind": "process",
+        "predictions": [],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)",
+            "claim": "The desk lineup projects: the gap node is an Absence of a declared gap kind, the spine is edges, omitted ids resolve",
+            "id": "cert-52ab4c156f54d8e4",
+            "path": "certificates/cert-52ab4c156f54d8e4.json",
+            "provenance": "core",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.gap",
+        "kind": "gap",
+        "predictions": [
+          {
+            "binary": "opgrok-m3@0.1.0",
+            "id": "pred-831b5d20f875bd7e",
+            "model": "replay-fixture",
+            "path": "predictions/pred-831b5d20f875bd7e.json",
+            "replay": true,
+            "status": "uncertified"
+          }
+        ],
+        "status": "certified",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)",
+            "claim": "The desk room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC, lineup resolves, spine is edges",
+            "id": "cert-50d9be067026b67c",
+            "path": "certificates/cert-50d9be067026b67c.json",
+            "provenance": "core",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)",
+            "claim": "The desk lineup projects: the gap node is an Absence of a declared gap kind, the spine is edges, omitted ids resolve",
+            "id": "cert-52ab4c156f54d8e4",
+            "path": "certificates/cert-52ab4c156f54d8e4.json",
+            "provenance": "core",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.company",
+        "id": "e.states",
+        "kind": "STATES",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.claim",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)",
+            "claim": "The desk ban scan refuses an AVERAGE edge (consensus is a sourced measure or Absence, never a blend)",
+            "id": "cert-10b0135a8a9155fa",
+            "path": "certificates/cert-10b0135a8a9155fa.json",
+            "provenance": "core",
+            "verdict": "certified"
+          },
+          {
+            "binary": "bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)",
+            "claim": "desk-company's desk-measure for the year ended 2026-09-30 is 1,250,000 USD",
+            "id": "cert-2b125698c102f046",
+            "path": "certificates/cert-2b125698c102f046.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.company",
+        "id": "e.gates",
+        "kind": "GATES",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.measure",
+        "type": "edge"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)",
+            "claim": "The desk ERD graph conforms to the full desk grammar (kinds, verbs, endpoints, record shapes, property names, vocabularies)",
+            "id": "cert-14dd15437f032d66",
+            "path": "certificates/cert-14dd15437f032d66.json",
+            "provenance": "core",
+            "verdict": "refuted"
+          },
+          {
+            "binary": "bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)",
+            "claim": "The desk-evidence filing is dated 2026-09-30",
+            "id": "cert-c9ce3cd18d39fc01",
+            "path": "certificates/cert-c9ce3cd18d39fc01.json",
+            "provenance": "source",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.evidence",
+        "id": "e.sourced",
+        "kind": "SOURCED_FROM",
+        "predictions": [],
+        "status": "certified",
+        "to": "n.company",
+        "type": "edge"
+      }
+    ],
+    "graph": "tracn.desk",
+    "mermaid": "flowchart LR\n  n_company[\"n.company<br/>company · certified\"]\n  n_claim[\"n.claim<br/>claim · refuted\"]\n  n_measure[\"n.measure<br/>measure · certified\"]\n  n_model[\"n.model<br/>model · certified\"]\n  n_evidence[\"n.evidence<br/>evidence · certified\"]\n  n_person[\"n.person<br/>person · inconclusive\"]\n  n_process[\"n.process<br/>process · certified\"]\n  n_gap[\"n.gap<br/>gap · certified\"]\n  n_company -->|STATES · certified| n_claim\n  n_company -->|GATES · certified| n_measure\n  n_evidence -->|SOURCED_FROM · certified| n_company\n  classDef st_certified fill:#7bc47f,stroke:#333,color:#111\n  classDef st_simulated fill:#7fb2e5,stroke:#333,color:#111\n  classDef st_refuted fill:#e57f7f,stroke:#333,color:#111\n  classDef st_inconclusive fill:#e5c97f,stroke:#333,color:#111\n  classDef st_generated fill:#c9a0e5,stroke:#333,color:#111\n  classDef st_none fill:#dddddd,stroke:#333,color:#111\n  class n_company st_certified\n  class n_claim st_refuted\n  class n_measure st_certified\n  class n_model st_certified\n  class n_evidence st_certified\n  class n_person st_inconclusive\n  class n_process st_certified\n  class n_gap st_certified\n  linkStyle 0 stroke:#7bc47f\n  linkStyle 1 stroke:#7bc47f\n  linkStyle 2 stroke:#7bc47f\n",
+    "metrics": {
+      "backed": 9,
+      "backed_vs_generated": 1.0,
+      "certificates_used": 12,
+      "counts": {
+        "certified": 9,
+        "generated": 0,
+        "inconclusive": 1,
+        "none": 0,
+        "refuted": 1,
+        "simulated": 0
+      },
+      "edges": 3,
+      "generated_only": 0,
+      "generated_share": 0.0,
+      "ignored_other_app": 0,
+      "nodes": 8,
+      "predictions_used": 1,
+      "rejected": 0,
+      "total_elements": 11,
+      "usefulness": 0.8181818181818182
+    },
+    "rejected": []
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-U1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every backed element has a verified non-generated certified certificate"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "tracn.desk: 9/11 ERD elements backed by certificates (usefulness 81.8%), 0 generated-only, 0 uncovered.",
+    "next_actions": [
+      "Write an intake claim for each `generated` or `none` element and run `opgrok-m1 certify`.",
+      "A `generated` element is a prediction, not a fact; do not promote it."
+    ],
+    "read_first": [
+      "docs/ARCHITECTURE_MODES.md#certificates"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2-useful-937774d8783c",
+    "latency_class": "local-compute",
+    "wall_time_us": 517,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "verified",
+        "at_us": 419,
+        "detail": "12 certs ok, 1 preds ok, 0 rejected"
+      },
+      {
+        "seq": 1,
+        "from": "verified",
+        "to": "sealed",
+        "at_us": 517,
+        "detail": "usefulness 0.8182"
+      }
+    ],
+    "counters": {
+      "elements": 11.0
+    },
+    "notes": []
+  },
+  "content_hash": "sha256:e3295e52554fee453216ae0287da6ab0687a0a2ba4235d8b03e095cf52ff7ece"
+}

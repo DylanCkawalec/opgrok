@@ -1,0 +1,106 @@
+$ bin-concept-desk trace cert-0372c0460ff0744a
+TRACE cert-0372c0460ff0744a
+  file           certificates/cert-0372c0460ff0744a.json
+  integrity      OK (certificate_id re-derived, certificate_sha256 recomputed)
+  claim          desk.c8.model-collapses — "Every desk node, including the price model, carries its collapse key (model collapses by sha256)" [rule_holds]
+  verdict        Certified   provenance Core
+  erd            tracn.desk  entities ["n.model"]  relations []
+                 graph concepts/bin-concept-desk/inputs/erd.graph.json  sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20
+  produced by    bin-concept-desk 0.1.0 (mode1)  commit a100e78262f3d66f908e8f66eba32de6db362c27-dirty  binary sha256:aad7a0f4900bcdf90053610d350b0d89629123b2f317c4fdd54c479cc94fcde8
+                 identical to the binary running this trace
+  intake         desk-intake-001  digest sha256:bc75f678864e50f7aefea50d19e6cc4c71bd633c8520e4216fb8562bc6834799  observed 2026-10-03T20:00:00Z
+  source         system app-definition:desk vcanonical  ../docs  sha256:8e033b449ce7cf6e9c9418caeed2ba35b20dc7a9d387c1b705f213b415358bff  as-of 
+  method         rule_holds.v1
+     1. erd.resolve       ok    1 ERD id(s) resolve in tracn.desk
+     2. mode2.call        ok    m2.graph.collapse 0.1.0 -> Pass sha256:f563939b70038311e120ee086dc84bd60bbe507b11341ab0148eae4dfcfe1589
+     3. verdict.compare   ok    m2.graph.collapse gave PASS, expected PASS
+     4. constraint.compare ok    expected holding {"C-CO1"}; failing {}
+  mode2 call     m2.graph.collapse 0.1.0  envelope sha256:f563939b70038311e120ee086dc84bd60bbe507b11341ab0148eae4dfcfe1589  -> envelopes/m2.graph.collapse-f563939b7003.json
+  result         {"circuit":"m2.graph.collapse","expect":"PASS","failing":[],"findings":1,"verdict":"PASS"}
+  issued         2026-10-03T20:00:00-07:00
+  sha256         sha256:ba7d3d462532f2d9f4ebafdfe0a135231817c818d9d4fd1d07336a1f61990a5c
+  run envelope   envelopes/m1.intake.certify-7e5c735e7b6b.json  sha256:7e5c735e7b6b8c8bd01c6421c9f33cbc721af08d9052fc6593e8c7dfa933ce9b
+  reproduce      bin-concept-desk certify --intake concepts/bin-concept-desk/inputs/intake.json --manifest concepts/bin-concept-desk/inputs/feeds.json --store concepts/bin-concept-desk/docs/out
+
+$ bin-concept-desk trace cert-14dd15437f032d66
+TRACE cert-14dd15437f032d66
+  file           certificates/cert-14dd15437f032d66.json
+  integrity      OK (certificate_id re-derived, certificate_sha256 recomputed)
+  claim          desk.c12.grammar-full — "The desk ERD graph conforms to the full desk grammar (kinds, verbs, endpoints, record shapes, property names, vocabularies)" [grammar_conforms]
+  verdict        Refuted   provenance Core
+  erd            tracn.desk  entities []  relations ["e.sourced"]
+                 graph concepts/bin-concept-desk/inputs/erd.graph.json  sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20
+  produced by    bin-concept-desk 0.1.0 (mode1)  commit a100e78262f3d66f908e8f66eba32de6db362c27-dirty  binary sha256:aad7a0f4900bcdf90053610d350b0d89629123b2f317c4fdd54c479cc94fcde8
+                 identical to the binary running this trace
+  intake         desk-intake-001  digest sha256:bc75f678864e50f7aefea50d19e6cc4c71bd633c8520e4216fb8562bc6834799  observed 2026-10-03T20:00:00Z
+  source         system app-definition:desk vcanonical  ../docs  sha256:8e033b449ce7cf6e9c9418caeed2ba35b20dc7a9d387c1b705f213b415358bff  as-of 
+  method         grammar_conforms.v1
+     1. erd.resolve       ok    1 ERD id(s) resolve in tracn.desk
+     2. mode2.call        ok    m2.grammar.conform 0.1.0 -> Fail sha256:e1d4816d492f2b75e99aab792ed32694a236852c340cfba8d3f487542d9fb298
+     3. constraint.check  ok    C-GR1: holds
+     4. constraint.check  ok    C-GR2: holds
+     5. constraint.check  FAIL  C-GR3: FAILS
+     6. constraint.check  ok    C-GR4: holds
+     7. constraint.check  FAIL  C-GR5: FAILS
+     8. constraint.check  ok    C-GR6: holds
+  mode2 call     m2.grammar.conform 0.1.0  envelope sha256:e1d4816d492f2b75e99aab792ed32694a236852c340cfba8d3f487542d9fb298  -> envelopes/m2.grammar.conform-e1d4816d492f.json
+  result         {"constraints":[{"constraint":"C-GR1","holds":true},{"constraint":"C-GR2","holds":true},{"constraint":"C-GR3","holds":false},{"constraint":"C-GR4","holds":true},{"constraint":"C-GR5","holds":false},{"constraint":"C-GR6","holds":true}],"findings":27}
+  issued         2026-10-03T20:00:00-07:00
+  sha256         sha256:62fd00fca4cf147de0d7881d11a8c98a0fc584d0b89718b2a869d18d58b8b410
+  run envelope   envelopes/m1.intake.certify-7e5c735e7b6b.json  sha256:7e5c735e7b6b8c8bd01c6421c9f33cbc721af08d9052fc6593e8c7dfa933ce9b
+  reproduce      bin-concept-desk certify --intake concepts/bin-concept-desk/inputs/intake.json --manifest concepts/bin-concept-desk/inputs/feeds.json --store concepts/bin-concept-desk/docs/out
+
+$ bin-concept-desk trace cert-8c4c4d0b0167018b
+TRACE cert-8c4c4d0b0167018b
+  file           certificates/cert-8c4c4d0b0167018b.json
+  integrity      OK (certificate_id re-derived, certificate_sha256 recomputed)
+  claim          desk.c5.channel-lock — "The channel-check person has a channel lock on file" [dataset_equals]
+  verdict        Inconclusive   provenance Source
+  erd            tracn.desk  entities ["n.person"]  relations []
+                 graph concepts/bin-concept-desk/inputs/erd.graph.json  sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20
+  produced by    bin-concept-desk 0.1.0 (mode1)  commit a100e78262f3d66f908e8f66eba32de6db362c27-dirty  binary sha256:aad7a0f4900bcdf90053610d350b0d89629123b2f317c4fdd54c479cc94fcde8
+                 identical to the binary running this trace
+  intake         desk-intake-001  digest sha256:bc75f678864e50f7aefea50d19e6cc4c71bd633c8520e4216fb8562bc6834799  observed 2026-10-03T20:00:00Z
+  source         dataset desk-fixture-facts v1  datasets/desk-fixture-facts.v1.csv  sha256:7814d537caff7d8989e0448184acf1f466b96583035589bfec343c7c994e1274  as-of 2026-09-30
+  method         dataset_equals.v1
+     1. erd.resolve       ok    1 ERD id(s) resolve in tracn.desk
+     2. feed.fetch        ok    desk-fixture-facts 629 bytes, pin sha256:7814d537caff7d8989e0448184acf1f466b96583035589bfec343c7c994e1274 verified
+     3. dataset.parse     ok    4 rows typed against desk-fixture-facts.row v1
+     4. dataset.match     FAIL  0 row(s) match {"attribute": "channelLock", "subject": "desk-person"}
+  result         {"matches":0,"reason":"no matching row"}
+  issued         2026-10-03T20:00:00-07:00
+  sha256         sha256:167f4a05eb4accb78ce1464821c2d86707efa31866d8d37e3ebc7b4948ebfd7a
+  run envelope   envelopes/m1.intake.certify-7e5c735e7b6b.json  sha256:7e5c735e7b6b8c8bd01c6421c9f33cbc721af08d9052fc6593e8c7dfa933ce9b
+  reproduce      bin-concept-desk certify --intake concepts/bin-concept-desk/inputs/intake.json --manifest concepts/bin-concept-desk/inputs/feeds.json --store concepts/bin-concept-desk/docs/out
+
+$ bin-concept-desk trace n.measure
+TRACE ERD element n.measure
+  certificate    cert-2b125698c102f046  Certified/Source  by bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)  certificates/cert-2b125698c102f046.json
+                 "desk-company's desk-measure for the year ended 2026-09-30 is 1,250,000 USD"
+  certificate    cert-5c93bf81f0f9edc6  Certified/Core  by bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)  certificates/cert-5c93bf81f0f9edc6.json
+                 "The desk numeral law refuses a bare numeral in claim wording that no locked measure value backs"
+  fact?          yes — backed by a verified certified certificate
+  explain more   opgrok-m1 trace <certificate-id> --store concepts/bin-concept-desk/docs/out
+
+$ bin-concept-desk trace n.gap
+TRACE ERD element n.gap
+  certificate    cert-52ab4c156f54d8e4  Certified/Core  by bin-concept-desk@0.1.0 (a100e78262f3d66f908e8f66eba32de6db362c27-dirty)  certificates/cert-52ab4c156f54d8e4.json
+                 "The desk lineup projects: the gap node is an Absence of a declared gap kind, the spine is edges, omitted ids resolve"
+  prediction     pred-831b5d20f875bd7e  GENERATED/uncertified  by opgrok-m3@0.1.0  model replay-fixture  predictions/pred-831b5d20f875bd7e.json
+  fact?          yes — backed by a verified certified certificate
+  explain more   opgrok-m1 trace <certificate-id> --store concepts/bin-concept-desk/docs/out
+
+$ bin-concept-desk trace pred-831b5d20f875bd7e   # a GENERATED prediction (uncertified), never a fact
+TRACE pred-831b5d20f875bd7e  (GENERATED — not a fact)
+  file           predictions/pred-831b5d20f875bd7e.json
+  integrity      OK
+  question       For the desk fixture room: which items are most likely on the owner's not_seen list, and is the model file likely to lock a price target?
+  erd            tracn.desk  entities ["n.gap", "n.model"]  relations []  graph sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20
+  produced by    opgrok-m3 0.1.0 (mode3)  commit a100e78262f3d66f908e8f66eba32de6db362c27-dirty  binary sha256:2b39062613a4e1f93c9d77f430a05191b4f19cf060e34b4ae6e4915c951c04e1
+  model          replay-fixture  replay=true  request sha256:f20782ace97317c582e6e3da1283f8ae8981f0feefff943d3677b7e3383c4c18  response sha256:ec957ac43a1c35337c1896ea4fae6c988a765d3f34bcdd25a4219ee75d6ebae0
+  staged in      concepts/bin-concept-desk
+  status         uncertified (provenance Generated)
+  certificates   ["cert-0372c0460ff0744a", "cert-52ab4c156f54d8e4"] back some of these ids; the prediction itself stays uncertified
+  note           GENERATED: a predicted response, not a fact. Backing requires a Mode 1 certificate.
+  note           Replayed from concepts/bin-concept-desk/inputs/m3-reply.replay.json — no xAI call was made for this record.
+

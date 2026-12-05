@@ -1,0 +1,263 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m4.concept.verify",
+  "circuit_version": "0.1.0",
+  "mode": "mode4",
+  "input_schema": {
+    "id": "m4.concept.verify.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "concept",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "baseline_app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "baseline_tree_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "manifest_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m4.concept.verify.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "ready",
+        "type": "bool",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "checks",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "docs",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "final_step",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "baseline_app": "desk",
+    "baseline_tree_sha256": "sha256:d069bab8c7be4409ddf89794d93a8f17aa6871255ec5edb823fb31317d571d34",
+    "concept": "bin-concept-cap",
+    "manifest_sha256": "sha256:eb152e99de653c8844dc632f861cf77c90b177b01bf2424fca52679ed9233950"
+  },
+  "output": {
+    "checks": [
+      {
+        "id": "P1",
+        "pass": true
+      },
+      {
+        "id": "P2",
+        "pass": true
+      },
+      {
+        "id": "P3",
+        "pass": true
+      },
+      {
+        "id": "I1",
+        "pass": true
+      },
+      {
+        "id": "I2",
+        "pass": true
+      },
+      {
+        "id": "I3",
+        "pass": true
+      },
+      {
+        "id": "I4",
+        "pass": true
+      },
+      {
+        "id": "I5",
+        "pass": true
+      },
+      {
+        "id": "Q1",
+        "pass": true
+      },
+      {
+        "id": "Q2",
+        "pass": true
+      },
+      {
+        "id": "Q3",
+        "pass": true
+      },
+      {
+        "id": "Q4",
+        "pass": true
+      },
+      {
+        "id": "Q5",
+        "pass": true
+      },
+      {
+        "id": "Q6",
+        "pass": true
+      },
+      {
+        "id": "Q7",
+        "pass": true
+      },
+      {
+        "id": "M4-RO",
+        "pass": true
+      }
+    ],
+    "docs": 51,
+    "final_step": "APPENDIX parity READY — every parity, integrity and quality check passed against the read-only APPENDIX copy. This is not PCVC Mode 4 READY. Nothing was copied to APPENDIX; the user decides.",
+    "ready": true
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-M4-P1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "baseline app resolved (declared vs nearest)"
+    },
+    {
+      "constraint_id": "C-M4-P2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every baseline doc/folder present at the same path"
+    },
+    {
+      "constraint_id": "C-M4-P3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "baseline pin in CONCEPT.json matches the baseline on disk"
+    },
+    {
+      "constraint_id": "C-M4-I1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "sha256 manifest of every doc, output, input and crate file"
+    },
+    {
+      "constraint_id": "C-M4-I2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every claim certificate and prediction verifies; certificates name the concept binary"
+    },
+    {
+      "constraint_id": "C-M4-I3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every envelope in out/ verifies (content hash + seal rules)"
+    },
+    {
+      "constraint_id": "C-M4-I4",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "concept pack verifies, tamper/ fails closed, root copies equal out/"
+    },
+    {
+      "constraint_id": "C-M4-I5",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "schema docs validate: JSON/CSV parse, instances match schemas, grammar, probe routing"
+    },
+    {
+      "constraint_id": "C-M4-Q1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "binary/schema docs beyond parity are present"
+    },
+    {
+      "constraint_id": "C-M4-Q2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "usefulness score recorded, current, and reproducible (Mode 2 recompute)"
+    },
+    {
+      "constraint_id": "C-M4-Q3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no generated-only claim is presented as a fact"
+    },
+    {
+      "constraint_id": "C-M4-Q4",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "links resolve inside the proposed doc set"
+    },
+    {
+      "constraint_id": "C-M4-Q5",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "traces recorded and every certificate indexed"
+    },
+    {
+      "constraint_id": "C-M4-Q6",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no scaffold stubs left (the concept's own content, not template text)"
+    },
+    {
+      "constraint_id": "C-M4-Q7",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "S0 Mode 2 circuits on the concept's own definition + ERD: no defect beyond the baseline app's (D-1..D-12)"
+    },
+    {
+      "constraint_id": "C-M4-M4-RO",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "baseline untouched by this run (tree hash before == after)"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "APPENDIX parity READY — every parity, integrity and quality check passed against the read-only APPENDIX copy. This is not PCVC Mode 4 READY. Nothing was copied to APPENDIX; the user decides.",
+    "next_actions": [
+      "Show READINESS.md to the user and ask whether to propose these docs for APPENDIX."
+    ],
+    "read_first": [
+      "docs/out/mode4/READINESS.md"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m4-bin-concept-cap-eb152e99de65",
+    "latency_class": "local-verify",
+    "wall_time_us": 0,
+    "transitions": [],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:f9870f328b1425bc7e43a063b48a24da78905a52b3cb4bcf852ae327f0c33619"
+}

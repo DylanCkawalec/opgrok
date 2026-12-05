@@ -1,0 +1,238 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.erd.usefulness",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.erd.usefulness.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "graph_source",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "certificates",
+        "type": "array",
+        "required": true,
+        "doc": "[{id, path, certificate_sha256}]"
+      },
+      {
+        "name": "predictions",
+        "type": "array",
+        "required": true,
+        "doc": "[{id, path, prediction_sha256}]"
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.erd.usefulness.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "graph",
+        "type": "string",
+        "required": true,
+        "doc": "app graph id"
+      },
+      {
+        "name": "metrics",
+        "type": "object",
+        "required": true,
+        "doc": "counts + usefulness ratios"
+      },
+      {
+        "name": "elements",
+        "type": "array",
+        "required": true,
+        "doc": "per node/edge status with certificate links"
+      },
+      {
+        "name": "rejected",
+        "type": "array",
+        "required": true,
+        "doc": "artifacts that failed verification or are stale"
+      },
+      {
+        "name": "mermaid",
+        "type": "string",
+        "required": true,
+        "doc": "ERD tagged certified/simulated/generated"
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "certificates": [
+      {
+        "certificate_sha256": "sha256:cacaa3ab568306a45469460bd8ee7a3f8db6496e86496064da1e637fe2f994ff",
+        "id": "cert-fcac81f32a74d7e7",
+        "path": "certificates/cert-fcac81f32a74d7e7.json"
+      }
+    ],
+    "graph_sha256": "sha256:7c8205ba4474dcc11b045c63d40e8fecdb6eff580b52ab2220fd07cdbdd1c833",
+    "graph_source": "modes/examples/oscillator/graph.json",
+    "predictions": []
+  },
+  "output": {
+    "elements": [
+      {
+        "certificates": [
+          {
+            "binary": "opgrok-m1@0.1.0 (3cc7833983224f1339bdd55b175769ba937cd8a7)",
+            "claim": "RK4 (dt=1e-3, 10k steps) stays within 1e-6 of the closed-form prediction for k=4, c=0.4",
+            "id": "cert-fcac81f32a74d7e7",
+            "path": "certificates/cert-fcac81f32a74d7e7.json",
+            "provenance": "simulated",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.system",
+        "kind": "system",
+        "predictions": [],
+        "status": "simulated",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "opgrok-m1@0.1.0 (3cc7833983224f1339bdd55b175769ba937cd8a7)",
+            "claim": "RK4 (dt=1e-3, 10k steps) stays within 1e-6 of the closed-form prediction for k=4, c=0.4",
+            "id": "cert-fcac81f32a74d7e7",
+            "path": "certificates/cert-fcac81f32a74d7e7.json",
+            "provenance": "simulated",
+            "verdict": "certified"
+          }
+        ],
+        "from": "",
+        "id": "n.prediction",
+        "kind": "prediction",
+        "predictions": [],
+        "status": "simulated",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [],
+        "from": "",
+        "id": "n.bound",
+        "kind": "bound",
+        "predictions": [],
+        "status": "none",
+        "to": "",
+        "type": "node"
+      },
+      {
+        "certificates": [
+          {
+            "binary": "opgrok-m1@0.1.0 (3cc7833983224f1339bdd55b175769ba937cd8a7)",
+            "claim": "RK4 (dt=1e-3, 10k steps) stays within 1e-6 of the closed-form prediction for k=4, c=0.4",
+            "id": "cert-fcac81f32a74d7e7",
+            "path": "certificates/cert-fcac81f32a74d7e7.json",
+            "provenance": "simulated",
+            "verdict": "certified"
+          }
+        ],
+        "from": "n.system",
+        "id": "e.predicts",
+        "kind": "PREDICTS",
+        "predictions": [],
+        "status": "simulated",
+        "to": "n.prediction",
+        "type": "edge"
+      },
+      {
+        "certificates": [],
+        "from": "n.prediction",
+        "id": "e.bounded_by",
+        "kind": "BOUNDED_BY",
+        "predictions": [],
+        "status": "none",
+        "to": "n.bound",
+        "type": "edge"
+      }
+    ],
+    "graph": "supergrok.sandbox.oscillator",
+    "mermaid": "flowchart LR\n  n_system[\"n.system<br/>system · simulated\"]\n  n_prediction[\"n.prediction<br/>prediction · simulated\"]\n  n_bound[\"n.bound<br/>bound · none\"]\n  n_system -->|PREDICTS · simulated| n_prediction\n  n_prediction -->|BOUNDED_BY · none| n_bound\n  classDef st_certified fill:#7bc47f,stroke:#333,color:#111\n  classDef st_simulated fill:#7fb2e5,stroke:#333,color:#111\n  classDef st_refuted fill:#e57f7f,stroke:#333,color:#111\n  classDef st_inconclusive fill:#e5c97f,stroke:#333,color:#111\n  classDef st_generated fill:#c9a0e5,stroke:#333,color:#111\n  classDef st_none fill:#dddddd,stroke:#333,color:#111\n  class n_system st_simulated\n  class n_prediction st_simulated\n  class n_bound st_none\n  linkStyle 0 stroke:#7fb2e5\n  linkStyle 1 stroke:#dddddd\n",
+    "metrics": {
+      "backed": 3,
+      "backed_vs_generated": 1.0,
+      "certificates_used": 1,
+      "counts": {
+        "certified": 0,
+        "generated": 0,
+        "inconclusive": 0,
+        "none": 2,
+        "refuted": 0,
+        "simulated": 3
+      },
+      "edges": 2,
+      "generated_only": 0,
+      "generated_share": 0.0,
+      "ignored_other_app": 0,
+      "nodes": 3,
+      "predictions_used": 0,
+      "rejected": 0,
+      "total_elements": 5,
+      "usefulness": 0.6
+    },
+    "rejected": []
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-U1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every backed element has a verified non-generated certified certificate"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "supergrok.sandbox.oscillator: 3/5 ERD elements backed by certificates (usefulness 60.0%), 0 generated-only, 2 uncovered.",
+    "next_actions": [
+      "Write an intake claim for each `generated` or `none` element and run `opgrok-m1 certify`.",
+      "A `generated` element is a prediction, not a fact; do not promote it."
+    ],
+    "read_first": [
+      "docs/ARCHITECTURE_MODES.md#certificates"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2-useful-7c8205ba4474",
+    "latency_class": "local-compute",
+    "wall_time_us": 686,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "verified",
+        "at_us": 461,
+        "detail": "1 certs ok, 0 preds ok, 0 rejected"
+      },
+      {
+        "seq": 1,
+        "from": "verified",
+        "to": "sealed",
+        "at_us": 686,
+        "detail": "usefulness 0.6000"
+      }
+    ],
+    "counters": {
+      "elements": 5.0
+    },
+    "notes": []
+  },
+  "content_hash": "sha256:4ff001a28626b1a55452e15f57659c57cad5fbab856669fc7a6527be1dbd7ed1"
+}

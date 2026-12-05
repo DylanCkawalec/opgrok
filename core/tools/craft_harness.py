@@ -325,7 +325,7 @@ See `WINNING_CONDITION.md`. PASS = **one binary** + **this README** + run observ
 ## Run
 
 ```bash
-# Live (needs XAI_API_KEY)
+# Live (macOS build only, owner key in the environment; Linux always runs dry)
 ./core/binaries/{slug}/bin/opgrok-{slug} --goal "{goal.replace('"', "'")}"
 
 # Dry-run

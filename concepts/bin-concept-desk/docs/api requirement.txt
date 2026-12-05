@@ -1,0 +1,12 @@
+bin-concept-desk — API requirements
+Aside from PCVC / Grok.
+
+Required (for the browser app, later)
+- SEC EDGAR data.sec.gov company facts and submissions. Free. No key. 10 requests per second. Descriptive User-Agent. pcvc lookup: returns a Draft pointer; the owner locks it.
+
+On Linux today
+- None. The binary reads a sha256-pinned fixture (inputs/feeds.json). No network, no xAI.
+
+Not required
+- A price, quote, or estimate API. A price target without a model file stays Absence.
+- An AI API for any saved answer. Mode 3 is structure only on Linux; a live call exists only in a macOS build.

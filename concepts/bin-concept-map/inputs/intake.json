@@ -1,0 +1,601 @@
+{
+  "spec": "supergrok-tracn.intake.v1",
+  "intake_id": "map-intake-001",
+  "observed_at": "2026-10-03T20:00:00Z",
+  "graph": "erd.graph.json",
+  "claims": [
+    {
+      "claim_id": "map.c01.arlo-lane",
+      "text": "Arlo Routeworks is placed in lane routing on the 2026-09-30 map",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.pl.arlo"
+      ],
+      "relation_ids": [
+        "e.pl.arlo.lane"
+      ],
+      "feed": "map-placements",
+      "params": {
+        "match": {
+          "subject": "arlo",
+          "attribute": "placement.lane",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "routing"
+      }
+    },
+    {
+      "claim_id": "map.c02.tessel-saved",
+      "text": "Tessel Data's placement passes the source gate (Saved)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.pl.tessel"
+      ],
+      "relation_ids": [
+        "e.pl.tessel.src"
+      ],
+      "feed": "map-derived",
+      "params": {
+        "match": {
+          "subject": "tessel",
+          "attribute": "gate.trust",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "Saved"
+      }
+    },
+    {
+      "claim_id": "map.c03.quillon-draft",
+      "text": "Quillon Freight has no pinned source, so its placement stays Draft",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.pl.quillon"
+      ],
+      "relation_ids": [],
+      "feed": "map-derived",
+      "params": {
+        "match": {
+          "subject": "quillon",
+          "attribute": "gate.reason",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "no_source"
+      }
+    },
+    {
+      "claim_id": "map.c04.gorse-draft",
+      "text": "Gorse Logistics' source was fetched after the cut-off, so its placement stays Draft",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.pl.gorse"
+      ],
+      "relation_ids": [],
+      "feed": "map-derived",
+      "params": {
+        "match": {
+          "subject": "gorse",
+          "attribute": "gate.reason",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "fetched_after_cutoff"
+      }
+    },
+    {
+      "claim_id": "map.c05.tessel-moved",
+      "text": "Tessel Data moved from visibility to routing since the 2026-06-30 sealed map",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.chg.tessel"
+      ],
+      "relation_ids": [
+        "e.chg.tessel"
+      ],
+      "feed": "map-derived",
+      "params": {
+        "match": {
+          "subject": "tessel",
+          "attribute": "diff.change",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "moved"
+      }
+    },
+    {
+      "claim_id": "map.c06.fennick-added",
+      "text": "Fennick Returns was added since the 2026-06-30 sealed map",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.chg.fennick"
+      ],
+      "relation_ids": [
+        "e.chg.fennick"
+      ],
+      "feed": "map-derived",
+      "params": {
+        "match": {
+          "subject": "fennick",
+          "attribute": "diff.change",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "added"
+      }
+    },
+    {
+      "claim_id": "map.c07.orbin-removed",
+      "text": "Orbin Labs was removed since the 2026-06-30 sealed map",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.chg.orbin"
+      ],
+      "relation_ids": [
+        "e.chg.orbin"
+      ],
+      "feed": "map-derived",
+      "params": {
+        "match": {
+          "subject": "orbin",
+          "attribute": "diff.change",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "removed"
+      }
+    },
+    {
+      "claim_id": "map.c08.prev-hash",
+      "text": "The previous sealed map's content hash is the pinned export's sha256",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.prev"
+      ],
+      "relation_ids": [],
+      "feed": "map-derived",
+      "params": {
+        "match": {
+          "subject": "map.prev",
+          "attribute": "prev.content_hash",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "sha256:f9958f2c8c9c45b3d9c650b5990ff6a79e308adc8b7887f20062c221827f8a8d"
+      }
+    },
+    {
+      "claim_id": "map.c09.compliance-gap",
+      "text": "Lane compliance has no Saved placement and prints as Absence no_company_found",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.gap.compliance"
+      ],
+      "relation_ids": [
+        "e.gap.compliance"
+      ],
+      "feed": "map-derived",
+      "params": {
+        "match": {
+          "subject": "lane.compliance",
+          "attribute": "absence.code",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "no_company_found"
+      }
+    },
+    {
+      "claim_id": "map.c10.imports-draft",
+      "text": "No vendor list import became Saved (none of the three)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.imp.01",
+        "n.imp.02",
+        "n.imp.03"
+      ],
+      "relation_ids": [],
+      "feed": "map-derived",
+      "params": {
+        "match": {
+          "subject": "imports",
+          "attribute": "imports.saved",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "0"
+      }
+    },
+    {
+      "claim_id": "map.c11.import-conflict",
+      "text": "The CB Insights row for Tessel Data contradicts its Saved placement",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.imp.01"
+      ],
+      "relation_ids": [
+        "e.imp.01"
+      ],
+      "feed": "map-derived",
+      "params": {
+        "match": {
+          "subject": "imp.01",
+          "attribute": "import.match",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "contradicts"
+      }
+    },
+    {
+      "claim_id": "map.c12.desk-contradicts",
+      "text": "The Desk lock on Cindra Track contradicts its Saved placement",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.x.desk.cindra"
+      ],
+      "relation_ids": [
+        "e.x.desk.cindra"
+      ],
+      "feed": "map-derived",
+      "params": {
+        "match": {
+          "subject": "cindra",
+          "attribute": "reconcile.desk",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "contradicts"
+      }
+    },
+    {
+      "claim_id": "map.c13.dispute-reconciles",
+      "text": "The Dispute finding on Dovetail POD reconciles with its placement",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.x.dispute.dovetail"
+      ],
+      "relation_ids": [
+        "e.x.dispute.dovetail"
+      ],
+      "feed": "map-derived",
+      "params": {
+        "match": {
+          "subject": "dovetail",
+          "attribute": "reconcile.dispute",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "reconciles"
+      }
+    },
+    {
+      "claim_id": "map.c14.ack-cindra",
+      "text": "The owner acknowledged the Cindra Track contradiction",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.pl.cindra"
+      ],
+      "relation_ids": [
+        "e.x.desk.cindra"
+      ],
+      "feed": "map-room-notes",
+      "params": {
+        "match": {
+          "subject": "cindra",
+          "attribute": "note.ack",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "acknowledged by full_owner"
+      }
+    },
+    {
+      "claim_id": "map.c15.overlay-isolated",
+      "text": "The shared map bytes are equal with and without the private overlay",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "feed": "map-derived",
+      "params": {
+        "match": {
+          "subject": "overlay",
+          "attribute": "overlay.shared_bytes_equal",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "true"
+      }
+    },
+    {
+      "claim_id": "map.c16.pptx-slides",
+      "text": "The PPTX export has one slide per lane plus a gaps slide (six)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "feed": "map-derived",
+      "params": {
+        "match": {
+          "subject": "export",
+          "attribute": "pptx.slides",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "6"
+      }
+    },
+    {
+      "claim_id": "map.c17.pptx-deterministic",
+      "text": "Rendering the PPTX twice gives the same bytes",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "feed": "map-derived",
+      "params": {
+        "match": {
+          "subject": "export",
+          "attribute": "pptx.deterministic",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "true"
+      }
+    },
+    {
+      "claim_id": "map.c18.tessel-visibility",
+      "text": "Tessel Data is in lane visibility on the 2026-09-30 map (the CB Insights category)",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.pl.tessel"
+      ],
+      "relation_ids": [
+        "e.imp.01"
+      ],
+      "feed": "map-placements",
+      "params": {
+        "match": {
+          "subject": "tessel",
+          "attribute": "placement.lane",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "visibility"
+      }
+    },
+    {
+      "claim_id": "map.c19.ivo-source",
+      "text": "Ivo Parcel (PitchBook list) has a pinned source",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.co.ivo"
+      ],
+      "relation_ids": [
+        "e.imp.02"
+      ],
+      "feed": "map-placements",
+      "params": {
+        "match": {
+          "subject": "ivo",
+          "attribute": "placement.source_sha256",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "sha256"
+      }
+    },
+    {
+      "claim_id": "map.c20.graph-sound",
+      "text": "The shared map graph is structurally sound",
+      "kind": "graph_structure",
+      "entity_ids": [
+        "n.market"
+      ],
+      "relation_ids": [
+        "e.gates"
+      ],
+      "params": {
+        "require": []
+      }
+    },
+    {
+      "claim_id": "map.c21.cutoff-holds",
+      "text": "Nothing locked on the map is dated after the cut-off",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.cutoff.gate",
+        "docs": "../docs",
+        "app": "map",
+        "expect": "PASS",
+        "constraints": [
+          "C-CU1",
+          "C-CU2",
+          "C-CU3"
+        ]
+      }
+    },
+    {
+      "claim_id": "map.c22.cutoff-refuses",
+      "text": "A Saved placement fetched after the cut-off is refused",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.pl.gorse"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.cutoff.gate",
+        "docs": "../docs",
+        "app": "map",
+        "expect": "FAIL",
+        "constraints": [
+          "C-CU2"
+        ],
+        "graph": "fixtures/saved-after-cutoff.graph.json"
+      }
+    },
+    {
+      "claim_id": "map.c23.overlay-leak-refused",
+      "text": "An overlay holding written into the shared map is refused",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.ban.scan",
+        "docs": "../docs",
+        "app": "map",
+        "expect": "FAIL",
+        "constraints": [
+          "C-BN2"
+        ],
+        "graph": "fixtures/overlay-leak.graph.json"
+      }
+    },
+    {
+      "claim_id": "map.c24.lineup-projects",
+      "text": "The printed lineup projects (no Draft printed)",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.gap.compliance"
+      ],
+      "relation_ids": [
+        "e.gap.compliance"
+      ],
+      "params": {
+        "circuit": "m2.lineup.project",
+        "docs": "../docs",
+        "app": "map",
+        "expect": "PASS",
+        "constraints": []
+      }
+    },
+    {
+      "claim_id": "map.c25.grammar-full",
+      "text": "The shared map speaks the Map grammar",
+      "kind": "grammar_conforms",
+      "entity_ids": [],
+      "relation_ids": [
+        "e.pl.arlo.lane"
+      ],
+      "params": {
+        "docs": "../docs",
+        "app": "map",
+        "require": []
+      }
+    },
+    {
+      "claim_id": "map.c26.saved-count",
+      "text": "Six placements are Saved on the 2026-09-30 map",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "feed": "map-derived",
+      "params": {
+        "match": {
+          "subject": "map",
+          "attribute": "map.saved_placements",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "6"
+      }
+    },
+    {
+      "claim_id": "map.c27.audience",
+      "text": "The sealed map's audience is market_intel_subscribers",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "feed": "map-room-notes",
+      "params": {
+        "match": {
+          "subject": "map",
+          "attribute": "note.audience",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "market_intel_subscribers"
+      }
+    },
+    {
+      "claim_id": "map.c28.taxonomy-lock",
+      "text": "The lane taxonomy is locked by full_owner",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.lane.routing"
+      ],
+      "relation_ids": [
+        "e.part.routing"
+      ],
+      "feed": "map-room-notes",
+      "params": {
+        "match": {
+          "subject": "map",
+          "attribute": "note.taxonomy_lock",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "locked by full_owner"
+      }
+    },
+    {
+      "claim_id": "map.c29.fennick-source",
+      "text": "Fennick Returns' source hash matches its pinned snapshot",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.pl.fennick",
+        "n.src.fennick"
+      ],
+      "relation_ids": [
+        "e.pl.fennick.src"
+      ],
+      "feed": "map-derived",
+      "params": {
+        "match": {
+          "subject": "fennick",
+          "attribute": "gate.source_match",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "true"
+      }
+    },
+    {
+      "claim_id": "map.c30.arlo-url",
+      "text": "Arlo Routeworks' source was fetched from its product page",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.src.arlo"
+      ],
+      "relation_ids": [
+        "e.pl.arlo.src"
+      ],
+      "feed": "map-placements",
+      "params": {
+        "match": {
+          "subject": "arlo",
+          "attribute": "placement.url",
+          "period": "map 2026-09-30"
+        },
+        "field": "value",
+        "expected": "https://arlo.example/product"
+      }
+    }
+  ]
+}

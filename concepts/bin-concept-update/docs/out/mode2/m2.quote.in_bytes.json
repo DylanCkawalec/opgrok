@@ -1,0 +1,243 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.quote.in_bytes",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.quote.in_bytes.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app_definition",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "local_bytes",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "source_pack_items_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.quote.in_bytes.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "local_sources",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "quotes",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app_definition": {
+      "app": "update",
+      "definition_sha256": "sha256:c8b7e1ff3ad16126e29b0b7d5beaeed1ffd21d11d946cae1fb52fde13ed455c6",
+      "files": {
+        "api requirement.txt": "sha256:bb758b5c7997350c53cbb896c923bff5c71f1eb8ac25f91d981f9430b35e2fb4",
+        "schemas/bans.json": "sha256:b5986c13f24ff750295584efba9864c5ddad475acb5b2333672d0b2af27dad3c",
+        "schemas/entities.csv": "sha256:4227a3b3e8eb5b9176e226cb107d2e222efd756ecfb3687607e07cf7e83b57e9",
+        "schemas/graph.schema.json": "sha256:4609f10c65068ebfa499df8ebb378bf04990dd3c8647f0fc9b70366907078cf9",
+        "schemas/guide.catalog.json": "sha256:e0fdada455cdde057af916e7a56a11077e854fe448d918920ecef13ba8126745",
+        "schemas/packet-schema.json": "sha256:62f9e863b349939bd5f490e7077e66f0c73db0ffe821f64fdb3790cfd3f36b93",
+        "schemas/probes.catalog.json": "sha256:ad1c4d5ee986b82afaa679a99419b5181d71abb5f92250553fdcfdb3abe76ec2",
+        "schemas/relations.catalog.csv": "sha256:14da60215d5dd38f05cae8becf2af6c4d5c66128cb0165e49df7cc0947a37aa5",
+        "schemas/slots.catalog.csv": "sha256:26f593c0e589afc675b01bb31d8a72b9f91fcd559716b22a49e0284591e1cd0a"
+      },
+      "kinds": 14,
+      "probes": 41,
+      "profile": "canonical",
+      "relations": 25,
+      "slots": 28
+    },
+    "graph": {
+      "sha256": "sha256:1d66330c3b4d4150f5039b376e164448fc4521312d3779a70320c06c0abf8e88",
+      "source": "../inputs/erd.graph.json"
+    },
+    "local_bytes": [
+      "sha256:14e4d63722815af0e8e54730cec3b631cd2d3296bc5bcbcf2a093a64297d9d43"
+    ],
+    "source_pack_items_sha256": "sha256:221473662d0ee82f24b26d4509fbe7ae6ed4e719a3e93b7d021f12d025589a00"
+  },
+  "output": {
+    "app": "update",
+    "findings": [
+      {
+        "enforced": false,
+        "item": "ferrow-ledger (ferrow-ledger.v1.csv): preview is not the file bytes (133 vs 7155 bytes recorded)",
+        "rule": "C-QB.PACK"
+      },
+      {
+        "enforced": false,
+        "item": "ferrow-update-draft (ferrow-update-draft-2026-Q3.v1.csv): preview is not the file bytes (117 vs 1045 bytes recorded)",
+        "rule": "C-QB.PACK"
+      },
+      {
+        "enforced": false,
+        "item": "ferrow-sealed-update-q2 (ferrow-sealed-update-2026-Q2.v1.csv): preview is not the file bytes (90 vs 997 bytes recorded)",
+        "rule": "C-QB.PACK"
+      },
+      {
+        "enforced": false,
+        "item": "ferrow-vdr-packet (ferrow-vdr-packet-2026-03-31.v1.csv): preview is not the file bytes (129 vs 2673 bytes recorded)",
+        "rule": "C-QB.PACK"
+      },
+      {
+        "enforced": false,
+        "item": "ferrow-vdr-deal-artifact (ferrow-vdr-deal-artifact.json): preview is not the file bytes (86 vs 1689 bytes recorded)",
+        "rule": "C-QB.PACK"
+      },
+      {
+        "enforced": false,
+        "item": "ferrow-update-packet-2026-Q2 (ferrow-update-packet-2026-Q2.json): preview is not the file bytes (53 vs 694 bytes recorded)",
+        "rule": "C-QB.PACK"
+      },
+      {
+        "enforced": false,
+        "item": "owner-note (owner-note.md): preview is not the file bytes (58 vs 1072 bytes recorded)",
+        "rule": "C-QB.PACK"
+      },
+      {
+        "enforced": false,
+        "item": "erd (erd.graph.json): preview is not the file bytes (68 vs 40292 bytes recorded)",
+        "rule": "C-QB.PACK"
+      }
+    ],
+    "local_sources": 1,
+    "quotes": 2,
+    "rules": [
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-QB1",
+        "items": [],
+        "what": "every quote's cited bytes are local and match their pin"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-QB2",
+        "items": [],
+        "what": "every quote occurs verbatim in its cited bytes"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-QB3",
+        "items": [],
+        "what": "quoteHash = sha256(quote UTF-8 bytes)"
+      },
+      {
+        "enforced": false,
+        "holds": false,
+        "id": "C-QB.PACK",
+        "items": [
+          "ferrow-ledger (ferrow-ledger.v1.csv): preview is not the file bytes (133 vs 7155 bytes recorded)",
+          "ferrow-update-draft (ferrow-update-draft-2026-Q3.v1.csv): preview is not the file bytes (117 vs 1045 bytes recorded)",
+          "ferrow-sealed-update-q2 (ferrow-sealed-update-2026-Q2.v1.csv): preview is not the file bytes (90 vs 997 bytes recorded)",
+          "ferrow-vdr-packet (ferrow-vdr-packet-2026-03-31.v1.csv): preview is not the file bytes (129 vs 2673 bytes recorded)",
+          "ferrow-vdr-deal-artifact (ferrow-vdr-deal-artifact.json): preview is not the file bytes (86 vs 1689 bytes recorded)",
+          "ferrow-update-packet-2026-Q2 (ferrow-update-packet-2026-Q2.json): preview is not the file bytes (53 vs 694 bytes recorded)",
+          "owner-note (owner-note.md): preview is not the file bytes (58 vs 1072 bytes recorded)",
+          "erd (erd.graph.json): preview is not the file bytes (68 vs 40292 bytes recorded)"
+        ],
+        "what": "source-pack items reproducible from local bytes"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-QB1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every quote's cited bytes are local and match their pin"
+    },
+    {
+      "constraint_id": "C-QB2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every quote occurs verbatim in its cited bytes"
+    },
+    {
+      "constraint_id": "C-QB3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "quoteHash = sha256(quote UTF-8 bytes)"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "../inputs/erd.graph.json: 2 quotes against 1 local byte sources.",
+    "next_actions": [],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2quoteinbytes"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.quote.in_bytes-82765f1c8841",
+    "latency_class": "local-compute",
+    "wall_time_us": 941,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 939,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 941,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:777d2427fd102bf1adfec631af1a7eab55fb1dbdc4ac443db378af18246e4a7b"
+}

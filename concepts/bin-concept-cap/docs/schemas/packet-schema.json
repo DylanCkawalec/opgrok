@@ -1,0 +1,153 @@
+{
+  "coreQuestion": "Who owns what, fully diluted, as of the cutoff, and which uploaded figures disagree?",
+  "note": "SYNTHETIC. A future server hashes this file the way the VDR server hashes its packet. bin-concept-cap binds it into CERTIFICATE.json (packetSchemaHash).",
+  "packetSchemaId": "tracn.cap.face",
+  "questionCount": 18,
+  "requiredQuestionCount": 10,
+  "room": "Cap table",
+  "sections": [
+    "OWNERSHIP PER HOLDING",
+    "PREFERENCE STACK",
+    "OTHER FACTS",
+    "CONTRADICTIONS",
+    "NEEDS EVIDENCE / ABSENCE",
+    "RECONCILIATION",
+    "OTHER CERTIFIED CHECKS",
+    "FLAGS",
+    "SCENARIO"
+  ],
+  "slots": [
+    {
+      "completeWhen": "asOf on company, every Saved figure dated on or before it",
+      "entities": "company",
+      "id": "slot.00_root.as_of",
+      "module": "00_root",
+      "n": 1,
+      "name": "As-of date",
+      "property": "asOf on company, every Saved figure dated on or before it",
+      "relation": "SOURCED_FROM",
+      "required": true
+    },
+    {
+      "completeWhen": "cutoff on the room; no locked element dated after it",
+      "entities": "company",
+      "id": "slot.00_root.cutoff",
+      "module": "00_root",
+      "n": 2,
+      "name": "Evidence cutoff",
+      "property": "cutoff on the room; no locked element dated after it",
+      "relation": "SOURCED_FROM",
+      "required": true
+    },
+    {
+      "completeWhen": "every holding row SOURCED_FROM an owner document with sha256",
+      "entities": "holding",
+      "id": "slot.01_ledger.holdings",
+      "module": "01_ledger",
+      "n": 3,
+      "name": "Ledger holdings",
+      "property": "every holding row SOURCED_FROM an owner document with sha256",
+      "relation": "SOURCED_FROM",
+      "required": true
+    },
+    {
+      "completeWhen": "a row that disagrees with its signed notice is superseded by the owner, dated",
+      "entities": "holding",
+      "id": "slot.01_ledger.exercise",
+      "module": "01_ledger",
+      "n": 4,
+      "name": "Exercise rows",
+      "property": "a row that disagrees with its signed notice is superseded by the owner, dated",
+      "relation": "SUPERSEDES",
+      "required": true
+    },
+    {
+      "completeWhen": "reserved = outstanding + exercised + available (cap.pool.identity)",
+      "entities": "pool",
+      "id": "slot.02_plan.pool",
+      "module": "02_plan",
+      "n": 5,
+      "name": "Equity plan pool",
+      "property": "reserved = outstanding + exercised + available (cap.pool.identity)",
+      "relation": "SOURCED_FROM",
+      "required": true
+    },
+    {
+      "completeWhen": "every grant APPROVED_BY a board consent, or a typed Absence",
+      "entities": "grant",
+      "id": "slot.02_plan.grants",
+      "module": "02_plan",
+      "n": 6,
+      "name": "Grants and approvals",
+      "property": "every grant APPROVED_BY a board consent, or a typed Absence",
+      "relation": "APPROVED_BY",
+      "required": true
+    },
+    {
+      "completeWhen": "every grant PRICED_UNDER the 409A in effect on its grant date",
+      "entities": "valuation",
+      "id": "slot.02_plan.valuation",
+      "module": "02_plan",
+      "n": 7,
+      "name": "409A in effect",
+      "property": "every grant PRICED_UNDER the 409A in effect on its grant date",
+      "relation": "PRICED_UNDER",
+      "required": true
+    },
+    {
+      "completeWhen": "purchase amount, cap, discount and status from the instrument documents",
+      "entities": "instrument",
+      "id": "slot.03_instruments.safes_notes",
+      "module": "03_instruments",
+      "n": 8,
+      "name": "SAFEs and notes",
+      "property": "purchase amount, cap, discount and status from the instrument documents",
+      "relation": "SOURCED_FROM",
+      "required": true
+    },
+    {
+      "completeWhen": "each class's preference from the charter, or Needs evidence",
+      "entities": "security_class",
+      "id": "slot.03_instruments.preferences",
+      "module": "03_instruments",
+      "n": 9,
+      "name": "Preference stack",
+      "property": "each class's preference from the charter, or Needs evidence",
+      "relation": "RANKS_ABOVE",
+      "required": true
+    },
+    {
+      "completeWhen": "FD = issued + outstanding options + unissued pool; only cap.fd.compute writes it",
+      "entities": "company",
+      "id": "slot.04_fd.fully_diluted",
+      "module": "04_fd",
+      "n": 10,
+      "name": "Fully diluted count",
+      "property": "FD = issued + outstanding options + unissued pool; only cap.fd.compute writes it",
+      "relation": "HOLDS",
+      "required": true
+    },
+    {
+      "completeWhen": "any uploaded FD that disagrees is shown as CONTRADICTS, never averaged",
+      "entities": "statement",
+      "id": "slot.04_fd.statements",
+      "module": "04_fd",
+      "n": 11,
+      "name": "Uploaded cap table",
+      "property": "any uploaded FD that disagrees is shown as CONTRADICTS, never averaged",
+      "relation": "CONTRADICTS",
+      "required": false
+    },
+    {
+      "completeWhen": "Draft until the owner locks it; profile-only; nothing converts silently",
+      "entities": "scenario",
+      "id": "slot.05_scenario.conversion",
+      "module": "05_scenario",
+      "n": 12,
+      "name": "Conversion scenario",
+      "property": "Draft until the owner locks it; profile-only; nothing converts silently",
+      "relation": "MODELED_IN",
+      "required": false
+    }
+  ]
+}

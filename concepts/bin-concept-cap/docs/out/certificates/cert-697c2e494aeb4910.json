@@ -1,0 +1,88 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-697c2e494aeb4910",
+  "claim": {
+    "claim_id": "cap.c90.numerals",
+    "text": "Every figure in Cap's letter lines binds to a locked node value",
+    "kind": "rule_holds"
+  },
+  "erd": {
+    "graph": "tracn.cap",
+    "graph_source": "concepts/bin-concept-cap/inputs/erd.graph.json",
+    "graph_sha256": "sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242",
+    "entity_ids": [
+      "n.pk.cap"
+    ],
+    "relation_ids": []
+  },
+  "intake": {
+    "intake_id": "cap-intake-ferrow-2026-09-30",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:dbe74d9d8ecf288864d3e6880c9273a817630d4307dfcbfd62a8aa9362dc7fa6"
+  },
+  "source": {
+    "kind": "system",
+    "id": "app-definition:cap",
+    "uri": "../docs",
+    "version": "canonical",
+    "sha256": "sha256:59b512b6ded3885d0c34db5e107feb1214e0247ad7c68fd02ac71aa583962199"
+  },
+  "binary": {
+    "name": "bin-concept-cap",
+    "version": "0.0.1",
+    "mode": "mode1",
+    "git_commit": "dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585",
+    "content_hash": "sha256:d58e84f3fcd056f3b523e8ceb05da425dc0bdef497222ebca81d3ba5ae5b6d7e"
+  },
+  "method": {
+    "id": "rule_holds.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "1 ERD id(s) resolve in tracn.cap",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "mode2.call",
+        "detail": "m2.numerals.scan 0.1.0 -> Pass sha256:f42b3db89ae40091d14bdbc7a9e1222180b7f95e6083466fb0f8fbf0c62db865",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "verdict.compare",
+        "detail": "m2.numerals.scan gave PASS, expected PASS",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "constraint.compare",
+        "detail": "expected holding {\"C-NU1\", \"C-NU2\", \"C-NU3\"}; failing {}",
+        "ok": true
+      }
+    ],
+    "mode2_calls": [
+      {
+        "circuit_id": "m2.numerals.scan",
+        "circuit_version": "0.1.0",
+        "envelope_hash": "sha256:f42b3db89ae40091d14bdbc7a9e1222180b7f95e6083466fb0f8fbf0c62db865"
+      }
+    ]
+  },
+  "result": {
+    "circuit": "m2.numerals.scan",
+    "expect": "PASS",
+    "failing": [],
+    "findings": 0,
+    "verdict": "PASS"
+  },
+  "verdict": "certified",
+  "provenance": "core",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T20:00:00Z",
+    "source_as_of": ""
+  },
+  "certificate_sha256": "sha256:20dfbe7313ae157a5dfee50cd82bd27a10e8f17f6c2ed92fd5456900122d4a67"
+}

@@ -1,0 +1,249 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "update.kpi.stated_check",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "update.kpi.stated_check.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "subject",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "current",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rows",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "update.kpi.stated_check.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "rows",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "any",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "current": "2026-09",
+    "rows": [
+      [
+        "stated.arr",
+        "2026-09",
+        "USD",
+        "1960800"
+      ],
+      [
+        "stated.burn",
+        "2026-09",
+        "USD",
+        "303033"
+      ],
+      [
+        "stated.cash",
+        "2026-09",
+        "USD",
+        "4802900"
+      ],
+      [
+        "stated.customers",
+        "2026-09",
+        "count",
+        "67"
+      ],
+      [
+        "stated.growth",
+        "2026-09",
+        "pct",
+        "5.4"
+      ],
+      [
+        "stated.headcount",
+        "2026-09",
+        "count",
+        "22"
+      ],
+      [
+        "stated.mrr",
+        "2026-09",
+        "USD",
+        "163400"
+      ],
+      [
+        "stated.revenue",
+        "2026-09",
+        "USD",
+        "167300"
+      ],
+      [
+        "stated.runway",
+        "2026-09",
+        "months",
+        "15.8"
+      ]
+    ],
+    "subject": "ferrow-systems"
+  },
+  "output": {
+    "findings": [],
+    "rows": [
+      [
+        "check.stated.arr",
+        "2026-09",
+        "status",
+        "match"
+      ],
+      [
+        "check.stated.arr.delta",
+        "2026-09",
+        "USD",
+        "0"
+      ],
+      [
+        "check.stated.burn",
+        "2026-09",
+        "status",
+        "match"
+      ],
+      [
+        "check.stated.burn.delta",
+        "2026-09",
+        "USD",
+        "0"
+      ],
+      [
+        "check.stated.cash",
+        "2026-09",
+        "status",
+        "match"
+      ],
+      [
+        "check.stated.cash.delta",
+        "2026-09",
+        "USD",
+        "0"
+      ],
+      [
+        "check.stated.customers",
+        "2026-09",
+        "status",
+        "match"
+      ],
+      [
+        "check.stated.customers.delta",
+        "2026-09",
+        "count",
+        "0"
+      ],
+      [
+        "check.stated.growth",
+        "2026-09",
+        "status",
+        "match"
+      ],
+      [
+        "check.stated.growth.delta",
+        "2026-09",
+        "pct",
+        "0.0"
+      ],
+      [
+        "check.stated.headcount",
+        "2026-09",
+        "status",
+        "match"
+      ],
+      [
+        "check.stated.headcount.delta",
+        "2026-09",
+        "count",
+        "0"
+      ],
+      [
+        "check.stated.mrr",
+        "2026-09",
+        "status",
+        "match"
+      ],
+      [
+        "check.stated.mrr.delta",
+        "2026-09",
+        "USD",
+        "0"
+      ],
+      [
+        "check.stated.revenue",
+        "2026-09",
+        "status",
+        "match"
+      ],
+      [
+        "check.stated.revenue.delta",
+        "2026-09",
+        "USD",
+        "0"
+      ],
+      [
+        "check.stated.runway",
+        "2026-09",
+        "status",
+        "match"
+      ],
+      [
+        "check.stated.runway.delta",
+        "2026-09",
+        "months",
+        "0.0"
+      ]
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-UK5",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "reported and ledger figures both kept; delta = ledger - reported exactly; no averaged value"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "stated figures vs the ledger-derived figure for the same period: 0 finding(s). A mismatch becomes a CONTRADICTS edge; it is never silently edited.",
+    "next_actions": [],
+    "read_first": [
+      "concepts/bin-concept-update/docs/schemas/BINARY.md"
+    ]
+  },
+  "telemetry": {
+    "run_id": "update.kpi.stated_check-ferrow-systems-2026-09",
+    "latency_class": "local-compute",
+    "wall_time_us": 0,
+    "transitions": [],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:0434e0d49d5a0c089fd47e6812862031d246ac8823084540b4a5d05ded934bd7"
+}

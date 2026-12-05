@@ -1,0 +1,29 @@
+n,slot_id,module,prompt,input_kind,required_entities,sufficient_relations,default_pcvc,required,complete_when
+1,slot.01_company.issuer,01_company,Company,text,company,REPORTS,never,true,issuerId on company via REPORTS
+2,slot.02_period.period,02_period,Period,period,period,REPORTS,never,true,periodId on period via REPORTS
+3,slot.03_cadence.cadence,03_cadence,Cadence,enum,process,GATES,never,true,cadence on process via GATES (monthly | quarterly)
+4,slot.04_cutoff.cutoff,04_cutoff,Cut-off,date,process,GATES,never,true,cutoff on process via GATES
+5,slot.05_audience.audience,05_audience,Audience,enum,process,GATES,never,true,audience on process (investors_of_record | lp_rollup)
+6,slot.06_mrr.mrr,06_kpi_core,MRR at period end,money,kpi,SOURCED_FROM,never,true,kpi mrr Saved via SOURCED_FROM billing export
+7,slot.07_arr.arr,06_kpi_core,ARR (12 x MRR),money,kpi,DERIVED_FROM,never,true,kpi arr Saved via DERIVED_FROM mrr
+8,slot.08_revenue.revenue,06_kpi_core,Revenue for the period,money,kpi,SOURCED_FROM,never,true,kpi revenue Saved via SOURCED_FROM GL close
+9,slot.09_growth.growth,06_kpi_core,"MRR growth (QoQ, or MoM in a monthly room)",percent,kpi,DERIVED_FROM,never,false,kpi growth Saved via DERIVED_FROM mrr (two periods) or absenceCode no_prior_period
+10,slot.10_cash.cash,07_cash,Bank cash at period end,money,kpi,SOURCED_FROM,never,true,kpi cash Saved via SOURCED_FROM bank statement
+11,slot.11_burn.burn,07_cash,Net burn (T3M mean),money,kpi,SOURCED_FROM,never,true,kpi burn Saved via SOURCED_FROM bank flows; definition printed
+12,slot.12_runway.runway,07_cash,Runway (months),months,kpi,DERIVED_FROM,never,true,"kpi runway Saved via DERIVED_FROM cash and burn, or absenceCode default_alive"
+13,slot.13_rollforward.rollforward,07_cash,Cash roll-forward ties,check,kpi,ROLLS_FORWARD,never,true,ROLLS_FORWARD current cash -> prior cash with zero residual
+14,slot.14_headcount.headcount,08_team,Headcount,count,kpi,SOURCED_FROM,never,true,kpi headcount Saved via SOURCED_FROM HRIS export
+15,slot.15_customers.customers,08_team,Customers,count,kpi,SOURCED_FROM,never,false,"kpi customers Saved via SOURCED_FROM CRM export, or Needs evidence on the gap shelf"
+16,slot.16_nrr.nrr,08_team,Net revenue retention,percent,kpi,MEASURED_IN,never,false,kpi nrr Saved or absenceCode not_tracked
+17,slot.17_prior.reconcile,09_reconcile,Reconciliation to the last sealed update,check,packet,RECONCILES|CONTRADICTS,never,true,every sealed prior KPI RECONCILES or CONTRADICTS its restated ledger figure
+18,slot.18_vdr.reconcile,09_reconcile,Reconciliation to the VDR packet,check,packet,RECONCILES|CONTRADICTS,never,true,every VDR KPI RECONCILES or CONTRADICTS the ledger at the VDR as-of
+19,slot.19_conflicts.acknowledged,09_reconcile,Every contradiction acknowledged,check,kpi,CONTRADICTS,never,true,every CONTRADICTS edge carries an owner acknowledgement; both figures print
+20,slot.20_milestones.milestones,10_story,Key milestones,list,milestone,OCCURRED_IN,never,false,milestone date on milestone via OCCURRED_IN
+21,slot.21_asks.intro,11_asks,Ask: introductions,text,ask,ASKS,never,false,ask type intro via ASKS
+22,slot.22_asks.hire,11_asks,Ask: hires,text,ask,ASKS,never,false,ask type hire via ASKS
+23,slot.23_asks.help,11_asks,Ask: help,text,ask,ASKS,never,false,ask type help via ASKS
+24,slot.24_narrative.highlights,10_story,Highlights (prose),prose,narrative,CITES,pcvc_generative,false,sentences pass numerals.scan: every figure quotes a cited Saved node
+25,slot.25_narrative.lowlights,10_story,Lowlights (prose),prose,narrative,CITES,pcvc_generative,false,sentences pass numerals.scan: every figure quotes a cited Saved node
+26,slot.26_questions.questions,12_questions,Investor questions,list,question,ANSWERS,never,false,"each question answered once via ANSWERS, or open"
+27,slot.27_lp.rollup,13_lp,LP roll-up row,record,lp_report,ROLLS_UP,never,false,certified KPIs ROLLS_UP into the LP row; fund marks stay Absence until the GP locks them
+28,slot.28_sources.register,14_sources,Source register,list,evidence,SOURCED_FROM,never,true,every source pinned by sha256; ledger locked by the owner

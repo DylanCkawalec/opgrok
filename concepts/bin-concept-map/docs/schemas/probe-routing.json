@@ -1,0 +1,682 @@
+{
+  "spec": "supergrok-tracn.probe-routing.v1",
+  "concept": "bin-concept-map",
+  "order": [
+    "core-memory",
+    "m1-certificate",
+    "m2-compute",
+    "external-source",
+    "owner-note",
+    "m3-generation"
+  ],
+  "order_meaning": {
+    "core-memory": "(a) memory: the previous sealed map and sealed packets of other TRACN apps (Desk locks, Dispute findings), pinned feeds map-sealed-prev and map-crossapp",
+    "m1-certificate": "(b) Mode 1: a claim certificate from bin-concept-map over the owner's pinned sources and lists (map-placements, map-imports, map-room-notes)",
+    "m2-compute": "(b) Mode 2: a deterministic circuit of opgrok-concept-map-circuits, re-derived every build (map-derived)",
+    "external-source": "(c) an external source through the room helper: PCVC lookup, coverage only, trust Draft",
+    "owner-note": "(d) a typed answerable note by the owner or an MCP client acting for them (map-room-notes): the owner locks or marks Absence",
+    "m3-generation": "(e) Mode 3 generation, last resort: PCVC generative prose only, never a figure, never saved, never on Linux"
+  },
+  "feed_rungs": {
+    "map-sealed-prev": "core-memory",
+    "map-crossapp": "core-memory",
+    "map-placements": "m1-certificate",
+    "map-imports": "m1-certificate",
+    "map-derived": "m2-compute",
+    "map-room-notes": "owner-note",
+    "(graph_structure)": "m1-certificate"
+  },
+  "rules": [
+    "owner-origin probes are never searched or generated: memory, certificate, compute, then the owner note",
+    "PCVC may draft lane prose (p.20.lane_prose) and return public page pointers (p.21.company_page); it never places a company, writes a figure or a Saved value",
+    "a placement is Saved only through map.placement.gate; an import, a lookup or a draft is never a placement",
+    "a CONTRADICTS edge is resolved only by an owner acknowledgement (p.17.ack); the map prints both views"
+  ],
+  "routes": [
+    {
+      "probe_id": "p.01.market_id",
+      "slot_id": "slot.01_market.market",
+      "origin": "owner",
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "claims": [
+        "map.c20.graph-sound"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.market"
+        ],
+        "property": "marketId",
+        "valueType": "id",
+        "relations": [
+          "PART_OF"
+        ],
+        "memoryClass": "anchor",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.02.cutoff",
+      "slot_id": "slot.02_cutoff.cutoff",
+      "origin": "owner",
+      "order": [
+        "owner-note"
+      ],
+      "claims": [
+        "map.c21.cutoff-holds"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.process"
+        ],
+        "property": "cutoff",
+        "valueType": "date",
+        "relations": [
+          "GATES"
+        ],
+        "memoryClass": "anchor",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.03.audience",
+      "slot_id": "slot.03_audience.audience",
+      "origin": "owner",
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "claims": [
+        "map.c27.audience"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.process"
+        ],
+        "property": "audience",
+        "valueType": "enum",
+        "relations": [
+          "GATES"
+        ],
+        "memoryClass": "classification",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.04.lane_set",
+      "slot_id": "slot.04_taxonomy.lanes",
+      "origin": "owner",
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "claims": [
+        "map.c28.taxonomy-lock"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.lane.routing",
+          "n.lane.compliance"
+        ],
+        "property": "laneId",
+        "valueType": "id",
+        "relations": [
+          "PART_OF"
+        ],
+        "memoryClass": "classification",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.05.placement_lane",
+      "slot_id": "slot.05_placements.placements",
+      "origin": "owner",
+      "order": [
+        "core-memory",
+        "m1-certificate",
+        "owner-note"
+      ],
+      "claims": [
+        "map.c01.arlo-lane"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.pl.arlo"
+        ],
+        "property": "laneId",
+        "valueType": "id",
+        "relations": [
+          "IN_LANE"
+        ],
+        "memoryClass": "classification",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.06.placement_gate",
+      "slot_id": "slot.05_placements.placements",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "map.c02.tessel-saved",
+        "map.c03.quillon-draft",
+        "map.c04.gorse-draft"
+      ],
+      "m2_rule": "map.placement.gate: Saved only with sourceSha256 matching the pinned bytes and fetchedAt <= cutoff (C-MP1..C-MP4)",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.pl.tessel",
+          "n.pl.quillon",
+          "n.pl.gorse"
+        ],
+        "property": "drawn",
+        "valueType": "derived",
+        "relations": [
+          "IN_LANE",
+          "SOURCED_FROM"
+        ],
+        "memoryClass": "classification",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.07.placement_source",
+      "slot_id": "slot.05_placements.placements",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "map.c29.fennick-source"
+      ],
+      "m2_rule": "map.placement.gate: sha256 of inputs/sources/<id>.txt equals sourceSha256 (C-MP2)",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.pl.fennick"
+        ],
+        "property": "sourceSha256",
+        "valueType": "sha256",
+        "relations": [
+          "SOURCED_FROM"
+        ],
+        "memoryClass": "evidence",
+        "memoryShare": "pointer",
+        "absenceCode": "no_source"
+      }
+    },
+    {
+      "probe_id": "p.08.placement_fetched",
+      "slot_id": "slot.05_placements.placements",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "map.c04.gorse-draft"
+      ],
+      "m2_rule": "map.placement.gate: fetchedAt <= cutoff (C-MP3)",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.pl.gorse"
+        ],
+        "property": "fetchedAt",
+        "valueType": "date",
+        "relations": [
+          "SOURCED_FROM"
+        ],
+        "memoryClass": "evidence",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.09.source_hash",
+      "slot_id": "slot.06_sources.register",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "owner-note"
+      ],
+      "claims": [
+        "map.c29.fennick-source"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.src.fennick"
+        ],
+        "property": "sha256",
+        "valueType": "sha256",
+        "relations": [
+          "SOURCED_FROM"
+        ],
+        "memoryClass": "evidence",
+        "memoryShare": "pointer",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.10.source_url",
+      "slot_id": "slot.06_sources.register",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "owner-note"
+      ],
+      "claims": [
+        "map.c30.arlo-url"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.src.arlo"
+        ],
+        "property": "url",
+        "valueType": "uri",
+        "relations": [
+          "SOURCED_FROM"
+        ],
+        "memoryClass": "evidence",
+        "memoryShare": "pointer",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.11.gap_lane",
+      "slot_id": "slot.07_gaps.gaps",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "map.c09.compliance-gap"
+      ],
+      "m2_rule": "map.lane.absence: a lane with zero Saved placements prints as a gap row (C-MA1, C-MA2)",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.gap.compliance"
+        ],
+        "property": "absenceCode",
+        "valueType": "derived",
+        "relations": [
+          "GAP_IN"
+        ],
+        "memoryClass": "classification",
+        "memoryShare": "workspace",
+        "absenceCode": "no_company_found"
+      }
+    },
+    {
+      "probe_id": "p.12.prev_map",
+      "slot_id": "slot.08_diff.diff",
+      "origin": "either",
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "claims": [
+        "map.c08.prev-hash"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.prev"
+        ],
+        "property": "contentHash",
+        "valueType": "sha256",
+        "relations": [
+          "CHANGED_SINCE"
+        ],
+        "memoryClass": "pointer",
+        "memoryShare": "pointer",
+        "absenceCode": "first_map"
+      }
+    },
+    {
+      "probe_id": "p.13.diff_change",
+      "slot_id": "slot.08_diff.diff",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "map.c05.tessel-moved",
+        "map.c06.fennick-added",
+        "map.c07.orbin-removed"
+      ],
+      "m2_rule": "map.diff: Saved placements now vs the previous sealed map (C-MD1..C-MD3)",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.chg.tessel",
+          "n.chg.fennick",
+          "n.chg.orbin"
+        ],
+        "property": "changeKind",
+        "valueType": "derived",
+        "relations": [
+          "CHANGED_SINCE"
+        ],
+        "memoryClass": "classification",
+        "memoryShare": "workspace",
+        "absenceCode": "first_map"
+      }
+    },
+    {
+      "probe_id": "p.14.import_row",
+      "slot_id": "slot.09_imports.imports",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "map.c10.imports-draft",
+        "map.c11.import-conflict"
+      ],
+      "m2_rule": "map.import: every row Draft; matched rows RECONCILES or CONTRADICTS the Saved placement (C-MI1..C-MI3)",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.imp.01",
+          "n.imp.02",
+          "n.imp.03"
+        ],
+        "property": "vendor",
+        "valueType": "enum",
+        "relations": [
+          "PROPOSES",
+          "RECONCILES",
+          "CONTRADICTS"
+        ],
+        "memoryClass": "assertion",
+        "memoryShare": "workspace",
+        "absenceCode": "no_import"
+      }
+    },
+    {
+      "probe_id": "p.15.reconcile_desk",
+      "slot_id": "slot.10_reconcile.crossapp",
+      "origin": "either",
+      "order": [
+        "core-memory",
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "map.c12.desk-contradicts"
+      ],
+      "m2_rule": "map.reconcile: the Desk lock's lane vs the Saved placement (C-MR1)",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.x.desk.cindra"
+        ],
+        "property": "value",
+        "valueType": "derived",
+        "relations": [
+          "CONTRADICTS"
+        ],
+        "memoryClass": "pointer",
+        "memoryShare": "pointer",
+        "absenceCode": "no_crossref"
+      }
+    },
+    {
+      "probe_id": "p.16.reconcile_dispute",
+      "slot_id": "slot.10_reconcile.crossapp",
+      "origin": "either",
+      "order": [
+        "core-memory",
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "map.c13.dispute-reconciles"
+      ],
+      "m2_rule": "map.reconcile: a refuted category claim must not be a Saved placement in that lane (C-MR2)",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.x.dispute.dovetail"
+        ],
+        "property": "value",
+        "valueType": "derived",
+        "relations": [
+          "RECONCILES"
+        ],
+        "memoryClass": "pointer",
+        "memoryShare": "pointer",
+        "absenceCode": "no_crossref"
+      }
+    },
+    {
+      "probe_id": "p.17.ack",
+      "slot_id": "slot.11_ack.acknowledged",
+      "origin": "owner",
+      "order": [
+        "owner-note"
+      ],
+      "claims": [
+        "map.c14.ack-cindra"
+      ],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.pl.cindra"
+        ],
+        "property": "acknowledged",
+        "valueType": "bool",
+        "relations": [
+          "CONTRADICTS"
+        ],
+        "memoryClass": "assertion",
+        "memoryShare": "workspace",
+        "absenceCode": "not_applicable"
+      }
+    },
+    {
+      "probe_id": "p.18.pptx_export",
+      "slot_id": "slot.12_export.pptx",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "map.c16.pptx-slides",
+        "map.c17.pptx-deterministic"
+      ],
+      "m2_rule": "map.export.pptx: one slide per lane plus a gaps slide; rendered twice, bytes equal (C-MX1, C-MX2)",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.process"
+        ],
+        "property": "exportPptx",
+        "valueType": "derived",
+        "relations": [
+          "GATES"
+        ],
+        "memoryClass": "pointer",
+        "memoryShare": "workspace",
+        "absenceCode": "waits"
+      }
+    },
+    {
+      "probe_id": "p.19.overlay_isolation",
+      "slot_id": "slot.13_overlay.isolation",
+      "origin": "owner",
+      "order": [
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "claims": [
+        "map.c15.overlay-isolated",
+        "map.c23.overlay-leak-refused"
+      ],
+      "m2_rule": "map.overlay.isolate: shared bytes equal with and without the overlay, zero leaked ids (C-MO1..C-MO3)",
+      "generated_may_save": false,
+      "pcvc": null,
+      "erd": {
+        "nodes": [
+          "n.process"
+        ],
+        "property": "overlayIsolated",
+        "valueType": "derived",
+        "relations": [
+          "GATES"
+        ],
+        "memoryClass": "assertion",
+        "memoryShare": "workspace",
+        "absenceCode": "no_overlay"
+      }
+    },
+    {
+      "probe_id": "p.20.lane_prose",
+      "slot_id": "slot.14_lane_notes.prose",
+      "origin": "either",
+      "order": [
+        "owner-note",
+        "m3-generation"
+      ],
+      "claims": [],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": {
+        "kind": [
+          "generative"
+        ],
+        "helper": "Mode 3 prose draft (none on Linux: no replay fixture is pinned for Map)",
+        "returns": "GENERATED prose; trust stays Draft; never a figure; names only Saved placements",
+        "saved_writes": 0,
+        "could_serve_instead": "deterministic: the lane label plus the Saved company names, rendered by Mode 2; prose stays optional",
+        "linux_proves": {
+          "data": "no Mode 3 replay pinned for Map; the slot stays Absence no_draft",
+          "schema": "probe record vs schemas/question.schema.json; slot shape per schemas/packet-schema.json",
+          "io": "Draft pointer or Draft prose only; no certificate; never a Saved write (pcvcSavedWrites 0)",
+          "smoke": "bin-concept-map build; docs/out/runs/ circuit envelopes; inputs/fixtures/smoke.paths.json",
+          "matrix": "this probe x route row, validated by APPENDIX parity check I5 (order, owner rule, PCVC fields)",
+          "independent_graph": "inputs/erd.graph.json checked by m2.graph.validate (docs/out/runs/m2.graph.validate.erd.json) independent of the pack graph"
+        }
+      },
+      "erd": {
+        "nodes": [
+          "n.lane.routing"
+        ],
+        "property": "description",
+        "valueType": "text",
+        "relations": [
+          "PART_OF"
+        ],
+        "memoryClass": "assertion",
+        "memoryShare": "workspace",
+        "absenceCode": "no_draft"
+      }
+    },
+    {
+      "probe_id": "p.21.company_page",
+      "slot_id": "slot.15_company_page.pointer",
+      "origin": "public",
+      "order": [
+        "core-memory",
+        "external-source",
+        "owner-note"
+      ],
+      "claims": [],
+      "m2_rule": null,
+      "generated_may_save": false,
+      "pcvc": {
+        "kind": [
+          "lookup"
+        ],
+        "helper": "lookupCompanyPage (public company page; planned)",
+        "returns": "COVERAGE (proposal | no-finding | limitation | truncation | failure); trust stays Draft",
+        "saved_writes": 0,
+        "could_serve_instead": "deterministic: a sha256-pinned snapshot of the page as an owner source file; the owner still locks the placement",
+        "linux_proves": {
+          "data": "imp.02 Ivo Parcel has no pinned snapshot (inputs/datasets/map-imports.v1.csv); the probe stays Draft or Absence no_source",
+          "schema": "probe record vs schemas/question.schema.json; slot shape per schemas/packet-schema.json",
+          "io": "Draft pointer or Draft prose only; no certificate; never a Saved write (pcvcSavedWrites 0)",
+          "smoke": "bin-concept-map build; docs/out/runs/ circuit envelopes; inputs/fixtures/smoke.paths.json",
+          "matrix": "this probe x route row, validated by APPENDIX parity check I5 (order, owner rule, PCVC fields)",
+          "independent_graph": "inputs/erd.graph.json checked by m2.graph.validate (docs/out/runs/m2.graph.validate.erd.json) independent of the pack graph"
+        }
+      },
+      "erd": {
+        "nodes": [
+          "n.co.ivo"
+        ],
+        "property": "url",
+        "valueType": "uri",
+        "relations": [
+          "PLACES"
+        ],
+        "memoryClass": "pointer",
+        "memoryShare": "pointer",
+        "absenceCode": "no_source"
+      }
+    }
+  ]
+}

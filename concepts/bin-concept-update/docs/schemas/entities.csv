@@ -1,0 +1,15 @@
+kind,collapses_on,properties,note
+company,issuerId,"issuerId, legalName, workingName",Class anchor. One per room; carried from the VDR packet (memory).
+process,roomId,"roomId, cadence, cutoff, audience, period, fxRate",The update room. Cut-off is the only clock. Class classification.
+period,periodId,"periodId, start, end, kind",Month or quarter. kind is month or quarter. Class classification.
+kpi,kpiRole + period + source,"kpiRole, period, source, unit, value, lockId, display, definition, absenceCode, certificateId","kpiRole is mrr, arr, revenue, growth, cash, burn, runway, headcount, customers, or nrr. source is ledger, sealed_<prior period token> (sealed_q2, sealed_m08) or sealed_vdr. lockId names the claim that must certify value. No kpi has an average origin. Class measurement."
+statement,kpiRole + period + author,"kpiRole, period, unit, statedValue, author",What the founder's draft says. Draft until a certificate agrees; a mismatch is a CONTRADICTS edge. Class assertion.
+evidence,sha256,"filename, sha256, origin, asOf, lockId",Owner export or note file. Pinned by sha256. Class evidence.
+packet,contentHash,"packetKind, roomId, asOf, contentHash, version","A prior sealed packet (VDR deal artifact, last period's update, or a superseded version of this period). Read-only memory. Class pointer."
+question,questionId,"questionId, text, askedBy, status, answer, firstAnswered, quote, sourceSha256",Type A in-room investor question. Answered once and remembered. Class assertion.
+ask,askType + target,"askType, text, status, target, openedIn, carriedFrom, closedIn, outcome","askType is intro, hire, or help. status is open, in_progress, fulfilled, withdrawn or carried (carried = still open from the last sealed update; carriedFrom names that period). fulfilled and withdrawn need closedIn. Class classification."
+milestone,milestoneId,"milestoneId, text, date, pointerUri",A dated event in the period. Class assertion.
+narrative,period,"period, prose, sentences, cites, scan","Helper-drafted prose (pcvc). GENERATED, Draft, never a number of its own. Class assertion."
+lp_report,holderId + period,"holderId, period, fields, reportedValue, benchmark, absenceCodes",Investor-side roll-up row projected from certified kpis. Class pointer.
+investor,holderId,"holderId, fundName, investedCapital, ownershipFd, instrument, holderKind","The holder of record, carried from the sealed VDR packet as a pointer (holderId); invested capital and ownership stay in that memory and are certified, never re-typed. Class pointer."
+gap,slot + period,"slot, period, reason, absenceCode",A Needs-evidence shelf item. Class gap.

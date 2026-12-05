@@ -1,0 +1,98 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-1dbbc40de8ff95f4",
+  "claim": {
+    "claim_id": "update.c45.sealed-q2-cash",
+    "text": "The sealed Q2 packet printed cash 5712000 USD",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/happy/erd.graph.json",
+    "graph_sha256": "sha256:b6ee0b9493eca5279e63bd10aa3a73e47a085404cd0e8566f85a312a6bcd0f39",
+    "entity_ids": [
+      "n.pv.q2.cash"
+    ],
+    "relation_ids": [
+      "e.in.q2.cash"
+    ]
+  },
+  "intake": {
+    "intake_id": "update-intake-happy-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:a9888e159b77f3008c7df872360013c1f42429ca1f822fc90ecad9fbd3180e02"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "ferrow-sealed-update-q2",
+    "uri": "datasets/ferrow-sealed-update-2026-Q2.v1.csv",
+    "version": "1",
+    "sha256": "sha256:f08b9b45f4bf217705489fbd7203840a7af794717447fa59ee214f6ed06d0a2e"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "6781c32c1bd958fb006c43f2afb3d344b3ddb978-dirty",
+    "content_hash": "sha256:6a219f2d348a1d51d7b2ae618da356cd1c58e4810dbd1acfe9273e0e37b50e52"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "2 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "ferrow-sealed-update-q2 997 bytes, pin sha256:f08b9b45f4bf217705489fbd7203840a7af794717447fa59ee214f6ed06d0a2e verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "8 rows typed against ferrow-sealed-update-q2.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "1 row(s) match {\"attribute\": \"sealed.cash\", \"period\": \"2026-Q2\", \"subject\": \"ferrow-systems\"}",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "compare",
+        "detail": "field `value`: expected 5712000 observed \"5712000\" (tolerance 0)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "expected": 5712000,
+    "field": "value",
+    "observed": "5712000",
+    "row": {
+      "as_of": "2026-07-02",
+      "attribute": "sealed.cash",
+      "note": null,
+      "period": "2026-Q2",
+      "source": "update-packet-2026-Q2",
+      "subject": "ferrow-systems",
+      "unit": "USD",
+      "value": "5712000"
+    }
+  },
+  "verdict": "certified",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": "2026-10-02"
+  },
+  "certificate_sha256": "sha256:dec2606a73b7e8da9488ecb0fa4683ca19afa3c613672af937ee8bb230bc02fc"
+}

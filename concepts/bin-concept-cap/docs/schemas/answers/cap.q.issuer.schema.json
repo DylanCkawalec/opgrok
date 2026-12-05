@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tracn.cap.answer.cap.q.issuer",
+  "title": "Cap answer for cap.q.issuer (a value for each written property, or a typed Absence; never a default)",
+  "description": "Writes n.company.entityId, n.company.asOf on company. SYNTHETIC room.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "token",
+        "values"
+      ],
+      "properties": {
+        "token": {
+          "type": "string",
+          "pattern": "^cap:cap\\.q\\.[a-z0-9_]+:[0-9a-f]{16}:[0-9a-f]{8}$"
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "asOf",
+            "entityId"
+          ],
+          "properties": {
+            "entityId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "asOf": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "token",
+        "absenceCode"
+      ],
+      "properties": {
+        "token": {
+          "type": "string"
+        },
+        "absenceCode": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        }
+      }
+    }
+  ]
+}

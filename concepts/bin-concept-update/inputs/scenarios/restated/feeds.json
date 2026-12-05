@@ -1,0 +1,389 @@
+{
+  "spec": "supergrok-tracn.feeds.v1",
+  "feeds": [
+    {
+      "id": "ferrow-ledger",
+      "kind": "dataset",
+      "uri": "datasets/ferrow-ledger.v1.csv",
+      "version": "1",
+      "sha256": "sha256:56cbaf1575fbf43a92dab6776fe0ceb7d4fe3e7d36d51680532ee3ce54596e7a",
+      "as_of": "2026-10-02",
+      "description": "SYNTHETIC. Owner ledger export: bank flows and balances, billing MRR, GL revenue, HRIS headcount, CRM customers (monthly).",
+      "record_schema": {
+        "id": "ferrow-ledger.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "subject",
+            "type": "string",
+            "required": true,
+            "doc": "issuer id or note subject"
+          },
+          {
+            "name": "attribute",
+            "type": "string",
+            "required": true,
+            "doc": "attribute path"
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "required": false,
+            "doc": "month YYYY-MM / quarter YYYY-QN / date"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": true,
+            "doc": "USD | count | pct | months | status | sha256 | text | date"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "doc": "typed by unit; numeric compare parses it"
+          },
+          {
+            "name": "as_of",
+            "type": "string",
+            "required": true,
+            "doc": "date the row was true"
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "required": false,
+            "doc": "export id / author role / producing envelope"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "required": false,
+            "doc": "free text without commas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ferrow-update-draft",
+      "kind": "dataset",
+      "uri": "datasets/ferrow-update-draft-2026-Q3.v1.csv",
+      "version": "1",
+      "sha256": "sha256:2add6a6d6569131081b86fb23c4cc721d6d54eb893412c066ef07f42d798689d",
+      "as_of": "2026-10-02",
+      "description": "SYNTHETIC. The founder's typed draft figures for the 2026-Q3 update (owner Draft; checked, never trusted).",
+      "record_schema": {
+        "id": "ferrow-update-draft.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "subject",
+            "type": "string",
+            "required": true,
+            "doc": "issuer id or note subject"
+          },
+          {
+            "name": "attribute",
+            "type": "string",
+            "required": true,
+            "doc": "attribute path"
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "required": false,
+            "doc": "month YYYY-MM / quarter YYYY-QN / date"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": true,
+            "doc": "USD | count | pct | months | status | sha256 | text | date"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "doc": "typed by unit; numeric compare parses it"
+          },
+          {
+            "name": "as_of",
+            "type": "string",
+            "required": true,
+            "doc": "date the row was true"
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "required": false,
+            "doc": "export id / author role / producing envelope"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "required": false,
+            "doc": "free text without commas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ferrow-sealed-update-q2",
+      "kind": "dataset",
+      "uri": "datasets/ferrow-sealed-update-2026-Q2.v1.csv",
+      "version": "1",
+      "sha256": "sha256:f08b9b45f4bf217705489fbd7203840a7af794717447fa59ee214f6ed06d0a2e",
+      "as_of": "2026-10-02",
+      "description": "SYNTHETIC. Memory: the KPI table of the sealed 2026-Q2 update packet as sealed.",
+      "record_schema": {
+        "id": "ferrow-sealed-update-q2.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "subject",
+            "type": "string",
+            "required": true,
+            "doc": "issuer id or note subject"
+          },
+          {
+            "name": "attribute",
+            "type": "string",
+            "required": true,
+            "doc": "attribute path"
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "required": false,
+            "doc": "month YYYY-MM / quarter YYYY-QN / date"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": true,
+            "doc": "USD | count | pct | months | status | sha256 | text | date"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "doc": "typed by unit; numeric compare parses it"
+          },
+          {
+            "name": "as_of",
+            "type": "string",
+            "required": true,
+            "doc": "date the row was true"
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "required": false,
+            "doc": "export id / author role / producing envelope"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "required": false,
+            "doc": "free text without commas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ferrow-vdr-packet",
+      "kind": "dataset",
+      "uri": "datasets/ferrow-vdr-packet-2026-03-31.v1.csv",
+      "version": "1",
+      "sha256": "sha256:2c536bd8b301020e11bb616a45e5d8ec9e3255f53cc994f86c7c61de899bfa50",
+      "as_of": "2026-10-02",
+      "description": "SYNTHETIC. Memory: the slots and holders of record of the sealed VDR deal artifact (round close 2026-03-31) as sealed.",
+      "record_schema": {
+        "id": "ferrow-vdr-packet.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "subject",
+            "type": "string",
+            "required": true,
+            "doc": "issuer id or note subject"
+          },
+          {
+            "name": "attribute",
+            "type": "string",
+            "required": true,
+            "doc": "attribute path"
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "required": false,
+            "doc": "month YYYY-MM / quarter YYYY-QN / date"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": true,
+            "doc": "USD | count | pct | months | status | sha256 | text | date"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "doc": "typed by unit; numeric compare parses it"
+          },
+          {
+            "name": "as_of",
+            "type": "string",
+            "required": true,
+            "doc": "date the row was true"
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "required": false,
+            "doc": "export id / author role / producing envelope"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "required": false,
+            "doc": "free text without commas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ferrow-room-notes",
+      "kind": "dataset",
+      "uri": "datasets/ferrow-room-notes.v1.csv",
+      "version": "1",
+      "sha256": "sha256:5497a4f2ba227109197ffbde19e8d1c04b34d511da952db814b9caa90f14434c",
+      "as_of": "2026-10-02",
+      "description": "SYNTHETIC. Owner answerable notes: room binding, locks, investor questions and answers, asks and their lifecycle, milestones, absences, acknowledgements, supersession.",
+      "record_schema": {
+        "id": "ferrow-room-notes.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "subject",
+            "type": "string",
+            "required": true,
+            "doc": "issuer id or note subject"
+          },
+          {
+            "name": "attribute",
+            "type": "string",
+            "required": true,
+            "doc": "attribute path"
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "required": false,
+            "doc": "month YYYY-MM / quarter YYYY-QN / date"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": true,
+            "doc": "USD | count | pct | months | status | sha256 | text | date"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "doc": "typed by unit; numeric compare parses it"
+          },
+          {
+            "name": "as_of",
+            "type": "string",
+            "required": true,
+            "doc": "date the row was true"
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "required": false,
+            "doc": "export id / author role / producing envelope"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "required": false,
+            "doc": "free text without commas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "update-kpi-derived",
+      "kind": "dataset",
+      "uri": "datasets/update-kpi-derived.v1.csv",
+      "version": "1",
+      "sha256": "sha256:b8cfb6d1c65f6c4d6f0ec77c65a72ff9def095aa1177d1748a0e1825e2af827b",
+      "as_of": "2026-10-02",
+      "description": "SYNTHETIC. Mode 2 derived KPI table (opgrok-concept-update-kpi). Re-derived on every build; drift is refused.",
+      "record_schema": {
+        "id": "update-kpi-derived.row",
+        "version": 1,
+        "closed": true,
+        "fields": [
+          {
+            "name": "subject",
+            "type": "string",
+            "required": true,
+            "doc": "issuer id or note subject"
+          },
+          {
+            "name": "attribute",
+            "type": "string",
+            "required": true,
+            "doc": "attribute path"
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "required": false,
+            "doc": "month YYYY-MM / quarter YYYY-QN / date"
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "required": true,
+            "doc": "USD | count | pct | months | status | sha256 | text | date"
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "required": true,
+            "doc": "typed by unit; numeric compare parses it"
+          },
+          {
+            "name": "as_of",
+            "type": "string",
+            "required": true,
+            "doc": "date the row was true"
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "required": false,
+            "doc": "export id / author role / producing envelope"
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "required": false,
+            "doc": "free text without commas"
+          }
+        ]
+      }
+    }
+  ]
+}

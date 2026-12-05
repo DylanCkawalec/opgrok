@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tracn.update.narrative-draft.v1",
+  "type": "object",
+  "properties": {
+    "status": {
+      "const": "Draft"
+    },
+    "provenance": {
+      "const": "generated"
+    },
+    "label": {
+      "type": "string"
+    },
+    "prediction": {
+      "type": "string",
+      "pattern": "^pred-[0-9a-f]{16}$"
+    },
+    "model": {
+      "type": "string"
+    },
+    "replay": {
+      "type": "boolean"
+    },
+    "scanEnvelope": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "sentences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "enum": [
+              "highlights",
+              "lowlights"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "cites": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^n\\.[a-z0-9_.]+$"
+            }
+          },
+          "numerals": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "cites",
+          "numerals",
+          "section",
+          "text"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "rejected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason",
+          "section",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "prediction",
+    "provenance",
+    "rejected",
+    "scanEnvelope",
+    "sentences",
+    "status"
+  ],
+  "additionalProperties": true,
+  "title": "Narrative draft (pcvc generative, Mode 3 contract)",
+  "description": "Helper prose. Always Draft and generated. numerals.scan keeps a sentence only if every figure in it equals the display of a cited Saved node; the rest are listed in rejected and never printed as prose."
+}

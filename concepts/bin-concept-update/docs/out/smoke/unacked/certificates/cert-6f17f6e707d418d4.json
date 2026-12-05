@@ -1,0 +1,98 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-6f17f6e707d418d4",
+  "claim": {
+    "claim_id": "update.c58.ms-pilot",
+    "text": "Paid pilot signed 2026-09-22",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/scenarios/unacked/erd.graph.json",
+    "graph_sha256": "sha256:9d5a5e620d071e7222d2a24344ef94932b00a7409ae7f94dab73a8741aa6d2bf",
+    "entity_ids": [
+      "n.ms.pilot"
+    ],
+    "relation_ids": [
+      "e.occ.pilot"
+    ]
+  },
+  "intake": {
+    "intake_id": "update-intake-unacked-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:966fd229fa8acc302ddef8429bbe2e8083e67d7e003e93356031ccf51e6c0b8c"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "ferrow-room-notes",
+    "uri": "datasets/ferrow-room-notes.v1.csv",
+    "version": "1",
+    "sha256": "sha256:78fe907e9d5486fcf0ab51b831c6f269385a11e5e5a6df695c287769692a0d71"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "6781c32c1bd958fb006c43f2afb3d344b3ddb978-dirty",
+    "content_hash": "sha256:6a219f2d348a1d51d7b2ae618da356cd1c58e4810dbd1acfe9273e0e37b50e52"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "2 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "ferrow-room-notes 3853 bytes, pin sha256:78fe907e9d5486fcf0ab51b831c6f269385a11e5e5a6df695c287769692a0d71 verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "44 rows typed against ferrow-room-notes.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "1 row(s) match {\"attribute\": \"date\", \"subject\": \"ms.pilot\"}",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "compare",
+        "detail": "field `value`: expected \"2026-09-22\" observed \"2026-09-22\" (tolerance 0)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "expected": "2026-09-22",
+    "field": "value",
+    "observed": "2026-09-22",
+    "row": {
+      "as_of": "2026-10-02",
+      "attribute": "date",
+      "note": null,
+      "period": null,
+      "source": "owner-note",
+      "subject": "ms.pilot",
+      "unit": "date",
+      "value": "2026-09-22"
+    }
+  },
+  "verdict": "certified",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": "2026-10-02"
+  },
+  "certificate_sha256": "sha256:fdd738106815879db37111247df286364ef5eda23b56ad245e3306a052a880ab"
+}

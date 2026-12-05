@@ -1,0 +1,239 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.graph.collapse",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.graph.collapse.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app_definition",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.graph.collapse.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "distinct_keys",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "keys",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "merges",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app_definition": {
+      "app": "update",
+      "definition_sha256": "sha256:c8b7e1ff3ad16126e29b0b7d5beaeed1ffd21d11d946cae1fb52fde13ed455c6",
+      "files": {
+        "api requirement.txt": "sha256:bb758b5c7997350c53cbb896c923bff5c71f1eb8ac25f91d981f9430b35e2fb4",
+        "schemas/bans.json": "sha256:b5986c13f24ff750295584efba9864c5ddad475acb5b2333672d0b2af27dad3c",
+        "schemas/entities.csv": "sha256:4227a3b3e8eb5b9176e226cb107d2e222efd756ecfb3687607e07cf7e83b57e9",
+        "schemas/graph.schema.json": "sha256:4609f10c65068ebfa499df8ebb378bf04990dd3c8647f0fc9b70366907078cf9",
+        "schemas/guide.catalog.json": "sha256:e0fdada455cdde057af916e7a56a11077e854fe448d918920ecef13ba8126745",
+        "schemas/packet-schema.json": "sha256:62f9e863b349939bd5f490e7077e66f0c73db0ffe821f64fdb3790cfd3f36b93",
+        "schemas/probes.catalog.json": "sha256:ad1c4d5ee986b82afaa679a99419b5181d71abb5f92250553fdcfdb3abe76ec2",
+        "schemas/relations.catalog.csv": "sha256:14da60215d5dd38f05cae8becf2af6c4d5c66128cb0165e49df7cc0947a37aa5",
+        "schemas/slots.catalog.csv": "sha256:26f593c0e589afc675b01bb31d8a72b9f91fcd559716b22a49e0284591e1cd0a"
+      },
+      "kinds": 14,
+      "probes": 41,
+      "profile": "canonical",
+      "relations": 25,
+      "slots": 28
+    },
+    "graph": {
+      "sha256": "sha256:05b9722c7bcbe885046e87ee90d4806c8cb0496944133721695f920664d33de3",
+      "source": "concepts/bin-concept-update/inputs/scenarios/monthly/erd.graph.json"
+    }
+  },
+  "output": {
+    "app": "update",
+    "distinct_keys": 54,
+    "findings": [],
+    "keys": {
+      "n.ask.help": "[\"update\",\"ask\",[[\"askType\",\"help\"],[\"target\",\"soc2-type2-auditor-reference\"]]]",
+      "n.ask.hire": "[\"update\",\"ask\",[[\"askType\",\"hire\"],[\"target\",\"vp-sales-mid-market-logistics\"]]]",
+      "n.ask.intro": "[\"update\",\"ask\",[[\"askType\",\"intro\"],[\"target\",\"heads-of-ops-regional-grocery-fleets\"]]]",
+      "n.company": "[\"update\",\"company\",[[\"issuerId\",\"ferrow-systems\"]]]",
+      "n.ev.draft": "[\"update\",\"evidence\",[[\"sha256\",\"sha256:0be129ebbce1c84c201c88072d10c1165e229f9f29096cc95f0de8177c296f41\"]]]",
+      "n.ev.ledger": "[\"update\",\"evidence\",[[\"sha256\",\"sha256:56cbaf1575fbf43a92dab6776fe0ceb7d4fe3e7d36d51680532ee3ce54596e7a\"]]]",
+      "n.ev.notes": "[\"update\",\"evidence\",[[\"sha256\",\"sha256:2f437bffe6d83e168b3b4e521ceb0209f3d35a64a98b0bd8fe664fcf19b64093\"]]]",
+      "n.investor": "[\"update\",\"investor\",[[\"holderId\",\"larkspur-seed-fund-i\"]]]",
+      "n.investor.cobalt": "[\"update\",\"investor\",[[\"holderId\",\"cobalt-ridge-ventures-ii\"]]]",
+      "n.investor.harbor": "[\"update\",\"investor\",[[\"holderId\",\"harbor-angels-2026\"]]]",
+      "n.kpi.m03.arr": "[\"update\",\"kpi\",[[\"kpiRole\",\"arr\"],[\"period\",\"2026-03\"],[\"source\",\"ledger\"]]]",
+      "n.kpi.m03.cash": "[\"update\",\"kpi\",[[\"kpiRole\",\"cash\"],[\"period\",\"2026-03\"],[\"source\",\"ledger\"]]]",
+      "n.kpi.m03.headcount": "[\"update\",\"kpi\",[[\"kpiRole\",\"headcount\"],[\"period\",\"2026-03\"],[\"source\",\"ledger\"]]]",
+      "n.kpi.m08.cash": "[\"update\",\"kpi\",[[\"kpiRole\",\"cash\"],[\"period\",\"2026-08\"],[\"source\",\"ledger\"]]]",
+      "n.kpi.m08.mrr": "[\"update\",\"kpi\",[[\"kpiRole\",\"mrr\"],[\"period\",\"2026-08\"],[\"source\",\"ledger\"]]]",
+      "n.kpi.m08.runway": "[\"update\",\"kpi\",[[\"kpiRole\",\"runway\"],[\"period\",\"2026-08\"],[\"source\",\"ledger\"]]]",
+      "n.kpi.m09.arr": "[\"update\",\"kpi\",[[\"kpiRole\",\"arr\"],[\"period\",\"2026-09\"],[\"source\",\"ledger\"]]]",
+      "n.kpi.m09.burn": "[\"update\",\"kpi\",[[\"kpiRole\",\"burn\"],[\"period\",\"2026-09\"],[\"source\",\"ledger\"]]]",
+      "n.kpi.m09.cash": "[\"update\",\"kpi\",[[\"kpiRole\",\"cash\"],[\"period\",\"2026-09\"],[\"source\",\"ledger\"]]]",
+      "n.kpi.m09.customers": "[\"update\",\"kpi\",[[\"kpiRole\",\"customers\"],[\"period\",\"2026-09\"],[\"source\",\"ledger\"]]]",
+      "n.kpi.m09.growth": "[\"update\",\"kpi\",[[\"kpiRole\",\"growth\"],[\"period\",\"2026-09\"],[\"source\",\"ledger\"]]]",
+      "n.kpi.m09.headcount": "[\"update\",\"kpi\",[[\"kpiRole\",\"headcount\"],[\"period\",\"2026-09\"],[\"source\",\"ledger\"]]]",
+      "n.kpi.m09.mrr": "[\"update\",\"kpi\",[[\"kpiRole\",\"mrr\"],[\"period\",\"2026-09\"],[\"source\",\"ledger\"]]]",
+      "n.kpi.m09.nrr": "[\"update\",\"kpi\",[[\"kpiRole\",\"nrr\"],[\"period\",\"2026-09\"],[\"source\",\"ledger\"]]]",
+      "n.kpi.m09.revenue": "[\"update\",\"kpi\",[[\"kpiRole\",\"revenue\"],[\"period\",\"2026-09\"],[\"source\",\"ledger\"]]]",
+      "n.kpi.m09.runway": "[\"update\",\"kpi\",[[\"kpiRole\",\"runway\"],[\"period\",\"2026-09\"],[\"source\",\"ledger\"]]]",
+      "n.lp.rollup": "[\"update\",\"lp_report\",[[\"holderId\",\"larkspur-seed-fund-i\"],[\"period\",\"2026-09\"]]]",
+      "n.ms.pilot": "[\"update\",\"milestone\",[[\"milestoneId\",\"ms.pilot\"]]]",
+      "n.ms.soc2": "[\"update\",\"milestone\",[[\"milestoneId\",\"ms.soc2\"]]]",
+      "n.narrative": "[\"update\",\"narrative\",[[\"period\",\"2026-09\"]]]",
+      "n.period.m03": "[\"update\",\"period\",[[\"periodId\",\"2026-03\"]]]",
+      "n.period.m08": "[\"update\",\"period\",[[\"periodId\",\"2026-08\"]]]",
+      "n.period.m09": "[\"update\",\"period\",[[\"periodId\",\"2026-09\"]]]",
+      "n.pk.m08": "[\"update\",\"packet\",[[\"contentHash\",\"sha256:67c64f1778cab590e61ccad683a9fe574d2222847fd1251e21695a1b2298d7e3\"]]]",
+      "n.pk.vdr": "[\"update\",\"packet\",[[\"contentHash\",\"sha256:8009eb87f6e5d77646ebca78624af3993399c8a903a23edb64c62e1c304f63f0\"]]]",
+      "n.process": "[\"update\",\"process\",[[\"roomId\",\"update.ferrow.2026-09\"]]]",
+      "n.pv.m08.cash": "[\"update\",\"kpi\",[[\"kpiRole\",\"cash\"],[\"period\",\"2026-08\"],[\"source\",\"sealed_m08\"]]]",
+      "n.pv.m08.mrr": "[\"update\",\"kpi\",[[\"kpiRole\",\"mrr\"],[\"period\",\"2026-08\"],[\"source\",\"sealed_m08\"]]]",
+      "n.pv.m08.runway": "[\"update\",\"kpi\",[[\"kpiRole\",\"runway\"],[\"period\",\"2026-08\"],[\"source\",\"sealed_m08\"]]]",
+      "n.pv.vdr.arr": "[\"update\",\"kpi\",[[\"kpiRole\",\"arr\"],[\"period\",\"2026-03\"],[\"source\",\"sealed_vdr\"]]]",
+      "n.pv.vdr.cash": "[\"update\",\"kpi\",[[\"kpiRole\",\"cash\"],[\"period\",\"2026-03\"],[\"source\",\"sealed_vdr\"]]]",
+      "n.pv.vdr.headcount": "[\"update\",\"kpi\",[[\"kpiRole\",\"headcount\"],[\"period\",\"2026-03\"],[\"source\",\"sealed_vdr\"]]]",
+      "n.q.burn": "[\"update\",\"question\",[[\"questionId\",\"q.burn\"]]]",
+      "n.q.pipeline": "[\"update\",\"question\",[[\"questionId\",\"q.pipeline\"]]]",
+      "n.q.restate": "[\"update\",\"question\",[[\"questionId\",\"q.restate\"]]]",
+      "n.st.arr": "[\"update\",\"statement\",[[\"kpiRole\",\"arr\"],[\"period\",\"2026-09\"],[\"author\",\"founder\"]]]",
+      "n.st.burn": "[\"update\",\"statement\",[[\"kpiRole\",\"burn\"],[\"period\",\"2026-09\"],[\"author\",\"founder\"]]]",
+      "n.st.cash": "[\"update\",\"statement\",[[\"kpiRole\",\"cash\"],[\"period\",\"2026-09\"],[\"author\",\"founder\"]]]",
+      "n.st.customers": "[\"update\",\"statement\",[[\"kpiRole\",\"customers\"],[\"period\",\"2026-09\"],[\"author\",\"founder\"]]]",
+      "n.st.growth": "[\"update\",\"statement\",[[\"kpiRole\",\"growth\"],[\"period\",\"2026-09\"],[\"author\",\"founder\"]]]",
+      "n.st.headcount": "[\"update\",\"statement\",[[\"kpiRole\",\"headcount\"],[\"period\",\"2026-09\"],[\"author\",\"founder\"]]]",
+      "n.st.mrr": "[\"update\",\"statement\",[[\"kpiRole\",\"mrr\"],[\"period\",\"2026-09\"],[\"author\",\"founder\"]]]",
+      "n.st.revenue": "[\"update\",\"statement\",[[\"kpiRole\",\"revenue\"],[\"period\",\"2026-09\"],[\"author\",\"founder\"]]]",
+      "n.st.runway": "[\"update\",\"statement\",[[\"kpiRole\",\"runway\"],[\"period\",\"2026-09\"],[\"author\",\"founder\"]]]"
+    },
+    "merges": [],
+    "rules": [
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-CO1",
+        "items": [],
+        "what": "every node carries its declared collapse fields"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-CO2",
+        "items": [],
+        "what": "no two nodes share a collapse key (they would be one node)"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-CO3",
+        "items": [],
+        "what": "collapse keys are namespaced by app"
+      },
+      {
+        "enforced": false,
+        "holds": true,
+        "id": "C-CO.KEY",
+        "items": [],
+        "what": "recorded `key` equals the collapse values joined by `~`"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-CO1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every node carries its declared collapse fields"
+    },
+    {
+      "constraint_id": "C-CO2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no two nodes share a collapse key (they would be one node)"
+    },
+    {
+      "constraint_id": "C-CO3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "collapse keys are namespaced by app"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "concepts/bin-concept-update/inputs/scenarios/monthly/erd.graph.json: 54 nodes, 54 distinct collapse keys.",
+    "next_actions": [],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2graphcollapse"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.graph.collapse-63bd5ae3bd1c",
+    "latency_class": "local-compute",
+    "wall_time_us": 902,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 896,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 902,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:f6b9ac0579cca5be94df2862b6ca7aa6369eca60fcc1b13b630d1fe6fb9738ed"
+}

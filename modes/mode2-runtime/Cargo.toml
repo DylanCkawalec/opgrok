@@ -1,0 +1,28 @@
+[package]
+name = "opgrok-mode2-runtime"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "supergrok-tracn Mode 2: pure local deterministic circuits (graph validation, simulation). No network, no AI."
+publish = false
+
+[package.metadata.supergrok]
+mode = "mode2"
+
+[dependencies]
+opgrok-circuit-artifact = { path = "../artifact" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+
+[dev-dependencies]
+# Property tests for the S0 circuits. Default features off: no fork / timeout / tempfile
+# (no process spawning in a Mode 2 crate, even in tests).
+proptest = { version = "1", default-features = false, features = ["std"] }
+
+[[bin]]
+name = "opgrok-m2"
+path = "src/bin/opgrok-m2.rs"

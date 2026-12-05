@@ -1,0 +1,1669 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tracn.update.packet.v1",
+  "title": "Sealed update packet (JSON member)",
+  "description": "The founder-side artifact: a deterministic projection of Current Context for one period. Same Current Context + same packet-schema hash -> same bytes (JSON, CSV, PDF). Only Saved values print as figures.",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "tracn.update-packet"
+    },
+    "specVersion": {
+      "const": 1
+    },
+    "appId": {
+      "const": "tracn.update"
+    },
+    "status": {
+      "const": "sealed"
+    },
+    "synthetic": {
+      "type": "string"
+    },
+    "scenario": {
+      "type": "string"
+    },
+    "roomId": {
+      "type": "string"
+    },
+    "period": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+        },
+        "start": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "end": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "token": {
+          "type": "string",
+          "pattern": "^(q[1-4]|m(0[1-9]|1[0-2]))$"
+        },
+        "prior": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+        }
+      },
+      "required": [
+        "end",
+        "id",
+        "prior",
+        "start",
+        "token"
+      ],
+      "additionalProperties": false
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "supersedes": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "contentHash": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "period": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "verified": {
+              "const": true
+            }
+          },
+          "required": [
+            "contentHash",
+            "period",
+            "reason",
+            "verified",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "restatements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kpiRole": {
+            "type": "string"
+          },
+          "unit": {
+            "enum": [
+              "USD",
+              "count",
+              "pct",
+              "months",
+              "text",
+              "date",
+              "status",
+              "sha256"
+            ]
+          },
+          "was": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+            "description": "exact decimal as a string (integer cents or tenths upstream; never a float)"
+          },
+          "now": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+            "description": "exact decimal as a string (integer cents or tenths upstream; never a float)"
+          },
+          "delta": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+            "description": "exact decimal as a string (integer cents or tenths upstream; never a float)"
+          },
+          "wasDisplay": {
+            "type": "string"
+          },
+          "nowDisplay": {
+            "type": "string"
+          },
+          "deltaDisplay": {
+            "type": "string"
+          },
+          "acknowledged": {
+            "const": true
+          },
+          "averaged": {
+            "const": false
+          }
+        },
+        "required": [
+          "acknowledged",
+          "averaged",
+          "delta",
+          "deltaDisplay",
+          "kpiRole",
+          "now",
+          "nowDisplay",
+          "unit",
+          "was",
+          "wasDisplay"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "relation": {
+            "enum": [
+              "previous_period",
+              "superseded_by_this"
+            ]
+          },
+          "period": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "contentHash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "contentHash",
+          "period",
+          "relation",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "series": {
+      "type": "object",
+      "properties": {
+        "months": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}$"
+          }
+        },
+        "cash": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "month": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+                "description": "exact decimal as a string (integer cents or tenths upstream; never a float)"
+              },
+              "display": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "display",
+              "month",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "mrr": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "month": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+                "description": "exact decimal as a string (integer cents or tenths upstream; never a float)"
+              },
+              "display": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "display",
+              "month",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "endMatchesCertified": {
+          "type": "object",
+          "properties": {
+            "cash": {
+              "const": true
+            },
+            "mrr": {
+              "const": true
+            }
+          },
+          "required": [
+            "cash",
+            "mrr"
+          ],
+          "additionalProperties": false
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "feed": {
+              "const": "ferrow-ledger"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "feed",
+            "sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "cash",
+        "endMatchesCertified",
+        "months",
+        "mrr",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "holders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "holderId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "fund",
+              "angel"
+            ]
+          },
+          "node": {
+            "type": "string",
+            "pattern": "^n\\.[a-z0-9_.]+$"
+          },
+          "trustState": {
+            "enum": [
+              "Saved",
+              "Draft",
+              "Needs evidence",
+              "Absence"
+            ]
+          },
+          "fields": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "fields",
+          "holderId",
+          "kind",
+          "name",
+          "node",
+          "trustState"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cadence": {
+      "enum": [
+        "monthly",
+        "quarterly"
+      ]
+    },
+    "cutoff": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "company": {
+      "type": "object",
+      "properties": {
+        "node": {
+          "type": "string",
+          "pattern": "^n\\.[a-z0-9_.]+$"
+        },
+        "issuerId": {
+          "type": "string"
+        },
+        "legalName": {
+          "type": "string"
+        },
+        "trustState": {
+          "enum": [
+            "Saved",
+            "Draft",
+            "Needs evidence",
+            "Absence"
+          ]
+        }
+      },
+      "required": [
+        "issuerId",
+        "node",
+        "trustState"
+      ],
+      "additionalProperties": true
+    },
+    "definitions": {
+      "type": "object",
+      "properties": {
+        "burn": {
+          "type": "string"
+        },
+        "arr": {
+          "type": "string"
+        },
+        "runway": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "arr",
+        "burn",
+        "currency",
+        "runway"
+      ],
+      "additionalProperties": true
+    },
+    "kpis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "node": {
+            "type": "string",
+            "pattern": "^n\\.[a-z0-9_.]+$"
+          },
+          "kpiRole": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "enum": [
+                  "USD",
+                  "count",
+                  "pct",
+                  "months",
+                  "text",
+                  "date",
+                  "status",
+                  "sha256"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+                "description": "exact decimal as a string (integer cents or tenths upstream; never a float)"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "display": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "trustState": {
+            "enum": [
+              "Saved",
+              "Draft",
+              "Needs evidence",
+              "Absence"
+            ]
+          },
+          "why": {
+            "type": "string"
+          },
+          "absenceCode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "certificates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^cert-[0-9a-f]{16}$"
+                },
+                "verdict": {
+                  "enum": [
+                    "certified",
+                    "refuted",
+                    "inconclusive"
+                  ]
+                },
+                "claim": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "verdict"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "derivedFrom": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "feed": {
+                    "type": "string"
+                  },
+                  "row": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "feed"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "certificates",
+          "display",
+          "kpiRole",
+          "label",
+          "node",
+          "period",
+          "trustState",
+          "unit",
+          "value"
+        ],
+        "additionalProperties": true,
+        "description": "A KPI node as printed. value and display are null unless trustState is Saved; a Draft, Needs-evidence or Absence KPI prints as its state.",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "trustState": {
+                  "not": {
+                    "const": "Saved"
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "type": "null"
+                },
+                "display": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "comparatives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "node": {
+            "type": "string",
+            "pattern": "^n\\.[a-z0-9_.]+$"
+          },
+          "kpiRole": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "enum": [
+                  "USD",
+                  "count",
+                  "pct",
+                  "months",
+                  "text",
+                  "date",
+                  "status",
+                  "sha256"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+                "description": "exact decimal as a string (integer cents or tenths upstream; never a float)"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "display": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "trustState": {
+            "enum": [
+              "Saved",
+              "Draft",
+              "Needs evidence",
+              "Absence"
+            ]
+          },
+          "why": {
+            "type": "string"
+          },
+          "absenceCode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "certificates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^cert-[0-9a-f]{16}$"
+                },
+                "verdict": {
+                  "enum": [
+                    "certified",
+                    "refuted",
+                    "inconclusive"
+                  ]
+                },
+                "claim": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "verdict"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "derivedFrom": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "feed": {
+                    "type": "string"
+                  },
+                  "row": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "feed"
+                ],
+                "additionalProperties": true
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "certificates",
+          "display",
+          "kpiRole",
+          "label",
+          "node",
+          "period",
+          "trustState",
+          "unit",
+          "value"
+        ],
+        "additionalProperties": true,
+        "description": "A KPI node as printed. value and display are null unless trustState is Saved; a Draft, Needs-evidence or Absence KPI prints as its state.",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "trustState": {
+                  "not": {
+                    "const": "Saved"
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "type": "null"
+                },
+                "display": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "edge": {
+            "type": "string",
+            "pattern": "^e\\.[a-z0-9_.]+$"
+          },
+          "verb": {
+            "const": "CONTRADICTS"
+          },
+          "kind": {
+            "enum": [
+              "stated_vs_computed",
+              "restatement_vs_last_sealed_update",
+              "update_vs_vdr_packet"
+            ]
+          },
+          "kpiRole": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+          },
+          "reported": {
+            "type": "object",
+            "properties": {
+              "node": {
+                "type": "string",
+                "pattern": "^n\\.[a-z0-9_.]+$"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+                "description": "exact decimal as a string (integer cents or tenths upstream; never a float)"
+              },
+              "display": {
+                "type": "string"
+              },
+              "unit": {
+                "enum": [
+                  "USD",
+                  "count",
+                  "pct",
+                  "months",
+                  "text",
+                  "date",
+                  "status",
+                  "sha256"
+                ]
+              },
+              "origin": {
+                "type": "string"
+              },
+              "trustState": {
+                "enum": [
+                  "Saved",
+                  "Draft",
+                  "Needs evidence",
+                  "Absence"
+                ]
+              }
+            },
+            "required": [
+              "display",
+              "node",
+              "origin",
+              "unit",
+              "value"
+            ],
+            "additionalProperties": true
+          },
+          "ledger": {
+            "type": "object",
+            "properties": {
+              "node": {
+                "type": "string",
+                "pattern": "^n\\.[a-z0-9_.]+$"
+              },
+              "value": {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+                "description": "exact decimal as a string (integer cents or tenths upstream; never a float)"
+              },
+              "display": {
+                "type": "string"
+              },
+              "unit": {
+                "enum": [
+                  "USD",
+                  "count",
+                  "pct",
+                  "months",
+                  "text",
+                  "date",
+                  "status",
+                  "sha256"
+                ]
+              },
+              "origin": {
+                "type": "string"
+              },
+              "trustState": {
+                "enum": [
+                  "Saved",
+                  "Draft",
+                  "Needs evidence",
+                  "Absence"
+                ]
+              }
+            },
+            "required": [
+              "display",
+              "node",
+              "origin",
+              "unit",
+              "value"
+            ],
+            "additionalProperties": true
+          },
+          "delta": {
+            "type": "string",
+            "pattern": "^-?[0-9]+(\\.[0-9]+)?$",
+            "description": "exact decimal as a string (integer cents or tenths upstream; never a float)"
+          },
+          "deltaDisplay": {
+            "type": "string"
+          },
+          "averaged": {
+            "const": false
+          },
+          "acknowledged": {
+            "type": "boolean"
+          },
+          "resolution": {
+            "type": "string"
+          },
+          "circuitRow": {
+            "type": "string"
+          },
+          "certificates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^cert-[0-9a-f]{16}$"
+                },
+                "verdict": {
+                  "enum": [
+                    "certified",
+                    "refuted",
+                    "inconclusive"
+                  ]
+                },
+                "claim": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "verdict"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "acknowledged",
+          "averaged",
+          "certificates",
+          "delta",
+          "edge",
+          "kind",
+          "kpiRole",
+          "ledger",
+          "period",
+          "reported",
+          "verb"
+        ],
+        "additionalProperties": true,
+        "description": "A kept contradiction. Both figures print with the signed delta. averaged is always false; the sealed figure is never edited."
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[ne]\\.[a-z0-9_.]+$"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "trustState": {
+            "enum": [
+              "Needs evidence",
+              "Absence"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "absenceCode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "reason",
+          "trustState"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string",
+            "pattern": "^n\\.[a-z0-9_.]+$"
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "text": {
+            "type": "string"
+          },
+          "trustState": {
+            "enum": [
+              "Saved",
+              "Draft",
+              "Needs evidence",
+              "Absence"
+            ]
+          }
+        },
+        "required": [
+          "date",
+          "id",
+          "node",
+          "text",
+          "trustState"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "asks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ask\\.[a-z0-9_]+$"
+          },
+          "node": {
+            "type": "string",
+            "pattern": "^n\\.[a-z0-9_.]+$"
+          },
+          "type": {
+            "enum": [
+              "intro",
+              "hire",
+              "help"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "open",
+              "in_progress",
+              "fulfilled",
+              "withdrawn",
+              "carried"
+            ]
+          },
+          "openedIn": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "carriedFrom": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "closedIn": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "trustState": {
+            "enum": [
+              "Saved",
+              "Draft",
+              "Needs evidence",
+              "Absence"
+            ]
+          },
+          "target": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "node",
+          "status",
+          "text",
+          "trustState",
+          "type"
+        ],
+        "additionalProperties": true,
+        "title": "Ask (typed node with a lifecycle)",
+        "description": "What the founder asks of investors. Typed (intro, hire, help) so a fund can route it; never a figure. Lifecycle: open -> in_progress -> fulfilled | withdrawn; an ask still open at the next period is carried (carriedFrom = the last sealed period).",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "carried"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "carriedFrom"
+              ],
+              "properties": {
+                "carriedFrom": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "fulfilled",
+                    "withdrawn"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "closedIn"
+              ],
+              "properties": {
+                "closedIn": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "open",
+                    "in_progress",
+                    "carried"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "closedIn": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^q\\.[a-z0-9_]+$"
+          },
+          "node": {
+            "type": "string",
+            "pattern": "^n\\.[a-z0-9_.]+$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "askedBy": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "answered"
+            ]
+          },
+          "answer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "firstAnswered": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9]{4}-(Q[1-4]|[0-9]{2})$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "remembered": {
+            "type": "boolean"
+          },
+          "cites": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^n\\.[a-z0-9_.]+$"
+            }
+          },
+          "citesResolve": {
+            "type": "boolean"
+          },
+          "trustState": {
+            "enum": [
+              "Saved",
+              "Draft",
+              "Needs evidence",
+              "Absence"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "node",
+          "status",
+          "text",
+          "trustState"
+        ],
+        "additionalProperties": true,
+        "title": "Investor question (Type A, in-room)",
+        "description": "Asked inside the room about a node already on the canvas. Answered once by the owner (or an MCP client acting for them) and remembered: the next packet carries the answer instead of asking again. A figure in an answer must cite a Saved node.",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "answered"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "answer",
+                "firstAnswered"
+              ],
+              "properties": {
+                "answer": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "narrative": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "Draft"
+        },
+        "provenance": {
+          "const": "generated"
+        },
+        "label": {
+          "type": "string"
+        },
+        "prediction": {
+          "type": "string",
+          "pattern": "^pred-[0-9a-f]{16}$"
+        },
+        "model": {
+          "type": "string"
+        },
+        "replay": {
+          "type": "boolean"
+        },
+        "scanEnvelope": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "sentences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "section": {
+                "enum": [
+                  "highlights",
+                  "lowlights"
+                ]
+              },
+              "text": {
+                "type": "string"
+              },
+              "cites": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^n\\.[a-z0-9_.]+$"
+                }
+              },
+              "numerals": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "cites",
+              "numerals",
+              "section",
+              "text"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "rejected": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "reason",
+              "section",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "prediction",
+        "provenance",
+        "rejected",
+        "scanEnvelope",
+        "sentences",
+        "status"
+      ],
+      "additionalProperties": true,
+      "title": "Narrative draft (pcvc generative, Mode 3 contract)",
+      "description": "Helper prose. Always Draft and generated. numerals.scan keeps a sentence only if every figure in it equals the display of a cited Saved node; the rest are listed in rejected and never printed as prose."
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^slot\\.[0-9]{2}_[a-z_]+\\.[a-z_]+$"
+          },
+          "n": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "resolved": {
+            "type": "boolean"
+          },
+          "trustState": {
+            "enum": [
+              "Saved",
+              "Draft",
+              "Needs evidence",
+              "Absence"
+            ]
+          },
+          "elements": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "n",
+          "name",
+          "required",
+          "resolved",
+          "trustState"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "readiness": {
+      "type": "object",
+      "properties": {
+        "gate": {
+          "enum": [
+            "passed",
+            "blocked"
+          ]
+        },
+        "required": {
+          "type": "integer"
+        },
+        "requiredResolved": {
+          "type": "integer"
+        },
+        "ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "downgraded": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unverifiableChecks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "blockers",
+        "gate",
+        "required",
+        "requiredResolved"
+      ],
+      "additionalProperties": true
+    },
+    "sourceRegister": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "uri": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "origin": {
+            "enum": [
+              "owner",
+              "memory",
+              "tracn-mode2"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "origin",
+          "sha256"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "currentContext": {
+      "type": "object",
+      "properties": {
+        "erdSha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "feedsManifestSha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "intakeDigest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "ledgerSha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "packetSchemaSha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "mode2Envelopes": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "erdSha256",
+        "intakeDigest",
+        "packetSchemaSha256"
+      ],
+      "additionalProperties": true
+    },
+    "pcvcSavedWrites": {
+      "const": 0
+    },
+    "trustRule": {
+      "type": "string"
+    },
+    "contentHash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  },
+  "required": [
+    "appId",
+    "asks",
+    "audience",
+    "cadence",
+    "company",
+    "conflicts",
+    "contentHash",
+    "currentContext",
+    "cutoff",
+    "definitions",
+    "gaps",
+    "history",
+    "holders",
+    "kind",
+    "kpis",
+    "narrative",
+    "pcvcSavedWrites",
+    "period",
+    "questions",
+    "readiness",
+    "restatements",
+    "roomId",
+    "series",
+    "slots",
+    "sourceRegister",
+    "specVersion",
+    "status",
+    "supersedes",
+    "version"
+  ],
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "properties": {
+        "readiness": {
+          "properties": {
+            "gate": {
+              "const": "passed"
+            },
+            "blockers": {
+              "maxItems": 0
+            },
+            "crossCheck": {
+              "required": [
+                "checked",
+                "matched",
+                "mismatches"
+              ],
+              "properties": {
+                "mismatches": {
+                  "maxItems": 0
+                }
+              }
+            }
+          },
+          "required": [
+            "crossCheck"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "minimum": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "supersedes": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "conflicts": {
+          "items": {
+            "properties": {
+              "acknowledged": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

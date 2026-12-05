@@ -1,0 +1,80 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-f3e054f14a69067c",
+  "claim": {
+    "claim_id": "cap.c65.pref-seed1-term",
+    "text": "The charter extract states Series Seed-1 Preferred's liquidation preference multiple",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "tracn.cap",
+    "graph_source": "concepts/bin-concept-cap/inputs/erd.graph.json",
+    "graph_sha256": "sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242",
+    "entity_ids": [
+      "n.class.seed1",
+      "n.gap.seed1-pref"
+    ],
+    "relation_ids": []
+  },
+  "intake": {
+    "intake_id": "cap-intake-ferrow-2026-09-30",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:dbe74d9d8ecf288864d3e6880c9273a817630d4307dfcbfd62a8aa9362dc7fa6"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "ferrow-charter-extract",
+    "uri": "sources/ferrow-charter-extract.csv",
+    "version": "1",
+    "sha256": "sha256:c0e2beda1b1e1c4daba79c6462509eba71f8c09e71866679e151a061acd1494a"
+  },
+  "binary": {
+    "name": "bin-concept-cap",
+    "version": "0.0.1",
+    "mode": "mode1",
+    "git_commit": "dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585",
+    "content_hash": "sha256:d58e84f3fcd056f3b523e8ceb05da425dc0bdef497222ebca81d3ba5ae5b6d7e"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "2 ERD id(s) resolve in tracn.cap",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "ferrow-charter-extract 238 bytes, pin sha256:c0e2beda1b1e1c4daba79c6462509eba71f8c09e71866679e151a061acd1494a verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "8 rows typed against ferrow-charter-extract.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "0 row(s) match {\"classId\": \"seed1\", \"term\": \"liqPrefMultiple\"}",
+        "ok": false
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "matches": 0,
+    "reason": "no matching row"
+  },
+  "verdict": "inconclusive",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T20:00:00Z",
+    "source_as_of": "2026-03-20"
+  },
+  "certificate_sha256": "sha256:ad5eb10e0689fa6fd24589d7fe1ba0013940140fa5a861a776e274213e1c8356"
+}

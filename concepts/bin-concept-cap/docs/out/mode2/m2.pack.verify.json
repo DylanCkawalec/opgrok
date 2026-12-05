@@ -1,0 +1,242 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.pack.verify",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.pack.verify.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "packs",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.pack.verify.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "legacy",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "packs",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app": "cap",
+    "packs": [
+      {
+        "certificate_sha256": "sha256:c501db7b15ae70de11d70b2dd59274c4b8a7c6dd64804458f541da0592f45057",
+        "legacy": [
+          "CERTIFICATE.json"
+        ],
+        "pack": "out/CERTIFICATE.json",
+        "tamper": "graph.json"
+      }
+    ]
+  },
+  "output": {
+    "app": "cap",
+    "findings": [
+      {
+        "enforced": false,
+        "item": "CERTIFICATE.json: C-PV2: graph-rag.json: member missing",
+        "rule": "C-PV.LEGACY"
+      },
+      {
+        "enforced": false,
+        "item": "CERTIFICATE.json: C-PV2: sources/source.json: member missing",
+        "rule": "C-PV.LEGACY"
+      }
+    ],
+    "legacy": [
+      {
+        "certificate": "CERTIFICATE.json",
+        "drift": [
+          "C-PV2: graph-rag.json: member missing",
+          "C-PV2: sources/source.json: member missing"
+        ],
+        "form": "compact",
+        "members": 4,
+        "verifies": false
+      }
+    ],
+    "packs": [
+      {
+        "form": "compact",
+        "members": 4,
+        "ok": true,
+        "pack": "out/CERTIFICATE.json"
+      }
+    ],
+    "rules": [
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-PV1",
+        "items": [],
+        "what": "self hash reproduces under a known canonical form"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-PV2",
+        "items": [],
+        "what": "every member present and hash-equal"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-PV3",
+        "items": [],
+        "what": "record hashes match the graph member"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-PV4",
+        "items": [],
+        "what": "the tamper copy fails closed"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-PV5",
+        "items": [],
+        "what": "pack.zip directory agrees with the members"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-PV6",
+        "items": [],
+        "what": "no generated Saved writes"
+      },
+      {
+        "enforced": false,
+        "holds": true,
+        "id": "C-PV.ID",
+        "items": [],
+        "what": "every certificate names this app"
+      },
+      {
+        "enforced": false,
+        "holds": false,
+        "id": "C-PV.LEGACY",
+        "items": [
+          "CERTIFICATE.json: C-PV2: graph-rag.json: member missing",
+          "CERTIFICATE.json: C-PV2: sources/source.json: member missing"
+        ],
+        "what": "legacy (v1) certificates still match their members"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-PV1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "self hash reproduces under a known canonical form"
+    },
+    {
+      "constraint_id": "C-PV2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every member present and hash-equal"
+    },
+    {
+      "constraint_id": "C-PV3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "record hashes match the graph member"
+    },
+    {
+      "constraint_id": "C-PV4",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "the tamper copy fails closed"
+    },
+    {
+      "constraint_id": "C-PV5",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "pack.zip directory agrees with the members"
+    },
+    {
+      "constraint_id": "C-PV6",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no generated Saved writes"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "cap: 1 pack(s), 1 legacy certificate(s) read.",
+    "next_actions": [],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2packverify"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.pack.verify-81575fbd6b7e",
+    "latency_class": "local-compute",
+    "wall_time_us": 0,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 0,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 0,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:f6da73c128f987701c343c0bd1ff95f0f6ec18b4673d5a8891ae98f529ec125e"
+}

@@ -1,0 +1,26 @@
+[package]
+name = "opgrok-mode4-verify"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "supergrok-tracn Mode 4: local readiness verification of a bin-concept against the read-only APPENDIX baseline (parity, integrity, quality). Never writes to the baseline."
+publish = false
+
+[package.metadata.supergrok]
+# Local verification. No network, no AI. Links shared + Mode 2 (to recompute usefulness).
+mode = "mode4"
+
+[dependencies]
+opgrok-circuit-artifact = { path = "../artifact" }
+opgrok-mode2-runtime = { path = "../mode2-runtime" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+clap = { workspace = true }
+regex = "1"
+
+[[bin]]
+name = "opgrok-m4"
+path = "src/bin/opgrok-m4.rs"

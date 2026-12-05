@@ -1,0 +1,320 @@
+{
+  "kind": "tracn.map.guide",
+  "cards": [
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "marketId (slug) + name",
+      "example": "last-mile-delivery-software",
+      "helperMay": "none",
+      "helperMayNot": "place a company, write a figure or a Saved value, or touch the private overlay",
+      "oneLine": "Which market does this map cover?",
+      "ownerTypes": "marketId on market; every lane PART_OF it",
+      "pitfalls": [
+        "mixing two markets in one map"
+      ],
+      "prompt": "Market",
+      "required": true,
+      "rules": [
+        "one market per map room"
+      ],
+      "slot": "slot.01_market.market",
+      "whoMoves": "owner",
+      "doneWhen": "marketId on market; every lane PART_OF it",
+      "why": "Every lane and placement hangs off one market."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "YYYY-MM-DD",
+      "example": "2026-09-30",
+      "helperMay": "none",
+      "helperMayNot": "place a company, write a figure or a Saved value, or touch the private overlay",
+      "oneLine": "What is the map's cut-off?",
+      "ownerTypes": "cutoff on process via GATES; nothing fetched after it can place a company",
+      "pitfalls": [
+        "re-using a snapshot fetched after the cut-off"
+      ],
+      "prompt": "Cut-off",
+      "required": true,
+      "rules": [
+        "one cut-off per map; it is the only clock"
+      ],
+      "slot": "slot.02_cutoff.cutoff",
+      "whoMoves": "owner",
+      "doneWhen": "cutoff on process via GATES; nothing fetched after it can place a company",
+      "why": "A source fetched after the cut-off cannot place a company (map.placement.gate, m2.cutoff.gate)."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "market_intel_subscribers | investment_committee",
+      "example": "market_intel_subscribers",
+      "helperMay": "none",
+      "helperMayNot": "place a company, write a figure or a Saved value, or touch the private overlay",
+      "oneLine": "Who reads the sealed map?",
+      "ownerTypes": "audience on process (market_intel_subscribers | investment_committee)",
+      "pitfalls": [
+        "sending the overlay with the shared map"
+      ],
+      "prompt": "Audience",
+      "required": true,
+      "rules": [
+        "the overlay is a separate private file"
+      ],
+      "slot": "slot.03_audience.audience",
+      "whoMoves": "owner",
+      "doneWhen": "audience on process (market_intel_subscribers | investment_committee)",
+      "why": "The audience decides whether the private overlay may be shown alongside it (never inside it)."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "laneId, label, order",
+      "example": "routing / Route planning and dispatch / first",
+      "helperMay": "none",
+      "helperMayNot": "place a company, write a figure or a Saved value, or touch the private overlay",
+      "oneLine": "What are the lanes?",
+      "ownerTypes": "every lane owner-locked with laneId, label and order",
+      "pitfalls": [
+        "renaming a lane between two sealed maps without a diff note"
+      ],
+      "prompt": "Lane taxonomy",
+      "required": true,
+      "rules": [
+        "locked by full_owner in the room notes"
+      ],
+      "slot": "slot.04_taxonomy.lanes",
+      "whoMoves": "owner",
+      "doneWhen": "every lane owner-locked with laneId, label and order",
+      "why": "The taxonomy is the owner's; the map never invents a lane."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "companyId + laneId + sourceSha256 + fetchedAt",
+      "example": "arlo in routing, source sha256 pinned, fetched 2026-09-12",
+      "helperMay": "none",
+      "helperMayNot": "place a company, write a figure or a Saved value, or touch the private overlay",
+      "oneLine": "Where does each company sit?",
+      "ownerTypes": "a placement is Saved only with sourceSha256 + fetchedAt <= cutoff; otherwise Draft, drawn hollow",
+      "pitfalls": [
+        "placing a company from memory"
+      ],
+      "prompt": "Placements",
+      "required": true,
+      "rules": [
+        "no source or fetched after the cut-off -> Draft, drawn hollow"
+      ],
+      "slot": "slot.05_placements.placements",
+      "whoMoves": "owner",
+      "doneWhen": "a placement is Saved only with sourceSha256 + fetchedAt <= cutoff; otherwise Draft, drawn hollow",
+      "why": "A placement is a sourced fact or a Draft, never a guess."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "source id + url + sha256 + fetchedAt",
+      "example": "src.arlo https://arlo.example/product",
+      "helperMay": "none",
+      "helperMayNot": "place a company, write a figure or a Saved value, or touch the private overlay",
+      "oneLine": "Where did each placement come from?",
+      "ownerTypes": "every source pinned by sha256 with url and fetchedAt",
+      "pitfalls": [
+        "an unpinned link"
+      ],
+      "prompt": "Source register",
+      "required": true,
+      "rules": [
+        "every source pinned by sha256"
+      ],
+      "slot": "slot.06_sources.register",
+      "whoMoves": "owner",
+      "doneWhen": "every source pinned by sha256 with url and fetchedAt",
+      "why": "A stranger must be able to re-check the map without the vendor."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "typed Absence per lane",
+      "example": "compliance: Absence no_company_found",
+      "helperMay": "none",
+      "helperMayNot": "place a company, write a figure or a Saved value, or touch the private overlay",
+      "oneLine": "Which lanes are empty?",
+      "ownerTypes": "a lane with no Saved placement prints as a typed Absence gap row",
+      "pitfalls": [
+        "dropping the lane from the slide"
+      ],
+      "prompt": "Empty lanes",
+      "required": true,
+      "rules": [
+        "Absence is a complete answer, not a verified negative"
+      ],
+      "slot": "slot.07_gaps.gaps",
+      "whoMoves": "owner",
+      "doneWhen": "a lane with no Saved placement prints as a typed Absence gap row",
+      "why": "An empty lane is information; it prints, it is not hidden."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "added | moved | removed per company",
+      "example": "tessel moved visibility -> routing",
+      "helperMay": "none",
+      "helperMayNot": "place a company, write a figure or a Saved value, or touch the private overlay",
+      "oneLine": "What changed since the last sealed map?",
+      "ownerTypes": "added, moved and removed against the previous sealed map, pinned by contentHash",
+      "pitfalls": [
+        "silently moving a company"
+      ],
+      "prompt": "Diff against the previous sealed map",
+      "required": true,
+      "rules": [
+        "compared against the previous sealed map by contentHash"
+      ],
+      "slot": "slot.08_diff.diff",
+      "whoMoves": "owner",
+      "doneWhen": "added, moved and removed against the previous sealed map, pinned by contentHash",
+      "why": "Readers remember the last map; a move must be visible."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "Draft rows with vendor, name, category",
+      "example": "imp.01 cbinsights Tessel Data visibility (conflicts)",
+      "helperMay": "none",
+      "helperMayNot": "place a company, write a figure or a Saved value, or touch the private overlay",
+      "oneLine": "Which vendor lists were imported?",
+      "ownerTypes": "every imported row lands Draft; a conflict with a Saved placement prints both",
+      "pitfalls": [
+        "treating a vendor category as a source"
+      ],
+      "prompt": "Vendor list imports",
+      "required": false,
+      "rules": [
+        "an import never becomes Saved by itself"
+      ],
+      "slot": "slot.09_imports.imports",
+      "whoMoves": "owner",
+      "doneWhen": "every imported row lands Draft; a conflict with a Saved placement prints both",
+      "why": "CB Insights, PitchBook and Affinity lists are leads, not placements."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "RECONCILES or CONTRADICTS per cross-app row",
+      "example": "cindra: Desk lock says routing, map says visibility (CONTRADICTS)",
+      "helperMay": "none",
+      "helperMayNot": "place a company, write a figure or a Saved value, or touch the private overlay",
+      "oneLine": "Do Desk locks and Dispute findings agree with the map?",
+      "ownerTypes": "each Desk lock and Dispute finding on a placed company RECONCILES or CONTRADICTS it",
+      "pitfalls": [
+        "overwriting the Desk lock or the placement"
+      ],
+      "prompt": "Cross-app reconciliation",
+      "required": true,
+      "rules": [
+        "both views print; nothing is averaged"
+      ],
+      "slot": "slot.10_reconcile.crossapp",
+      "whoMoves": "owner",
+      "doneWhen": "each Desk lock and Dispute finding on a placed company RECONCILES or CONTRADICTS it",
+      "why": "The map must not contradict what other TRACN apps sealed."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "one owner acknowledgement per CONTRADICTS edge",
+      "example": "cindra acknowledged by full_owner",
+      "helperMay": "none",
+      "helperMayNot": "place a company, write a figure or a Saved value, or touch the private overlay",
+      "oneLine": "Have you acknowledged every contradiction?",
+      "ownerTypes": "every CONTRADICTS edge to a Saved placement carries an owner acknowledgement",
+      "pitfalls": [
+        "deleting one side"
+      ],
+      "prompt": "Every contradiction acknowledged",
+      "required": true,
+      "rules": [
+        "only full_owner may acknowledge"
+      ],
+      "slot": "slot.11_ack.acknowledged",
+      "whoMoves": "owner",
+      "doneWhen": "every CONTRADICTS edge to a Saved placement carries an owner acknowledgement",
+      "why": "An unacknowledged contradiction stops the seal."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "PPTX, one slide per lane + a gaps slide",
+      "example": "six slides",
+      "helperMay": "none",
+      "helperMayNot": "place a company, write a figure or a Saved value, or touch the private overlay",
+      "oneLine": "Is the deck export ready?",
+      "ownerTypes": "one slide per lane plus a gaps slide; byte-identical on rebuild",
+      "pitfalls": [
+        "editing the deck by hand after export"
+      ],
+      "prompt": "PPTX export",
+      "required": true,
+      "rules": [
+        "rebuild gives the same bytes"
+      ],
+      "slot": "slot.12_export.pptx",
+      "whoMoves": "owner",
+      "doneWhen": "one slide per lane plus a gaps slide; byte-identical on rebuild",
+      "why": "The deck is how the map is read in a meeting."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "check",
+      "example": "shared bytes equal with and without the overlay",
+      "helperMay": "none",
+      "helperMayNot": "place a company, write a figure or a Saved value, or touch the private overlay",
+      "oneLine": "Is the private overlay kept out of the shared map?",
+      "ownerTypes": "the shared map bytes are equal with and without the overlay; no overlay id or field in the pack",
+      "pitfalls": [
+        "adding a holding as a placement"
+      ],
+      "prompt": "Private overlay isolation",
+      "required": true,
+      "rules": [
+        "the overlay reads the shared map; it never writes it"
+      ],
+      "slot": "slot.13_overlay.isolation",
+      "whoMoves": "owner",
+      "doneWhen": "the shared map bytes are equal with and without the overlay; no overlay id or field in the pack",
+      "why": "Holdings and pipeline are the workspace's own; they never leak into the shared map."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "one sentence per lane, Saved names only",
+      "example": "Route planning and dispatch: Arlo Routeworks, Bexley Dispatch, Tessel Data.",
+      "helperMay": "draft one sentence that names Saved placements only",
+      "helperMayNot": "place a company, write a figure or a Saved value, or touch the private overlay",
+      "oneLine": "How would you describe each lane in a sentence?",
+      "ownerTypes": "one sentence per lane that names only Saved placements; never a figure",
+      "pitfalls": [
+        "a market-size figure in prose"
+      ],
+      "prompt": "Lane descriptions (prose)",
+      "required": false,
+      "rules": [
+        "a helper may draft; never a figure"
+      ],
+      "slot": "slot.14_lane_notes.prose",
+      "whoMoves": "helper drafts, owner keeps",
+      "doneWhen": "one sentence per lane that names only Saved placements; never a figure",
+      "why": "A sentence helps a new reader."
+    },
+    {
+      "absence": "Absence is a complete answer where the face allows it. It is not a verified negative.",
+      "answerShape": "URL, then a pinned snapshot",
+      "example": "https://ivo.example/product (not pinned)",
+      "helperMay": "return a public page pointer as Draft",
+      "helperMayNot": "place a company, write a figure or a Saved value, or touch the private overlay",
+      "oneLine": "Where is the imported company's public page?",
+      "ownerTypes": "a public page pointer is Draft until a pinned snapshot hashes to sourceSha256",
+      "pitfalls": [
+        "placing the company from the vendor's category"
+      ],
+      "prompt": "Company public page",
+      "required": false,
+      "rules": [
+        "a pointer stays Draft until its snapshot hashes"
+      ],
+      "slot": "slot.15_company_page.pointer",
+      "whoMoves": "helper drafts, owner keeps",
+      "doneWhen": "a public page pointer is Draft until a pinned snapshot hashes to sourceSha256",
+      "why": "An imported lead needs a source before it can be placed."
+    }
+  ]
+}

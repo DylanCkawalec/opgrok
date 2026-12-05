@@ -1,0 +1,25 @@
+rel,status,lock,note,properties,ends
+HOLDS,allowed,owner-locked ledger export,Holder of one cap-table row.,asOf,holder to holding
+OF_CLASS,allowed,owner-locked ledger export,Share class of the holding.,,holding to security_class
+ISSUED_IN,allowed,closing schedule extract,The financing a holding or instrument came from.,closeDate,holding or instrument to round
+GRANTED_FROM,allowed,plan extract,A grant draws on the pool.,,grant to pool
+GRANTED_TO,allowed,grant extract,The person a grant was made to (private).,,grant to holder
+APPROVED_BY,allowed,consent extract,The consent covering the item; absent means a typed Absence.,approvalHash,grant or holding or instrument or pool or round to approval
+PRICED_UNDER,allowed,409A extract,The 409A in effect on the grant date (latest valuationDate on or before grantDate).,valuationDate,grant to valuation
+RANKS_ABOVE,allowed,charter extract,Preference stack order.,seniority,security_class or instrument to security_class
+CONVERTS_INTO,allowed,owner-locked scenario,Only inside a locked scenario (ban CONVERT_SILENT).,scenarioId,instrument to security_class
+MODELED_IN,allowed,owner-locked scenario,What a scenario models.,,instrument or holding to scenario
+SOURCED_FROM,allowed,evidence sha256,Every certified value cites its document.,"sha256, page",holding or instrument or grant or approval or valuation or security_class or round or pool or statement to evidence
+RECONCILES,allowed,cap.vdr.reconcile / cap.statement.diff,Agreement within the stated tolerance.,"reported, ledger, delta",packet to statement or packet
+CONTRADICTS,allowed,circuit finding,Two records disagree. Never averaged (ban AVERAGE).,"reported, ledger, delta, averaged, acknowledged",statement or grant to holding or valuation
+BLOCKED_BY,allowed,circuit finding,"What blocks the seal, or a typed Absence printed on the packet.",absenceCode,packet or holding or grant to gap
+SUPERSEDES,allowed,owner answer (q7) or cap.vdr.reconcile,Dated Cap value replaces a carried value; never silent (ban RESTATE_SILENT).,"asOf, certificateId",holding to packet
+CONTAINS,allowed,seal,Packet members.,,packet to holding or instrument or grant or security_class or pool or gap
+ANSWERS,allowed,owner answer,The document or answer that resolved a question.,ccv,evidence to question
+AVERAGE,forbidden,never,Two records of one legal fact are never split or averaged (carried from Update).,,forbidden
+WRITE_PUBLIC,forbidden,never,Private memory never reaches Neo4j or any public store (carried from Update).,,forbidden
+RESTATE_SILENT,forbidden,never,"A carried value is superseded with a dated value, never overwritten silently (carried from Update).",,forbidden
+ESTIMATE,forbidden,never,"No estimated share count, price or percentage (carried from Update).",,forbidden
+CONVERT_SILENT,forbidden,never,An instrument counted in FD outside a locked scenario.,,forbidden
+TYPE_FD,forbidden,never,An FD % written by anything but cap.fd.compute.,,forbidden
+VALUE_OPINION,forbidden,never,Any statement that a price or FMV is fair or correct.,,forbidden

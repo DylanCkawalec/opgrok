@@ -1,0 +1,464 @@
+{
+  "kind": "tracn.cap.graph-schema",
+  "record": {
+    "node": [
+      "id",
+      "k",
+      "fam",
+      "trust",
+      "share",
+      "key",
+      "p"
+    ],
+    "edge": [
+      "id",
+      "v",
+      "from",
+      "to",
+      "fam",
+      "p"
+    ],
+    "lineup": [
+      "spine",
+      "support",
+      "gaps",
+      "bans",
+      "omit"
+    ],
+    "events": [
+      "n",
+      "h",
+      "ref"
+    ]
+  },
+  "trust": [
+    "Saved",
+    "Draft",
+    "Needs evidence",
+    "Absence"
+  ],
+  "famNode": [
+    "fact",
+    "measurement",
+    "classification",
+    "pointer",
+    "evidence",
+    "assertion",
+    "gap",
+    "ban"
+  ],
+  "famEdge": [
+    "spine",
+    "support",
+    "gate"
+  ],
+  "shareValues": [
+    "workspace",
+    "profile-only",
+    "pointer"
+  ],
+  "sharedSpellings": [
+    "sha256",
+    "absenceCode",
+    "share",
+    "fam",
+    "lineup",
+    "asOf",
+    "fdBasis",
+    "ownershipFd",
+    "value",
+    "lockId"
+  ],
+  "nodeKinds": [
+    "company",
+    "holder",
+    "security_class",
+    "holding",
+    "instrument",
+    "round",
+    "pool",
+    "grant",
+    "approval",
+    "valuation",
+    "scenario",
+    "evidence",
+    "statement",
+    "packet",
+    "question",
+    "gap"
+  ],
+  "edgeVerbs": [
+    "HOLDS",
+    "OF_CLASS",
+    "ISSUED_IN",
+    "GRANTED_FROM",
+    "GRANTED_TO",
+    "APPROVED_BY",
+    "PRICED_UNDER",
+    "RANKS_ABOVE",
+    "CONVERTS_INTO",
+    "MODELED_IN",
+    "SOURCED_FROM",
+    "RECONCILES",
+    "CONTRADICTS",
+    "BLOCKED_BY",
+    "SUPERSEDES",
+    "CONTAINS",
+    "ANSWERS"
+  ],
+  "nodeProperties": {
+    "company": {
+      "collapse": "issuerId",
+      "fam": "fact",
+      "properties": [
+        "issuerId",
+        "entityId",
+        "legalName",
+        "workingName",
+        "incorporation",
+        "currency",
+        "authorizedByClass",
+        "asOf",
+        "trust"
+      ],
+      "share": "workspace",
+      "note": "The issuer at one as-of date. issuerId is the room slug; only the API-owned entityId identifies it outside the room, never the name. Class anchor."
+    },
+    "holder": {
+      "collapse": "holderId",
+      "fam": "pointer",
+      "properties": [
+        "holderId",
+        "holderKind",
+        "investedCapital",
+        "trust"
+      ],
+      "share": "workspace",
+      "note": "A stockholder or instrument holder: fund, angel, syndicate, founder or employee. Person holders (founder, employee) are private-only and never cross. Carried from Update's investor."
+    },
+    "security_class": {
+      "collapse": "classId",
+      "fam": "classification",
+      "properties": [
+        "classId",
+        "votesPerShare",
+        "protectiveVote",
+        "liqPrefMultiple",
+        "participation",
+        "seniority",
+        "originalIssuePrice",
+        "conversionPrice",
+        "trust"
+      ],
+      "share": "workspace",
+      "note": "Common, Series Seed Preferred, Series Seed-1 (SAFE shadow series). Terms come only from an owner-locked charter extract; a missing page is Needs evidence."
+    },
+    "holding": {
+      "collapse": "holdingId",
+      "fam": "measurement",
+      "properties": [
+        "holdingId",
+        "shares",
+        "ownershipFd",
+        "fdBasis",
+        "asOf",
+        "class",
+        "trust"
+      ],
+      "share": "workspace",
+      "note": "One cap-table row: holder x class at as-of. shares is an integer from the owner-locked ledger export; ownershipFd is written only by cap.fd.compute (ban TYPE_FD) and always printed with fdBasis and asOf."
+    },
+    "instrument": {
+      "collapse": "instrumentId",
+      "fam": "fact",
+      "properties": [
+        "instrumentId",
+        "kind",
+        "purchaseAmount",
+        "valuationCap",
+        "capBasis",
+        "discount",
+        "interestRate",
+        "dayCount",
+        "maturity",
+        "mfn",
+        "trust"
+      ],
+      "share": "workspace",
+      "note": "An unconverted SAFE or convertible note. Listed unconverted unless an owner-locked scenario models it (ban CONVERT_SILENT). Terms are certified only against an owner-locked extract."
+    },
+    "round": {
+      "collapse": "roundId",
+      "fam": "fact",
+      "properties": [
+        "roundId",
+        "closeDate",
+        "pricePerShare",
+        "newMoney",
+        "trust"
+      ],
+      "share": "workspace",
+      "note": "A financing close, e.g. the Seed on 2026-03-20."
+    },
+    "pool": {
+      "collapse": "poolId",
+      "fam": "measurement",
+      "properties": [
+        "poolId",
+        "reserved",
+        "outstanding",
+        "exercised",
+        "available",
+        "trust"
+      ],
+      "share": "workspace",
+      "note": "The equity incentive plan reserve. reserved = outstanding + exercised + available (cap.pool.balance)."
+    },
+    "grant": {
+      "collapse": "grantId",
+      "fam": "fact",
+      "properties": [
+        "grantId",
+        "shares",
+        "strike",
+        "grantDate",
+        "vestStart",
+        "cliffMonths",
+        "forfeited",
+        "exercised",
+        "trust"
+      ],
+      "share": "workspace",
+      "note": "An option or RSA grant to a person. Employee compensation: private-only, never crosses."
+    },
+    "approval": {
+      "collapse": "approvalId",
+      "fam": "fact",
+      "properties": [
+        "approvalId",
+        "approvalHash",
+        "approvedOn",
+        "covers",
+        "trust"
+      ],
+      "share": "workspace",
+      "note": "A board or stockholder consent covering a grant, issuance, pool change or instrument, pinned by the consent's document hash, or a typed Absence (board_approval_absent)."
+    },
+    "valuation": {
+      "collapse": "valuationId",
+      "fam": "measurement",
+      "properties": [
+        "valuationId",
+        "valuationDate",
+        "fmvPerCommon",
+        "appraiser",
+        "trust"
+      ],
+      "share": "workspace",
+      "note": "A 409A report (the brief's valuation_409a; kinds take no digits in the MAPPING schema): valuation date and FMV per common share. Not the company valuation (organization.036 is rejected). Cap checks strike alignment and freshness; it gives no 409A or tax opinion."
+    },
+    "scenario": {
+      "collapse": "scenarioId",
+      "fam": "classification",
+      "properties": [
+        "scenarioId",
+        "kind",
+        "assumptions",
+        "lockedBy",
+        "lockedAt",
+        "trust"
+      ],
+      "share": "profile-only",
+      "note": "An owner-locked hypothetical (conversion or financing). A scenario is never a fact; every value modeled in it prints under SCENARIO."
+    },
+    "evidence": {
+      "collapse": "sha256",
+      "fam": "evidence",
+      "properties": [
+        "filename",
+        "sha256",
+        "origin",
+        "url",
+        "page",
+        "observedOn",
+        "trust"
+      ],
+      "share": "workspace",
+      "note": "An uploaded document or export, pinned by sha256. origin owner, or tracn with a url."
+    },
+    "statement": {
+      "collapse": "statementId",
+      "fam": "assertion",
+      "properties": [
+        "statementId",
+        "reported",
+        "ledger",
+        "delta",
+        "acknowledged",
+        "averaged",
+        "trust"
+      ],
+      "share": "workspace",
+      "note": "A claim Cap compares against: the founder's spreadsheet, a deck FD %, a ledger row. Never written into FD; a mismatch is a CONTRADICTS edge."
+    },
+    "packet": {
+      "collapse": "packetId",
+      "fam": "pointer",
+      "properties": [
+        "packetId",
+        "certificateId",
+        "asOf",
+        "trust"
+      ],
+      "share": "pointer",
+      "note": "A sealed packet: this Cap packet, or a prior one Cap reconciles (VDR deal artifact, Update's carried holder values). Read-only memory."
+    },
+    "question": {
+      "collapse": "qid + ccv",
+      "fam": "assertion",
+      "properties": [
+        "qid",
+        "ccv",
+        "answer",
+        "trust"
+      ],
+      "share": "workspace",
+      "note": "One instance of a question callback (questions.catalog.json)."
+    },
+    "gap": {
+      "collapse": "gapId",
+      "fam": "gap",
+      "properties": [
+        "gapId",
+        "absenceCode",
+        "items",
+        "trust"
+      ],
+      "share": "workspace",
+      "note": "A typed Absence or Needs-evidence item."
+    }
+  },
+  "edgeProperties": {
+    "HOLDS": {
+      "ends": "holder to holding",
+      "properties": "asOf"
+    },
+    "OF_CLASS": {
+      "ends": "holding to security_class",
+      "properties": ""
+    },
+    "ISSUED_IN": {
+      "ends": "holding or instrument to round",
+      "properties": "closeDate"
+    },
+    "GRANTED_FROM": {
+      "ends": "grant to pool",
+      "properties": ""
+    },
+    "GRANTED_TO": {
+      "ends": "grant to holder",
+      "properties": ""
+    },
+    "APPROVED_BY": {
+      "ends": "grant or holding or instrument or pool or round to approval",
+      "properties": "approvalHash"
+    },
+    "PRICED_UNDER": {
+      "ends": "grant to valuation",
+      "properties": "valuationDate"
+    },
+    "RANKS_ABOVE": {
+      "ends": "security_class or instrument to security_class",
+      "properties": "seniority"
+    },
+    "CONVERTS_INTO": {
+      "ends": "instrument to security_class",
+      "properties": "scenarioId"
+    },
+    "MODELED_IN": {
+      "ends": "instrument or holding to scenario",
+      "properties": ""
+    },
+    "SOURCED_FROM": {
+      "ends": "holding or instrument or grant or approval or valuation or security_class or round or pool or statement to evidence",
+      "properties": "sha256, page"
+    },
+    "RECONCILES": {
+      "ends": "packet to statement or packet",
+      "properties": "reported, ledger, delta"
+    },
+    "CONTRADICTS": {
+      "ends": "statement or grant to holding or valuation",
+      "properties": "reported, ledger, delta, averaged, acknowledged"
+    },
+    "BLOCKED_BY": {
+      "ends": "packet or holding or grant to gap",
+      "properties": "absenceCode"
+    },
+    "SUPERSEDES": {
+      "ends": "holding to packet",
+      "properties": "asOf, certificateId"
+    },
+    "CONTAINS": {
+      "ends": "packet to holding or instrument or grant or security_class or pool or gap",
+      "properties": ""
+    },
+    "ANSWERS": {
+      "ends": "evidence to question",
+      "properties": "ccv"
+    },
+    "AVERAGE": {
+      "ends": "forbidden",
+      "properties": ""
+    },
+    "WRITE_PUBLIC": {
+      "ends": "forbidden",
+      "properties": ""
+    },
+    "RESTATE_SILENT": {
+      "ends": "forbidden",
+      "properties": ""
+    },
+    "ESTIMATE": {
+      "ends": "forbidden",
+      "properties": ""
+    },
+    "CONVERT_SILENT": {
+      "ends": "forbidden",
+      "properties": ""
+    },
+    "TYPE_FD": {
+      "ends": "forbidden",
+      "properties": ""
+    },
+    "VALUE_OPINION": {
+      "ends": "forbidden",
+      "properties": ""
+    }
+  },
+  "forbiddenRelations": [
+    "AVERAGE",
+    "WRITE_PUBLIC",
+    "RESTATE_SILENT",
+    "ESTIMATE",
+    "CONVERT_SILENT",
+    "TYPE_FD",
+    "VALUE_OPINION"
+  ],
+  "forbiddenKinds": [],
+  "originAllowed": [
+    "owner",
+    "tracn"
+  ],
+  "originRejected": [
+    "model",
+    "pcvc"
+  ],
+  "letterRule": "The packet is a subset of the graph. Every printed numeral traces to a computed or extracted value (m2.numerals.scan).",
+  "printRule": "value is a node's one printed figure: a copy of one of its declared properties (holding shares, holder FD %, pool available, grant options outstanding, instrument amount, class preference, 409A FMV, statement reported), never a new datum. lockId names the intake claim whose Mode 1 certificate certifies it; the letter prints that certificate on the same line. value and lockId are shared spellings, so MAPPING covers the property they copy.",
+  "project": "project(graph) walks lineup and fails when a printed id is missing from nodes or edges.",
+  "memory": "lineup ids whose share is workspace or pointer. Draft stays out. Scenario (profile-only) ids sit in omit.",
+  "helperRule": "A helper return is Draft. It is not an edge until the owner locks it.",
+  "fdRule": "ownershipFd = shares / FD, FD = issued + outstanding options + reserved-unissued pool (+ modeled conversions only under a locked scenario). Only cap.fd.compute writes it.",
+  "pcvcSavedWrites": 0
+}

@@ -1,0 +1,47 @@
+{
+  "spec": "supergrok-tracn.prediction.v1",
+  "prediction_id": "pred-831b5d20f875bd7e",
+  "question": "For the desk fixture room: which items are most likely on the owner's not_seen list, and is the model file likely to lock a price target?",
+  "erd": {
+    "graph": "tracn.desk",
+    "graph_source": "concepts/bin-concept-desk/inputs/erd.graph.json",
+    "graph_sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
+    "entity_ids": [
+      "n.gap",
+      "n.model"
+    ],
+    "relation_ids": []
+  },
+  "predicted": {
+    "confidence": 0.35,
+    "rationale": "The ERD slice shows a price rule that defaults to Absence and a gap node with one placeholder item; nothing in the slice indicates a price lock.",
+    "testable_by": "dataset_equals",
+    "value": {
+      "likely_not_seen": [
+        "management guidance for the next period",
+        "segment-level split of desk-measure"
+      ],
+      "model_locks_price": false
+    }
+  },
+  "provenance": "generated",
+  "status": "uncertified",
+  "binary": {
+    "name": "opgrok-m3",
+    "version": "0.1.0",
+    "mode": "mode3",
+    "git_commit": "a100e78262f3d66f908e8f66eba32de6db362c27-dirty",
+    "content_hash": "sha256:2b39062613a4e1f93c9d77f430a05191b4f19cf060e34b4ae6e4915c951c04e1"
+  },
+  "model": "replay-fixture",
+  "request_sha256": "sha256:f20782ace97317c582e6e3da1283f8ae8981f0feefff943d3677b7e3383c4c18",
+  "response_sha256": "sha256:ec957ac43a1c35337c1896ea4fae6c988a765d3f34bcdd25a4219ee75d6ebae0",
+  "replay": true,
+  "concept": "bin-concept-desk",
+  "created_at": "2026-10-03T20:00:00-07:00",
+  "notes": [
+    "GENERATED: a predicted response, not a fact. Backing requires a Mode 1 certificate.",
+    "Replayed from concepts/bin-concept-desk/inputs/m3-reply.replay.json — no xAI call was made for this record."
+  ],
+  "prediction_sha256": "sha256:0ef410a9878221d698ae96c17f50a23bd06626a20743f155eb1b7cda938f1fdd"
+}

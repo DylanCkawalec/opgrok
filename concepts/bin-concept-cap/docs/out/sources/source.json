@@ -1,0 +1,197 @@
+{
+  "appId": "tracn.cap",
+  "ccv": 1,
+  "cutoff": "2026-10-02",
+  "derived": [
+    {
+      "by": "bin-concept-cap derive (Mode 2 circuits; re-derived every build, drift refused)",
+      "derivedFrom": [
+        "cap-ferrow-q3 fixture",
+        "ev.exercise-notice-g2 (q7 supersede)"
+      ],
+      "filename": "derived/cap-ferrow-derived.v1.csv",
+      "id": "cap-ferrow-derived",
+      "mime": "text/csv",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "SYNTHETIC. Every finding of Cap's Mode 2 circuits on the Ferrow fixture, runs as-uploaded and after-q7 (bin-concept-cap derive --write). Derived, re-pinned each build; drift is refused.",
+      "sha256": "sha256:4ff399f097e570e559c115f79f3da8f89862a48fb2f2cdfecf2f33e2f4e2cffe",
+      "size": 25561
+    },
+    {
+      "by": "bin-concept-cap circuits (Mode 2)",
+      "derivedFrom": [
+        "cap-ferrow-q3 fixture"
+      ],
+      "filename": "circuits/ferrow-q3.as-uploaded.json",
+      "id": "circuits/ferrow-q3.as-uploaded.json",
+      "mime": "application/json",
+      "preview": "Every Cap circuit report for the as-uploaded run.",
+      "sha256": "sha256:dbb3e1dc7ffce3c6e2c7a577948017bc1005a26ff3f9bb0458774075617b8158",
+      "size": 9895
+    },
+    {
+      "by": "bin-concept-cap circuits (Mode 2)",
+      "derivedFrom": [
+        "cap-ferrow-q3 fixture"
+      ],
+      "filename": "circuits/ferrow-q3.after-q7.json",
+      "id": "circuits/ferrow-q3.after-q7.json",
+      "mime": "application/json",
+      "preview": "Every Cap circuit report for the after-q7 run.",
+      "sha256": "sha256:6128e37858c5a61bcfc2b6398466f64865d4ac94af54101a080ae1be1939355a",
+      "size": 14630
+    }
+  ],
+  "derivedRule": "items are sources: origin owner (the owner's bytes, no URL) or tracn (fetched by TRACN, URL required). Every Cap item is owner-origin (SYNTHETIC). derived lists what bin-concept-cap computed from them: the circuit table cap-ferrow-derived (re-derived every build, drift refused) and the circuit reports.",
+  "graphSha256": "sha256:f8625b8e11f54786bc87b675788f5ebd7df04859e887a220bc748659a5e7c6b2",
+  "items": [
+    {
+      "filename": "ferrow-409a-extract.csv",
+      "id": "ferrow-409a-extract",
+      "mime": "text/csv",
+      "observedOn": "2026-06-30",
+      "origin": "owner",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "SYNTHETIC. SYNTHETIC owner upload. 409A report extracts: valuation date and FMV per common share (q5). Cap gives no 409A opinion. Local bytes, no URL: origin owner.",
+      "sha256": "sha256:f5e161cc90e25c1b2caae56143ec93772fe0d76be5cc80b13dab0d931ee3d659",
+      "size": 89,
+      "url": null
+    },
+    {
+      "filename": "ferrow-board-consents.csv",
+      "id": "ferrow-board-consents",
+      "mime": "text/csv",
+      "observedOn": "2026-07-20",
+      "origin": "owner",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "SYNTHETIC. SYNTHETIC owner upload. Board consents for grants (q6). No consent names g.5 (plant P4). Local bytes, no URL: origin owner.",
+      "sha256": "sha256:6302713242603e91acef1eafaea65e55b2a46f93c7aecdaf0836e21ce0ca6a09",
+      "size": 282,
+      "url": null
+    },
+    {
+      "filename": "ferrow-cap-table-v7.csv",
+      "id": "ferrow-cap-table-v7",
+      "mime": "text/csv",
+      "observedOn": "2026-09-30",
+      "origin": "owner",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "SYNTHETIC. SYNTHETIC owner upload. The founder's spreadsheet 'cap table v7' (a statement Cap compares against; plant P6). Local bytes, no URL: origin owner.",
+      "sha256": "sha256:bb564bc1020131870e0d645886e7db6c44c151f51af41211a93bb6c3be45c631",
+      "size": 77,
+      "url": null
+    },
+    {
+      "filename": "ferrow-charter-extract.csv",
+      "id": "ferrow-charter-extract",
+      "mime": "text/csv",
+      "observedOn": "2026-03-20",
+      "origin": "owner",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "SYNTHETIC. SYNTHETIC owner upload. Charter extract (owner-locked). The Series Seed-1 preference page is missing (plant P5). Local bytes, no URL: origin owner.",
+      "sha256": "sha256:c0e2beda1b1e1c4daba79c6462509eba71f8c09e71866679e151a061acd1494a",
+      "size": 238,
+      "url": null
+    },
+    {
+      "filename": "ferrow-equity-plan-extract.csv",
+      "id": "ferrow-equity-plan",
+      "mime": "text/csv",
+      "observedOn": "2026-08-15",
+      "origin": "owner",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "SYNTHETIC. SYNTHETIC owner upload. 2025 equity incentive plan extract: reserve, grants, forfeits, exercises (q4). Local bytes, no URL: origin owner.",
+      "sha256": "sha256:ae42ce8ca5a490b566b359ee6ddd791925a1c8aa0262879bdb3f8a31ba9d8538",
+      "size": 1108,
+      "url": null
+    },
+    {
+      "filename": "ferrow-exercise-notice-g2.csv",
+      "id": "ferrow-exercise-notice-g2",
+      "mime": "text/csv",
+      "observedOn": "2026-08-01",
+      "origin": "owner",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "SYNTHETIC. SYNTHETIC owner upload. Signed exercise notice for g.2 (the owner's q7 answer cites it). Local bytes, no URL: origin owner.",
+      "sha256": "sha256:543da31ca54d075970f244203b3ad72271ff792d154b2d95fd8757264783735d",
+      "size": 58,
+      "url": null
+    },
+    {
+      "filename": "ferrow-instrument-extracts.csv",
+      "id": "ferrow-instrument-extracts",
+      "mime": "text/csv",
+      "observedOn": "2026-08-05",
+      "origin": "owner",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "SYNTHETIC. SYNTHETIC owner upload. SAFE and convertible note term extracts (owner-locked, q3). Local bytes, no URL: origin owner.",
+      "sha256": "sha256:f08ed5441bf41c351e1f0ca1f79e59243169720833bcb32ae52dd93147cd8e49",
+      "size": 1419,
+      "url": null
+    },
+    {
+      "filename": "ferrow-ledger-export-2026-09-30.csv",
+      "id": "ferrow-ledger-export",
+      "mime": "text/csv",
+      "observedOn": "2026-09-30",
+      "origin": "owner",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "SYNTHETIC. SYNTHETIC owner upload. Ledger export as uploaded (owner-pinned, q2). The hd.emp-2.common row is typed 50,000 (plant P1). Local bytes, no URL: origin owner.",
+      "sha256": "sha256:b0dab69f17971748468e843f7f25ab8f52b4d47f6a3506ee76d423412d93f061",
+      "size": 711,
+      "url": null
+    },
+    {
+      "filename": "ferrow-seed-closing-schedule.csv",
+      "id": "ferrow-seed-closing",
+      "mime": "text/csv",
+      "observedOn": "2026-03-20",
+      "origin": "owner",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "SYNTHETIC. SYNTHETIC owner upload. Seed closing schedule (2026-03-20). Local bytes, no URL: origin owner.",
+      "sha256": "sha256:d4a57c02bf0a527fc9f923ec7f34320617d647e9c7c4813abb8d8771e366772d",
+      "size": 234,
+      "url": null
+    },
+    {
+      "filename": "ferrow-vdr-deal-artifact-2026-03-31.csv",
+      "id": "ferrow-vdr-deal-artifact",
+      "mime": "text/csv",
+      "observedOn": "2026-03-31",
+      "origin": "owner",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "SYNTHETIC. SYNTHETIC owner upload. Sealed VDR deal artifact, printed FD % (as of 2026-03-31; the control case C1). Local bytes, no URL: origin owner.",
+      "sha256": "sha256:4783841767efebc8e005e4a75c5bb1119c32664db945ad8f9b9e6f7ddb1254d8",
+      "size": 128,
+      "url": null
+    },
+    {
+      "filename": "owner-note.md",
+      "id": "owner-note",
+      "mime": "text/markdown",
+      "origin": "owner",
+      "preview": "SYNTHETIC. The owner's answers (q7 supersede, q8 scenario left Draft) and how they enter the room.",
+      "sha256": "sha256:3378034673b7fa3738ebf4b8bee6bbba5b48cb255df8338da6c67fae26907739",
+      "size": 785,
+      "url": null
+    },
+    {
+      "filename": "erd.graph.json",
+      "id": "erd",
+      "mime": "application/json",
+      "origin": "owner",
+      "preview": "SYNTHETIC. The room graph the claims are about (authored by inputs/make_inputs.py).",
+      "sha256": "sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242",
+      "size": 60040,
+      "url": null
+    }
+  ],
+  "kind": "tracn.source-pack",
+  "originCounts": {
+    "owner": 12,
+    "tracn": 0
+  },
+  "profileId": "p-owner",
+  "roomId": "cap.ferrow.2026-09-30",
+  "specVersion": 2
+}

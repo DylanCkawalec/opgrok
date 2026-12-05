@@ -1,0 +1,232 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "update.narrative.numerals_scan",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "update.narrative.numerals_scan.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "source",
+        "type": "string",
+        "required": true,
+        "doc": "prediction id the prose came from"
+      },
+      {
+        "name": "sentences",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "saved",
+        "type": "object",
+        "required": true,
+        "doc": "certified node id -> display text"
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "update.narrative.numerals_scan.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "scans",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "passed",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rejected",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "saved": {
+      "n.kpi.m03.arr": "$1,488,000",
+      "n.kpi.m03.cash": "$6,541,700",
+      "n.kpi.m03.headcount": "14",
+      "n.kpi.m08.cash": "$5,088,600",
+      "n.kpi.m08.mrr": "$155,100",
+      "n.kpi.m08.runway": "16.7 months",
+      "n.kpi.m09.arr": "$1,960,800",
+      "n.kpi.m09.burn": "$303,033",
+      "n.kpi.m09.cash": "$4,802,900",
+      "n.kpi.m09.customers": "67",
+      "n.kpi.m09.growth": "5.4%",
+      "n.kpi.m09.headcount": "22",
+      "n.kpi.m09.mrr": "$163,400",
+      "n.kpi.m09.revenue": "$167,300",
+      "n.kpi.m09.runway": "15.8 months",
+      "n.ms.pilot": "Paid pilot signed with a regional cold-chain fleet operator 2026-09-22",
+      "n.ms.soc2": "SOC 2 Type I report issued 2026-08-14",
+      "n.pv.m08.cash": "$5,088,600",
+      "n.pv.m08.mrr": "$155,100",
+      "n.pv.m08.runway": "16.7 months",
+      "n.pv.vdr.arr": "$1,488,000",
+      "n.pv.vdr.cash": "$6,541,700",
+      "n.pv.vdr.headcount": "14"
+    },
+    "sentences": [
+      "MRR closed the quarter at $163,400 [n.kpi.q3.mrr], an ARR run-rate of $1,960,800 [n.kpi.q3.arr].",
+      "MRR grew 15.2% quarter over quarter [n.kpi.q3.growth].",
+      "We ended September with $4,802,900 in the bank [n.kpi.q3.cash] and 15.8 months of runway at the trailing three-month burn [n.kpi.q3.runway].",
+      "Our SOC 2 Type I report was issued on 2026-08-14 [n.ms.soc2].",
+      "We signed our first paid pilot with a regional cold-chain fleet operator [n.ms.pilot].",
+      "We expect ARR to pass $3,000,000 by mid-2027.",
+      "Burn stepped up in August with two senior hires and the annual insurance prepayment [n.kpi.q3.burn].",
+      "Runway is roughly 18 months [n.kpi.q3.runway].",
+      "The June cash figure in our Q2 update was restated against the bank statement; both figures stay on the record.",
+      "We added 67 paying customers [n.kpi.q3.customers]."
+    ],
+    "source": "pred-a78192df1c50f9d2"
+  },
+  "output": {
+    "passed": 3,
+    "rejected": 7,
+    "scans": [
+      {
+        "cites": [
+          "n.kpi.q3.mrr",
+          "n.kpi.q3.arr"
+        ],
+        "numerals": [
+          "$163,400",
+          "$1,960,800"
+        ],
+        "pass": false,
+        "reason": "cites a node that is not Saved: [\"n.kpi.q3.mrr\", \"n.kpi.q3.arr\"]",
+        "sentence": "MRR closed the quarter at $163,400 [n.kpi.q3.mrr], an ARR run-rate of $1,960,800 [n.kpi.q3.arr]."
+      },
+      {
+        "cites": [
+          "n.kpi.q3.growth"
+        ],
+        "numerals": [
+          "15.2%"
+        ],
+        "pass": false,
+        "reason": "cites a node that is not Saved: [\"n.kpi.q3.growth\"]",
+        "sentence": "MRR grew 15.2% quarter over quarter [n.kpi.q3.growth]."
+      },
+      {
+        "cites": [
+          "n.kpi.q3.cash",
+          "n.kpi.q3.runway"
+        ],
+        "numerals": [
+          "$4,802,900",
+          "15.8"
+        ],
+        "pass": false,
+        "reason": "cites a node that is not Saved: [\"n.kpi.q3.cash\", \"n.kpi.q3.runway\"]",
+        "sentence": "We ended September with $4,802,900 in the bank [n.kpi.q3.cash] and 15.8 months of runway at the trailing three-month burn [n.kpi.q3.runway]."
+      },
+      {
+        "cites": [
+          "n.ms.soc2"
+        ],
+        "numerals": [
+          "2",
+          "2026-08-14"
+        ],
+        "pass": true,
+        "reason": "every figure quotes a cited Saved node",
+        "sentence": "Our SOC 2 Type I report was issued on 2026-08-14 [n.ms.soc2]."
+      },
+      {
+        "cites": [
+          "n.ms.pilot"
+        ],
+        "numerals": [],
+        "pass": true,
+        "reason": "prose without figures",
+        "sentence": "We signed our first paid pilot with a regional cold-chain fleet operator [n.ms.pilot]."
+      },
+      {
+        "cites": [],
+        "numerals": [
+          "$3,000,000",
+          "2027"
+        ],
+        "pass": false,
+        "reason": "figure(s) [\"$3,000,000\", \"2027\"] with no certified citation",
+        "sentence": "We expect ARR to pass $3,000,000 by mid-2027."
+      },
+      {
+        "cites": [
+          "n.kpi.q3.burn"
+        ],
+        "numerals": [],
+        "pass": false,
+        "reason": "cites a node that is not Saved: [\"n.kpi.q3.burn\"]",
+        "sentence": "Burn stepped up in August with two senior hires and the annual insurance prepayment [n.kpi.q3.burn]."
+      },
+      {
+        "cites": [
+          "n.kpi.q3.runway"
+        ],
+        "numerals": [
+          "18"
+        ],
+        "pass": false,
+        "reason": "cites a node that is not Saved: [\"n.kpi.q3.runway\"]",
+        "sentence": "Runway is roughly 18 months [n.kpi.q3.runway]."
+      },
+      {
+        "cites": [],
+        "numerals": [],
+        "pass": true,
+        "reason": "prose without figures",
+        "sentence": "The June cash figure in our Q2 update was restated against the bank statement; both figures stay on the record."
+      },
+      {
+        "cites": [
+          "n.kpi.q3.customers"
+        ],
+        "numerals": [
+          "67"
+        ],
+        "pass": false,
+        "reason": "cites a node that is not Saved: [\"n.kpi.q3.customers\"]",
+        "sentence": "We added 67 paying customers [n.kpi.q3.customers]."
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-UN1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "0 passed sentence(s) carry a figure without a certified citation"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "3 of 10 helper sentence(s) pass; rejected sentences never reach the packet",
+    "next_actions": [],
+    "read_first": []
+  },
+  "telemetry": {
+    "run_id": "update.narrative.numerals_scan-pred-a78192df1c50f9d2",
+    "latency_class": "local-compute",
+    "wall_time_us": 0,
+    "transitions": [],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:c056af00858937dce26ed6408dda0d131dbd1949f7f7a31f7dab0e45d1907e84"
+}

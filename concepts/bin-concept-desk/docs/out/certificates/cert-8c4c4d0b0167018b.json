@@ -1,0 +1,79 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-8c4c4d0b0167018b",
+  "claim": {
+    "claim_id": "desk.c5.channel-lock",
+    "text": "The channel-check person has a channel lock on file",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "tracn.desk",
+    "graph_source": "concepts/bin-concept-desk/inputs/erd.graph.json",
+    "graph_sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
+    "entity_ids": [
+      "n.person"
+    ],
+    "relation_ids": []
+  },
+  "intake": {
+    "intake_id": "desk-intake-001",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:bc75f678864e50f7aefea50d19e6cc4c71bd633c8520e4216fb8562bc6834799"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "desk-fixture-facts",
+    "uri": "datasets/desk-fixture-facts.v1.csv",
+    "version": "1",
+    "sha256": "sha256:7814d537caff7d8989e0448184acf1f466b96583035589bfec343c7c994e1274"
+  },
+  "binary": {
+    "name": "bin-concept-desk",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "a100e78262f3d66f908e8f66eba32de6db362c27-dirty",
+    "content_hash": "sha256:aad7a0f4900bcdf90053610d350b0d89629123b2f317c4fdd54c479cc94fcde8"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "1 ERD id(s) resolve in tracn.desk",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "desk-fixture-facts 629 bytes, pin sha256:7814d537caff7d8989e0448184acf1f466b96583035589bfec343c7c994e1274 verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "4 rows typed against desk-fixture-facts.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "0 row(s) match {\"attribute\": \"channelLock\", \"subject\": \"desk-person\"}",
+        "ok": false
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "matches": 0,
+    "reason": "no matching row"
+  },
+  "verdict": "inconclusive",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T20:00:00Z",
+    "source_as_of": "2026-09-30"
+  },
+  "certificate_sha256": "sha256:167f4a05eb4accb78ce1464821c2d86707efa31866d8d37e3ebc7b4948ebfd7a"
+}

@@ -1,0 +1,50 @@
+{
+  "appId": "tracn.desk",
+  "ccv": 1,
+  "cutoff": "2026-09-30",
+  "derived": [],
+  "derivedRule": "items are sources: origin owner (the owner's bytes, no URL) or tracn (fetched by TRACN, URL required). Every Desk item is owner-origin; derived is empty because bin-concept-desk computes no file from the items that the pack ships.",
+  "graphSha256": "sha256:902ef55fecaecf5a8eaa804453b63d76ffaff352a480cc3832dcb2c76c436f54",
+  "items": [
+    {
+      "filename": "desk-fixture-facts.v1.csv",
+      "id": "desk-fixture-facts",
+      "mime": "text/csv",
+      "observedOn": "2026-09-30",
+      "origin": "owner",
+      "pinnedBy": "inputs/feeds.json",
+      "preview": "Synthetic fixture dataset. Local bytes, no URL: origin owner in the room vocabulary.",
+      "sha256": "sha256:7814d537caff7d8989e0448184acf1f466b96583035589bfec343c7c994e1274",
+      "size": 629,
+      "url": null
+    },
+    {
+      "filename": "owner-note.md",
+      "id": "owner-note",
+      "mime": "text/markdown",
+      "origin": "owner",
+      "preview": "The owner's answerable notes (route d). Typed by a person or an MCP client acting for them.",
+      "sha256": "sha256:9dbb65e62e23a5ebbfb52b446881b408c634beab93d39c54c81186749334b59e",
+      "size": 548,
+      "url": null
+    },
+    {
+      "filename": "erd.graph.json",
+      "id": "erd",
+      "mime": "application/json",
+      "origin": "owner",
+      "preview": "The ERD the claims are about; byte copy of the APPENDIX desk fixture graph (read-only reference).",
+      "sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20",
+      "size": 5663,
+      "url": null
+    }
+  ],
+  "kind": "tracn.source-pack",
+  "originCounts": {
+    "owner": 3,
+    "tracn": 0
+  },
+  "profileId": "p-owner",
+  "roomId": "915dfae7-6e7c-53ca-a65d-4dcf0893db8b",
+  "specVersion": 2
+}

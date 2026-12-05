@@ -1,0 +1,706 @@
+{
+  "hidden": [
+    "asks",
+    "comparatives",
+    "narrative",
+    "questions.answered",
+    "questions.open",
+    "slots"
+  ],
+  "kind": "tracn.update-view",
+  "lpRollup": {
+    "asOf": "2026-09-30",
+    "company": {
+      "issuerId": "ferrow-systems",
+      "legalName": "Ferrow Systems Inc. (SYNTHETIC)",
+      "node": "n.company",
+      "trustState": "Saved"
+    },
+    "contradictionsKept": 4,
+    "currency": "USD",
+    "fields": [
+      {
+        "certificate": "cert-443ffd7198ffa6e4",
+        "display": "Series Seed Preferred",
+        "field": "instrument",
+        "ilpaAnalog": "security type",
+        "node": "n.investor.cobalt",
+        "origin": "memory: sealed VDR deal artifact",
+        "trustState": "Saved",
+        "unit": "text",
+        "value": "Series Seed Preferred"
+      },
+      {
+        "certificate": "cert-443ffd7198ffa6e4",
+        "display": "$3,000,000",
+        "field": "investedCapital",
+        "ilpaAnalog": "total invested (cost)",
+        "node": "n.investor.cobalt",
+        "origin": "memory: sealed VDR deal artifact",
+        "trustState": "Saved",
+        "unit": "USD",
+        "value": "3000000"
+      },
+      {
+        "certificate": "cert-59c637848746700f",
+        "display": "17.0%",
+        "field": "ownershipFd",
+        "ilpaAnalog": "fully diluted ownership %",
+        "node": "n.investor.cobalt",
+        "origin": "memory: sealed VDR deal artifact",
+        "trustState": "Saved",
+        "unit": "pct",
+        "value": "17.0"
+      },
+      {
+        "absenceCode": "not_marked",
+        "field": "reportedValue",
+        "ilpaAnalog": "reported value (GP mark)",
+        "trustState": "Absence",
+        "value": null
+      },
+      {
+        "absenceCode": "not_assessed",
+        "field": "companyAssessment",
+        "ilpaAnalog": "on / above / below plan",
+        "trustState": "Absence",
+        "value": null
+      },
+      {
+        "absenceCode": "insufficient_history",
+        "field": "revenueTtm",
+        "ilpaAnalog": "TTM revenue",
+        "trustState": "Absence",
+        "value": null
+      },
+      {
+        "absenceCode": null,
+        "certificate": "cert-21ca11b8a2cda56e",
+        "display": "$479,400",
+        "field": "revenueQuarter",
+        "ilpaAnalog": "period revenue (current metrics)",
+        "node": "n.kpi.q3.revenue",
+        "trustState": "Saved",
+        "unit": "USD",
+        "value": "479400",
+        "visibleAnalog": "Revenue"
+      },
+      {
+        "absenceCode": null,
+        "certificate": "cert-f5c38632e5866980",
+        "display": "$1,960,800",
+        "field": "arr",
+        "ilpaAnalog": "ARR (company-reported metric)",
+        "node": "n.kpi.q3.arr",
+        "trustState": "Saved",
+        "unit": "USD",
+        "value": "1960800",
+        "visibleAnalog": "ARR"
+      },
+      {
+        "absenceCode": null,
+        "certificate": "cert-62655350a2789507",
+        "display": "$4,802,900",
+        "field": "cash",
+        "ilpaAnalog": "cash (balance sheet)",
+        "node": "n.kpi.q3.cash",
+        "trustState": "Saved",
+        "unit": "USD",
+        "value": "4802900",
+        "visibleAnalog": "Cash Balance"
+      },
+      {
+        "absenceCode": null,
+        "certificate": "cert-ac887e3a4b804437",
+        "display": "$303,033",
+        "field": "netBurnT3M",
+        "ilpaAnalog": "net burn (not an ILPA field; venture practice)",
+        "node": "n.kpi.q3.burn",
+        "trustState": "Saved",
+        "unit": "USD",
+        "value": "303033.33",
+        "visibleAnalog": "Cash Burn"
+      },
+      {
+        "absenceCode": null,
+        "certificate": "cert-62b4f6300f588b46",
+        "display": "15.8 months",
+        "field": "runwayMonths",
+        "ilpaAnalog": "runway (venture practice)",
+        "node": "n.kpi.q3.runway",
+        "trustState": "Saved",
+        "unit": "months",
+        "value": "15.8",
+        "visibleAnalog": "Runway"
+      },
+      {
+        "absenceCode": null,
+        "certificate": "cert-c5b2d46f93b7051c",
+        "display": "22",
+        "field": "headcount",
+        "ilpaAnalog": "employees",
+        "node": "n.kpi.q3.headcount",
+        "trustState": "Saved",
+        "unit": "count",
+        "value": "22",
+        "visibleAnalog": "Headcount"
+      }
+    ],
+    "fund": "Cobalt Ridge Ventures II (SYNTHETIC)",
+    "holderId": "cobalt-ridge-ventures-ii",
+    "kind": "tracn.lp-rollup",
+    "packet": {
+      "contentHash": "sha256:834c2297dd4b4b730b2e222b0a1165c15d393bc55c9ce4ef244c49e1b1643149",
+      "status": "sealed",
+      "version": 1
+    },
+    "reportingPeriod": "2026-Q3",
+    "rule": "Investor-side projection of the same certified nodes. A field prints a value only when its node is Saved; every other field is a typed Absence. Fund marks (reported value, assessment) are the GP's and are never derived by the app.",
+    "shape": "Inspired by the ILPA Portfolio Company Metrics Template and the ILPA Quarterly Reporting Standards per-investment fields; not a reproduction of either.",
+    "specVersion": 1,
+    "synthetic": "SYNTHETIC - fictional company Ferrow Systems Inc.; every figure is invented for bin-concept-update smoke paths."
+  },
+  "packet": {
+    "contentHash": "sha256:834c2297dd4b4b730b2e222b0a1165c15d393bc55c9ce4ef244c49e1b1643149",
+    "period": "2026-Q3",
+    "roomId": "update.ferrow.2026-Q3",
+    "status": "sealed",
+    "version": 1
+  },
+  "role": "lp",
+  "rule": "A view is the sealed packet narrowed by role x section (visibility.catalog.csv). It never adds a figure, never shows a Draft value, and has no share toggle.",
+  "sections": {
+    "cadence": "quarterly",
+    "company": {
+      "issuerId": "ferrow-systems",
+      "legalName": "Ferrow Systems Inc. (SYNTHETIC)",
+      "node": "n.company",
+      "trustState": "Saved"
+    },
+    "conflicts": {
+      "count": 4
+    },
+    "currentContext": {
+      "erdSha256": "sha256:1d66330c3b4d4150f5039b376e164448fc4521312d3779a70320c06c0abf8e88",
+      "ledgerSha256": "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691",
+      "packetSchemaSha256": "sha256:62f9e863b349939bd5f490e7077e66f0c73db0ffe821f64fdb3790cfd3f36b93"
+    },
+    "definitions": {
+      "arr": "12x_live_mrr",
+      "burn": "operating_net_burn",
+      "currency": "USD",
+      "runway": "bank cash / T3M operating net burn, floored to 0.1 month"
+    },
+    "gaps": {
+      "count": 7
+    },
+    "history": {
+      "count": 1
+    },
+    "holders": [
+      {
+        "fields": {
+          "instrument": {
+            "certificate": "cert-443ffd7198ffa6e4",
+            "display": "Series Seed Preferred",
+            "unit": "text",
+            "value": "Series Seed Preferred"
+          },
+          "investedCapital": {
+            "certificate": "cert-443ffd7198ffa6e4",
+            "display": "$3,000,000",
+            "unit": "USD",
+            "value": "3000000"
+          },
+          "ownershipFd": {
+            "certificate": "cert-59c637848746700f",
+            "display": "17.0%",
+            "unit": "pct",
+            "value": "17.0"
+          }
+        },
+        "holderId": "cobalt-ridge-ventures-ii",
+        "kind": "fund",
+        "name": "Cobalt Ridge Ventures II (SYNTHETIC)",
+        "node": "n.investor.cobalt",
+        "trustState": "Saved"
+      }
+    ],
+    "kpis": [
+      {
+        "absenceCode": null,
+        "certificates": [
+          {
+            "claim": "update.c01.mrr-q3",
+            "id": "cert-3aeedf9d2fe14151",
+            "verdict": "certified"
+          },
+          {
+            "claim": "update.c75.letter-numerals-bound",
+            "id": "cert-b2109116cd66c07f",
+            "verdict": "certified"
+          }
+        ],
+        "derivedFrom": [],
+        "display": "$163,400",
+        "kpiRole": "mrr",
+        "label": "MRR at period end",
+        "node": "n.kpi.q3.mrr",
+        "period": "2026-Q3",
+        "source": {
+          "feed": "ferrow-ledger",
+          "row": "billing-export-2026-09"
+        },
+        "trustState": "Saved",
+        "unit": "USD",
+        "value": "163400",
+        "why": "every covering certificate is certified"
+      },
+      {
+        "absenceCode": null,
+        "certificates": [
+          {
+            "claim": "update.c11.arr-q3",
+            "id": "cert-f5c38632e5866980",
+            "verdict": "certified"
+          }
+        ],
+        "derivedFrom": [
+          "n.kpi.q3.mrr"
+        ],
+        "display": "$1,960,800",
+        "kpiRole": "arr",
+        "label": "ARR (12 x MRR)",
+        "node": "n.kpi.q3.arr",
+        "period": "2026-Q3",
+        "source": {
+          "feed": "update-kpi-derived",
+          "row": "update.kpi.growth@b66271f14424"
+        },
+        "trustState": "Saved",
+        "unit": "USD",
+        "value": "1960800",
+        "why": "every covering certificate is certified"
+      },
+      {
+        "absenceCode": null,
+        "certificates": [
+          {
+            "claim": "update.c10.revenue-q3",
+            "id": "cert-21ca11b8a2cda56e",
+            "verdict": "certified"
+          }
+        ],
+        "derivedFrom": [],
+        "display": "$479,400",
+        "kpiRole": "revenue",
+        "label": "Revenue (quarter)",
+        "node": "n.kpi.q3.revenue",
+        "period": "2026-Q3",
+        "source": {
+          "feed": "update-kpi-derived",
+          "row": "update.kpi.growth@b66271f14424"
+        },
+        "trustState": "Saved",
+        "unit": "USD",
+        "value": "479400",
+        "why": "every covering certificate is certified"
+      },
+      {
+        "absenceCode": null,
+        "certificates": [
+          {
+            "claim": "update.c12.growth-q3",
+            "id": "cert-fbc397c47cbe86c9",
+            "verdict": "certified"
+          }
+        ],
+        "derivedFrom": [
+          "n.kpi.q3.mrr",
+          "n.kpi.q2.mrr"
+        ],
+        "display": "15.2%",
+        "kpiRole": "growth",
+        "label": "MRR growth QoQ",
+        "node": "n.kpi.q3.growth",
+        "period": "2026-Q3",
+        "source": {
+          "feed": "update-kpi-derived",
+          "row": "update.kpi.growth@b66271f14424"
+        },
+        "trustState": "Saved",
+        "unit": "pct",
+        "value": "15.2",
+        "why": "every covering certificate is certified"
+      },
+      {
+        "absenceCode": null,
+        "certificates": [
+          {
+            "claim": "update.c02.cash-q3",
+            "id": "cert-62655350a2789507",
+            "verdict": "certified"
+          }
+        ],
+        "derivedFrom": [],
+        "display": "$4,802,900",
+        "kpiRole": "cash",
+        "label": "Bank cash at period end",
+        "node": "n.kpi.q3.cash",
+        "period": "2026-Q3",
+        "source": {
+          "feed": "ferrow-ledger",
+          "row": "bank-export-2026-09"
+        },
+        "trustState": "Saved",
+        "unit": "USD",
+        "value": "4802900",
+        "why": "every covering certificate is certified"
+      },
+      {
+        "absenceCode": null,
+        "certificates": [
+          {
+            "claim": "update.c13.burn-q3",
+            "id": "cert-ac887e3a4b804437",
+            "verdict": "certified"
+          },
+          {
+            "claim": "update.c64.burn-definition",
+            "id": "cert-53f9cd161a79d63d",
+            "verdict": "certified"
+          }
+        ],
+        "derivedFrom": [],
+        "display": "$303,033",
+        "kpiRole": "burn",
+        "label": "Net burn (T3M mean)",
+        "node": "n.kpi.q3.burn",
+        "period": "2026-Q3",
+        "source": {
+          "feed": "update-kpi-derived",
+          "row": "update.kpi.burn@b54fbb853be9"
+        },
+        "trustState": "Saved",
+        "unit": "USD",
+        "value": "303033.33",
+        "why": "every covering certificate is certified"
+      },
+      {
+        "absenceCode": null,
+        "certificates": [
+          {
+            "claim": "update.c14.runway-q3",
+            "id": "cert-62b4f6300f588b46",
+            "verdict": "certified"
+          }
+        ],
+        "derivedFrom": [
+          "n.kpi.q3.cash",
+          "n.kpi.q3.burn"
+        ],
+        "display": "15.8 months",
+        "kpiRole": "runway",
+        "label": "Runway (months)",
+        "node": "n.kpi.q3.runway",
+        "period": "2026-Q3",
+        "source": {
+          "feed": "update-kpi-derived",
+          "row": "update.kpi.runway@ae80e1a703f1"
+        },
+        "trustState": "Saved",
+        "unit": "months",
+        "value": "15.8",
+        "why": "every covering certificate is certified"
+      },
+      {
+        "absenceCode": null,
+        "certificates": [
+          {
+            "claim": "update.c03.headcount-q3",
+            "id": "cert-c5b2d46f93b7051c",
+            "verdict": "certified"
+          }
+        ],
+        "derivedFrom": [],
+        "display": "22",
+        "kpiRole": "headcount",
+        "label": "Headcount",
+        "node": "n.kpi.q3.headcount",
+        "period": "2026-Q3",
+        "source": {
+          "feed": "ferrow-ledger",
+          "row": "hris-export-2026-09"
+        },
+        "trustState": "Saved",
+        "unit": "count",
+        "value": "22",
+        "why": "every covering certificate is certified"
+      },
+      {
+        "absenceCode": "needs_evidence",
+        "certificates": [
+          {
+            "claim": "update.c04.customers-q3",
+            "id": "cert-477effd84eaece45",
+            "verdict": "inconclusive"
+          }
+        ],
+        "derivedFrom": [],
+        "display": null,
+        "kpiRole": "customers",
+        "label": "Customers",
+        "node": "n.kpi.q3.customers",
+        "period": "2026-Q3",
+        "source": null,
+        "trustState": "Needs evidence",
+        "unit": null,
+        "value": null,
+        "why": "inconclusive cert-477effd84eaece45"
+      },
+      {
+        "absenceCode": "not_tracked",
+        "certificates": [
+          {
+            "claim": "update.c59.nrr-absence",
+            "id": "cert-5a612630d35fa954",
+            "verdict": "certified"
+          }
+        ],
+        "derivedFrom": [],
+        "display": null,
+        "kpiRole": "nrr",
+        "label": "Net revenue retention",
+        "node": "n.kpi.q3.nrr",
+        "period": "2026-Q3",
+        "source": {
+          "feed": "ferrow-room-notes",
+          "row": "owner-note"
+        },
+        "trustState": "Absence",
+        "unit": null,
+        "value": null,
+        "why": "typed Absence recorded by the owner (certified)"
+      }
+    ],
+    "milestones": [
+      {
+        "certificates": [
+          "cert-2cb6dadfaf1e5f81"
+        ],
+        "date": "2026-09-22",
+        "id": "ms.pilot",
+        "node": "n.ms.pilot",
+        "text": "Paid pilot signed with a regional cold-chain fleet operator",
+        "trustState": "Saved"
+      },
+      {
+        "certificates": [
+          "cert-d5d7e1673063ef18"
+        ],
+        "date": "2026-08-14",
+        "id": "ms.soc2",
+        "node": "n.ms.soc2",
+        "text": "SOC 2 Type I report issued",
+        "trustState": "Saved"
+      }
+    ],
+    "period": {
+      "end": "2026-09-30",
+      "id": "2026-Q3",
+      "prior": "2026-Q2",
+      "start": "2026-07-01",
+      "token": "q3"
+    },
+    "readiness": {
+      "gate": "passed",
+      "ratio": 1.0,
+      "required": 17,
+      "requiredResolved": 17
+    },
+    "restatements": [],
+    "series": {
+      "cash": [
+        {
+          "display": "$961,000",
+          "month": "2026-01",
+          "value": "961000"
+        },
+        {
+          "display": "$752,500",
+          "month": "2026-02",
+          "value": "752500"
+        },
+        {
+          "display": "$6,541,700",
+          "month": "2026-03",
+          "value": "6541700"
+        },
+        {
+          "display": "$6,273,100",
+          "month": "2026-04",
+          "value": "6273100"
+        },
+        {
+          "display": "$6,001,900",
+          "month": "2026-05",
+          "value": "6001900"
+        },
+        {
+          "display": "$5,712,000",
+          "month": "2026-06",
+          "value": "5712000"
+        },
+        {
+          "display": "$5,427,900",
+          "month": "2026-07",
+          "value": "5427900"
+        },
+        {
+          "display": "$5,088,600",
+          "month": "2026-08",
+          "value": "5088600"
+        },
+        {
+          "display": "$4,802,900",
+          "month": "2026-09",
+          "value": "4802900"
+        }
+      ],
+      "endMatchesCertified": {
+        "cash": true,
+        "mrr": true
+      },
+      "months": [
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ],
+      "mrr": [
+        {
+          "display": "$112,000",
+          "month": "2026-01",
+          "value": "112000"
+        },
+        {
+          "display": "$116,500",
+          "month": "2026-02",
+          "value": "116500"
+        },
+        {
+          "display": "$124,000",
+          "month": "2026-03",
+          "value": "124000"
+        },
+        {
+          "display": "$129,800",
+          "month": "2026-04",
+          "value": "129800"
+        },
+        {
+          "display": "$136,200",
+          "month": "2026-05",
+          "value": "136200"
+        },
+        {
+          "display": "$141,900",
+          "month": "2026-06",
+          "value": "141900"
+        },
+        {
+          "display": "$149,300",
+          "month": "2026-07",
+          "value": "149300"
+        },
+        {
+          "display": "$155,100",
+          "month": "2026-08",
+          "value": "155100"
+        },
+        {
+          "display": "$163,400",
+          "month": "2026-09",
+          "value": "163400"
+        }
+      ],
+      "source": {
+        "feed": "ferrow-ledger",
+        "sha256": "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691"
+      }
+    },
+    "sourceRegister": [
+      {
+        "id": "ferrow-ledger",
+        "origin": "owner",
+        "sha256": "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691"
+      },
+      {
+        "id": "ferrow-update-draft",
+        "origin": "owner",
+        "sha256": "sha256:15d8ab5589a529f0792050168484bd3eb7bcee38aa199ae9494a348d78dce6c7"
+      },
+      {
+        "id": "ferrow-sealed-update-q2",
+        "origin": "memory",
+        "sha256": "sha256:c5e6f680d09279c58516c5add75f5c90c5f759e3ab4a3c97e97f5e41cfd2e0b3"
+      },
+      {
+        "id": "ferrow-vdr-packet",
+        "origin": "memory",
+        "sha256": "sha256:c34e7cde8e0ed491b83eb7b26962aa029b1237a8907438bc5a84464a0a3e76fb"
+      },
+      {
+        "id": "ferrow-room-notes",
+        "origin": "owner",
+        "sha256": "sha256:14e4d63722815af0e8e54730cec3b631cd2d3296bc5bcbcf2a093a64297d9d43"
+      },
+      {
+        "id": "update-kpi-derived",
+        "origin": "tracn-mode2",
+        "sha256": "sha256:dbe94410fc696dcb073cb7dffa77cf302efbf1ad48b86f9153c73f0810a526da"
+      }
+    ],
+    "status": "sealed",
+    "supersedes": null,
+    "version": 1
+  },
+  "specVersion": 1,
+  "synthetic": "SYNTHETIC - fictional company Ferrow Systems Inc.; every figure is invented for bin-concept-update smoke paths.",
+  "viewer": "cobalt-ridge-ventures-ii",
+  "visibility": {
+    "catalog": "schemas/visibility.catalog.csv",
+    "levels": {
+      "asks": "hidden",
+      "cadence": "full",
+      "company": "full",
+      "comparatives": "hidden",
+      "conflicts": "count",
+      "currentContext": "pointer",
+      "definitions": "full",
+      "gaps": "count",
+      "history": "pointer",
+      "holders": "own",
+      "kpis": "full",
+      "milestones": "full",
+      "narrative": "hidden",
+      "period": "full",
+      "questions.answered": "hidden",
+      "questions.open": "hidden",
+      "readiness": "pointer",
+      "restatements": "full",
+      "series": "full",
+      "slots": "hidden",
+      "sourceRegister": "pointer",
+      "status": "full",
+      "supersedes": "full",
+      "version": "full"
+    },
+    "sha256": "sha256:1c9492090f679214cb1f588ac3db6ca3e76a1e4b291f4ba6ed55c1de1d779873"
+  }
+}

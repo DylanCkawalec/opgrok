@@ -113,7 +113,7 @@ pub fn hire(index: &SuperGrokIndex, goal: &str, limit: usize) -> Vec<SuperGrokMe
         .route(goal, limit.saturating_mul(2))
         .into_iter()
         .filter(|m| SuperGrokIndex::is_hireable(m))
-        .map(|m| m.clone())
+        .cloned()
         .collect();
 
     // Ensure diversity: if route is thin, pull category anchors.
@@ -260,7 +260,7 @@ See `WINNING_CONDITION.md`. PASS = this package contains **one binary** + **this
 cargo run -p opgrok-{slug} -- --goal "{goal}"
 ```
 
-Requires `XAI_API_KEY` in environment for live inference. Without it, dry-run mode emits the planned node prompts only.
+Live inference exists only in the macOS build (with the owner key in the environment). On Linux, and without a key, dry-run mode emits the planned node prompts only.
 
 ## Files
 
@@ -355,7 +355,6 @@ Leslie seals this WC as the only acceptance bar for package completeness.
     Ok(())
 }
 
-
 fn write_crate(crate_dir: &Path, slug: &str, goal: &str, graph: &HarnessGraph) -> Result<()> {
     fs::create_dir_all(crate_dir.join("src"))?;
     let pkg = format!("opgrok-{slug}");
@@ -382,6 +381,8 @@ path = "src/main.rs"
 serde = {{ version = "1.0.228", features = ["derive"] }}
 serde_json = "1.0.145"
 clap = {{ version = "4.5.53", features = ["derive"] }}
+
+[target.'cfg(target_os = "macos")'.dependencies]
 ureq = "2.12.1"
 "#,
         pkg = pkg,
@@ -393,19 +394,22 @@ ureq = "2.12.1"
     // Template uses @@SLUG@@ placeholders — avoid format! brace wars.
     let main_rs = HARNESS_MAIN_RS.replace("@@SLUG@@", slug);
     fs::write(crate_dir.join("src/main.rs"), main_rs)?;
+    // macOS-only live module (file-level cfg); inert on Linux.
+    fs::write(crate_dir.join("src/mac_live.rs"), HARNESS_MAC_LIVE_RS)?;
     Ok(())
 }
 
+/// xai-mac-only template, compiled into generated harnesses on macOS only.
+const HARNESS_MAC_LIVE_RS: &str = include_str!("../templates/harness_mac_live.rs.txt");
+
 const HARNESS_MAIN_RS: &str = r##"//! Auto-generated OPGROK harness: @@SLUG@@
-//! Graph: SuperGrok chain. Live Grok API when XAI_API_KEY set.
+//! Graph: SuperGrok chain. Live Grok API only in the macOS build (src/mac_live.rs); always dry elsewhere.
 
 use clap::Parser;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
-use std::env;
 use std::fs;
 use std::path::PathBuf;
-use std::process::Command;
 
 #[derive(Parser, Debug)]
 #[command(name = "opgrok-@@SLUG@@")]
@@ -431,7 +435,7 @@ fn main() {
     let mut blackboard: BTreeMap<String, Value> = BTreeMap::new();
     blackboard.insert("goal".into(), json!(cli.goal));
 
-    let dry = cli.dry_run || env::var("XAI_API_KEY").is_err();
+    let dry = cli.dry_run || !live_available();
     let mut node_results = Vec::new();
 
     for node in &nodes {
@@ -510,39 +514,25 @@ fn main() {
     println!("{}", serde_json::to_string_pretty(&result).unwrap());
 }
 
+#[cfg(target_os = "macos")]
+mod mac_live;
+
+#[cfg(target_os = "macos")]
+fn live_available() -> bool {
+    mac_live::key().is_some()
+}
+#[cfg(not(target_os = "macos"))]
+fn live_available() -> bool {
+    false
+}
+
+#[cfg(target_os = "macos")]
 fn call_grok(prompt: &str) -> Result<Value, String> {
-    let key = env::var("XAI_API_KEY").map_err(|_| "XAI_API_KEY missing".to_string())?;
-    let model = env::var("OPGROK_MODEL").unwrap_or_else(|_| "grok-4".into());
-    let body = json!({
-        "model": model,
-        "messages": [
-            {"role": "system", "content": "You are a SuperGrok node in an OPGROK harness. Be concise. Prefer JSON."},
-            {"role": "user", "content": prompt}
-        ],
-        "temperature": 0.2
-    });
-    let tmp = env::temp_dir().join("opgrok-harness-body.json");
-    fs::write(&tmp, body.to_string()).map_err(|e| e.to_string())?;
-    let auth = format!("Authorization: Bearer {key}");
-    let data_arg = format!("@{}", tmp.display());
-    let out = Command::new("curl")
-        .args([
-            "-sS",
-            "https://api.x.ai/v1/chat/completions",
-            "-H",
-            auth.as_str(),
-            "-H",
-            "Content-Type: application/json",
-            "-d",
-            data_arg.as_str(),
-        ])
-        .output()
-        .map_err(|e| e.to_string())?;
-    if !out.status.success() {
-        return Err(String::from_utf8_lossy(&out.stderr).into());
-    }
-    let v: Value = serde_json::from_slice(&out.stdout).map_err(|e| e.to_string())?;
-    Ok(v)
+    mac_live::call_grok(prompt)
+}
+#[cfg(not(target_os = "macos"))]
+fn call_grok(_prompt: &str) -> Result<Value, String> {
+    Err("live inference exists only in the macOS build; this OS always runs dry".into())
 }
 "##;
 
@@ -571,7 +561,6 @@ fn update_registry(repo: &Path, slug: &str, goal: &str, hired: &[String]) -> Res
     fs::write(path, serde_json::to_string_pretty(&reg)? + "\n")?;
     Ok(())
 }
-
 
 /// Craft a full harness package for `goal` under `repo_root/core/binaries/<slug>/`.
 pub fn craft(repo_root: impl AsRef<Path>, goal: &str, hire_limit: usize) -> Result<HarnessPackage> {

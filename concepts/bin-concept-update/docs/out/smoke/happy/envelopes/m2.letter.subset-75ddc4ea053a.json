@@ -1,0 +1,198 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.letter.subset",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.letter.subset.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app_definition",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "lines_sha256",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.letter.subset.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "lines",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "names",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "printed",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "relations",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app_definition": {
+      "app": "update",
+      "definition_sha256": "sha256:c8b7e1ff3ad16126e29b0b7d5beaeed1ffd21d11d946cae1fb52fde13ed455c6",
+      "files": {
+        "api requirement.txt": "sha256:bb758b5c7997350c53cbb896c923bff5c71f1eb8ac25f91d981f9430b35e2fb4",
+        "schemas/bans.json": "sha256:b5986c13f24ff750295584efba9864c5ddad475acb5b2333672d0b2af27dad3c",
+        "schemas/entities.csv": "sha256:4227a3b3e8eb5b9176e226cb107d2e222efd756ecfb3687607e07cf7e83b57e9",
+        "schemas/graph.schema.json": "sha256:4609f10c65068ebfa499df8ebb378bf04990dd3c8647f0fc9b70366907078cf9",
+        "schemas/guide.catalog.json": "sha256:e0fdada455cdde057af916e7a56a11077e854fe448d918920ecef13ba8126745",
+        "schemas/packet-schema.json": "sha256:62f9e863b349939bd5f490e7077e66f0c73db0ffe821f64fdb3790cfd3f36b93",
+        "schemas/probes.catalog.json": "sha256:ad1c4d5ee986b82afaa679a99419b5181d71abb5f92250553fdcfdb3abe76ec2",
+        "schemas/relations.catalog.csv": "sha256:14da60215d5dd38f05cae8becf2af6c4d5c66128cb0165e49df7cc0947a37aa5",
+        "schemas/slots.catalog.csv": "sha256:26f593c0e589afc675b01bb31d8a72b9f91fcd559716b22a49e0284591e1cd0a"
+      },
+      "kinds": 14,
+      "probes": 41,
+      "profile": "canonical",
+      "relations": 25,
+      "slots": 28
+    },
+    "graph": {
+      "sha256": "sha256:b6ee0b9493eca5279e63bd10aa3a73e47a085404cd0e8566f85a312a6bcd0f39",
+      "source": "concepts/bin-concept-update/inputs/scenarios/happy/erd.graph.json"
+    },
+    "lines_sha256": "sha256:2830019fd805fc758460973a1ef6e63be627893062f15e010537e3541786d837"
+  },
+  "output": {
+    "app": "update",
+    "findings": [],
+    "lines": 9,
+    "names": 16,
+    "printed": 104,
+    "relations": 0,
+    "rules": [
+      {
+        "enforced": false,
+        "holds": true,
+        "id": "C-LS0",
+        "items": [],
+        "what": "a pre-render letter line list was supplied"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-LS1",
+        "items": [],
+        "what": "every underlined name is a node"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-LS2",
+        "items": [],
+        "what": "every stated relation is an edge"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-LS3",
+        "items": [],
+        "what": "every referenced id is printed by the lineup projection"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-LS1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every underlined name is a node"
+    },
+    {
+      "constraint_id": "C-LS2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every stated relation is an edge"
+    },
+    {
+      "constraint_id": "C-LS3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every referenced id is printed by the lineup projection"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "concepts/bin-concept-update/inputs/scenarios/happy/erd.graph.json: 9 letter lines, 16 names, 0 relations.",
+    "next_actions": [],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2lettersubset"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.letter.subset-34f4d5d4f46c",
+    "latency_class": "local-compute",
+    "wall_time_us": 626,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 620,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 627,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:75ddc4ea053ad84ac8758f8f0b59beddc58dbf36f5c47eb0bf8d9efbd931cad8"
+}

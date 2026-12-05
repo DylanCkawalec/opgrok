@@ -1,0 +1,13 @@
+// markdownlint rules for opgrok docs: structure and correctness, not line-wrapping style.
+{
+  "config": {
+    "default": true,
+    "MD013": false,        // line length: docs use long table rows and one-sentence lines
+    "MD033": false,        // inline HTML is used on purpose (comments, <br>)
+    "MD041": false,        // first line is often YAML front matter or a stub comment
+    "MD024": { "siblings_only": true },
+    "MD036": false,        // emphasis used as a label line
+    "MD060": false         // table column style (alignment pipes) is not enforced
+  },
+  "ignores": ["**/target/**", "**/node_modules/**", "**/docs/out/**", "**/._*", "tools/agentkit/out/**"]
+}

@@ -1,0 +1,25 @@
+section,founder,investor,lp,observer,rule
+company,full,full,full,full,issuer and legal name
+period,full,full,full,full,"period id, start, end, cadence token"
+cadence,full,full,full,full,
+status,full,full,full,full,sealed or stopped
+version,full,full,full,full,packet version
+supersedes,full,full,full,full,the sealed packet this version supersedes
+restatements,full,full,full,full,both figures and the delta
+history,full,full,pointer,full,sealed chain; LPs see the count
+readiness,full,pointer,pointer,pointer,"investors see the gate and the ratio, not founder blockers"
+currentContext,full,pointer,pointer,pointer,hashes only
+slots,full,pointer,hidden,pointer,slot ids and trust states
+kpis,full,full,full,full,only Saved figures carry values
+comparatives,full,full,hidden,full,prior-period and memory figures
+series,full,full,full,full,monthly trend from the locked ledger
+conflicts,full,full,count,full,both figures print; LPs see the count
+questions.answered,full,full,hidden,full,"Type A answers, remembered"
+questions.open,full,own,hidden,hidden,an investor sees the open questions they asked
+asks,full,full,hidden,hidden,"asks go to investors, not LPs or observers"
+milestones,full,full,full,full,
+narrative,full,full,hidden,full,helper Draft prose that passed numerals.scan
+gaps,full,full,count,full,Needs evidence and Absence
+sourceRegister,full,pointer,pointer,pointer,"ids, sha256 and origin; no URIs"
+holders,full,own,own,hidden,each holder sees only its own holding
+definitions,full,full,full,full,"burn, ARR, runway definitions"

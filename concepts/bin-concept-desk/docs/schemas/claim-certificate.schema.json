@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "supergrok-tracn.certificate.v1",
+  "title": "supergrok-tracn CERTIFICATE (the binary is the fact)",
+  "description": "Issued only by a Mode 1 binary. certificate_sha256 = sha256 over canonical JSON (sorted keys, no whitespace) of every other field. certificate_id = 'cert-' + first 16 hex of sha256(claim_id\\nintake_digest\\nsource_sha256\\nbinary_name@version\\nmethod_id).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec",
+    "certificate_id",
+    "claim",
+    "erd",
+    "intake",
+    "source",
+    "binary",
+    "method",
+    "result",
+    "verdict",
+    "provenance",
+    "timestamps",
+    "certificate_sha256"
+  ],
+  "properties": {
+    "spec": {
+      "const": "supergrok-tracn.certificate.v1"
+    },
+    "certificate_id": {
+      "type": "string",
+      "pattern": "^cert-[0-9a-f]{16}$"
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "text",
+        "kind"
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "dataset_equals",
+            "graph_structure",
+            "sim_prediction",
+            "rule_holds",
+            "pack_verifies",
+            "grammar_conforms",
+            "feed_record_equals"
+          ]
+        }
+      }
+    },
+    "erd": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "graph",
+        "graph_source",
+        "graph_sha256",
+        "entity_ids",
+        "relation_ids"
+      ],
+      "properties": {
+        "graph": {
+          "type": "string",
+          "description": "app graph id, e.g. tracn.desk"
+        },
+        "graph_source": {
+          "type": "string"
+        },
+        "graph_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "relation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "properties": {
+            "entity_ids": {
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "relation_ids": {
+              "minItems": 1
+            }
+          }
+        }
+      ]
+    },
+    "intake": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intake_id",
+        "schema",
+        "digest_sha256"
+      ],
+      "properties": {
+        "intake_id": {
+          "type": "string"
+        },
+        "schema": {
+          "const": "supergrok-tracn.intake.v1"
+        },
+        "digest_sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "uri",
+        "version",
+        "sha256"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "dataset",
+            "feed",
+            "system",
+            "simulation"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "binary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "mode",
+        "git_commit",
+        "content_hash"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "mode": {
+          "const": "mode1"
+        },
+        "git_commit": {
+          "type": "string",
+          "description": "git rev-parse HEAD at build time; -dirty when the tree had uncommitted changes"
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^(sha256:[0-9a-f]{64})?$",
+          "description": "sha256 of the executable that ran"
+        }
+      }
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "steps",
+        "mode2_calls"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "seq",
+              "op",
+              "detail",
+              "ok"
+            ],
+            "properties": {
+              "seq": {
+                "type": "integer"
+              },
+              "op": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "ok": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "mode2_calls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "circuit_id",
+              "circuit_version",
+              "envelope_hash"
+            ],
+            "properties": {
+              "circuit_id": {
+                "type": "string"
+              },
+              "circuit_version": {
+                "type": "string"
+              },
+              "envelope_hash": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "result": {
+      "description": "method-specific typed result (observed value, constraint table, predicate outcome)"
+    },
+    "verdict": {
+      "enum": [
+        "certified",
+        "refuted",
+        "inconclusive"
+      ]
+    },
+    "provenance": {
+      "enum": [
+        "core",
+        "source",
+        "simulated",
+        "generated"
+      ],
+      "description": "generated is never certified"
+    },
+    "timestamps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issued_at",
+        "intake_observed_at",
+        "source_as_of"
+      ],
+      "properties": {
+        "issued_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "intake_observed_at": {
+          "type": "string"
+        },
+        "source_as_of": {
+          "type": "string"
+        }
+      }
+    },
+    "certificate_sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  },
+  "not": {
+    "properties": {
+      "provenance": {
+        "const": "generated"
+      },
+      "verdict": {
+        "const": "certified"
+      }
+    },
+    "required": [
+      "provenance",
+      "verdict"
+    ]
+  }
+}

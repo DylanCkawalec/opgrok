@@ -1,0 +1,290 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.ban.scan",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.ban.scan.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app_definition",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "letter_lines",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.ban.scan.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "bans",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "cited",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "letter_lines",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "origin_allowed",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app_definition": {
+      "app": "update",
+      "definition_sha256": "sha256:c8b7e1ff3ad16126e29b0b7d5beaeed1ffd21d11d946cae1fb52fde13ed455c6",
+      "files": {
+        "api requirement.txt": "sha256:bb758b5c7997350c53cbb896c923bff5c71f1eb8ac25f91d981f9430b35e2fb4",
+        "schemas/bans.json": "sha256:b5986c13f24ff750295584efba9864c5ddad475acb5b2333672d0b2af27dad3c",
+        "schemas/entities.csv": "sha256:4227a3b3e8eb5b9176e226cb107d2e222efd756ecfb3687607e07cf7e83b57e9",
+        "schemas/graph.schema.json": "sha256:4609f10c65068ebfa499df8ebb378bf04990dd3c8647f0fc9b70366907078cf9",
+        "schemas/guide.catalog.json": "sha256:e0fdada455cdde057af916e7a56a11077e854fe448d918920ecef13ba8126745",
+        "schemas/packet-schema.json": "sha256:62f9e863b349939bd5f490e7077e66f0c73db0ffe821f64fdb3790cfd3f36b93",
+        "schemas/probes.catalog.json": "sha256:ad1c4d5ee986b82afaa679a99419b5181d71abb5f92250553fdcfdb3abe76ec2",
+        "schemas/relations.catalog.csv": "sha256:14da60215d5dd38f05cae8becf2af6c4d5c66128cb0165e49df7cc0947a37aa5",
+        "schemas/slots.catalog.csv": "sha256:26f593c0e589afc675b01bb31d8a72b9f91fcd559716b22a49e0284591e1cd0a"
+      },
+      "kinds": 14,
+      "probes": 41,
+      "profile": "canonical",
+      "relations": 25,
+      "slots": 28
+    },
+    "graph": {
+      "sha256": "sha256:1d66330c3b4d4150f5039b376e164448fc4521312d3779a70320c06c0abf8e88",
+      "source": "concepts/bin-concept-update/inputs/erd.graph.json"
+    },
+    "letter_lines": 1
+  },
+  "output": {
+    "app": "update",
+    "bans": {
+      "kinds": [
+        "estimate",
+        "forecast"
+      ],
+      "origins": [
+        "model",
+        "pcvc"
+      ],
+      "properties": [
+        "average",
+        "blended",
+        "estimate",
+        "projection"
+      ],
+      "tokens": [
+        "approximately",
+        "estimated",
+        "guaranteed",
+        "projected",
+        "roughly"
+      ],
+      "verbs": [
+        "AVERAGE",
+        "ESTIMATE",
+        "RESTATE_SILENT",
+        "WRITE_PUBLIC"
+      ]
+    },
+    "cited": {
+      "kind:estimate": "schemas/graph.schema.json#forbiddenKinds",
+      "kind:forecast": "schemas/graph.schema.json#forbiddenKinds",
+      "origin:model": "schemas/graph.schema.json#originRejected",
+      "origin:pcvc": "schemas/graph.schema.json#originRejected",
+      "property:average": "schemas/bans.json",
+      "property:blended": "schemas/bans.json",
+      "property:estimate": "schemas/bans.json",
+      "property:projection": "schemas/bans.json",
+      "token:approximately": "schemas/bans.json",
+      "token:estimated": "schemas/bans.json",
+      "token:guaranteed": "schemas/bans.json",
+      "token:projected": "schemas/bans.json",
+      "token:roughly": "schemas/bans.json",
+      "verb:AVERAGE": "schemas/graph.schema.json#forbiddenRelations",
+      "verb:ESTIMATE": "schemas/graph.schema.json#forbiddenRelations",
+      "verb:RESTATE_SILENT": "schemas/graph.schema.json#forbiddenRelations",
+      "verb:WRITE_PUBLIC": "schemas/graph.schema.json#forbiddenRelations"
+    },
+    "findings": [
+      {
+        "enforced": true,
+        "item": "line 1: token `roughly`",
+        "rule": "C-BN6"
+      }
+    ],
+    "letter_lines": 1,
+    "origin_allowed": [
+      "memory",
+      "owner",
+      "tracn"
+    ],
+    "rules": [
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-BN1",
+        "items": [],
+        "what": "no edge uses a banned verb"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-BN2",
+        "items": [],
+        "what": "no node has a banned kind"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-BN3",
+        "items": [],
+        "what": "no property carries a banned name"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-BN4",
+        "items": [],
+        "what": "no origin value is banned"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-BN5",
+        "items": [],
+        "what": "origin values are in originAllowed (where declared)"
+      },
+      {
+        "enforced": true,
+        "holds": false,
+        "id": "C-BN6",
+        "items": [
+          "line 1: token `roughly`"
+        ],
+        "what": "no letter line contains a banned token"
+      }
+    ]
+  },
+  "verdict": "FAIL",
+  "constraints": [
+    {
+      "constraint_id": "C-BN1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no edge uses a banned verb"
+    },
+    {
+      "constraint_id": "C-BN2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no node has a banned kind"
+    },
+    {
+      "constraint_id": "C-BN3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no property carries a banned name"
+    },
+    {
+      "constraint_id": "C-BN4",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "no origin value is banned"
+    },
+    {
+      "constraint_id": "C-BN5",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "origin values are in originAllowed (where declared)"
+    },
+    {
+      "constraint_id": "C-BN6",
+      "holds": false,
+      "proof_status": "runtime_checked",
+      "detail": "no letter line contains a banned token: 1 offending"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "concepts/bin-concept-update/inputs/erd.graph.json: 17 bans checked. FAILED: C-BN6",
+    "next_actions": [
+      "Fix the app definition or the graph at the listed ids; the baseline is never edited."
+    ],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2banscan"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.ban.scan-3ae576abb369",
+    "latency_class": "local-compute",
+    "wall_time_us": 450,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 439,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 450,
+        "detail": "verdict Fail"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:3af8160f6dfede83eec7ea7ff4c0433f817d51a41b8a5d63f5d01f1a54f3f326"
+}

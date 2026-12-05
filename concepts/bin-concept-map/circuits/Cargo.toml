@@ -1,0 +1,20 @@
+[package]
+name = "opgrok-concept-map-circuits"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "bin-concept-map Mode 2 circuits: placement source gate, diff vs the previous sealed map, empty lane as typed Absence, vendor import as Draft, cross-app reconcile, overlay isolation, and a deterministic PPTX writer. Pure, local, deterministic. No network, no AI."
+publish = false
+
+[package.metadata.supergrok]
+# Mode 2: pure local deterministic compute. Links only the shared artifact crate.
+mode = "mode2"
+concept = "bin-concept-map"
+
+[dependencies]
+opgrok-circuit-artifact = { path = "../../../modes/artifact" }
+serde = { workspace = true }
+serde_json = { workspace = true }

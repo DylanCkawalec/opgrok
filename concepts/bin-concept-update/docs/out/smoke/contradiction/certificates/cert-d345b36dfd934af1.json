@@ -1,0 +1,98 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-d345b36dfd934af1",
+  "claim": {
+    "claim_id": "update.c06.cash-q2",
+    "text": "Bank cash at 2026-06-30 is 5712000 USD (June statement)",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/erd.graph.json",
+    "graph_sha256": "sha256:1d66330c3b4d4150f5039b376e164448fc4521312d3779a70320c06c0abf8e88",
+    "entity_ids": [
+      "n.kpi.q2.cash"
+    ],
+    "relation_ids": [
+      "e.src.q2.cash"
+    ]
+  },
+  "intake": {
+    "intake_id": "update-intake-contradiction-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:40b4d6f02050f0af8fcdc45d798ba878424c504e5eb7a9c0d813dd166e167f7c"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "ferrow-ledger",
+    "uri": "datasets/ferrow-ledger.v1.csv",
+    "version": "1",
+    "sha256": "sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "6781c32c1bd958fb006c43f2afb3d344b3ddb978-dirty",
+    "content_hash": "sha256:6a219f2d348a1d51d7b2ae618da356cd1c58e4810dbd1acfe9273e0e37b50e52"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "2 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "ferrow-ledger 7155 bytes, pin sha256:e4ed7613fd76ebb15ea27803d8795c64653978568c2dc84ef0b623509ac6f691 verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "72 rows typed against ferrow-ledger.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "1 row(s) match {\"attribute\": \"cash.end\", \"period\": \"2026-06\", \"subject\": \"ferrow-systems\"}",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "compare",
+        "detail": "field `value`: expected 5712000 observed \"5712000\" (tolerance 0)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "expected": 5712000,
+    "field": "value",
+    "observed": "5712000",
+    "row": {
+      "as_of": "2026-06-30",
+      "attribute": "cash.end",
+      "note": "bank statement closing balance",
+      "period": "2026-06",
+      "source": "bank-export-2026-06",
+      "subject": "ferrow-systems",
+      "unit": "USD",
+      "value": "5712000"
+    }
+  },
+  "verdict": "certified",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": "2026-10-02"
+  },
+  "certificate_sha256": "sha256:453d4c2531a8a72d8381bfdca6b89df9b1772bee7717cfa5ce1bf95a9ca13552"
+}

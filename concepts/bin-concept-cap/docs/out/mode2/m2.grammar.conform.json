@@ -1,0 +1,399 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.grammar.conform",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.grammar.conform.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app_definition",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "graph",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.grammar.conform.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "declared_kinds",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "declared_relations",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "direction_checkable",
+        "type": "object",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "edge_count",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "findings",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "node_count",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "rules",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "app_definition": {
+      "app": "cap",
+      "definition_sha256": "sha256:59b512b6ded3885d0c34db5e107feb1214e0247ad7c68fd02ac71aa583962199",
+      "files": {
+        "api requirement.txt": "sha256:f9416f4457072ecf68e05cbeeeebede09f42515ff796bfd5d6a05a660126738c",
+        "schemas/bans.json": "sha256:e7cb4d3da55fbffe7961a43b5bc3b02abf8f43f1aea436076da57af189c3aa51",
+        "schemas/entities.csv": "sha256:90f9a4d72faddc7bbfbef05d82e54e8cbb7eaacf8d738a654b47ab524beb9786",
+        "schemas/graph.schema.json": "sha256:8bb4a1752c8a7409f2285130f27e563e33b27b65696fad220b68c5cad818a93c",
+        "schemas/guide.catalog.json": "sha256:d56f6e29b26d8005a267436b45ea8546cff9f91514884e56e2b2aec550f9f1e5",
+        "schemas/packet-schema.json": "sha256:6e5e867b0008004d621f2cc6f61576da0acc4b95353a5b932d8b86d26e35e95c",
+        "schemas/probes.catalog.json": "sha256:c135b9f89c155246a423a625bcd707ba7a5a3ead90ab887c0eaf16e89108d8fa",
+        "schemas/relations.catalog.csv": "sha256:3053330a70435c23f4c4c39b6fd8123d71f2db124d0cb516399f08c0294e6407",
+        "schemas/slots.catalog.csv": "sha256:f77e8cf71ba5f286e6deb3445523814392be790648c9634fa8832f33765df3ad"
+      },
+      "kinds": 16,
+      "probes": 18,
+      "profile": "canonical",
+      "relations": 24,
+      "slots": 12
+    },
+    "graph": {
+      "sha256": "sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242",
+      "source": "../inputs/erd.graph.json"
+    }
+  },
+  "output": {
+    "app": "cap",
+    "declared_kinds": 16,
+    "declared_relations": 24,
+    "direction_checkable": {
+      "ANSWERS": {
+        "from": [
+          "evidence"
+        ],
+        "to": [
+          "question"
+        ]
+      },
+      "APPROVED_BY": {
+        "from": [
+          "grant",
+          "holding",
+          "instrument",
+          "pool",
+          "round"
+        ],
+        "to": [
+          "approval"
+        ]
+      },
+      "BLOCKED_BY": {
+        "from": [
+          "grant",
+          "holding",
+          "packet"
+        ],
+        "to": [
+          "gap"
+        ]
+      },
+      "CONTAINS": {
+        "from": [
+          "packet"
+        ],
+        "to": [
+          "gap",
+          "grant",
+          "holding",
+          "instrument",
+          "pool",
+          "security_class"
+        ]
+      },
+      "CONTRADICTS": {
+        "from": [
+          "grant",
+          "statement"
+        ],
+        "to": [
+          "holding",
+          "valuation"
+        ]
+      },
+      "CONVERTS_INTO": {
+        "from": [
+          "instrument"
+        ],
+        "to": [
+          "security_class"
+        ]
+      },
+      "GRANTED_FROM": {
+        "from": [
+          "grant"
+        ],
+        "to": [
+          "pool"
+        ]
+      },
+      "GRANTED_TO": {
+        "from": [
+          "grant"
+        ],
+        "to": [
+          "holder"
+        ]
+      },
+      "HOLDS": {
+        "from": [
+          "holder"
+        ],
+        "to": [
+          "holding"
+        ]
+      },
+      "ISSUED_IN": {
+        "from": [
+          "holding",
+          "instrument"
+        ],
+        "to": [
+          "round"
+        ]
+      },
+      "MODELED_IN": {
+        "from": [
+          "holding",
+          "instrument"
+        ],
+        "to": [
+          "scenario"
+        ]
+      },
+      "OF_CLASS": {
+        "from": [
+          "holding"
+        ],
+        "to": [
+          "security_class"
+        ]
+      },
+      "PRICED_UNDER": {
+        "from": [
+          "grant"
+        ],
+        "to": [
+          "valuation"
+        ]
+      },
+      "RANKS_ABOVE": {
+        "from": [
+          "instrument",
+          "security_class"
+        ],
+        "to": [
+          "security_class"
+        ]
+      },
+      "RECONCILES": {
+        "from": [
+          "packet"
+        ],
+        "to": [
+          "packet",
+          "statement"
+        ]
+      },
+      "SOURCED_FROM": {
+        "from": [
+          "approval",
+          "grant",
+          "holding",
+          "instrument",
+          "pool",
+          "round",
+          "security_class",
+          "statement",
+          "valuation"
+        ],
+        "to": [
+          "evidence"
+        ]
+      },
+      "SUPERSEDES": {
+        "from": [
+          "holding"
+        ],
+        "to": [
+          "packet"
+        ]
+      }
+    },
+    "edge_count": 120,
+    "findings": [],
+    "node_count": 68,
+    "rules": [
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-GR1",
+        "items": [],
+        "what": "every node kind is declared by the app definition"
+      },
+      {
+        "enforced": false,
+        "holds": true,
+        "id": "C-GR1.D2",
+        "items": [],
+        "what": "kinds declared only in graph.schema.json nodeProperties (D-2)"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-GR2",
+        "items": [],
+        "what": "every edge verb is a declared relation"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-GR3",
+        "items": [],
+        "what": "edge direction obeys the relation's declared ends (D-5)"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-GR4",
+        "items": [],
+        "what": "node and edge property names are declared"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-GR5",
+        "items": [],
+        "what": "record keys follow graph.schema.json record (D-1)"
+      },
+      {
+        "enforced": true,
+        "holds": true,
+        "id": "C-GR6",
+        "items": [],
+        "what": "fam / trust / share values are in the declared vocabularies"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-GR1",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every node kind is declared by the app definition"
+    },
+    {
+      "constraint_id": "C-GR2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "every edge verb is a declared relation"
+    },
+    {
+      "constraint_id": "C-GR3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "edge direction obeys the relation's declared ends (D-5)"
+    },
+    {
+      "constraint_id": "C-GR4",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "node and edge property names are declared"
+    },
+    {
+      "constraint_id": "C-GR5",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "record keys follow graph.schema.json record (D-1)"
+    },
+    {
+      "constraint_id": "C-GR6",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "fam / trust / share values are in the declared vocabularies"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "../inputs/erd.graph.json: grammar of cap (68 nodes, 120 edges).",
+    "next_actions": [],
+    "read_first": [
+      "docs/S0_FOUNDATION.md#m2grammarconform"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2.grammar.conform-c34215c36bb9",
+    "latency_class": "local-compute",
+    "wall_time_us": 0,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "checked",
+        "at_us": 0,
+        "detail": "rules evaluated"
+      },
+      {
+        "seq": 1,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 0,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {},
+    "notes": []
+  },
+  "content_hash": "sha256:7af1fe59e2302211871757b893789e204b0ce574317fe88e1843e165623340aa"
+}

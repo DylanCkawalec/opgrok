@@ -1,0 +1,276 @@
+{
+  "spec": "supergrok-tracn.envelope.v1",
+  "circuit_id": "m2.graph.validate",
+  "circuit_version": "0.1.0",
+  "mode": "mode2",
+  "input_schema": {
+    "id": "m2.graph.validate.input",
+    "version": 1,
+    "fields": [
+      {
+        "name": "source",
+        "type": "string",
+        "required": true,
+        "doc": "path or label of the graph file"
+      },
+      {
+        "name": "source_sha256",
+        "type": "string",
+        "required": true,
+        "doc": "sha256 of the exact bytes validated"
+      },
+      {
+        "name": "bytes",
+        "type": "integer",
+        "required": true,
+        "doc": "size of the input"
+      },
+      {
+        "name": "forbidden_verbs",
+        "type": "array",
+        "required": true,
+        "doc": "verbs that must not appear"
+      }
+    ],
+    "closed": true
+  },
+  "output_schema": {
+    "id": "m2.graph.validate.output",
+    "version": 1,
+    "fields": [
+      {
+        "name": "app",
+        "type": "string",
+        "required": false,
+        "doc": "graph app id"
+      },
+      {
+        "name": "graph_kind",
+        "type": "string",
+        "required": false,
+        "doc": "graph kind tag"
+      },
+      {
+        "name": "node_count",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "edge_count",
+        "type": "integer",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "kinds",
+        "type": "object",
+        "required": true,
+        "doc": "node kind -> count"
+      },
+      {
+        "name": "verbs",
+        "type": "object",
+        "required": true,
+        "doc": "edge verb -> count"
+      },
+      {
+        "name": "trust",
+        "type": "object",
+        "required": true,
+        "doc": "trust value -> count (nodes+edges)"
+      },
+      {
+        "name": "dangling_edges",
+        "type": "array",
+        "required": true,
+        "doc": "edge ids with a missing endpoint"
+      },
+      {
+        "name": "duplicate_ids",
+        "type": "array",
+        "required": true,
+        "doc": ""
+      },
+      {
+        "name": "forbidden_present",
+        "type": "array",
+        "required": true,
+        "doc": "edge ids using a forbidden verb"
+      },
+      {
+        "name": "lineup_unresolved",
+        "type": "array",
+        "required": true,
+        "doc": "lineup ids not in the graph"
+      },
+      {
+        "name": "draft_in_lineup",
+        "type": "array",
+        "required": true,
+        "doc": "Draft ids in spine/support"
+      },
+      {
+        "name": "spine_not_edges",
+        "type": "array",
+        "required": true,
+        "doc": "spine ids that are not edge ids"
+      },
+      {
+        "name": "acyclic",
+        "type": "bool",
+        "required": true,
+        "doc": "informational: edge graph has no cycle"
+      },
+      {
+        "name": "topo_order",
+        "type": "array",
+        "required": true,
+        "doc": "Kahn order (empty when cyclic)"
+      },
+      {
+        "name": "mermaid",
+        "type": "string",
+        "required": true,
+        "doc": "flowchart rendering for the gateway"
+      }
+    ],
+    "closed": true
+  },
+  "input": {
+    "bytes": 5663,
+    "forbidden_verbs": [
+      "AVERAGE",
+      "WRITE_PUBLIC"
+    ],
+    "source": "concepts/bin-concept-desk/inputs/erd.graph.json",
+    "source_sha256": "sha256:937774d8783cece5fd8a23f1252d41bddb14270490f76f759c73c805f2ce6c20"
+  },
+  "output": {
+    "acyclic": true,
+    "app": "tracn.desk",
+    "dangling_edges": [],
+    "draft_in_lineup": [],
+    "duplicate_ids": [],
+    "edge_count": 3,
+    "forbidden_present": [],
+    "graph_kind": "tracn.desk.graph",
+    "kinds": {
+      "claim": 1,
+      "company": 1,
+      "evidence": 1,
+      "gap": 1,
+      "measure": 1,
+      "model": 1,
+      "person": 1,
+      "process": 1
+    },
+    "lineup_unresolved": [],
+    "mermaid": "flowchart LR\n  n_company[\"n.company<br/>company · Saved\"]\n  n_claim[\"n.claim<br/>claim · Saved\"]\n  n_measure[\"n.measure<br/>measure · Saved\"]\n  n_model[\"n.model<br/>model · Saved · omit\"]\n  n_evidence[\"n.evidence<br/>evidence · Saved\"]\n  n_person[\"n.person<br/>person · Saved · omit\"]\n  n_process[\"n.process<br/>process · Saved\"]\n  n_gap[\"n.gap<br/>gap · Absence\"]\n  n_company -->|STATES| n_claim\n  n_company -->|GATES| n_measure\n  n_evidence -->|SOURCED_FROM| n_company\n",
+    "node_count": 8,
+    "spine_not_edges": [],
+    "topo_order": [
+      "n.evidence",
+      "n.gap",
+      "n.model",
+      "n.person",
+      "n.process",
+      "n.company",
+      "n.claim",
+      "n.measure"
+    ],
+    "trust": {
+      "Absence": 1,
+      "Saved": 10
+    },
+    "verbs": {
+      "GATES": 1,
+      "SOURCED_FROM": 1,
+      "STATES": 1
+    }
+  },
+  "verdict": "PASS",
+  "constraints": [
+    {
+      "constraint_id": "C-G1",
+      "holds": true,
+      "proof_status": "lean_stated",
+      "detail": "0 dangling edge(s)"
+    },
+    {
+      "constraint_id": "C-G2",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "0 duplicate id(s)"
+    },
+    {
+      "constraint_id": "C-G3",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "forbidden verbs {\"AVERAGE\", \"WRITE_PUBLIC\"}: 0 hit(s)"
+    },
+    {
+      "constraint_id": "C-G4",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "0 unresolved lineup id(s)"
+    },
+    {
+      "constraint_id": "C-G5",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "0 Draft id(s) in spine/support"
+    },
+    {
+      "constraint_id": "C-G6",
+      "holds": true,
+      "proof_status": "runtime_checked",
+      "detail": "0 spine id(s) are not edges"
+    }
+  ],
+  "staging": null,
+  "guidance": {
+    "summary": "concepts/bin-concept-desk/inputs/erd.graph.json: 8 nodes, 3 edges; all six structural constraints hold.",
+    "next_actions": [
+      "Graph is structurally sound; collapse-key semantics are not checked by this circuit (see roadmap m2.graph.collapse)."
+    ],
+    "read_first": [
+      "docs/ARCHITECTURE_MODES.md#mode-2",
+      "proofs/CONSTRAINTS.json"
+    ]
+  },
+  "telemetry": {
+    "run_id": "m2-graph-937774d8783c",
+    "latency_class": "local-compute",
+    "wall_time_us": 90,
+    "transitions": [
+      {
+        "seq": 0,
+        "from": "init",
+        "to": "parsed",
+        "at_us": 50,
+        "detail": "graph json parsed"
+      },
+      {
+        "seq": 1,
+        "from": "parsed",
+        "to": "checked",
+        "at_us": 65,
+        "detail": "structural checks done"
+      },
+      {
+        "seq": 2,
+        "from": "checked",
+        "to": "sealed",
+        "at_us": 90,
+        "detail": "verdict Pass"
+      }
+    ],
+    "counters": {
+      "edges": 3.0,
+      "nodes": 8.0
+    },
+    "notes": []
+  },
+  "content_hash": "sha256:b5819e0e0516a74b886f25f0ea94bacd462137341ca027b32e9a332075717fe6"
+}

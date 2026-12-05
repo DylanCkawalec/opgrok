@@ -1,0 +1,563 @@
+{
+  "asOf": "2026-09-30",
+  "reports": [
+    {
+      "circuit": "cap.ledger.reconcile",
+      "findings": [
+        {
+          "code": "rows_sum_to_total",
+          "detail": {
+            "total": "8060000"
+          },
+          "subject": "class:common",
+          "verdict": "pass"
+        },
+        {
+          "code": "rows_sum_to_total",
+          "detail": {
+            "total": "6000000"
+          },
+          "subject": "class:seed",
+          "verdict": "pass"
+        },
+        {
+          "code": "rows_sum_to_total",
+          "detail": {
+            "total": "1055555"
+          },
+          "subject": "class:seed1",
+          "verdict": "pass"
+        },
+        {
+          "code": "row_matches_document",
+          "detail": {
+            "evidence": "ev.exercise-notice-g2"
+          },
+          "subject": "hd.emp-2.common",
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "circuit": "cap.fd.compute",
+      "findings": [
+        {
+          "code": "fd_identity",
+          "detail": {
+            "asOf": "2026-09-30",
+            "available": "1860000",
+            "fd": "17655555",
+            "fdBasis": "issued capital stock + outstanding options + unissued pool (reserved - outstanding - exercised); SAFEs and notes unconverted (decision D5)",
+            "issued": "15115555",
+            "outstanding": "680000"
+          },
+          "subject": "company:ferrow-systems",
+          "verdict": "pass"
+        },
+        {
+          "code": "ownershipFd",
+          "detail": {
+            "display": "2.24%",
+            "ownershipFd": "7916660/3531111",
+            "shares": "395833"
+          },
+          "subject": "h.calder-micro",
+          "verdict": "pass"
+        },
+        {
+          "code": "ownershipFd",
+          "detail": {
+            "display": "16.99%",
+            "ownershipFd": "20000000/1177037",
+            "shares": "3000000"
+          },
+          "subject": "h.cobalt-ridge-ii",
+          "verdict": "pass"
+        },
+        {
+          "code": "ownershipFd",
+          "detail": {
+            "display": "0.34%",
+            "ownershipFd": "400000/1177037",
+            "shares": "60000"
+          },
+          "subject": "h.emp-2",
+          "verdict": "pass"
+        },
+        {
+          "code": "ownershipFd",
+          "detail": {
+            "display": "28.32%",
+            "ownershipFd": "100000000/3531111",
+            "shares": "5000000"
+          },
+          "subject": "h.founder-a",
+          "verdict": "pass"
+        },
+        {
+          "code": "ownershipFd",
+          "detail": {
+            "display": "16.99%",
+            "ownershipFd": "20000000/1177037",
+            "shares": "3000000"
+          },
+          "subject": "h.founder-b",
+          "verdict": "pass"
+        },
+        {
+          "code": "ownershipFd",
+          "detail": {
+            "display": "2.27%",
+            "ownershipFd": "8000000/3531111",
+            "shares": "400000"
+          },
+          "subject": "h.harbor-angels-2026",
+          "verdict": "pass"
+        },
+        {
+          "code": "ownershipFd",
+          "detail": {
+            "display": "3.74%",
+            "ownershipFd": "13194440/3531111",
+            "shares": "659722"
+          },
+          "subject": "h.juniper-lane",
+          "verdict": "pass"
+        },
+        {
+          "code": "ownershipFd",
+          "detail": {
+            "display": "8.50%",
+            "ownershipFd": "10000000/1177037",
+            "shares": "1500000"
+          },
+          "subject": "h.larkspur-seed-i",
+          "verdict": "pass"
+        },
+        {
+          "code": "ownershipFd",
+          "detail": {
+            "display": "6.23%",
+            "ownershipFd": "22000000/3531111",
+            "shares": "1100000"
+          },
+          "subject": "h.oriel-strategic",
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "circuit": "cap.pool.balance",
+      "findings": [
+        {
+          "code": "pool_identity_holds",
+          "detail": {
+            "available": "1860000",
+            "exercised": "60000",
+            "outstanding": "680000",
+            "reserved": "2600000"
+          },
+          "subject": "pool:pool.2025-plan",
+          "verdict": "pass"
+        },
+        {
+          "code": "exercise_within_limit",
+          "detail": {
+            "exercise": "60000",
+            "limit": "60000"
+          },
+          "subject": "g.2",
+          "verdict": "pass"
+        },
+        {
+          "code": "forfeit_within_limit",
+          "detail": {
+            "forfeit": "300000",
+            "limit": "300000"
+          },
+          "subject": "g.1",
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "circuit": "cap.strike.vs_409a",
+      "findings": [
+        {
+          "code": "strike_at_or_above_fmv",
+          "detail": {
+            "fmvPerCommon": "3/25",
+            "strike": "3/25",
+            "valuation": "v.409a-1"
+          },
+          "subject": "g.1",
+          "verdict": "pass"
+        },
+        {
+          "code": "strike_at_or_above_fmv",
+          "detail": {
+            "fmvPerCommon": "3/25",
+            "strike": "3/25",
+            "valuation": "v.409a-1"
+          },
+          "subject": "g.2",
+          "verdict": "pass"
+        },
+        {
+          "code": "strike_at_or_above_fmv",
+          "detail": {
+            "fmvPerCommon": "3/25",
+            "strike": "3/25",
+            "valuation": "v.409a-1"
+          },
+          "subject": "g.3",
+          "verdict": "pass"
+        },
+        {
+          "code": "strike_below_fmv",
+          "detail": {
+            "delta": "3/100",
+            "fmvPerCommon": "31/100",
+            "strike": "7/25",
+            "valuation": "v.409a-2"
+          },
+          "subject": "g.4",
+          "verdict": "contradiction"
+        },
+        {
+          "code": "strike_at_or_above_fmv",
+          "detail": {
+            "fmvPerCommon": "31/100",
+            "strike": "31/100",
+            "valuation": "v.409a-2"
+          },
+          "subject": "g.5",
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "contradiction"
+    },
+    {
+      "circuit": "cap.409a.freshness",
+      "findings": [
+        {
+          "code": "409a_current",
+          "detail": {
+            "months": "0",
+            "valuation": "v.409a-1"
+          },
+          "subject": "g.1",
+          "verdict": "pass"
+        },
+        {
+          "code": "409a_current",
+          "detail": {
+            "months": "0",
+            "valuation": "v.409a-1"
+          },
+          "subject": "g.2",
+          "verdict": "pass"
+        },
+        {
+          "code": "409a_reliance_flag",
+          "detail": {
+            "materialEventsSince": "seed-close",
+            "months": "3",
+            "valuation": "v.409a-1"
+          },
+          "subject": "g.3",
+          "verdict": "flag"
+        },
+        {
+          "code": "409a_current",
+          "detail": {
+            "months": "0",
+            "valuation": "v.409a-2"
+          },
+          "subject": "g.4",
+          "verdict": "pass"
+        },
+        {
+          "code": "409a_current",
+          "detail": {
+            "months": "1",
+            "valuation": "v.409a-2"
+          },
+          "subject": "g.5",
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "flag"
+    },
+    {
+      "circuit": "cap.approval.cover",
+      "findings": [
+        {
+          "code": "approved",
+          "detail": {
+            "approval": "bc.2026-02-01"
+          },
+          "subject": "g.1",
+          "verdict": "pass"
+        },
+        {
+          "code": "approved",
+          "detail": {
+            "approval": "bc.2026-02-01"
+          },
+          "subject": "g.2",
+          "verdict": "pass"
+        },
+        {
+          "code": "approved",
+          "detail": {
+            "approval": "bc.2026-05-12"
+          },
+          "subject": "g.3",
+          "verdict": "pass"
+        },
+        {
+          "code": "approved",
+          "detail": {
+            "approval": "bc.2026-07-20"
+          },
+          "subject": "g.4",
+          "verdict": "pass"
+        },
+        {
+          "code": "board_approval_absent",
+          "detail": {
+            "shares": "100000",
+            "spawns": "cap.q.board_approval"
+          },
+          "subject": "g.5",
+          "verdict": "gap"
+        }
+      ],
+      "verdict": "gap"
+    },
+    {
+      "circuit": "cap.authorized.cover",
+      "findings": [
+        {
+          "code": "authorized_covers",
+          "detail": {
+            "asConvertedPreferred": "7055555",
+            "authorized": "25000000",
+            "conversionBasis": "none: no owner-locked scenario (q8); SAFEs and notes are not counted",
+            "headroom": "7344445",
+            "instrumentConversions": "0",
+            "issued": "8060000",
+            "poolUnissued": "2540000",
+            "required": "17655555"
+          },
+          "subject": "class:common",
+          "verdict": "pass"
+        },
+        {
+          "code": "authorized_covers",
+          "detail": {
+            "authorized": "6000000",
+            "headroom": "0",
+            "issued": "6000000",
+            "required": "6000000"
+          },
+          "subject": "class:seed",
+          "verdict": "pass"
+        },
+        {
+          "code": "authorized_covers",
+          "detail": {
+            "authorized": "1055555",
+            "headroom": "0",
+            "issued": "1055555",
+            "required": "1055555"
+          },
+          "subject": "class:seed1",
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "circuit": "cap.safe.convert",
+      "findings": [
+        {
+          "code": "recorded_conversion_matches",
+          "detail": {
+            "companyCapitalization": "95000000/9",
+            "exactShares": "5937500/9",
+            "recorded": "659722",
+            "round": "r.seed",
+            "safePrice": "72/95"
+          },
+          "subject": "i.safe-juniper",
+          "verdict": "pass"
+        },
+        {
+          "code": "recorded_conversion_matches",
+          "detail": {
+            "companyCapitalization": "95000000/9",
+            "exactShares": "1187500/3",
+            "recorded": "395833",
+            "round": "r.seed",
+            "safePrice": "72/95"
+          },
+          "subject": "i.safe-calder",
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "circuit": "cap.scenario.convert",
+      "findings": [
+        {
+          "code": "CONVERT_SILENT",
+          "detail": {
+            "why": "no owner-locked scenario (q8); instruments print unconverted"
+          },
+          "subject": "sc.series-a-2027-01-31",
+          "verdict": "blocked"
+        }
+      ],
+      "verdict": "blocked"
+    },
+    {
+      "circuit": "cap.pref.stack",
+      "findings": [
+        {
+          "code": "rank_1_debt",
+          "detail": {
+            "amount": "18481000/73",
+            "basis": "principal + accrued interest per note extract",
+            "usd": "253164.38"
+          },
+          "subject": "i.note-harbor",
+          "verdict": "pass"
+        },
+        {
+          "code": "rank_2_preferred",
+          "detail": {
+            "amount": "6000000",
+            "participation": "non-participating",
+            "seniority": "2",
+            "usd": "6000000.00"
+          },
+          "subject": "class:seed",
+          "verdict": "pass"
+        },
+        {
+          "code": "preference_page_missing",
+          "detail": {
+            "amount": "15199992/19",
+            "participation": "non-participating",
+            "seniority": "2",
+            "usd": "799999.58"
+          },
+          "subject": "class:seed1",
+          "verdict": "needs-evidence"
+        },
+        {
+          "code": "rank_2_safe_cash_out",
+          "detail": {
+            "amount": "1000000",
+            "basis": "Cash-Out Amount, on par with Preferred (YC post-money SAFE s.1(d))",
+            "usd": "1000000.00"
+          },
+          "subject": "i.bridge-safe-cobalt",
+          "verdict": "pass"
+        },
+        {
+          "code": "stack_total",
+          "detail": {
+            "asOf": "2026-09-30",
+            "total": "11169738416/1387",
+            "usd": "8053163.96"
+          },
+          "subject": "company:ferrow-systems",
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "needs-evidence"
+    },
+    {
+      "circuit": "cap.vdr.reconcile",
+      "findings": [
+        {
+          "code": "RECONCILES",
+          "detail": {
+            "computed": "20000000/1177037",
+            "deltaPp": "9629/1177037",
+            "fdAtVdr": "17655555",
+            "printed": "17.0",
+            "supersedesWith": "16.99% as of 2026-09-30"
+          },
+          "subject": "h.cobalt-ridge-ii",
+          "verdict": "pass"
+        },
+        {
+          "code": "RECONCILES",
+          "detail": {
+            "computed": "8000000/3531111",
+            "deltaPp": "1215553/35311110",
+            "fdAtVdr": "17655555",
+            "printed": "2.3",
+            "supersedesWith": "2.27% as of 2026-09-30"
+          },
+          "subject": "h.harbor-angels-2026",
+          "verdict": "pass"
+        },
+        {
+          "code": "RECONCILES",
+          "detail": {
+            "computed": "10000000/1177037",
+            "deltaPp": "9629/2354074",
+            "fdAtVdr": "17655555",
+            "printed": "8.5",
+            "supersedesWith": "8.50% as of 2026-09-30"
+          },
+          "subject": "h.larkspur-seed-i",
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "circuit": "cap.statement.diff",
+      "findings": [
+        {
+          "code": "CONTRADICTS",
+          "detail": {
+            "asConvertedShares": "608812",
+            "ban": "CONVERT_SILENT",
+            "delta": "608812",
+            "ledger": "17655555",
+            "reported": "18264367",
+            "silentlyConverted": "i.bridge-safe-cobalt"
+          },
+          "subject": "st.cap-table-v7",
+          "verdict": "contradiction"
+        },
+        {
+          "code": "CONTRADICTS",
+          "detail": {
+            "computed": "16.99%",
+            "computedExact": "20000000/1177037",
+            "reported": "19.76%"
+          },
+          "subject": "st.cap-table-v7:h.cobalt-ridge-ii",
+          "verdict": "contradiction"
+        }
+      ],
+      "verdict": "contradiction"
+    }
+  ],
+  "run": "after-q7",
+  "spec": "tracn.cap.circuits.v1",
+  "supersedeP1": true,
+  "synthetic": true
+}

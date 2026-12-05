@@ -1,0 +1,85 @@
+{
+  "app": "update",
+  "circuits": [
+    {
+      "circuit": "m2.grammar.conform",
+      "content_hash": "sha256:b36e3554d93e85de85cda63efd4a84114939cacdd8c4821f7c1dceca196cf1fc",
+      "failed": [],
+      "findings": 0,
+      "verdict": "PASS"
+    },
+    {
+      "circuit": "m2.graph.collapse",
+      "content_hash": "sha256:01c5419f5cdbf58c8b2515b18b3a5c0fa7130746183c8f297eddf7b81ea8d5e7",
+      "failed": [],
+      "findings": 0,
+      "verdict": "PASS"
+    },
+    {
+      "circuit": "m2.ban.scan",
+      "content_hash": "sha256:1b4425f783b6ab1add16d63d74483b4212d528714a7a1a5fbb3a51ad03630ffa",
+      "failed": [],
+      "findings": 0,
+      "verdict": "PASS"
+    },
+    {
+      "circuit": "m2.cutoff.gate",
+      "content_hash": "sha256:8f996eb6e1adae07fce29ac108135b8a4ed20b3d8714aa0693ac37046c5ee04d",
+      "failed": [],
+      "findings": 0,
+      "verdict": "PASS"
+    },
+    {
+      "circuit": "m2.lineup.project",
+      "content_hash": "sha256:27aa5edec1159577df442d42d158038b24bf4fef96883a27362c8667d8ea47a9",
+      "failed": [],
+      "findings": 39,
+      "verdict": "PASS"
+    },
+    {
+      "circuit": "m2.letter.subset",
+      "content_hash": "sha256:2544c11ec848fbf50cc55cf5a6d45818f15c814de6eddf0c79e471917a7f80b8",
+      "failed": [],
+      "findings": 0,
+      "verdict": "PASS"
+    },
+    {
+      "circuit": "m2.pack.verify",
+      "content_hash": "sha256:0570d06d14873fd756838755edea965ef2b70a719bf292924a120a300f25275e",
+      "failed": [],
+      "findings": 2,
+      "verdict": "PASS"
+    },
+    {
+      "circuit": "m2.numerals.scan",
+      "content_hash": "sha256:5d0909e07ca9f681ce8d1762b78ada6568c69c10ecec2bd5b3d8726ea9e5d1ba",
+      "failed": [],
+      "findings": 0,
+      "verdict": "PASS"
+    },
+    {
+      "circuit": "m2.quote.in_bytes",
+      "content_hash": "sha256:777d2427fd102bf1adfec631af1a7eab55fb1dbdc4ac443db378af18246e4a7b",
+      "failed": [],
+      "findings": 8,
+      "verdict": "PASS"
+    },
+    {
+      "circuit": "m2.probe.route",
+      "content_hash": "sha256:a10c5d405157f764fbe6663cd4c46fc4fd75df03fced51805cd88f29469060ce",
+      "failed": [],
+      "findings": 0,
+      "verdict": "PASS"
+    }
+  ],
+  "definition_sha256": "sha256:c8b7e1ff3ad16126e29b0b7d5beaeed1ffd21d11d946cae1fb52fde13ed455c6",
+  "graph": {
+    "sha256": "sha256:1d66330c3b4d4150f5039b376e164448fc4521312d3779a70320c06c0abf8e88",
+    "source": "../inputs/erd.graph.json"
+  },
+  "letter_lines": 12,
+  "pass": 10,
+  "profile": "canonical",
+  "spec": "supergrok-tracn.m2-suite.v1",
+  "total": 10
+}

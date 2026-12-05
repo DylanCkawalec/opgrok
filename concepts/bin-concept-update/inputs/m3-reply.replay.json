@@ -1,0 +1,12 @@
+{
+  "_note": "HAND-WRITTEN REPLAY FIXTURE for the end-to-end demo. This is NOT an xAI output; no API call was made. It exercises the Mode 3 contract parser, the generated/uncertified labelling and the numerals.scan gate (three sentences are written to fail it).",
+  "model": "replay-fixture",
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": "{\"target_ids\": [\"n.narrative\", \"e.cite.mrr\", \"e.cite.arr\", \"e.cite.growth\", \"e.cite.cash\", \"e.cite.runway\"], \"predicted\": {\"highlights\": [\"MRR closed the quarter at $163,400 [n.kpi.q3.mrr], an ARR run-rate of $1,960,800 [n.kpi.q3.arr].\", \"MRR grew 15.2% quarter over quarter [n.kpi.q3.growth].\", \"We ended September with $4,802,900 in the bank [n.kpi.q3.cash] and 15.8 months of runway at the trailing three-month burn [n.kpi.q3.runway].\", \"Our SOC 2 Type I report was issued on 2026-08-14 [n.ms.soc2].\", \"We signed our first paid pilot with a regional cold-chain fleet operator [n.ms.pilot].\", \"We expect ARR to pass $3,000,000 by mid-2027.\"], \"lowlights\": [\"Burn stepped up in August with two senior hires and the annual insurance prepayment [n.kpi.q3.burn].\", \"Runway is roughly 18 months [n.kpi.q3.runway].\", \"The June cash figure in our Q2 update was restated against the bank statement; both figures stay on the record.\", \"We added 67 paying customers [n.kpi.q3.customers].\"]}, \"rationale\": \"Prose assembled from the Saved displays in the context frames. Two sentences deliberately carry figures that are not quoted from a cited Saved node so the numerals.scan gate can be seen rejecting them.\", \"confidence\": 0.4, \"testable_by\": \"dataset_equals\"}"
+      }
+    }
+  ]
+}

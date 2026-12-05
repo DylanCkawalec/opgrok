@@ -1,0 +1,719 @@
+{
+  "counts": {
+    "core-memory": 7,
+    "draft_external_or_absence": 3,
+    "draft_generated": 2,
+    "m1-certificate": 3,
+    "m2-compute": 7,
+    "needs_evidence": 1,
+    "owner-note": 18
+  },
+  "kind": "tracn.update.probe-resolution",
+  "probeCount": 41,
+  "probes": [
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-990433605792a327"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "origin": "either",
+      "probe_id": "p.01.legal_name",
+      "resolved_at": "core-memory",
+      "slot_id": "slot.01_company.issuer",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-1608cbdf262e5e68"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "m1-certificate",
+        "owner-note"
+      ],
+      "origin": "either",
+      "probe_id": "p.02.issuer_id",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.01_company.issuer",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-1608cbdf262e5e68"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "m2-compute",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.03.period_id",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.02_period.period",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-5e4668cf2a019946"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.04.cadence",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.03_cadence.cadence",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-959bfc69fa5a6754"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.05.cutoff",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.04_cutoff.cutoff",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-086d4daf60e97d53"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.06.audience",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.05_audience.audience",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-3aeedf9d2fe14151"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "m1-certificate",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.07.mrr_end",
+      "resolved_at": "m1-certificate",
+      "slot_id": "slot.06_mrr.mrr",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-f5c38632e5866980"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.08.arr",
+      "resolved_at": "m2-compute",
+      "slot_id": "slot.07_arr.arr",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-21ca11b8a2cda56e"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.09.revenue",
+      "resolved_at": "m2-compute",
+      "slot_id": "slot.08_revenue.revenue",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "no_prior_period",
+      "certificates": [
+        "cert-fbc397c47cbe86c9"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "m2-compute",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.10.growth_qoq",
+      "resolved_at": "m2-compute",
+      "slot_id": "slot.09_growth.growth",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "needs_evidence",
+      "certificates": [
+        "cert-62655350a2789507"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "m1-certificate",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.11.cash_bank",
+      "resolved_at": "m1-certificate",
+      "slot_id": "slot.10_cash.cash",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "not_applicable",
+      "certificates": [],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "external-source",
+        "owner-note"
+      ],
+      "origin": "public",
+      "probe_id": "p.12.fx_reference",
+      "resolved_at": "external-source",
+      "slot_id": "slot.10_cash.cash",
+      "state": "draft_external_or_absence"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-ac887e3a4b804437"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.13.net_burn",
+      "resolved_at": "m2-compute",
+      "slot_id": "slot.11_burn.burn",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-53f9cd161a79d63d"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.14.burn_definition",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.11_burn.burn",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "default_alive",
+      "certificates": [
+        "cert-62b4f6300f588b46"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "m2-compute",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.15.runway",
+      "resolved_at": "m2-compute",
+      "slot_id": "slot.12_runway.runway",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-9249982fa8238d10"
+      ],
+      "contradicted": true,
+      "not_certified": [
+        "update.c26.stated-runway refuted cert-250b9336cd032f8a"
+      ],
+      "order": [
+        "m1-certificate",
+        "m2-compute",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.16.stated_runway",
+      "resolved_at": "m2-compute",
+      "slot_id": "slot.12_runway.runway",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "needs_evidence",
+      "certificates": [
+        "cert-69e93d36c7428acc"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "m2-compute",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.17.rollforward",
+      "resolved_at": "m2-compute",
+      "slot_id": "slot.13_rollforward.rollforward",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-c5b2d46f93b7051c"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "m1-certificate",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.18.headcount",
+      "resolved_at": "m1-certificate",
+      "slot_id": "slot.14_headcount.headcount",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "needs_evidence",
+      "certificates": [],
+      "contradicted": false,
+      "not_certified": [
+        "update.c04.customers-q3 inconclusive cert-477effd84eaece45"
+      ],
+      "order": [
+        "m1-certificate",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.19.customers",
+      "resolved_at": "none",
+      "slot_id": "slot.15_customers.customers",
+      "state": "needs_evidence"
+    },
+    {
+      "absenceCode": "not_tracked",
+      "certificates": [
+        "cert-5a612630d35fa954"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "m1-certificate",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.20.nrr",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.16_nrr.nrr",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "first_update",
+      "certificates": [
+        "cert-308aec1e3f8e1e48"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "origin": "either",
+      "probe_id": "p.21.prior_packet",
+      "resolved_at": "core-memory",
+      "slot_id": "slot.17_prior.reconcile",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-9645007253e2f0eb"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "m2-compute",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.22.restatement",
+      "resolved_at": "core-memory",
+      "slot_id": "slot.17_prior.reconcile",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "no_vdr_room",
+      "certificates": [
+        "cert-990433605792a327"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "origin": "either",
+      "probe_id": "p.23.vdr_packet",
+      "resolved_at": "core-memory",
+      "slot_id": "slot.18_vdr.reconcile",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-d52279874b0014c2"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "m2-compute",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.24.vdr_check",
+      "resolved_at": "core-memory",
+      "slot_id": "slot.18_vdr.reconcile",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "not_applicable",
+      "certificates": [
+        "cert-aaf47f7b87c19bba",
+        "cert-d17a99f1f7243bfb",
+        "cert-7b9c638060570200",
+        "cert-3a477c98b30a0c1d"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.25.ack",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.19_conflicts.acknowledged",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-d5d7e1673063ef18"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "m1-certificate",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.26.milestone_date",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.20_milestones.milestones",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "external-source",
+        "owner-note"
+      ],
+      "origin": "public",
+      "probe_id": "p.27.milestone_public",
+      "resolved_at": "external-source",
+      "slot_id": "slot.20_milestones.milestones",
+      "state": "draft_external_or_absence"
+    },
+    {
+      "absenceCode": "no_ask",
+      "certificates": [
+        "cert-d94c0a83b4157182"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.28.ask_intro",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.21_asks.intro",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "no_ask",
+      "certificates": [
+        "cert-484e95cb8710602d"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.29.ask_hire",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.22_asks.hire",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "no_ask",
+      "certificates": [
+        "cert-8fce09938cc13972"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.30.ask_help",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.23_asks.help",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "no_draft",
+      "certificates": [],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "owner-note",
+        "m3-generation"
+      ],
+      "origin": "either",
+      "probe_id": "p.31.highlights",
+      "resolved_at": "m3-generation",
+      "slot_id": "slot.24_narrative.highlights",
+      "state": "draft_generated"
+    },
+    {
+      "absenceCode": "no_draft",
+      "certificates": [],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "owner-note",
+        "m3-generation"
+      ],
+      "origin": "either",
+      "probe_id": "p.32.lowlights",
+      "resolved_at": "m3-generation",
+      "slot_id": "slot.25_narrative.lowlights",
+      "state": "draft_generated"
+    },
+    {
+      "absenceCode": "open",
+      "certificates": [
+        "cert-3019d17bb05da324"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.33.question_answer",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.26_questions.questions",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "open",
+      "certificates": [
+        "cert-4c771702637c7537"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.34.question_open",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.26_questions.questions",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-32cf236bd3fce82a",
+        "cert-443ffd7198ffa6e4",
+        "cert-bbbd70132954017e"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "origin": "either",
+      "probe_id": "p.35.invested_capital",
+      "resolved_at": "core-memory",
+      "slot_id": "slot.27_lp.rollup",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-d542b6274ca80cb6",
+        "cert-59c637848746700f",
+        "cert-70458823cd33b64e"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "owner-note"
+      ],
+      "origin": "either",
+      "probe_id": "p.36.ownership_fd",
+      "resolved_at": "core-memory",
+      "slot_id": "slot.27_lp.rollup",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "not_marked",
+      "certificates": [
+        "cert-96b3728d92f239a5"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.37.fair_value",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.27_lp.rollup",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "no_benchmark",
+      "certificates": [],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "core-memory",
+        "external-source",
+        "owner-note"
+      ],
+      "origin": "public",
+      "probe_id": "p.38.peer_benchmark",
+      "resolved_at": "external-source",
+      "slot_id": "slot.27_lp.rollup",
+      "state": "draft_external_or_absence"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-ab65909dbb22232e",
+        "cert-099fb8066229b81d",
+        "cert-99d0b3ff45d8fdc0"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.39.ask_lifecycle",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.21_asks.intro",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-5ef2c40c0901cd21"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "m1-certificate",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.40.source_register",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.28_sources.register",
+      "state": "resolved"
+    },
+    {
+      "absenceCode": "waits",
+      "certificates": [
+        "cert-5ef2c40c0901cd21"
+      ],
+      "contradicted": false,
+      "not_certified": [],
+      "order": [
+        "m1-certificate",
+        "owner-note"
+      ],
+      "origin": "owner",
+      "probe_id": "p.41.ledger_lock",
+      "resolved_at": "owner-note",
+      "slot_id": "slot.28_sources.register",
+      "state": "resolved"
+    }
+  ],
+  "rule": "resolved_at is the first rung of the probe's order whose claim certificate is certified. draft_* states are coverage only (never Saved). needs_evidence means a claim on the probe was refuted or inconclusive."
+}

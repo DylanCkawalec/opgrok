@@ -1,0 +1,98 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-59c637848746700f",
+  "claim": {
+    "claim_id": "update.c65b.ownership-cobalt-ridge-ventures-ii",
+    "text": "Cobalt Ridge Ventures II owns 17.0% fully diluted (VDR holding)",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "update",
+    "graph_source": "concepts/bin-concept-update/inputs/erd.graph.json",
+    "graph_sha256": "sha256:1d66330c3b4d4150f5039b376e164448fc4521312d3779a70320c06c0abf8e88",
+    "entity_ids": [
+      "n.investor.cobalt"
+    ],
+    "relation_ids": [
+      "e.holds.cobalt"
+    ]
+  },
+  "intake": {
+    "intake_id": "update-intake-contradiction-2026-Q3",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:40b4d6f02050f0af8fcdc45d798ba878424c504e5eb7a9c0d813dd166e167f7c"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "ferrow-vdr-packet",
+    "uri": "datasets/ferrow-vdr-packet-2026-03-31.v1.csv",
+    "version": "1",
+    "sha256": "sha256:c34e7cde8e0ed491b83eb7b26962aa029b1237a8907438bc5a84464a0a3e76fb"
+  },
+  "binary": {
+    "name": "bin-concept-update",
+    "version": "0.1.0",
+    "mode": "mode1",
+    "git_commit": "6781c32c1bd958fb006c43f2afb3d344b3ddb978-dirty",
+    "content_hash": "sha256:6a219f2d348a1d51d7b2ae618da356cd1c58e4810dbd1acfe9273e0e37b50e52"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "2 ERD id(s) resolve in update",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "ferrow-vdr-packet 2673 bytes, pin sha256:c34e7cde8e0ed491b83eb7b26962aa029b1237a8907438bc5a84464a0a3e76fb verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "19 rows typed against ferrow-vdr-packet.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "1 row(s) match {\"attribute\": \"vdr.holding.cobalt-ridge-ventures-ii.ownership_fd\", \"period\": \"2026-03-31\", \"subject\": \"ferrow-systems\"}",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "compare",
+        "detail": "field `value`: expected 17.0 observed \"17.0\" (tolerance 0)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "expected": 17.0,
+    "field": "value",
+    "observed": "17.0",
+    "row": {
+      "as_of": "2026-03-31",
+      "attribute": "vdr.holding.cobalt-ridge-ventures-ii.ownership_fd",
+      "note": "fully diluted",
+      "period": "2026-03-31",
+      "source": "vdr-deal-artifact",
+      "subject": "ferrow-systems",
+      "unit": "pct",
+      "value": "17.0"
+    }
+  },
+  "verdict": "certified",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T03:00:00Z",
+    "source_as_of": "2026-10-02"
+  },
+  "certificate_sha256": "sha256:47e9519e77b3e1f45c3327b3bb4408349a46ddff2ecf6eaee1176fec76b27703"
+}

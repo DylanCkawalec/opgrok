@@ -1,0 +1,229 @@
+{
+  "spec": "supergrok-tracn.intake.v1",
+  "intake_id": "desk-intake-001",
+  "observed_at": "2026-10-03T20:00:00Z",
+  "graph": "erd.graph.json",
+  "claims": [
+    {
+      "claim_id": "desk.c1.measure-locked",
+      "text": "desk-company's desk-measure for the year ended 2026-09-30 is 1,250,000 USD",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.measure"
+      ],
+      "relation_ids": [
+        "e.gates"
+      ],
+      "feed": "desk-fixture-facts",
+      "params": {
+        "match": {
+          "subject": "desk-company",
+          "attribute": "measure.desk-measure",
+          "period": "year ended 2026-09-30",
+          "unit": "USD"
+        },
+        "field": "value",
+        "expected": 1250000,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "desk.c2.filing-date",
+      "text": "The desk-evidence filing is dated 2026-09-30",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.evidence"
+      ],
+      "relation_ids": [
+        "e.sourced"
+      ],
+      "feed": "desk-fixture-facts",
+      "params": {
+        "match": {
+          "subject": "desk-evidence",
+          "attribute": "filingDate"
+        },
+        "field": "value",
+        "expected": "2026-09-30"
+      }
+    },
+    {
+      "claim_id": "desk.c3.view-number",
+      "text": "The view cites the desk-measure as 1,500,000 USD",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.claim"
+      ],
+      "feed": "desk-fixture-facts",
+      "params": {
+        "match": {
+          "subject": "desk-company",
+          "attribute": "measure.desk-measure",
+          "period": "year ended 2026-09-30",
+          "unit": "USD"
+        },
+        "field": "value",
+        "expected": 1500000,
+        "tolerance": 0
+      }
+    },
+    {
+      "claim_id": "desk.c4.graph-sound",
+      "text": "The desk room graph is structurally sound: edges resolve, ids unique, no AVERAGE/WRITE_PUBLIC, lineup resolves, spine is edges",
+      "kind": "graph_structure",
+      "entity_ids": [
+        "n.company"
+      ],
+      "relation_ids": [
+        "e.states"
+      ],
+      "params": {
+        "require": []
+      }
+    },
+    {
+      "claim_id": "desk.c5.channel-lock",
+      "text": "The channel-check person has a channel lock on file",
+      "kind": "dataset_equals",
+      "entity_ids": [
+        "n.person"
+      ],
+      "feed": "desk-fixture-facts",
+      "params": {
+        "match": {
+          "subject": "desk-person",
+          "attribute": "channelLock"
+        },
+        "field": "value",
+        "expected": "person channelLock desk-person"
+      }
+    },
+    {
+      "claim_id": "desk.c6.cutoff-holds",
+      "text": "The desk process cutoff (2026-09-30) is ISO-8601 and no locked element is dated or sourced after it",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.process"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.cutoff.gate",
+        "docs": "../docs",
+        "app": "desk",
+        "expect": "PASS",
+        "constraints": [
+          "C-CU1",
+          "C-CU2",
+          "C-CU3"
+        ]
+      }
+    },
+    {
+      "claim_id": "desk.c7.lineup-projects",
+      "text": "The desk lineup projects: the gap node is an Absence of a declared gap kind, the spine is edges, omitted ids resolve",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.gap"
+      ],
+      "relation_ids": [
+        "e.states"
+      ],
+      "params": {
+        "circuit": "m2.lineup.project",
+        "docs": "../docs",
+        "app": "desk",
+        "expect": "PASS",
+        "constraints": []
+      }
+    },
+    {
+      "claim_id": "desk.c8.model-collapses",
+      "text": "Every desk node, including the price model, carries its collapse key (model collapses by sha256)",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.model"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.graph.collapse",
+        "docs": "../docs",
+        "app": "desk",
+        "expect": "PASS",
+        "constraints": [
+          "C-CO1"
+        ]
+      }
+    },
+    {
+      "claim_id": "desk.c9.numeral-law-refuses",
+      "text": "The desk numeral law refuses a bare numeral in claim wording that no locked measure value backs",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.measure"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.numerals.scan",
+        "docs": "../docs",
+        "app": "desk",
+        "expect": "FAIL",
+        "constraints": [
+          "C-NU1"
+        ],
+        "graph": "fixtures/bare-numeral.graph.json"
+      }
+    },
+    {
+      "claim_id": "desk.c10.average-refused",
+      "text": "The desk ban scan refuses an AVERAGE edge (consensus is a sourced measure or Absence, never a blend)",
+      "kind": "rule_holds",
+      "entity_ids": [],
+      "relation_ids": [
+        "e.gates"
+      ],
+      "params": {
+        "circuit": "m2.ban.scan",
+        "docs": "../docs",
+        "app": "desk",
+        "expect": "FAIL",
+        "constraints": [
+          "C-BN1"
+        ],
+        "graph": "fixtures/average-edge.graph.json"
+      }
+    },
+    {
+      "claim_id": "desk.c11.cutoff-refuses",
+      "text": "The desk cutoff gate refuses a filing dated after the evidence cutoff",
+      "kind": "rule_holds",
+      "entity_ids": [
+        "n.evidence"
+      ],
+      "relation_ids": [],
+      "params": {
+        "circuit": "m2.cutoff.gate",
+        "docs": "../docs",
+        "app": "desk",
+        "expect": "FAIL",
+        "constraints": [
+          "C-CU2"
+        ],
+        "graph": "fixtures/after-cutoff.graph.json"
+      }
+    },
+    {
+      "claim_id": "desk.c12.grammar-full",
+      "text": "The desk ERD graph conforms to the full desk grammar (kinds, verbs, endpoints, record shapes, property names, vocabularies)",
+      "kind": "grammar_conforms",
+      "entity_ids": [],
+      "relation_ids": [
+        "e.sourced"
+      ],
+      "params": {
+        "docs": "../docs",
+        "app": "desk",
+        "require": []
+      }
+    }
+  ]
+}

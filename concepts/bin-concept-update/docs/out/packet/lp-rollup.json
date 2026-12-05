@@ -1,0 +1,152 @@
+{
+  "asOf": "2026-09-30",
+  "company": {
+    "issuerId": "ferrow-systems",
+    "legalName": "Ferrow Systems Inc. (SYNTHETIC)",
+    "node": "n.company",
+    "trustState": "Saved"
+  },
+  "contradictionsKept": 4,
+  "currency": "USD",
+  "fields": [
+    {
+      "certificate": "cert-32cf236bd3fce82a",
+      "display": "Series Seed Preferred",
+      "field": "instrument",
+      "ilpaAnalog": "security type",
+      "node": "n.investor",
+      "origin": "memory: sealed VDR deal artifact",
+      "trustState": "Saved",
+      "unit": "text",
+      "value": "Series Seed Preferred"
+    },
+    {
+      "certificate": "cert-32cf236bd3fce82a",
+      "display": "$1,500,000",
+      "field": "investedCapital",
+      "ilpaAnalog": "total invested (cost)",
+      "node": "n.investor",
+      "origin": "memory: sealed VDR deal artifact",
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "1500000"
+    },
+    {
+      "certificate": "cert-d542b6274ca80cb6",
+      "display": "8.5%",
+      "field": "ownershipFd",
+      "ilpaAnalog": "fully diluted ownership %",
+      "node": "n.investor",
+      "origin": "memory: sealed VDR deal artifact",
+      "trustState": "Saved",
+      "unit": "pct",
+      "value": "8.5"
+    },
+    {
+      "absenceCode": "not_marked",
+      "field": "reportedValue",
+      "ilpaAnalog": "reported value (GP mark)",
+      "trustState": "Absence",
+      "value": null
+    },
+    {
+      "absenceCode": "not_assessed",
+      "field": "companyAssessment",
+      "ilpaAnalog": "on / above / below plan",
+      "trustState": "Absence",
+      "value": null
+    },
+    {
+      "absenceCode": "insufficient_history",
+      "field": "revenueTtm",
+      "ilpaAnalog": "TTM revenue",
+      "trustState": "Absence",
+      "value": null
+    },
+    {
+      "absenceCode": null,
+      "certificate": "cert-21ca11b8a2cda56e",
+      "display": "$479,400",
+      "field": "revenueQuarter",
+      "ilpaAnalog": "period revenue (current metrics)",
+      "node": "n.kpi.q3.revenue",
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "479400",
+      "visibleAnalog": "Revenue"
+    },
+    {
+      "absenceCode": null,
+      "certificate": "cert-f5c38632e5866980",
+      "display": "$1,960,800",
+      "field": "arr",
+      "ilpaAnalog": "ARR (company-reported metric)",
+      "node": "n.kpi.q3.arr",
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "1960800",
+      "visibleAnalog": "ARR"
+    },
+    {
+      "absenceCode": null,
+      "certificate": "cert-62655350a2789507",
+      "display": "$4,802,900",
+      "field": "cash",
+      "ilpaAnalog": "cash (balance sheet)",
+      "node": "n.kpi.q3.cash",
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "4802900",
+      "visibleAnalog": "Cash Balance"
+    },
+    {
+      "absenceCode": null,
+      "certificate": "cert-ac887e3a4b804437",
+      "display": "$303,033",
+      "field": "netBurnT3M",
+      "ilpaAnalog": "net burn (not an ILPA field; venture practice)",
+      "node": "n.kpi.q3.burn",
+      "trustState": "Saved",
+      "unit": "USD",
+      "value": "303033.33",
+      "visibleAnalog": "Cash Burn"
+    },
+    {
+      "absenceCode": null,
+      "certificate": "cert-62b4f6300f588b46",
+      "display": "15.8 months",
+      "field": "runwayMonths",
+      "ilpaAnalog": "runway (venture practice)",
+      "node": "n.kpi.q3.runway",
+      "trustState": "Saved",
+      "unit": "months",
+      "value": "15.8",
+      "visibleAnalog": "Runway"
+    },
+    {
+      "absenceCode": null,
+      "certificate": "cert-c5b2d46f93b7051c",
+      "display": "22",
+      "field": "headcount",
+      "ilpaAnalog": "employees",
+      "node": "n.kpi.q3.headcount",
+      "trustState": "Saved",
+      "unit": "count",
+      "value": "22",
+      "visibleAnalog": "Headcount"
+    }
+  ],
+  "fund": "Larkspur Seed Fund I (SYNTHETIC)",
+  "holderId": "larkspur-seed-fund-i",
+  "kind": "tracn.lp-rollup",
+  "packet": {
+    "contentHash": "sha256:834c2297dd4b4b730b2e222b0a1165c15d393bc55c9ce4ef244c49e1b1643149",
+    "status": "sealed",
+    "version": 1
+  },
+  "reportingPeriod": "2026-Q3",
+  "rule": "Investor-side projection of the same certified nodes. A field prints a value only when its node is Saved; every other field is a typed Absence. Fund marks (reported value, assessment) are the GP's and are never derived by the app.",
+  "shape": "Inspired by the ILPA Portfolio Company Metrics Template and the ILPA Quarterly Reporting Standards per-investment fields; not a reproduction of either.",
+  "specVersion": 1,
+  "synthetic": "SYNTHETIC - fictional company Ferrow Systems Inc.; every figure is invented for bin-concept-update smoke paths."
+}

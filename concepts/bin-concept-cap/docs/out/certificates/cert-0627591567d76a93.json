@@ -1,0 +1,98 @@
+{
+  "spec": "supergrok-tracn.certificate.v1",
+  "certificate_id": "cert-0627591567d76a93",
+  "claim": {
+    "claim_id": "cap.c66.convert-juniper",
+    "text": "Juniper Lane Angels's SAFE converted at the seed close into 659,722 Series Seed-1 shares at the Safe Price 72/95",
+    "kind": "dataset_equals"
+  },
+  "erd": {
+    "graph": "tracn.cap",
+    "graph_source": "concepts/bin-concept-cap/inputs/erd.graph.json",
+    "graph_sha256": "sha256:401fed2879e610441b625b694a35e91f48bbd07be559f82680c9d7a5de8df242",
+    "entity_ids": [
+      "n.i.safe-juniper",
+      "n.hd.juniper-lane.seed1"
+    ],
+    "relation_ids": [
+      "e.issued.hd.juniper-lane.seed1"
+    ]
+  },
+  "intake": {
+    "intake_id": "cap-intake-ferrow-2026-09-30",
+    "schema": "supergrok-tracn.intake.v1",
+    "digest_sha256": "sha256:dbe74d9d8ecf288864d3e6880c9273a817630d4307dfcbfd62a8aa9362dc7fa6"
+  },
+  "source": {
+    "kind": "dataset",
+    "id": "cap-ferrow-derived",
+    "uri": "datasets/cap-ferrow-derived.v1.csv",
+    "version": "1",
+    "sha256": "sha256:4ff399f097e570e559c115f79f3da8f89862a48fb2f2cdfecf2f33e2f4e2cffe"
+  },
+  "binary": {
+    "name": "bin-concept-cap",
+    "version": "0.0.1",
+    "mode": "mode1",
+    "git_commit": "dcdca96fa6f2cd540c05c3aad5bdee5d3d3a2585",
+    "content_hash": "sha256:d58e84f3fcd056f3b523e8ceb05da425dc0bdef497222ebca81d3ba5ae5b6d7e"
+  },
+  "method": {
+    "id": "dataset_equals.v1",
+    "steps": [
+      {
+        "seq": 1,
+        "op": "erd.resolve",
+        "detail": "3 ERD id(s) resolve in tracn.cap",
+        "ok": true
+      },
+      {
+        "seq": 2,
+        "op": "feed.fetch",
+        "detail": "cap-ferrow-derived 25561 bytes, pin sha256:4ff399f097e570e559c115f79f3da8f89862a48fb2f2cdfecf2f33e2f4e2cffe verified",
+        "ok": true
+      },
+      {
+        "seq": 3,
+        "op": "dataset.parse",
+        "detail": "309 rows typed against cap-ferrow-derived.row v1",
+        "ok": true
+      },
+      {
+        "seq": 4,
+        "op": "dataset.match",
+        "detail": "1 row(s) match {\"attribute\": \"recorded\", \"circuit\": \"cap.safe.convert\", \"run\": \"after-q7\", \"subject\": \"i.safe-juniper\"}",
+        "ok": true
+      },
+      {
+        "seq": 5,
+        "op": "compare",
+        "detail": "field `value`: expected \"659722\" observed \"659722\" (tolerance 0)",
+        "ok": true
+      }
+    ],
+    "mode2_calls": []
+  },
+  "result": {
+    "expected": "659722",
+    "field": "value",
+    "observed": "659722",
+    "row": {
+      "attribute": "recorded",
+      "circuit": "cap.safe.convert",
+      "code": "recorded_conversion_matches",
+      "run": "after-q7",
+      "subject": "i.safe-juniper",
+      "value": "659722",
+      "verdict": "pass"
+    }
+  },
+  "verdict": "certified",
+  "provenance": "source",
+  "timestamps": {
+    "issued_at": "2026-10-03T20:00:00-07:00",
+    "intake_observed_at": "2026-10-03T20:00:00Z",
+    "source_as_of": "2026-09-30"
+  },
+  "certificate_sha256": "sha256:c37df63beef6a34b4be7e06f25a45b95920ff1acc40d77a04e389df91c2de3de"
+}
