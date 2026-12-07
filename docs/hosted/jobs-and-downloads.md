@@ -6,7 +6,7 @@ Anything that takes more than a moment returns a job. You start it, poll it, the
 
 A start call answers at once with a job id and a state of `queued`.
 
-Start work with the tool that does the work (a render, a build, a playtest). Poll with `gravy.job.status`, `gravy.job.get`, `gravy.jobs.get`, the family's own `*.status` tool, or the account tools `job_get` and `jobs_list`.
+Start work with the tool that does the work (a render, a build, a playtest): `gateway.search` for that task, then `gateway.describe` on the one you choose. Poll with `gateway.search` for `job status`, then `gateway.describe` on the one you choose, and call it with the job id.
 
 Any call that spends groks carries an `idempotency_key`. Reusing a key repeats the same call and never spends twice. Use a new key for each new action.
 
@@ -21,7 +21,7 @@ queued -> running -> done
 ```
 
 - `progress` shows `{done, total, pct, note}` where the tool reports it.
-- `gravy.job.get` takes `since_seq`, so you read the new events only and don't re-read the log.
+- The job-status card may take a `since_seq` argument, so you read the new events only and don't re-read the log.
 - Poll every 5 to 10 seconds. A render of a 30-second video finishes in minutes, not seconds. Don't poll faster than your rate limit allows: every poll is a call.
 - Stop at `done`, `failed` or `cancelled`. A `failed` job returns a typed error with a reason. Nothing is half-charged: a failed paid job releases its hold.
 - A job that stays `queued` is waiting for a free slot. Each person can have 4 calls in flight, and the server runs heavy work one job at a time.

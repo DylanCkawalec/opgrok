@@ -4,13 +4,13 @@
 
 ## Calls
 
-1. `gravy.storyboard.template({name: "brand_signature", duration: 6, fps: 30})`. The other ready storyboard is `gravy_trailer`, a six-beat strip. Both are free and need no assets.
-2. `gravy.storyboard.validate({storyboard})`. Expect `ok: true`.
-3. `gravy.project.new_video({name: "sting", ratio: "16:9", fps: 30, duration: 6})`. Keep `project_id`.
-4. `gravy.footage.generate_sample({project_id, count: 3, duration: 3})`.
-5. `gravy.edit.auto_cut({project_id, style: "fast_paced"})`.
-6. `gravy.render.plan({project_id, quality: "1080p"})`, then `gravy.render.master({project_id, quality: "1080p"})`. Poll the job.
-7. `gravy.master.list({project_id})`, then download by the artifact `ref` and compare the hash.
+1. `gateway.search` for `storyboard template`, then `gateway.describe` on the one you choose. Call it with a brand-signature template, a duration of 6 seconds and 30 fps. The card also lists a six-beat trailer strip. Both are free and need no assets.
+2. `gateway.search` for `validate storyboard`, then `gateway.describe` on the one you choose, and call it. Expect `ok: true`.
+3. `gateway.search` for `new video project`, then `gateway.describe` on the one you choose. Call it with the name `sting`, ratio 16:9, 30 fps and a duration of 6 seconds. Keep `project_id`.
+4. `gateway.search` for `generate sample footage`, then `gateway.describe` on the one you choose. Call it with the project id, a count of 3 and a duration of 3 seconds.
+5. `gateway.search` for `auto cut`, then `gateway.describe` on the one you choose. Call it with the project id and a fast-paced style.
+6. `gateway.search` for `render plan`, then `gateway.describe` on the one you choose, and call it with the project id and 1080p. Then `gateway.search` for `render master`, then `gateway.describe` on the one you choose, and call it the same way. Poll the job.
+7. `gateway.search` for `master list`, then `gateway.describe` on the one you choose, and call it with the project id. Download by the artifact `ref` and compare the hash.
 
 ## Checks
 
@@ -20,4 +20,4 @@
 
 ## Your own mark
 
-To use your own logo or sound, search for `upload media`. Only admitted assets with an export-friendly licence pass `gravy.storyboard.validate`.
+To use your own logo or sound, `gateway.search` for `upload media`, then `gateway.describe` on the one you choose. Only admitted assets with an export-friendly licence pass the storyboard validation step.

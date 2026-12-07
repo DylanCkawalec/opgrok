@@ -15,17 +15,17 @@ Follow [agent-operating-loop.md](agent-operating-loop.md) for every step.
 
 ## Calls
 
-1. `gravy.project.new_video({name: "token-explainer", ratio: "16:9", fps: 30, duration: 30})`. Keep `project_id`.
-2. `gravy.digest.run({text: <idea or beat list>, target_seconds: 30, aspect_ratio: "16:9", fps: 30})`. Keep `digest_id`.
-3. Read the proposed enrichments with `gravy.digest.get({digest_id})`. Accept the ones that fit with `gravy.digest.decide({digest_id, decisions: {...}, base_version})`.
-4. `gravy.digest.to_storyboard({digest_id, save: true})`, then `gravy.storyboard.validate({storyboard})`. Fix and re-run until `ok: true`.
-5. `gravy.footage.generate_sample({project_id, count: 5, duration: 6})` for licence-free clips and a music bed.
-6. `gravy.sound.voiceover({project_id, text: <narration>, at: 0, captions: true})`.
-7. `gravy.edit.auto_cut({project_id, style: "cinematic"})`.
-8. `gravy.sound.loudness_report({...})` on the mix. Aim for about -14 LUFS integrated and true peak at or below -1 dBTP. If it's off, ask `gateway.search` for `master loudness` and re-master.
-9. `gravy.render.plan({project_id, quality: "1080p"})`. Read the warnings.
-10. `gravy.render.master({project_id, quality: "1080p", subtitles: true})`. Poll the job.
-11. `gravy.master.list({project_id})`. Take the active master's artifact `ref`.
+1. `gateway.search` for `new video project`, then `gateway.describe` on the one you choose. Call it with the name `token-explainer`, ratio 16:9, 30 fps and a duration of 30 seconds. Keep `project_id`.
+2. `gateway.search` for `digest idea into shots`, then `gateway.describe` on the one you choose. Call it with the idea or beat list, a 30-second target, 16:9 and 30 fps. Keep `digest_id`.
+3. `gateway.search` for `get digest`, then `gateway.describe` on the one you choose, and call it with the digest id. Accept the enrichments that fit: `gateway.search` for `accept digest enrichments`, then `gateway.describe` on the one you choose, and call it with the digest id, the decisions and `base_version`.
+4. `gateway.search` for `digest to storyboard`, then `gateway.describe` on the one you choose, and call it with the digest id and save set. Then `gateway.search` for `validate storyboard`, then `gateway.describe` on the one you choose, and call it. Fix and re-run until `ok: true`.
+5. `gateway.search` for `generate sample footage`, then `gateway.describe` on the one you choose. Call it with the project id, a count of 5 and a duration of 6 seconds, for licence-free clips and a music bed.
+6. `gateway.search` for `voiceover`, then `gateway.describe` on the one you choose. Call it with the project id, the narration, a start time of 0 and captions on.
+7. `gateway.search` for `auto cut`, then `gateway.describe` on the one you choose. Call it with the project id and a cinematic style.
+8. `gateway.search` for `loudness report`, then `gateway.describe` on the one you choose, and call it on the mix. Aim for about -14 LUFS integrated and true peak at or below -1 dBTP. If it's off, `gateway.search` for `master loudness`, then `gateway.describe` on the one you choose, and re-master.
+9. `gateway.search` for `render plan`, then `gateway.describe` on the one you choose. Call it with the project id and 1080p. Read the warnings.
+10. `gateway.search` for `render master`, then `gateway.describe` on the one you choose. Call it with the project id, 1080p and subtitles on. Poll the job.
+11. `gateway.search` for `master list`, then `gateway.describe` on the one you choose. Call it with the project id. Take the active master's artifact `ref`.
 12. Download with the download capability. Compare `sha256` with the artifact.
 
 ## Checks (write the numbers down)
@@ -38,4 +38,4 @@ Follow [agent-operating-loop.md](agent-operating-loop.md) for every step.
 
 ## Revise surgically
 
-Change one thing at a time: the narration text, one decision in the edit (`gravy.edit.set_decisions`), or one section. Re-run from the step you changed. Don't start over.
+Change one thing at a time: the narration text, one decision in the edit (`gateway.search` for `set edit decisions`, then `gateway.describe` on the one you choose), or one section. Re-run from the step you changed. Don't start over.

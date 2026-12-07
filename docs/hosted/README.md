@@ -32,5 +32,5 @@ The examples use the staging host, `https://staging.opgrok.com`. Use the host sh
 ## Conventions on these pages
 
 - `<YOUR_TOKEN>`, `<PROJECT_ID>`, `<JOB_ID>` are placeholders. Never paste a real token into a file you share, a repo or a chat.
-- Tool names in the examples are names that `tools/list` returns to a standard token. Your list is the truth: search before you call.
-- Call sequences are written as `tool(args)`. Send each one as an MCP `tools/call`, or through `gateway.call` with `{ "tool": "<name>", "args": { ... } }`. Both run the same checks.
+- These pages name only two tools: `gateway.search` and `gateway.describe`. For every other step, search for the task, describe the capability you choose, and call it with the id the card returns. Your `tools/list` is the truth.
+- Send each call as an MCP `tools/call` of that id, with the arguments the card lists.

@@ -12,7 +12,7 @@ Use this loop for any job. It keeps a session recoverable, honest and cheap.
 
 1. **Search.** `gateway.search` for the step in plain words.
 2. **Read the card.** Cost `free`? Effect read or write? Status ready?
-3. **Check for free.** Use a validator or plan tool when there is one (`gravy.storyboard.validate`, `gravy.render.plan`, `gravy.motion.plan`).
+3. **Check for free.** Use a validator or plan tool when there is one: `gateway.search` for `validate storyboard`, `render plan` or `motion plan`, then `gateway.describe` on the one you choose, and call it.
 4. **Call.** One step at a time. Keep every id the server returns.
 5. **Poll** a job every 5 to 10 seconds until it is `done`, `failed` or `cancelled`.
 6. **Verify** with a measurement or a file you looked at yourself. A job saying `done` isn't a result.

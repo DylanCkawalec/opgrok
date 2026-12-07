@@ -4,14 +4,12 @@ Your agent doesn't need a list of tool names from a document. It asks the server
 
 **What your agent can see is exactly what `tools/list` returns.** If a tool isn't in the list, it isn't open to you, and calling it answers `unknown_tool`.
 
-## The four gateway tools
+## How you find a tool
 
 | Tool | Use it to |
 |---|---|
 | `gateway.search` | Find capabilities for a task phrase. Lists only tools open to your token. |
-| `gateway.get` | Read one capability card by exact id. |
 | `gateway.describe` | Read the card plus the full definition: arguments, limits, cost line, rate limit. |
-| `gateway.call` | Run one capability by id. Every check of a direct call applies. |
 
 `gateway.search` takes `query` (required), `limit`, and optional `effect` and `domain` filters. Each result is a capability card with its domain, effect, cost and status.
 
@@ -27,10 +25,10 @@ Your agent doesn't need a list of tool names from a document. It asks the server
 3. **Describe** the one you chose to get its exact arguments.
 
    ```json
-   {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"gateway.describe","arguments":{"id":"gravy.render.master"}}}
+   {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"gateway.describe","arguments":{"id":"<ID_FROM_SEARCH>"}}}
    ```
 
-4. **Call it** directly, or through `gateway.call`.
+4. **Call it** with MCP `tools/call`, using the id from the card and the arguments the card lists.
 5. **Read the answer.** A typed error tells you what to change (see [errors.md](errors.md)).
 
 ## Search phrases that work
@@ -49,7 +47,7 @@ Your agent doesn't need a list of tool names from a document. It asks the server
 
 ## Rules for tool names
 
-- Use canonical dotted names such as `gravy.project.new_video`. Short legacy names are not part of the list and answer `unknown_tool`.
+- Use the exact id a search card or `tools/list` returns. A short leftover name that is not in your list answers `unknown_tool`.
 - A name that isn't in your list answers `unknown_tool`. A name that is in the list is open to your token; read the answer, including any typed error.
 - Arguments that name a place on the server (`path`, `folder`, `file`, `root`, `blend_path`, `out_path` and similar) are refused for every standard token. Use the ids the server gives you back. See [what-never-happens.md](what-never-happens.md).
 - Unknown arguments are refused with `E_INVALID_ARGUMENT`, so a typo never passes silently.
@@ -57,7 +55,7 @@ Your agent doesn't need a list of tool names from a document. It asks the server
 ## Batch and dry checks
 
 - Free read-only steps can run in a batch of up to 32. Any step that proposes or spends is refused inside a batch.
-- Most validators are free and read-only. Run them before a step that takes time: `gravy.storyboard.validate`, `gravy.render.plan`, `gravy.motion.plan`.
+- Most validators are free and read-only. Search for `validate storyboard`, `render plan` or `motion plan` and run the one you choose before a step that takes time.
 
 ## Rate limit
 

@@ -29,13 +29,13 @@ Crossing a limit answers `cap_exceeded`. Running out of groks answers `insuffici
 
 ## `confirm: true`
 
-`gateway.call` has a `confirm` argument. It means "I mean to make this final output". It confirms a free step that produces a final file. It does not authorise spending. Send it only when you want the file and have checked the plan. Leave it off for every paid step, because the server refuses it for an agent token.
+A call can carry a `confirm` flag. It means "I mean to make this final output". It confirms a free step that produces a final file. It does not authorise spending. Send it only when you want the file and have checked the plan. Leave it off for every paid step, because the server refuses it for an agent token.
 
 ## Free checks to run before any expensive step
 
-- `gravy.storyboard.validate` checks a storyboard's shape and licences.
-- `gravy.render.plan` returns the plan and warnings before a render.
-- `gravy.motion.plan` lints motion before a render.
+- `gateway.search` for `validate storyboard`, then `gateway.describe` on the one you choose, and call it to check a storyboard's shape and licences.
+- `gateway.search` for `render plan`, then `gateway.describe` on the one you choose, and call it for the plan and warnings before a render.
+- `gateway.search` for `motion plan`, then `gateway.describe` on the one you choose, and call it to lint motion before a render.
 - `gateway.describe` shows arguments, limits and, when the card has one, a cost line.
 
 ## Proposals are not spend
