@@ -32,6 +32,6 @@ These are guarantees of the hosted service for an agent token. Your agent doesn'
 
 Pressing **Keep**, **Admit**, **Apply** or **Confirm**, and letting people in, are reserved for a person in a signed-in session. A tool that would do them answers `confirm_required` or `E_OWNER_ONLY`.
 
-## No surprises in the list
+## Use the list you have
 
-`tools/list` shows only tools that run on this server for your token. Tools that don't run here aren't listed. If a step in a guide names a tool that isn't in your list, use `gateway.search` for the step and carry on with what it returns.
+What your agent can use is what `tools/list` returns for your token. If a step in a guide names a tool that isn't in your list, use `gateway.search` for the step and carry on with what it returns.

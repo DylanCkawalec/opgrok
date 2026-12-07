@@ -50,7 +50,7 @@ Your agent doesn't need a list of tool names from a document. It asks the server
 ## Rules for tool names
 
 - Use canonical dotted names such as `gravy.project.new_video`. Short legacy names are not part of the list and answer `unknown_tool`.
-- A tool that appears in `tools/list` runs on this server. If a tool's engine isn't served here, it doesn't appear, and a direct call answers `unknown_tool`.
+- A name that isn't in your list answers `unknown_tool`. A name that is in the list is open to your token; read the answer, including any typed error.
 - Arguments that name a place on the server (`path`, `folder`, `file`, `root`, `blend_path`, `out_path` and similar) are refused for every standard token. Use the ids the server gives you back. See [what-never-happens.md](what-never-happens.md).
 - Unknown arguments are refused with `E_INVALID_ARGUMENT`, so a typo never passes silently.
 

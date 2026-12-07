@@ -10,13 +10,12 @@ The default is free. The server's own local models and tools make the video, the
 
 ## Paid steps
 
-A paid step is any capability whose card shows a cost in groks, and any account job that holds groks (`job_submit`).
+A paid step is any capability the server treats as paid.
 
-1. **Read the cost first.** `gateway.describe` returns the cost line. Account jobs return an `estimate_groks`. Show it to the account holder before asking.
+1. **Read the card first.** `gateway.describe` returns the capability's arguments and limits, and, when the card has one, a cost line. A cost of `free` means the step runs on the server's local models and tools.
 2. **Wait for an explicit pick.** The account holder names the paid step they want. An agent never chooses one on its own.
 3. **The agent can't confirm itself.** Without the account holder's yes, a paid call is refused with `E_NEEDS_OWNER_APPROVAL`. Nothing runs, nothing is spent, and no provider is called. An agent token has no tool that confirms, pays out or refunds.
-4. **A spend above the agent's confirm amount waits.** `job_submit` answers `needs_confirmation` with a `pending_id` and `estimate_groks`. The account holder confirms it in their own signed-in session.
-5. **Every spend carries an `idempotency_key`.** A retry with the same key never spends twice. A new action gets a new key.
+4. **Every spend carries an `idempotency_key`.** A retry with the same key never spends twice. A new action gets a new key.
 
 ## Limits the account holder sets
 
@@ -37,7 +36,7 @@ Crossing a limit answers `cap_exceeded`. Running out of groks answers `insuffici
 - `gravy.storyboard.validate` checks a storyboard's shape and licences.
 - `gravy.render.plan` returns the plan and warnings before a render.
 - `gravy.motion.plan` lints motion before a render.
-- `gateway.describe` shows cost, arguments and limits.
+- `gateway.describe` shows arguments, limits and, when the card has one, a cost line.
 
 ## Proposals are not spend
 

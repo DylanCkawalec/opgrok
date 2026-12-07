@@ -45,11 +45,10 @@ Report what you measured, not that it looks good.
 
 | You get | Do |
 |---|---|
-| `E_NEEDS_OWNER_APPROVAL` | The step is paid. Stop, show the account holder the cost, wait. |
+| `E_NEEDS_OWNER_APPROVAL` | The step is paid. Stop, show the account holder the step, and wait. |
 | `unknown_tool` | The step isn't open to your token. `gateway.search` for another way. |
 | `E_INVALID_ARGUMENT` | Read `field` and fix the argument. |
 | `rate_limited` | Wait `Retry-After`, then retry once. |
-| `E_DOOR_NOT_MOUNTED` | Wait a minute, then download again. |
 
 Full list: [errors.md](errors.md).
 

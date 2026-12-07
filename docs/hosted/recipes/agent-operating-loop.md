@@ -20,7 +20,7 @@ Use this loop for any job. It keeps a session recoverable, honest and cheap.
 
 ## Stop and ask when
 
-- A call answers `E_NEEDS_OWNER_APPROVAL`. The step is paid. Show the cost and wait.
+- A call answers `E_NEEDS_OWNER_APPROVAL`. The step is paid. Show the account holder the step and wait.
 - A call answers `confirm_required`. Show the card and wait for the person's Keep.
 - Two attempts at the same step fail the same way. Report the code and the ids. Don't loop.
 - You would have to guess a name, an id or a path. Search, or ask.

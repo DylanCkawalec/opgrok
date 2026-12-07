@@ -4,12 +4,9 @@ Anything that takes more than a moment returns a job. You start it, poll it, the
 
 ## 1. Start
 
-A start call answers at once with a job id and a state of `queued`. The id's shape depends on the family:
+A start call answers at once with a job id and a state of `queued`.
 
-| Family | Start | Poll |
-|---|---|---|
-| Account jobs (`image`, `sound`, `video_10s`, `game_build`, `art_pack`) | `job_submit` | `job_get`, `jobs_list` |
-| Studio and engine jobs (renders, builds, playtests) | the tool that starts the work | `gravy.job.status`, `gravy.job.get`, `gravy.jobs.get`, or the family's own `*.status` tool |
+Start work with the tool that does the work (a render, a build, a playtest). Poll with `gravy.job.status`, `gravy.job.get`, `gravy.jobs.get`, the family's own `*.status` tool, or the account tools `job_get` and `jobs_list`.
 
 Any call that spends groks carries an `idempotency_key`. Reusing a key repeats the same call and never spends twice. Use a new key for each new action.
 
@@ -61,8 +58,6 @@ grep -i '^x-content-sha256' headers.txt # must equal it too
 ```
 
 If the two hashes differ from the artifact's `sha256`, discard the file and download again. Report the mismatch with the job id.
-
-If the answer is `E_DOOR_NOT_MOUNTED`, the download door isn't reachable on this server right now. The file and its hash are ready and nothing is lost. Retry after a minute.
 
 ## 5. See it in the app
 
