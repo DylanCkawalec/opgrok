@@ -1,0 +1,49 @@
+# Find tools by task
+
+Your agent doesn't need a list of tool names from a document. It asks the server what it may call for the task in front of it. This keeps the agent correct as tools open to your account.
+
+**What your agent can see is exactly the tool list your MCP client returns when it connects.** If a tool isn't in the list, it isn't open to you, and calling it answers `unknown_tool`.
+
+## How you find a tool
+
+Use the gateway's search tool, which your MCP client lists when it connects, to find capabilities for a task phrase. It lists only tools open to your token. Then use its describe tool to read the card plus the full definition: arguments, limits, a cost line and the rate limit.
+
+The search tool takes a query (required), an optional limit, and optional effect and domain filters. Each result is a capability card with its domain, effect, cost and status.
+
+## The loop
+
+1. **Search** for the step in plain words. Ask your MCP client to run the gateway's search tool with a query such as "render a video master".
+2. **Read the card.** Check cost, effect and status. A capability whose cost is free runs on the server's local models and tools. A cost other than free is a paid step (see [budget-and-confirm.md](budget-and-confirm.md)).
+3. **Describe** the one you chose to get its exact arguments. Ask your MCP client to run the describe tool with the id from the search.
+4. **Call it** with an MCP call, using the id from the card and the arguments the card lists.
+5. **Read the answer.** A typed error tells you what to change (see [errors.md](errors.md)).
+
+## Search phrases that work
+
+| You want to | Search for |
+|---|---|
+| Start a video project | new video project |
+| Turn an idea into shots | digest idea into shots, plan a shot list |
+| Check a storyboard | validate storyboard |
+| Voice and music | voiceover, music, loudness report |
+| Cut and render | auto cut, render master |
+| Start a game from a template | create a project from a template |
+| Check or test a game | playtest, build project |
+| Poll work | job status |
+| Fetch a result | download artifact, master list |
+
+## Rules for tool names
+
+- Use the exact id a search card or the tool list your MCP client returns when it connects. A short leftover name that is not in your list answers `unknown_tool`.
+- A name that isn't in your list answers `unknown_tool`. A name that is in the list is open to your token; read the answer, including any typed error.
+- Arguments that name a place on the server — a path, a folder, a file, a root, or any other argument that names a file location — are refused for every standard token. Use the ids the server gives you back. See [what-never-happens.md](what-never-happens.md).
+- Unknown arguments are refused with `E_INVALID_ARGUMENT`, so a typo never passes silently.
+
+## Batch and dry checks
+
+- Free read-only steps can run in a batch of up to 32. Any step that proposes or spends is refused inside a batch.
+- Most validators are free and read-only. Search for "validate storyboard", "render plan" or "motion plan" and run the one you choose before a step that takes time.
+
+## Rate limit
+
+Your token has a budget of 60 calls a minute. The describe tool reports it on the card. See [errors.md](errors.md#rate-limits) for what to do when you reach it.
