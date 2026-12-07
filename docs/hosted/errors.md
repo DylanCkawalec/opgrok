@@ -35,7 +35,7 @@ Account tools return `isError: true` with `{"error": "<code>"}`. A name that isn
 | `rate_limited` | 429 | Over 60 calls a minute. | Wait the `Retry-After` seconds. |
 | `busy` | 429 | 4 calls are already in flight. | Wait for one to finish. |
 | `unavailable` | 503 | The service behind the tool is restarting. | Retry shortly. Nothing was spent. |
-| `unknown_tool` | -32601 | The name isn't a tool open to your token. | Call `tools/list` or `gateway.search` and use a listed name. |
+| `unknown_tool` | -32601 | The name isn't a tool open to your token. | Read the tool list your MCP client returns when it connects, or search again, and use a listed name. |
 
 `n/a` means the code arrives inside a tool result (HTTP 200 with `isError: true`) and carries no separate status. Other typed codes follow the same shape. Treat any `code` you don't know as not retryable until you've read its `message`.
 
@@ -45,12 +45,12 @@ Account tools return `isError: true` with `{"error": "<code>"}`. A name that isn
 - **4 calls in flight** per person at one time. A fifth call answers `busy`.
 - The public door (`/agent-mcp/public`) allows 60 requests a minute per address and per agent.
 - Over the limit you get HTTP 429, a JSON-RPC error `{"code": -32000, "message": "rate_limited"}` and a `Retry-After` header in seconds.
-- The limit is published in `result._meta["opgrok/rateLimit"]` on `initialize` and `tools/list`, and as `rate_limit` in `gateway.describe`. Read it from there rather than hard-coding it.
+- The limit is published in the rate-limit block the server sends when you connect, and again on the describe tool's card. Read it from there rather than hard-coding it.
 
 How to stay under it:
 
-1. Search once and keep the answer. Don't call `tools/list` in a loop.
-2. Poll jobs every 5 to 10 seconds, not every second. Use `since_seq` to read only new events.
+1. Search once and keep the answer. Don't ask for the full tool list in a loop.
+2. Poll jobs every 5 to 10 seconds, not every second. Use a sequence number to read only new events.
 3. On a 429, sleep for `Retry-After`, then retry the same call once. Back off further if it repeats.
 4. Don't run sweeps across the whole tool list. Search for the task you have.
 

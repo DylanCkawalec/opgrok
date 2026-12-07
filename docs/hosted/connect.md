@@ -100,7 +100,7 @@ curl -s https://staging.opgrok.com/agent-mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}'
 ```
 
-The answer carries the server's rate limit in `result._meta["opgrok/rateLimit"]`. A `tools/list` call answers with the tools open to your token and the same `_meta` block.
+The answer carries the server's rate limit in the rate-limit block it publishes when you connect. Reading the tool list your MCP client returns shows the tools open to your token and the same rate-limit block.
 
 ## Revoke
 

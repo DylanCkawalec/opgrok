@@ -34,4 +34,4 @@ Pressing **Keep**, **Admit**, **Apply** or **Confirm**, and letting people in, a
 
 ## Use the list you have
 
-What your agent can use is what `tools/list` returns for your token. If a step in a guide names a tool that isn't in your list, use `gateway.search` for the step and carry on with what it returns.
+What your agent can use is the tool list your MCP client returns when it connects. If a step in a guide isn't in your list, search for the step and carry on with what it returns.

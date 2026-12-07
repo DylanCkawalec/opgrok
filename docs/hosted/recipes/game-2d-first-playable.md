@@ -6,18 +6,18 @@ Follow [agent-operating-loop.md](agent-operating-loop.md) for every step.
 
 ## Calls
 
-1. `gateway.search` for `create a game project from a template`, then `gateway.describe` on the one you choose. Call it with a 2d template and the name `first-game`. Keep `project_id`. An example-game template gives you a working loop to learn from.
-2. `gateway.search` for `project tree`, then `gateway.describe` on the one you choose. Call it with the project id. Read what the project has. A fresh 2d project is empty.
-3. `gateway.search` for `game skill tree`, then `gateway.describe` on the one you choose, and call it. Pick the stage you're at. Stages are advice, never forced.
-4. `gateway.search` for `propose scene entity camera`, then `gateway.describe` on the one you choose. Build one small proposal: a camera and one entity.
-5. `gateway.search` for `propose a project change`, then `gateway.describe` on the one you choose. Call it with the project id and a propose action. The answer is `confirm_required` with a card. Tell the person what the card does and wait for **Keep**.
-6. `gateway.search` for `project tree`, then `gateway.describe` on the one you choose, and call it with the project id again. Confirm the change landed.
+1. Search for `create a game project from a template`, then describe the one you choose. Call it with a 2d template and the name `first-game`. Keep the project id. An example-game template gives you a working loop to learn from.
+2. Search for `project tree`, then describe the one you choose. Call it with the project id. Read what the project has. A fresh 2d project is empty.
+3. Search for `game skill tree`, then describe the one you choose, and call it. Pick the stage you're at. Stages are advice, never forced.
+4. Search for `propose scene entity camera`, then describe the one you choose. Build one small proposal: a camera and one entity.
+5. Search for `propose a project change`, then describe the one you choose. Call it with the project id and a propose action. The answer is `confirm_required` with a card. Tell the person what the card does and wait for **Keep**.
+6. Search for `project tree`, then describe the one you choose, and call it with the project id again. Confirm the change landed.
 7. Repeat 4 to 6 for the next small change: a player, then an obstacle, then a score.
-8. `gateway.search` for `start playtest`, then `gateway.describe` on the one you choose. Call it with the project id and seeds 1, 2 and 3. Keep `run_id`.
-9. `gateway.search` for `playtest status`, then `gateway.describe` on the one you choose. Call it with the project id and the run id every 5 to 10 seconds until `report_ready`. Read the verdict and the tiles.
-10. `gateway.search` for `export status`, then `gateway.describe` on the one you choose. Call it with the project id. Fix any blocker the report names (size, licence).
-11. `gateway.search` for `build project`, then `gateway.describe` on the one you choose. Call it with the project id. Keep `job_id`.
-12. `gateway.search` for `build status`, then `gateway.describe` on the one you choose. Call it with the project id and the job id until `done`.
+8. Search for `start playtest`, then describe the one you choose. Call it with the project id and seeds 1, 2 and 3. Keep the run id.
+9. Search for `playtest status`, then describe the one you choose. Call it with the project id and the run id every 5 to 10 seconds until it is report-ready. Read the verdict and the tiles.
+10. Search for `export status`, then describe the one you choose. Call it with the project id. Fix any blocker the report names (size, licence).
+11. Search for `build project`, then describe the one you choose. Call it with the project id. Keep the job id.
+12. Search for `build status`, then describe the one you choose. Call it with the project id and the job id until `done`.
 13. Download by the artifact `ref`, or open the project in the app, and compare the hash.
 
 ## Checks
