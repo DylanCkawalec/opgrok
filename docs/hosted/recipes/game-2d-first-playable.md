@@ -6,7 +6,7 @@ Follow [agent-operating-loop.md](agent-operating-loop.md) for every step.
 
 ## Calls
 
-1. `gravy.project.create({template: "2d", name: "first-game"})`. Keep `project_id`. The `flappy` template starts from an example game if you want a working loop to learn from.
+1. `gateway.search` for `create a game project from a template`, then `gateway.describe` on the one you choose. Call it with a 2d template and the name `first-game`. Keep `project_id`. An example-game template gives you a working loop to learn from.
 2. `gravy.project.tree({project_id})`. Read what the project has. A fresh `2d` project is empty.
 3. `gravy.skill.tree()`. Pick the stage you're at. Stages are advice, never forced.
 4. `gateway.search({query: "propose scene entity camera"})`, then `gateway.describe` on the one you choose. Build one small proposal: a camera and one entity.

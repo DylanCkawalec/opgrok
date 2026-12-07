@@ -14,7 +14,7 @@ Read steps are free and change nothing. Builds and playtests are free local jobs
 
 | # | Step | Call | Check |
 |---|---|---|---|
-| 1 | Start from a template | `gravy.project.create({template: "2d", name})` | The answer has a project id. Other templates: `blank`, `3d`, `flappy`, `example3d`, `journey`. |
+| 1 | Start from a template | `gateway.search` for `create a game project from a template`, then `gateway.describe` on the one you choose. Call it with a 2d template and a name. | The answer has a project id. Other templates are listed on the card. |
 | 2 | Look at it | `gravy.project.tree({project_id})` | Scenes, entities, scripts, assets. A blank project is empty. |
 | 3 | Learn the stages | `gravy.skill.tree()` | The 20 stages of making a game, in any order, never forced. |
 | 4 | Propose the first scene | `gravy.project.action({project_id, kind: "propose", args: {ops: [...]}})` | `confirm_required` with a card. The person presses Keep. |
@@ -41,7 +41,7 @@ Make one change per loop. The person sees one card at a time, and each result is
 
 ## Assets and licences
 
-A file in the project must be admitted, with a licence that allows export. Propose assets with `gravy.admit.propose` (a licence and a source are required) and read their state with `gravy.admit.status`. An admit is always a person's press. Don't build on an asset that is still `pending`.
+A file in the project must be admitted, with a licence that allows export. Propose an asset with `gateway.search` for `admit an asset` (a licence and a source are required), then `gateway.describe` on the one you choose. Read its state with `gravy.admit.status`. An admit is always a person's press. Don't build on an asset that is still `pending`.
 
 ## When a step answers an error
 
